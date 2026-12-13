@@ -47,7 +47,7 @@ private def choose : Seq [pair,data] (ex 122 output) := by
   have k : Seq [pair,data] (ex 122 witness) := Alpha.convert (t.mp Seq.top) (by decide)
   have c : Seq ctx witness := Seq.top
   have m : Seq ctx (iff (mem 122 70) (inRange 122)) := h.weak.first.inst 122 (by decide)
-  have f := (Seq.mp.liftTree Cells.representCell).mp h.weak.second.second.first.first
+  have f := (Seq.mp.liftTree Cells.representCell).mp (h.weak (q := witness)).second.second.first.first
   have r : Seq ctx output := Seq.pair (m.second.mp c.first)
     (Seq.pair (f.spec.spec.spec.mp c.second) unique)
   exact Seq.obtainEx k (Seq.witness 122 r) (fresh (by decide)) (by decide)

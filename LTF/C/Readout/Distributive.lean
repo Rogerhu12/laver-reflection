@@ -19,10 +19,22 @@ private def tests := conj (mem 123 70) (conj (mem 124 70) (conj (mem 125 70) (co
 private def outputs (p : Formula) := ex 123 (ex 124 (ex 125 (ex 126 p)))
 private def ctx := old::ex 126 old::ex 125 (ex 126 old)::ex 124 (ex 125 (ex 126 old))::args
 
+/-- Use three fresh binders before instantiating at b,c,x.
+In particular b is not substituted under a binder for b. -/
+private def slots : Rule Coordinates.total (all 117 (all 118 (all 119
+    (imp (cell 117 118 119) (represents 117 118 119))))) := by
+  have f : Seq [Coordinates.total] (all 120 (all 121 (all 122
+      (imp (cell 120 121 122) (represents 120 121 122))))) :=
+    (Seq.mp.liftTree Cells.representCell).mp Seq.top
+  have p : Seq [Coordinates.total] (imp (cell 117 118 119) (represents 117 118 119)) :=
+    ((f.inst 117 (by decide)).inst 118 (by decide)).inst 119 (by decide)
+  have u := Seq.gen 119 p (fresh (by decide))
+  exact (Seq.gen 117 (Seq.gen 118 u (fresh (by decide))) (fresh (by decide))).intro.proof
+
 private def products : Seq ctx tests := by
   have h : Seq ctx data := Seq.top.weak.weak.weak.weak.weak
   have c : Seq ctx old := Seq.top
-  have f := (Seq.mp.liftTree Cells.representCell).mp h.second.first
+  have f := (Seq.mp.liftTree slots).mp h.second.first
   have x : Seq ctx (imp (cell 121 122 123) (represents 121 122 123)) :=
     ((f.inst 121 (by decide)).inst 122 (by decide)).inst 123 (by decide)
   have y : Seq ctx (imp (cell 120 121 124) (represents 120 121 124)) :=
