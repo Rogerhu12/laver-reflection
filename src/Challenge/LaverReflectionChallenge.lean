@@ -1,4 +1,6 @@
-import Init
+module
+
+public import Init
 
 /-!
 # Laver tables and uniform reflection
@@ -7,7 +9,10 @@ Independent statement. The sole open theorem is at the end. Everything in its
 type is syntax, including the computations with variable input codes.
 -/
 
-namespace LaverReflection
+@[expose] public section
+
+namespace Laver.Arith
+noncomputable section
 
 /-! ## First-order PA with exponentiation and full induction -/
 
@@ -25,75 +30,104 @@ inductive Form : Nat → Type where
   | imp {n} (p q : Form n) : Form n
   | all {n} (p : Form (n+1)) : Form n
 
-variable {m n : Nat}
+variable {n m : Nat}
 
 abbrev Sub (n m : Nat) := Fin n → Term m
+/- Give the term printer a public case split. In the shared files lifting
+reuses this split, while substitution is compiled in a separate module. -/
+def instReprTerm.repr : Term n → Std.Format
+  | .var i => "v" ++ _root_.repr i.val
+  | .num j => _root_.repr j
+  | .add x y => Std.Format.paren (instReprTerm.repr x ++ " + " ++ instReprTerm.repr y)
+  | .mul x y => Std.Format.paren (instReprTerm.repr x ++ " * " ++ instReprTerm.repr y)
+  | .pow x y => Std.Format.paren (instReprTerm.repr x ++ " ^ " ++ instReprTerm.repr y)
+
+def Term.lift : Term n → Term (n+1)
+  | .var i => .var i.succ
+  | .num k => .num k
+  | .add x y => .add x.lift y.lift
+  | .mul x y => .mul x.lift y.lift
+  | .pow x y => .pow x.lift y.lift
+set_option bootstrap.genMatcherCode false in
 def Term.sub (s : Sub n m) : Term n → Term m
   | .var i => s i
   | .num k => .num k
   | .add x y => .add (x.sub s) (y.sub s)
   | .mul x y => .mul (x.sub s) (y.sub s)
   | .pow x y => .pow (x.sub s) (y.sub s)
-def shift (n : Nat) : Sub n (n+1) := fun i => .var i.succ
-def up (s : Sub n m) : Sub (n+1) (m+1) :=
-  Fin.cases (.var 0) (fun i => (s i).sub (shift m))
-def Form.sub {m n : Nat} (s : Sub n m) : Form n → Form m
+def Sub.plug (t : Term n) : Sub (n+1) n := Fin.cases t Term.var
+def Sub.shift (n : Nat) : Sub n (n+1) := fun i => .var i.succ
+def Sub.up (s : Sub n m) : Sub (n+1) (m+1) :=
+  Fin.cases (.var 0) (fun i => (s i).lift)
+def Form.sub {n m : Nat} (s : Sub n m) : Form n → Form m
   | .eq x y => .eq (x.sub s) (y.sub s)
   | .lt x y => .lt (x.sub s) (y.sub s)
   | .neg p => .neg (p.sub s)
   | .imp p q => .imp (p.sub s) (q.sub s)
-  | .all p => .all (p.sub (up s))
+  | .all p => .all (p.sub s.up)
 
-def Form.inst (p : Form (n+1)) (t : Term n) := p.sub (Fin.cases t Term.var)
-def Form.lift (p : Form n) := p.sub (shift n)
-def Form.both (p q : Form n) : Form n := .neg (.imp p (.neg q))
-def Form.iff (p q : Form n) := (p.imp q).both (q.imp p)
+def Form.inst (p : Form (n+1)) (t : Term n) := p.sub (Sub.plug t)
+def Form.lift (p : Form n) := p.sub (Sub.shift n)
+def Form.and (p q : Form n) : Form n := .neg (.imp p (.neg q))
+def Form.iff (p q : Form n) : Form n := (p.imp q).and (q.imp p)
 def Form.ex (p : Form (n+1)) : Form n := .neg (.all (.neg p))
-def S (t : Term n) := t.add (.num 1)
-def step (n : Nat) : Sub (n+1) (n+1) := Fin.cases (S (.var 0)) (shift n)
+def next (t : Term n) := t.add (.num 1)
+-- Keep the two nonzero witnesses for indexed variables distinct across
+-- the substitution and induction interfaces, as in the shared calculus.
+theorem succSub._proof_1 (n : Nat) : NeZero (n+1) :=
+  @instNeZeroNatHAdd_1 n 1 (@Nat.instNeZeroSucc 0)
+def succSub (n : Nat) : Sub (n+1) (n+1) :=
+  Fin.cases (next (.var (@OfNat.ofNat (Fin (n+1)) (nat_lit 0)
+    (@Fin.instOfNat (n+1) (succSub._proof_1 n) (nat_lit 0))))) (fun i => .var i.succ)
 
 inductive Peano : {n : Nat} → Form n → Prop where
-  | numeral {n : Nat} (j : Nat) : Peano (n := n) (.eq (.num (j+1)) (S (.num j)))
-  | nz {n : Nat} (x : Term n) : Peano (.neg (.eq (S x) (.num 0)))
-  | inj {n : Nat} (x y : Term n) : Peano (.imp (.eq (S x) (S y)) (.eq x y))
+  | numeral {n : Nat} (j : Nat) : Peano (n := n) (.eq (.num (j+1)) (next (.num j)))
+  | nz {n : Nat} (x : Term n) : Peano (.neg (.eq (next x) (.num 0)))
+  | inj {n : Nat} (x y : Term n) : Peano (.imp (.eq (next x) (next y)) (.eq x y))
   | add0 {n : Nat} (x : Term n) : Peano (.eq (.add x (.num 0)) x)
-  | addS {n : Nat} (x y : Term n) : Peano (.eq (.add x (S y)) (S (.add x y)))
+  | addS {n : Nat} (x y : Term n) : Peano (.eq (.add x (next y)) (next (.add x y)))
   | mul0 {n : Nat} (x : Term n) : Peano (.eq (.mul x (.num 0)) (.num 0))
-  | mulS {n : Nat} (x y : Term n) : Peano (.eq (.mul x (S y)) (.add (.mul x y) x))
+  | mulS {n : Nat} (x y : Term n) : Peano (.eq (.mul x (next y)) (.add (.mul x y) x))
   | pow0 {n : Nat} (x : Term n) : Peano (.eq (.pow x (.num 0)) (.num 1))
-  | powS {n : Nat} (x y : Term n) : Peano (.eq (.pow x (S y)) (.mul (.pow x y) x))
-  | order {n : Nat} (x y : Term n) : Peano (.iff (.lt x y)
-      (.ex (.eq (y.sub (shift n)) (.add (x.sub (shift n)) (S (.var 0))))))
-  | ind {n : Nat} (p : Form (n+1)) : Peano
-      (.imp (p.inst (.num 0)) (.imp (.all (.imp p (p.sub (step n)))) (.all p)))
+  | powS {n : Nat} (x y : Term n) : Peano (.eq (.pow x (next y)) (.mul (.pow x y) x))
+  | ldef {n : Nat} (x y : Term n) : Peano (.iff (.lt x y)
+      (.ex (.eq y.lift (.add x.lift (next (.var 0))))))
+  | induction {n : Nat} (p : Form (n+1)) : Peano
+      (.imp (p.inst (.num 0)) (.imp (.all (.imp p (p.sub (succSub n)))) (.all p)))
 
 abbrev Context (n : Nat) := List (Form n)
-def weaken (Γ : Context n) := Γ.map Form.lift
+def raiseCtx (Γ : Context n) : Context (n+1) := Γ.map Form.lift
 
-inductive Derives : {n : Nat} → Context n → Form n → Prop where
-  | hyp {n : Nat} {Γ : Context n} {p} : p ∈ Γ → Derives Γ p
-  | ax {n : Nat} {Γ : Context n} {p} : Peano p → Derives Γ p
-  | weak {n : Nat} {Γ Δ : Context n} {p} : Derives Γ p → (∀ x, x ∈ Γ → x ∈ Δ) → Derives Δ p
-  | intro {n : Nat} {Γ : Context n} {p q} : Derives (p :: Γ) q → Derives Γ (.imp p q)
-  | mp {n : Nat} {Γ : Context n} {p q} : Derives Γ (.imp p q) → Derives Γ p → Derives Γ q
-  | pair {n : Nat} {Γ : Context n} {p q} : Derives Γ p → Derives Γ q → Derives Γ (.both p q)
-  | left {n : Nat} {Γ : Context n} {p q} : Derives Γ (.both p q) → Derives Γ p
-  | right {n : Nat} {Γ : Context n} {p q} : Derives Γ (.both p q) → Derives Γ q
-  | raa {n : Nat} {Γ : Context n} {p q} :
-      Derives (.neg p :: Γ) q → Derives (.neg p :: Γ) (.neg q) → Derives Γ p
-  | neg {n : Nat} {Γ : Context n} {p q} :
-      Derives (p :: Γ) q → Derives (p :: Γ) (.neg q) → Derives Γ (.neg p)
-  | gen {n : Nat} {Γ : Context n} {p} : Derives (weaken Γ) p → Derives Γ (.all p)
-  | spec {n : Nat} {Γ : Context n} {p} : Derives Γ (.all p) → (t : Term n) → Derives Γ (p.inst t)
-  | fresh {n : Nat} {Γ : Context n} {p} : Derives Γ (.all p) → Derives (weaken Γ) p
-  | exI {n : Nat} {Γ : Context n} {p : Form (n+1)} (t : Term n) : Derives Γ (p.inst t) → Derives Γ (.ex p)
+inductive Proof : {n : Nat} → Context n → Form n → Prop where
+  | hyp {n : Nat} {Γ : Context n} {p} : p ∈ Γ → Proof Γ p
+  | base {n : Nat} {Γ : Context n} {p} : Peano p → Proof Γ p
+  | weak {n : Nat} {Γ Δ : Context n} {p} : Proof Γ p → (∀ x, x ∈ Γ → x ∈ Δ) → Proof Δ p
+  | intro {n : Nat} {Γ : Context n} {p q} : Proof (p :: Γ) q → Proof Γ (.imp p q)
+  | mp {n : Nat} {Γ : Context n} {p q} : Proof Γ (.imp p q) → Proof Γ p → Proof Γ q
+  | pair {n : Nat} {Γ : Context n} {p q} : Proof Γ p → Proof Γ q → Proof Γ (.and p q)
+  | fst {n : Nat} {Γ : Context n} {p q} : Proof Γ (.and p q) → Proof Γ p
+  | snd {n : Nat} {Γ : Context n} {p q} : Proof Γ (.and p q) → Proof Γ q
+  | reductio {n : Nat} {Γ : Context n} {p q} :
+      Proof (.neg p :: Γ) q → Proof (.neg p :: Γ) (.neg q) → Proof Γ p
+  | negI {n : Nat} {Γ : Context n} {p q} :
+      Proof (p :: Γ) q → Proof (p :: Γ) (.neg q) → Proof Γ (.neg p)
+  | gen {n : Nat} {Γ : Context n} {p} : Proof (raiseCtx Γ) p → Proof Γ (.all p)
+  | spec {n : Nat} {Γ : Context n} {p} : Proof Γ (.all p) → (t : Term n) → Proof Γ (p.inst t)
+  | fresh {n : Nat} {Γ : Context n} {p} : Proof Γ (.all p) → Proof (raiseCtx Γ) p
+  | exI {n : Nat} {Γ : Context n} {p : Form (n+1)} (t : Term n) : Proof Γ (p.inst t) → Proof Γ (.ex p)
   | exE {n : Nat} {Γ : Context n} {p q} :
-      Derives Γ (.ex p) → Derives (p :: weaken Γ) (Form.lift q) → Derives Γ q
-  | refl {n : Nat} {Γ : Context n} (t : Term n) : Derives Γ (.eq t t)
-  | subst {n : Nat} {Γ : Context n} (p : Form (n+1)) {t u} :
-      Derives Γ (.eq t u) → Derives Γ (p.inst t) → Derives Γ (p.inst u)
+      Proof Γ (.ex p) → Proof (p :: raiseCtx Γ) (Form.lift q) → Proof Γ q
+  | refl {n : Nat} {Γ : Context n} (t : Term n) : Proof Γ (.eq t t)
+  | replace {n : Nat} {Γ : Context n} (p : Form (n+1)) {t u} :
+      Proof Γ (.eq t u) → Proof Γ (p.inst t) → Proof Γ (p.inst u)
 
-def PA (p : Form 0) : Prop := Derives [] p
+abbrev PA (p : Form 0) : Prop := Proof [] p
+
+end
+end Laver.Arith
+
+namespace LaverReflection
+open Laver.Arith
 
 /-! ## Building closed arithmetic sentences
 
@@ -103,7 +137,10 @@ outside its scope is unreachable in the builders below. -/
 abbrev T := (n : Nat) → Term n
 abbrev F := (n : Nat) → Form n
 def slot (i : Nat) : T := fun n =>
-  if h : i < n then .var ⟨n-1-i, by omega⟩ else .num 0
+  if h : i < n then
+    .var ⟨n-1-i, Nat.lt_of_le_of_lt (Nat.sub_le _ _)
+      (Nat.sub_lt (Nat.zero_lt_of_lt h) (Nat.zero_lt_succ 0))⟩
+  else .num 0
 def N (k : Nat) : T := fun _ => .num k
 def plus (x y : T) : T := fun n => .add (x n) (y n)
 def times (x y : T) : T := fun n => .mul (x n) (y n)
@@ -112,7 +149,7 @@ def inc (x : T) := plus x (N 1)
 def eqn (x y : T) : F := fun n => .eq (x n) (y n)
 def less (x y : T) : F := fun n => .lt (x n) (y n)
 def no (p : F) : F := fun n => .neg (p n)
-def both (p q : F) : F := fun n => .both (p n) (q n)
+def both (p q : F) : F := fun n => .and (p n) (q n)
 def arr (p q : F) : F := fun n => .imp (p n) (q n)
 def eitherF (p q : F) := arr (no p) q
 def iffF (p q : F) : F := fun n => .iff (p n) (q n)
@@ -155,19 +192,14 @@ def valid (d c : T) : F :=
     exD fun u => exD fun v => exD fun w => exD fun r =>
       C b z u ⋏ C a b v ⋏ C a z w ⋏ C a u r ⋏ C v w r)
 
-/-- A shift j < d fails to be a period at some column b. -/
-def mismatch (d c j : T) : F :=
-  let exD := someLt d
-  let R := cell d c (N 1)
-  exD fun b => exD fun t => exD fun x => exD fun y =>
-    (b +ₐ j ≐ t ⋎ b +ₐ j ≐ d +ₐ t) ⋏ R b x ⋏ R t y ⋏ no (x ≐ y)
-
+/-- A positive shift first returns row 1 to residue 0 at its least period.
+Use the first-return certificate, including the independent size check. -/
 def LT : Form 0 :=
   (each fun k => someF fun n => someF fun c =>
     let d := N 2 ^ₐ n
     let h := N 2 ^ₐ k
     N 0 ≺ₐ n ⋏ c ≺ₐ inc d ^ₐ (d *ₐ d) ⋏ valid d c ⋏ no (d ≺ₐ h) ⋏
-    everyLt h fun j => N 0 ≺ₐ j ⟹ mismatch d c j) 0
+    everyLt h fun j => N 0 ≺ₐ j ⟹ no (cell d c (N 1) j (N 0))) 0
 
 /-! ## Arithmetized finite computations
 
