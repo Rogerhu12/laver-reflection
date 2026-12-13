@@ -21,7 +21,7 @@ private def upper : Rule (valid 108 106) (Endpoint.trans 107) := by
   have d : Seq [valid 108 106] (imp targetRank (Endpoint.trans 107)) :=
     ((Seq.mp.liftTree (.generalize 1 (.generalize 3 OpenB.transitiveDomain))).inst
       106 (by decide)).inst 107 (by decide)
-  exact (d.mp (Alpha.convert k (by decide))).intro.proof
+  exact (d.mp ((Seq.mp.liftTree (Alpha.sound 96 q targetRank (by decide +kernel))).mp k)).intro.proof
 
 private def sub (a b : Nat) := all 37 (imp (mem 37 a) (mem 37 b))
 private def level : Rule layered (imp sourceCut (conj (mem 68 30) (sub 68 30))) := by

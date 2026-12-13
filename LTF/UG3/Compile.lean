@@ -52,13 +52,14 @@ def Coded.member (t : Coded Γ p c) : Seq Γ (mem c 7) := by
 theorem Coded.high (t : Coded Γ p c) : 80 ≤ c := by
   cases t <;> assumption
 
-def Coded.extend (t : Coded Γ p c) (e : Inclusion Γ Δ) : Coded Δ p c := by
-  induction t with
+def Coded.extend {p : Formula} {c : Nat} (t : Coded Γ p c) (e : Inclusion Γ Δ) : Coded Δ p c := by
+  cases t with
   | equality hi d => exact .equality hi (e.use d)
   | membership hi d => exact .membership hi (e.use d)
-  | denied hi d _ ih => exact .denied hi (e.use d) ih
-  | arrow hi d _ _ l r => exact .arrow hi (e.use d) l r
-  | binder hi d _ ih => exact .binder hi (e.use d) ih
+  | denied hi d u => exact .denied hi (e.use d) (Coded.extend u e)
+  | arrow hi d l r => exact .arrow hi (e.use d) (Coded.extend l e) (Coded.extend r e)
+  | binder hi d u => exact .binder hi (e.use d) (Coded.extend u e)
+termination_by structural t
 
 private theorem highName (i : Nat) : 80 ≤ name i := by unfold name; omega
 

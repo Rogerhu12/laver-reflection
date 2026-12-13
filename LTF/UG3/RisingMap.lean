@@ -9,20 +9,20 @@ open Relative (entries points)
 open Height (D)
 open Descent (edge)
 open EntryCanon (query)
-open Projection (record fresh applyRecord)
+open Projection (fresh applyRecord)
 set_option maxRecDepth 8192
 
-private def readRecord : Rule guarded (imp (record 3 31 32 33) (record 4 41 42 43)) := by
+private def readRecord : Rule guarded (imp (Projection.record 3 31 32 33) (Projection.record 4 41 42 43)) := by
   have h : Seq [guarded] guarded := Seq.top
   have t : Seq [guarded] (imp (conj OpenB.elementary (conj (query 5 31 41)
       (conj (query 5 32 42) (conj (query 5 33 43) (query 5 33 43)))))
-      (imp (record 3 31 32 33) (record 4 41 42 43))) :=
+      (imp (Projection.record 3 31 32 33) (Projection.record 4 41 42 43))) :=
     ((Seq.mp.liftTree (.generalize 34 (.generalize 44 applyRecord))).inst 33
       (by decide +kernel)).inst 43 (by decide +kernel)
   exact (t.mp (Seq.pair h.first (Seq.pair h.second.first (Seq.pair h.second.second.first
     (Seq.pair h.second.second.second h.second.second.second))))).intro.proof
 
-def tests (r g i v : Nat) := conj (record r g i v) (conj (rises r g i) (boundedLimit r i))
+def tests (r g i v : Nat) := conj (Projection.record r g i v) (conj (rises r g i) (boundedLimit r i))
 
 private def transferred (j r w : Nat) := all 31 (all 32 (all 33 (all 41 (all 42 (all 43
   (imp (entries j 31 32 33 41 42 43) (imp (tests r 31 32 33)

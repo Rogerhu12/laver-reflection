@@ -160,9 +160,12 @@ def imageOrdinal : Rule layered (imp (valid 108 106) (imp (mem 61 27)
   have a := (Seq.mp.liftTree transmits).mp (Seq.pair h v)
   have b : Seq Γ (imp (mem 61 27) (RankHeight.ordinal 61)) :=
     ((Seq.mp.liftTree Interpolation.belowGamma).mp h).inst 61 (by decide)
+  have w : Seq Γ (all 31 (all 32 (imp (query 108 31 32)
+      (imp (RankHeight.ordinal 31) (RankHeight.ordinal 32))))) :=
+    Alpha.convert a (by decide)
   have z : Seq Γ (imp (query 108 61 70)
       (imp (RankHeight.ordinal 61) (RankHeight.ordinal 70))) :=
-    (a.inst 61 (by decide)).inst 70 (by decide)
+    (w.inst 61 (by decide)).inst 70 (by decide)
   have e : Seq Γ (iff (query 108 61 70) (edge 108 61 70)) :=
     (((Seq.mp.liftTree (.generalize 20 (.generalize 21 (.generalize 22
       EntryCanon.canonical)))).inst 108 (by decide)).inst 61 (by decide)).inst 70 (by decide)
