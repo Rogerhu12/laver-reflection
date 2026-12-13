@@ -50,42 +50,20 @@ private theorem sat_row (p : Form 5) (k d q u e v : M) :
     | ⟨i+5,h⟩ => omega
   rw [eq]
 
-/-- Plug the fixed block, the singleton and a spare copy of k into
-the three slots of the implementation. -/
-private def one : Laver.Arith.Sub 3 1 :=
-  Outer.three (.var 0) (single (.var 0)) fixed
-
-private theorem at_fixed (k : M) (p : Form 3) :
-    sat (ext k Fin.elim0) (p.sub one) ↔ sat (ext k (source k)) p := by
-  rw [sat_sub]
-  have eq : (fun i => val (ext k Fin.elim0) (one i)) = ext k (source k) := by
-    funext j
-    match j with
-    | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ => rfl
-    | ⟨i+3,h⟩ => omega
-  rw [eq]
-
 variable [IsPA M]
 
+/-- Read the independent trace at the fixed block and the singleton.
+Slot zero in the implementation truth predicate is unused. -/
 private theorem read_fixed (k e : M) (h : sat (ext e (source k)) independent.truth) :
     sat (ext k Fin.elim0) sigma := by
-  have hs : sat (ext k (source k)) implementation.shape := by
-    apply (at_fixed k _).mp
-    change sat (ext k Fin.elim0) ((Outer.shape (.var 2) (.var 1)).sub one)
-    rw [Outer.shape_sub]
-    exact sound (Proof.fresh Outer.shape_sigma) (ext k Fin.elim0)
-  have read := sound H.readTruthRev (ext e (ext k (source k)))
-  rw [sat, sat_lift, sat, sat_sub, sat_lift] at read
-  have eq : (fun i => val (ext e (ext k (source k))) (I.Direct.newTape i)) =
-      ext e (source k) := by
-    funext i
-    refine Fin.cases ?_ (fun j => ?_) i <;> rfl
-  rw [eq] at read
-  have ht := (at_fixed k implementation.truth).mpr (read hs h)
-  change sat (ext k Fin.elim0) ((Outer.truth (.var 2) (.var 1)).sub one) at ht
+  obtain ⟨form,tr⟩ := (H.independent_truth _).mp h
+  let ρ := ext k (M := M) Fin.elim0
+  let s : Laver.Arith.Sub 3 1 := Outer.three (.var 0) (single (.var 0)) fixed
+  have hs := H.shape_of_success _ form (fun i => val ρ (s i)) rfl rfl
+  have ht := (sat_sub ρ s implementation.truth).mpr (H.read_payload _ hs tr)
+  change sat ρ ((Outer.truth (.var 2) (.var 1)).sub s) at ht
   rw [Outer.truth_sub] at ht
-  have law := sound (Proof.fresh Outer.truthEquation).fst (ext k Fin.elim0)
-  exact law ht
+  exact sound (Proof.fresh Outer.truthEquation).fst ρ ht
 
 /-- Supply the independent shape and instance from the very same
 substitution witness. Neither depends on the new proof number. -/
@@ -113,9 +91,10 @@ private theorem apply_packet (c : B.UpperInput) (changeTape : Tape c)
     (sat_instanceGraph ..).mpr ((sat_instanceGraph ..).mp inst)
   have ht := sound (Proof.intro (Proof.intro
     (I.translateOutput I.Translate.ordinary c))) ρ
-  have conv := sound changeTape ρ
-  simp only [ρ,sat,sat_lift,sat_ex,sat_and,sat_row] at conv ht
-  obtain ⟨e,v,tr,pf⟩ := conv h hu (ht ((sat_and ..).mp h).1 hu)
+  have hconv := sound changeTape ρ
+  simp only [ρ,sat,sat_lift,sat_ex,sat_and,sat_row] at hconv ht
+  have emit := ((sat_and _ (I.emitted c) (B.prfAt (.var 1) (.var 0))).mp h).1
+  obtain ⟨e,v,tr,pf⟩ := hconv h hu (ht emit hu)
   obtain ⟨shape,sub⟩ := inputs k u e v inst
   simp only [Parts.sentence,sat,sat_and,sat_ex] at rf
   exact read_fixed k e
@@ -142,10 +121,10 @@ placed on either the incoming tape or the truth readback. -/
 theorem lower (impl : PA (.imp ltSentence reflection))
     (hc : Recode independent implementation) :
     PA (.imp LaverReflection.LT LaverReflection.RFN) := by
-  have conv := I.Direct.transfer _ _ H.formation H.substitution hc H.readTruth
-  rw [I.Direct.left_sentence, I.Direct.right_sentence] at conv
+  have hconv := I.Direct.transfer _ _ H.formation H.substitution hc H.readTruth
+  rw [I.Direct.left_sentence, I.Direct.right_sentence] at hconv
   rw [I.Direct.first_return]
-  exact impl.chain conv
+  exact impl.chain hconv
 
 theorem assemble (p : I.Plan) (d : I.Coordinates)
     (extend : p.Extend) (zero : p.Zero) (move : p.Move) (tail : p.Tail)
@@ -157,6 +136,7 @@ theorem assemble (p : I.Plan) (d : I.Coordinates)
     (upper c changeTape)
 
 #check upper
+#check lower
 #check assemble
 #print axioms upper
 #print axioms lower
