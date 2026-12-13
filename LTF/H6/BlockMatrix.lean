@@ -21,7 +21,7 @@ private theorem finalEvidenceAt (σ : Fin 11 → M) :
       Realizes (σ 5) (σ 2) (σ 1) := by
   simp only [evidence,binds,assignment,worldAt,Diagonal.world,value,Endpoint.Signs.get,
     each,arr,eitherF,no,eqn,both,someF,sat_ex,sat_and,sat,sat_read,sat_suffix,
-    Read.positive,Choice.sat_positive,Names.Code.sat_dom]
+    Read.positive,Free.sat_positive,Names.Code.sat_dom]
   <;> rfl
 
 theorem selectedAt (ρ : Fin 5 → M) (e : M) (s : State ρ e (num 0)) :

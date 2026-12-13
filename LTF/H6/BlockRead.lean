@@ -78,7 +78,7 @@ theorem evidenceAt (σ : Fin 12 → M) :
       Realizes (σ 5) (σ 2) (σ 1) := by
   simp only [evidence,binds,assignment,worldAt,Diagonal.world,value,Endpoint.Signs.get,
     each,arr,eitherF,no,eqn,both,someF,sat_ex,sat_and,sat,sat_read,sat_suffix,
-    Read.positive,Choice.sat_positive,Names.Code.sat_dom]
+    Read.positive,Free.sat_positive,Names.Code.sat_dom]
   <;> rfl
 
 theorem stateAt (ρ : Fin 5 → M) (e k : M) :
@@ -114,7 +114,7 @@ theorem numberBodyAt (σ : Fin 10 → M) :
           (Read.positive (N (B.ArithGraph.natural (m := 1) 0).body.code) a))) 10) ↔
       Number (σ 1) := by
   simp only [assignment,worldAt,Diagonal.world,value,Endpoint.Signs.get,each,arr,eitherF,no,eqn,
-    both,someF,sat_ex,sat_and,sat,sat_read,Read.positive,Choice.sat_positive,Names.Code.sat_dom]
+    both,someF,sat_ex,sat_and,sat,sat_read,Read.positive,Free.sat_positive,Names.Code.sat_dom]
   <;> rfl
 
 theorem numberAt (ρ : Fin 5 → M) (x v e k : M) (ok : Across ρ (Number x)) :

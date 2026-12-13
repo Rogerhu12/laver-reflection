@@ -13,13 +13,6 @@ open Tower (names selector)
 variable {M : Type} [Ops M] [IsPA M] {D : M → Prop} {W : Choice.Choices M}
   {b k p s h i y e x : M}
 
-theorem weakenBound (f : Mask D W b p s) (l : le k b) : Mask D W k p s := by
-  intro c v a
-  obtain ⟨ctor,atms,bind⟩ := f c v a
-  refine ⟨ctor,atms,fun j q eq => ⟨?_,(bind j q eq).2⟩⟩
-  intro yes z ok dz
-  exact (bind j q eq).1 yes z (ok.imp_left (fun m => lt_of_lt_of_le m l)) dz
-
 def counter (w : Form 4) (h i y e x b : M) :=
   Names.domain x h ∧ chart w i y e x ∧ ∃ v, Next e i x v ∧
     ∃ p s, Mask (names h) (chart w) b p s ∧ Forces p s y v False

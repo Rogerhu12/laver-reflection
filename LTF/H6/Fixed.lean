@@ -1,5 +1,6 @@
 import LTF.H6.Batch
-import LTF.H6.Atoms
+import LTF.H6.FreeAtoms
+import LTF.H6.FreeTower
 import LTF.H6.Tower
 import LTF.H6.TimeLower
 import LTF.Endpoint.Remaining
@@ -15,8 +16,8 @@ open LaverReflection (T F slot N plus both no arr eqn each someF less)
 set_option maxRecDepth 4096
 
 def q := Endpoint.q
-def truth := Tower.bottom Tower.selector
-def level := Tower.level Tower.selector
+def truth := Free.bottom Tower.selector
+def level := Free.level Tower.selector
 
 namespace Read
 open Endpoint.Signs (World)
@@ -34,7 +35,7 @@ def onNames (p : World → F) : F :=
 
 open Endpoint.Signs (binds value assignment)
 def positive (p v : T) : F :=
-  fun n => Choice.positiveF Tower.selector (.num 0) (p n) (v n)
+  fun n => Free.positiveF Tower.selector (.num 0) (p n) (v n)
 
 def residual (e k t : T) (matrix : Bool) : F :=
   someF fun b => someF fun c => someF fun d => someF fun p =>
@@ -88,17 +89,17 @@ def r : I.Lines.Reading := reading candidate test truth level
 /-- No line premise, no assumption that a record has been visited. -/
 theorem equality : Proof [] ((F.Internal.skip r.truth).inst
     (B.Internal.nodeT 0 [.var 0,.var 0])) :=
-  Choice.diagonalPA Tower.selector (N 0)
+  Free.diagonalPA Tower.selector (N 0)
 
-theorem strictAtTop : Proof [] (Choice.strictPair Tower.selector I.Lines.Reading.height) :=
-  Choice.strictPairPA Tower.selector _
+theorem strictAtTop : Proof [] (Free.strictPair Tower.selector I.Lines.Reading.height) :=
+  Free.strictPairPA Tower.selector _
 
-theorem down : r.Back := Tower.back Tower.budget
-theorem base : r.Base := Tower.zero _
+theorem down : r.Back := Free.back Tower.budget
+theorem base : r.Base := Free.zero _
 theorem backAt : Proof (Time.selected r) (G.Derivation.backward r.level) :=
-  Tower.back Tower.budget
+  Free.back Tower.budget
 theorem baseAt : Proof (Time.selected r)
-    (.imp (r.level.inst (.num 0)) (I.Lines.valid r.truth).lift) := Tower.zero _
+    (.imp (r.level.inst (.num 0)) (I.Lines.valid r.truth).lift) := Free.zero _
 
 theorem ready : Proof (Time.qualified r q)
     (.and (.ex (.and q.record (.and Endpoint.replies Endpoint.found))) a.represented) :=

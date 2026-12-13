@@ -71,10 +71,12 @@ theorem Compatible.self (h : Compatible p s (S c) e t) :
     (mark p c e → bit t c) ∧ (mark s c e → ¬ bit t c) :=
   h.2 c (lt_succ_self c)
 
+omit [IsPA M] in
 theorem Compatible.neg {a : M} (h : Compatible p s k e t) (b : lt (negCode a) k) :
     bit t (negCode a) ↔ ¬ bit t a :=
   (h.1 _ b a).1 rfl
 
+omit [IsPA M] in
 theorem Compatible.imp {a d : M} (h : Compatible p s k e t) (b : lt (atom 3 a d) k) :
     bit t (atom 3 a d) ↔ (bit t a → bit t d) :=
   (h.1 _ b a).2 d rfl

@@ -82,7 +82,7 @@ private theorem empty (p : M) (ρ : Fin 6 → M) (h : sat (ext p ρ) truth) :
     Realizes (num 0) (num 0) p := by
   have ok : Assignment.Admissible (Tower.names (num 0)) (num 0 : M) :=
     Assignment.admissibleNil (Assignment.defaultDomain (num 0))
-  have f := (Choice.holdsAt (ext p ρ) (LaverReflection.N 0)
+  have f := (Free.holdsAt (ext p ρ) (LaverReflection.N 0)
     Tower.selector (LaverReflection.slot 6)).mp h
   refine ⟨num 0,⟨drops_start _,?_⟩,ok,f (num 0) ok⟩
   intro j l eq

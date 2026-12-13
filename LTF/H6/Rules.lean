@@ -1,4 +1,5 @@
-import LTF.H6.Generalize
+import LTF.H6.FreeTower
+import LTF.H6.FreeGen
 import LTF.H6.Time
 
 /-! Consumers for the syntactic outputs of the I4 references branch.
@@ -11,7 +12,8 @@ open Laver.Arith
 open LTF.A.Model
 open LTF.B.Internal (pairT nodeT)
 open LTF.I.Lines (Reading active suffix table valid)
-open Tower (bottom selector names)
+open Tower (selector names)
+open Free (bottom)
 open Diagonal (atom)
 
 set_option maxRecDepth 4096
@@ -45,10 +47,10 @@ def genRefs : Form 7 := .imp (.and active (I.Instruction.gen (.var 0)))
 variable {M : Type} [Ops M] [IsPA M] {n : Nat}
 
 /-- No arity or standardness restriction is imposed on the code. -/
-def TrueOf (c : M) := Choice.Valid (names (num 0)) (Choice.chart selector) c
+def TrueOf (c : M) := Free.Valid (names (num 0)) (Choice.chart selector) c
 
 theorem truthAt (ρ : Fin 6 → M) (c : M) : sat (ext c ρ) truth ↔ TrueOf c :=
-  Choice.holdsAt (ext c ρ) (LaverReflection.N 0) selector (LaverReflection.slot 6)
+  Free.holdsAt (ext c ρ) (LaverReflection.N 0) selector (LaverReflection.slot 6)
 
 private theorem read {ρ : Fin 6 → M} {t : M}
     (prior : sat (ext t ρ) (F.Internal.Code.below (valid truth)))
@@ -87,7 +89,7 @@ theorem mp (r : Reading) (ht : r.truth = truth) (refs : Proof [] mpRefs) :
   have left : TrueOf (atom 3 a c) := read prior _ _ _ _ _ _ _ major rfl rfl
   have right : TrueOf a := read prior _ _ _ _ _ _ _ minor rfl rfl
   apply (I.sat_skip ρ t c truth).mpr
-  exact (truthAt ρ c).mpr (Choice.mp right left)
+  exact (truthAt ρ c).mpr (Free.mp right left)
 
 theorem gen (r : Reading) (ht : r.truth = truth) (refs : Proof [] genRefs) :
     Proof (Time.context r) (.imp (table r.truth).gen (valid r.truth)) := by
@@ -107,7 +109,7 @@ theorem gen (r : Reading) (ht : r.truth = truth) (refs : Proof [] genRefs) :
   apply (I.sat_skip ρ t c truth).mpr
   apply (truthAt ρ c).mpr
   rw [wire]
-  exact Tower.gen x premise
+  exact Free.gen x premise
 
 /-- I4 segment laws need no information from the local context.
 Their proof works for any formula used for the in-tape constraint. -/
@@ -142,13 +144,13 @@ theorem segmentMP (inTape : Form 7) {Γ : Context 7} : Proof Γ (mpLaw inTape) :
   apply I.consequence
   intro A ops pa ρ _ _ q i j a p _
   rw [sat,readAtSpec 6,sat,readAtSpec 6,readAtSpec 6]
-  exact fun h k => Choice.mp k h
+  exact fun h k => Free.mp k h
 
 theorem segmentGen (inTape : Form 7) {Γ : Context 7} : Proof Γ (genLaw inTape) := by
   apply I.consequence
   intro A ops pa ρ _ _ i x a p _ _
   rw [sat,readAtSpec 5,readAtSpec 5]
-  exact Tower.gen x
+  exact Free.gen x
 
 #print axioms mp
 #print axioms gen

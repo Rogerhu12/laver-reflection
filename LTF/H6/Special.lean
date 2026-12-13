@@ -61,7 +61,7 @@ theorem coincidencePA :
   let ε : Fin 0 → N := fun i => ρ i.succ.succ.succ
   have eq : ε = Fin.elim0 := funext fun i => Fin.elim0 i
   have h : sat ε ltSentence := by
-    simp only [Form.lift,sat_sub,val] at ltH
+    simp only [Form.lift,sat_sub] at ltH
     exact ltH
   rw [eq] at h
   have src : Instance (ρ 2) (ρ 1) u := decode _ _ _ _ s
@@ -93,11 +93,11 @@ theorem specialPA : Proof [] (.imp ltSentence.lift.lift.lift.lift.lift.lift
   let ε : Fin 0 → N := fun i => σ i.succ.succ.succ
   have eq : ε = Fin.elim0 := funext fun i => Fin.elim0 i
   have inLt : sat ε ltSentence := by
-    simp only [Form.lift,sat_sub,val] at ltH
+    simp only [Form.lift,sat_sub] at ltH
     exact ltH
   rw [eq] at inLt
   have hit : sat σ I.datum.truth := (H.implementation_truth σ).mpr (payload ρ inLt sp)
-  simp only [Form.lift,sat_sub,val]
+  simp only [Form.lift,sat_sub]
   exact hit
 
 #print axioms coincidencePA

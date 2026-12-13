@@ -1,11 +1,13 @@
 import LTF.H6.BlockSyntax
+import LTF.H6.FreeInversion
 
 /-! Extract a block witness and preserve all previously opened names.
 The sign at each of the two nested existential binders is decoded at
 a single update that works for every challenge. -/
 namespace LTF.H6.Binders
 open LTF.A.Model
-open Choice (chart Next Positive Negative negCode)
+open Choice (chart Next)
+open Free (Positive)
 open Tower (names selector)
 open Assignment (Admissible Change)
 open Diagonal (Lookup)
@@ -29,30 +31,11 @@ variable [IsPA M] {e v d i x u p q : M}
 
 /-- A witness common to all challenges, with its actual new assignment. -/
 theorem choose (a : Pos (existsAt i p) e) :
-    ∃ x, names (num 0) x ∧ ∃ v, Next e i x v ∧ Pos p v := by
-  have no : Negative (names (num 0)) (chart selector)
-      (Diagonal.atom 4 i (negCode p)) e := Choice.negIff.mp a
-  obtain ⟨x,dx,_,v,n,c⟩ := Choice.selectorCounter no
-  refine ⟨x,dx,v,n,fun b => ?_⟩
-  obtain ⟨r,s,k,f,g⟩ := c b
-  obtain ⟨t,law⟩ := ((g _ _ k).2.2.1 p).1 rfl
-  exact ⟨r,s,t,Classical.byContradiction (fun h => f (law.mpr h)),g⟩
+    ∃ x, names (num 0) x ∧ ∃ v, Next e i x v ∧ Pos p v :=
+  Free.openEx a
 
-theorem splitConj (a : Pos (conj p q) e) : Pos p e ∧ Pos q e := by
-  have no : Negative (names (num 0)) (chart selector)
-      (Diagonal.atom 3 p (negCode q)) e := Choice.negIff.mp a
-  constructor
-  · intro b
-    obtain ⟨r,s,k,f,g⟩ := no b
-    obtain ⟨t,_,law⟩ := ((g _ _ k).2.2.1 p).2 (negCode q) rfl
-    exact ⟨r,s,t,Classical.byContradiction
-      (fun bad => f (law.mpr (fun yes => (bad yes).elim))),g⟩
-  · intro b
-    obtain ⟨r,s,k,f,g⟩ := no b
-    obtain ⟨_,t,law⟩ := ((g _ _ k).2.2.1 p).2 (negCode q) rfl
-    obtain ⟨j,flip⟩ := ((g _ _ t).2.2.1 q).1 rfl
-    exact ⟨r,s,j,Classical.byContradiction
-      (fun bad => f (law.mpr (fun _ => flip.mpr bad))),g⟩
+theorem splitConj (a : Pos (conj p q) e) : Pos p e ∧ Pos q e :=
+  Free.splitConj a
 
 theorem appendName (old : Binds e d v) (k : Change v (add d (num 3)) x u) :
     Binds (pair x e) (S d) u := by
@@ -86,7 +69,7 @@ theorem readNumber (a : Admissible (names (num 0)) v)
     rw [numeral 2,add_succ]
     exact succ_ne_zero _
   have copy := k.1.2 _ ne x hx
-  have yx := Choice.positiveEq.mp eq y x k.1.1 copy
+  have yx := Free.readEq eq k.1.1 copy
   subst y
   exact ⟨dy,w,k.1.1,Assignment.preserves a dy k.1,body⟩
 

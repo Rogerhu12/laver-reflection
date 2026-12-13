@@ -11,6 +11,7 @@ open Tower (names kept)
 open Choice (chart)
 variable {M : Type} [Ops M] [IsPA M] {p s u v e h c b : M}
 
+omit [IsPA M] in
 theorem restore (l : Descent.Filter (names h) p u)
     (r : Descent.Filter (names h) s v)
     (d : Assignment.Admissible (names h) e) {k t : M}
