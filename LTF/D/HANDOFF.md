@@ -71,7 +71,14 @@ induction. Applied to divisibility by powers of two, it gives
 residue below 2^s. `Internal.ltAction : Laver.Arith.PA Internal.actionSentence`
 uses this in the very table obtained for t to give ∀ t ∃ s M,
 tableOK(s,M) ∧ ∃ y, actionF(s,M,1,t,y). This is a one-step action. A
-sequence of steps still needs control in one common table.
+sequence of steps needs control in one common table.
+
+`Internal.ltSegment : Laver.Arith.PA Internal.segmentSentence` puts
+the level and table outside the whole requested input segment. Its
+conclusion under LT reads ∀ k ∃ s M, tableOK(s,M) ∧ ∀ i < k+1 ∃ y,
+actionF(s,M,1,i,y). `narrowCert` lowers the threshold in that very
+certificate. The output y is strictly below s and can still exceed k,
+so iteration requires an additional argument.
 
 `Internal.sixthProof : Laver.Arith.PA Internal.sixthSentence` specializes
 the bounded family of row witnesses at 5. `Internal.Window.proof` is a PA

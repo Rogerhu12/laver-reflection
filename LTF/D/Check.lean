@@ -1,5 +1,5 @@
 import LTF.D.Codec
-import LTF.D.Action
+import LTF.D.Uniform
 import LTF.D.Meaning
 
 open LTF.D
@@ -73,3 +73,10 @@ open LTF.D
 #print axioms Internal.valueProof
 #check Internal.ltAction
 #print axioms Internal.ltAction
+
+#check Internal.Supply.instantiate
+#print axioms Internal.Supply.instantiate
+#check Internal.narrowCert
+#print axioms Internal.narrowCert
+#check Internal.ltSegment
+#print axioms Internal.ltSegment
