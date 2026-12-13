@@ -91,8 +91,10 @@ private theorem sameLabel {Γ : Context 18} (σ : Nat → Fin 18) (pre post : B.
   rw [Top.interpret, sat, Top.interpret, sat]
   intro bad
   have against := bad s (LT3.typed 12 (ext s (ext s ρ)) 0)
-  rw [Top.interpret, sat, LT3.interpretAt] at against
-  exact against ok
+  rw [Top.interpret, sat] at against
+  let τ : Nat → Fin 20 := fun i =>
+    if i = 11 then 0 else (if i = 10 then (0 : Fin 19) else (σ i).succ).succ
+  exact against ((LT3.interpretAt 12 (ext s (ext s ρ)) τ post).mpr ok)
 
 theorem agreementAt {Γ : Context 18} : Proof Γ (Top.agrees a) := by
   unfold Top.agrees Top.part

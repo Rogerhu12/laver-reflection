@@ -1,5 +1,6 @@
 import LTF.LT2.Limits
 import LTF.LT3.Audit
+import Lean
 
 /-! Join T13–T19 to LT3 on H5's actual r, q, a. The only local
 construction inputs are T01–T12. The incompatibility check records
@@ -97,4 +98,18 @@ example (choose : Proof represented (hide 8 6 P))
 #print axioms obstruction
 
 end Check
+
+/- The root audit checks its import closure. Enforce the same whitelist
+here for the local proofs and their transitive dependencies. -/
+open Lean in
+run_cmd do
+  let targets := #[``LTF.LT2.t13, ``LTF.LT2.t14, ``LTF.LT2.t15, ``LTF.LT2.t16, ``LTF.LT2.t17, ``LTF.LT2.t18, ``LTF.LT2.t19,
+    ``LTF.LT2.tableProof, ``LTF.LT2.allTables, ``LTF.LT2.allWidths, ``LTF.LT2.diagnostic, ``LTF.LT2.earlier,
+    ``LTF.LT2.top, ``LTF.LT2.atHeight, ``LTF.LT2.obstruction]
+  for decl in targets do
+    for ax in (← collectAxioms decl) do
+      unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} via {decl}"
+  logInfo m!"LT2 checked the axiom dependencies of {targets.size} declarations"
+
 end LTF.LT2

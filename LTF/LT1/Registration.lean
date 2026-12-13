@@ -33,6 +33,7 @@ structure Geometry : Prop where
 
 variable {M : Type} [Ops M] [IsPA M] {n : Nat}
 
+omit [IsPA M] in
 private theorem andTests (σ : Fin n → M) (p : Form n) (ps : List (Form n)) :
     sat σ (tests (p :: ps)) ↔ sat σ p ∧ sat σ (tests ps) :=
   sat_and σ p (tests ps)

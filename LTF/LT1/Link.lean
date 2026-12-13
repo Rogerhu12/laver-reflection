@@ -1,8 +1,5 @@
-import LTF.LT1.Audit
+import LTF.LT1.Join
 import LTF.E.QualificationPA
-import LTF.LT2.Audit
-import LTF.LW.Anchor
-import LTF.LW.Cells
 
 /-! The T01–T12 projections and the exact H5 consumer.
 
@@ -40,24 +37,14 @@ theorem orderCriterion (cover : R03) :
     LW.OrderData ↔ Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
   orderCriterionAt geometry restrictionLaw cover
 
-theorem ranks (late : W02) (cover : R03) : LT2.Ranks Δ where
-  labels := t02
-  boundary := t03
-  history := t04
-  natural := t05
-  left := t06 geometry late cover
-  right := t07 geometry late cover
-  omegaBelow := t08 geometry late cover
-  order := t09 geometry late cover
-  source := t10 geometry late cover
-  target := t11 geometry late cover
-  maps := t12
+theorem ranks (late : W02) (cover : R03) : LT2.Ranks Δ :=
+  ranksAt geometry late cover
 
-theorem construction (late : W02) (cover : R03) :
-    Top.Construction a R := LT3.construction t01 (LT2.earlier (ranks late cover))
+theorem construction (late : W02) (cover : R03) : Top.Construction a R :=
+  constructionAt geometry late cover
 
-theorem top (late : W02) (cover : R03) :
-    r.Top q a := Top.top a r q (construction late cover) (window late) LT3.t29
+theorem top (late : W02) (cover : R03) : r.Top q a :=
+  assembled geometry late cover
 
 /-- Alternative with the unpadded orbit bound. It uses neither T09
 nor the assumption of an independent W02 to get the window. -/
