@@ -1,4 +1,4 @@
-import LTF.F.OneBinder
+import LTF.F.LinkedCover
 
 /-! The next name depends only on the original fields and the list
 already opened. Independence includes the minimality test. -/
