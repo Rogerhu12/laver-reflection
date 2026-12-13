@@ -247,6 +247,93 @@ theorem tail (h : Histories item test) : (schedule item test).Tail := by
 #print axioms readParameter
 #print axioms recover
 #print axioms tail
+
+open D.Internal.Supply (hide slots trial trial3 trial4 trial5 pad)
+
+theorem unpack (n k : Nat) (p : Form (n+k)) (ρ : Fin n → M)
+    (h : sat ρ (hide n k p)) :
+    ∃ η : Fin (n+k) → M, sat η p ∧
+      ∀ i, val η (D.Internal.Supply.raise n k i) = ρ i := by
+  induction k with
+  | zero => exact ⟨ρ,h,fun _ => rfl⟩
+  | succ k ih =>
+    rw [hide] at h
+    obtain ⟨η,hη,e⟩ := ih (.ex p) h
+    obtain ⟨x,hx⟩ := (sat_ex ..).mp hη
+    refine ⟨ext x η,hx,fun i => ?_⟩
+    rw [D.Internal.Supply.raise, val_lift, e]
+
+/-- The trial code and its length parameter both survive elimination
+of D's field binders. No application of standard-model soundness. -/
+theorem trialFields (s : I.Schedule) (ρ : Fin 6 → M) (h : SatCtx ρ s.atList) :
+    ∃ η : Fin 33 → M, sat η slots.checked ∧ η 31 = ρ 1 ∧ η 32 = ρ 2 := by
+  have pr : Proof s.atList I.datum.trial.lift :=
+    ((Proof.here (I.datum.finalAt s.diagram).lift _).more _).snd.fst.fst
+  have p := soundCtx pr ρ h
+  change sat ρ trial5.lift at p
+  rw [Form.lift, sat_sub, trial5, sat_sub, trial4, sat_sub, trial3, pad, sat_sub,
+    trial] at p
+  obtain ⟨η,hη,e⟩ := unpack 2 31 slots.checked _ p
+  exact ⟨η,hη,e 0,e 1⟩
+
+theorem cap (η : Fin 33 → M) (h : sat η slots.checked) :
+    ∃ rest, η 31 = pair (η 26) rest ∧ lt (η 23) (η 26) := by
+  have facts := (sat_and ..).mp h
+  have out := (sat_and ..).mp facts.1
+  have w := (sat_and ..).mp facts.2
+  have lim := ((sat_and ..).mp ((sat_and ..).mp ((sat_and ..).mp w.2).2).2).2
+  let f := slots
+  let rest := D.Internal.consT f.w.H (D.Internal.consT f.w.M
+    (D.Internal.consT f.B (D.Internal.consT f.w.P (D.Internal.consT f.X f.w.pairCode))))
+  exact ⟨val η rest,out.1,lim⟩
+
+/-- A local eligibility check uses the initial column head. The 31
+hidden fields are from the trial evaluated at r and the requested i. -/
+def Eligible : Prop :=
+  ∀ (N : Type) [Ops N] [IsPA N] (ρ : Fin 6 → N),
+    SatCtx ρ (schedule item test).atList →
+    ∀ η : Fin 33 → N, sat η slots.checked → η 31 = ρ 1 → η 32 = ρ 2 →
+    ∀ t m, ρ 5 = pair t m → ∀ j v, lt j t → Gets (ρ 0) j v → lt v (η 23)
+
+theorem bounded (ρ : Fin 6 → M) (s rest t m : M)
+    (r : ρ 1 = pair s rest) (b : ρ 5 = pair t m)
+    (g : ∀ j, lt j t → ∃ v, lt v s ∧ Gets (ρ 0) j v) :
+    sat ρ I.witnessBound := by
+  change sat ρ (Triple.Component.bound entry)
+  rw [Triple.Component.bound, sat_ex]
+  refine ⟨s,(sat_ex ..).mpr ⟨rest,(sat_ex ..).mpr ⟨t,(sat_ex ..).mpr
+    ⟨m,(sat_and ..).mpr ⟨r,(sat_and ..).mpr ⟨b,?_⟩⟩⟩⟩⟩⟩
+  rw [Triple.Component.entries, sat]
+  intro j
+  rw [sat]
+  intro hj
+  obtain ⟨v,hv,gv⟩ := g j hj
+  rw [sat_ex]
+  refine ⟨v,(sat_and ..).mpr ⟨hv,?_⟩⟩
+  exact (getAt _ (.var 6) (.var 1) (.var 0) (n := 12)).mpr gv
+
+theorem small (hist : Histories item test) (elig : Eligible item test)
+    (body : (schedule item test).Matrix) : (schedule item test).Small := by
+  apply completeCtx
+  intro N o a ρ ctx
+  obtain ⟨η,ok,hr,hi⟩ := trialFields (schedule item test) ρ ctx
+  obtain ⟨rest,e,hlt⟩ := cap η ok
+  have parsed : sat ρ I.pieces.reading := soundCtx body ρ ctx
+  rw [Payload.Pieces.reading, sat_ex] at parsed
+  obtain ⟨t,ht⟩ := parsed
+  rw [sat_ex] at ht
+  obtain ⟨m,hm⟩ := ht
+  rw [sat_and, headAt] at hm
+  have eq : ρ 5 = pair t m := hm.1
+  obtain ⟨c,_,drop,_,_,_⟩ := @hist N o a ρ ctx t m eq
+  exact bounded ρ (η 26) rest t m (hr.symm.trans e) eq
+    ((lists N).prefixBound (indexInd _) drop
+      (@elig N o a ρ ctx η ok hr hi t m eq) (fun _ hv => lt_trans hv hlt))
+
+#check trialFields
+#print axioms cap
+#print axioms small
+
 end Decode
 
 theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
@@ -263,15 +350,11 @@ theorem lower (d : I.Coordinates)
     (extend : (schedule item test).Extend)
     (hist : Decode.Histories item test)
     (matrix : (schedule item test).Matrix)
-    (eligible : Form 12)
-    (names : Proof (Triple.Component.fixed (schedule item test).atList)
-      (.all (.imp Triple.Component.requested (.ex (.and entry eligible)))))
-    (initial : Proof (Triple.Component.fixed (schedule item test).atList)
-      (.all (.all (.imp eligible Triple.Component.range)))) :
+    (elig : Decode.Eligible item test) :
     PA (.imp ltSentence I.reflection) :=
   (schedule item test).lower d (length item test) (items item test)
     (start item test) extend (readList item test)
-    (small _ eligible matrix names initial) (zero item test) (down item test)
+    (Decode.small item test hist elig matrix) (zero item test) (down item test)
     (move item test) (Decode.tail item test hist) matrix
 
 #check lower

@@ -53,7 +53,12 @@ The joint test imports A at `4d08ff7` for `Model.completeness`.
 terminator. `Decode.tail` takes `Histories`, i.e. local reads of the
 candidate suffix and the numeral histories. The two needed induction
 formulas are definable by `indexInd` and `reverseInd`.
-The Small adapter needs the matrix, local digit reads and eligibility.
+The `Decode.small` adapter opens D's 31 hidden fields in arbitrary
+PA models. Its `Eligible` premise only bounds defined prefix digits
+by field 23, the initial column head. `trialFields` preserves slots
+31 and 32, and `cap` projects the strict bound by the same level
+in field 26. Existence of the prefix digits follows from the drop
+in `Histories`.
 
 F still needs coded conditions and quotients, the task and graph
 instances with D/E, and the matrix from G's satisfaction. These must
