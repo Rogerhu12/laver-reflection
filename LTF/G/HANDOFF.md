@@ -3,7 +3,9 @@
 The entry point is `LTF.G.Arena.fromRecords` in `RawSyntax.lean`.
 `Arena.reflects` proves four raw transfer instances by relativization of
 explicit formulas in eight slots. The remaining inputs are `Arena` and
-availability of pure tests on a cut and on the adjacent higher cut. `Arena.level` derives the required row and
+availability of pure tests on each cut. `Arena.readOld` restricts a high
+test to old inputs with its parameters unchanged.
+`Arena.level` derives the required row and
 bisimulation operations. No quotient closure assumption is needed.
 `Arena` requires F's shift, cut laws and E/F's eligible record outputs with
 their two read cases. `Arena.tests` derives all three names from readability of pure predicates.

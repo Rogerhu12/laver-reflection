@@ -150,16 +150,25 @@ theorem reflects (n : Nat) : B.Reflects n := by
     rw [boxSat,boxSat] at t
     exact t
 
-def languageOf (same : ∀ n, ∀ P : B.Tag n → Prop, Pure (B.rel n) id P → B.Named n P)
-    (higher : ∀ n, B.Readable n) : B.Language :=
-  ⟨same,higher,B.reflects⟩
+/-- Restricting the input keeps the high formula and its parameters.
+There is no separate closure premise for tests with higher parameters. -/
+theorem readOld
+    (same : ∀ n, ∀ P : B.Tag n → Prop, Pure (B.rel n) id P → B.Named n P)
+    (n : Nat) : B.Readable n := by
+  intro P d
+  obtain ⟨p,hp⟩ := same (n+1) P d
+  exact ⟨⟨p,hp⟩,⟨p,fun x => hp (B.up n x)⟩⟩
+
+def languageOf (same : ∀ n, ∀ P : B.Tag n → Prop, Pure (B.rel n) id P → B.Named n P) :
+    B.Language :=
+  ⟨same,B.readOld same,B.reflects⟩
 
 /-- Entry point with no additional transfer clauses on the raw levels.
 The slot premises concern only which formulas can be used in a record. -/
 theorem fromRecords
     (same : ∀ n, ∀ P : B.Tag n → Prop, Pure (B.rel n) id P → B.Named n P)
-    (higher : ∀ n, B.Readable n) (n : Nat) :
-    let D := B.languageOf same higher
+    (n : Nat) :
+    let D := B.languageOf same
     let M := B.level D (n+1)
     ∃ t, ∃ ht : W (B.rel (n+1)) t,
       (∀ v, B.rel (n+1) v t ↔ (∃ x, B.up n x = v) ∧ W (B.rel (n+1)) v) ∧
@@ -168,7 +177,7 @@ theorem fromRecords
       (∀ u (hu : W (B.rel (n+1)) u), Sim (B.rel (n+1)) t u →
         ∀ v (hv : W (B.rel (n+1)) v), M.mem (M.cls v hv) (M.cls u hu) ↔
           ∃ x, W (B.rel n) x ∧ Sim (B.rel (n+1)) (B.up n x) v) :=
-  B.representLevel (B.languageOf same higher) n
+  B.representLevel (B.languageOf same) n
 
 #check fromRecords
 #print axioms fromRecords
