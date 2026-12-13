@@ -73,26 +73,43 @@ private def testSlots : Laver.Arith.Sub 12 28 :=
   testArgs (.var 14) (.var 13) (.var 12) (.var 11) (.var 8) (.var 7)
     (.var 4) (.var 6) (.var 3) (.var 2) (.var 1) (.var 0)
 
+private def Agree (k hole : Nat) (σ τ : Fin n → M) :=
+  ∀ i : Fin n, i.val < k → i.val ≠ hole → σ i = τ i
+
+private theorem keep {σ τ : Fin n → M} {k hole : Nat} (x : M)
+    (h : Agree k hole σ τ) : Agree (k+1) (hole+1) (ext x σ) (ext x τ) := by
+  intro i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · exact fun _ _ => rfl
+  · intro hj ne
+    exact h j (Nat.lt_of_succ_lt_succ hj) (fun e => ne (congrArg Nat.succ e))
+
+private theorem omitCell {σ τ : Fin n → M} (x y : M)
+    (h : Agree 9 9 σ τ) : Agree 10 0 (ext x σ) (ext y τ) := by
+  intro i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · exact fun _ ne => (ne rfl).elim
+  · intro hj _
+    have b : j.val < 9 := Nat.lt_of_succ_lt_succ hj
+    exact h j b (Nat.ne_of_lt b)
+
 private theorem testSame (σ τ : Fin 28 → M)
-    (e0 : σ 0 = τ 0) (e1 : σ 1 = τ 1) (e2 : σ 2 = τ 2)
-    (e3 : σ 3 = τ 3) (e6 : σ 6 = τ 6) (e4 : σ 4 = τ 4)
-    (e7 : σ 7 = τ 7) (e8 : σ 8 = τ 8) (e11 : σ 11 = τ 11)
-    (e12 : σ 12 = τ 12) (e13 : σ 13 = τ 13) (e14 : σ 14 = τ 14) :
+    (eq : Agree 15 5 σ τ) :
     (fun i => val σ (testSlots i)) = (fun i => val τ (testSlots i)) := by
   funext i
   match i with
-  | ⟨0,_⟩ => exact e0
-  | ⟨1,_⟩ => exact e1
-  | ⟨2,_⟩ => exact e2
-  | ⟨3,_⟩ => exact e3
-  | ⟨4,_⟩ => exact e6
-  | ⟨5,_⟩ => exact e4
-  | ⟨6,_⟩ => exact e7
-  | ⟨7,_⟩ => exact e8
-  | ⟨8,_⟩ => exact e11
-  | ⟨9,_⟩ => exact e12
-  | ⟨10,_⟩ => exact e13
-  | ⟨11,_⟩ => exact e14
+  | ⟨0,_⟩ => exact eq 0 (by decide) (by decide)
+  | ⟨1,_⟩ => exact eq 1 (by decide) (by decide)
+  | ⟨2,_⟩ => exact eq 2 (by decide) (by decide)
+  | ⟨3,_⟩ => exact eq 3 (by decide) (by decide)
+  | ⟨4,_⟩ => exact eq 6 (by decide) (by decide)
+  | ⟨5,_⟩ => exact eq 4 (by decide) (by decide)
+  | ⟨6,_⟩ => exact eq 7 (by decide) (by decide)
+  | ⟨7,_⟩ => exact eq 8 (by decide) (by decide)
+  | ⟨8,_⟩ => exact eq 11 (by decide) (by decide)
+  | ⟨9,_⟩ => exact eq 12 (by decide) (by decide)
+  | ⟨10,_⟩ => exact eq 13 (by decide) (by decide)
+  | ⟨11,_⟩ => exact eq 14 (by decide) (by decide)
   | ⟨j+12,hj⟩ => omega
 
 private def frame (s H t b p X u v T l w a C f : M) (e : Fin 13 → M) (x : M) : Fin 28 → M :=
@@ -103,8 +120,10 @@ private theorem unchanged (s H t b p X u v T l w a C f : M) (σ τ : Fin 13 → 
     sat (fun i => val (frame s H t b p X u v T l w a C f σ c) (testSlots i)) testForm →
     sat (fun i => val (frame s H t b p X u v T l w a C f τ d) (testSlots i)) testForm := by
   let env := frame s H t b p X u v T l w a C f
+  have start : Agree 0 0 σ τ := fun i h => (Nat.not_lt_zero i.val h).elim
+  have spine := keep T (keep v (keep u (keep X (keep p (keep b (keep t (keep H (keep s start))))))))
   have same := testSame (env σ c) (env τ d)
-    rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
+    (keep f (keep C (keep a (keep w (keep l (omitCell c d spine))))))
   exact (congrArg (fun e => sat e testForm) same).mp
 
 /-- A single visit keeps all twelve geometric inputs, including the
