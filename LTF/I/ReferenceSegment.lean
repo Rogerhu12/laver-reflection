@@ -64,9 +64,11 @@ private def SpanBelow (b : M) := ∀ d w l q, lt l b → Cert d w l q → Span d
 
 omit [IsPA M] in
 private theorem spanDef : Definable (SpanBelow (M := M)) := by
-  have dp := proved_def (M := M) fixedRules
-  unfold SpanBelow Cert recCode Span pair S
-  definable
+  refine ⟨[],fun ρ _ => ⟨.all (.all (.all (.all (.imp (.lt (.var 1) (.var 4))
+    (.imp (Horn.prov fixedRules (nodeT 0 [.var 3,.var 2,.var 1,.var 0]))
+      (.ex (.and (.eq (.var 3) (.pow (.num 2) (.var 0))) (.lt (.var 4) (.var 3))))))))),
+    fun e => ?_⟩⟩
+  simp only [sat,satProved,sat_ex,sat_and] <;> rfl
 
 private theorem spanStep {b : M} (ih : SpanBelow b) : SpanBelow (S b) := by
   intro d w l q hl h
@@ -102,7 +104,7 @@ theorem Cut.trans (h : Cut d u) (g : Cut u c) : Cut d c := by
     unfold joinTape
     rw [add_assoc,mul_assoc,mul_add]
   rcases zero_or_succ s with rfl|⟨s,rfl⟩
-  · rw [joinTape,mul_zero,add_zero] at hw ⊢
+  · simp only [joinTape,mul_zero,add_zero] at hw ⊢
     exact ⟨_,t,⟨m,rfl,hw⟩,rfl⟩
   · have l := le_trans (pow_le_pow_two (le_of_not_lt hn))
       (le_mul_of_pos_right _ (zero_lt_succ s))

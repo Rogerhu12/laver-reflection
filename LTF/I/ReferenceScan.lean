@@ -74,7 +74,8 @@ private theorem popStep {u v : M} (h : Runs (pop Raw.wf (Raw.ax embedding)) u v)
   obtain ⟨r,t,hr,ht,⟨e,hv⟩|⟨_,hv⟩⟩ := runIf h
   · obtain ⟨w,hw,⟨h₀,h₁⟩|⟨l,hl⟩⟩ := runTl hv
     · exact .inl (h₁.trans (h₀.symm.trans (runId hw)))
-    · exact .inr ⟨(e.trans (runLit ht)) ▸ hr,l,(runId hw).symm.trans hl⟩
+    · rw [e,runLit ht] at hr
+      exact .inr ⟨hr,l,(runId hw).symm.trans hl⟩
   · exact .inl (runId hv)
 
 private theorem protect {b u v : M} (bad : ¬Good b)
@@ -146,6 +147,7 @@ private theorem popEmpty : Runs (pop Raw.wf (Raw.ax embedding)) (num 0 : M) (num
   (satGraph Fin.elim0 _ (.num 0) (.num 0)).mp
     (sound ((pop Raw.wf (Raw.ax embedding)).ground (Raw.TapeAux.pop_zero _ _)) _)
 
+omit [IsPA M] in
 private theorem popCell {u v : M} (h : Good (pair u v)) :
     Runs (pop Raw.wf (Raw.ax embedding)) (pair u v) v :=
   putYes h rfl (putTl (show Runs .id (pair u v) (pair u v) from rfl))
