@@ -5,7 +5,7 @@ import LTF.H6.Extensional
 The subtype is used only to interpret the original B.Fm in a PA model. -/
 namespace LTF.H6
 open Laver.Arith LTF.A.Model
-open LTF.L1 (Top)
+open LTF.L1
 open LTF.L1.Rows (env pop atRel atUn)
 open Names (ord domain mem boundary)
 
@@ -44,7 +44,7 @@ theorem interpret (t : Term 8) (p : B.Fm) (ρ : Fin (8+j) → M)
     sat ρ (Top.interpret (adjacent t) j f p) ↔ B.Fm.Holds rel θ p := by
   induction p generalizing j θ with
   | eq x y =>
-    rw [Top.interpret,atRel,Adjacent.sim,agree,agree,B.Fm.Holds]
+    rw [Top.interpret,atRel j,Adjacent.sim,agree,agree,B.Fm.Holds]
     exact ⟨fun e => Subtype.ext e,fun e => congrArg Subtype.val e⟩
   | mem x y =>
     have d : domain (ρ (f y)) (S (val (env j ρ) t)) := by
@@ -70,10 +70,10 @@ theorem interpret (t : Term 8) (p : B.Fm) (ρ : Fin (8+j) → M)
     · intro all w
       apply (go w).mp
       apply all w.val
-      rw [atUn,pop,Adjacent.high,height]
+      rw [atUn (j+1),pop j,Adjacent.high,height]
       exact w.property
     · intro all z dz
-      rw [atUn,pop,Adjacent.high,height] at dz
+      rw [atUn (j+1),pop j,Adjacent.high,height] at dz
       exact (go ⟨z,dz⟩).mpr (all ⟨z,dz⟩)
 
 def index (j i : Nat) : Fin (8+j) := ⟨j - 1 - i,by omega⟩

@@ -101,14 +101,14 @@ theorem member (j : Nat) (ρ : Fin (8+j) → M) (x y : Fin (8+j)) (k : M)
   rw [Top.member,sat_ex]
   constructor
   · rintro ⟨z,hz⟩
-    rw [sat_and,sat_and,atRel,atRel] at hz
+    rw [sat_and,sat_and,atRel (j+1),atRel (j+1)] at hz
     have eq : z = ρ x := (Adjacent.sim stage (env j ρ) z (ρ x)).mp hz.2.2
     have r := (Adjacent.edge stage (env j ρ) z (ρ y)).mp hz.1
     have hit := (Adjacent.typed d).mp r
     rwa [eq,hy] at hit
   · intro hit
     refine ⟨ρ x,?_⟩
-    rw [sat_and,sat_and,atRel,atRel,atUn]
+    rw [sat_and,sat_and,atRel (j+1),atRel (j+1),atUn (j+1)]
     have raw := (Adjacent.typed (u := ρ x) d).mpr (by rw [hy]; exact hit)
     exact ⟨(Adjacent.edge stage (env j ρ) (ρ x) (ρ y)).mpr raw,hx,
       (Adjacent.sim stage (env j ρ) (ρ x) (ρ x)).mpr rfl⟩
@@ -135,7 +135,7 @@ theorem step (ρ : Fin 18 → M) (k : M) (hx : ρ 1 = beta k) (hy : ρ 0 = beta 
   change sat (ext z ρ) (Top.member a 11 0 1) ↔
     (¬ sat (ext z ρ) (Top.member a 11 0 2) →
       sat (ext z ρ) (rel 11 a.sim 0 2))
-  rw [atRel]
+  rw [atRel 11]
   change sat (ext z ρ) (Top.member a 11 0 1) ↔
     (¬ sat (ext z ρ) (Top.member a 11 0 2) →
       sat (ext z (ext (ρ 1) (env 10 ρ))) a.sim)

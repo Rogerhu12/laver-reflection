@@ -1,5 +1,6 @@
 import LTF.H6.History
 import LTF.H6.Semantics
+import LTF.H6.Definability
 
 /-!
 # Internal natural numbers at every height
@@ -47,24 +48,14 @@ theorem omegaRow (x : Obj h) :
   · rintro ⟨l,e⟩
     exact ⟨num 0,l,e,.inl zero_lt_one⟩
 
-/-- Definability of the membership test at the parameter s. Each
-of the three possible constructors contributes its own arithmetic
-predicate, including the constant-true branch at a boundary. -/
+/-- The parameter s can be any object of the upper domain. -/
 theorem memDef (s : Obj h) : Definable (fun k => rel (numeral h k) s) := by
   change Definable (fun k => Names.mem (ord (num 0) k) s.val)
-  rcases Names.inspect s.property with ⟨u,v,e,_⟩|⟨u,e,_⟩|⟨t,e,_⟩
-  · simp only [e,Names.comparable,Names.before]
+  unfold Definable
+  apply app₂ FiniteGraph.memDef
+  · unfold ord pair S
     definable
-  · have eq : (fun k => Names.mem (ord (num 0) k) s.val) =
-        (fun _ : M => (num 0 : M) = num 0) := by
-      funext k
-      rw [e,Names.mem_bound]
-      exact propext (iff_of_true (finite_dom k u) rfl)
-    rw [eq]
-    definable
-  · simp only [e,Names.mem_bag]
-    unfold bit ord pair S
-    definable
+  · exact dt_const _
 
 /-- Expand the actual three names used in X.natFm. -/
 theorem test (x : Obj h) :

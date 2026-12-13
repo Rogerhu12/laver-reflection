@@ -6,7 +6,7 @@ test below does not certify any graph equation. -/
 namespace LTF.H6.Batch
 open Laver.Arith LTF.A.Model
 open LTF.D.Internal.Supply (hide)
-open LTF.L1 (Top)
+open LTF.L1
 open LTF.L1.Rows (un atUn env pop)
 open Names (domain boundary ord)
 open Names.Code (domF ordT boundT)
@@ -86,14 +86,14 @@ def assignment (d : Witness σ) (i : Nat) : Obj (S (h σ)) :=
 
 theorem labels (d : Witness σ) : sat σ (Top.domain a) := by
   have atName (i : Fin 14) (p : i.val < 6) : sat σ (un 6 a.upper i) := by
-    rw [atUn]
+    rw [atUn 6]
     exact (Adjacent.high stage (env 6 σ) _).mpr (typed d i p)
   simp only [Top.domain,sat_and]
   exact ⟨atName 5 (by decide),atName 4 (by decide),atName 3 (by decide),
     atName 2 (by decide),atName 1 (by decide),atName 0 (by decide)⟩
 
 theorem raw (d : Witness σ) : sat σ (un 6 a.raw 1) := by
-  rw [atUn,d.tgt]
+  rw [atUn 6,d.tgt]
   exact Adjacent.chosen stage (env 6 σ)
 
 theorem ordered (d : Witness σ) : sat σ (Top.ordered a) := by
