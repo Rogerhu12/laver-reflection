@@ -144,7 +144,9 @@ theorem tail_linear (h : Tail s q r) (x : R) (hx : lt (num 0) x)
     · definable
     apply dp_imp
     · definable
-    exact app₂ (T.defrow q) (dt_var 0) (dt_add (dt_const q) (dt_var 0))
+    exact app₂ (R := fun i u => T.star q i = u)
+      (f := fun σ : Fin 1 → R => σ 0) (g := fun σ => add q (σ 0))
+      (T.defrow q) (dt_var 0) (dt_add (dt_const q) (dt_var 0))
   have b : P (num 0) := fun h₀ => (lt_irrefl _ h₀).elim
   have step (n : R) (ih : P n) : P (S n) := by
     intro _ hn
@@ -184,7 +186,11 @@ theorem projected_def (q a : R) :
   have d : Definable₂ (fun x z => ∃ y, T.star a x = y ∧ T.star q y = z) := by
     unfold Definable₂
     apply dp_ex
-    exact dp_and (app₂ v (dt_var 1) (dt_var 0)) (app₂ u (dt_var 0) (dt_var 2))
+    exact dp_and
+      (app₂ (R := fun i u => T.star a i = u)
+        (f := fun σ : Fin 3 → R => σ 1) (g := fun σ => σ 0) v (dt_var 1) (dt_var 0))
+      (app₂ (R := fun i u => T.star q i = u)
+        (f := fun σ : Fin 3 → R => σ 0) (g := fun σ => σ 2) u (dt_var 0) (dt_var 2))
   have eq : (fun x z => ∃ y, T.star a x = y ∧ T.star q y = z) =
       (fun x z => T.projectedRow q a x = z) := by
     funext x z
