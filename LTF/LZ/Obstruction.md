@@ -80,7 +80,9 @@ of the external formulas is used in either scheme.
 
 [Pointwise](Pointwise.lean) proves in PA that truth of the checked
 conclusion is equivalent to the conjunction of three exclusions, all
-under the original frame. [Criterion](Criterion.lean) proves
+under the original frame. Its `atConsumer` lifts this equivalence to the
+original seven slots and the exact formula requested by `Remaining.zf`.
+[Criterion](Criterion.lean) proves
 `exactCriterion` and [Audit](Audit.lean) checks the consumer. The requested `r.ZF` is
 equivalent to PA excluding the three actual source/conclusion pairs
 in `ZFStep.frame r`. The frame retains the accepted proof, trial,

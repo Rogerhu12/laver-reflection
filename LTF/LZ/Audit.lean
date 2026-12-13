@@ -27,6 +27,9 @@ example : r.truth = Endpoint.Signs.truth := rfl
 #check (exactCriterion : Proof r.context (.imp (table r.truth).zf (valid r.truth)) ↔
   absent .ext ∧ absent .power ∧ absent .infinity)
 #check (pointwise : Proof (frame r) (.iff (skip r.truth) clearAt))
+#check (atConsumer : Proof r.context
+  (.iff (.imp (table r.truth).zf (valid r.truth)) permittedLine))
+#print axioms atConsumer
 #print axioms pointwise
 #check (scan r : Proof (directLane :: prior r) checked)
 #check (horn r : Proof (fixedLane :: prior r) checked)
