@@ -2,7 +2,8 @@ import LTF.F.Saturation
 import LTF.F.Strong
 import LTF.F.Omega
 import LTF.F.Endpoint
-import LTF.F.Payload
+import LTF.F.Components
+import LTF.F.Extension
 
 namespace LTF.F.Check
 open Bounded
@@ -64,6 +65,9 @@ example : ∃ j, 5 ≤ j ∧ ∃ r, run j r ∧ Hit body 1 [4,7] r := by
     (fun x => ⟨x+1, fun _ hk _ hr => Nat.le_trans hk hr⟩) body 1 [4,7] ?_ 5
   exact ⟨3,2, Nat.lt_succ_self 2, rfl⟩
 
+#check Internal.Triple.reduce
+#print axioms Internal.Triple.Component.trialLevel
+#print axioms Internal.Triple.reduce
 #check Omega.Bottom.returnBlock
 #check Endpoint.reflect
 #check Schedule.elementary

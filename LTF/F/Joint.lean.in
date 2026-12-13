@@ -1,0 +1,49 @@
+import LTF.F.Components
+import LTF.F.Endpoint
+import LTF.I.Trial
+import LTF.I.Payload
+import LTF.I.Translate
+import LTF.I.Checker
+import LTF.I.Upper
+
+/-! Joint type test, to run after overlaying the sibling packages. -/
+
+namespace LTF.F.Joint
+open Laver.Arith
+open LTF.F.Internal
+set_option maxRecDepth 4096
+set_option maxHeartbeats 1600000
+
+def backend : A.Outer.Backend where
+  translate := I.translation I.Translate.ordinary
+  prfTE := I.Checker.prfTE
+
+def data := I.triple backend D.Internal.Supply.trial5 I.witnessBound
+def entry : Form 12 := I.Trial.read (.var 6) (.var 1) (.var 0)
+
+theorem slots : data.rfn = A.Outer.RFN backend := rfl
+theorem payload : data.payload = I.pieces.body := rfl
+theorem level : Proof [] (.imp data.trial Triple.Component.header) :=
+  I.Trial.hasLevel
+theorem code : Payload.widen I.pieces.header = Triple.Component.blockEq := rfl
+theorem bound : data.bound = Triple.Component.bound entry := rfl
+
+/-- In particular, no extra numerical argument is fed to the matrix. -/
+theorem supply : PA (.imp D.Internal.Supply.dataSentence data.supply) :=
+  D.Internal.Supply.packTriple
+
+theorem lower (X : Triple.Diagram) (C : Trace.Chain 7) (eligible : Form 12)
+    (h : data.Remaining X I.pieces C entry eligible)
+    (d : PA D.Internal.Supply.dataSentence) :
+    PA (.imp ltSentence (A.Outer.RFN backend)) :=
+  data.uniform X (data.reduce X I.pieces C entry eligible h) (supply.mp d)
+
+#check lower
+#print axioms slots
+#print axioms payload
+#print axioms code
+#print axioms bound
+#print axioms level
+#print axioms supply
+#print axioms lower
+end LTF.F.Joint
