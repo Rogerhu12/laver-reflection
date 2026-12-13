@@ -42,5 +42,7 @@ jobs:
           if grep -E 'sorryAx|Lean\.ofReduce(Bool|Nat)' "$RUNNER_TEMP/lt-audit.log"; then
             exit 1
           fi
-      - name: Replay compiled modules
-        run: lake env leanchecker --fresh LT LTF
+      - name: Replay all compiled modules and recheck the shared entry point from scratch
+        run: |
+          lake env leanchecker --verbose LT LTF
+          lake env leanchecker --fresh LTF

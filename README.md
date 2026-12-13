@@ -43,7 +43,8 @@ The initial project uses Lean's standard library only.
 ```sh
 lake build
 lake env lean Audit.lean
-lake env leanchecker --fresh LT LTF
+lake env leanchecker --verbose LT LTF
+lake env leanchecker --fresh LTF
 ```
 
 [Audit.lean](Audit.lean) prints selected types and axiom dependencies.
