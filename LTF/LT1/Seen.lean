@@ -49,7 +49,8 @@ private theorem columnOf (ρ : Fin n → R) (h b x : Term n) (hb : lt (num 0) (v
   intro i hi
   rw [sat_adj]
     <;> try simpa only [val_lift] using hb
-  simpa only [val_lift,val,sat] using g.rise i hi
+  simp only [val_lift,val,sat]
+  exact g.rise i hi
 
 private theorem sat_hit (ρ : Fin n → R) (b t w u v i : Term n)
     (hb : lt (num 0) (val ρ b)) :
@@ -184,7 +185,8 @@ private theorem holdsWalk (ρ : Fin n → R) (b h t c v y : Term n)
     refine ⟨dig d Y (num 0),?_⟩
     rw [sat_and,sat_read]
     refine ⟨?_,?_⟩
-    · simpa only [radix,Laver.Arith.next,val_lift,val,eb,eh,ey] using digit hd Y (num 0)
+    · simp only [radix,Laver.Arith.next,val_lift,val,eb,eh,ey]
+      exact digit hd Y (num 0)
     · unfold path at st
       refine step_to _ _ _ _ _ _ hs st ?_ ?_ ?_ ?_ ?_ <;>
         simp only [val_lift,val,eb,eh,et,ec] <;> rfl
@@ -224,7 +226,7 @@ theorem seenTest (ρ : Fin n → R) (b h t d l p k v r x u y : Term n)
     change lt i (num 2) at hi
     rw [show (num 2 : R) = S (num 1) from numeral 1] at hi
     simp only [sat_ex,sat_and,sat_read,val_lift,val]
-    refine ⟨_,digit hs _ _,?_⟩
+    refine ⟨dig (val ρ b) (val ρ x) i,digit hs _ _,?_⟩
     rw [z.head i (lt_succ.mp hi)]
     exact digit hs _ _
 

@@ -34,7 +34,7 @@ theorem t01 : Proof R (hide 8 6 P) := by
   simp only [hide,sat_ex]
   let k := pair (num 0) (ρ 0)
   refine ⟨k,LT3.bottom,w,LT3.bottom,w,LT3.bottom,?_⟩
-  rw [P,LT3.unary]
+  rw [P,LT3.unary 6]
   exact hw
 
 theorem t02 : Proof Δ (Top.domain a) := by
@@ -48,8 +48,8 @@ theorem t03 : Proof Δ (Rows.un 6 a.raw 1) := by
   apply I.consequence
   intro M _ _ σ ctx
   have row : sat σ P := ctx _ (.head _)
-  rw [P,LT3.unary,witness,sat_and,sat_and] at row
-  rw [LT3.unary]
+  rw [P,LT3.unary 6,witness,sat_and,sat_and] at row
+  rw [LT3.unary 6]
   exact row.2.1
 
 /-- The antecedent testing an inductive set already fails at the

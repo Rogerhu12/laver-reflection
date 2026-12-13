@@ -1,5 +1,5 @@
-import LTF.LT1.Conflict
-import LTF.LT3.Audit
+import LTF.LT1.Reach
+import LTF.LT2.Audit
 import LTF.LW.Anchor
 import LTF.LW.Cells
 
@@ -31,8 +31,7 @@ theorem selectedConflict (late : W02) (cover : R03) :
 theorem window (late : W02) : Proof r.selected Endpoint.available :=
   Clock.permitted LW.baseTime late LW.cells
 
-theorem earlier (late : W02) (cover : R03) (tables : Top.TableProof a Δ) :
-    LT3.Earlier Δ where
+theorem ranks (late : W02) (cover : R03) : LT2.Ranks Δ where
   labels := t02
   boundary := t03
   history := t04
@@ -44,24 +43,30 @@ theorem earlier (late : W02) (cover : R03) (tables : Top.TableProof a Δ) :
   source := t10 late cover
   target := t11 late cover
   maps := t12
-  truth := tables
 
-theorem construction (late : W02) (cover : R03) (tables : Top.TableProof a Δ) :
-    Top.Construction a R := LT3.construction t01 (earlier late cover tables)
 
-theorem top (late : W02) (cover : R03) (tables : Top.TableProof a Δ) :
-    r.Top q a := Top.top a r q (construction late cover tables) (window late) LT3.t29
+theorem construction (late : W02) (cover : R03) :
+    Top.Construction a R := LT3.construction t01 (LT2.earlier (ranks late cover))
+
+theorem top (late : W02) (cover : R03) :
+    r.Top q a := Top.top a r q (construction late cover) (window late) LT3.t29
+
+/-- Alternative with the unpadded orbit bound. It uses neither T09
+nor the assumption of an independent W02 to get the window. -/
+theorem topOfReach (bound : Proof r.selected reach) (cover : R03)
+    : r.Top q a :=
+  top (budgetFromReach restrictionLaw cover bound) cover
 
 /-- Check the field where H5 consumes it, with the same trial and
 query throughout. No value of Remaining enters the proof. -/
-theorem atHeight (late : W02) (cover : R03) (tables : Top.TableProof a Δ)
+theorem atHeight (late : W02) (cover : R03)
     (trim : a.Trim (r.qualified q)) (inc : a.Inclusion (r.qualified q))
     (inv : a.Invariant (r.qualified q)) :
     Proof r.selected (r.level.inst Reading.height) :=
   r.topOfRecord q a (E.Coded.make r) (E.Coded.time _) (domainOfTrial (selected_trial r))
     (E.Coded.decision _) (forwardOfTrial (selected_trial r)) (reverseOfTrial (selected_trial r))
     (Endpoint.unitRow (domainOfTrial (selected_trial r)) (window late))
-    trim Endpoint.upward inc inv (top late cover tables)
+    trim Endpoint.upward inc inv (top late cover)
 
 section
 variable (late : Proof r.selected (Clock.fit start)) (cover : Proof (r.qualified q) (Rows.cover a))
@@ -77,16 +82,25 @@ example : Proof Δ (Top.ordered a) := t09 late cover
 example : Proof Δ (Top.sourceRank a) := t10 late cover
 example : Proof Δ (Top.targetRank a) := t11 late cover
 example : Proof Δ (Top.functionGraph a) := t12
-example (tables : Top.TableProof a Δ) :
+example :
     Proof (a.represented :: r.qualified q) (r.level.inst Reading.height) :=
-  top late cover tables
+  top late cover
 end
 
 #check (Endpoint.Remaining.top : Endpoint.Remaining → r.Top q a)
 #check necessary
 #check orderIff
+#check coverIffEmpty
+#check noReach
+#check topOfReach
+#print axioms coverIffEmpty
+#print axioms noReach
+#print axioms budgetFromReach
+#print axioms topOfReach
 #check noCover
 #check selectedConflict
+#check ranks
+#print axioms ranks
 #check construction
 #check top
 #check atHeight

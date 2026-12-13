@@ -59,23 +59,34 @@ theorem noComparison : Proof ([] : Context 8) (.all (.all (.neg a.sim))) := by
 theorem noOrder : Proof ([] : Context 14) (.neg (L1.Top.ordered a)) := by
   apply I.consequence
   intro N _ _ σ _ h
-  rw [L1.Top.ordered,L1.Top.member,sat_ex] at h
-  obtain ⟨z,hz⟩ := h
-  rw [sat_and,sat_and,binary 7] at hz
-  exact sound noComparison (root 7 (ext z σ)) (σ 4) z hz.2.2
+  obtain ⟨z,hit⟩ := orderedHasComparison a σ h
+  exact sound noComparison (root 6 σ) (σ 4) z hit
 
 /-- T01 and T09 on the same six labels entail the negation of
 representation at Q for the fixed H5 formulas. -/
 theorem noRepresentation (h : OrderData) :
     Proof (r.qualified q) (.neg a.represented) := by
-  obtain ⟨p,choose,order⟩ := h
   apply I.consequence
   intro N _ _ σ ctx rep
-  have e := soundCtx (L1.Top.mapHidden 6 choose order) σ (ctx.cons rep)
-  simp only [hide,sat_ex] at e
-  obtain ⟨k,l,b,v,w,f,t⟩ := e
-  exact sound noOrder (ext f (ext w (ext v (ext b (ext l (ext k σ)))))) t
+  obtain ⟨x,y,e⟩ := hiddenHasComparison a σ (soundCtx (hiddenOrder h) σ (ctx.cons rep))
+  exact sound noComparison σ y x e
 
+/-- Even without trim or invariance, the raw copy row suffices at
+this particular interpretation. All its points are high and there
+are no comparison pairs to check. -/
+theorem fromUnit (u : a.Unit (r.qualified q)) : Proof (r.qualified q) a.represented := by
+  apply I.consequence
+  intro N _ _ σ ctx
+  have row := soundCtx u σ ctx
+  change sat σ (.ex (.all (.iff (L1.Rows.rel 2 a.edge 0 1)
+    (.ex (L1.Rows.rel 3 a.copy 0 1))))) at row
+  simp only [sat,sat_iff,sat_ex,binary 2,binary 3,peel 2,peel 1,peel 0] at row
+  obtain ⟨w,hw⟩ := row
+  apply representedOf (allHighOf (emptyOff (notRecord σ)) (fun _ _ => universalMember))
+    (fun x y => sound noComparison σ y x)
+  exact ⟨w,fun y => (hw y).trans (imageAt σ y)⟩
+
+#print axioms fromUnit
 #print axioms noComparison
 #print axioms noOrder
 #print axioms noRepresentation

@@ -88,6 +88,7 @@ private theorem doubleAt (k : Nat) (σ : Fin (8+k) → M) (i j l : Fin (8+k)) :
 
 end Unpack
 
+omit [IsPA M] in
 /-- A witnessed bisimulation must contain the ordered pair it reads.
 The two intermediate rows cannot be the empty bottom numeral. -/
 theorem noSimOf (empty : ∀ x, ¬ Elt ρ x (zeroLabel M))
@@ -111,14 +112,19 @@ theorem noSim (no : ¬sat ρ available) (x y : M) :
     ¬ sat (ext x (ext y ρ)) a.sim :=
   noSimOf (emptyZero no) (fun _ _ => containsZero no) x y
 
-theorem allHigh (no : ¬sat ρ available) (x : M) : sat (ext x ρ) a.upper := by
+omit [IsPA M] in
+theorem allHighOf (empty : ∀ x, ¬ Elt ρ x (zeroLabel M))
+    (contains : ∀ u z, Elt ρ u z → Elt ρ (zeroLabel M) z) (x : M) : sat (ext x ρ) a.upper := by
   change sat (ext x ρ) (.neg (.ex (.and (L1.Rows.rel 2 a.edge 1 0)
     (.all (.imp (L1.Rows.rel 3 a.edge 0 1)
       (.ex (.and (L1.Rows.rel 4 a.edge 0 2) (L1.Rows.rel 4 a.edge 0 1))))))))
   simp only [sat,sat_and,sat_ex,binary 2,binary 3,binary 4,peel 3,peel 2,peel 1,peel 0]
   rintro ⟨s,hx,fall⟩
-  have z : Elt ρ (zeroLabel M) s := containsZero no (x := x) hx
+  have z : Elt ρ (zeroLabel M) s := contains x s hx
   obtain ⟨v,_,e⟩ := fall _ z
-  exact emptyZero no v e
+  exact empty v e
+
+theorem allHigh (no : ¬sat ρ available) (x : M) : sat (ext x ρ) a.upper :=
+  allHighOf (emptyZero no) (fun _ _ => containsZero no) x
 
 end LTF.LW

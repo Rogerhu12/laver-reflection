@@ -35,7 +35,7 @@ theorem zeroDigit (ρ : Fin 14 → M) (h : M) (last : Gets h (ρ 6) (ρ 5)) :
   obtain ⟨x,hx⟩ := readable last (num 0) (zero_le _)
   rw [Top.first,sat_ex]
   refine ⟨x,?_⟩
-  rw [sat_and,sat_read,sat_and,LT3.interpretAt]
+  rw [sat_and,sat_read,sat_and,LT3.interpretAt 8]
   exact ⟨hx,LT3.typed 8 _ 0,rfl⟩
 
 theorem adjacentDigits (ρ : Fin 14 → M) (h : M) (last : Gets h (ρ 6) (ρ 5)) :
@@ -49,7 +49,7 @@ theorem adjacentDigits (ρ : Fin 14 → M) (h : M) (last : Gets h (ρ 6) (ρ 5))
   rw [sat_ex]
   refine ⟨y,?_⟩
   let σ := ext y (ext x (ext j (ext h ρ)))
-  simp only [sat_and,sat_read,LT3.interpretAt]
+  simp only [sat_and,sat_read,LT3.interpretAt 10]
   exact ⟨hx,hy,LT3.typed 10 σ 1,LT3.typed 10 σ 0,rfl⟩
 
 theorem nameAt (ρ : Fin 14 → M) : sat ρ (Top.name a) := by
