@@ -1,3 +1,6 @@
+import LTF.F.Group
+import LTF.F.Packet
+import LTF.F.Stages
 import LTF.F.Marks
 import LTF.F.Spine
 import LTF.F.Saturation
@@ -68,6 +71,12 @@ example : ∃ j, 5 ≤ j ∧ ∃ r, run j r ∧ Hit body 1 [4,7] r := by
     (fun x => ⟨x+1, fun _ hk _ hr => Nat.le_trans hk hr⟩) body 1 [4,7] ?_ 5
   exact ⟨3,2, Nat.lt_succ_self 2, rfl⟩
 
+#check Internal.Group.test
+#print axioms Internal.Group.masks
+#check Internal.Packet.close
+#print axioms Internal.Packet.close
+#check Internal.Stages.every
+#print axioms Internal.Stages.merge
 #check Marks.transfer
 #print axioms Marks.transfer
 #check Spine.suffix

@@ -1,4 +1,8 @@
 import LTF.B.Target
+import LTF.C.NoCycles
+import LTF.C.Atom
+import LTF.C.RankStep
+import LTF.C.ChainTail
 import LTF.C.Cut
 import LTF.C.Squares
 import LTF.C.Reduction
@@ -458,6 +462,28 @@ theorem inputPrf :
 
 end LTF.C.Hilbert.OpenB
 
+namespace LTF.C.Hilbert.OpenB
+open Formula
+
+def tailPremise := conj sequenceDomain (conj sequenceMap iteration)
+def tailFormula := imp tailPremise ChainTail.result
+
+/- Extract the actual final two steps. This consumes the mapsTo clause
+with exactly the slots used in the embedding axiom. -/
+set_option maxRecDepth 4096 in
+def tailProof : Tree tailFormula := by
+  have h : Seq [tailPremise] tailPremise := Seq.top
+  have a : Seq [tailPremise] ChainTail.single := Alpha.convert h.second.first.first.second (by decide)
+  have b : Seq [tailPremise] ChainTail.ranged := Alpha.convert h.second.first.second (by decide)
+  have c : Seq [tailPremise] ChainTail.iteration := (Seq.mp.liftTree (Alpha.sound 64 iteration ChainTail.iteration (by decide))).mp h.second.second
+  have d : Seq [tailPremise] ChainTail.laws := Seq.pair h.first (Seq.pair a (Seq.pair b c))
+  exact ((Seq.mp.liftTree ChainTail.triples).mp d).intro.proof
+
+theorem tailPrf :
+    LTF.B.Prf .zf (code tailProof) (toB tailFormula).code = true := checked tailProof
+
+end LTF.C.Hilbert.OpenB
+
 /-! The direct test uses the actual input and output formulas without
 passing through C's alternate external interpretation. -/
 namespace LTF.C.Hilbert.Direct
@@ -538,6 +564,76 @@ theorem squareProof :
     B.Prf .zf (code Squares.fromAlgebra)
       (toB (imp Reduction.data Squares.formula)).code = true :=
   checked Squares.fromAlgebra
+
+end LTF.C.Hilbert.Direct
+
+namespace LTF.C.Hilbert.Direct
+open LTF Formula
+open LTF.C.Statement
+
+def segmentGoal := backwards LocalProduct.input
+def segmentInput := OpenB.universal (imp ChainTail.result segmentGoal)
+
+private theorem closedSegment : OpenB.Bounded 0 [segmentInput] := by
+  intro v _ p hp
+  obtain rfl := List.mem_singleton.mp hp
+  apply OpenB.block_fresh
+  intro hv
+  apply OpenB.wrap_fresh (OpenB.bound10 v hv)
+  have a : ChainTail.result.occurs v = false := by
+    simp only [ChainTail.result,ChainTail.witnesses,ChainTail.both,ChainTail.segment,
+      ChainTail.value,ChainTail.image,ChainTail.atIndex,EntryCanon.query,Restriction.unordered,
+      succAt,iff,ex,conj,occurs, bne]
+    <;> grind (splits := 32)
+  rw [occurs,a,show segmentGoal.occurs v = false from LocalProduct.goal_free v (by omega)]
+  rfl
+
+/-- Supply the last two links from B's own sequence clauses before
+discharging the nine witnesses. -/
+def useTail : Tree (imp segmentInput (specializes (fromB B.embedding.body) segmentGoal)) := by
+  let Γ := OpenB.context ++ [segmentInput]
+  have a : Seq Γ OpenB.iteration := Seq.top.weak.weak.weak
+  have b : Seq Γ OpenB.sequenceMap := Seq.top.weak.weak.weak.weak
+  have c : Seq Γ OpenB.sequenceDomain := Seq.top.weak.weak.weak.weak.weak
+  have t := (Seq.mp.liftTree OpenB.tailProof).mp (Seq.pair c (Seq.pair b a))
+  have u : Seq [segmentInput] (wrap OpenB.context (imp ChainTail.result segmentGoal)) :=
+    OpenB.openBlock _ 10 Seq.top
+  have g := (OpenB.unroll OpenB.context u).mp t
+  exact (OpenB.discharge LocalProduct.goal_free closedSegment g).intro.proof
+
+def enriched := Stage.bind (conj Reduction.data (conj Squares.formula NoCycles.two)) 58
+def readout := outputStep enriched (fromB B.sigmaHat.body)
+
+def enrich : Tree (imp Reduction.output enriched) := by
+  have h : Seq [Reduction.data] Reduction.data := Seq.top
+  have proof := Seq.pair h (Seq.pair ((Seq.mp.liftTree Squares.fromAlgebra).mp h)
+    ((Seq.mp.liftTree NoCycles.noTwo).mp h))
+  exact Stage.liftBind proof.intro.proof 58
+
+def newJoin : Tree (imp segmentInput (imp readout exactTarget)) := by
+  let Γ := [readout,segmentInput]
+  have m : Seq Γ segmentInput := Seq.top.weak
+  have t : Seq Γ readout := Seq.top
+  have d : Seq Γ arithmetic := by
+    apply Seq.gen 0 _ (by simp [Fresh,Γ,readout,outputStep,occurs,
+      closedSegment 0 (Nat.zero_le _) segmentInput (List.mem_singleton_self _)])
+    apply Seq.intro
+    apply Seq.intro
+    exact (t.spec.weak.mp Seq.top).weak.mp ((Seq.mp.liftTree enrich).mp Seq.top)
+  have u := (Seq.mp.liftTree useTail).mp m
+  have f := Reduction.combine (fresh B.embedding) (fresh B.sigmaHat)
+  exact (((Seq.mp.liftTree f).mp u).mp d).intro.intro.proof
+
+theorem newJoinPrf :
+    B.Prf .zf (code newJoin)
+      (B.Fm.imp (toB segmentInput) (.imp (toB readout)
+        (B.X.upper B.embedding B.sigmaHat))).code = true := by
+  rw [literal]
+  exact checked newJoin
+
+def withTail (s : Checked segmentInput) (a : Checked readout) : B.UpperInput := by
+  let p := step (step (compile newJoin) s) a
+  exact ⟨p.val, by rw [literal]; exact p.property⟩
 
 end LTF.C.Hilbert.Direct
 

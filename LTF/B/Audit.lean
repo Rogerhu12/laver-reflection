@@ -51,6 +51,8 @@ example (c : UpperInput) :
 #check agree_ground
 #check row_ground
 #check scheme_ground
+#check relabel_iff
+#check relabel_ground
 #check Raw.A.computes
 #check generated_binary
 #check dGraph_spec
@@ -73,6 +75,8 @@ example (c : UpperInput) :
 #print axioms agree_ground
 #print axioms row_ground
 #print axioms scheme_ground
+#print axioms relabel_iff
+#print axioms relabel_ground
 #print axioms generated_binary
 #print axioms dGraph_spec
 #print axioms dGraph_total

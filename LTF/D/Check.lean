@@ -1,5 +1,6 @@
 import LTF.D.Codec
 import LTF.D.Stability
+import LTF.D.Successor
 import LTF.D.Meaning
 
 open LTF.D
@@ -86,3 +87,13 @@ open LTF.D
 #check Internal.valuationStable
 #check Internal.stabilityProof
 #print axioms Internal.stabilityProof
+
+#check Internal.divisionUnique
+#print axioms Internal.divisionUnique
+#check Internal.functionalRead
+#print axioms Internal.uniquenessProof
+#check Internal.Step.recursion
+#print axioms Internal.Step.proof
+#check Internal.Step.nextDerivation
+#check Internal.Step.nextProof
+#print axioms Internal.Step.nextProof

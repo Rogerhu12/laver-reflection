@@ -1,3 +1,7 @@
+import LTF.C.ChainTail
+import LTF.C.NoCycles
+import LTF.C.Atom
+import LTF.C.RankStep
 import LTF.C.Cut
 import LTF.C.Squares
 import LTF.C.Reduction
@@ -86,4 +90,18 @@ open World
 #print axioms Hilbert.Squares.fromAlgebra
 #check Hilbert.Cut.escape
 #print axioms Hilbert.Cut.escape
+#check Hilbert.Alpha.sound
+#print axioms Hilbert.Alpha.sound
+#check Hilbert.EntryCanon.canonical
+#print axioms Hilbert.EntryCanon.canonical
+#check Hilbert.ChainTail.triples
+#print axioms Hilbert.ChainTail.triples
+#check Hilbert.Atom.square
+#print axioms Hilbert.Atom.square
+#check Hilbert.RankStep.rankStep
+#print axioms Hilbert.RankStep.rankStep
+#check Hilbert.NoCycles.noLoop
+#print axioms Hilbert.NoCycles.noLoop
+#check Hilbert.NoCycles.noTwo
+#print axioms Hilbert.NoCycles.noTwo
 end LTF.C
