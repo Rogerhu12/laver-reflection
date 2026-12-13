@@ -1,3 +1,5 @@
+import LTF.C.Stage
+import LTF.C.RankRule
 import LTF.C.Height
 import LTF.C.Right
 import LTF.C.Reflection
@@ -50,4 +52,14 @@ open World
 #print axioms Hilbert.Reflection.transfer
 #print axioms Hilbert.Induction.guardedProof
 #print axioms Hilbert.Right.rightSurvives
+#check Hilbert.RankRule.uniqueness
+#check Hilbert.Diagonal.firstDiagonal
+#check Hilbert.Orbit.deriveNatural
+#check Hilbert.Stage.forget
+#check Hilbert.Stage.combine
+#print axioms Hilbert.RankRule.uniqueness
+#print axioms Hilbert.Diagonal.firstDiagonal
+#print axioms Hilbert.Orbit.deriveNatural
+#print axioms Hilbert.Stage.forget
+#print axioms Hilbert.Stage.combine
 end LTF.C

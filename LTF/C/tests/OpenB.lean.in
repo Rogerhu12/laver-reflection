@@ -1,0 +1,229 @@
+
+/-!
+# Opening the concrete unary embedding formula
+
+The initial slot 0 is the length parameter. The nine new names are those
+actually bound in the unary formula. Keeping the numbers fixed lets the
+Hilbert proof use the existential elimination rule without any renaming
+of the large elementarity matrix.
+-/
+namespace LTF.C.Hilbert.OpenB
+open LTF
+open Formula
+open LTF.C.Statement
+
+def read {m : Nat} (p : B.ArithGraph.Scoped m) : Formula := fromB p.body
+
+-- 1 and 2 are the domain and target heights. 3 and 4 name their levels.
+-- 5 names the embedding. 6 is m+1. 7 is the sequence.
+-- 8 and 9 are its first index and initial critical point.
+def natArg := read (B.ArithGraph.natural (0 : Fin 1))
+def low := read (B.EmbeddingFormula.limit (1 : Fin 3))
+def high := read (B.EmbeddingFormula.limit (2 : Fin 3))
+def aboveω := read (B.EmbeddingFormula.aboveOmega (1 : Fin 3))
+def increasing := read (B.ArithGraph.mem (1 : Fin 3) 2)
+def domainStage := read (B.EmbeddingFormula.rankStage (1 : Fin 6) 3)
+def targetStage := read (B.EmbeddingFormula.rankStage (2 : Fin 6) 4)
+def elementary := read (B.EmbeddingFormula.elementary (5 : Fin 6) 3 4)
+def sequenceDomain := read (B.ArithGraph.successor (0 : Fin 8) 6)
+def sequenceMap := read (B.EmbeddingFormula.mapsTo (7 : Fin 8) 6 1)
+def zeroIndex := read (B.ArithGraph.numeral 0 (8 : Fin 10))
+def start := read (B.ArithGraph.entry (7 : Fin 10) 8 9)
+def critical := read (B.EmbeddingFormula.firstMoved (5 : Fin 10) 1 9)
+def iteration := read (B.ArithGraph.univ
+  (B.ArithGraph.arr (B.ArithGraph.mem (8 : Fin 9) 0)
+    (B.EmbeddingFormula.iterateAt 7 5 8)))
+
+def initial := conj zeroIndex (conj start critical)
+def chain := conj sequenceDomain (conj sequenceMap (conj (ex 8 (ex 9 initial)) iteration))
+def structureData := conj domainStage (conj targetStage (conj elementary (ex 6 (ex 7 chain))))
+def heights := conj low (conj high (conj aboveω (conj increasing
+  (ex 3 (ex 4 (ex 5 structureData))))))
+def opened := conj natArg (ex 1 (ex 2 heights))
+
+theorem toB_read {m} (a : B.ArithGraph.Scoped m) : toB (read a) = a.body := roundtrip _
+theorem toB_conj (p q) : toB (conj p q) = B.Fm.neg (.imp (toB p) (.neg (toB q))) := rfl
+theorem toB_ex (i p) : toB (ex i p) = B.Fm.neg (.all i (.neg (toB p))) := rfl
+theorem back (p : Formula) : fromB (toB p) = p := by
+  induction p <;> simp_all [toB,fromB]
+
+/-- Definitional identity of the actual formulas, including all tags and
+all guards in the subformulas. -/
+theorem exact_matrix : fromB B.embedding.body = opened := by
+  have k : toB opened = B.embedding.body := by
+    simp only [opened,heights,structureData,chain,initial,natArg,low,high,aboveω,
+      increasing,domainStage,targetStage,elementary,sequenceDomain,sequenceMap,
+      zeroIndex,start,critical,iteration,toB_ex,toB_conj,toB_read]
+    rfl
+  rw [← k, back]
+
+def prefix1 := [natArg]
+def prefix3 := increasing :: aboveω :: high :: low :: prefix1
+def prefix6 := elementary :: targetStage :: domainStage :: prefix3
+def prefix8 := iteration :: sequenceMap :: sequenceDomain :: prefix6
+def context := critical :: start :: zeroIndex :: prefix8
+
+variable {p q r : Formula} {Γ Δ : List Formula} {i j : Nat}
+
+/-- Reassemble two hypotheses as a conjunction, in either order. -/
+def join (d : Seq (q::p::Γ) r) : Seq (conj p q::Γ) r :=
+  (d.intro.intro.weak.mp Seq.top.first).mp Seq.top.second
+
+def joinLeft (d : Seq (p::q::Γ) r) : Seq (conj p q::Γ) r :=
+  (d.intro.intro.weak.mp Seq.top.second).mp Seq.top.first
+
+/-- Discharge one named witness. The freshness conditions concern
+exactly the other hypotheses and the final conclusion. -/
+def hide (i : Nat) (d : Seq (p::Γ) q) (fr : Fresh i Γ) (fv : q.occurs i = false) :
+    Seq (ex i p::Γ) q :=
+  Seq.obtainEx Seq.top (d.intro.weak.weak.mp Seq.top)
+    (fr.cons (by simp [ex,occurs])) fv
+
+def Bounded (m : Nat) (Γ : List Formula) := ∀ v, m ≤ v → Fresh v Γ
+
+theorem Bounded.extend {m : Nat} (d : Bounded m Γ) (a : B.ArithGraph.Scoped m) :
+    Bounded m (read a::Γ) := by
+  intro v hv
+  apply (d v hv).cons
+  rw [read, ← occurs_toB, roundtrip]
+  exact a.bounded v hv
+
+theorem Bounded.raise {m n : Nat} (d : Bounded m Γ) (mn : m ≤ n) : Bounded n Γ :=
+  fun v hv => d v (Nat.le_trans mn hv)
+
+theorem bound1 : Bounded 1 prefix1 := by
+  have nil : Bounded 1 [] := fun _ _ _ h => (List.not_mem_nil h).elim
+  exact nil.extend (B.ArithGraph.natural (0 : Fin 1))
+
+theorem bound3 : Bounded 3 prefix3 :=
+  ((((bound1.raise (n := 3) (by decide)).extend (B.EmbeddingFormula.limit 1)).extend
+    (B.EmbeddingFormula.limit 2)).extend (B.EmbeddingFormula.aboveOmega 1)).extend
+      (B.ArithGraph.mem 1 2)
+
+theorem bound6 : Bounded 6 prefix6 :=
+  (((bound3.raise (n := 6) (by decide)).extend (B.EmbeddingFormula.rankStage 1 3)).extend
+    (B.EmbeddingFormula.rankStage 2 4)).extend (B.EmbeddingFormula.elementary 5 3 4)
+
+theorem bound8 : Bounded 8 prefix8 :=
+  (((bound6.raise (n := 8) (by decide)).extend (B.ArithGraph.successor 0 6)).extend
+    (B.EmbeddingFormula.mapsTo 7 6 1)).extend (B.ArithGraph.univ
+      (B.ArithGraph.arr (B.ArithGraph.mem 8 0) (B.EmbeddingFormula.iterateAt 7 5 8)))
+
+theorem bound10 : Bounded 10 context :=
+  (((bound8.raise (n := 10) (by decide)).extend (B.ArithGraph.numeral 0 8)).extend
+    (B.ArithGraph.entry 7 8 9)).extend (B.EmbeddingFormula.firstMoved 5 1 9)
+
+theorem freshPair (h : Fresh i Γ) (k : Fresh i Δ) : Fresh i (Γ ++ Δ) := by
+  intro p hp
+  exact (List.mem_append.mp hp).elim (h p) (k p)
+
+def UnaryGoal (q : Formula) := ∀ i, i ≠ 0 → q.occurs i = false
+
+/-- Eliminate all nine named witnesses, allowing a closed background.
+The iteration binder 8 is local to its own clause. -/
+def discharge (g : UnaryGoal q) (closed : Bounded 0 Γ)
+    (d : Seq (context ++ Γ) q) : Seq Γ (specializes (fromB B.embedding.body) q) := by
+  have fr {m : Nat} {L : List Formula} (b : Bounded m L) (k : Nat) (h : m ≤ k) :
+      Fresh k (L ++ Γ) := freshPair (b k h) (closed k (Nat.zero_le k))
+  have z : Seq (initial :: (prefix8 ++ Γ)) q := join (join d)
+  have u := hide 9 z (fr bound8 9 (by decide)) (g 9 (by decide))
+  have v := hide 8 u (fr bound8 8 (by decide)) (g 8 (by decide))
+  have c : Seq (chain :: (prefix6 ++ Γ)) q := join (join (joinLeft v))
+  have f := hide 7 c (fr bound6 7 (by decide)) (g 7 (by decide))
+  have D := hide 6 f (fr bound6 6 (by decide)) (g 6 (by decide))
+  have a : Seq (structureData :: (prefix3 ++ Γ)) q := join (join (join D))
+  have e := hide 5 a (fr bound3 5 (by decide)) (g 5 (by decide))
+  have W := hide 4 e (fr bound3 4 (by decide)) (g 4 (by decide))
+  have V := hide 3 W (fr bound3 3 (by decide)) (g 3 (by decide))
+  have b : Seq (heights :: (prefix1 ++ Γ)) q := join (join (join (join V)))
+  have μ := hide 2 b (fr bound1 2 (by decide)) (g 2 (by decide))
+  have l := hide 1 μ (fr bound1 1 (by decide)) (g 1 (by decide))
+  have h : Seq (opened::Γ) q := join l
+  rw [exact_matrix]
+  exact Seq.gen 0 h.intro (closed 0 (Nat.le_refl 0))
+
+def specialize (g : UnaryGoal q) (d : Seq context q) :
+    Tree (specializes (fromB B.embedding.body) q) := by
+  have h : Bounded 0 [] := fun _ _ _ x => (List.not_mem_nil x).elim
+  exact (discharge g h (by simpa using d)).proof
+
+def inputTree (d : Seq context Statement.embedding) :
+    Tree (inputStep B.embedding) := specialize embedding_free d
+
+
+/-- Bind all slots below n. This gives a fixed formula independent of
+the sizes of the terms defining the parameterized goal. -/
+def block (p : Formula) : Nat → Formula
+  | 0 => p
+  | n+1 => all n (block p n)
+
+def universal (q : Formula) := block (wrap context q) 10
+
+theorem wrap_fresh (f : Fresh i Γ) (qf : q.occurs i = false) :
+    (wrap Γ q).occurs i = false := by
+  induction Γ generalizing q with
+  | nil => exact qf
+  | cons p t ih =>
+    apply ih (fun r hr => f r (List.mem_cons_of_mem p hr))
+    simp only [occurs, qf, f p List.mem_cons_self, Bool.or_self]
+
+theorem block_fresh (p : Formula) (n v : Nat) (h : n ≤ v → p.occurs v = false) :
+    (block p n).occurs v = false := by
+  induction n with
+  | zero => exact h (Nat.zero_le _)
+  | succ n ih =>
+    by_cases e : v = n
+    · simp only [block,occurs,e, bne_self_eq_false, Bool.false_and]
+    · rw [block,occurs,ih (fun k => h (by omega)), Bool.and_false]
+
+theorem universalBound (g : UnaryGoal q) : Bounded 0 [universal q] := by
+  intro v _ p h
+  obtain rfl := List.mem_singleton.mp h
+  exact block_fresh _ _ _ fun hv => wrap_fresh (bound10 v hv) (g v (by omega))
+
+def openBlock (p : Formula) (n : Nat) (h : Seq Γ (block p n)) : Seq Γ p := by
+  induction n with
+  | zero => exact h
+  | succ n ih => exact ih h.spec
+
+def unroll {Γ : List Formula} {q : Formula} (Δ : List Formula) (h : Seq Γ (wrap Δ q)) :
+    Seq (Δ ++ Γ) q :=
+  match Δ with
+  | [] => h
+  | p :: t =>
+    let r : Seq (t ++ Γ) (imp p q) := unroll (q := imp p q) t h
+    r.weak.mp Seq.top
+
+/-- All assumptions of the open sequent occur in the antecedent, and the
+conclusion uses the exact unary formula supplied by the generator. -/
+def bridge (g : UnaryGoal q) :
+    Tree (imp (universal q) (specializes (fromB B.embedding.body) q)) := by
+  have s : Seq [universal q] (wrap context q) := openBlock _ 10 Seq.top
+  exact (discharge g (universalBound g) (unroll context s)).intro.proof
+
+theorem bridgePrf (g : UnaryGoal q) :
+    B.Prf .zf (code (bridge g))
+      (B.Fm.imp (toB (universal q)) (.all 0 (.imp B.embedding.body (toB q)))).code = true := by
+  have t := checked (bridge g)
+  change B.Prf .zf (code (bridge g))
+    (B.Fm.imp (toB (universal q)) (.all 0 (.imp (toB (fromB B.embedding.body)) (toB q)))).code = true at t
+  rw [roundtrip] at t
+  exact t
+
+theorem inputPrf :
+    B.Prf .zf (code (bridge embedding_free))
+      (B.Fm.imp (toB (universal Statement.embedding))
+        (.all 0 (.imp B.embedding.body (toB Statement.embedding)))).code = true :=
+  bridgePrf embedding_free
+
+#check exact_matrix
+#check inputTree
+#check bridge
+#check bridgePrf
+#check inputPrf
+#print axioms exact_matrix
+#print axioms bridge
+#print axioms bridgePrf
+#print axioms inputPrf
+
+end LTF.C.Hilbert.OpenB

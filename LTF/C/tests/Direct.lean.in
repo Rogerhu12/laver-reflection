@@ -1,0 +1,65 @@
+
+/-! The direct test uses the actual input and output formulas without
+passing through C's alternate external interpretation. -/
+namespace LTF.C.Hilbert.Direct
+open LTF Formula
+open LTF.C.Statement
+
+def geometry := OpenB.universal (backwards Stage.input)
+def arithmetic := outputStep Stage.output (fromB B.sigmaHat.body)
+
+def exactTarget := contract (fromB B.embedding.body) (fromB B.sigmaHat.body)
+
+theorem literal : B.X.upper B.embedding B.sigmaHat = toB exactTarget :=
+  wrapping _ _ _ _ (roundtrip _).symm (roundtrip _).symm
+
+theorem fresh (f : B.Unary) : (fromB f.body).occurs 1 = false := by
+  rw [← occurs_toB, roundtrip]
+  exact f.closed 1 (by decide)
+
+/-- Cut in the two graph proofs using the same witnesses for all the
+occurrences of multiplication, powers, critical points and heights. -/
+def join : Tree (imp geometry (imp arithmetic exactTarget)) := by
+  have h : Seq [geometry] geometry := Seq.top
+  have a := (Seq.mp.liftTree (OpenB.bridge Stage.goal_free)).mp h
+  have b := Stage.combine (fresh B.embedding) (fresh B.sigmaHat)
+  exact ((Seq.mp.liftTree b).mp a).intro.proof
+
+theorem joinPrf :
+    B.Prf .zf (code join)
+      (B.Fm.imp (toB geometry) (.imp (toB arithmetic)
+        (B.X.upper B.embedding B.sigmaHat))).code = true := by
+  rw [literal]
+  exact checked join
+
+def assemble (d : Checked geometry) (r : Checked arithmetic) : B.UpperInput := by
+  let out := step (step (compile join) d) r
+  refine ⟨out.val,?_⟩
+  rw [literal]
+  exact out.property
+
+theorem graphReduction :
+    B.Prf .zf (code Stage.forget) (toB (imp Stage.input Stage.output)).code = true :=
+  checked Stage.forget
+
+theorem leastReturn :
+    B.Prf .zf (code Orbit.deriveNatural)
+      (toB (imp Orbit.laws Orbit.naturalReturn)).code = true :=
+  checked Orbit.deriveNatural
+
+theorem rankUnique :
+    B.Prf .zf (code RankRule.uniqueness) RankRule.sentence.number = true := by
+  rw [← code_toB]
+  exact checked RankRule.uniqueness
+
+#check joinPrf
+#check graphReduction
+#check leastReturn
+#check rankUnique
+#check assemble
+#print axioms joinPrf
+#print axioms graphReduction
+#print axioms leastReturn
+#print axioms rankUnique
+#print axioms assemble
+end LTF.C.Hilbert.Direct

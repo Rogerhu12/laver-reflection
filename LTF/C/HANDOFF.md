@@ -25,15 +25,33 @@ Results with implications retain their object-language antecedents.
   `Right.rightSurvives` applies it to two graphs. At every internal
   index with both entries the indicated critical point is least and
   the right power differs from the unit, given the displayed graph laws.
+* `RankRule.uniqueness` proves uniqueness of hierarchy values by a first
+  discrepancy. `Diagonal.transfer` uses local image tests for individual
+  segments to transport the first diagonal. `Orbit.deriveNatural` proves
+  least positive return. Its graph starts with the generator at index 0.
+* `Stage.forget : Tree (imp Stage.input Stage.output)` combines all-column
+  descent, least return and right-power survival. The existential witnesses
+  for the tables and height relations are shared. `Statement.reverseTwo`
+  implements the shift by two without renaming either large formula.
 
-The test's `assemble` takes three checked tapes for `inputStep B.embedding`,
-`outputBridge B.sigmaHat`, and `Statement.pointwise`. It verifies the two
-logical conversions and returns the exact B type. All three are open.
-The first must relate internal tagged Tarski tables to synchronized
-relations. The second compares the two graph interpretations of arithmetic.
-The third needs the internal hierarchy and graphs, interpolation and
-segment coherence, critical transfer, and the algebraic return and
-period calculation. The external theorem does not discharge any tape.
+## Exact downstream test
+
+`OpenB.exact_matrix` unfolds B's embedding at its actual nine bound
+names. `Direct.joinPrf` checks a pure ZF proof of
+`geometry → arithmetic → B.X.upper B.embedding B.sigmaHat`.
+`Direct.assemble : Checked geometry → Checked arithmetic → B.UpperInput`
+applies two MPs. Both argument tapes remain open. This direct route
+bypasses the separate three-premise conversion via `Statement.pointwise`.
+
+1. `Direct.geometry` is the universal closure of the nine-witness
+   sequent with goal `Statement.backwards Stage.input`. Construct the
+   hierarchy restrictions and internal satisfaction tables. Establish
+   reflected interpolation and common segment tests. Construct the
+   multiplication and power graphs and prove the displayed local laws.
+2. `Direct.arithmetic` is `outputStep Stage.output (fromB B.sigmaHat.body)`.
+   Prove the return length is a power of two, identify the classical table
+   on the left orbit, lift right powers, derive the least period bound and
+   realize the encoded certificate using B's arithmetic graphs.
 
 ## External interpretation
 
@@ -49,7 +67,11 @@ for Lean predicates and functions. Formula trees and indices are external.
 Lean 4.34.1. Local `lake build`, `lake env lean Audit.lean` and
 `lake env lean LTF/C/Audit.lean` passed. The integration test is outside
 the default glob until B is available. With both packages built run
-`lake env lean --stdin < LTF/C/tests/AgainstB.lean.in`.
-It passed against the concrete B dependency closure at 35f431d,
+
+```sh
+cat LTF/C/tests/{AgainstB,OpenB,Direct}.lean.in | lake env lean --stdin
+```
+
+The joint test passed against the B dependency closure at 35f431d,
 unchanged at 0d2ee9e. Audited axioms are contained in
 `propext`, `Classical.choice`, `Quot.sound`.
