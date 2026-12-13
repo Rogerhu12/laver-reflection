@@ -12,16 +12,24 @@ open LTF.G.UnitPA.Coded (number_below sat_read)
 
 variable {M : Type} [Ops M] [IsPA M]
 
+private theorem cellAt {n : Nat} (σ : Fin n → M) (y p : Term n) :
+    sat σ (G.UnitPA.Coded.cellBelow y p) ↔
+    ∃ a b, val σ y = pair a b ∧
+      (a ≠ num 0 → ∃ t, Gets a (num 6) t ∧ lt t (val σ p)) := by
+  simp only [G.UnitPA.Coded.cellBelow,sat_ex,sat_and,sat,sat_read,val_lift]
+  <;> rfl
+
 private theorem under (ρ : Fin 8 → M) (x y : M)
     (h : sat (ext x (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 8) 10)) :
     sat (ext nilName (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 9) 10) ∧
     sat (ext nilName (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 8) 10) := by
   simp only [LTF.Endpoint.Signs.below,LaverReflection.someF,LaverReflection.both,
-    LTF.Endpoint.Signs.get,sat_ex,sat_and,sat_read,orbitAt] at h ⊢
+    LTF.Endpoint.Signs.get,sat_ex,sat_and,sat_read,orbitAt,cellAt] at h ⊢
   obtain ⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,cell⟩ := h
-  exact ⟨⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,number_below _ _ _ (num 0) rfl⟩,
+  exact ⟨⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,⟨num 0,num 0,rfl,fun ne => (ne rfl).elim⟩⟩,
     ⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,cell⟩⟩
 
+omit [IsPA M] in
 private theorem interiorAt (ρ : Fin 8 → M) (x y : M) :
     sat (ext x (ext y ρ)) interior ↔
     sat (ext x (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 9) 10) ∧
@@ -47,6 +55,7 @@ theorem interiorEmpty (ρ : Fin 8 → M) (x : M) :
 def Row (s : Form 10) (ρ : Fin 8 → M) (x y z : M) :=
   ∀ u, sat (ext u (ext z ρ)) s ↔ (u ≠ x → u = y)
 
+omit [IsPA M] in
 private theorem doubleAt (s : Form 10) (ρ : Fin 8 → M) (v w r d a b : M)
     (i j k : Fin 14) :
     let σ := ext b (ext a (ext d (ext r (ext v (ext w ρ)))))
