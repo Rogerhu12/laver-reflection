@@ -39,11 +39,12 @@ theorem t13 : Proof (theta Δ) (hide 15 3 trace) := by
 
 /-- All labels are in the upper domain. This stronger form is
 independent of the trace, including when the width is nonstandard. -/
-theorem typed {Γ : Context 18} : Proof Γ (Top.typedTables a) := by
-  apply I.consequence
-  intro M _ _ ρ _
-  simp only [Top.typedTables, sat_and]
-  exact ⟨LT3.typed 10 ρ 2, LT3.typed 10 ρ 1, LT3.typed 10 ρ 0⟩
+theorem upperAt (k : Nat) (i : Fin (8+k)) {Γ : Context (8+k)} :
+    Proof Γ (Rows.un k a.upper i) :=
+  I.consequence fun _ _ _ ρ _ => LT3.typed k ρ i
+
+theorem typed {Γ : Context 18} : Proof Γ (Top.typedTables a) :=
+  .pair (upperAt 10 2) (.pair (upperAt 10 1) (upperAt 10 0))
 
 theorem t14 : Proof (xi Δ) (Top.typedTables a) := typed
 
