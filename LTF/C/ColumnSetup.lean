@@ -1,3 +1,4 @@
+import LTF.C.LocalProduct
 import LTF.C.Columns
 import LTF.C.HeightCover
 
