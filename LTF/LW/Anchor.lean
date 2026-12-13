@@ -10,7 +10,7 @@ open Laver.Arith
 open LTF.A.Model
 open LTF.Endpoint (r candidate test)
 open LTF.F.Joint.Decode (diagramBits profile countAt groups shrink pop)
-open LTF.F.Internal (Valuation)
+open LTF.F.Internal
 
 variable {M : Type} [Ops M] [IsPA M]
 
