@@ -16,7 +16,7 @@ set_option maxRecDepth 4096
 
 variable {M : Type} [Ops M]
 
-private theorem twoAt (k : Nat) (σ : Fin (8+k) → M) (s : Form 10)
+theorem twoAt (k : Nat) (σ : Fin (8+k) → M) (s : Form 10)
     (x y : Fin (8+k)) :
     sat σ (Raw.two k s x y) ↔
       sat (ext (σ x) (ext (σ y) (fun i : Fin 8 => σ (param k i)))) s := by
@@ -86,7 +86,7 @@ theorem noSim (ρ : Fin 8 → M) (y : M) :
     ((sat_iff ..).mp (first (num 0))).mpr (fun _ => rfl)
   exact noOut _ a ((twoAt 7 _ _ 0 2).mp here)
 
-private theorem oneCode : (num 1 : M) = pair (num 0) (num 0) :=
+theorem oneCode : (num 1 : M) = pair (num 0) (num 0) :=
   numCons 0 0
 
 private theorem noRecord (ρ : Fin 8 → M) :
@@ -120,7 +120,7 @@ private theorem noEdgeOne (ρ : Fin 8 → M) (x : M) :
   exact nonzero p t (pair_inj (e.symm.trans oneCode)).1
 
 omit [IsPA M] in
-private theorem ambientEdge (σ : Fin 10 → M) :
+theorem ambientEdge (σ : Fin 10 → M) :
     sat σ (Signs.binary Signs.ambient edge (slot 9) (slot 8) 10) ↔
       sat (ext (σ 0) (ext (σ 1) (fun i : Fin 8 => val σ (slot (7 - i.val) 10)))) edge := by
   rw [Signs.binary,sat_sub]
@@ -131,7 +131,7 @@ private theorem ambientEdge (σ : Fin 10 → M) :
   · rfl
   refine Fin.cases ?_ (fun _ => ?_) j <;> rfl
 
-private theorem noInOne (ρ : Fin 8 → M) (x : M) :
+theorem noInOne (ρ : Fin 8 → M) (x : M) :
     ¬ sat (ext x (ext (num 1) ρ)) Signs.interior := by
   intro h
   simp only [Signs.interior,LaverReflection.both,sat_and] at h
@@ -140,5 +140,19 @@ private theorem noInOne (ρ : Fin 8 → M) (x : M) :
 theorem oneWell (ρ : Fin 8 → M) :
     sat (ext (num 1) ρ) (Raw.well Signs.interior) :=
   noInWell _ _ noInOne ρ
+
+/-- A PA sequent for all eight ambient parameters at the same bottom
+relation. In particular the comparison fails on a domain element. -/
+theorem isolatedPA : Proof []
+    (.and ((Raw.well Signs.interior).inst (.num 0))
+      (.and ((Raw.well Signs.interior).inst (.num 1))
+        (.all (.neg ((Raw.sim Signs.interior).inst (.num 0)))))) := by
+  apply I.consequence
+  intro N _ _ ρ _
+  rw [sat_and,sat_inst,sat_and,sat_inst]
+  refine ⟨zeroWell ρ,oneWell ρ,?_⟩
+  intro y
+  rw [sat,sat_inst]
+  exact noSim ρ y
 
 end LTF.LZ.Bottom
