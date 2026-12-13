@@ -1,3 +1,4 @@
+import LTF.C.Endpoint
 import LTF.C.ChainTail
 import LTF.C.NoCycles
 import LTF.C.Atom
@@ -104,4 +105,11 @@ open World
 #print axioms Hilbert.NoCycles.noLoop
 #check Hilbert.NoCycles.noTwo
 #print axioms Hilbert.NoCycles.noTwo
+#check Hilbert.RankBridge.rule
+#check Hilbert.RankBridge.level
+#check Hilbert.SuccTrans.transfer
+#check Hilbert.Endpoint.derive
+#print axioms Hilbert.Endpoint.derive
+#print axioms Hilbert.Endpoint.low
+#print axioms Hilbert.Endpoint.high
 end LTF.C

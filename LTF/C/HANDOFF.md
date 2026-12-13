@@ -62,6 +62,12 @@ Results with implications retain their object-language antecedents.
 * `NoCycles.noTwo` uses separation to exclude a two-cycle on nonunits
   with possibly different right factors. `noLoop` identifies the vertices.
 
+* `RankBridge.rule` changes the two nested hierarchy queries to the
+  graph test used in the first-discrepancy proof. `RankBridge.level`
+  gives transitivity at any queried index in a transitive domain.
+  `SuccTrans.transfer` places the top index inside that domain.
+  `Endpoint.low` and `Endpoint.high` specialize to the two heights.
+
 ## Exact downstream test
 
 `OpenB.exact_matrix` unfolds B's embedding at its actual nine bound
@@ -100,7 +106,7 @@ for Lean predicates and functions. Formula trees and indices are external.
 
 ## Checks
 
-Lean 4.34.1. Local `lake build`, `lake env lean Audit.lean` and
+Lean 4.34.1. Earlier local `lake build`, `lake env lean Audit.lean` and
 `lake env lean LTF/C/Audit.lean` passed. The integration test is outside
 the default glob until B is available. With both packages built run
 
@@ -110,3 +116,15 @@ cat LTF/C/tests/{AgainstB,OpenB,Direct}.lean.in | lake env lean --stdin
 
 The joint test passed against B at 9141f25. Audited axioms are contained in
 `propext`, `Classical.choice`, `Quot.sound`.
+
+The two latest component proofs in `RankBridge` and `SuccTrans` passed
+individual Lean checks. Their final assembly in `Endpoint`, the new
+audit lines and the following test are pending a complete build.
+The test uses the two actual rank stage subformulas and ignores the
+unused function clause. The command is for a joint checkout with B.
+
+```sh
+{ echo 'import LTF.C.Endpoint'
+  cat LTF/C/tests/{AgainstB,OpenB,Rank}.lean.in
+} | lake env lean --stdin
+```
