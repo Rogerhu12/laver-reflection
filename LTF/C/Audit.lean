@@ -1,3 +1,4 @@
+import LTF.C.LocalProduct
 import LTF.C.Stage
 import LTF.C.RankRule
 import LTF.C.Height
@@ -62,4 +63,14 @@ open World
 #print axioms Hilbert.Orbit.deriveNatural
 #print axioms Hilbert.Stage.forget
 #print axioms Hilbert.Stage.combine
+#check Hilbert.Lift.commute
+#check Hilbert.PairExt.compare
+#check Hilbert.Distribution.derive
+#check Hilbert.LocalProduct.reduce
+#check Hilbert.LocalProduct.combine
+#print axioms Hilbert.Lift.commute
+#print axioms Hilbert.PairExt.compare
+#print axioms Hilbert.Distribution.derive
+#print axioms Hilbert.LocalProduct.reduce
+#print axioms Hilbert.LocalProduct.combine
 end LTF.C

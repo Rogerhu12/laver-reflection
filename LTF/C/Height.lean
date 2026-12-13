@@ -228,7 +228,7 @@ private def simultaneous : Seq [cut.defining, data, presentations] target := by
       (Seq.pair both.first.weak both.second.first.weak)
   exact useTrace e.second turn.weak h
 
-private def unpack (vs : List Nat) (h : Seq (p::Γ) q)
+def unpack (vs : List Nat) (h : Seq (p::Γ) q)
     (ok : vs.all (fun n => (q::Γ).all (fun t => !t.occurs n)) = true) :
     Seq (block vs p::Γ) q := by
   match vs with

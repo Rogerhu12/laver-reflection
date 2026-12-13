@@ -1,3 +1,4 @@
+import LTF.C.LocalProduct
 import LTF.C.RankRule
 import LTF.C.Stage
 import LTF.C.Height

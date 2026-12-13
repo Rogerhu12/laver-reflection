@@ -29,7 +29,13 @@ Results with implications retain their object-language antecedents.
   discrepancy. `Diagonal.transfer` uses local image tests for individual
   segments to transport the first diagonal. `Orbit.deriveNatural` proves
   least positive return. Its graph starts with the generator at index 0.
-* `Stage.forget : Tree (imp Stage.input Stage.output)` combines all-column
+* `PairExt.compare` derives equality of clean graphs by uniqueness of
+  Kuratowski pairs and extensionality. `Lift.commute` derives the image
+  graph equation from pair and membership preservation and functionality.
+  `Distribution.derive` proves left distributivity from total functional
+  multiplication and the specified readings on each pair.
+* `LocalProduct.reduce : Tree (imp LocalProduct.input Stage.output)`
+  combines this result with all-column
   descent, least return and right-power survival. The existential witnesses
   for the tables and height relations are shared. `Statement.reverseTwo`
   implements the shift by two without renaming either large formula.
@@ -44,9 +50,10 @@ applies two MPs. Both argument tapes remain open. This direct route
 bypasses the separate three-premise conversion via `Statement.pointwise`.
 
 1. `Direct.geometry` is the universal closure of the nine-witness
-   sequent with goal `Statement.backwards Stage.input`. Construct the
+   sequent with goal `Statement.backwards LocalProduct.input`. Construct the
    hierarchy restrictions and internal satisfaction tables. Establish
-   reflected interpolation and common segment tests. Construct the
+   reflected interpolation and common segment tests, including the
+   hypotheses of `Distribution.readings`. Construct the
    multiplication and power graphs and prove the displayed local laws.
 2. `Direct.arithmetic` is `outputStep Stage.output (fromB B.sigmaHat.body)`.
    Prove the return length is a power of two, identify the classical table

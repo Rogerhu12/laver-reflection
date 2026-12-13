@@ -5,7 +5,7 @@ namespace LTF.C.Hilbert.Direct
 open LTF Formula
 open LTF.C.Statement
 
-def geometry := OpenB.universal (backwards Stage.input)
+def geometry := OpenB.universal (backwards LocalProduct.input)
 def arithmetic := outputStep Stage.output (fromB B.sigmaHat.body)
 
 def exactTarget := contract (fromB B.embedding.body) (fromB B.sigmaHat.body)
@@ -21,8 +21,8 @@ theorem fresh (f : B.Unary) : (fromB f.body).occurs 1 = false := by
 occurrences of multiplication, powers, critical points and heights. -/
 def join : Tree (imp geometry (imp arithmetic exactTarget)) := by
   have h : Seq [geometry] geometry := Seq.top
-  have a := (Seq.mp.liftTree (OpenB.bridge Stage.goal_free)).mp h
-  have b := Stage.combine (fresh B.embedding) (fresh B.sigmaHat)
+  have a := (Seq.mp.liftTree (OpenB.bridge LocalProduct.goal_free)).mp h
+  have b := LocalProduct.combine (fresh B.embedding) (fresh B.sigmaHat)
   exact ((Seq.mp.liftTree b).mp a).intro.proof
 
 theorem joinPrf :
@@ -39,8 +39,8 @@ def assemble (d : Checked geometry) (r : Checked arithmetic) : B.UpperInput := b
   exact out.property
 
 theorem graphReduction :
-    B.Prf .zf (code Stage.forget) (toB (imp Stage.input Stage.output)).code = true :=
-  checked Stage.forget
+    B.Prf .zf (code LocalProduct.reduce) (toB (imp LocalProduct.input Stage.output)).code = true :=
+  checked LocalProduct.reduce
 
 theorem leastReturn :
     B.Prf .zf (code Orbit.deriveNatural)
@@ -52,6 +52,13 @@ theorem rankUnique :
   rw [← code_toB]
   exact checked RankRule.uniqueness
 
+theorem distribPrf :
+    B.Prf .zf (code Distribution.derive)
+      (toB (imp Stage.total (imp Distribution.readings Stage.ld))).code = true :=
+  checked Distribution.derive
+
+#check distribPrf
+#print axioms distribPrf
 #check joinPrf
 #check graphReduction
 #check leastReturn
