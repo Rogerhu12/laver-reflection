@@ -27,9 +27,9 @@ the derived facts must give `Statement.backwards LocalProduct.input`.
 In `readout`, `Direct.enriched` must give `fromB B.sigmaHat.body`
 at a natural index. Remaining work in the object theory includes
 
-1. Obtain the coordinate and code witnesses of `Motion.localTests` from
-   the concrete elementary clause. Prove the corresponding tests for
-   restrictions, segments and existential interpolation.
+1. Extend the atomic transfer to restrictions, hierarchy segments and
+   existential interpolation. Show that the cutoffs and target bounds
+   for the chosen right factors satisfy the truncation hypotheses.
 2. Construct the restricted embeddings and the set of traces. Prove
    `Height.interpolation` for each column and `Distribution.readings`
    for each query, with one common multiplication graph.
@@ -56,6 +56,20 @@ The antecedents of implications are part of the object-language formulas.
   repeated-coordinate case. `Coordinate.read` evaluates a membership test
   at the named coordinates. `Coordinate.move` identifies the transported
   values by functionality on the respective domains.
+* `SlotPair.construct` builds the ordinal two, indices and tagged
+  membership atom. `Tuple.construct` supplies the source assignment.
+  `AtomicClause.derive` projects the two Tarski rules from the actual
+  embedding clause. `MemberTest.membersPrf` checks the implication
+  `OpenB.elementary → CriticalMove.members` in B's pure ZF verifier.
+  No local truth or assignment hypothesis remains in this implication.
+* `OrdinalIndex.derive` puts the indices below the height into the
+  corresponding top level. `Nested.derivePrf` supplies a single hierarchy
+  with nested stages at the three strict terminal witnesses.
+* `LevelSubset.derive` and `BoundedGraph.derive` place a graph in a
+  rank level via a smaller pair-closed set. `TruncatedMap.derive` uses
+  separation on an unrestricted graph, proves the cut is in the level,
+  gives the domain, uniqueness and range, and preserves every lookup
+  on the cutoff. Its bounds concern the values on the cutoff only.
 * `OpenB.tailPrf` obtains the last two steps and three domain bounds.
   `NatTrans.derive`, `Predecessor.derive` and `Growth.derive` work at
   internal indices. `Motion.growPrf` uses local membership-atom tests
@@ -97,3 +111,7 @@ them. It replaces the separate rank, growth, final rows and pair tests.
 `Direct.lastRows` checks B's PA deductions on the same two pending tapes.
 The older three test fragments are for separate builds without the
 joint module. Do not import both copies.
+
+The branch build at 80a0bec passed all 370 jobs. The branch workflow
+skips full replay. The five additional modules Tuple, MemberTest,
+Nested, Truncated and TruncatedMap passed individual Lean checks.
