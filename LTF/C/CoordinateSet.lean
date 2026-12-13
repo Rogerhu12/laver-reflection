@@ -77,13 +77,15 @@ private def entry (w x y : Nat) := conj (op w x y) (link x y)
 private def keep (w : Nat) := ex 37 (ex 38 (entry w 37 38))
 private def definition := all 0 (iff (mem 0 segments) (conj (mem 0 D) (keep 0)))
 
-private def separate : Tree (ex segments definition) := by
+private def raw := (ex (keep 0).subset (keep 0).defining).change (keep 0).domain D
+private def collect : Tree raw := by
   let p := keep 0
   let s := all p.domain (ex p.subset p.defining)
   have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  let u := ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 D) (keep 0))))
-  have z : Seq [] u := h.inst D (by decide +kernel)
-  exact Tree.mp (Alpha.sound 4 u (ex segments definition) (by decide +kernel)) z.proof
+  exact (h.inst D (by decide +kernel)).proof
+
+private def separateGraph : Tree (ex segments definition) :=
+  Tree.mp (Alpha.sound 4 raw (ex segments definition) (by decide +kernel)) collect
 
 private def inject : Tree (imp (op 16 37 38) (imp (op 16 124 125)
     (conj (eq 37 124) (eq 38 125)))) := by
@@ -157,7 +159,7 @@ def build : Tree (imp rankData (imp below (ex segments (coords 115)))) := by
   have h : Seq Γ rankData := Seq.top.weak
   have d := ((Seq.mp.liftTree read).mp h).mp Seq.top
   have r : Seq Γ (ex segments (coords 115)) := by
-    apply Seq.obtainEx (Seq.mp.liftTree separate) _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx (Seq.mp.liftTree separateGraph) _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness segments (d.weak.mp Seq.top)
   exact r.intro.intro.proof
 
