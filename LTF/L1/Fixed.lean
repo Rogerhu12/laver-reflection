@@ -62,8 +62,39 @@ private theorem readsAt (s : Form 10) (k : Nat) (σ : Fin (8+k) → M)
     sat σ (Endpoint.Raw.reads s k z x y) ↔
       readPred s (Rows.env k σ) (σ z) (σ x) (σ y) := by
   simp only [Endpoint.Raw.reads, twoEq, sat_ex, sat_and, Rows.atRel (k+1),
-    pairAt, Rows.pop k, Rows.pop (k+1), Rows.pop (k+2)]
+    pairAt s (k+3), Rows.pop k, Rows.pop (k+1), Rows.pop (k+2)]
   <;> rfl
+
+private def bisPred (s : Form 10) (ρ : Fin 8 → M) (z : M) : Prop :=
+  ∀ t v, readPred s ρ z t v →
+    (∀ x, sat (ext x (ext t ρ)) s →
+      ∃ y, sat (ext y (ext v ρ)) s ∧ readPred s ρ z x y) ∧
+    (∀ y, sat (ext y (ext v ρ)) s →
+      ∃ x, sat (ext x (ext t ρ)) s ∧ readPred s ρ z x y)
+
+/-- The two slots below the row witness are not used by the bisimulation
+condition. The ambient parameters begin three slots below the head. -/
+private theorem bisAt (s : Form 10) (σ : Fin 11 → M) :
+    sat σ (Endpoint.Raw.bis s) ↔ bisPred s (Rows.env 3 σ) (σ 0) := by
+  simp only [Endpoint.Raw.bis, twoEq, sat, sat_ex, sat_and,
+    readsAt s 5, readsAt s 7, Rows.atRel 6, Rows.atRel 7,
+    Rows.pop 3, Rows.pop 4, Rows.pop 5, Rows.pop 6]
+  <;> rfl
+
+private theorem simAt (s : Form 10) (ρ : Fin 8 → M) (t v : M) :
+    sat (ext t (ext v ρ)) (Endpoint.Raw.sim s) ↔
+      ∃ z, bisPred s ρ z ∧ readPred s ρ z t v := by
+  simp only [Endpoint.Raw.sim, sat_ex, sat_and, bisAt, readsAt s 3,
+    Rows.pop 0, Rows.pop 1, Rows.pop 2]
+  <;> rfl
+
+private theorem move (s : Form 10) (ρ : Fin 8 → M) (t v x : M)
+    (h : sat (ext t (ext v ρ)) (Endpoint.Raw.sim s))
+    (hx : sat (ext x (ext t ρ)) s) :
+    ∃ y, sat (ext y (ext v ρ)) s ∧ sat (ext x (ext y ρ)) (Endpoint.Raw.sim s) := by
+  obtain ⟨z,step,read⟩ := (simAt s ρ t v).mp h
+  obtain ⟨y,hy,nextRead⟩ := (step t v read).1 x hx
+  exact ⟨y,hy,(simAt s ρ x y).mpr ⟨z,step,nextRead⟩⟩
 end
 
 /-- Use the first half of this very bisimulation. Its witness z
@@ -72,14 +103,11 @@ private theorem matchRaw (b : I.Levels) (Γ : Context 8)
     (defn : b.sim = Endpoint.Raw.sim b.edge) : Proof Γ (Rows.matchEdge b) := by
   apply I.consequence
   intro M ops pa ρ _
-  simp only [Rows.matchEdge, defn, Endpoint.Raw.sim, Endpoint.Raw.bis, twoEq,
-    sat, sat_ex, sat_and, readsAt, Rows.atUn 1, Rows.atUn 2,
-    Rows.atRel 2, Rows.atRel 3, Rows.atRel 4, Rows.atRel 6, Rows.atRel 7,
-    Rows.pop 0, Rows.pop 1, Rows.pop 2, Rows.pop 3,
-    Rows.pop 4, Rows.pop 5, Rows.pop 6]
-  rintro t _ v _ ⟨z,step,read⟩ x hx
-  obtain ⟨y,hy,nextRead⟩ := (step t v read).1 x hx
-  exact ⟨y,hy,z,step,nextRead⟩
+  simp only [Rows.matchEdge, defn, sat, sat_ex, sat_and, Rows.atUn 1, Rows.atUn 2,
+    Rows.atRel 2, Rows.atRel 3, Rows.atRel 4,
+    Rows.pop 0, Rows.pop 1, Rows.pop 2, Rows.pop 3]
+  intro t _ v _ h x hx
+  exact move b.edge ρ t v x h hx
 
 theorem matching : Proof (r.qualified q) (Rows.matchEdge a) := matchRaw a _ rfl
 
@@ -140,12 +168,12 @@ structure Obligations : Prop where
   compose : Proof (r.qualified q) (Rows.compose a)
   construct : Top.Construction a (a.represented :: r.qualified q)
   decode : Proof r.selected (.imp (.and Clock.visit (D.Internal.Supply.hide 8 6 (Top.body a)))
-    (r.level.inst Reading.height))
+    (r.level.inst I.Lines.Reading.height))
   directCode : Proof (Back.direct :: Back.current r) Back.equation
   fixedCode : Back.HornCases r
   transfer : Back.Steps r
 
-def leaves (o : Obligations) : L1.Leaves r q a where
+theorem leaves (o : Obligations) : L1.Leaves r q a := {
   zfCases := o.zfCases
   baseTime := o.baseTime
   lateTime := o.lateTime
@@ -169,6 +197,7 @@ def leaves (o : Obligations) : L1.Leaves r q a where
   fixedCode := o.fixedCode
   transfer := o.transfer
   outer := exterior
+}
 
 theorem available (o : Obligations) : Proof r.selected Endpoint.available :=
   L1.visit (leaves o)
