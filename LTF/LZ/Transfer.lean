@@ -135,4 +135,6 @@ theorem onExample (h : r.ZF) (z : B.ZAx) (bad : flag z.form = false)
   rw [hd]
   exact hj
 
+#print axioms bound
+#print axioms onExample
 end LTF.LZ.Terminal

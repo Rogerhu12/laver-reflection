@@ -123,4 +123,6 @@ theorem witness (z : B.ZAx) (hz : flag z.form = false) :
   simp only [sat_ex]
   exact ⟨o,o,d,o,o,o,d,(sat_inst ..).mp (sound (failure z hz) θ last)⟩
 
+#print axioms failure
+#print axioms witness
 end LTF.LZ.Terminal
