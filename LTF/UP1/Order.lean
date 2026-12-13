@@ -52,15 +52,15 @@ private def step : Rule interval (Induction.step (test 0)) := by
 def linear : Rule (conj (nat 113) (nat 121)) (imp (neg (mem 121 113)) (le 113 121)) := by
   let p := conj (nat 113) (nat 121)
   have h : Seq [p] p := Seq.top
-  have t : Seq [p] (imp (nat 121) interval) :=
+  have t : Seq [p] (imp (Statement.inductiveAtZero.change 0 121) interval) :=
     (Seq.mp.liftTree OrbitCover.bounds).inst 121 (by decide)
-  have w := t.mp h.second
+  have w := t.mp (Alpha.convert h.second (by decide))
   have b := (Seq.mp.liftTree zero).mp w
   have k := (Seq.mp.liftTree step).mp w
   have i := Induction.unrestricted (test 0) ⟨by decide,by decide,by decide,by decide⟩
-  have v : Seq [p] (imp (nat 113) (test 113)) :=
+  have v : Seq [p] (imp (Statement.inductiveAtZero.change 0 113) (test 113)) :=
     (((Seq.mp.liftTree i).mp b).mp k).inst 113 (by decide)
-  exact (v.mp h.first).intro.proof
+  exact (v.mp (Alpha.convert h.first (by decide))).intro.proof
 
 end Order
 

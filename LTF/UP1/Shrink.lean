@@ -76,7 +76,7 @@ private def finish : Seq (least::input) (ex 113 minimum) := by
   have l : Seq Γ least := Seq.top
   have s : Seq Γ (succAt 111 5) := Seq.top.weak
   have atOne : Seq Γ (iff (mem 1 5) (le 1 111)) := s.inst 1 (by decide)
-  have n : Seq Γ ((nat 113).change 113 1) := natural
+  have n : Seq Γ ((nat 113).change 113 1) := Alpha.convert natural (by decide)
   have h : Seq Γ (minimum.change 113 1) :=
     Seq.pair (Seq.pair n (Seq.pair l.first.second.first
       (Seq.pair l.first.second.second excludeEarlier))) (atOne.first.mp l.first.first)
@@ -149,7 +149,8 @@ def oldReturn : Rule data endpoint := by
     have e := w.second.weak.mp
       (Seq.pair (t.weak.mp v.first) (Seq.pair a.weak (k.weak.mp v.second)))
     exact Seq.witness 152 (Seq.pair v.first e)
-  exact (Seq.pair l.first (Seq.pair l.second.first r)).intro.proof
+  have n : Seq [data] (N 111) := Alpha.convert l.first (by decide)
+  exact (Seq.pair n (Seq.pair l.second.first r)).intro.proof
 
 def returns := conj (liveImage 116 112 113) (le 113 111)
 

@@ -1,4 +1,6 @@
 import LTF.U1.Orbit
+import LTF.C.Alpha
+import LTF.C.Growth
 
 /-! P02.  Minimize the *positive* zero columns inside the successor
 of the first return length.  The right unit law supplies a candidate
@@ -58,28 +60,8 @@ def hereditary : Tree (Induction.result (below 0)) := by
 
 /-- Transitivity lets the separated minimum exclude *all* earlier
 positive zero columns. -/
-def ordinal : Tree (Induction.result (transitive 0)) := by
-  have b : Seq [] (Induction.base (transitive 0)) := by
-    change Seq [] (all 4 (imp (vacuous 4) (transitive 4)))
-    apply Seq.gen 4 _ (fresh (by decide))
-    apply Seq.intro
-    apply Seq.gen 1 _ (fresh (by decide))
-    have z : Seq [vacuous 4] (neg (mem 1 4)) :=
-      (Seq.top (p:=vacuous 4)).inst 1 (by decide)
-    exact Seq.intro (Seq.boom Seq.top z.weak)
-  have s : Seq [] (Induction.step (transitive 0)) := by
-    change Seq [] (all 4 (imp (transitive 4) (all 5 (imp (succAt 4 5) (transitive 5)))))
-    have t := Tree.generalize 30 (Tree.generalize RankRule.D SuccTrans.transfer)
-    have d : Seq [] (imp (transitive 4) (imp (succAt 4 5)
-        (conj (transitive 5) (mem 4 5)))) :=
-      ((Seq.mp.liftTree t).inst 4 (by decide)).inst 5 (by decide)
-    apply Seq.gen 4 _ (fresh (by decide))
-    apply Seq.intro
-    apply Seq.gen 5 _ (fresh (by decide))
-    apply Seq.intro
-    exact ((d.weak.mp Seq.top).weak.mp Seq.top).first
-  exact Tree.mp (Tree.mp (Induction.unrestricted (transitive 0)
-    ⟨by decide,by decide,by decide,by decide⟩) b.proof) s.proof
+def ordinal : Tree (Induction.result (transitive 0)) :=
+  Tree.generalize 0 NatTrans.derive
 
 private def candidateAt (i : Nat) := conj (pos i) (rowHit i)
 private def least := conj (conj (mem 1 5) (candidateAt 1))
@@ -141,7 +123,7 @@ private def finish : Seq (least::input) (ex 71 output) := by
   have l : Seq Γ least := Seq.top
   have s : Seq Γ (succAt 70 5) := Seq.top.weak
   have atOne : Seq Γ (iff (mem 1 5) (le 1 70)) := s.inst 1 (by decide)
-  have n : Seq Γ ((nat 71).change 71 1) := natural
+  have n : Seq Γ ((nat 71).change 71 1) := Alpha.convert natural (by decide)
   have h : Seq Γ (output.change 71 1) :=
     Seq.pair (Seq.pair n (Seq.pair l.first.second.first
       (Seq.pair l.first.second.second excludeEarlier))) (atOne.first.mp l.first.first)
@@ -168,7 +150,7 @@ private def unitColumn : Rule (conj orbit length) assumptions := by
     let p := all 152 (neg (conj (left 70 152) (mul g 152 I)))
     have t : Seq [p,conj orbit length] p := Seq.top
     exact t.inst I (by decide)
-  have d : Seq [conj orbit length] (N 70) := h.second.first
+  have d : Seq [conj orbit length] (N 70) := Alpha.convert h.second.first (by decide)
   exact (Seq.pair d (Seq.pair h.second.second.first r)).intro.proof
 
 def construct : Rule (conj orbit length) (ex 71 counted) := by

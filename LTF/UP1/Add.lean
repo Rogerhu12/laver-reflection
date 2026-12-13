@@ -154,15 +154,16 @@ private def finish : Rule (conj (nat 113) (conj (pos 113) laws)) (mem 113 111) :
   let p := conj (nat 113) (conj (pos 113) laws)
   have h : Seq [p] p := Seq.top
   have w := h.second.second
-  have t : Seq [p] (imp (nat 113) (transitive 113)) :=
+  have n : Seq [p] (Statement.inductiveAtZero.change 0 113) := Alpha.convert h.first (by decide)
+  have t : Seq [p] (imp (Statement.inductiveAtZero.change 0 113) (transitive 113)) :=
     (Seq.mp.liftTree Row.ordinal).inst 113 (by decide)
   have b := (Seq.mp.liftTree base).mp w
-  have k := (Seq.mp.liftTree step).mp (Seq.pair (t.mp h.first) w)
+  have k := (Seq.mp.liftTree step).mp (Seq.pair (t.mp n) w)
   have i := Induction.unrestricted (lower 0) ⟨by decide,by decide,by decide,by decide⟩
-  have u : Seq [p] (imp (nat 113) (lower 113)) :=
+  have u : Seq [p] (imp (Statement.inductiveAtZero.change 0 113) (lower 113)) :=
     (((Seq.mp.liftTree i).mp b).mp k).inst 113 (by decide)
   have a : Seq [p] (imp (cell 113 111) (conj (le 113 111) (imp (pos 113) (mem 113 111)))) :=
-    ((u.mp h.first).mp (Seq.ax (.refl 113)).weak.intro).inst 111 (by decide)
+    ((u.mp n).mp (Seq.ax (.refl 113)).weak.intro).inst 111 (by decide)
   exact ((a.mp (Alpha.convert w.second.second.second (by decide))).second.mp h.second.first).intro.proof
 
 def strict : Rule (conj (pos 113) (twice 113 111)) (mem 113 111) := by
