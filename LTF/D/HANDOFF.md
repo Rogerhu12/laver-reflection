@@ -80,6 +80,12 @@ actionF(s,M,1,i,y). `narrowCert` lowers the threshold in that very
 certificate. The output y is strictly below s and can still exceed k,
 so iteration requires an additional argument.
 
+`Internal.stabilityProof : Laver.Arith.PA Internal.stabilitySentence`
+transfers the unsaturated valuation y of z at s to z + 2^s u at S > s.
+Its proof uses additive cancellation and the two cases for the quotient
+comparison, including equality. To apply it across tables one must still
+derive the congruence of actual entries from tableOK.
+
 `Internal.sixthProof : Laver.Arith.PA Internal.sixthSentence` specializes
 the bounded family of row witnesses at 5. `Internal.Window.proof` is a PA
 derivation of `Internal.Window.sentence`. Its 28 universally quantified slots

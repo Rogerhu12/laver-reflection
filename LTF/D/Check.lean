@@ -1,5 +1,5 @@
 import LTF.D.Codec
-import LTF.D.Uniform
+import LTF.D.Stability
 import LTF.D.Meaning
 
 open LTF.D
@@ -80,3 +80,9 @@ open LTF.D
 #print axioms Internal.narrowCert
 #check Internal.ltSegment
 #print axioms Internal.ltSegment
+
+#check Internal.preserveDivisibility
+#print axioms Internal.preserveDivisibility
+#check Internal.valuationStable
+#check Internal.stabilityProof
+#print axioms Internal.stabilityProof
