@@ -36,21 +36,23 @@ def TrialAt (ρ : Fin 5 → M) (u : M) :=
   sat (ext u (ext (S (add (ρ 4) (ρ 3))) (ext (ρ 2) (ext (ρ 3) (ext (ρ 4) Fin.elim0)))))
     I.datum.trial
 
+private def trialArgs (n : Nat) : Laver.Arith.Sub 5 (n+1) :=
+  Fin.cases (slot n (n+1)) (Fin.cases (clock (n+1))
+    (fun i : Fin 3 => slot (2-i.val) (n+1)))
+
 private theorem namesAt (ρ : Fin 5 → M) (σ : Fin n → M) (P : Signs.World → LaverReflection.F)
     (eq : ∀ u : M, (fun j : Fin 5 => val (ext u σ)
-      ((Fin.cases (slot n (n+1)) (Fin.cases (clock (n+1))
-        (fun i : Fin 3 => slot (2-i.val) (n+1)))) j)) =
+      (trialArgs n j)) =
       ext u (ext (S (add (ρ 4) (ρ 3))) (ext (ρ 2) (ext (ρ 3) (ext (ρ 4) Fin.elim0))))) :
     sat σ (Signs.onNames P n) ↔
       ∀ u, TrialAt ρ u → sat (ext u σ) (P (Signs.bottom (slot n) clock) (n+1)) := by
   rw [Signs.onNames,each,sat]
   apply forall_congr'
   intro u
-  rw [arr,sat,sat_sub]
-  change (sat (fun j : Fin 5 => val (ext u σ)
-      ((Fin.cases (slot n (n+1)) (Fin.cases (clock (n+1))
-        (fun i : Fin 3 => slot (2-i.val) (n+1)))) j)) I.datum.trial → _) ↔ _
-  rw [eq u] <;> rfl
+  rw [arr,sat]
+  have trial : sat (ext u σ) (I.datum.trial.sub (trialArgs n)) ↔ TrialAt ρ u := by
+    rw [sat_sub,eq u] <;> rfl
+  exact imp_congr trial Iff.rfl
 
 def positiveAt (e : LaverReflection.T) (w : Signs.World) : LaverReflection.F :=
   someF fun v => both (Signs.binds e (slot 9) v)

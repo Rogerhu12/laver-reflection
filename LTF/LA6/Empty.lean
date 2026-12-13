@@ -1,4 +1,4 @@
-import LTF.Endpoint.Fixed
+import LTF.LA6.Erase
 
 /-! In the fixed raw relation every nonempty row contains the numeral
 zero, whose own row is empty. This prevents a Kuratowski pair of raw
@@ -22,7 +22,7 @@ private theorem sameVisit (ρ : Fin 11 → M) (t x y : M) :
     sat (ext t (ext x ρ)) visit → sat (ext t (ext y ρ)) visit := by
   let del : Laver.Arith.Sub 13 13 := Fin.cases (.var 0)
     (Fin.cases (.num 0) (fun i => .var i.succ.succ))
-  have fixed : visit = visit.sub del := by rfl
+  have fixed : visit = visit.sub del := Erase.fixed
   rw [fixed, sat_sub, sat_sub]
   have e : (fun i => val (ext t (ext x ρ)) (del i)) =
       (fun i => val (ext t (ext y ρ)) (del i)) := by
@@ -62,6 +62,7 @@ private theorem zero_not_record (ρ : Fin 8 → M) : ¬ sat (ext botName ρ) q.r
   rw [← bad] at hpos
   exact lt_irrefl _ hpos
 
+omit [IsPA M] in
 private theorem read_range (ρ : Fin 8 → M) (z k x y t : M)
     (h : sat (ext t (ext y (ext x (ext k (ext z ρ))))) source.visit)
     (no : ¬sat (ext z ρ) q.record) :
@@ -157,10 +158,10 @@ private theorem lowerRoot (ρ : Fin 8 → M) (x y : M) (i : Nat) (hi : i = 9 ∨
     rw [e]
     exact id
   refine ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,?_,?_⟩
-  · exact move (orbit (.var 5) (.var 4) (.var 3) (.var 9) (.var 1) (.var 0)) rfl path
+  · exact move (orbit (.var 5) (.var 4) (.var 3) (.var 9) (.var 1) (.var 0)) (by rw [Erase.path] <;> rfl) path
   · rcases hi with rfl|rfl
     · exact number_below (env botName) (.var 6) (.var 0) (num 0) rfl
-    · exact move (cellBelow (.var 7) (.var 0)) rfl cell
+    · exact move (cellBelow (.var 7) (.var 0)) (by rw [Erase.cell] <;> rfl) cell
 
 private def left : Form 10 := Signs.below (slot 4) (slot 6) (slot 9) 10
 private def right : Form 10 := Signs.below (slot 4) (slot 6) (slot 8) 10
@@ -168,6 +169,7 @@ private def right : Form 10 := Signs.below (slot 4) (slot 6) (slot 8) 10
 private def lastEdge : Form 10 :=
   Signs.binary Signs.ambient edge (slot 9) (slot 8) 10
 
+omit [IsPA M] in
 private theorem read_edge (ρ : Fin 10 → M) : sat ρ lastEdge ↔ sat ρ edge := by
   rw [lastEdge, Signs.binary, sat_sub]
   apply Iff.of_eq
