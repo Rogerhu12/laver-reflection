@@ -160,6 +160,25 @@ def unique : Tree (imp (CommonRank.piece 115 126 47)
       (Seq.intro (x.second.weak.mp (y.first.weak.mp Seq.top)))
   exact ((((Seq.mp.liftTree PairExt.compare).mp l.first).mp r.first).mp k).intro.intro.proof
 
+/-- Every clean piece equals the separation cut, including at
+individual members. The specification can be used without carrying
+the separation witnesses forward. -/
+def recover : Tree (imp (CommonRank.piece 115 126 17) spec) := by
+  let p := CommonRank.piece 115 126 17
+  let t := fun z => all 0 (iff (mem 0 z) (conj (mem 0 115) (filterAt 0)))
+  have b : Seq [p] (ex 47 (t 47)) := Alpha.convert (Seq.mp.liftTree separate) (by decide)
+  have v : Seq [p] spec := by
+    apply Seq.obtainEx b _ (fresh (by decide)) (by decide)
+    have h : Seq [t 47,p] (t 47) := Seq.top
+    let r := Tree.generalize 17 (Seq.pair proper visible).intro.proof
+    have d : Seq [t 47,p] (imp (t 47) (CommonRank.piece 115 126 47)) :=
+      (Seq.mp.liftTree r).inst 47 (by decide)
+    have u : Seq [t 47,p] (imp (CommonRank.piece 115 126 47) (imp p (eq 47 17))) :=
+      (Seq.mp.liftTree (Tree.generalize 48 unique)).inst 17 (by decide)
+    exact eqMove ((u.mp (d.mp h)).mp Seq.top.weak) h (by decide)
+  exact v.intro.proof
+
+#print axioms recover
 #print axioms derive
 #print axioms unique
 end LTF.C.Hilbert.RankCutSet

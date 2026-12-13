@@ -68,7 +68,7 @@ private def other (p : Rule input Height.interpolation) :
     apply Seq.obtainEx w _ (free (by decide +kernel)) (by decide)
     have x : Seq (coords 115::Γ) (coords 115) := Seq.top
     have b := (((Seq.mp.liftTree RankColumns.translate).mp st.weak).mp h.second.weak).mp x
-    have c := (Seq.mp.liftTree IdentityDiagonal.cells).mp r.weak
+    have c : Seq (coords 115::Γ) (LevelQuery.cells D) := (Seq.mp.liftTree IdentityDiagonal.cells).mp r.weak
     have q := ((Seq.mp.liftTree SegmentQuery.fromCells).mp c).mp b.second
     have u := (Seq.mp.liftTree fromData).mp
       (Seq.pair h.first.second.first.weak (Seq.pair q (Seq.pair b.first e.second.weak)))
@@ -113,7 +113,9 @@ private def supply (p : Rule input Height.interpolation) : Rule products raw := 
 
 def closure (p : Rule input Height.interpolation) : Rule products onCarrier := by
   have h : Seq [products] raw := ⟨supply p⟩
-  exact ((Seq.mp.liftTree (FastAlpha.convert 256 raw onCarrier (by decide +kernel))).mp h).intro.proof
+  have v := (h.inst 110 (by decide +kernel)).inst 111 (by decide +kernel)
+  have a := Seq.gen 111 v (free (by decide +kernel))
+  exact (Seq.gen 110 a (free (by decide +kernel))).intro.proof
 
 #check closure
 #print axioms closure
