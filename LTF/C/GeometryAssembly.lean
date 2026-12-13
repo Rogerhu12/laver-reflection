@@ -1,3 +1,5 @@
+import LTF.C.GeometryStart
+import LTF.C.GeometryLevels
 import LTF.C.GeometryTyped
 import LTF.C.GeometryAction
 import LTF.C.GeometryPrefix
@@ -19,7 +21,6 @@ set_option maxRecDepth 8192
 
 structure Remaining where
   limit : Rule seed limits
-  levelsAt : Rule (conj seed limits) (Height.block [30,91] layered)
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
   exitCut : Rule restricted (escapes 53)
@@ -34,7 +35,6 @@ structure Remaining where
   agree : Rule interpolationBody Height.compatible
   left : Rule selected (Height.block [Right.L,Orbit.Q,X] leftGraphs)
   right : Rule leftGraphs (Height.block [Right.U,Right.P] powers)
-  start : Rule powers Right.start
   cutRows : Rule powers (ex Diagonal.cuts system)
   transport : Rule system Diagonal.transport
 
@@ -116,7 +116,7 @@ def criticalStep (a : Remaining) : Rule system Stage.criticalData := by
   have d : Rule system Diagonal.localLaws := parallelRules (action a.generator)
     (parallelRules restrictDiagonal (parallelRules common a.transport))
   exact (Seq.pair ((Seq.mp.liftTree diagonalFree).mp c)
-    (Seq.pair ((Seq.mp.liftTree a.start).mp p)
+    (Seq.pair ((Seq.mp.liftTree start).mp p)
     (Seq.pair ((Seq.mp.liftTree below).mp p)
     (Seq.pair ((Seq.mp.liftTree points).mp p)
     (Seq.pair ((Seq.mp.liftTree d).mp h) ((Seq.mp.liftTree endpoints).mp p)))))).intro.proof
@@ -153,7 +153,7 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have l : Rule restricted frame :=
     retain (parallelRules a.includeLevels (parallelRules a.restrictMap a.exitCut))
   have b := bindStep [92,53] (by decide) maps (compose l d)
-  exact compose (retain a.limit) (bindStep [30,91] (by decide) a.levelsAt b)
+  exact compose (retain a.limit) (bindStep [30,91] (by decide) levelsAt b)
 
 
 def segmentTree (a : Remaining) : Tree Direct.segmentInput := by
