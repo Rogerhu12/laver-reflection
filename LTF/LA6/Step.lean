@@ -10,8 +10,9 @@ open Laver.Arith LTF.A.Model LTF.Endpoint
 open LTF.F.Internal
 open LTF.F.Joint.Decode (completeCtx semanticCtx)
 open LaverReflection (slot someF both)
-set_option maxRecDepth 8192
-set_option maxHeartbeats 1600000
+set_option maxRecDepth 2048
+set_option maxHeartbeats 240000
+set_option pp.proofs false
 
 variable {M : Type} [Ops M] [IsPA M]
 

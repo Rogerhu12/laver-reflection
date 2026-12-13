@@ -12,7 +12,9 @@ open LTF.Endpoint
 open LTF.F.Joint.Decode (signAt)
 open LTF.G.UnitPA.Coded (sat_read)
 
-set_option maxRecDepth 4096
+set_option maxRecDepth 2048
+set_option maxHeartbeats 240000
+set_option pp.proofs false
 variable {M : Type} [Ops M]
 
 private structure Diagram (p s : M) : Prop where

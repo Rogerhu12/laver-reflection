@@ -12,8 +12,9 @@ open LTF.G.UnitPA.Coded (visit truthTag reading cellBelow orbit number_below sat
 open LTF.D.Internal.Supply (hide)
 open LaverReflection (slot both someF N)
 
-set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
+set_option maxRecDepth 2048
+set_option maxHeartbeats 240000
+set_option pp.proofs false
 variable {M : Type} [Ops M] {n : Nat}
 
 /-- The constant-test visit does not inspect its second argument. -/
