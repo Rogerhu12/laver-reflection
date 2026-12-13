@@ -1,4 +1,4 @@
-import LTF.LZ.Criterion
+import LTF.LZ.Pointwise
 import LTF.LZ.Transfer
 import LTF.Endpoint.Remaining
 
@@ -26,6 +26,8 @@ example : r.truth = Endpoint.Signs.truth := rfl
   (.imp (table r.truth).zf (valid r.truth)))
 #check (exactCriterion : Proof r.context (.imp (table r.truth).zf (valid r.truth)) ↔
   absent .ext ∧ absent .power ∧ absent .infinity)
+#check (pointwise : Proof (frame r) (.iff (skip r.truth) clearAt))
+#print axioms pointwise
 #check (scan r : Proof (directLane :: prior r) checked)
 #check (horn r : Proof (fixedLane :: prior r) checked)
 #check (exclude r : Proof (prior r) (.neg spliceLane))
