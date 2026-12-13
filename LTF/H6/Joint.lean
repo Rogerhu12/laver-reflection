@@ -3,6 +3,7 @@ import LTF.H6.Shift
 import LTF.H6.Fixed
 import LTF.H6.Rules
 import LTF.H6.AgreementAtoms
+import LTF.H6.LiftUniversal
 
 /-! One tuple for the order, the map, the critical sequence, and
 the transported assignments at every width. The latter compare
@@ -24,7 +25,8 @@ theorem runSeed {Γ : Context 14} (p : Proof Γ Batch.seed) :
 
 def fields : Form 14 :=
   .and Batch.fields (.and (Top.functionGraph a)
-    (.and (hide 14 4 (Top.run a)) Atomic.assignments))
+    (.and (hide 14 4 (Top.run a)) (.and Atomic.assignments
+      (Free.Universal.atHeight (Laver.Arith.next (.var 6))))))
 
 theorem project {Γ : Context 14} (s : Proof Γ Shift.tuple) : Proof Γ fields := by
   have d : Proof Γ Batch.seed := s.fst
@@ -37,7 +39,8 @@ theorem project {Γ : Context 14} (s : Proof Γ Shift.tuple) : Proof Γ fields :
     rw [List.mem_singleton.mp hp]
     exact soundCtx d σ c
   exact .pair first (.pair (Shift.functionGraph d e)
-    (.pair (Run.criticalPA (runSeed d) e) (Atomic.assignmentPA s)))
+    (.pair (Run.criticalPA (runSeed d) e) (.pair (Atomic.assignmentPA s)
+      ((Free.Universal.atHeightPA _).weak (by intro p hp; cases hp)))))
 
 theorem joint : Proof [] (hide 8 6 fields) :=
   Top.mapHidden 6 Shift.choose (project (.here _ _))

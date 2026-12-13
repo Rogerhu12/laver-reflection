@@ -118,16 +118,33 @@ theorem sat_member (σ : Fin 33 → R) (ok : sat σ slots.checked)
 
 private def test : Form 12 := compareAt.inst (Laver.Arith.next (.var 2))
 
+private theorem boundMove (ρ : Fin 8 → R) (d : Data R) (k x y i : R) :
+    sat (bind d (ext i (env ρ (descriptor d) k x y)))
+      (movesF (fields 13).s (fields 13).M (fields 13).P (.var 10) (.var 9)) ↔
+    Moves d.s d.M d.P x y :=
+  sat_moves _ _ _ _ _ _
+
+private theorem boundMember (σ : Fin 33 → R) (hσ : sat σ slots.checked)
+    (ρ : Fin 8 → R) (k x y : R)
+    (q : Scope (input σ) (S (val σ slots.count)) k x y) :
+    sat (bind (input σ) (ext (answerM k) (env ρ (descriptor (input σ)) k x y)))
+      (membership (fields 13) (.var 8) (.var 10) (.var 9)) ↔
+    Moves (input σ).s (input σ).M (input σ).P x y :=
+  sat_member σ hσ (k := k)
+    (bind (input σ) (ext (answerM k) (env ρ (descriptor (input σ)) k x y)))
+    (fields 13) (.var 8) (.var 10) (.var 9) rfl rfl q
+
 private theorem compareModel (σ : Fin 33 → R) (hσ : sat σ slots.checked)
     (ρ : Fin 8 → R) (r : ρ 3 = pack (input σ)) (k x y : R)
     (q : Scope (input σ) (S (val σ slots.count)) k x y) :
     let e := env ρ (descriptor (input σ)) k x y
-    sat (ext (answerM k) e) readAt ↔ sat (ext (S k) e) compareAt := by
-  let e := env ρ (descriptor (input σ)) k x y
-  change sat (ext (answerM k) e) readAt ↔ sat (ext (S k) e) compareAt
-  rw [readAt,compareAt,usingFixed ρ r,usingFixed ρ r,sat_moves]
-  exact sat_member σ hσ (k := k) (bind (input σ) (ext (answerM k) e))
-    (fields 13) (.var 8) (.var 10) (.var 9) rfl rfl q
+    sat (ext (answerM k) e) readAt ↔ sat (ext (S k) e) compareAt :=
+  ((usingFixed ρ r k x y (answerM k)
+    (membership (fields 13) (.var 8) (.var 10) (.var 9))).trans
+      (boundMember σ hσ ρ k x y q)).trans
+    ((usingFixed ρ r k x y (S k)
+      (movesF (fields 13).s (fields 13).M (fields 13).P (.var 10) (.var 9))).trans
+        (boundMove ρ (input σ) k x y (S k))).symm
 
 private theorem readTest (ρ : Fin 8 → R) (z k x y : R) :
     let e := env ρ z k x y

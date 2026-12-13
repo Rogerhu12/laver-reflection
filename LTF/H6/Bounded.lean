@@ -88,13 +88,17 @@ theorem boundedFamily (dq : Definable Q) (d : ∀ z, Q z → domain z h)
       ⟨b z q u a,Names.initial (d z q) a,(e u (b z q u a)).mpr a⟩⟩
   exact same ▸ t
 
+omit [IsPA M] in
+private theorem subsetDef (D R : M → M → Prop) (h x : M)
+    (dd : Definable₂ D) (dr : Definable₂ R) :
+    Definable (fun z => D z h ∧ ∀ u, R u z → R u x) := by
+  definable
+
 theorem power (dx : domain x h) (f : FiniteName x) :
     ∃ y, domain y h ∧ FiniteName y ∧ ∀ z, mem z y ↔
       domain z h ∧ ∀ u, mem u z → mem u x := by
-  have dd := domainDef (M := M)
-  have dm := memDef (M := M)
-  apply boundedFamily (n := x) _ (fun z d => d.1) (fun z d u a => lessOfFinite dx f (d.2 u a))
-  definable
+  exact boundedFamily (n := x) (subsetDef domain mem h x domainDef memDef)
+    (fun _ d => d.1) (fun _ d u a => lessOfFinite dx f (d.2 u a))
 
 #print axioms boundedFamily
 #print axioms power
