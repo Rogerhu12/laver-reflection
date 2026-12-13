@@ -1,4 +1,4 @@
-import LTF.LA5.Signs
+import LTF.LA5.Diagram
 import LTF.B.HeadModel
 
 /-! The distinguished period translation is not an ordinary Horn
@@ -11,7 +11,7 @@ open LTF.B.Internal (expr slots upN)
 open LTF.B.HeadCheck (numCons)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 600000
 
 variable {M : Type} [Ops M] {n : Nat}
 

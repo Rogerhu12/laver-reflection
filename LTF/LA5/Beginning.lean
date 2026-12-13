@@ -1,3 +1,4 @@
+import LTF.LA5.Signs
 import LTF.LA5.Peel
 import LTF.LA5.Special
 import LTF.A.SubInterpret
@@ -11,7 +12,7 @@ open LTF.F.Joint.Decode (semanticCtx)
 open LaverReflection (slot N plus inc someF each both arr eqn)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
+set_option maxHeartbeats 500000
 
 variable {M : Type} [Ops M] [IsPA M]
 
