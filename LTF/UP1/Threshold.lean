@@ -19,6 +19,11 @@ private def convert {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
     (h : Alpha.check 112 p q = true) : Seq Γ q :=
   (Seq.mp.liftTree (Alpha.sound _ _ _ h)).mp d
 
+/-- Keep the reductions of renamed arithmetic formulas separate from
+elaboration of the surrounding Hilbert deduction. -/
+def recast {Γ : List Formula} {p q : Formula} (d : Seq Γ p) (e : p = q) : Seq Γ q :=
+  e ▸ d
+
 def atValue (u : Fin 160) (d : Nat) (x : Fin 160) :=
   conj (nat x) (conj (pow2 u x) (le x.val d))
 def reaches (u : Fin 160) (d : Nat) := ex 130 (atValue u d 130)
@@ -56,8 +61,8 @@ private def liftPower : Seq ctx (reaches 155 111) := by
   have u : Seq ctx (imp (conj (conj (natural 156) (conj (succAt 156 155)
       (conj (natural 130) (conj (natural 117) (twice 130 117))))) (pow2 156 130))
       (pow2 155 117)) :=
-    ((Seq.mp.liftTree (Tree.generalize 113 (Tree.generalize 111 PowerStep.step))).inst 130
-      (by decide)).inst 117 (by decide)
+    recast (((Seq.mp.liftTree (Tree.generalize 113 (Tree.generalize 111 PowerStep.step))).inst 130
+      (by decide +kernel)).inst 117 (by decide +kernel)) (by decide +kernel)
   have a := Seq.pair h.first (Seq.pair h.second.first
     (Seq.pair v.first (Seq.pair y.first y.second.first)))
   have b := u.mp (Seq.pair a v.second.first)
@@ -66,22 +71,22 @@ private def liftPower : Seq ctx (reaches 155 111) := by
   have k : Seq ctx (atValue 155 111 117) := Seq.pair y.first (Seq.pair b l)
   apply Seq.deny k.weak
   let q := all 130 (neg (atValue 155 111 130))
-  exact (Seq.top : Seq (q::ctx) q).inst 117 (by decide)
+  exact recast ((Seq.top : Seq (q::ctx) q).inst 117 (by decide +kernel)) (by decide +kernel)
 
 def advance : Rule advanceData (reaches 155 111) := by
   have h : Seq [advanceData] advanceData := Seq.top
   have x := h.second.second.second
   have m : Seq [advanceData] (imp (conj (nat 130) (conj (nat 121)
       (conj (le 130 121) (twice 121 122)))) (ex 117 sum)) :=
-    ((Seq.mp.liftTree (Tree.generalize 113 (Tree.generalize 111 Double.monotoneNatural))).inst
-      130 (by decide)).inst 122 (by decide)
+    recast (((Seq.mp.liftTree (Tree.generalize 113 (Tree.generalize 111 Double.monotoneNatural))).inst
+      130 (by decide +kernel)).inst 122 (by decide +kernel)) (by decide +kernel)
   have d : Seq [advanceData] (reaches 155 111) := by
-    apply Seq.obtainEx x.second.second.second _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx x.second.second.second _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ := [atValue 156 121 130,advanceData]
     have v : Seq Γ (atValue 156 121 130) := Seq.top
     have t := m.weak.mp (Seq.pair v.first
       (Seq.pair x.first.weak (Seq.pair v.second.second x.second.first.weak)))
-    exact Seq.obtainEx t liftPower (fresh (by decide)) (by decide)
+    exact Seq.obtainEx t liftPower (fresh (by decide +kernel)) (by decide +kernel)
   exact d.intro.proof
 
 private def numbers := conj (vacuous 156) (conj (succAt 156 155) (succAt 155 157))
@@ -105,14 +110,15 @@ private def two : Rule numbers (twice 155 157) := by
   have b := Tree.generalize 4 (Tree.generalize 152 (Tree.generalize 180 Add.initial))
   have a : Seq [numbers] (imp (conj (vacuous 156) (conj (natural 155) (eq 155 155)))
       (iteration 155 156 155)) :=
-    (((Seq.mp.liftTree b).inst 156 (by decide)).inst 155 (by decide)).inst 155 (by decide)
+    recast ((((Seq.mp.liftTree b).inst 156 (by decide +kernel)).inst 155 (by decide +kernel)).inst 155
+      (by decide +kernel)) (by decide +kernel)
   have z := a.mp (Seq.pair h.first (Seq.pair n.second.first (Seq.ax (.refl 155))))
   have j := Tree.generalize 4 (Tree.generalize 5 (Tree.generalize 152
     (Tree.generalize 180 (Tree.generalize 181 Add.advance))))
   have k : Seq [numbers] (imp (conj (natural 156) (conj (succAt 156 155)
       (conj (natural 157) (conj (succAt 155 157) (iteration 155 156 155))))) (iteration 155 155 157)) :=
-    (((((Seq.mp.liftTree j).inst 156 (by decide)).inst 155 (by decide)).inst 155
-      (by decide)).inst 155 (by decide)).inst 157 (by decide)
+    recast ((((((Seq.mp.liftTree j).inst 156 (by decide +kernel)).inst 155 (by decide +kernel)).inst 155
+      (by decide +kernel)).inst 155 (by decide +kernel)).inst 157 (by decide +kernel)) (by decide +kernel)
   have v := k.mp (Seq.pair n.first (Seq.pair h.second.first
     (Seq.pair n.second.second (Seq.pair h.second.second z))))
   have w := (Seq.mp.liftTree Double.flatten).mp v
@@ -124,13 +130,14 @@ private def powerOne : Rule numbers (pow2 155 157) := by
   have h : Seq [numbers] numbers := Seq.top
   have n := (Seq.mp.liftTree numeralData).mp h
   have b : Seq [numbers] (imp (conj (vacuous 156) (succAt 156 155)) (pow2 156 155)) :=
-    (Seq.mp.liftTree (Tree.generalize 111 ZeroPower.build)).inst 155 (by decide)
+    recast ((Seq.mp.liftTree (Tree.generalize 111 ZeroPower.build)).inst 155
+      (by decide +kernel)) (by decide +kernel)
   have z := b.mp (Seq.pair h.first h.second.first)
   have u : Seq [numbers] (imp (conj (conj (natural 156) (conj (succAt 156 155)
       (conj (natural 155) (conj (natural 157) (twice 155 157))))) (pow2 156 155))
       (pow2 155 157)) :=
-    ((Seq.mp.liftTree (Tree.generalize 113 (Tree.generalize 111 PowerStep.step))).inst 155
-      (by decide)).inst 157 (by decide)
+    recast (((Seq.mp.liftTree (Tree.generalize 113 (Tree.generalize 111 PowerStep.step))).inst 155
+      (by decide +kernel)).inst 157 (by decide +kernel)) (by decide +kernel)
   have t := (Seq.mp.liftTree two).mp h
   have a := Seq.pair n.first (Seq.pair h.second.first
     (Seq.pair n.second.first (Seq.pair n.second.second t)))
@@ -151,7 +158,7 @@ def base : Rule baseData (reaches 155 111) := by
   have y : Seq [baseData] (ex 157 (succAt 155 157)) :=
     convert (b.mp (k.mp h.second.second.second)) (by decide)
   have d : Seq [baseData] (reaches 155 111) := by
-    apply Seq.obtainEx y _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx y _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ := [succAt 155 157,baseData]
     have p : Seq Γ numbers := Seq.pair h.second.second.first.weak
       (Seq.pair h.second.second.second.weak Seq.top)
@@ -161,7 +168,7 @@ def base : Rule baseData (reaches 155 111) := by
     have v : Seq Γ (atValue 155 111 157) := Seq.pair n (Seq.pair t l)
     apply Seq.deny v.weak
     let q := all 130 (neg (atValue 155 111 130))
-    exact (Seq.top : Seq (q::Γ) q).inst 157 (by decide)
+    exact recast ((Seq.top : Seq (q::Γ) q).inst 157 (by decide +kernel)) (by decide +kernel)
   exact d.intro.proof
 
 end LTF.UP1.Threshold

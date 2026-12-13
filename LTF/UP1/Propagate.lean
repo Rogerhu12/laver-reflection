@@ -19,9 +19,9 @@ def nonunit := all 116 (all 110 (all 111 (imp (liveImage 116 110 111) (nontrivia
 def nonunitRule : Rule Reduction.data nonunit := by
   have h : Seq [Reduction.data] Reduction.data := Seq.top
   have d : Seq [Reduction.data] nonunit := by
-    apply Seq.gen 116 _ (fresh (by decide))
-    apply Seq.gen 110 _ (fresh (by decide))
-    apply Seq.gen 111 _ (fresh (by decide))
+    apply Seq.gen 116 _ (fresh (by decide +kernel))
+    apply Seq.gen 110 _ (fresh (by decide +kernel))
+    apply Seq.gen 111 _ (fresh (by decide +kernel))
     apply Seq.intro
     exact (Seq.mp.liftTree Live.nontrivialImage).mp (Seq.pair h.weak Seq.top)
   exact d.intro.proof
@@ -33,6 +33,9 @@ def allLive (u : Fin 160) (i : Nat) :=
 def invariant (t k : Nat) := all 155 (imp (succAt t 155)
   (all 115 (imp (gap 115 t k) (allLive 155 115))))
 
+private theorem atFour : (invariant 0 124).change 0 4 = invariant 4 124 := by decide +kernel
+private theorem atFive : (invariant 0 124).change 0 5 = invariant 5 124 := by decide +kernel
+
 private def beginAt : Rule (premise 124) (Induction.base (invariant 0 124)) := by
   let Γ := [liveImage 115 110 111,gap 115 4 124,succAt 4 155,vacuous 4,premise 124]
   have h : Seq Γ (premise 124) := Seq.top.weak.weak.weak.weak
@@ -41,19 +44,19 @@ private def beginAt : Rule (premise 124) (Induction.base (invariant 0 124)) := b
     ((h.first.inst 115 (by decide)).spec).spec
   have b : Seq Γ (imp (conj (natural 111) (conj (nontrivial 111)
       (conj (vacuous 4) (succAt 4 155)))) (reaches 155 111)) :=
-    (Seq.mp.liftTree (Tree.generalize 156 base)).inst 4 (by decide)
+    recast ((Seq.mp.liftTree (Tree.generalize 156 base)).inst 4 (by decide +kernel)) (by decide +kernel)
   have t := b.mp (Seq.pair v.first.second.first (Seq.pair (a.mp v)
     (Seq.pair Seq.top.weak.weak.weak Seq.top.weak.weak)))
   have d : Seq [premise 124] (Induction.base (invariant 0 124)) := by
-    change Seq [premise 124] (all 4 (imp (vacuous 4) (invariant 4 124)))
-    apply Seq.gen 4 _ (fresh (by decide))
+    rw [Induction.base, atFour]
+    apply Seq.gen 4 _ (fresh (by decide +kernel))
     apply Seq.intro
-    apply Seq.gen 155 _ (fresh (by decide))
+    apply Seq.gen 155 _ (fresh (by decide +kernel))
     apply Seq.intro
-    apply Seq.gen 115 _ (fresh (by decide))
+    apply Seq.gen 115 _ (fresh (by decide +kernel))
     apply Seq.intro
-    apply Seq.gen 110 _ (fresh (by decide))
-    exact Seq.gen 111 t.intro (fresh (by decide))
+    apply Seq.gen 110 _ (fresh (by decide +kernel))
+    exact Seq.gen 111 t.intro (fresh (by decide +kernel))
   exact d.intro.proof
 
 private def ctx := [liveImage 115 110 111,gap 115 5 124,succAt 5 155,
@@ -78,8 +81,8 @@ private def move : Seq stepCtx (conj (gap 116 4 124) (mem 115 124)) := by
   have m : Seq stepCtx (imp (conj (natural 115) (conj (natural 5) (conj (succAt 115 116)
       (conj (natural 4) (conj (succAt 4 5) (iteration 115 5 124))))))
       (conj (iteration 116 4 124) (mem 115 124))) :=
-    ((((Seq.mp.liftTree j).inst 115 (by decide)).inst 116 (by decide)).inst 5
-      (by decide)).inst 4 (by decide)
+    recast (((((Seq.mp.liftTree j).inst 115 (by decide +kernel)).inst 116 (by decide +kernel)).inst 5
+      (by decide +kernel)).inst 4 (by decide +kernel)) (by decide +kernel)
   have w := m.mp (Seq.pair g.first (Seq.pair t (Seq.pair s (Seq.pair n (Seq.pair b g.second)))))
   exact Seq.pair (Seq.pair (u.mp s) w.first) w.second
 
@@ -95,10 +98,11 @@ private def nextBound : Seq stepCtx (imp (liveImage 116 112 113) (reaches 5 113)
   have k : Seq stepCtx (invariant 4 124) := Seq.top.weak.weak.weak.weak.weak
   have b : Seq stepCtx (succAt 4 5) := Seq.top.weak.weak.weak.weak
   have a : Seq stepCtx (imp (succAt 4 5) (all 115 (imp (gap 115 4 124) (allLive 5 115)))) :=
-    k.inst 5 (by decide)
+    recast (k.inst 5 (by decide +kernel)) (by decide +kernel)
   have t : Seq stepCtx (imp (gap 116 4 124) (allLive 5 116)) :=
-    (a.mp b).inst 116 (by decide)
-  exact ((t.mp move.first).inst 112 (by decide)).inst 113 (by decide)
+    recast ((a.mp b).inst 116 (by decide +kernel)) (by decide +kernel)
+  exact recast (((t.mp move.first).inst 112 (by decide +kernel)).inst 113
+      (by decide +kernel)) (by decide +kernel)
 
 private def stepConclusion : Seq stepCtx (reaches 155 111) := by
   have a : Seq stepCtx (liveImage 115 110 111) := Seq.top.weak
@@ -110,13 +114,14 @@ private def stepConclusion : Seq stepCtx (reaches 155 111) := by
   have m : Seq stepCtx (imp (conj (natural 5) (conj (succAt 5 155)
       (conj (natural 111) (conj (natural 113) (conj (twice 113 117)
         (conj (le 117 111) (reaches 5 113))))))) (reaches 155 111)) :=
-    (((Seq.mp.liftTree j).inst 5 (by decide)).inst 113 (by decide)).inst 117 (by decide)
-  apply Seq.obtainEx applies _ (fresh (by decide)) (by decide)
-  apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+    recast ((((Seq.mp.liftTree j).inst 5 (by decide +kernel)).inst 113 (by decide +kernel)).inst 117
+      (by decide +kernel)) (by decide +kernel)
+  apply Seq.obtainEx applies _ (fresh (by decide +kernel)) (by decide +kernel)
+  apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
   let Γ := nextImage::ex 113 nextImage::stepCtx
   have v : Seq Γ nextImage := Seq.top
   have w := nextBound.weak.weak.mp v.first
-  apply Seq.obtainEx v.second _ (fresh (by decide)) (by decide)
+  apply Seq.obtainEx v.second _ (fresh (by decide +kernel)) (by decide +kernel)
   have y : Seq (doubleBound::Γ) doubleBound := Seq.top
   exact m.weak.weak.weak.mp (Seq.pair t.weak.weak.weak (Seq.pair b.weak.weak.weak
     (Seq.pair a.first.second.first.weak.weak.weak (Seq.pair v.first.first.second.first.weak
@@ -124,28 +129,28 @@ private def stepConclusion : Seq stepCtx (reaches 155 111) := by
 
 private def step : Rule (premise 124) (Induction.onNaturals (invariant 0 124)) := by
   have d : Seq [premise 124] (Induction.onNaturals (invariant 0 124)) := by
-    change Seq [premise 124] (all 4 (imp (natural 4) (imp (invariant 4 124)
-      (all 5 (imp (succAt 4 5) (invariant 5 124))))))
-    apply Seq.gen 4 _ (fresh (by decide))
+    rw [Induction.onNaturals, atFour, atFive]
+    apply Seq.gen 4 _ (fresh (by decide +kernel))
     apply Seq.intro
     apply Seq.intro
-    apply Seq.gen 5 _ (fresh (by decide))
+    apply Seq.gen 5 _ (fresh (by decide +kernel))
     apply Seq.intro
-    apply Seq.gen 155 _ (fresh (by decide))
+    apply Seq.gen 155 _ (fresh (by decide +kernel))
     apply Seq.intro
-    apply Seq.gen 115 _ (fresh (by decide))
+    apply Seq.gen 115 _ (fresh (by decide +kernel))
     apply Seq.intro
-    apply Seq.gen 110 _ (fresh (by decide))
-    apply Seq.gen 111 _ (fresh (by decide))
+    apply Seq.gen 110 _ (fresh (by decide +kernel))
+    apply Seq.gen 111 _ (fresh (by decide +kernel))
     apply Seq.intro
-    exact Seq.obtainEx successor stepConclusion (fresh (by decide)) (by decide)
+    exact Seq.obtainEx successor stepConclusion (fresh (by decide +kernel)) (by decide +kernel)
   exact d.intro.proof
 
 def propagate : Rule (premise 124) (Induction.result (invariant 0 124)) := by
   have h : Seq [premise 124] (premise 124) := Seq.top
   have b := (Seq.mp.liftTree beginAt).mp h
   have k := (Seq.mp.liftTree step).mp h
-  have i := Induction.guardedProof (invariant 0 124) ⟨by decide,by decide,by decide,by decide⟩
+  have i := Induction.guardedProof (invariant 0 124)
+    ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
   exact (((Seq.mp.liftTree i).mp b).mp k).intro.proof
 
 end LTF.UP1.Threshold

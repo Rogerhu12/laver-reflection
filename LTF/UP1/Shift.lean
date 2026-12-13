@@ -63,7 +63,9 @@ private def baseValue : Seq baseCtx (eq 121 90) := by
 
 private def base : Rule input (Induction.base (test 0)) := by
   have h : Seq baseCtx input := Seq.top.weak.weak.weak
-  have n : Seq baseCtx (natural 90) := eqMove baseValue h.first (by decide)
+  have n : Seq baseCtx (natural 90) := by
+    have a := eqMove baseValue h.first (by decide)
+    exact a
   have v : Seq baseCtx (all 91 (imp (succAt 90 91) (iteration 122 4 91))) := by
     apply Seq.gen 91 _ (fresh (by decide))
     apply Seq.intro

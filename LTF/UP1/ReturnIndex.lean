@@ -46,6 +46,19 @@ private def lift : Rule limit (ex 113 atSuccessor) := by
     ((Seq.mp.liftTree t).inst 14 (by decide)).inst 110 (by decide)
   exact a.proof
 
+private def compareTo (i : Fin 160) := imp (conj (nat 113) (nat i))
+  (imp (neg (mem i.val 113)) (le 113 i.val))
+
+private theorem comparisonChange :
+    (compareTo 121).change 121 111 = compareTo 111 := by decide +kernel
+
+private def comparison : Tree (compareTo 111) := by
+  have h : Seq [] (all 121 (compareTo 121)) :=
+    Seq.mp.liftTree (Tree.generalize 121 Order.linear)
+  have t : Seq [] ((compareTo 121).change 121 111) := h.inst 111 (by decide +kernel)
+  rw [comparisonChange] at t
+  exact t.proof
+
 private def unique : Rule (conj (lengthAt (mapped 110) 111) (lengthAt (mapped 110) 113))
     (eq 113 111) := by
   let a := conj (lengthAt (mapped 110) 111) (lengthAt (mapped 110) 113)
@@ -62,7 +75,7 @@ private def unique : Rule (conj (lengthAt (mapped 110) 111) (lengthAt (mapped 11
     Seq.deny x.second.second.first.weak ((n.weak.mp Seq.top).mp x.second.first.weak)
   have z : Seq [a] (imp (conj (nat 113) (nat 111))
       (imp (neg (mem 111 113)) (le 113 111))) :=
-    (Seq.mp.liftTree (Tree.generalize 121 Order.linear)).inst 111 (by decide)
+    Seq.mp.liftTree comparison
   exact (((z.mp (Seq.pair y.first x.first)).mp q).mp p).intro.proof
 
 def derive : Rule input (succAt 14 111) := by

@@ -45,7 +45,7 @@ private def zero : Rule (conj (vacuous 120) (natural 120)) (run 120 120) := by
     let Γ := [neg p,eq 162 120,a]
     have x : Seq Γ (eq 162 120) := Seq.top.weak
     have n : Seq Γ (neg p) := Seq.top
-    exact Seq.raa h.first.weak.weak (eqMove x n (by decide))
+    exact Seq.raa h.first.weak.weak (recast (eqMove x n (by decide)) (by decide +kernel))
   let t := Tree.generalize 156 (Tree.generalize 111 (Append.base p r clear))
   have k : Seq [a] (imp (conj (vacuous 120) (conj (natural 120) (all 162 (imp (eq 162 120) p))))
       (run 120 120)) :=
@@ -129,18 +129,21 @@ private def adaptTwice : Rule (read (B.ArithGraph.addition (123 : Fin 160) 123 1
   have b := (Seq.mp.liftTree (cut (Stage.liftEx 160 bodyTwice) renTwice)).mp h.second.second
   exact (Seq.pair h.first (Seq.pair h.second.first b)).intro.proof
 
+private def recast {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
+    (e : p = q) : Seq Γ q := e ▸ d
+
 private def zeroAt120 : Tree (all 113 (imp (conj (vacuous 120) (natural 113))
     (read (B.ArithGraph.addition (120 : Fin 160) 113 113)))) := by
   let t := Tree.generalize 156 (Tree.generalize 113 Add.zeroLeft)
   have h : Seq [] (all 113 (imp (conj (vacuous 120) (natural 113))
       (read (B.ArithGraph.addition (120 : Fin 160) 113 113)))) :=
-    (Seq.mp.liftTree t).inst 120 (by decide)
+    recast ((Seq.mp.liftTree t).inst 120 (by decide)) (by decide +kernel)
   exact h.proof
 
 private def zeroAt123 : Rule (conj (vacuous 120) (natural 123)) addZero := by
   have h : Seq [] (imp (conj (vacuous 120) (natural 123))
       (read (B.ArithGraph.addition (120 : Fin 160) 123 123))) :=
-    (Seq.mp.liftTree zeroAt120).inst 123 (by decide)
+    recast ((Seq.mp.liftTree zeroAt120).inst 123 (by decide)) (by decide +kernel)
   exact cut h.proof adaptZero
 
 private def firstLink : Rule (conj (vacuous 120) (natural 123)) (fromTo 120 123) := by
@@ -151,8 +154,8 @@ private def firstLink : Rule (conj (vacuous 120) (natural 123)) (fromTo 120 123)
   have y : Seq Γ (eq 164 123) := Seq.top.weak
   have n : Seq Γ (neg r) := Seq.top
   have u : Seq Γ (neg (read (B.ArithGraph.addition (120 : Fin 170) 123 164))) :=
-    eqMove x n (by decide)
-  have v : Seq Γ (neg addZero) := eqMove y u (by decide)
+    recast (eqMove x n (by decide)) (by decide +kernel)
+  have v : Seq Γ (neg addZero) := recast (eqMove y u (by decide)) (by decide +kernel)
   have w := Seq.raa k.weak.weak.weak v
   have b := Seq.gen 164 w.intro.intro (fresh (by decide))
   exact (Seq.gen 163 b (fresh (by decide))).intro.proof
@@ -165,8 +168,8 @@ private def secondLink : Rule (twice 123 111) (fromTo 123 111) := by
   have y : Seq Γ (eq 164 111) := Seq.top.weak
   have n : Seq Γ (neg r) := Seq.top
   have u : Seq Γ (neg (read (B.ArithGraph.addition (123 : Fin 170) 123 164))) :=
-    eqMove x n (by decide)
-  have v : Seq Γ (neg addTwice) := eqMove y u (by decide)
+    recast (eqMove x n (by decide)) (by decide +kernel)
+  have v : Seq Γ (neg addTwice) := recast (eqMove y u (by decide)) (by decide +kernel)
   have w := Seq.raa k.weak.weak.weak v
   have b := Seq.gen 164 w.intro.intro (fresh (by decide))
   exact (Seq.gen 163 b (fresh (by decide))).intro.proof
