@@ -9,7 +9,7 @@ from membership of the new code in its successor. -/
 set_option maxRecDepth 8192
 
 namespace LTF.UD1.Quotient
-open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
+open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.C.Hilbert.Readout
 open LTF.U1 LTF.U1.Arithmetic
 open Iteration (N fresh)
 open Radix (add mul)

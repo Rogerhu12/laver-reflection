@@ -7,7 +7,7 @@ below the current one by the earlier-entry comparison. -/
 set_option maxRecDepth 8192
 
 namespace LTF.UD1.MulLower
-open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
+open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.C.Hilbert.Readout
 open LTF.U1 LTF.U1.Arithmetic
 open Iteration (N fresh)
 open GraphStep (castSeq)

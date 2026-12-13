@@ -68,7 +68,8 @@ def backOut : Sub setup zeroView (eq 122) :=
     (by intro i; unfold zeroView; rw [change_same]) (fun _ => rfl)
 
 def toDigit : Map setup proposed digit :=
-  applyCell (clear (by decide +kernel)) backSize backRow (reflSub (eq 121)) backOut
+  applyCell (d:=sizeTerm) (a:=oneView) (b:=eq 121) (x:=zeroView)
+    (d':=eq 70) (a':=eq 120) (b':=eq 121) (x':=eq 122) (clear (by decide +kernel)) backSize backRow (reflSub (eq 121)) backOut
 
 def firstZero := all 121 (imp (mem 121 72) (imp (pos 121) (neg proposed)))
 def premise := conj sizeHyp (GuardBounds.guarded (neg digit))

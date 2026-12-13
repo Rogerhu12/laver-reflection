@@ -33,6 +33,26 @@ private def renameOne {Γ : List Formula} {i : Nat} (j : Nat) {p q : Formula}
 
 theorem below (x : Index) {i : Nat} (h : 136 ≤ i) : x.val ≠ i := by omega
 
+private theorem obs0 (x y v : Index) :
+    observation 145 139 151 143 x y v = conj (eq 145 x.val)
+      (conj (eq 139 y.val) (conj (eq 151 v.val) (payload 145 139 151 143))) := rfl
+
+private theorem obs1 (x y v : Index) :
+    observation 145 139 151 142 x y v = conj (eq 145 x.val)
+      (conj (eq 139 y.val) (conj (eq 151 v.val) (payload 145 139 151 142))) := rfl
+
+private theorem obs2 (x y v : Index) :
+    observation 145 139 152 142 x y v = conj (eq 145 x.val)
+      (conj (eq 139 y.val) (conj (eq 152 v.val) (payload 145 139 152 142))) := rfl
+
+private theorem obs3 (x y v : Index) :
+    observation 145 138 152 142 x y v = conj (eq 145 x.val)
+      (conj (eq 138 y.val) (conj (eq 152 v.val) (payload 145 138 152 142))) := rfl
+
+private theorem obs4 (x y v : Index) :
+    observation 141 138 152 142 x y v = conj (eq 141 x.val)
+      (conj (eq 138 y.val) (conj (eq 152 v.val) (payload 141 138 152 142))) := rfl
+
 private theorem changeProduct : (payload 145 139 151 142).change 142 143 =
     payload 145 139 151 143 := by decide +kernel
 
@@ -42,8 +62,8 @@ private def copyProduct {Γ : List Formula} {x y v : Index} (d : Seq Γ (leftDat
   · have a : x.val ≠ 142 := below x (by decide)
     have b : y.val ≠ 142 := below y (by decide)
     have c : v.val ≠ 142 := below v (by decide)
-    simp [leftData,observation,conj,change,a,b,c,changeProduct]
-  · simp [observation,conj,allowed,
+    simp [leftData,obs0,obs1,obs2,obs3,obs4,conj,change,a,b,c,changeProduct]
+  · simp [obs0,obs1,obs2,obs3,obs4,conj,allowed,
       show (payload 145 139 151 142).allowed 142 143 = true by decide]
 
 private theorem changeSum : (payload 145 139 152 142).change 152 151 =
@@ -55,8 +75,8 @@ private def copySum {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 142 (obs
   · have a : x.val ≠ 152 := below x (by decide)
     have b : y.val ≠ 152 := below y (by decide)
     have c : v.val ≠ 152 := below v (by decide)
-    simp [observation,ex,conj,change,a,b,c,changeSum]
-  · simp [observation,ex,conj,allowed,
+    simp [obs0,obs1,obs2,obs3,obs4,ex,conj,change,a,b,c,changeSum]
+  · simp [obs0,obs1,obs2,obs3,obs4,ex,conj,allowed,
       show (payload 145 139 152 142).allowed 152 151 = true by decide]
 
 private theorem changeRemainder : (payload 145 138 152 142).change 138 139 =
@@ -68,8 +88,8 @@ private def copyRemainder {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 15
   · have a : x.val ≠ 138 := below x (by decide)
     have b : y.val ≠ 138 := below y (by decide)
     have c : v.val ≠ 138 := below v (by decide)
-    simp [observation,ex,conj,change,a,b,c,changeRemainder]
-  · simp [observation,ex,conj,allowed,
+    simp [obs0,obs1,obs2,obs3,obs4,ex,conj,change,a,b,c,changeRemainder]
+  · simp [obs0,obs1,obs2,obs3,obs4,ex,conj,allowed,
       show (payload 145 138 152 142).allowed 138 139 = true by decide]
 
 private theorem changeQuotient : (payload 141 138 152 142).change 141 145 =
@@ -81,8 +101,8 @@ private def copyQuotient {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 138
   · have a : x.val ≠ 141 := below x (by decide)
     have b : y.val ≠ 141 := below y (by decide)
     have c : v.val ≠ 141 := below v (by decide)
-    simp [observation,ex,conj,change,a,b,c,changeQuotient]
-  · simp [observation,ex,conj,allowed,
+    simp [obs0,obs1,obs2,obs3,obs4,ex,conj,change,a,b,c,changeQuotient]
+  · simp [obs0,obs1,obs2,obs3,obs4,ex,conj,allowed,
       show (payload 141 138 152 142).allowed 141 145 = true by decide]
 
 private def turn {x y v : Index} : Rule (leftData x y v) (second x y v) := by
@@ -93,7 +113,7 @@ theorem hidden (x y v : Index) {i : Nat} (hi : 136 ≤ i)
     (a : i ≠ 141) (b : i ≠ 138) (c : i ≠ 152)
     (p : (payload 141 138 152 142).occurs i = false) :
     (second x y v).occurs i = false := by
-  simp [second,ex,rightData,observation,conj,occurs,a,b,c,p,
+  simp [second,ex,rightData,obs0,obs1,obs2,obs3,obs4,conj,occurs,a,b,c,p,
     Ne.symm (below x hi),Ne.symm (below y hi),Ne.symm (below v hi)]
 
 def mirror (x y v : Index) : Rule (first x y v) (second x y v) :=

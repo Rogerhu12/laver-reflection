@@ -37,25 +37,29 @@ private def localOrder : Rule (joined x y u w v) (conclusion x y u w) := by
   have h : Seq Γ (joined x y u w v) := Seq.top
   have a := h.first
   have b := h.second.first
+  have aq : Seq Γ (eq 145 x.val) := a.first
+  have bq : Seq Γ (eq 141 u.val) := b.first
+  have ar : Seq Γ (eq 139 y.val) := a.second.first
+  have br : Seq Γ (eq 138 w.val) := b.second.first
   have p : Seq Γ BlockOrder.inputs :=
     Seq.pair h.second.second (Seq.pair a.second.second.second b.second.second.second)
   have n : Seq (neg (eq 151 152)::Γ) (neg (eq 151 152)) := Seq.top
   have e : Seq Γ (eq 151 152) :=
     Seq.raa a.second.second.first.weak (eqMove b.second.second.first.weak n rfl)
   have t := (Seq.mp.liftTree BlockOrder.sameValue).mp (Seq.pair p e)
-  have d : Seq Γ (exclusions x.val 141 139 138) := eqMove a.first t rfl
+  have d : Seq Γ (exclusions x.val 141 139 138) := eqMove aq t rfl
   have r : Seq Γ (exclusions x.val u.val 139 138) := by
     have k : x.val ≠ 141 := below x (by decide)
-    simpa [exclusions,conj,change,k] using eqMove b.first d rfl
+    simpa [exclusions,conj,change,k] using eqMove bq d rfl
   have q : Seq Γ (exclusions x.val u.val y.val 138) := by
     have k : x.val ≠ 139 := below x (by decide)
     have j : u.val ≠ 139 := below u (by decide)
-    simpa [exclusions,conj,change,k,j] using eqMove a.second.first r rfl
+    simpa [exclusions,conj,change,k,j] using eqMove ar r rfl
   have s : Seq Γ (conclusion x y u w) := by
     have k : x.val ≠ 138 := below x (by decide)
     have j : u.val ≠ 138 := below u (by decide)
     have l : y.val ≠ 138 := below y (by decide)
-    simpa [conclusion,exclusions,conj,change,k,j,l] using eqMove b.second.first q rfl
+    simpa [conclusion,exclusions,conj,change,k,j,l] using eqMove br q rfl
   exact s.intro.proof
 
 private theorem freeResult {i : Nat} (hi : 136 ≤ i) :
@@ -68,7 +72,9 @@ private theorem freeRight {i : Nat} (hi : 136 ≤ i)
     (p : (payload 141 138 152 142).occurs i = false)
     (k : addLaw.occurs i = false) :
     (conj (rightData u w v) addLaw).occurs i = false := by
-  simp [conj,rightData,observation,occurs,a,b,c,p,k,Ne.symm (below u hi),
+  change (conj (conj (eq 141 u.val) (conj (eq 138 w.val) (conj (eq 152 v.val)
+    (payload 141 138 152 142)))) addLaw).occurs i = false
+  simp [conj,occurs,a,b,c,p,k,Ne.symm (below u hi),
     Ne.symm (below w hi),Ne.symm (below v hi)]
 
 private theorem freeLeft {i : Nat} (hi : 136 ≤ i)
@@ -76,7 +82,9 @@ private theorem freeLeft {i : Nat} (hi : 136 ≤ i)
     (p : (payload 145 139 151 143).occurs i = false)
     (k : addLaw.occurs i = false) :
     (conj (BlockView.first x y v) addLaw).occurs i = false := by
-  simp [conj,BlockView.first,ex,leftData,observation,occurs,a,b,c,p,k,
+  change (conj (ex 145 (ex 139 (ex 151 (ex 143 (conj (eq 145 x.val)
+    (conj (eq 139 y.val) (conj (eq 151 v.val) (payload 145 139 151 143)))))))) addLaw).occurs i = false
+  simp [conj,ex,occurs,a,b,c,p,k,
     Ne.symm (below x hi),Ne.symm (below y hi),Ne.symm (below v hi)]
 
 private def firstClosed : Rule (conj (BlockView.first x y v) (conj (rightData u w v) addLaw))

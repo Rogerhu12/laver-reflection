@@ -33,11 +33,11 @@ def chosen : Rule given (term 126) := by
   have u : Seq [given] (ex 151 p) := by
     apply Seq.deny (Seq.pair (Seq.ax (.refl 120)) (Seq.pair h.second.first a)).weak
     let k := all 151 (neg p)
-    exact (Seq.top : Seq [k,given] k).inst 124 (by decide +kernel)
+    exact recast ((Seq.top : Seq [k,given] k).inst 124 (by decide +kernel)) (by decide +kernel)
   have v : Seq [given] (term 126) := by
     apply Seq.deny u.weak
     let k := all 150 (neg (ex 151 (fields 126)))
-    exact (Seq.top : Seq [k,given] k).inst 120 (by decide +kernel)
+    exact recast ((Seq.top : Seq [k,given] k).inst 120 (by decide +kernel)) (by decide +kernel)
   exact v.intro.proof
 
 def compare : Map given (term 146) (eq 146 126) := by
@@ -47,14 +47,14 @@ def compare : Map given (term 146) (eq 146 126) := by
   have o : Seq Γ (imp (lit 1 151) (imp one (eq 151 124))) :=
     ((Seq.mp.liftTree AddOne.oneUnique).inst 151 (by decide +kernel)).inst 124 (by decide +kernel)
   have e := (o.mp a.second.first).mp t.second.first
-  have g : Seq Γ (G 150 124 146) := eqMove e a.second.second (by decide +kernel)
+  have g : Seq Γ (G 150 124 146) := recast (eqMove e a.second.second (by decide +kernel)) (by decide +kernel)
   have k : Seq Γ (G 120 124 146) := by
     have n : Seq (neg (G 120 124 146)::Γ) (neg (G 150 124 146)) :=
-      eqMove a.first.weak (Seq.top (p:=neg (G 120 124 146))) (by decide +kernel)
+      recast (eqMove a.first.weak (Seq.top (p:=neg (G 120 124 146))) (by decide +kernel)) (by decide +kernel)
     exact Seq.raa g.weak n
   have s : Seq Γ (imp one (imp (AddOne.add 120 146) (succAt 120 146))) :=
-    ((Seq.mp.liftTree (Tree.generalize 140 (Tree.generalize 142 AddOne.forward))).inst
-      120 (by decide +kernel)).inst 146 (by decide +kernel)
+    recast (((Seq.mp.liftTree (Tree.generalize 140 (Tree.generalize 142 AddOne.forward))).inst
+      120 (by decide +kernel)).inst 146 (by decide +kernel)) (by decide +kernel)
   have u := (s.mp t.second.first).mp ((Seq.mp.liftTree downGraph).mp k)
   have b : Seq Γ (imp (succAt 120 146) (imp (succAt 120 126) (eq 146 126))) :=
     (((Seq.mp.liftTree (Tree.generalize 4 (Tree.generalize 8 (Tree.generalize 5

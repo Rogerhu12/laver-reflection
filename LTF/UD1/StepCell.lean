@@ -20,7 +20,7 @@ def target (z : Nat) := (term 144).change 144 z
 def firstSub : Sub given (eq 124) first := by
   have h : Seq [eq 124 144,given] given := Seq.top.weak
   have e : Seq [eq 124 144,given] (eq 124 144) := Seq.top
-  have r : Seq [eq 124 144,given] (lit 1 144) := eqMove e h.second.first (by decide +kernel)
+  have r : Seq [eq 124 144,given] (lit 1 144) := recast (eqMove e h.second.first (by decide +kernel)) (by decide +kernel)
   exact substitute (p:=eq 124) (q:=first)
     (by unfold first; rw [change_same]; exact r.intro.intro.proof)
     (by decide +kernel) (by unfold first; rw [change_same]; decide +kernel)
@@ -29,7 +29,7 @@ def firstSub : Sub given (eq 124) first := by
 def lastSub : Sub given (eq 125) last := by
   have h : Seq [eq 125 144,given] given := Seq.top.weak
   have e : Seq [eq 125 144,given] (eq 125 144) := Seq.top
-  have r : Seq [eq 125 144,given] (lit 0 144) := eqMove e h.second.second.first (by decide +kernel)
+  have r : Seq [eq 125 144,given] (lit 0 144) := recast (eqMove e h.second.second.first (by decide +kernel)) (by decide +kernel)
   exact substitute (p:=eq 125) (q:=last)
     (by unfold last; rw [change_same]; exact r.intro.intro.proof)
     (by decide +kernel) (by unfold last; rw [change_same]; decide +kernel)
@@ -38,7 +38,7 @@ def lastSub : Sub given (eq 125) last := by
 def targetSub : Sub given (eq 126) target := by
   have h : Seq [eq 126 144,given] given := Seq.top.weak
   have e : Seq [eq 126 144,given] (eq 126 144) := Seq.top
-  have r : Seq [eq 126 144,given] (term 144) := eqMove e ((Seq.mp.liftTree chosen).mp h) (by decide +kernel)
+  have r : Seq [eq 126 144,given] (term 144) := recast (eqMove e ((Seq.mp.liftTree chosen).mp h) (by decide +kernel)) (by decide +kernel)
   exact substitute (p:=eq 126) (q:=target)
     (by unfold target; rw [change_same]; exact r.intro.intro.proof)
     (by decide +kernel) (by unfold target; rw [change_same]; decide +kernel)

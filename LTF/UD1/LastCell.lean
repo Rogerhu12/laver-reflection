@@ -8,7 +8,7 @@ that the old code is nonzero. -/
 set_option maxRecDepth 8192
 
 namespace LTF.UD1.Radix
-open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
+open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.C.Hilbert.Readout
 open LTF.U1 LTF.U1.Arithmetic
 open Iteration (N fresh)
 open PackingPrefix (address)
@@ -85,7 +85,8 @@ private def operands : Rule withNames (imp (eq 128 4) CellWrite.common) := by
   have p : Seq Γ (pow 134 128 136) :=
     exactAt (eqMove (e.mp Seq.top) ((Seq.mp.liftTree previous).mp o) (by decide +kernel)) (by decide +kernel)
   have b : Seq Γ (imp (nat 137) (imp one (iff (add 137 124 126) (succAt 137 126)))) :=
-    (((Seq.mp.liftTree AddOne.comparison).mp t.first).inst 137 (by decide +kernel)).inst 126 (by decide +kernel)
+    exactAt ((((Seq.mp.liftTree AddOne.comparison).mp t.first).inst 137
+      (by decide +kernel)).inst 126 (by decide +kernel)) (by decide +kernel)
   have v := ((b.mp (Alpha.convert n (by decide +kernel))).mp u).second.mp h.second.second.first
   have z := a.second.mp o.second.first
   exact (Seq.pair (Seq.pair u z) (Seq.pair p v)).intro.intro.proof

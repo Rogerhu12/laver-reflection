@@ -8,22 +8,6 @@ namespace LTF.UD1.Nested
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Arithmetic
 
-private theorem unchanged (p : Formula) (i j : Nat)
-    (h : p.occurs i = false) : p.change i j = p := by
-  induction p with
-  | eq a b | mem a b =>
-    simp [occurs] at h
-    simp [change, Ne.symm h.1, Ne.symm h.2]
-  | neg a ih => simp [change, ih h]
-  | imp a b ih jh =>
-    simp [occurs] at h
-    simp [change, ih h.1, jh h.2]
-  | all a b ih =>
-    by_cases e : i = a
-    · simp [change,e]
-    have v : b.occurs i = false := by simpa [occurs,e] using h
-    simp [change, Ne.symm e, ih v]
-
 private def close {p q r : Formula} (i : Nat) (f : q.occurs i = false)
     (g : r.occurs i = false) (d : Rule (conj p q) r) :
     Rule (conj (ex i p) q) r := by
@@ -63,12 +47,7 @@ private def matching := conj addLaw
   (conj (BlockView.first 130 131 127) (BlockView.first 133 134 127))
 
 private theorem movePair : (imp BlockUnique.inputs BlockUnique.result).change 132 127 =
-    imp matching BlockUnique.result := by
-  have a := unchanged (BlockView.payload 145 139 151 143) 132 127 (by decide)
-  have b := unchanged addLaw 132 127 (by decide)
-  have c := unchanged BlockUnique.result 132 127 (by decide)
-  simp [BlockUnique.inputs,matching,BlockView.first,BlockView.leftData,
-    BlockView.observation,ex,conj,change,a,b,c]
+    imp matching BlockUnique.result := by decide +kernel
 
 private def secondPass : Rule matching BlockUnique.result := by
   have t := (Seq.mp.liftTree (Δ := []) (Tree.generalize 132 BlockUnique.derive)).inst 127 (by decide)
@@ -76,9 +55,7 @@ private def secondPass : Rule matching BlockUnique.result := by
   exact t.proof
 
 private theorem sameDividend : (BlockView.first 130 131 126).change 126 127 =
-    BlockView.first 130 131 127 := by
-  have a := unchanged (BlockView.payload 145 139 151 143) 126 127 (by decide)
-  simp [BlockView.first,BlockView.leftData,BlockView.observation,ex,conj,change,a]
+    BlockView.first 130 131 127 := by decide +kernel
 
 private def innerRead : Rule (conj innerAt (conj addLaw (eq 126 127))) (eq 122 123) := by
   let H := conj innerAt (conj addLaw (eq 126 127))

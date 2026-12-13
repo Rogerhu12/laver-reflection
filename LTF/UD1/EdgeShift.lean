@@ -60,7 +60,13 @@ theorem quiet {i : Nat} (lo : 8 ≤ i) (hi : i < 140) (k : Kind) (x y z : Nat) :
   have a : i ≠ 140 := by omega
   have b : i ≠ 141 := by omega
   have c : i ≠ 142 := by omega
-  simp [edge,occurs,free lo hi k,a,b,c,Bool.or_assoc]
+  have az : (i == 140) = false := by simp [a]
+  have bz : (i == 141) = false := by simp [b]
+  have cz : (i == 142) = false := by simp [c]
+  have au : (i != 140) = true := by simp [a]
+  have bu : (i != 141) = true := by simp [b]
+  have cu : (i != 142) = true := by simp [c]
+  simp [edge,occurs,free lo hi k,az,bz,cz,au,bu,cu,Bool.or_assoc]
 
 private theorem safe (p : Formula) (i j : Nat) (h : p.occurs i = false) :
     p.allowed i j = true := by
