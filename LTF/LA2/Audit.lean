@@ -1,6 +1,6 @@
 import LTF.LA2.Stripped
 import LTF.LA2.Diagonal
-import LTF.LA2.Row5
+import LTF.LA2.AllLanes
 import LTF.LA2.Pad
 import LTF.LA2.Direct
 import LTF.LA2.Suffix
@@ -25,6 +25,10 @@ set_option maxRecDepth 4096
 
 #check (Scan.invalid : Proof [I.Lines.suffix,Scan.tag5,.ex L1.ZFStep.directLane]
   (.neg (valid r.truth)))
+#check Scan.sameClaim
+#check Scan.equalityTrace
+#check Scan.readDiagonal
+#check (Scan.invalidAll : Proof [I.Lines.active,Scan.tag5] (.neg (valid r.truth)))
 #check Pad.obstruct
 #check Pad.refutation
 
@@ -43,7 +47,7 @@ structure Other where
   one : Proof (semanticCtx Signs.truth) (Block.openBinder block)
   endAt : Proof (semanticCtx Signs.truth) (Block.matrix block)
 
-def other (h : Remaining) : Other where
+theorem other (h : Remaining) : Other := {
   zf := h.zf
   high := r.topOfRecord q a (E.Coded.make r) (E.Coded.time _) h.domain
     (E.Coded.decision _) h.forward h.reverse (unitRow h.domain h.window)
@@ -54,6 +58,7 @@ def other (h : Remaining) : Other where
   beginning := h.beginning
   one := h.one
   endAt := h.endAt
+}
 
 def impossible : Form 6 := .neg (.eq (.num 0) (.num 0))
 

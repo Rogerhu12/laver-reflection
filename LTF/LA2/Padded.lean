@@ -67,6 +67,7 @@ theorem accepts {p : B.Tape} {c : B.Fm} (ok : B.check (.te B.embedding) p c = tr
     B.prf_num (check ok)
   exact (I.Lines.prf (M := N) Fin.elim0 _ _).mp (sound cert Fin.elim0)
 
+omit [IsPA M] in
 theorem targetTape (p : B.Tape) (c : B.Fm) (ρ : Fin 3 → M)
     (h : sat ρ (target p c)) : ρ 0 = num (extend p) :=
   ((sat_and ..).mp h).1

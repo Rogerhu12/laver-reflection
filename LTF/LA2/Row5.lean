@@ -19,7 +19,7 @@ private theorem different {k : Nat} {xs : List M} {i : M}
     (e : H.pack k xs = H.pack 5 [i]) (ne : k ≠ 5) : False :=
   ne (num_inj.mp (pair_inj e).1)
 
-private theorem diagonalOf (h : Checker.Cases o c) (i : M)
+theorem diagonalOf (h : Checker.Cases o c) (i : M)
     (e : o = H.pack 5 [i]) : c = diag i := by
   cases h with
   | refl x =>
@@ -35,7 +35,8 @@ private theorem checked :
     Proof [] (.imp L1.ZFStep.directLane (B.prfAt (.var 1) (.var 0))) :=
   .intro (B.Raw.unionL (.here _ _))
 
-private theorem tagAt (ρ : Fin 7 → M) (ht : sat ρ tag5) :
+omit [IsPA M] in
+theorem tagAt (ρ : Fin 7 → M) (ht : sat ρ tag5) :
     ∃ i q p, ρ 0 = row q (one 0 (one 5 i)) p := by
   simp only [tag5,I.Instruction.starts,sat_ex,sat] at ht
   exact ht
@@ -50,7 +51,8 @@ private theorem conclusionAt (ρ : Fin 7 → M) (q i p c : M)
     (q := q) (c := c) (small (i := 5) (by decide)) hc
   exact diagonalOf h.2 i rfl
 
-private theorem moveClaim (ρ : Fin 7 → M) (c i : M) (eq : c = diag i)
+omit [IsPA M] in
+theorem moveClaim (ρ : Fin 7 → M) (c i : M) (eq : c = diag i)
     (pr : sat (ext c ρ) (B.prfAt (.var 1) (.var 0))) :
     sat ρ hasReflexive := by
   subst c
