@@ -1,8 +1,9 @@
 # G · Adjacent levels
 
-The entry point is `LTF.G.Arena.representLevel` in `Derive.lean`.
-`Arena.Language` supplies slots for pure predicates and four instances of
-raw inclusion elementarity. `Arena.level` derives the required row and
+The entry point is `LTF.G.Arena.fromRecords` in `RawSyntax.lean`.
+`Arena.reflects` proves four raw transfer instances by relativization of
+explicit formulas in eight slots. The remaining inputs are `Arena` and
+availability of pure tests on a cut and on the adjacent higher cut. `Arena.level` derives the required row and
 bisimulation operations. No quotient closure assumption is needed.
 `Arena` requires F's shift, cut laws and E/F's eligible record outputs with
 their two read cases. `Arena.tests` derives all three names from readability of pure predicates.

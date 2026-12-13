@@ -1,4 +1,4 @@
-import LTF.G.Derive
+import LTF.G.RawSyntax
 import LTF.G.Interpret
 import LTF.G.Bottom
 import LTF.G.Instance
@@ -30,6 +30,8 @@ example (x y : (B.level D n).World) :
   let A := B.adjacent D n
   exact ⟨⟨fun e => A.toLift.inj e,congrArg A.inc⟩,A.mem_iff x y⟩
 
+#check Arena.fromRecords
+#print axioms Arena.fromRecords
 #check Arena.representLevel
 #check exactRange
 #check Arena.bottomRow
