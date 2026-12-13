@@ -118,17 +118,32 @@ theorem sat_member (σ : Fin 33 → R) (ok : sat σ slots.checked)
 
 private def test : Form 12 := compareAt.inst (Laver.Arith.next (.var 2))
 
+private theorem compareModel (σ : Fin 33 → R) (hσ : sat σ slots.checked)
+    (ρ : Fin 8 → R) (r : ρ 3 = pack (input σ)) (k x y : R)
+    (q : Scope (input σ) (S (val σ slots.count)) k x y) :
+    let e := env ρ (descriptor (input σ)) k x y
+    sat (ext (answerM k) e) readAt ↔ sat (ext (S k) e) compareAt := by
+  let e := env ρ (descriptor (input σ)) k x y
+  change sat (ext (answerM k) e) readAt ↔ sat (ext (S k) e) compareAt
+  rw [readAt,compareAt,usingFixed ρ r,usingFixed ρ r,sat_moves]
+  exact sat_member σ hσ (k := k) (bind (input σ) (ext (answerM k) e))
+    (fields 13) (.var 8) (.var 10) (.var 9) rfl rfl q
+
+private theorem readTest (ρ : Fin 8 → R) (z k x y : R) :
+    let e := env ρ z k x y
+    sat e (.iff restriction.read test) ↔
+      (sat (ext (answerM k) e) readAt ↔ sat (ext (S k) e) compareAt) := by
+  dsimp only
+  rw [sat_iff,Query.read,test,sat_inst,sat_inst]
+  <;> rfl
+
 theorem pairIff {Γ : Context 8} (tr : Proof Γ trial5.lift.lift.lift) :
     Proof (restriction.ready Γ) (.iff restriction.read test) := by
   apply consequence
   intro M _ _ τ h
   obtain ⟨ρ,z,k,x,y,rfl⟩ := splitEnv τ
   obtain ⟨σ,hσ,r,rfl,q⟩ := inspect tr ρ z k x y (tailCtx h)
-  let e := env ρ (descriptor (input σ)) k x y
-  rw [sat_iff,Query.read,test,sat_inst,sat_inst]
-  change sat (ext (answerM k) e) readAt ↔ sat (ext (S k) e) compareAt
-  rw [readAt,compareAt,usingFixed ρ r,usingFixed ρ r,sat_moves]
-  exact sat_member σ hσ (k := k) (bind (input σ) (ext (answerM k) e)) (fields 13) (.var 8) (.var 10) (.var 9) rfl rfl q
+  exact (readTest ρ _ k x y).mpr (compareModel σ hσ ρ r k x y q)
 
 theorem forwardOfTrial {Γ : Context 8} (tr : Proof Γ trial5.lift.lift.lift) :
     restriction.Forward Γ := by
