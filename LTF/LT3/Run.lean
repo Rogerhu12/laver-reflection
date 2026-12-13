@@ -131,4 +131,16 @@ theorem rejectRun : Proof [] (.neg (hide 14 4 (Top.run a))) := by
     (Proof.here (Top.run a) []).snd.snd.snd.snd.fst
   exact sound noEntry σ (soundCtx first σ (ctx.cons run))
 
+/-- The choice of trace cannot remove the obstruction. -/
+theorem runIff : Top.RunProof a Δ ↔ Proof Δ (.neg (.eq (.num 0) (.num 0))) := by
+  constructor
+  · intro h
+    apply I.consequence
+    intro M _ _ ρ ctx
+    exact (sound rejectRun ρ (soundCtx (Top.criticalPart a h) ρ ctx)).elim
+  · intro bad
+    have derive (p : Form 14) : Proof Δ p :=
+      .reductio (q := .eq (.num 0) (.num 0)) (.refl _) (bad.more _)
+    exact critical (derive _) (derive _)
+
 end LTF.LT3

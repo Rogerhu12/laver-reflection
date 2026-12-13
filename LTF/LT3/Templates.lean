@@ -5,7 +5,8 @@ The reduction is a theorem for all models of PA and all assignments.
 The two graph-entry obstructions are exposed independently of the
 assembly that uses T10. -/
 namespace LTF.LT3
-open Laver.Arith LTF.A.Model LTF.L1 LTF.Endpoint (a)
+open Laver.Arith LTF.A.Model LTF.L1
+open LTF.Endpoint (a)
 open LTF.B.EmbeddingFormula
 
 set_option maxRecDepth 4096
