@@ -89,6 +89,14 @@ private theorem evalNext (ρ : Env 10) (d : T) :
 private theorem evalVar (ρ : Env 10) (i : Fin 10) :
     (Term.var i).eval ρ = ρ i := rfl
 
+private theorem evalStep (ρ : Env 10) (d z p : T) :
+    (exF (name d) (andF p (succAt (name d) z))).eval ρ =
+      B.node 2 [B.node 4 [d.eval ρ+3,B.node 2 [
+        B.node 2 [B.node 3 [p.eval ρ,B.node 2 [(bindName 0 (d.eval ρ+3)
+          (bindName 1 (z.eval ρ) (B.succAt 0 1))).code]]]]]] := by
+  rw [evalEx,evalConj,evalSucc,evalName]
+  rfl
+
 private theorem zeroSound (w : B.Fm)
     (ok : ∀ d j z, C.Value (raw 1 0 0) d j z (bindName 0 z w).code) :
     Horn.Sound C.Correct (fact (value (src 1 (.num 0) (.num 0)) (.var 6) (.var 2) (.var 3)
@@ -153,7 +161,7 @@ private theorem termsCorrect (c : Clause) (hc : c ∈ terms) : Horn.Sound C.Corr
   · simp only [Horn.Sound, fact, valRow, evalEq]
     exact fun ρ _ _ => C.variableAt (ρ 0) (ρ 1) (ρ 2) (ρ 3)
   · exact C.zeroSound (B.nm 0 0) C.zeroAt
-  · simp only [Horn.Sound, one, valRow, evalEx, evalConj, evalSucc, evalVar, evalName, evalNext]
+  · simp only [Horn.Sound, one, valRow, evalStep, evalVar, evalName, evalNext]
     exact fun ρ h _ => successor (j := ρ 2) h (ρ 3)
   · exact C.binCorrect B.ArithGraph.addition 3 Nat.add (A.Tm.add) C.plus
       (fun _ _ => rfl) (fun _ _ _ => rfl)

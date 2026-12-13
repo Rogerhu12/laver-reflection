@@ -86,7 +86,7 @@ def Blk (R : Reading M) (k c d p : M) : Prop :=
 
 def TrueBlock (r : M) := ∃ k c, r = pair k c ∧ PrefixPA.Accept k c (num 0)
 
-def inv (R : Reading M) : Inv M :=
+def inv (R : Reading M) : PAInd.Inv M :=
   ⟨Val R, Mat R, Blk R, fun r p => (R.closed p ↔ TrueBlock r)⟩
 
 end LTF.I.Translate.Internal
