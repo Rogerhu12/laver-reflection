@@ -86,20 +86,49 @@ private def generation : Rule lang formation := by
     alpha h.first.second.second.second (by decide)
   exact (Seq.pair ((Seq.mp.liftTree z.intro.proof).mp d) (Seq.pair b c)).intro.proof
 
-private def truth₀ : Rule sat₀ (truth 3 8) := by
+private def atom₀ : Rule sat₀ (imp (maps 10 6 3)
+    (clause 1 6 6 (iff (query 8 52 10) (reads 10 50 51)))) := by
   let Γ := [maps 10 6 3,sat₀]
   have h : Seq Γ sat₀ := Seq.top.weak
   have m : Seq Γ (maps 10 6 3) := Seq.top
   have a : Seq Γ (OpenB.read (B.EmbeddingFormula.mapsTo (10 : Fin 11) 6 3)) :=
-    alpha m (by decide)
+    alpha m (by decide +kernel)
   have t := h.second.spec.mp a
-  have x : Seq Γ (clause 1 6 6 (iff (query 8 52 10) (reads 10 50 51))) :=
-    alpha t.second.first (by decide)
-  have y : Seq Γ (clause 3 7 7 (iff (query 8 52 10)
-      (imp (query 8 50 10) (query 8 51 10)))) :=
-    alpha t.second.second.second.first (by decide)
-  have z : Seq Γ (clause 4 6 7 (iff (query 8 52 10) (each 3 8 10 50 51))) :=
-    alpha t.second.second.second.second (by decide)
+  have d : Seq Γ (clause 1 6 6 (iff (query 8 52 10) (reads 10 50 51))) :=
+    alpha t.second.first (by decide +kernel)
+  exact d.intro.intro.proof
+
+private def arrow₀ : Rule sat₀ (imp (maps 10 6 3)
+    (clause 3 7 7 (iff (query 8 52 10) (imp (query 8 50 10) (query 8 51 10))))) := by
+  let Γ := [maps 10 6 3,sat₀]
+  have h : Seq Γ sat₀ := Seq.top.weak
+  have m : Seq Γ (maps 10 6 3) := Seq.top
+  have a : Seq Γ (OpenB.read (B.EmbeddingFormula.mapsTo (10 : Fin 11) 6 3)) :=
+    alpha m (by decide +kernel)
+  have t := h.second.spec.mp a
+  have d : Seq Γ (clause 3 7 7 (iff (query 8 52 10) (imp (query 8 50 10) (query 8 51 10)))) :=
+    alpha t.second.second.second.first (by decide +kernel)
+  exact d.intro.intro.proof
+
+private def quant₀ : Rule sat₀ (imp (maps 10 6 3)
+    (clause 4 6 7 (iff (query 8 52 10) (each 3 8 10 50 51)))) := by
+  let Γ := [maps 10 6 3,sat₀]
+  have h : Seq Γ sat₀ := Seq.top.weak
+  have m : Seq Γ (maps 10 6 3) := Seq.top
+  have a : Seq Γ (OpenB.read (B.EmbeddingFormula.mapsTo (10 : Fin 11) 6 3)) :=
+    alpha m (by decide +kernel)
+  have t := h.second.spec.mp a
+  have d : Seq Γ (clause 4 6 7 (iff (query 8 52 10) (each 3 8 10 50 51))) :=
+    alpha t.second.second.second.second (by decide +kernel)
+  exact d.intro.intro.proof
+
+private def truth₀ : Rule sat₀ (truth 3 8) := by
+  let Γ := [maps 10 6 3,sat₀]
+  have h : Seq Γ sat₀ := Seq.top.weak
+  have m : Seq Γ (maps 10 6 3) := Seq.top
+  have x := ((Seq.mp.liftTree atom₀).mp h).mp m
+  have y := ((Seq.mp.liftTree arrow₀).mp h).mp m
+  have z := ((Seq.mp.liftTree quant₀).mp h).mp m
   have fr : Fresh 10 [sat₀] := by
     intro p hp
     obtain rfl := List.mem_singleton.mp hp
@@ -107,20 +136,49 @@ private def truth₀ : Rule sat₀ (truth 3 8) := by
     exact (B.EmbeddingFormula.tarski (6 : Fin 10) 3 7 8).bounded 10 (by decide)
   exact (Seq.gen 10 (Seq.pair x (Seq.pair y z)).intro fr).intro.proof
 
-private def truth₁ : Rule sat₁ (truth 4 9) := by
+private def atom₁ : Rule sat₁ (imp (maps 10 6 4)
+    (clause 1 6 6 (iff (query 9 52 10) (reads 10 50 51)))) := by
   let Γ := [maps 10 6 4,sat₁]
   have h : Seq Γ sat₁ := Seq.top.weak
   have m : Seq Γ (maps 10 6 4) := Seq.top
   have a : Seq Γ (OpenB.read (B.EmbeddingFormula.mapsTo (10 : Fin 11) 6 4)) :=
-    alpha m (by decide)
+    alpha m (by decide +kernel)
   have t := h.second.spec.mp a
-  have x : Seq Γ (clause 1 6 6 (iff (query 9 52 10) (reads 10 50 51))) :=
-    alpha t.second.first (by decide)
-  have y : Seq Γ (clause 3 7 7 (iff (query 9 52 10)
-      (imp (query 9 50 10) (query 9 51 10)))) :=
-    alpha t.second.second.second.first (by decide)
-  have z : Seq Γ (clause 4 6 7 (iff (query 9 52 10) (each 4 9 10 50 51))) :=
-    alpha t.second.second.second.second (by decide)
+  have d : Seq Γ (clause 1 6 6 (iff (query 9 52 10) (reads 10 50 51))) :=
+    alpha t.second.first (by decide +kernel)
+  exact d.intro.intro.proof
+
+private def arrow₁ : Rule sat₁ (imp (maps 10 6 4)
+    (clause 3 7 7 (iff (query 9 52 10) (imp (query 9 50 10) (query 9 51 10))))) := by
+  let Γ := [maps 10 6 4,sat₁]
+  have h : Seq Γ sat₁ := Seq.top.weak
+  have m : Seq Γ (maps 10 6 4) := Seq.top
+  have a : Seq Γ (OpenB.read (B.EmbeddingFormula.mapsTo (10 : Fin 11) 6 4)) :=
+    alpha m (by decide +kernel)
+  have t := h.second.spec.mp a
+  have d : Seq Γ (clause 3 7 7 (iff (query 9 52 10) (imp (query 9 50 10) (query 9 51 10)))) :=
+    alpha t.second.second.second.first (by decide +kernel)
+  exact d.intro.intro.proof
+
+private def quant₁ : Rule sat₁ (imp (maps 10 6 4)
+    (clause 4 6 7 (iff (query 9 52 10) (each 4 9 10 50 51)))) := by
+  let Γ := [maps 10 6 4,sat₁]
+  have h : Seq Γ sat₁ := Seq.top.weak
+  have m : Seq Γ (maps 10 6 4) := Seq.top
+  have a : Seq Γ (OpenB.read (B.EmbeddingFormula.mapsTo (10 : Fin 11) 6 4)) :=
+    alpha m (by decide +kernel)
+  have t := h.second.spec.mp a
+  have d : Seq Γ (clause 4 6 7 (iff (query 9 52 10) (each 4 9 10 50 51))) :=
+    alpha t.second.second.second.second (by decide +kernel)
+  exact d.intro.intro.proof
+
+private def truth₁ : Rule sat₁ (truth 4 9) := by
+  let Γ := [maps 10 6 4,sat₁]
+  have h : Seq Γ sat₁ := Seq.top.weak
+  have m : Seq Γ (maps 10 6 4) := Seq.top
+  have x := ((Seq.mp.liftTree atom₁).mp h).mp m
+  have y := ((Seq.mp.liftTree arrow₁).mp h).mp m
+  have z := ((Seq.mp.liftTree quant₁).mp h).mp m
   have fr : Fresh 10 [sat₁] := by
     intro p hp
     obtain rfl := List.mem_singleton.mp hp

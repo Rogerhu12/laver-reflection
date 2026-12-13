@@ -11,6 +11,7 @@ open Descent (edge)
 open Ordered (op)
 open Restriction (unordered)
 open PairEnvelope (cover)
+set_option maxRecDepth 8192
 
 private theorem fresh {n : Nat} {Γ : List Formula}
     (h : Γ.all (fun r => !r.occurs n) = true) : Fresh n Γ := by
@@ -122,7 +123,7 @@ def test (p : Formula) (t u : Nat) :=
 def cutLaw (p : Formula) (t : Nat) := all 0 (test p t 0)
 def boundLaw (p : Formula) (a b : Nat) := all 110 (all 111 (imp p (box a b)))
 def reading (p : Formula) (t : Nat) := all 110 (all 111 (iff (edge t 110 111) p))
-def clear (i : Nat) (Γ : List Formula) := Γ.all (fun r => !r.occurs i)
+def areFresh (i : Nat) (Γ : List Formula) := Γ.all (fun r => !r.occurs i)
 
 /-- Only variable hygiene and the computed substitution identities.
 Each use discharges every field by reduction. -/
@@ -141,8 +142,8 @@ structure Safe (p : Formula) (a b t : Nat) : Prop where
   subsetFresh : (ex t (cutLaw p t)).occurs (mask p 0).subset = false
   testAt : (test p t 0).allowed 0 205 = true
   testEq : (test p t 0).change 0 205 = test p t 205
-  leftFresh : clear 203 [mask p 205,op 205 110 111] = true
-  rightFresh : clear 204 [ex 204 (side p 205),mask p 205,op 205 110 111] = true
+  leftFresh : areFresh 203 [mask p 205,op 205 110 111] = true
+  rightFresh : areFresh 204 [ex 204 (side p 205),mask p 205,op 205 110 111] = true
   free1 : p.occurs 203 = false
   free2 : p.occurs 204 = false
   shift1 : p.allowed 110 203 = true
@@ -150,15 +151,16 @@ structure Safe (p : Formula) (a b t : Nat) : Prop where
   back1 : (ex 204 (side p 205)).allowed 203 110 = true
   back2 : ((side p 205).change 203 110).allowed 204 111 = true
   backEq : ((side p 205).change 203 110).change 204 111 = conj (op 205 110 111) p
-  pair1 : clear 205 [pairIn t,cutLaw p t,area a b,boundLaw p a b] = true
-  pair2 : clear 205 [p,cutLaw p t,area a b,boundLaw p a b] = true
+  pair1 : areFresh 205 [pairIn t,cutLaw p t,area a b,boundLaw p a b] = true
+  pair2 : areFresh 205 [p,cutLaw p t,area a b,boundLaw p a b] = true
   pair3 : p.occurs 205 = false
   pair4 : (pairIn t).occurs 205 = false
-  inputFree : clear 110 [cutLaw p t,area a b,boundLaw p a b] = true
-  outputFree : clear 111 [cutLaw p t,area a b,boundLaw p a b] = true
-  graphFree : clear t [area a b,boundLaw p a b] = true
+  inputFree : areFresh 110 [cutLaw p t,area a b,boundLaw p a b] = true
+  outputFree : areFresh 111 [cutLaw p t,area a b,boundLaw p a b] = true
+  graphFree : areFresh t [area a b,boundLaw p a b] = true
   boxFree : (boundLaw p a b).occurs 200 = false
-  absent : (ex t (reading p t)).occurs 200 = false
+  noneAtBox : (ex t (conj (all 205 (imp (mem 205 t) (mask p 205))) (reading p t))).occurs 200 = false
+  noneAtPair : areFresh 205 [cutLaw p t,area a b,boundLaw p a b] = true
 
 variable {p : Formula} {a b t : Nat} {Γ : List Formula}
 
@@ -233,20 +235,34 @@ private def readCut (s : Safe p a b t) :
     (Seq.intro (c.first.weak.mp (g.weak.mp Seq.top)))
   exact Seq.gen 110 (Seq.gen 111 w (fresh s.outputFree)) (fresh s.inputFree)
 
-/-- Construct an exact relation, including negative tests on all sets. -/
-def build (p : Formula) (a b t : Nat) (ok : Safe p a b t) :
-    Rule (all 110 (all 111 (imp p (conj (mem 110 a) (mem 111 b)))))
-      (ex t (all 110 (all 111 (iff (edge t 110 111) p)))) := by
+/-- Retain the membership condition on the actual pair objects. -/
+def clean (p : Formula) (t : Nat) := all 205 (imp (mem 205 t) (mask p 205))
+
+def buildClean (p : Formula) (a b t : Nat) (ok : Safe p a b t) :
+    Rule (boundLaw p a b) (ex t (conj (clean p t) (reading p t))) := by
   have h : Seq [boundLaw p a b] (all 201 (all 202 (ex 200 (area 201 202)))) :=
     Seq.mp.liftTree areaProof
   have k : Seq [boundLaw p a b] (all 202 (ex 200 (area a 202))) :=
     ok.startEq ▸ h.inst a ok.start
   have e : Seq [boundLaw p a b] (ex 200 (area a b)) := ok.finishEq ▸ k.inst b ok.finish
-  have d : Seq [boundLaw p a b] (ex t (reading p t)) := by
-    apply Seq.obtainEx e _ (by simp [Fresh,ok.boxFree]) ok.absent
+  have d : Seq [boundLaw p a b] (ex t (conj (clean p t) (reading p t))) := by
+    apply Seq.obtainEx e _ (by simp [Fresh,ok.boxFree]) ok.noneAtBox
     have c : Seq [area a b,boundLaw p a b] (ex t (cutLaw p t)) := Seq.mp.liftTree (buildCut ok)
     apply Seq.obtainEx c _ (fresh ok.graphFree) (by simp [ex,occurs])
-    exact Seq.witness t (readCut ok)
+    let Δ := [cutLaw p t,area a b,boundLaw p a b]
+    have v : Seq Δ (cutLaw p t) := Seq.top
+    have m : Seq Δ (test p t 205) := ok.testEq ▸ v.inst 205 ok.testAt
+    have u : Seq Δ (clean p t) := Seq.gen 205
+      (Seq.intro (m.first.weak.mp Seq.top).second) (fresh ok.noneAtPair)
+    exact Seq.witness t (Seq.pair u (readCut ok))
   exact d.intro.proof
+
+/-- Construct an exact relation, including negative tests on all sets. -/
+def build (p : Formula) (a b t : Nat) (ok : Safe p a b t) :
+    Rule (all 110 (all 111 (imp p (conj (mem 110 a) (mem 111 b)))))
+      (ex t (all 110 (all 111 (iff (edge t 110 111) p)))) := by
+  have r : Rule (conj (clean p t) (reading p t)) (reading p t) :=
+    (Seq.top (Γ := []) (p := conj (clean p t) (reading p t))).second.intro.proof
+  exact cut (buildClean p a b t ok) (Stage.liftEx t r)
 
 end LTF.UG3.Relation

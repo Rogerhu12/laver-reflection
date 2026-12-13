@@ -23,12 +23,12 @@ private theorem absent {i n : Nat} (h : n < i) : Fresh (name i) (stages n) := by
   | zero =>
     have e : name 0 ≠ name i := by unfold name; omega
     have f : 7 ≠ name i := by unfold name; omega
-    simp [Fresh,stages,vacuous,occurs,e,f]
+    simp [Fresh,stages,vacuous,occurs,e.symm,f.symm]
   | succ n ih =>
     have e : name n ≠ name i := by unfold name; omega
     have f : name (n+1) ≠ name i := by unfold name; omega
     have g : 7 ≠ name i := by unfold name; omega
-    exact (ih (by omega)).cons (by simp [succAt,iff,conj,occurs,e,f,g])
+    exact (ih (by omega)).cons (by simp [succAt,iff,conj,occurs,e.symm,f.symm,g.symm])
 
 private theorem highAllowed (p : Formula) {x y : Nat} (h : p.bound ≤ y) :
     p.allowed x y = true := by
@@ -37,7 +37,7 @@ private theorem highAllowed (p : Formula) {x y : Nat} (h : p.bound ≤ y) :
   | neg p ih => exact ih h
   | imp p q hp hq =>
     simp only [bound] at h
-    exact Bool.and_eq_true.mpr ⟨hp (by omega),hq (by omega)⟩
+    exact Bool.and_eq_true_iff.mpr ⟨hp (by omega),hq (by omega)⟩
   | all z p ih =>
     simp only [bound] at h
     have e : z ≠ y := by omega
@@ -85,7 +85,7 @@ private def next (n : Nat) : Seq (stages n) (ex (name (n+1)) (succAt (name n) (n
     simpa [succAt,iff,conj,change,d,g] using k
   have fr : Fresh 5 [bad,ex 5 (succAt x 5)] := by
     have l : y ≠ 5 := by unfold y name; omega
-    simp [Fresh,bad,ex,succAt,iff,conj,occurs,e,l]
+    simp [Fresh,bad,ex,succAt,iff,conj,occurs,e.symm,l.symm]
   have t : Seq [ex 5 (succAt x 5)] (ex y (succAt x y)) :=
     Seq.deny (Seq.gen 5 u fr) Seq.top.weak
   exact (Seq.mp.liftTree t.intro.proof).mp (f.mp (typed n))
