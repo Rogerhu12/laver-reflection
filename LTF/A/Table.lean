@@ -42,12 +42,10 @@ local macro "table_def" : tactic =>
        | apply dp_all
        | apply dp_ex)
 
-set_option maxHeartbeats 1200000 in
 theorem available_def (B : M) : Definable₄ (Entry (fun _ => True) B) := by
   unfold Definable₄ Entry Ready S
   table_def
 
-set_option maxHeartbeats 1200000 in
 theorem positive_def (B : M) : Definable₄ (Entry id B) := by
   unfold Definable₄ Entry Ready S id
   table_def

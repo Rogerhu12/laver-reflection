@@ -81,4 +81,19 @@ theorem read_shape (e : Fin 3 → M) (h : sat e I.Direct.independent.shape) :
   obtain ⟨B,c,l,ok,root⟩ := read_tape _ t
   exact ⟨k,p,q,B,c,l,hb,ok,root⟩
 
+/-- The translation slot is the last free variable. Removing it recovers
+the four-slot substitution test, with the output still at level three. -/
+private theorem inst_lift : I.Direct.independent.inst =
+    (instanceGraph (slot 0) (slot 1) (slot 3) 4).lift := by rfl
+
+theorem read_inst (e : Fin 5 → M) (h : sat e I.Direct.independent.inst) :
+    ∃ k p q B c l, e 4 = pair k p ∧ e 1 = pair k q ∧
+      Checked B c l ∧ Seen B c l 3 [e 3,k,p,q] := by
+  rw [inst_lift, Laver.Arith.Form.lift, sat_sub] at h
+  change Meets (fun i : Fin 4 => e i.succ) (instanceGraph (slot 0) (slot 1) (slot 3)) at h
+  simp only [instanceGraph, trace, three, two, m_ex, m_and, m_eq] at h
+  obtain ⟨k,p,q,hb,hu,d,t⟩ := h
+  obtain ⟨B,c,l,ok,root⟩ := read_tape _ t
+  exact ⟨k,p,q,B,c,l,hb,hu,ok,root⟩
+
 end LTF.H

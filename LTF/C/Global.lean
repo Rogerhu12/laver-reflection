@@ -194,7 +194,6 @@ def cellD (vr : c.Var z) (vx : c.Var x) (vy : c.Var y) :
 
 
 
-set_option maxHeartbeats 2600000
 
 def pm (vx : c.Var x) (vy : c.Var y) (vz : c.Var z) :
     c.D (fun i => (c.w i).mem ((c.w i).pair (x i) (y i)) (z i)) := cellD vz vx vy

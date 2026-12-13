@@ -32,7 +32,6 @@ def EGraph (m : Nat) := ∃ l, W.Lim l ∧ W.EAt l (W.num m)
 
 namespace Ctx
 variable {W} {I : Type} {c : Ctx W I} {X Y G S m n a : I → U}
-set_option maxHeartbeats 2200000
 
 theorem emptyD (v : c.Var X) : c.D (fun i => X i = W.empty) := by
   have h : c.D (fun i => ∀ z, W.mem z (X i) → ¬ z = z) := by repeat' defstep

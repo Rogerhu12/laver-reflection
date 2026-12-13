@@ -6,7 +6,6 @@ namespace LTF.D.Internal
 open Laver.Arith
 open Laver.Arith.Term (var num)
 
-set_option maxHeartbeats 1000000
 set_option maxRecDepth 4096
 
 variable {n : Nat} {Γ : Context n}

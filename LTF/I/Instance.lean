@@ -198,7 +198,6 @@ def Chain (d s : M) :=
 def HasNumeral (d x : M) := ∃ y s, Chain d s ∧ Marked s (num 0) x d y
 
 omit [IsPA M] in
-set_option maxHeartbeats 1000000 in
 theorem hasNumeral_def (d : M) : Definable (HasNumeral d) := by
   unfold HasNumeral Chain Numeral Marked key node bit pair S
   definable

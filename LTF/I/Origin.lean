@@ -7,7 +7,6 @@ namespace LTF.I.Tables
 open LTF.A.Model
 variable {M : Type} [Ops M] [IsPA M] {d c a : M}
 
-set_option maxHeartbeats 1000000
 
 theorem around (hd : lt (num 1) d) (g : Good d c) (ha : lt a d)
     (P : M → M → Prop) (hp : Definable₂ P)

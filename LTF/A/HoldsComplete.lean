@@ -22,7 +22,6 @@ theorem dp_false : DP (n:=n) (M:=M) (fun _ => False) := by
   refine ⟨[],fun _ _ => ⟨.neg (.eq (.num 0) (.num 0)),fun _ => ?_⟩⟩
   exact ⟨fun h => h rfl,False.elim⟩
 
-set_option maxHeartbeats 1200000 in
 theorem dp_closed {m : Nat} {B s u : (Fin m → M) → M}
     (b : DT B) (a : DT s) (d : DT u) :
     DP (fun e => Closed (B e) (s e) (u e)) := by
