@@ -43,10 +43,19 @@ theorem outsideRoot (ρ : Fin 8 → M) (x z : M)
   have ran' : sat (ext rootName (ext z ρ)) source.range :=
     (source.range_spec ρ rootName z).mpr ⟨p,hp,
       number_below (ext rootName (ext p ρ)) (.var 0) (.var 1) (num 0) rfl⟩
+  let k := val ρ source.start
+  let a := val ρ G.UnitPA.Data.zero
+  let t := val (ext x (ext a (ext k (ext z ρ)))) source.query.answer
   rw [I.Query.read,sat_inst] at read ⊢
-  have u := (sat_and ..).mp read
-  refine (sat_and ..).mpr ⟨?_, replaceVisit ρ z _ _ x _ rootName neg u.2⟩
-  apply (sat_lift ..).mpr
-  exact (sat_and ..).mpr ⟨rfl,(I.sat_skip ..).mpr ((I.sat_skip ..).mpr ran')⟩
+  change sat (ext t (ext x (ext a (ext k (ext z ρ)))))
+    (.and source.query.inRange.lift source.visit) at read
+  change sat (ext t (ext rootName (ext a (ext k (ext z ρ)))))
+    (.and source.query.inRange.lift source.visit)
+  rw [sat_and,sat_lift] at read ⊢
+  refine ⟨?_,replaceVisit ρ z k a x t rootName neg read.2⟩
+  change sat _ (.and (.eq (.var 1) G.UnitPA.Data.zero.lift.lift.lift.lift)
+    (F.Internal.skip (F.Internal.skip source.range)))
+  rw [sat_and,I.sat_skip,I.sat_skip]
+  exact ⟨rfl,ran'⟩
 
 end LTF.LA5
