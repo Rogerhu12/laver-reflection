@@ -32,6 +32,7 @@ private theorem noMember {n : Nat} (σ : Fin n → M) (x y : LaverReflection.T) 
   have sim := ((sat_and ..).mp ((sat_and ..).mp hv).2).2
   exact noSame (ext v σ) (slot n) x sim
 
+omit [IsPA M] in
 private theorem domAt {n : Nat} (σ : Fin n → M) (x : LaverReflection.T)
     (h : ∀ ρ : Fin 8 → M, sat (ext (val σ (x n)) ρ)
       (Endpoint.Raw.well interior)) : sat σ (w.dom x n) := by
@@ -53,7 +54,7 @@ theorem guardZero (σ : Fin 13 → M) (i y : M) : guard σ i y (num 0) :=
 
 theorem admissible (σ : Fin 7 → M) :
     sat (ext (num 0) σ) (assignment w (slot 7) 8) := by
-  simp only [assignment,each,arr,value,eitherF,get,no,someF,both,eqn,
+  simp only [assignment,each,arr,value,eitherF,Endpoint.Signs.get,no,someF,both,eqn,
     sat,sat_ex,sat_and,G.UnitPA.Coded.sat_read]
   intro i x hx
   have none : ¬ Gets (num 0) i x := by
@@ -65,7 +66,7 @@ theorem admissible (σ : Fin 7 → M) :
 
 theorem atoms (σ : Fin 13 → M) :
     sat σ (atomic w (slot 10) (slot 11) (slot 12) 13) ↔ Atoms (σ 2) (σ 1) (σ 0) := by
-  simp only [atomic,each,arr,value,eitherF,get,no,someF,both,eqn,iffF,hit,
+  simp only [atomic,each,arr,value,eitherF,Endpoint.Signs.get,no,someF,both,eqn,iffF,hit,
     sat,sat_ex,sat_and,sat_iff,signAt,G.UnitPA.Coded.sat_read]
   change (∀ i j x y, LTF.LZ.Value (σ 0) i x → LTF.LZ.Value (σ 0) j y →
     (σ 1 = two 0 i j → (mark (σ 2) (σ 1) (σ 0) ↔
@@ -91,7 +92,7 @@ theorem props (σ : Fin 13 → M) :
 theorem quant (σ : Fin 13 → M) :
     sat σ (binder w (slot 8) (slot 9) (slot 10) (slot 11) (slot 12) 13) ↔
       Binders (guard σ) (σ 4) (σ 3) (σ 2) (σ 1) (σ 0) := by
-  simp only [binder,update,value,eitherF,get,each,arr,no,someF,less,both,eqn,hit,
+  simp only [binder,update,value,eitherF,Endpoint.Signs.get,each,arr,no,someF,less,both,eqn,hit,
     sat,sat_and,sat_ex,signAt,G.UnitPA.Coded.sat_read]
   <;> rfl
 
@@ -104,8 +105,13 @@ theorem spec (σ : Fin 7 → M) :
     sat σ truth ↔ ∀ e, sat (ext e σ) (assignment w (slot 7) 8) →
       ∀ b, ∃ p s, diagram σ e b p s := by
   simp only [truth,holds,positive,each,someF,both,arr,hit,sat,sat_and,sat_ex,
-    signAt,atoms,props,quant]
-  <;> rfl
+    signAt,diagram]
+  refine forall_congr' fun e => imp_congr Iff.rfl (forall_congr' fun b =>
+    exists_congr fun p => exists_congr fun s => ?_)
+  refine and_congr Iff.rfl (and_congr Iff.rfl (forall_congr' fun c =>
+    forall_congr' fun v => imp_congr Iff.rfl ?_))
+  let θ := ext v (ext c (ext s (ext p (ext b (ext e σ)))))
+  exact and_congr (atoms θ) (and_congr (props θ) (quant θ))
 
 theorem realize (σ : Fin 7 → M) {T : M → Prop} {q : M} (dT : Definable T)
     (h : lt (σ 0) q) (ev : Eval T q) (yes : T (σ 0)) : sat σ truth := by
