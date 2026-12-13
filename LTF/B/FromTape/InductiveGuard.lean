@@ -57,16 +57,16 @@ private theorem moveStep (g : Source.Change x y a b) (hx : num 7 ≠ x)
   have s := (moveSuc g (keep y h₅) hx hy).imp (ChangeNames.memF (keep y h₅) (keep y h₃))
   exact (ChangeNames.memF g (keep y h₃)).imp (s.all h₅ (fun e => (e₅ e).elim))
 
-private theorem moveStrong (h : lt (num 7) t) :
-    ChangeNames (num 0) t (strong (num 0)) (strong t) := by
-  have p : (num 3 : M) ≠ num 0 := distinct (by decide)
-  have q : (num 4 : M) ≠ num 0 := distinct (by decide)
-  have u : (num 5 : M) ≠ num 0 := distinct (by decide)
-  have v : (num 7 : M) ≠ num 0 := distinct (by decide)
+theorem strongChange {i : Nat} (hi : i < 3) (h : lt (num 7) t)
+    (g : Source.Change (num i) t x y) : ChangeNames (num i) t (strong x) (strong y) := by
+  have p : (num 3 : M) ≠ num i := distinct (by omega)
+  have q : (num 4 : M) ≠ num i := distinct (by omega)
+  have u : (num 5 : M) ≠ num i := distinct (by omega)
+  have v : (num 7 : M) ≠ num i := distinct (by omega)
   have z := (moveStart (keep t q) v (diff h) p).all q (fun e => (low h (by decide : 4 < 7) e).elim)
   have s := (moveStep (keep t q) v (diff h) p u (low h (by decide : 5 < 7))).all q
     (fun e => (low h (by decide : 4 < 7) e).elim)
-  exact (z.imp (s.imp (ChangeNames.memF (hit (num 0) t) (keep t p)))).all p
+  exact (z.imp (s.imp (ChangeNames.memF g (keep t p)))).all p
     (fun e => (low h (by decide : 3 < 7) e).elim)
 
 private theorem wEmpty (x : M) : Formed (empty x) :=
@@ -81,12 +81,12 @@ private theorem wFinish (x y : M) : Formed (finish x y) := Syntax.imp (wSuc x y)
 private theorem wStep (x : M) : Formed (step x) := Syntax.imp (wInside x) (Syntax.all _ (wFinish _ _))
 private theorem wClosed : Formed (closed : M) := Syntax.all _ (wStep _)
 private theorem wGoal (x : M) : Formed (goal x) := Syntax.imp wBase (Syntax.imp wClosed (wInside x))
-private theorem wStrong (x : M) : Formed (strong x) := Syntax.all (num 3) (wGoal x)
+theorem wStrong (x : M) : Formed (strong x) := Syntax.all (num 3) (wGoal x)
 
 theorem strongAt (h : lt (num 7) t) : Pad.Both (strong t) (localized t) := by
   unfold localized
   rw [Change.strongCode]
-  exact (moveStrong h).localize (low h (by decide : 0 < 7)) (wStrong _) (wStrong _)
+  exact (strongChange (by decide : 0 < 3) h (hit (num 0) t)).localize (low h (by decide : 0 < 7)) (wStrong _) (wStrong _)
 
 /-- Each premise used when generalizing over the inductive set
 is independent of the set variable. -/
