@@ -169,4 +169,225 @@ def LT : Form 0 :=
     N 0 ≺ₐ n ⋏ c ≺ₐ inc d ^ₐ (d *ₐ d) ⋏ valid d c ⋏ no (d ≺ₐ h) ⋏
     everyLt h fun j => N 0 ≺ₐ j ⟹ mismatch d c j) 0
 
+/-! ## Arithmetized finite computations
+
+A row is a tagged tuple. A tape records base, positive length and a digit
+string. Every premise must occur strictly earlier. The goal is the last row.
+The step builders expand to first-order formulas, with no predicate variables.
+-/
+
+def cons (x y : T) := (N 2 ^ₐ x) *ₐ inc (N 2 *ₐ y)
+def tag (k : Nat) (xs : List T) := cons (N k) (xs.foldr cons (N 0))
+abbrev Prior := Nat → List T → F
+abbrev Rule := Prior → T → F
+
+def tape (rule : Rule) (d goal : T) : F :=
+  three fun B l c =>
+    let read := digit B c
+    let seen := fun i k xs => someLt i fun j => read j (tag k xs)
+    d ≐ cons B (cons l c) ⋏ N 1 ≺ₐ B ⋏ c ≺ₐ B ^ₐ l ⋏
+    (someLt l fun i => inc i ≐ l ⋏ read i goal) ⋏
+    (everyLt l fun i => someLt B fun row => read i row ⋏ rule (seen i) row)
+
+def trace (rule : Rule) (k : Nat) (xs : List T) :=
+  someF fun d => tape rule d (tag k xs)
+def row₂ (r : T) (k : Nat) (p : T → T → F) :=
+  two fun a b => r ≐ tag k [a,b] ⋏ p a b
+def row₃ (r : T) (k : Nat) (p : T → T → T → F) :=
+  three fun a b c => r ≐ tag k [a,b,c] ⋏ p a b c
+def row₄ (r : T) (k : Nat) (p : T → T → T → T → F) :=
+  four fun a b c d => r ≐ tag k [a,b,c,d] ⋏ p a b c d
+
+/-- Row 0 drops exactly i heads from list a, leaving suffix s. -/
+def dropRule : Rule := fun H r => row₃ r 0 fun a i s =>
+  (i ≐ N 0 ⋏ a ≐ s) ⋎ (three fun x b j => a ≐ cons x b ⋏ i ≐ inc j ⋏ H 0 [b,j,s])
+def lookup (H : Prior) (a i v : T) := someF fun s => H 0 [a,i,cons v s]
+
+/-! ## Existential arithmetic
+
+A block is cons k p. The matrix p has k witness slots before the parameters.
+Arithmetic trees have two fields, unused fields zero. Tags 0–5 are variable,
+zero, successor, addition, multiplication and power. Tags 6–12 are equality,
+order, implication, conjunction, false, bounded universal and bounded existential.
+-/
+
+def node (k : Nat) (x y : T) := cons (N k) (cons x y)
+def zeroCode := node 1 (N 0) (N 0)
+def succCode (t : T) := node 2 t (N 0)
+def anyOf (ks : List Nat) (p : Nat → F) : F :=
+  (ks.map p).foldr eitherF (no (N 0 ≐ N 0))
+
+/-- Rows 1, 2 and 3 build numerals and substitute in terms and matrices.
+a is the parameter list, h counts all locally bound slots. Both children of a
+binder are checked, even when the bound evaluates to zero. -/
+def substRule : Rule := fun H r =>
+  dropRule H r ⋎
+  (row₂ r 1 fun v t => (v ≐ N 0 ⋏ t ≐ zeroCode) ⋎
+    (two fun w u => v ≐ inc w ⋏ t ≐ succCode u ⋏ H 1 [w,u])) ⋎
+  (row₄ r 2 fun a h t u =>
+    (someF fun i => t ≐ node 0 i (N 0) ⋏
+      ((i ≺ₐ h ⋏ u ≐ t) ⋎ (two fun j v => i ≐ h +ₐ j ⋏ lookup H a j v ⋏ H 1 [v,u]))) ⋎
+    (t ≐ zeroCode ⋏ u ≐ t) ⋎
+    (two fun x y => t ≐ succCode x ⋏ u ≐ succCode y ⋏ H 2 [a,h,x,y]) ⋎
+    (four fun x y z w => H 2 [a,h,x,z] ⋏ H 2 [a,h,y,w] ⋏
+      anyOf [3,4,5] fun k => t ≐ node k x y ⋏ u ≐ node k z w)) ⋎
+  (row₄ r 3 fun a h p q =>
+    (p ≐ node 10 (N 0) (N 0) ⋏ q ≐ p) ⋎
+    (four fun x y z w =>
+      let same := fun k => p ≐ node k x y ⋏ q ≐ node k z w
+      (anyOf [6,7] same ⋏ H 2 [a,h,x,z] ⋏ H 2 [a,h,y,w]) ⋎
+      (anyOf [8,9] same ⋏ H 3 [a,h,x,z] ⋏ H 3 [a,h,y,w]) ⋎
+      (anyOf [11,12] same ⋏ H 2 [a,h,x,z] ⋏ H 3 [a,inc h,y,w])))
+
+/-- Successful substitution checks precisely the slot bounds at length |a|. -/
+def instanceGraph (b a u : T) : F :=
+  three fun k p q => b ≐ cons k p ⋏ u ≐ cons k q ⋏ trace substRule 3 [a,k,p,q]
+def formSigma (b a : T) := someF fun u => instanceGraph b a u
+
+def bitValue (v : T) (p : F) :=
+  (v ≐ N 0 ⋎ v ≐ N 1) ⋏ (v ≐ N 1 ⟺ p)
+
+def termEval : Rule := fun H r => row₃ r 1 fun a t v =>
+  (someF fun i => t ≐ node 0 i (N 0) ⋏ lookup H a i v) ⋎
+  (t ≐ zeroCode ⋏ v ≐ N 0) ⋎
+  (two fun x u => t ≐ succCode x ⋏ H 1 [a,x,u] ⋏ v ≐ inc u) ⋎
+  (four fun x y u w => H 1 [a,x,u] ⋏ H 1 [a,y,w] ⋏
+    ((t ≐ node 3 x y ⋏ v ≐ u +ₐ w) ⋎ (t ≐ node 4 x y ⋏ v ≐ u *ₐ w) ⋎
+      (t ≐ node 5 x y ⋏ v ≐ u ^ₐ w)))
+
+/-- Every value in a bounded interval must have a recorded result, including
+the cases where a single true or false child would decide the answer. -/
+def boundedEval : Rule := fun H r => row₃ r 2 fun a p v =>
+  (p ≐ node 10 (N 0) (N 0) ⋏ v ≐ N 0) ⋎
+  (four fun x y u w =>
+    (H 1 [a,x,u] ⋏ H 1 [a,y,w] ⋏
+      ((p ≐ node 6 x y ⋏ bitValue v (u ≐ w)) ⋎ (p ≐ node 7 x y ⋏ bitValue v (u ≺ₐ w)))) ⋎
+    (H 2 [a,x,u] ⋏ H 2 [a,y,w] ⋏
+      ((p ≐ node 8 x y ⋏ bitValue v (u ≐ N 1 ⟹ w ≐ N 1)) ⋎
+       (p ≐ node 9 x y ⋏ bitValue v (u ≐ N 1 ⋏ w ≐ N 1))))) ⋎
+  (three fun t q l =>
+    let yes := fun i => H 2 [cons i a,q,N 1]
+    H 1 [a,t,l] ⋏ (everyLt l fun i => yes i ⋎ H 2 [cons i a,q,N 0]) ⋏
+    ((p ≐ node 11 t q ⋏ bitValue v (everyLt l yes)) ⋎
+     (p ≐ node 12 t q ⋏ bitValue v (someLt l yes))))
+
+def evalRule : Rule := fun H r => dropRule H r ⋎ termEval H r ⋎ boundedEval H r ⋎
+  (row₂ r 3 fun b a => three fun k p s =>
+    b ≐ cons k p ⋏ H 0 [s,k,a] ⋏ H 2 [s,p,N 1])
+
+/-- Dropping k witnesses from s recovers a, including for k = 0. -/
+def truth (b a : T) := formSigma b a ⋏ trace evalRule 3 [b,a]
+
+/-! ## Pure set syntax inside PA
+
+A pure formula code is an arithmetic term. Its fields are a list of names
+and/or subformulas as indicated by the five constructors below. A template Z
+takes the first unused name. No set-theoretic operation is primitive here.
+-/
+
+def equal (x y : T) := tag 0 [x,y]
+def member (x y : T) := tag 1 [x,y]
+def negS (p : T) := tag 2 [p]
+def impS (p q : T) := tag 3 [p,q]
+def allS (x p : T) := tag 4 [x,p]
+def andS (p q : T) := negS (impS p (negS q))
+def orS (p q : T) := impS (negS p) q
+def iffS (p q : T) := andS (impS p q) (impS q p)
+def exS (x p : T) := negS (allS x (negS p))
+
+abbrev Z := T → T
+def eqZ (x y : T) : Z := fun _ => equal x y
+def memZ (x y : T) : Z := fun _ => member x y
+def notZ (p : Z) : Z := fun i => negS (p i)
+def joinZ (op : T → T → T) (p q : Z) : Z := fun i => op (p i) (q i)
+def allZ (p : T → Z) : Z := fun i => allS i (p i (inc i))
+def exZ (p : T → Z) : Z := fun i => exS i (p i (inc i))
+def all₂ (p : T → T → Z) := allZ fun x => allZ (p x)
+def all₃ (p : T → T → T → Z) := allZ fun x => all₂ (p x)
+def ex₂ (p : T → T → Z) := exZ fun x => exZ (p x)
+def ex₃ (p : T → T → T → Z) := exZ fun x => ex₂ (p x)
+
+local infix:50 " ≡ₛ " => eqZ
+local infix:50 " ∈ₛ " => memZ
+local infixr:40 " ∧ₛ " => joinZ andS
+local infixr:35 " ∨ₛ " => joinZ orS
+local infixr:30 " →ₛ " => joinZ impS
+local infix:25 " ↔ₛ " => joinZ iffS
+
+def onSet (a : T) (p : T → Z) := allZ fun x => x ∈ₛ a →ₛ p x
+def inSet (a : T) (p : T → Z) := exZ fun x => x ∈ₛ a ∧ₛ p x
+def subSet (a b : T) := onSet a fun x => x ∈ₛ b
+def emptyZ (a : T) := allZ fun x => notZ (x ∈ₛ a)
+def succZ (a b : T) := allZ fun x => x ∈ₛ b ↔ₛ x ∈ₛ a ∨ₛ x ≡ₛ a
+def pairZ (p x y : T) := allZ fun z => z ∈ₛ p ↔ₛ z ≡ₛ x ∨ₛ z ≡ₛ y
+def ordered (p x y : T) :=
+  ex₂ fun u v => pairZ u x x ∧ₛ pairZ v x y ∧ₛ pairZ p u v
+def atZ (f x y : T) := inSet f fun p => ordered p x y
+
+def functionOn (f D : T) :=
+  (onSet f fun p => inSet D fun x => exZ fun y => ordered p x y) ∧ₛ
+  (onSet D fun x => exZ fun y => atZ f x y ∧ₛ (allZ fun z => atZ f x z →ₛ y ≡ₛ z))
+def maps (f D R : T) :=
+  functionOn f D ∧ₛ (all₂ fun x y => atZ f x y →ₛ y ∈ₛ R)
+
+def inductiveSet (a : T) :=
+  inSet a emptyZ ∧ₛ (onSet a fun x => inSet a (succZ x))
+def natZ (x : T) := allZ fun a => inductiveSet a →ₛ x ∈ₛ a
+def omegaZ (w : T) := allZ fun x => x ∈ₛ w ↔ₛ natZ x
+
+/-- Finite recursion on y, giving z after y steps. -/
+def iterateZ (base : T → Z) (next : T → T → Z) (y z : T) :=
+  ex₃ fun D f o => succZ y D ∧ₛ functionOn f D ∧ₛ emptyZ o ∧ₛ
+    (exZ fun b => base b ∧ₛ atZ f o b) ∧ₛ atZ f y z ∧ₛ
+    (onSet y fun i => ex₃ fun j u v =>
+      succZ i j ∧ₛ atZ f i u ∧ₛ atZ f j v ∧ₛ next u v)
+def addZ (x : T) := iterateZ (eqZ x) succZ
+def mulZ (x : T) := iterateZ emptyZ (fun u v => addZ u x v)
+def powZ (x : T) := iterateZ (fun b => exZ fun o => emptyZ o ∧ₛ succZ o b)
+  (fun u v => mulZ u x v)
+
+/-! ## Translation of a closed arithmetic block
+
+At depth h, slot i is set name h-1-i. A value graph with output z ≥ h
+uses only larger names for its local variables. The two inputs of a binary
+operation are evaluated in separate scopes. -/
+
+def valueRule : Rule := fun H r => row₄ r 0 fun h t z f =>
+  let x := inc z
+  let y := inc x
+  let fresh := inc y
+  no (z ≺ₐ h) ⋏
+    ((two fun i j => t ≐ node 0 i (N 0) ⋏ inc (i +ₐ j) ≐ h ⋏ f ≐ equal z j) ⋎
+     (t ≐ zeroCode ⋏ f ≐ emptyZ z x) ⋎
+     (two fun u g => t ≐ succCode u ⋏ H 0 [h,u,x,g] ⋏
+       f ≐ exS x (andS g (succZ x z y))) ⋎
+     (four fun u v g l =>
+       let op := fun (k : Nat) (R : T → T → T → Z) =>
+         t ≐ node k u v ⋏ f ≐ exS x (exS y (andS g (andS l (R x y z fresh))))
+       H 0 [h,u,x,g] ⋏ H 0 [h,v,y,l] ⋏ (op 3 addZ ⋎ op 4 mulZ ⋎ op 5 powZ)))
+
+def matrixRule : Rule := fun H r => row₃ r 1 fun h p f =>
+  let x := h
+  let y := inc h
+  let fresh := inc y
+  (p ≐ node 10 (N 0) (N 0) ⋏ f ≐ negS (allS x (equal x x))) ⋎
+  (four fun u v g l =>
+    let atom := fun (k : Nat) (a : T) =>
+      p ≐ node k u v ⋏ f ≐ exS x (exS y (andS g (andS l a)))
+    let guard := andS (natZ x fresh) (member x y)
+    (H 0 [h,u,x,g] ⋏ H 0 [h,v,y,l] ⋏
+      (atom 6 (equal x y) ⋎ atom 7 (member x y))) ⋎
+    (H 1 [h,u,g] ⋏ H 1 [h,v,l] ⋏
+      ((p ≐ node 8 u v ⋏ f ≐ impS g l) ⋎ (p ≐ node 9 u v ⋏ f ≐ andS g l))) ⋎
+    (H 0 [h,u,y,g] ⋏ H 1 [inc h,v,l] ⋏
+      ((p ≐ node 11 u v ⋏ f ≐ exS y (andS g (allS x (impS guard l)))) ⋎
+       (p ≐ node 12 u v ⋏ f ≐ exS y (andS g (exS x (andS guard l)))))))
+
+def translationRule : Rule := fun H r => valueRule H r ⋎ matrixRule H r ⋎
+  (row₃ r 2 fun h b f => two fun k p => b ≐ cons k p ⋏
+    ((k ≐ N 0 ⋏ H 1 [h,p,f]) ⋎ (two fun j g =>
+      k ≐ inc j ⋏ H 2 [inc h,cons j p,g] ⋏ f ≐ exS h (andS (natZ h (inc h)) g))))
+
+def translate (b f : T) := trace translationRule 2 [N 0,b,f]
+
 end LaverReflection
