@@ -53,17 +53,8 @@ theorem conflict (late : W02) (cover : R03) :
     Proof (r.qualified q) (.neg (.eq (.num 0) (.num 0))) :=
   .negI (q := Rows.cover a) (cover.more _) (((selectedNoCover late).more q.law).more _)
 
-private theorem expose (h : Proof R (.neg (.eq (.num 0) (.num 0)))) (p : Form 14) :
-    Proof Δ p := by
-  have f : Proof Δ (.neg (.eq (.num 0) (.num 0))) :=
-    (A.Outer.wk (A.Outer.wk (A.Outer.wk (A.Outer.wk (A.Outer.wk (A.Outer.wk h)))))).more P
-  exact .reductio (q := .eq (.num 0) (.num 0)) (.refl _) (f.more _)
-
-theorem orderIff : Proof Δ (Top.ordered a) ↔ Proof R (.neg (.eq (.num 0) (.num 0))) :=
-  ⟨necessary t01 LT3.noOrder,fun h => expose h _⟩
-
 private theorem atCut (late : W02) (cover : R03) (p : Form 14) : Proof Δ p :=
-  expose ((conflict late cover).more _) p
+  liftInconsistent ((conflict late cover).more _) p
 
 theorem t06 (late : W02) (cover : R03) : Proof Δ (Top.leftLimit a) :=
   atCut late cover _

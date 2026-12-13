@@ -136,4 +136,5 @@ theorem impossibleCover (ρ : Fin 8 → M) (cover : sat ρ (L1.Rows.cover a))
   have inRow := trans y ((row y).mpr hy) (sample t) hz
   exact lt_irrefl t ((sampleAt ρ t t).mp ((row _).mp inRow))
 
+#print axioms impossibleCover
 end LTF.LT1

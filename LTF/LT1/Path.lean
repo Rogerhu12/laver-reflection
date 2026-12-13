@@ -226,4 +226,5 @@ theorem pathAtSlots (ρ : Fin 8 → M) (σ : Fin 33 → M)
   rw [traceUnique L hp g f] at hv
   exact lt_irrefl _ hv
 
+#print axioms pathAtSlots
 end LTF.LT1

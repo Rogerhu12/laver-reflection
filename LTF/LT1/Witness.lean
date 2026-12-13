@@ -88,4 +88,24 @@ theorem necessary {Γ : Context 8} {c p : Form 14}
     (by simp [SatCtx])
   exact no hp
 
+theorem liftInconsistent (h : Proof R (.neg (.eq (.num 0) (.num 0)))) (p : Form 14) :
+    Proof Δ p := by
+  have f : Proof Δ (.neg (.eq (.num 0) (.num 0))) :=
+    (A.Outer.wk (A.Outer.wk (A.Outer.wk (A.Outer.wk (A.Outer.wk (A.Outer.wk h)))))).more P
+  exact .reductio (q := .eq (.num 0) (.num 0)) (.refl _) (f.more _)
+
+theorem orderIff : Proof Δ (Top.ordered a) ↔ Proof R (.neg (.eq (.num 0) (.num 0))) :=
+  ⟨necessary t01 LT3.noOrder,fun h => liftInconsistent h _⟩
+
+#check necessary
+#check orderIff
+#print axioms orderIff
+#print axioms t01
+#print axioms t02
+#print axioms t03
+#print axioms t05
+#print axioms t12
+#print axioms noLeft
+#print axioms noRight
+#print axioms noBeyond
 end LTF.LT1
