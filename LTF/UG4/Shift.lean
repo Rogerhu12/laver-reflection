@@ -28,7 +28,7 @@ private def universal : Tree (all 30 (imp (mem 30 6) (imp syntaxData
   have d := v.second.second.second.spec.spec.spec.mp a
   have h : Seq (g::Γ) g := Seq.top
   have t := (lawsHere h).second.second.second.second.spec.spec.spec.mp a.weak
-  have z : Seq Γ (verified 33 (literal 30)) := seal (by decide +kernel) t
+  have z : Seq Γ (verified 33 (literal 30)) := sealEvaluation (by decide +kernel) t
   have u : Seq Γ (ex 33 (tested 30)) := Seq.witness 33 (Seq.pair d z)
   have x := Seq.obtainEx (Seq.mp.liftTree SyntaxTags.allExists) u
     (clearSlots (by decide)) (by simp [ex,occurs])

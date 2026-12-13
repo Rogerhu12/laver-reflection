@@ -17,7 +17,7 @@ private def convertRep {p q : Formula} (a : Rep p)
   have v : Seq [g,token 22 p] (iff p q) :=
     Seq.pair (Seq.mp.liftTree (Alpha.sound _ _ _ l)) (Seq.mp.liftTree (Alpha.sound _ _ _ r))
   have h : Seq [token 22 p] (token 22 p) := Seq.top
-  have z := seal f (link (specialize h.weak Seq.top) v)
+  have z := sealEvaluation f (link (specialize h.weak Seq.top) v)
   exact cut a (Stage.liftEx 22 (Seq.pair h.first z).intro.proof)
 
 

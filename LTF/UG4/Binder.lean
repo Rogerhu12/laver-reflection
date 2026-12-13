@@ -125,7 +125,7 @@ def repAll (s : Tree (slotRule k)) (d : Tree (shiftRule k)) (m : Tree (patch k x
   have m₁ : Seq (g::Γ) (imp (literal k) (all i φ)) :=
     Seq.intro ((Seq.mp.liftTree (Alpha.sound _ _ _ w)).mp (m₀.weak.mp Seq.top))
   have a₀ : Seq Γ (tested k) := Seq.top
-  have h₀ := seal n (link (specialize a₀.weak Seq.top) (Seq.pair m₁ q))
+  have h₀ := sealEvaluation n (link (specialize a₀.weak Seq.top) (Seq.pair m₁ q))
   have z₀ := close l (Seq.pair a₀.first h₀)
   have h₁ : Seq [token 32 φ,basis] basis := Seq.top.weak
   have t₀ := ((Seq.mp.liftTree s).mp h₁).mp Seq.top.first

@@ -23,7 +23,7 @@ def available (Γ : List Formula) := [50,51,10,60,61,62].all (fun i => clean i �
 
 variable {Γ : List Formula} {p q r u : Formula} {c : Nat}
 
-def seal (f : available Γ = true) (t : Seq (g::Γ) (iff (query 51 c 10) p)) :
+def sealEvaluation (f : available Γ = true) (t : Seq (g::Γ) (iff (query 51 c 10) p)) :
     Seq Γ (verified c p) := by
   simp only [available,clean,List.all_cons,Bool.and_eq_true] at f
   exact Seq.gen 50 (Seq.gen 51 (Seq.gen 10 (Seq.gen 60 (Seq.gen 61 (Seq.gen 62
@@ -77,8 +77,10 @@ def openToken (f : opens c p = true) (a : Rep p) : Seq [basis] (ex c (token c p)
     let n := all c (neg (token c p))
     have d : Seq [n,token 22 p,basis] n := Seq.top
     have k : Seq [n,token 22 p,basis] (neg (token 22 p)) := by
-      rw [← f.2.2]
-      exact d.inst 22 f.2.1
+      have v : Seq [n,token 22 p,basis] (neg ((token c p).change c 22)) :=
+        d.inst 22 f.2.1
+      rw [f.2.2] at v
+      exact v
     exact Seq.deny h.weak k
   exact Seq.obtainEx ((Seq.mp.liftTree a).mp Seq.top) t (clearSlots (by decide)) f.1
 
@@ -97,7 +99,7 @@ def repNeg (a : Rep p)
   have m := h.second.second.second.first.spec.spec.mp r
   have e : Seq (g::Γ) g := Seq.top
   have z := (lawsHere e).second.second.first.spec.spec.mp r.weak
-  have t := seal u (link z (inverse (specialize b.weak e)))
+  have t := sealEvaluation u (link z (inverse (specialize b.weak e)))
   have y := close v (Seq.pair m t)
   have x := Seq.obtainEx (Seq.mp.liftTree SyntaxTags.negExists) y (clearSlots f) l
   have d : Seq [basis] (ex 31 (token 31 p)) :=
@@ -123,7 +125,7 @@ def repImp (a : Rep p) (b : Rep q)
   have m := h.second.second.first.spec.spec.spec.mp r
   have e : Seq (g::Γ) g := Seq.top
   have z := (lawsHere e).second.second.second.first.spec.spec.spec.mp r.weak
-  have y := seal u (link z (imply (specialize t.weak e) (specialize s.weak e)))
+  have y := sealEvaluation u (link z (imply (specialize t.weak e) (specialize s.weak e)))
   have d := close v (Seq.pair m y)
   have o := Seq.obtainEx (Seq.mp.liftTree (code 3)) d (clearSlots f) k
   have a₀ : Seq [basis] (ex 30 (token 30 p)) :=

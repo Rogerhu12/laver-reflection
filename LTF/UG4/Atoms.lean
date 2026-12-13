@@ -101,7 +101,7 @@ private def finishAtom {i j x y : Nat} {b : Bool}
   let Γ := [binary (tagNum b) i j 33,basis]
   have z := p.weak.mp (Seq.top : Seq Γ (binary (tagNum b) i j 33))
   have v : Seq (g::Γ) (seen i j x y) := (Seq.mp.liftTree n.intro.proof).mp Seq.top
-  have w := seal f ((z.second.weak.mp Seq.top).mp v)
+  have w := sealEvaluation f ((z.second.weak.mp Seq.top).mp v)
   have d := close k (Seq.pair z.first w)
   exact (Seq.obtainEx (Seq.mp.liftTree t) d (clearSlots (by decide)) e).intro.proof
 
