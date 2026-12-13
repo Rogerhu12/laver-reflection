@@ -46,13 +46,13 @@ private def body := conj (valid 108 106) (conj (agrees 114 108)
 private def p107 := (ex 108 body).change 106 90
 private def p108 := (body.change 106 90).change 107 91
 private def instanceAt := p108.change 108 115
-private theorem renaming : FastAlpha.agrees 256 candidate instanceAt := by decide +kernel
+private theorem admissionNames : FastAlpha.agrees 256 candidate instanceAt := by decide +kernel
 private theorem a106 : (ex 107 (ex 108 body)).allowed 106 90 = true := by decide +kernel
 private theorem a107 : p107.allowed 107 91 = true := by decide +kernel
 private theorem a108 : p108.allowed 108 115 = true := by decide +kernel
 
 private def enter : Rule candidate (eligible 114) := by
-  have h : Seq [candidate] instanceAt := ⟨FastAlpha.convert 256 candidate instanceAt renaming⟩
+  have h : Seq [candidate] instanceAt := ⟨FastAlpha.convert 256 candidate instanceAt admissionNames⟩
   have v := existsAt (p:=p108) (i:=108) 115 h a108
   have y := existsAt (p:=p107) (i:=107) 91 v a107
   exact (existsAt (p:=ex 107 (ex 108 body)) (i:=106) 90 y a106).intro.proof
