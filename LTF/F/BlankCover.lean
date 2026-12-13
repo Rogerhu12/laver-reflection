@@ -89,11 +89,12 @@ theorem emptyCover_iff :
     have h0 := no (num 0)
     rw [sat] at h0
     have neg := h0 m
-    rw [sat,sat,sat,sat_inst] at neg
+    have out := neg hb rfl
+    rw [sat,sat_inst] at out
     rw [sat]
     intro i
     exact (coverAt LTF.Endpoint.candidate LTF.Endpoint.test ρ i).mpr
-      ((zeroBlock_iff ρ ctx m hb).mpr (neg hb rfl) i)
+      ((zeroBlock_iff ρ ctx m hb).mpr out i)
 
 #check emptyCover_iff
 #print axioms blankBundle

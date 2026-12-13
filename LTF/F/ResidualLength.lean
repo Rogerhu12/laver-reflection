@@ -25,7 +25,11 @@ theorem signLength (ρ : Fin 3 → M) (ctx : SatCtx ρ I.Schedule.bad) (m t e : 
   have allNames := ((sat_and ..).mp z.2).2
   obtain ⟨r,hr⟩ := trialForNames ρ ctx
   have atR := allNames r
-  have useR := atR (by rw [sat_sub]; exact hr)
+  have useR := atR (by
+    rw [sat_sub]
+    refine (show ∀ σ : Fin 5 → M, σ = ext r (ext (S (add (ρ 2) (ρ 1))) ρ) →
+        sat σ I.datum.trial from fun _ eq => eq.symm ▸ hr) _ ?_
+    repeat' first | apply coordinate | rfl | exact emptyEq)
   obtain ⟨v,hv⟩ := (sat_ex ..).mp useR
   have suffix := ((sat_and ..).mp ((sat_and ..).mp hv).1).1
   rw [len]
@@ -43,7 +47,11 @@ theorem bodyLength (ρ : Fin 3 → M) (ctx : SatCtx ρ I.Schedule.bad) (m t k e 
   have allNames := ((sat_and ..).mp z.2).2
   obtain ⟨r,hr⟩ := trialForNames ρ ctx
   have atR := allNames r
-  have useR := atR (by rw [sat_sub]; exact hr)
+  have useR := atR (by
+    rw [sat_sub]
+    refine (show ∀ σ : Fin 5 → M, σ = ext r (ext (S (add (ρ 2) (ρ 1))) ρ) →
+        sat σ I.datum.trial from fun _ eq => eq.symm ▸ hr) _ ?_
+    repeat' first | apply coordinate | rfl | exact emptyEq)
   obtain ⟨v,hv⟩ := (sat_ex ..).mp useR
   have suffix := ((sat_and ..).mp ((sat_and ..).mp hv).1).1
   exact (sat_suffix ..).mp suffix

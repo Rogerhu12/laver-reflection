@@ -39,9 +39,8 @@ theorem openAt {M : Type} [Ops M] (D : Block.Data) (ρ : Fin 3 → M) (t m k v x
   have j := h v
   rw [sat] at j
   have l := j x
-  rw [sat,sat,sat,sat_lift] at l
   have out := l eq numX
-  rw [Chase.childAt,sat_sub] at out
+  rw [sat,sat_lift,Chase.childAt,sat_sub] at out
   have f : (fun j => val (ext v (ext (num 0) (ext k (ext m (ext t ρ)))))
       ((Sub.shift 6).up j)) = ext v (ext k (ext m (ext t ρ))) := by
     repeat' first | apply coordinate | rfl | exact emptyEq
@@ -67,8 +66,9 @@ theorem linkedMissedOfBlank
     have b := q t
     rw [sat] at b
     have c := b m
-    rw [sat,sat,sat,sat_inst] at c
-    exact c tag ht yes
+    have out := c tag ht
+    rw [sat,sat_inst] at out
+    exact out yes
   · intro i r z u k _ v hv
     obtain ⟨ht,x,e,n,body⟩ := chosenChild ρ ctx i r z u t m k v hv
     exact openAt LTF.Endpoint.block ρ t m k v x (soundCtx stop ρ ctx) tag ht e n body
