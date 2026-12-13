@@ -4,7 +4,7 @@ The target is fixed in [the project description](../README.md).
 All packages serve this single goal. The [work ledger](../docs/WORK_LEDGER.md)
 records tested revisions separately from outstanding mathematical obligations.
 
-| Task | Branch | Current statement |
+| Task | First branch | Statement |
 | --- | --- | --- |
 | [A](A.md) | `ltf/a` | Truth for the fixed period formula |
 | [B](B.md) | `ltf/b` | The arithmetic verification predicate |
@@ -53,16 +53,24 @@ distinguishes accepted code from unverified templates.
   the main equivalence.
 
 [A2](next/A.md) now supplies the uniform derivation. [I2](next/I.md) supplies
-standard syntactic correctness. Continue with the following proof obligations.
+standard syntactic correctness. [B2](next/B.md) provides proof classification
+and [H2](next/H.md) supplies the first comparison proof. [G2](next/G.md)
+establishes the raw row for its specialized query. The common record is still
+open. Continue with the following proof obligations.
 
 * [A3 · Substitution and formation for the independent checker](next/A3.md)
+* [B3 · Recode an implementation proof for the independent checker](next/B3.md)
+* [H3 · Preserve the closed instance from the independent checker](next/H3.md)
+* [H4 · Read truth in both directions](next/H4.md)
 * [C3 · Arithmetic readout, independent of the geometric input C2](next/Readout.md)
 * [I3 · Satisfaction for the ordinary translation](next/I3.md)
 
 ## Working conventions
 
-Use the assigned branch, with files under `LTF/<letter>/` and namespace
-`LTF.<letter>`. H owns `src/Challenge/` separately. Check upstream
+Prepare a source patch against the assigned commit. Use files under
+`LTF/<letter>/` and namespace `LTF.<letter>`. H owns `src/Challenge/`
+separately. The branch names above identify the original submissions.
+Use the tested revision in the ledger for integration. Check upstream
 interfaces at their named revisions. A necessary change to a shared
 definition should be proposed with the affected consumers and their tests.
 Keep the default branch free of work in progress.

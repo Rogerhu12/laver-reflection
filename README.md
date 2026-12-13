@@ -36,6 +36,9 @@ The following are the concrete proof interfaces.
 | [Uniform arithmetic truth](LTF/A/TruthEquation.lean) | PA proves the evaluation law for the fixed period formula at every exponent |
 | [Upper direction](LTF/I/Assembly.lean) | A checked pure ZF tape supplies the remaining input for reflection to imply LT on the implementation |
 | [Lower direction](LTF/Integration/Readback.lean) | A trial, a selection rule and explicit history, eligibility and matrix checks imply the implementation's reflection sentence |
+| [Proof classification](LTF/B/Classify.lean) | PA classifies the head of any accepted proof into the five cases used by the line interpretation |
+| [Representation](LTF/G/CodedUnit.lean) | The inclusion has a raw row for a qualified true-test query, with the other level conditions shown in `Coded.top` |
+| [Statement agreement](LTF/H/Formation.lean) | A successful independent formation check implies the implementation’s formation test |
 | [Line interpretation](LTF/I/Integration.lean) | A separate expansion of the lower argument into PA sequents about one proof tape, records and adjacent levels |
 | [Assembly](LTF/Integration/Assembly.lean) | Closed conditional implications linking the fixed formulas, the ZF tape checks and the trial histories |
 
@@ -56,11 +59,11 @@ The [ledger](docs/WORK_LEDGER.md) lists the exact revisions checked together.
 
 ## Checking the project
 
-For a complete check, open [Lean on GitHub Actions](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml)
-and select **Run workflow** on the candidate branch. The workflow uses
+Changes to Lean sources or build configuration on `integration/**` and
+`main` trigger a complete [GitHub Actions check](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml).
+The workflow can also be run manually on a chosen revision. It uses
 the pinned [Lean version](lean-toolchain), builds the standard-library project,
 imports all submitted modules, audits the declarations and replays the proofs.
-The default-branch workflow repeats these checks after integration.
 The [independent statement tests](https://github.com/Rogerhu12/laver-reflection/actions/workflows/statement.yml)
 run separately.
 
