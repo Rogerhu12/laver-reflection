@@ -1,6 +1,6 @@
 import LTF.I.ReferenceInduction
 import LTF.I.ReferencePrior
-import LTF.I.ReferenceBridge
+import LTF.I.ReferenceStandard
 
 /-! Consumer of the segment alternative. Each semantic rule is needed
 only at its own instruction in the given tape. The mixed branch uses

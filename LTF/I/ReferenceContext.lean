@@ -82,15 +82,15 @@ def genFields (T : Option (Form 7)) : Form 13 :=
 def genResult (T : Option (Form 7)) : Form 7 :=
   retain (.ex (.ex (.ex (.ex (.ex (genFields T))))))
 
-private def Reads (T : Option (Form 7)) (ρ : Fin 6 → M) (q : M) : Prop :=
+def Reads (T : Option (Form 7)) (ρ : Fin 6 → M) (q : M) : Prop :=
   match T with
   | none => True
   | some truth => sat (ext q ρ) truth
 
-private def Prior (T : Option (Form 7)) (ρ : Fin 6 → M) (t : M) : Prop :=
+def Prior (T : Option (Form 7)) (ρ : Fin 6 → M) (t : M) : Prop :=
   ∀ u q, lt u t → (∃ j, Drops (ρ 3) j u) → Checked u q → Reads T ρ q
 
-private theorem prior (r : Lines.Reading) (ρ : Fin 6 → M) (t : M)
+theorem prior (r : Lines.Reading) (ρ : Fin 6 → M) (t : M)
     (ctx : SatCtx (ext t ρ) r.context) : Prior (some r.truth) ρ t := by
   intro u q ltU su chk
   have valU := (Lines.below_iff ρ t (Lines.valid r.truth)).mp (ctx _ (.head _)) u ltU
@@ -133,7 +133,9 @@ private theorem reference {T : Option (Form 7)} {ρ : Fin 6 → M}
     exact lt_of_le_of_lt (lt_succ.mp hu.2.1) (snd_lt_pair h p)
   exact ⟨hu,lu,su,hc,pr u q lu su hc⟩
 
-private theorem applyMP (mp : MP) (T : Option (Form 7)) (ρ : Fin 6 → M) (t : M)
+theorem applyMP (T : Option (Form 7)) (ρ : Fin 6 → M) (t : M)
+    (mp : ∀ {q z p i j a}, Checked t q → t = row z (three 1 i j a) p →
+      q = z ∧ ∃ u v, Drops p i u ∧ Checked u (impCode a q) ∧ Drops p j v ∧ Checked v a)
     (pr : Prior T ρ t) :
     sat (ext t ρ) (.imp (.and Lines.active (Instruction.mp (.var 0))) (mpResult T)) := by
   rw [sat,sat_and]
@@ -190,7 +192,7 @@ theorem mpPA (mp : MP) :
   apply consequence
   intro M _ _ σ _
   obtain ⟨ρ,t,rfl⟩ := splitEnv σ
-  exact applyMP mp none ρ t (fun _ _ _ _ _ => True.intro)
+  exact applyMP none ρ t (fun h e => mp h e) (fun _ _ _ _ _ => True.intro)
 
 theorem genPA (gen : Gen) :
     Proof [] (.imp (.and Lines.active (Instruction.gen (.var 0))) (genResult none)) := by
@@ -204,7 +206,7 @@ theorem mpContext (mp : MP) (r : Lines.Reading) :
   apply consequence
   intro M _ _ σ ctx
   obtain ⟨ρ,t,rfl⟩ := splitEnv σ
-  exact applyMP mp _ ρ t (prior r ρ t ctx)
+  exact applyMP _ ρ t (fun h e => mp h e) (prior r ρ t ctx)
 
 theorem genContext (gen : Gen) (r : Lines.Reading) :
     Proof r.context (.imp (Lines.table r.truth).gen (genResult (some r.truth))) := by

@@ -126,30 +126,47 @@ theorem Cut.peel (h : Cut d (pair z u)) : ∃ v, d = pair z v ∧ Cut v u := by
 theorem Segment.suffix (h : Drops d i u) : Segment d u :=
   ⟨i,u,h,Cut.refl u⟩
 
-omit [IsPA M] in
-theorem Segment.isDef (d : M) : Definable (Segment d) := by
-  have dd := drops_def d
-  unfold Segment Cut Span joinTape
-  definable
-
 theorem Segment.cut (h : Segment d u) (g : Cut u c) : Segment d c := by
   obtain ⟨j,t,hj,hu⟩ := h
   exact ⟨j,t,hj,hu.trans g⟩
 
-theorem Segment.drop (h : Segment d c) (g : Drops c i u) : Segment d u := by
+/-- Cutting off older cells preserves every selected index, even for a
+nonstandard count. The selected suffix in the host can itself be cut to
+the suffix of the segment. -/
+theorem Cut.follow (h : Cut d c) (g : Drops c i u) :
+    ∃ v, Drops d i v ∧ Cut v u := by
   have dc := drops_def c
-  have ds := Segment.isDef d
-  let P := fun j => ∀ t, Drops c j t → Segment d t
-  have dp : Definable P := by unfold P; definable
+  have dd := drops_def d
+  let P := fun j => ∀ t, Drops c j t → ∃ v, Drops d j v ∧ Cut v t
+  have dp : Definable P := by
+    unfold P Cut Span joinTape
+    definable
   suffices f : P i from f u g
   apply induction_on i dp
   · intro t ht
     rw [drops_zero.mp ht]
-    exact h
+    exact ⟨d,drops_start d,h⟩
   intro j ih t ht
   obtain ⟨x,_,_,_,_,hp⟩ := drops_pair.mp ht
-  obtain ⟨k,b,hb,hc⟩ := ih _ hp
+  obtain ⟨b,hb,hc⟩ := ih _ hp
   obtain ⟨v,rfl,hv⟩ := hc.peel
-  exact ⟨_,v,chainDrops hb (drops_next x (drops_start v)),hv⟩
+  have hb' := chainDrops hb (drops_next x (drops_start v))
+  rw [add_succ,add_zero] at hb'
+  exact ⟨v,hb',hv⟩
+
+theorem Segment.drop (h : Segment d c) (g : Drops c i u) : Segment d u := by
+  obtain ⟨k,t,hk,ht⟩ := h
+  obtain ⟨v,hv,hu⟩ := ht.follow g
+  exact ⟨_,v,chainDrops hk hv,hu⟩
+
+/-- The instruction, its distances and its output are unchanged on
+the original wire. Only its strictly older tail may have been cut. -/
+theorem Segment.wire {q r p : M} (h : Segment d c) (g : Drops c i (row q r p)) :
+    ∃ k t v, Drops d k t ∧ Cut t c ∧ Drops d (add k i) (row q r v) ∧ Cut v p := by
+  obtain ⟨k,t,hk,ht⟩ := h
+  obtain ⟨u,hu,hc⟩ := ht.follow g
+  obtain ⟨v,he,hv⟩ := hc.peel
+  rw [he] at hu
+  exact ⟨k,t,v,hk,ht,chainDrops hk hu,hv⟩
 
 end LTF.I.References

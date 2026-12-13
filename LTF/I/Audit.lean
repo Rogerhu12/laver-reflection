@@ -38,6 +38,10 @@ namespace LTF.I
 #print axioms Tables.periodPA
 
 -- I4. The full MP suffix claim is distinguished from the component rule.
+#check References.scannedPA
+#print axioms References.scannedPA
+#check References.scannedPrior
+#print axioms References.scannedPrior
 #check References.directMP
 #print axioms References.directMP
 #check References.genReferences
@@ -60,4 +64,10 @@ namespace LTF.I
 #print axioms References.generalizeSegment
 #check References.interpret
 #print axioms References.interpret
+#check References.Segment.wire
+#print axioms References.Segment.wire
+#check References.fixedCarry_eval
+#print axioms References.fixedCarry_eval
+#check References.mixedCarry_eval
+#print axioms References.mixedCarry_eval
 end LTF.I
