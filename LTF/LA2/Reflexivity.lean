@@ -82,7 +82,8 @@ private theorem seesZero {σ : Fin n → M} {e j x : T}
   intro h
   apply False.elim
   apply h
-  rw [get,sat_read,c]
+  apply (sat_read σ (e n) (j n) (x n)).mpr
+  rw [c]
   exact g
 
 private theorem admissible (σ : Fin 7 → M) (f : Frame) {u : M} (hu : Zeros u) :
@@ -113,28 +114,29 @@ private theorem atomicZero (σ : Fin 13 → M) (f : Frame)
   rw [binaryAt] at same
   exact noSelf _ same
 
-private theorem noPositive (σ : Fin 7 → M) (f : Frame) (u i : M)
-    (hc : σ 0 = diag i) (hi : Gets u i (num 0)) :
-    ¬ sat (ext u σ) (positive (quotient f interior) (slot 6) (slot 7) 8) := by
-  intro h
-  obtain ⟨p,hp⟩ := (sat_ex ..).mp (h (num 0))
-  obtain ⟨s,hs⟩ := (sat_ex ..).mp hp
-  obtain ⟨seen,rest⟩ := (sat_and ..).mp hs
-  obtain ⟨yes,check⟩ := (sat_and ..).mp rest
+/-- Extract only the atomic root check before choosing the world. -/
+private theorem rootRule (σ : Fin 7 → M) (w : World) (u : M)
+    (h : sat (ext u σ) (positive w (slot 6) (slot 7) 8)) :
+    ∃ ρ : Fin 13 → M, ρ 0 = u ∧ ρ 1 = σ 0 ∧ mark (ρ 2) (ρ 1) (ρ 0) ∧
+      sat ρ (atomic w (slot 10) (slot 11) (slot 12) 13) := by
+  simp only [positive,LaverReflection.each,LaverReflection.someF,
+    LaverReflection.both,LaverReflection.arr,sat_ex,sat_and,sat] at h
+  obtain ⟨p,s,seen,yes,check⟩ := h (num 0)
   let τ := ext s (ext p (ext (num 0) (ext u σ)))
   have marked := (signAt τ (slot 9 11) (slot 6 11) (slot 7 11)).mp seen
   have atRoot := (signAt τ (slot 10 11) (slot 6 11) (slot 7 11)).mp yes
   let ρ := ext u (ext (σ 0) τ)
   have cells := check (σ 0) u
     ((signAt ρ (slot 9 13) (slot 11 13) (slot 12 13)).mpr marked)
-  exact atomicZero ρ f i hi hc atRoot ((sat_and ..).mp cells).1
+  exact ⟨ρ,rfl,rfl,atRoot,cells.1⟩
 
 theorem refute (σ : Fin 7 → M) {i : M} (hc : σ 0 = diag i) :
     ¬ sat σ Signs.truth := by
   let f := frameAt (slot 4) (slot 3) (N 0) (N 0)
   intro h
   obtain ⟨u,hi,hu⟩ := zeroList i
-  exact noPositive σ f u i hc hi (h u (admissible σ f hu))
+  obtain ⟨ρ,he,eq,hit,rule⟩ := rootRule σ (quotient f interior) u (h u (admissible σ f hu))
+  exact atomicZero ρ f i (he.symm ▸ hi) (eq.trans hc) hit rule
 
 theorem codeEq : (num (B.Fm.eq 0 0).code : M) = diag (num 0) := by
   simp only [B.Fm.code,B.node,B.encList,id_eq,numCons]

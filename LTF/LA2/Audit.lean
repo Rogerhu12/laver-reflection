@@ -1,3 +1,5 @@
+import LTF.LA2.Pad
+import LTF.LA2.Direct
 import LTF.LA2.Suffix
 import LTF.H.FromL1
 

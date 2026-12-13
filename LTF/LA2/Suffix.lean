@@ -104,6 +104,47 @@ theorem firstFailure (σ : Fin 6 → M) (tail : sat (ext (num tape) σ) suffix) 
 suffix index. No projection to an external list is used. -/
 def endsInRefl : Form 6 := suffix.inst (.num tape)
 
+/-- The failure is expressed in the actual line language, including
+the complete prior. It makes no assertion about the independent
+triple acceptance, failed trial or chosen numeric list. -/
+def failure : Form 7 :=
+  .and (I.Lines.table r.truth).prior
+    (.and (I.Lines.table r.truth).logic (.neg (valid r.truth)))
+
+theorem terminalFailure :
+    Proof [] (.imp endsInRefl (failure.inst (.num tape))) := by
+  apply I.consequence
+  intro N o a σ _
+  rw [sat,endsInRefl,sat_inst,sat_inst]
+  intro last
+  obtain ⟨prev,head,bad⟩ := firstFailure σ last
+  exact (sat_and ..).mpr ⟨prev,(sat_and ..).mpr ⟨head,bad⟩⟩
+
+theorem sameTape :
+    Proof [] (.imp (.eq (.var 3) (.num tape) : Form 6) (.ex failure)) := by
+  apply I.consequence
+  intro N o a σ _
+  rw [sat,sat,sat_ex]
+  intro h
+  have last : sat σ endsInRefl := by
+    rw [endsInRefl,sat_inst,suffixAt]
+    exact ⟨num 0,drops_zero.mpr h.symm⟩
+  exact ⟨num tape,(sat_inst ..).mp (sound terminalFailure σ last)⟩
+
+/-- The stripped sequent with just the prior is refuted in PA. -/
+theorem existsFailure :
+    Proof [] (.ex (.ex (.ex (.ex (.ex (.ex (.ex failure))))))) := by
+  apply I.consequence
+  intro N o a σ _
+  let z : N := num 0
+  simp only [sat_ex]
+  let η := ext z (ext z (ext z (ext (num tape) (ext z (ext z σ)))))
+  obtain ⟨t,ht⟩ := (sat_ex ..).mp (sound sameTape η rfl)
+  exact ⟨z,z,num tape,z,z,z,t,ht⟩
+
+#print axioms terminalFailure
+#print axioms existsFailure
+
 theorem necessary (h : r.Logical) : Proof r.plan.localCtx (.neg endsInRefl) := by
   apply I.consequence
   intro N o a σ g
