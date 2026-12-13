@@ -9,7 +9,7 @@ open Raw.TapeAux (good both eqT)
 
 variable {M : Type} [Ops M] {b : Raw.A} {x y z : M}
 
-private theorem buildHd (h : Runs b x z)
+theorem buildHd (h : Runs b x z)
     (e : (z = num 0 ∧ y = num 0) ∨ ∃ t, z = pair y t) : Runs b.hd x y := by
   unfold Runs
   rw [Raw.A.graph]
@@ -17,7 +17,7 @@ private theorem buildHd (h : Runs b x z)
     satGraph, sat, valPair, val_lift, val]
   exact ⟨z,h,e⟩
 
-private theorem buildTl (h : Runs b x z)
+theorem buildTl (h : Runs b x z)
     (e : (z = num 0 ∧ y = num 0) ∨ ∃ t, z = pair t y) : Runs b.tl x y := by
   unfold Runs
   rw [Raw.A.graph]
@@ -95,7 +95,7 @@ private theorem fields (h : Runs Raw.A.id.hd.tl (row z r p) v) :
     v = pair z (pair r (num 0)) :=
   tlOf (fun _ g => fstOf g) h
 
-private theorem outputField (h : Runs Raw.A.id.hd.child (row z r p) v) : v = z :=
+theorem outputField (h : Runs Raw.A.id.hd.child (row z r p) v) : v = z :=
   hdOf (a := Raw.A.id.hd.tl) (q := pair r (num 0)) (fun _ g => fields g) h
 
 private theorem ruleValue (h : Runs ruleField (row z r p) v) : v = r :=

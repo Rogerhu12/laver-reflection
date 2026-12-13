@@ -35,8 +35,8 @@ variable [IsPA M]
 
 private theorem seedTable (f : Raw.A) (x d : M) : PrefixTable f x d (num 0) := by
   let j := pair (num 0) d
-  obtain ⟨s,put,get⟩ := table (dp_eq (dt_var (0 : Fin 1)) (dt_const j) :
-    Definable (fun t => t = j)) (S j)
+  have dp : Definable (fun t => t = j) := dp_eq (dt_var 0) (dt_const j)
+  obtain ⟨s,put,get⟩ := table dp (S j)
   have read (i y : M) (h : mark s i y) : i = num 0 ∧ y = d := pair_inj (get _ h)
   exact ⟨s,put j (lt_succ_self _) rfl,
     fun i z w hz hw => (read i z hz).2.trans (read i w hw).2.symm,
@@ -110,17 +110,28 @@ private theorem minusUnique {a b y : M} (e : add y b = a) (h : le a b) : y = num
   · rw [← e] at h
     exact (not_lt_of_le h (lt_add_of_pos_left (zero_lt_succ t) b)).elim
 
-private theorem readMinus {a b : Raw.A} {x y : M} (h : Runs (.sub a b) x y) :
+omit [IsPA M] in
+private theorem readLe {n : Nat} (ρ : Fin n → M) (u v : Laver.Arith.Term n) :
+    sat ρ (B.Order.le u v) ↔ ∃ t, val ρ v = add (val ρ u) t := by
+  simp only [B.Order.le,sat_ex,sat,val_lift,val]
+  rfl
+
+theorem readMinus {a b : Raw.A} {x y : M} (h : Runs (.sub a b) x y) :
     ∃ u v, Runs a x u ∧ Runs b x v ∧ (add y v = u ∨ y = num 0 ∧ le u v) := by
   unfold Runs at h
   rw [Raw.A.graph] at h
-  simp only [Raw.bindTwo, Raw.bindOne, Raw.minus, sat_ex, sat_and, satGraph, sat,
+  simp only [Raw.bindTwo, Raw.bindOne, Raw.minus, readLe, sat_ex, sat_and, satGraph, sat,
     satUnion, val_lift, val] at h
   obtain ⟨u,hu,v,hv,r⟩ := h
-  exact ⟨u,v,hu,hv,r.imp_right (fun g => ⟨g.1,satLe _ _ _ g.2⟩)⟩
+  refine ⟨u,v,hu,hv,r.imp_right ?_⟩
+  rintro ⟨e,t,ht⟩
+  refine ⟨e,?_⟩
+  change v = add u t at ht
+  rw [ht]
+  exact le_add_right _ _
 
 omit [IsPA M] in
-private theorem readAdd {a b : Raw.A} {x y : M} (h : Runs (.add a b) x y) :
+theorem readAdd {a b : Raw.A} {x y : M} (h : Runs (.add a b) x y) :
     ∃ u v, Runs a x u ∧ Runs b x v ∧ y = add u v := by
   unfold Runs at h
   rw [Raw.A.graph] at h

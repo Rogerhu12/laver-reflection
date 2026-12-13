@@ -11,7 +11,7 @@ open LTF.A.Model LTF.B LTF.B.HeadCheck LTF.B.Internal
 open LTF.B.Internal.Replay
 variable {M : Type} [Ops M] [IsPA M]
 
-private theorem pushJoin (z d w t : M) :
+theorem pushJoin (z d w t : M) :
     joinTape (pair z d) (shift z w) t = pair z (joinTape d w t) := by
   unfold joinTape shift pair
   rw [mul_assoc (pow (num 2) (S z)),pow_succ,mul_assoc (pow (num 2) z),

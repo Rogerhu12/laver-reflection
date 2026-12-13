@@ -101,7 +101,7 @@ private theorem prior (r : Lines.Reading) (ρ : Fin 6 → M) (t : M)
   exact (sat_skip ρ u q r.truth).mp (valU hs q hc)
 
 omit [IsPA M] in
-private theorem satReadAt (k : Nat) (σ : Fin (6+k) → M) (truth : Form 7)
+theorem satReadAt (k : Nat) (σ : Fin (6+k) → M) (truth : Form 7)
     (q : Term (6+k)) :
     sat σ (readAt k truth q) ↔ sat (ext (val σ q) (fun j : Fin 6 => σ (param k j))) truth := by
   rw [readAt,sat_sub]
@@ -152,7 +152,7 @@ private theorem applyMP (mp : MP) (T : Option (Form 7)) (ρ : Fin 6 → M) (t : 
   refine ⟨hs,hq,?_⟩
   simp only [sat_ex]
   refine ⟨i,j,a,p,u,v,?_⟩
-  rw [mpFields,sat_and,sat_and,satEarlier,satEarlier]
+  rw [mpFields,sat_and,sat_and,satEarlier 8,satEarlier 8]
   unfold row at ht
   exact ⟨ht,reference pr hs ht hu cu,reference pr hs ht hv cv⟩
 
@@ -175,11 +175,11 @@ private theorem applyGen (gen : Gen) (T : Option (Form 7)) (ρ : Fin 6 → M) (t
   refine ⟨hs,hq,?_⟩
   simp only [sat_ex]
   refine ⟨i,x,a,p,u,?_⟩
-  rw [genFields,sat_and,sat_and,satEarlier]
+  rw [genFields,sat_and,sat_and,satEarlier 7]
   unfold row at ht
   exact ⟨ht,bindEq,reference pr hs ht hu cu⟩
 
-private theorem splitEnv {N : Type} (σ : Fin 7 → N) :
+theorem splitEnv {N : Type} (σ : Fin 7 → N) :
     ∃ (ρ : Fin 6 → N) (t : N), σ = ext t ρ := by
   refine ⟨fun i => σ i.succ,σ 0,?_⟩
   funext i
@@ -212,5 +212,33 @@ theorem genContext (gen : Gen) (r : Lines.Reading) :
   intro M _ _ σ ctx
   obtain ⟨ρ,t,rfl⟩ := splitEnv σ
   exact applyGen gen _ ρ t (prior r ρ t ctx)
+
+
+/-- Recover the uniform assertion from the specified sequent. Take the
+original proof to be the active suffix itself and use uniqueness of all
+five wire fields. -/
+theorem ofMPSequent (h : Proof [] (.imp (.and Lines.active (Instruction.mp (.var 0)))
+    (mpResult none))) : MP := by
+  intro M _ _ t q z p i j a chk e
+  let ρ : Fin 6 → M := fun _ => t
+  have hs : sat (ext t ρ) Lines.suffix := by
+    rw [Lines.suffix,sat_ex]
+    exact ⟨num 0,(sat_suffix ..).mpr (drops_start t)⟩
+  have hc := (Lines.prf (ext q (ext t ρ)) (.var 1) (.var 0)).mpr chk
+  have act : sat (ext t ρ) Lines.active :=
+    (sat_and ..).mpr ⟨hs,(sat_ex ..).mpr ⟨q,hc⟩⟩
+  have tag : sat (ext t ρ) (Instruction.mp (.var 0)) := by
+    simp only [Instruction.mp,Instruction.inference,Instruction.starts,sat_ex,sat]
+    exact ⟨i,j,a,z,p,e⟩
+  have hh := sound h (ext t ρ) ((sat_and ..).mpr ⟨act,tag⟩) q hc
+  simp only [sat_and,sat_ex,mpFields,satEarlier 8] at hh
+  obtain ⟨_,_,i',j',a',p',u,v,he,⟨du,_,_,cu,_⟩,dv,_,_,cv,_⟩ := hh
+  change t = row q (three 1 i' j' a') p' at he
+  have et := pair_inj (he.symm.trans e)
+  have ef := pair_inj (pair_inj et.1).2
+  have e1 := pair_inj (pair_inj (pair_inj ef.2).1).2
+  have e2 := pair_inj e1.2
+  rw [← et.2,← e1.1,← e2.1,← (pair_inj e2.2).1]
+  exact ⟨ef.1,u,v,du,cu,dv,cv⟩
 
 end LTF.I.References
