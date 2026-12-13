@@ -32,7 +32,7 @@ private theorem termDef (a s : M) : Definable (TermOK a s) := by
   unfold Definable TermOK Has key Aligned Gets EqualTerms Computes Large
   repeat' first
     | apply H.dp_drops | apply dp_bit | apply dp_tb
-    | apply dt_pair | apply dt_add | apply dt_const | apply dt_var
+    | apply dt_pair | apply dt_add | apply dt_pow | apply dt_mul | apply dt_const | apply dt_var
     | apply dp_imp | apply dp_all | apply dp_lt | apply dp_ex | apply dp_and
 
 variable [IsPA M]

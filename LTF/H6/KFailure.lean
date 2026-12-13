@@ -1,3 +1,4 @@
+import LTF.B.Equations
 import LTF.H6.Chains
 import LTF.H6.Propositional
 
@@ -163,6 +164,22 @@ theorem counterexamplePA :
   rw [sat,Choice.sat_valid]
   exact actual
 
+theorem oneLine (n : Nat) :
+    PA (B.prfAt (.num (B.tapeCode (tape n))) (.num (axiomK n).code)) := by
+  apply (B.prf_ground _ _).mpr
+  rw [B.Prf_TE,B.Prf_code]
+  exact checked _ n
+
+/-- The original proof predicate accepts this tape and the actual
+height-zero interpretation denies validity of its conclusion.
+This is a ground sequent, independent of the suffix conditions on a
+particular trial. -/
+theorem checkedFailure : PA (.and
+    (B.prfAt (.num (B.tapeCode (tape 4))) (.num (axiomK 4).code))
+    (.neg (Choice.validF selector (.num 0) (.num (axiomK 4).code)))) :=
+  .pair (oneLine 4) counterexamplePA
+
+#print axioms checkedFailure
 #print axioms checked
 #print axioms readPath
 #print axioms fails
