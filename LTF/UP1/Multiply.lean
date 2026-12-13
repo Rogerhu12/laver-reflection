@@ -45,7 +45,7 @@ private def zero : Rule (conj (vacuous 120) (natural 120)) (run 120 120) := by
     let Γ := [neg p,eq 162 120,a]
     have x : Seq Γ (eq 162 120) := Seq.top.weak
     have n : Seq Γ (neg p) := Seq.top
-    exact Seq.raa h.first.weak.weak (recast (eqMove x n (by decide)) (by decide +kernel))
+    exact Seq.raa h.first.weak.weak (eqMove x n (by decide))
   let t := Tree.generalize 156 (Tree.generalize 111 (Append.base p r clear))
   have k : Seq [a] (imp (conj (vacuous 120) (conj (natural 120) (all 162 (imp (eq 162 120) p))))
       (run 120 120)) :=

@@ -53,11 +53,19 @@ private def doublingEquation := all 113 (imp (succAt 1 113) (all 111
   (imp (succAt 14 111) (twice 113 111))))
 private def data := conj natural (conj (succAt 14 111) doublingEquation)
 
+private theorem specializeDouble :
+    (imp (succAt 1 113) (all 111 (imp (succAt 14 111) (twice 113 111)))).change 113 121 =
+    imp (succAt 1 121) (all 111 (imp (succAt 14 111) (twice 121 111))) := by
+  decide +kernel
+
 private def synchronize : Rule data (ex 121 halfIndex) := by
   have h : Seq [data] data := Seq.top
   have k : Seq [data] (imp (succAt 1 121)
       (all 111 (imp (succAt 14 111) (twice 121 111)))) :=
-    h.second.second.inst 121 (by decide)
+    by
+      have t := h.second.second.inst 121 (by decide)
+      rw [specializeDouble] at t
+      exact t
   have d : Seq [successor,data] (ex 121 halfIndex) := by
     have u : Seq [successor,data] successor := Seq.top
     have a := ((k.weak.mp u.first).spec.mp h.second.first.weak)
