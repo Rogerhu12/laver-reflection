@@ -83,7 +83,7 @@ private theorem carryAll (e : Proof Γ (.eq v (add (num 1) (mul (num 2) k))))
     · simp only [q, Form.inst, carrySub, Term.sub, unplug]
       have base : Proof Γ (carry p x v x) := .pair h (.intro (.here _ _))
       exact carryCongr (sym (.base (.add0 x))) base
-    · simp only [q, Form.sub, carrySub, Term.sub, skeep]
+    · simp only [q, carrySub, Term.sub, skeep]
       have u := carryNext ((shiftEqual e).more q) (Proof.here q (raiseCtx Γ))
       exact carryCongr (sym (.base (.addS x.lift (var 0)))) u
   have y := allq.spec z

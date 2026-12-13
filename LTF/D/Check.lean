@@ -18,6 +18,7 @@ import LTF.D.EdgeRules
 import LTF.D.ImageColumn
 import LTF.D.RunPower
 import LTF.D.OrbitPowers
+import LTF.D.LadderPair
 
 open LTF.D
 
@@ -346,3 +347,24 @@ open LTF.D
 #print axioms Internal.Exact.firstShift
 #check Internal.Exact.poweredBaseProof
 #print axioms Internal.Exact.poweredBaseProof
+
+#check Internal.Exact.suffixProof
+#print axioms Internal.Exact.suffixProof
+#check Internal.Exact.Precompose.keepPrefix
+#print axioms Internal.Exact.Precompose.keepPrefix
+#check Internal.Exact.DoubleStep.result
+#print axioms Internal.Exact.DoubleStep.result
+#check Internal.Exact.JumpData.reach
+#print axioms Internal.Exact.JumpData.reach
+#check Internal.Exact.JumpData.edge
+#print axioms Internal.Exact.JumpData.edge
+#check Internal.Exact.jumpProof
+#print axioms Internal.Exact.jumpProof
+#check Internal.Exact.roomFrom
+#print axioms Internal.Exact.roomFrom
+#check Internal.Exact.getRung
+#print axioms Internal.Exact.getRung
+#check Internal.Exact.sumTransport
+#print axioms Internal.Exact.sumTransport
+#check Internal.Exact.LadderData.liftPair
+#print axioms Internal.Exact.LadderData.liftPair
