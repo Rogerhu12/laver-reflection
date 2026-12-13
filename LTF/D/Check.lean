@@ -21,6 +21,7 @@ import LTF.D.OrbitPowers
 import LTF.D.LadderPair
 import LTF.D.TargetDigits
 import LTF.D.BlockIntro
+import LTF.D.InternalTrial
 
 open LTF.D
 
@@ -390,3 +391,17 @@ open LTF.D
 #print axioms Internal.Exact.putBlocks
 #check Internal.Exact.LadderData.fromBands
 #print axioms Internal.Exact.LadderData.fromBands
+
+#check Internal.Exact.fromOrbit
+#print axioms Internal.Exact.fromOrbit
+#check Internal.Exact.fromLength
+#print axioms Internal.Exact.fromLength
+#check Internal.Exact.blocksProof
+#print axioms Internal.Exact.blocksProof
+
+#check (LTF.D.coordinates : Laver.Arith.PA Internal.Supply.dataSentence)
+#print axioms LTF.D.coordinates
+#check (LTF.D.supply : Laver.Arith.PA Internal.Supply.supply)
+#print axioms LTF.D.supply
+#check (LTF.D.supplyTriple : Laver.Arith.PA Internal.Supply.supply5)
+#print axioms LTF.D.supplyTriple
