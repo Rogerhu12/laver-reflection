@@ -1,4 +1,6 @@
 import LTF.H.Rows
+import LTF.H.EvalRows
+import LTF.A.HoldsCollection
 import LTF.Integration.Compare
 
 /-! # Reading the independent formula
@@ -95,5 +97,104 @@ theorem read_inst (e : Fin 5 → M) (h : sat e I.Direct.independent.inst) :
   obtain ⟨k,p,q,hb,hu,d,t⟩ := h
   obtain ⟨B,c,l,ok,root⟩ := read_tape _ t
   exact ⟨k,p,q,B,c,l,hb,hu,ok,root⟩
+
+/-! For evaluation, the tape starts at level 3. The base, length and
+contents occupy levels 4, 5 and 6. The universal check introduces the
+address and row at levels 7 and 8. -/
+
+private theorem m_arr (e : Fin n → M) (p q : F) :
+    Meets e (arr p q) ↔ (Meets e p → Meets e q) := Iff.rfl
+
+private theorem m_iff (e : Fin n → M) (p q : F) :
+    Meets e (iffF p q) ↔ (Meets e p ↔ Meets e q) := sat_iff ..
+
+private def evalRefs (i : T) : LaverReflection.Prior := fun k xs =>
+  someLt i fun j => digit (slot 4) (slot 6) j (tag k xs)
+
+private theorem m_eval (e : Fin 9 → M) :
+    Meets e (evalRule (evalRefs (slot 7)) (slot 8)) ↔ EvalStep (Seen (e 4) (e 2) (e 1)) (e 0) := by
+  simp only [evalRule, dropRule, termEval, boundedEval, bitValue, row₂, row₃, lookup,
+    evalRefs, two, three, four, someLt, digit, m_ex, m_and, m_or, m_eq, m_lt, m_all,
+    m_arr, m_iff]
+  rfl
+
+private def rowsOf (rule : LaverReflection.Rule) : F := everyLt (slot 5) fun i =>
+  someLt (slot 4) fun r => both (digit (slot 4) (slot 6) i r) (rule (evalRefs i) r)
+
+private theorem m_rows (e : Fin 7 → M) :
+    Meets e (rowsOf evalRule) ↔ ∀ i, lt i (e 1) →
+      ∃ r, Digit (e 2) (e 0) i r ∧ EvalStep (Seen (e 2) (e 0) i) r := by
+  simp only [rowsOf, m_all, someLt, m_ex, m_and, m_lt, digit, m_eq]
+  change (∀ i, lt i (e 1) → ∃ r, lt r (e 2) ∧ Digit (e 2) (e 0) i r ∧
+    Meets (ext r (ext i e)) (evalRule (evalRefs (slot 7)) (slot 8))) ↔ _
+  constructor
+  · intro h i hi
+    obtain ⟨r,_,d,st⟩ := h i hi
+    exact ⟨r,d,(m_eval (ext r (ext i e))).mp st⟩
+  · intro h i hi
+    obtain ⟨r,d,st⟩ := h i hi
+    exact ⟨r,d.1,d,(m_eval (ext r (ext i e))).mpr st⟩
+
+/-- Definability with a variable base and length, by the actual row check. -/
+theorem dp_run {B c l : (Fin n → M) → M} (hB : DT B) (hc : DT c) (hl : DT l) :
+    DP (fun e => Run (B e) (c e) (l e)) := by
+  let f (e : Fin n → M) := ext (c e) (ext (l e) (ext (B e) (fun _ : Fin 4 => num 0)))
+  let p := both (less (slot 6) (power (slot 4) (slot 5))) (rowsOf evalRule)
+  have he : (fun e => Run (B e) (c e) (l e)) = (fun e => Meets (f e) p) := by
+    funext e
+    apply propext
+    exact ((m_and (f e) (less (slot 6) (power (slot 4) (slot 5))) (rowsOf evalRule)).trans
+      (and_congr (m_lt (f e) (slot 6) (power (slot 4) (slot 5))) (m_rows (f e)))).symm
+  rw [he]
+  apply Cutoff.dp_sat (p 7) f
+  intro i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · exact hc
+  refine Fin.cases ?_ (fun k => ?_) j
+  · exact hl
+  refine Fin.cases ?_ (fun _ => ?_) k
+  · exact hB
+  · exact dt_const (num 0)
+
+theorem run_def (B : M) : Definable₂ (Run B) :=
+  dp_run (n := 2) (dt_const B) (dt_var 0) (dt_var 1)
+
+private def finalRow : F := someLt (slot 5) fun i =>
+  both (eqn (inc i) (slot 5)) (digit (slot 4) (slot 6) i (tag 3 [slot 0,slot 1]))
+
+private theorem m_final (e : Fin 7 → M) :
+    Meets e finalRow ↔ ∃ i, lt i (e 1) ∧ S i = e 1 ∧
+      Digit (e 2) (e 0) i (pack 3 [e 6,e 5]) := by
+  simp only [finalRow, someLt, m_ex, m_and, m_lt, m_eq, digit]
+  rfl
+
+private theorem m_trace_aux (e : Fin 3 → M) (rule : LaverReflection.Rule) :
+    Meets e (trace rule 3 [slot 0,slot 1]) ↔
+    ∃ d B l c : M, d = pair B (pair l c) ∧ lt (num 1) B ∧ lt c (pow B l) ∧
+      Meets (ext c (ext l (ext B (ext d e)))) finalRow ∧
+      Meets (ext c (ext l (ext B (ext d e)))) (rowsOf rule) := by
+  simp only [trace, tape, three, two, m_ex, m_and, m_lt, m_eq]
+  rfl
+
+private theorem m_trace [IsPA M] (e : Fin 3 → M) :
+    Meets e (trace evalRule 3 [slot 0,slot 1]) ↔ TraceEval (e 2) (e 1) := by
+  refine (m_trace_aux e evalRule).trans ?_
+  constructor
+  · rintro ⟨d,B,l,c,_,hb,hc,last,ok⟩
+    obtain ⟨i,_,hi,di⟩ := (m_final (ext c (ext l (ext B (ext d e))))).mp last
+    change S i = l at hi
+    subst l
+    exact ⟨B,c,i,hb,⟨hc,(m_rows (ext c (ext (S i) (ext B (ext d e))))).mp ok⟩,di⟩
+  · rintro ⟨B,c,i,hb,⟨hc,ok⟩,di⟩
+    let d := pair B (pair (S i) c)
+    let f := ext c (ext (S i) (ext B (ext d e)))
+    exact ⟨d,B,S i,c,rfl,hb,hc,(m_final f).mpr ⟨i,lt_succ_self _,rfl,di⟩,(m_rows f).mpr ok⟩
+
+theorem independent_truth [IsPA M] (e : Fin 3 → M) :
+    sat e I.Direct.independent.truth ↔
+      sat e I.Direct.independent.shape ∧ TraceEval (e 2) (e 1) := by
+  change Meets e (truth (slot 0) (slot 1)) ↔ _
+  exact (m_and e (formSigma (slot 0) (slot 1)) (trace evalRule 3 [slot 0,slot 1])).trans
+    (and_congr Iff.rfl (m_trace e))
 
 end LTF.H
