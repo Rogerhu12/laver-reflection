@@ -16,6 +16,24 @@ records tested revisions separately from outstanding mathematical obligations.
 | [H](H.md) | `ltf/h` | Independent statement of the endpoint |
 | [I](I.md) | `ltf/i` | Assemble the reflection equivalence |
 
+## Follow-up statements
+
+These are the next independently checkable statements for each package.
+Each package keeps its own directory under `LTF/`. The proof-side adapter
+for H belongs under `LTF/H/`. The isolated Challenge stays outside the
+library. The [ledger](../docs/WORK_LEDGER.md) gives the tested base and
+distinguishes accepted code from unverified templates.
+
+* [A2 · Uniform existence of the closed arithmetic instance](next/A.md)
+* [B2 · Classify the head of a checked proof](next/B.md)
+* [C2 · A checked pure ZF derivation for the geometric input](next/C.md)
+* [D2 · Internal supply of all trial coordinates](next/D.md)
+* [E2 · A fixed two-input record before all queries](next/E.md)
+* [F2 · A live realization at every stage](next/F.md)
+* [G2 · Represent the inclusion as a raw row in PA](next/G.md)
+* [H2 · Formation from a successful independent substitution](next/H.md)
+* [I2 · Totality of the ordinary arithmetic translation](next/I.md)
+
 ## Interfaces
 
 * The outer proof is `Laver.Arith.PA` on a closed `Laver.Arith.Form 0`.
