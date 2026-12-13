@@ -87,11 +87,11 @@ def collect : Seq context facts := by
   have u := ((Seq.mp.liftTree order).mp (Seq.pair a (Seq.pair t b))).mp z.first
   exact Seq.pair u ((((Seq.mp.liftTree transfer).mp u).mp c).mp z.second)
 
-def seal {p : Formula} (d : Tree p) : (n : Nat) → Tree (block p n)
+def closeSlots {p : Formula} (d : Tree p) : (n : Nat) → Tree (block p n)
   | 0 => d
-  | n+1 => Tree.generalize n (seal d n)
+  | n+1 => Tree.generalize n (closeSlots d n)
 
-def data : Tree (universal facts) := seal collect.proof 10
+def data : Tree (universal facts) := closeSlots collect.proof 10
 def checkedFacts : Checked (universal facts) := compile data
 
 theorem dataPrf : B.Prf .zf (code data) (toB (universal facts)).code = true := checked data

@@ -23,7 +23,7 @@ def collect : Seq context facts := by
   have w := (Seq.mp.liftTree WitnessTransfer.derive).mp e
   exact Seq.pair AppliedCut.collect (Seq.pair r (Seq.pair w PointSequence.collect))
 
-def checkedFacts : Checked (universal facts) := compile (PointSequence.seal collect.proof 10)
+def checkedFacts : Checked (universal facts) := compile (PointSequence.closeSlots collect.proof 10)
 
 def matrix := (PointSequence.matrix.change 30 80).change 31 81
 def answer := LocalProduct.input.change 0 80
