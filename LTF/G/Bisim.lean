@@ -57,7 +57,7 @@ variable (L : Level r)
 include L
 
 theorem refl (x : α) : Sim r x x := by
-  apply bis_local L.toRows L.diag _ (Eq.refl x)
+  refine bis_local (R := Eq) L.toRows L.diag ?_ (Eq.refl x)
   rintro a _ rfl
   exact ⟨fun u e => ⟨u,e,rfl⟩,fun u e => ⟨u,e,rfl⟩⟩
 
@@ -67,7 +67,7 @@ theorem sym {x y : α} (k : Sim r x y) : Sim r y x := by
   exact ⟨h.matching.2,h.matching.1⟩
 
 theorem trans {x y z : α} (e : Sim r x y) (f : Sim r y z) : Sim r x z := by
-  refine bis_local L.toRows L.comp ?_ ⟨y,e,f⟩
+  refine bis_local (R := Chain r) L.toRows L.comp ?_ ⟨y,e,f⟩
   rintro a b ⟨c,i,j⟩
   constructor
   · intro u hu
@@ -80,8 +80,8 @@ theorem trans {x y z : α} (e : Sim r x y) (f : Sim r y z) : Sim r x z := by
     exact ⟨u,hu,v,k,l⟩
 
 theorem sim_iff (x y : α) : Sim r x y ↔ MatchRow r (Sim r) x y := by
-  refine ⟨Sim.matching,fun k => bis_local L.toRows (fun t => L.more t x y) ?_
-    (.inr ⟨rfl,rfl⟩)⟩
+  refine ⟨Sim.matching,fun k => bis_local (R := Extra r x y) L.toRows (fun t => L.more t x y) ?_
+    (Or.inr ⟨rfl,rfl⟩)⟩
   intro a b e
   have m : MatchRow r (Sim r) a b := by
     rcases e with h | ⟨rfl,rfl⟩
