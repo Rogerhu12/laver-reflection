@@ -1,3 +1,4 @@
+import LTF.F.Marks
 import LTF.F.Spine
 import LTF.F.Saturation
 import LTF.F.Strong
@@ -67,6 +68,8 @@ example : ∃ j, 5 ≤ j ∧ ∃ r, run j r ∧ Hit body 1 [4,7] r := by
     (fun x => ⟨x+1, fun _ hk _ hr => Nat.le_trans hk hr⟩) body 1 [4,7] ?_ 5
   exact ⟨3,2, Nat.lt_succ_self 2, rfl⟩
 
+#check Marks.transfer
+#print axioms Marks.transfer
 #check Spine.suffix
 #print axioms Spine.prefixBound
 #check Internal.Paths.all

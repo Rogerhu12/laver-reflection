@@ -1,6 +1,6 @@
 # F · One-trial witness recovery
 
-Branch `ltf/f` includes the merge `aa2914c` of `817842b`. The full
+Branch `ltf/f` includes the merge `aa2914c` of `817842b` and `ce43825` of `54319ed`. The full
 coded PA argument remains open.
 
 ## Model layer
@@ -29,7 +29,7 @@ tail and the matrix under common binders. `Triple.reduce` converts
 `Remaining` to `Rules`. `Triple.uniform` consumes those rules and
 the zero-input supply, with b,a,d universally quantified.
 
-The interface at I revision `9ad56cb` uses `I.triple`, `I.pieces`,
+The interface at I revision `5fc9649` uses `I.triple`, `I.pieces`,
 `I.Trial.hasLevel` and `I.witnessBound`. The component proof binds
 s,rest,t,m outside j and v. Its final slots are v,j,m,t,rest,s,z,r,i,d,a,b.
 `Valuation.allNames` puts one joint assignment (numeric list z, other
@@ -41,7 +41,7 @@ Group zero is for the matrix. The next b+a positions are available
 to witness and parameter groups. The choice of b+a+1 does not bound
 the selection stages. `Prefix.length` and `Valuation.start` use no LT.
 `Joint.lean.in` tests the schedule against I’s actual
-`datum`, B's `scanForm` and D's `trial5` and `packTriple` at
+`datum`, B's `prfTE` at `d6d64f1` and D's `trial5` and `packTriple` at
 `4e31da4`. The joint test requires the absent packages A, B, D and I.
 `Paths.zero` and `Paths.move` derive the chain rules for arbitrary
 history tables with a zero entry and local successor edges. The joint
@@ -60,16 +60,24 @@ by field 23, the initial column head. `trialFields` preserves slots
 in field 26. Existence of the prefix digits follows from the drop
 in `Histories`.
 
-F still needs coded conditions and quotients, the task and graph
-instances with D/E, and the matrix from G's satisfaction. These must
-supply actual PA proofs for the fields of `Remaining`. The model
-lemmas do not instantiate those sequents.
+`Decode.plan` uses I's Plan directly. Its `Initial` uses pair
+injectivity on D's level and its `Names` uses the very same fields.
+`Marks.transfer` uses strong induction on codes in the arithmetic
+domain. `Decode.rowInd` proves definability. `Decode.matrix` reads
+the masks in the same u, including availability at binder endpoints.
+
+`Joint.lower` still requires D's Coordinates and F's Extend,
+Histories, Eligible, Roots and Steps for one candidate and test.
+The last two concern the root sign and the local evaluation equations
+on the visited cells. The prefix of u contains B, visit bits and
+positive bits. Constructing those objects from D/E/G and verifying
+the coded conditions and quotient are open.
 
 ## Verification
 
 The joint review reports compilation and replay of all 12 modules at
 `aa2914c`, then compilation of all 15 at `24bdb5c`. The new Extension,
-Components, Prefix, Valuation, Selection, Paths and Spine
+Components, Prefix, Valuation, Selection, Paths, Spine and Marks
 proofs, updated Check, joint test and current dependency prints await
 verification.
 

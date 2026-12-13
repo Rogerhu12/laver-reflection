@@ -4,7 +4,8 @@ import LTF.F.Spine
 import LTF.F.Selection
 import LTF.F.Paths
 import LTF.A.Decompose
-import LTF.I.Endpoint
+import LTF.I.Selection
+import LTF.F.Marks
 import LTF.A.Order
 
 /-! Joint test against the fixed scanner, trial and arithmetic payload. -/
@@ -15,7 +16,7 @@ set_option maxRecDepth 4096
 set_option maxHeartbeats 1600000
 
 def entry : Form 12 := I.Trial.read (.var 6) (.var 1) (.var 0)
-theorem slots : I.datum.rfn = A.Outer.RFN I.fixedBackend := rfl
+theorem reflectionSlots : I.datum.rfn = A.Outer.RFN I.fixedBackend := rfl
 theorem payload : I.datum.payload = I.pieces.body := rfl
 theorem level : Proof [] (.imp I.datum.trial Triple.Component.header) :=
   I.Trial.hasLevel
@@ -334,6 +335,181 @@ theorem small (hist : Histories item test) (elig : Eligible item test)
 #print axioms cap
 #print axioms small
 
+
+theorem hidden (n k : Nat) (p : Form (n+k)) (ρ : Fin n → M) :
+    sat ρ (hide n k p) ↔ ∃ η : Fin k → M, sat (join ρ η) p := by
+  induction k with
+  | zero => exact ⟨fun h => ⟨Fin.elim0,h⟩,fun ⟨_,h⟩ => h⟩
+  | succ k ih =>
+    rw [hide, ih]
+    constructor
+    · rintro ⟨η,h⟩
+      obtain ⟨x,hx⟩ := (sat_ex ..).mp h
+      exact ⟨ext x η,hx⟩
+    · rintro ⟨η,h⟩
+      exact ⟨fun i => η i.succ,(sat_ex ..).mpr ⟨η 0,h⟩⟩
+
+/-- Open the actual fields locally, identify both live coordinates
+and check the numerical label against the first column head. -/
+def qualifies : Form 12 :=
+  hide 12 33 (.and (slots.checked.sub (fun i => .var (slot (k := 12) i)))
+    (.and (.eq (.var 31) (.var 40)) (.and (.eq (.var 32) (.var 41))
+      (.lt (.var 33) (.var 23)))))
+
+theorem qualifies_iff (ρ : Fin 12 → M) :
+    sat ρ qualifies ↔ ∃ η : Fin 33 → M, sat η slots.checked ∧
+      η 31 = ρ 7 ∧ η 32 = ρ 8 ∧ lt (ρ 0) (η 23) := by
+  rw [qualifies, hidden]
+  apply exists_congr
+  intro η
+  have e : (fun i : Fin 33 => val (join ρ η) (.var (slot (k := 12) i))) = η :=
+    funext (fun i => join_slot ρ η i)
+  rw [sat_and, sat_sub, e, sat_and, sat_and]
+  rfl
+
+def plan : I.Plan := ⟨item,test,cell,qualifies⟩
+
+theorem plan_eq : (plan item test).schedule = schedule item test := rfl
+
+theorem pop {p : Form n} {Γ : Context n} {ρ : Fin n → M}
+    (h : SatCtx ρ (p :: Γ)) : SatCtx ρ Γ :=
+  fun q hq => h q (List.mem_cons_of_mem _ hq)
+
+theorem shrink {Γ : Context n} {ρ : Fin (n+1) → M}
+    (h : SatCtx ρ (raiseCtx Γ)) : SatCtx (fun i => ρ i.succ) Γ := by
+  intro p hp
+  have a := h _ (List.mem_map.mpr ⟨p,hp,rfl⟩)
+  rw [Form.lift,sat_sub] at a
+  exact a
+
+def outer (ρ : Fin 10 → M) : Fin 6 → M := fun i => ρ i.succ.succ.succ.succ
+
+theorem fixedAt {Γ : Context 6} {ρ : Fin 10 → M}
+    (h : SatCtx ρ (Triple.Component.fixed Γ)) :
+    SatCtx (outer ρ) Γ ∧ ρ 5 = pair (ρ 3) (ρ 2) ∧ ρ 9 = pair (ρ 1) (ρ 0) := by
+  unfold Triple.Component.fixed at h
+  have inner := shrink (shrink (pop h))
+  exact ⟨shrink (shrink (pop inner)),inner _ (List.mem_cons_self ..),
+    h _ (List.mem_cons_self ..)⟩
+
+theorem initial : (plan item test).Initial := by
+  apply completeCtx
+  intro N o a ρ ctx
+  obtain ⟨_,hr,_⟩ := fixedAt ctx
+  change sat ρ (.all (.all (.imp qualifies Triple.Component.range)))
+  rw [sat]
+  intro j
+  rw [sat]
+  intro v
+  rw [sat, qualifies_iff]
+  rintro ⟨η,ok,r,_,hv⟩
+  obtain ⟨rest,eq,cut⟩ := cap η ok
+  have e : η 26 = ρ 3 := (pair_inj (eq.symm.trans (r.trans hr))).1
+  change lt v (ρ 3)
+  rw [← e]
+  exact lt_trans hv cut
+
+theorem names (hist : Histories item test) (elig : Eligible item test) :
+    (plan item test).Names := by
+  apply completeCtx
+  intro N o a ρ ctx
+  obtain ⟨atVal,_,hb⟩ := fixedAt ctx
+  obtain ⟨η,ok,hr,hi⟩ := trialFields (schedule item test) (outer ρ) atVal
+  obtain ⟨_,_,d,_,_,_⟩ := @hist N o a (outer ρ) atVal (ρ 1) (ρ 0) hb
+  change sat ρ (.all (.imp Triple.Component.requested (.ex (.and entry qualifies))))
+  rw [sat]
+  intro j
+  rw [sat]
+  intro hj
+  obtain ⟨v,hv⟩ := (lists N).positionsOfDrop (indexInd _) _ _ d j hj
+  have he := @elig N o a (outer ρ) atVal η ok hr hi (ρ 1) (ρ 0) hb j v hj hv
+  rw [sat_ex]
+  refine ⟨v,(sat_and ..).mpr ⟨?_,(qualifies_iff ..).mpr ⟨η,ok,hr,hi,he⟩⟩⟩
+  exact (getAt (ext v (ext j ρ)) (.var 6) (.var 1) (.var 0)).mpr hv
+
+#check names
+#print axioms initial
+#print axioms names
+
+
+def diagramBits (M : Type) [Ops M] [IsPA M] : Marks M where
+  z := num 0
+  succ := S
+  lt := lt
+  pair := pair
+  node := node
+  bit := mark
+  term := TB
+  trans := fun {_} {_} {_} h k => lt_trans h k
+  weak := fun {_} {_} h => lt_succ.mpr (.inl h)
+  left := node_left
+  right := node_right
+
+theorem rowInd (B p q s u : M) :
+    (diagramBits M).BelowInduction ((diagramBits M).row B p q s u) := by
+  have defRow : Definable (fun c => ∀ a, lt c B → lt a B → mark p c a →
+      mark s c a ∧ (mark u c a ↔ mark q c a)) := by
+    unfold Definable
+    repeat' first
+      | apply dp_mark
+      | apply dt_var
+      | apply dt_const
+      | apply dp_lt
+      | apply dp_and
+      | apply dp_iff
+      | apply dp_imp
+      | apply dp_all
+  exact fun step c => strong_induction_on c defRow step
+
+theorem truth {B p q c z : M} (localChecks : (diagramBits M).checked B p q)
+    (hc : lt c B) (hz : lt z B) (seen : mark p c z) (yes : mark q c z) :
+    A.Model.Holds c z := by
+  refine ⟨B,hc,hz,?_⟩
+  intro s _ u _ cl
+  have out := (diagramBits M).transfer localChecks (s := s) (u := u) cl
+    (rowInd B p q s u) c z hc hz seen
+  exact ⟨out.1,out.2.mpr yes⟩
+
+/-- Read the two masks of the very same auxiliary assignment u.
+The first three positions of u are reserved for B,p,q. -/
+def Loaded (ρ : Fin 6 → M) (u : M) : Prop :=
+  sat (ext u ρ) ((Valuation.passes test).sub (Valuation.exchange 5))
+
+def Masks (u B p q : M) : Prop :=
+  ∃ rest, u = pair B (pair p (pair q rest))
+
+def Roots : Prop :=
+  ∀ (N : Type) [Ops N] [IsPA N] (ρ : Fin 6 → N),
+    SatCtx ρ (schedule item test).atList → ∀ u, Loaded test ρ u →
+    ∃ B p q t m, Masks u B p q ∧ ρ 5 = pair t m ∧
+      lt m B ∧ lt (ρ 0) B ∧ mark p m (ρ 0) ∧ mark q m (ρ 0)
+
+def Steps : Prop :=
+  ∀ (N : Type) [Ops N] [IsPA N] (ρ : Fin 6 → N),
+    SatCtx ρ (schedule item test).atList → ∀ u, Loaded test ρ u →
+    ∀ B p q, Masks u B p q → (diagramBits N).checked B p q
+
+theorem matrix (root : Roots item test) (step : Steps item test) :
+    (plan item test).Matrix := by
+  apply completeCtx
+  intro N o a ρ ctx
+  have loaded : sat ρ (Valuation.numeric test) :=
+    ctx _ (List.mem_cons_self ..)
+  rw [Valuation.numeric, sat_ex] at loaded
+  obtain ⟨u,hu⟩ := loaded
+  obtain ⟨B,p,q,t,m,mask,b,hc,hz,visit,yes⟩ := @root N o a ρ ctx u hu
+  have h := truth (@step N o a ρ ctx u hu B p q mask) hc hz visit yes
+  change sat ρ I.pieces.reading
+  rw [Payload.Pieces.reading, sat_ex]
+  refine ⟨t,(sat_ex ..).mpr ⟨m,(sat_and ..).mpr ⟨?_,?_⟩⟩⟩
+  · exact (headAt _).mpr b
+  · exact (matrixAt _).mpr h
+
+#check matrix
+#print axioms rowInd
+#print axioms truth
+#print axioms matrix
+
 end Decode
 
 theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
@@ -347,15 +523,14 @@ theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
 
 /-- The remaining schedule-dependent inputs at the concrete endpoint. -/
 theorem lower (d : I.Coordinates)
-    (extend : (schedule item test).Extend)
+    (extend : (Decode.plan item test).Extend)
     (hist : Decode.Histories item test)
-    (matrix : (schedule item test).Matrix)
-    (elig : Decode.Eligible item test) :
+    (elig : Decode.Eligible item test)
+    (root : Decode.Roots item test) (steps : Decode.Steps item test) :
     PA (.imp ltSentence I.reflection) :=
-  (schedule item test).lower d (length item test) (items item test)
-    (start item test) extend (readList item test)
-    (Decode.small item test hist elig matrix) (zero item test) (down item test)
-    (move item test) (Decode.tail item test hist) matrix
+  (Decode.plan item test).lower d extend (zero item test) (move item test)
+    (Decode.tail item test hist) (Decode.matrix item test root steps)
+    (Decode.names item test hist elig) (Decode.initial item test)
 
 #check lower
 #print axioms lower
@@ -371,7 +546,7 @@ theorem lower (d : I.Coordinates)
 #print axioms zero
 #print axioms move
 #print axioms code
-#print axioms slots
+#print axioms reflectionSlots
 #print axioms level
 #print axioms supply
 #print axioms bound
