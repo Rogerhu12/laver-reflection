@@ -37,6 +37,44 @@ theorem bottom_all_PA :
       (.imp independent.translate (.imp independent.proof result)))) :=
   bottom_PA Body.Reify.whole_code Body.Witness.tape_check
 
+/-- Append the change of conclusion to a verified replay. The old
+conclusion and the implication remain available alongside the new
+head. No branch test is necessary for this part of the construction. -/
+theorem appendTranslation {M : Type} [Ops M] [IsPA M] (ρ : Fin 5 → M)
+    (tr : sat ρ independent.translate) (proof : sat ρ independent.proof) :
+    ∃ e v, Ordinary (ρ 1) v ∧ Accepted e v ∧ Scan.Valid e ∧
+      Scan.Has e (ρ 0) ∧ Scan.Has e (Source.impS (ρ 0) v) ∧ Scan.Has e v := by
+  obtain ⟨v,wf,t,link⟩ := Witness.Walk.compile
+    ((Translate.translate_iff ρ).mp tr) (sourceFormed ρ proof)
+  obtain ⟨p,hp,hq,_⟩ := retain Body.Witness.body ρ proof
+  obtain ⟨r,hr,hi,keep⟩ := link p hp
+  have old := keep _ hq
+  obtain ⟨e,⟨he,hv,keep'⟩,pr⟩ := Scan.mp hr (WellFormed.fromForm wf) old hi
+  exact ⟨e,v,t,pr,he,keep' _ old,keep' _ hi,hv⟩
+
+/-- Ordinary Horn translation before the fixed-backend branch test.
+Both source predicates here are the original five-slot builders. -/
+theorem rawImport :
+    Proof [] (.imp (LaverReflection.translate (LaverReflection.slot 3) (LaverReflection.slot 4) 5)
+      (.imp (LaverReflection.prfTE (LaverReflection.slot 2) (LaverReflection.slot 4) 5)
+        (.ex (.ex (.and (A.Outer.bin I.Translate.ordinary (.var 3) (.var 0))
+          (A.Outer.bin B.prfTE (.var 1) (.var 0))))))) := by
+  apply close_five
+  intro D ops pa ρ
+  rw [sat]
+  intro tr
+  rw [sat]
+  intro proof
+  obtain ⟨e,v,t,pr,_⟩ := appendTranslation ρ tr proof
+  rw [sat_ex]
+  refine ⟨e,?_⟩
+  rw [sat_ex]
+  refine ⟨v,?_⟩
+  rw [sat_and]
+  let σ := ext v (ext e ρ)
+  exact ⟨(binary σ I.Translate.ordinary (.var 3) (.var 0)).mpr t,
+    (binary σ B.prfTE (.var 1) (.var 0)).mpr pr⟩
+
 theorem ordinaryProof :
     Proof [] (.imp (.neg (I.Translation.recognized (.var 1)))
       (.imp independent.translate (.imp independent.proof result))) := by
@@ -44,13 +82,12 @@ theorem ordinaryProof :
   intro D ops pa ρ
   rw [sat,sat,marked_iff]
   intro outside
-  rw [sat,Translate.translate_iff]
+  rw [sat]
   intro tr
   rw [sat]
   intro proof
-  obtain ⟨v,wf,t,link⟩ := Witness.Walk.compile tr (sourceFormed ρ proof)
-  obtain ⟨p,hp,hq,_⟩ := retain Body.Witness.body ρ proof
-  exact matching hq outside t (WellFormed.fromForm wf) (link p hp)
+  obtain ⟨e,v,t,pr,_⟩ := appendTranslation ρ tr proof
+  exact ordinary_intro (d := e) outside t pr
 
 /-- The sole data argument is the same upper input used by H5. -/
 theorem hc (input : UpperInput) : Recode independent implementation :=
@@ -73,6 +110,12 @@ theorem reflectionImp (input : UpperInput) :
   rw [← left_sentence, ← right_sentence]
   exact transfer independent implementation H.formation H.substitution (hc input) H.readTruth
 
+#check Source.proof_iff
+#check Translate.translate_iff
+#check appendTranslation
+#check rawImport
+#print axioms appendTranslation
+#print axioms rawImport
 #check ordinaryProof
 #print axioms ordinaryProof
 #check reflectionImp
