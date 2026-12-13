@@ -102,6 +102,31 @@ theorem strong (A : OrderRules) (p : Form (n+1))
   have b := ((Proof.base (.induction (below p))).mp z).mp s
   exact .gen (step.fresh.mp b.fresh)
 
+/-- Only the code of a single successor condition is minimized. The
+predicate may have unbounded quantifiers, as liveness does. -/
+def first (p : Form (n+1)) : Form (n+1) :=
+  .and p (below (.neg p))
+
+theorem minimum (A : OrderRules) (p : Form (n+1)) :
+    Proof Γ (.imp (.ex p) (.ex (first p))) := by
+  apply Proof.intro
+  apply Proof.negI (q := .all (.neg p))
+  · apply strong A (.neg p)
+    apply Proof.gen
+    apply Proof.intro
+    apply Proof.negI (q := first p)
+    · exact .pair (.here _ _) ((Proof.here (below (.neg p)) _).more p)
+    · have h := (Proof.here (.all (.neg (first p))) (.ex p :: Γ)).fresh
+      exact (h.more (below (.neg p))).more p
+  · exact (Proof.here (.ex p) Γ).more _
+
+theorem leastAtEveryStep (A : OrderRules) (p : Form (n+2))
+    (h : Proof Γ (.all (.ex p))) :
+    Proof Γ (.all (.ex (first p))) :=
+  .gen ((minimum A p).mp h.fresh)
+
+#check minimum
+#print axioms leastAtEveryStep
 #check strong
 #print axioms strong
 end Code

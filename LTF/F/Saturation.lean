@@ -15,7 +15,7 @@ theorem stableFin {run : Nat → R → Prop} (Q : Fin n → R → Prop)
   | zero => exact always (fun _ i => Fin.elim0 i)
   | succ n ih =>
     have rest := ih (fun i => Q i.succ) (fun i => h i.succ)
-    exact both (h 0) rest (fun _ hz hs i => Fin.cases hz hs i)
+    exact both (h 0) rest (fun r hz hs i => Fin.cases (motive := fun j => Q j r) hz hs i)
 
 namespace Trials.Tasks
 

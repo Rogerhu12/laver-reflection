@@ -2,6 +2,7 @@ import LTF.F.Saturation
 import LTF.F.Strong
 import LTF.F.Omega
 import LTF.F.Endpoint
+import LTF.F.Payload
 
 namespace LTF.F.Check
 open Bounded
@@ -16,7 +17,9 @@ example : Hit (.eq .zero .zero) 0 [] 0 :=
 /-- The code of this witness list is 6. Both entries are below 2. -/
 example : Hit (.conj (.eq (.var 0) (.var 2)) (.lt (.var 1) (.var 0))) 2 [1] 2 := by
   refine ⟨[1,0], rfl, ?_, rfl, ?_⟩
-  · simp
+  · intro y hy
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
+    rcases hy with rfl | rfl <;> decide
   · exact Nat.zero_lt_succ 0
 
 example : ¬ Hit (.eq (.var 0) (.var 1)) 1 [2] 2 := by

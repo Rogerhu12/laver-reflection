@@ -72,10 +72,10 @@ theorem inductionPA (z : Proof Γ C.base) (downward : Proof Γ C.down)
       (.all (.imp C.cell (C.cell.sub (advance n)))) :=
     (move.fresh.more cut).mp (.here _ _)
   have instantiated := rule.spec (.var 0)
-  change Proof _ (.imp (diag C.cell) ((C.cell.sub (advance n)).inst (.var 0))) at instantiated
+  change Proof (cut :: raiseCtx Γ) (.imp (diag C.cell) ((C.cell.sub (advance n)).inst (.var 0))) at instantiated
   rw [commute] at instantiated
   apply Proof.intro
-  change Proof _ (.imp cut ((diag C.cell).sub (succSub n)))
+  change Proof (C.correct :: raiseCtx Γ) (.imp cut ((diag C.cell).sub (succSub n)))
   apply Proof.intro
   have old := ((downward.fresh.more C.correct).more cut).mp (.here _ _)
   have d : Proof (cut :: C.correct :: raiseCtx Γ) (diag C.cell) :=
