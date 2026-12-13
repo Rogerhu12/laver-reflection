@@ -64,10 +64,10 @@ theorem decideSign {p : Cond} {a b ka kb : Nat} (hp : T.live p)
     obtain ⟨k, hdual⟩ := dual
     obtain ⟨r, hg, hl, ht⟩ := bad k
     exact hdual r hg hl (ht kb (by simp)) (ht ka (by simp)))
-  apply T.restrict (q := b :: ka :: p) _ hb
+  refine T.restrict (q := b :: ka :: p) ?_ hb
   intro x hx
   simp only [List.mem_cons] at hx ⊢
-  exact hx.imp_right Or.inr
+  exact hx.elim Or.inl (fun h => Or.inr (Or.inr h))
 
 /-- Eligibility may become true later. Completed items persist. -/
 structure Tasks where
@@ -84,47 +84,141 @@ def Tasks.round (k : Nat) (p q : Cond) : Prop :=
 
 theorem Tasks.sweep (k : Nat) {p : Cond} (hp : T.live p) : ∃ q, D.round k p q := by
   induction k with
-  | zero => exact ⟨p, fun _ h => h, hp, fun i hi => False.elim (Nat.not_lt_zero i hi)⟩
+  | zero => exact ⟨p, by intro _ h; exact h, hp, fun i hi => False.elim (Nat.not_lt_zero i hi)⟩
   | succ k ih =>
     obtain ⟨q, pq, hq, hd⟩ := ih
     by_cases e : D.ready k p
     · obtain ⟨u, qu, hu, du⟩ := D.extend k q hq (D.later k p q pq e)
-      refine ⟨u, fun _ h => qu (pq h), hu, ?_⟩
+      refine ⟨u, by intro _ h; exact qu (pq h), hu, ?_⟩
       intro i hi h
       by_cases eq : i = k
-      · exact eq.symm ▸ du
+      · subst i; exact du
       exact D.keep i q u qu (hd i (by omega) h)
     · refine ⟨q, pq, hq, ?_⟩
       intro i hi h
       have ne : i ≠ k := fun eq => e (eq ▸ h)
       exact hd i (by omega) h
 
-/-- A deterministic choice of transition is sufficient. No compactness. -/
-noncomputable def Tasks.stage (p : Cond) (hp : T.live p) : Nat → {q : Cond // T.live q}
-  | 0 => ⟨p, hp⟩
-  | k+1 =>
-    let u := D.stage p hp k
-    let h := D.sweep k u.property
-    ⟨Classical.choose h, (Classical.choose_spec h).2.1⟩
+def pair (x y : Nat) := 2 ^ x * (2*y+1)
+
+theorem unpair {x y u v : Nat} (h : pair x y = pair u v) : x = u ∧ y = v := by
+  induction x generalizing u with
+  | zero =>
+    cases u with
+    | zero => simp only [pair, Nat.pow_zero, Nat.one_mul] at h; omega
+    | succ u =>
+      simp only [pair, Nat.pow_zero, Nat.one_mul, Nat.pow_succ] at h
+      rw [Nat.mul_comm (2^u) 2, Nat.mul_assoc] at h
+      omega
+  | succ x ih =>
+    cases u with
+    | zero =>
+      simp only [pair, Nat.pow_zero, Nat.one_mul, Nat.pow_succ] at h
+      rw [Nat.mul_comm (2^x) 2, Nat.mul_assoc] at h
+      omega
+    | succ u =>
+      have s (a b : Nat) : pair (a+1) b = 2 * pair a b := by
+        unfold pair
+        rw [Nat.pow_succ, Nat.mul_comm (2^a) 2, Nat.mul_assoc]
+      rw [s, s] at h
+      have e := ih (u := u) (by omega)
+      omega
+
+def code : Cond → Nat
+  | [] => 0
+  | x :: xs => pair x (code xs)
+
+theorem code_inj {p q : Cond} (h : code p = code q) : p = q := by
+  have nz (a b : Nat) : pair a b ≠ 0 :=
+    Nat.ne_of_gt (Nat.mul_pos (Nat.pow_pos (by decide : 0 < 2)) (by omega))
+  induction p generalizing q with
+  | nil =>
+    cases q with
+    | nil => rfl
+    | cons b ys => exact False.elim (nz b (code ys) h.symm)
+  | cons a xs ih =>
+    cases q with
+    | nil => exact False.elim (nz a (code xs) h)
+    | cons b ys =>
+      have e := unpair (x := a) (y := code xs) (u := b) (v := code ys) h
+      rw [e.1, ih e.2]
+
+def Tasks.least (k : Nat) (p q : Cond) : Prop :=
+  D.round k p q ∧ ∀ u, D.round k p u → code q ≤ code u
+
+theorem Tasks.minimum (k : Nat) {p : Cond} (hp : T.live p) : ∃ q, D.least k p q := by
+  have aux (n : Nat) : ∀ q, code q = n → D.round k p q → ∃ u, D.least k p u := by
+    induction n using Nat.strongRecOn with
+    | ind n ih =>
+      intro q eq hq
+      by_cases small : ∃ u, D.round k p u ∧ code u < n
+      · obtain ⟨u, hu, lt⟩ := small
+        exact ih _ lt u rfl hu
+      · refine ⟨q, hq, ?_⟩
+        intro u hu
+        rw [eq]
+        exact Nat.le_of_not_gt (fun lt => small ⟨u, hu, lt⟩)
+  obtain ⟨q,hq⟩ := D.sweep k hp
+  exact aux _ q rfl hq
+
+/-- Finite derivation of a stage. Only the last condition is exposed. -/
+inductive Tasks.atStage (D : Trials.Tasks T) (p : Cond) : Nat → Cond → Prop where
+  | start : Tasks.atStage D p 0 p
+  | next {k : Nat} {q u : Cond} :
+      Tasks.atStage D p k q → D.least k q u → Tasks.atStage D p (k+1) u
+
+theorem Tasks.unique {p q u : Cond} {k : Nat}
+    (e : D.atStage p k q) (f : D.atStage p k u) : q = u := by
+  induction e generalizing u with
+  | start => cases f; rfl
+  | next _ h ih =>
+    cases f with
+    | next prev g =>
+      cases ih prev
+      exact code_inj (Nat.le_antisymm (h.2 _ g.1) (g.2 _ h.1))
+
+theorem Tasks.existsStage (p : Cond) (hp : T.live p) (k : Nat) :
+    ∃ q, D.atStage p k q ∧ T.live q := by
+  induction k with
+  | zero => exact ⟨p, .start, hp⟩
+  | succ k ih =>
+    obtain ⟨q, e, hq⟩ := ih
+    obtain ⟨u, hu⟩ := D.minimum k hq
+    exact ⟨u, .next e hu, hu.1.2.1⟩
+
+/-- A convenient projection of the unique finite answer. -/
+noncomputable def Tasks.stage (p : Cond) (hp : T.live p) (k : Nat) : {q : Cond // T.live q} :=
+  ⟨Classical.choose (D.existsStage p hp k), (Classical.choose_spec (D.existsStage p hp k)).2⟩
 
 variable (p : Cond) (hp : T.live p)
 include hp
 
+theorem Tasks.graph (k : Nat) : D.atStage p k (D.stage p hp k).val :=
+  (Classical.choose_spec (D.existsStage p hp k)).1
+
 theorem Tasks.step (k : Nat) :
     D.round k (D.stage p hp k).val (D.stage p hp (k+1)).val := by
-  rw [Tasks.stage _ _ _ (k+1)]
-  exact Classical.choose_spec (D.sweep k (D.stage p hp k).property)
+  obtain ⟨u, hu⟩ := D.minimum k (D.stage p hp k).property
+  have eq := D.unique (D.graph p hp (k+1)) (.next (D.graph p hp k) hu)
+  rw [eq]
+  exact hu.1
 
 theorem Tasks.mono {i j : Nat} (le : i ≤ j) :
     (D.stage p hp i).val ⊆ (D.stage p hp j).val := by
-  induction j, le using Nat.le_induction with
-  | base => exact fun _ h => h
-  | succ j _ ih => exact fun _ h => (D.step p hp j).1 (ih h)
+  induction j with
+  | zero =>
+    have e : i = 0 := by omega
+    subst i
+    intro _ h; exact h
+  | succ j ih =>
+    by_cases e : i = j+1
+    · subst i; intro _ h; exact h
+    exact by intro _ h; exact (D.step p hp j).1 (ih (by omega) h)
 
 theorem Tasks.fair (i n : Nat) (h : D.ready i (D.stage p hp n).val) :
     D.done i (D.stage p hp (max n (i+1) + 1)).val :=
-  (D.step p hp _).2.2 i (by omega)
-    (D.later i _ _ (D.mono p hp (by omega)) h)
+  (D.step p hp (max n (i+1))).2.2 i (by omega)
+    (D.later i _ _ (D.mono p hp (Nat.le_max_left n (i+1))) h)
 
 def Tasks.picked (a : Nat) : Prop := ∃ n, a ∈ (D.stage p hp n).val
 
