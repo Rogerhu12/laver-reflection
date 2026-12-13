@@ -48,7 +48,7 @@ section
 open LTF.D.Internal (readF actionF witnessesF fixesF fixBody hitF below)
 open LTF.D.Internal.Coordinates (family familyInst assign)
 open LTF.D.Internal.Supply (adjacent column radix)
-open LTF.G.UnitPA.Coded (tests visitTest edgeF walk movedPrefix samePrefix parameters)
+open LTF.G.UnitPA.Coded (tests visitTest orbit edgeF walk movedPrefix samePrefix parameters)
 open Laver.Arith.Term (var)
 variable {n : Nat}
 
@@ -125,6 +125,19 @@ private theorem visitTestAt (σ : Fin n → M) (s H a b o p c t w d e z : Term n
     visitTestR (val σ s) (val σ H) (val σ a) (val σ b) (val σ o) (val σ p) (val σ c) (val σ t) (val σ w) (val σ d) (val σ e) (val σ z) := by
   simp only [visitTestR,visitTest,tests,List.foldr,D.Internal.two,fixesF,fixBody,edgeFAt,walkAt,
     movedPrefix,samePrefix,hitF,moveAt,dataAt,
+    below,Laver.Arith.next,sat_and,sat_ex,sat,val_lift,val,ext_zero]
+  <;> rfl
+
+
+def orbitR (s a b j x y : M) : Prop :=
+  sat (ext s (ext a (ext b (ext j (ext x (fun _ : Fin 1 => y))))))
+    (orbit (var 0) (var 1) (var 2) (var 3) (var 4) (var 5))
+
+omit [IsPA M] in
+theorem orbitAt (σ : Fin n → M) (s a b j x y : Term n) :
+    sat σ (orbit s a b j x y) ↔
+    orbitR (val σ s) (val σ a) (val σ b) (val σ j) (val σ x) (val σ y) := by
+  simp only [orbitR,orbit,tests,List.foldr,adjacent,dataAt,moveAt,
     below,Laver.Arith.next,sat_and,sat_ex,sat,val_lift,val,ext_zero]
   <;> rfl
 

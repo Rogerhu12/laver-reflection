@@ -17,7 +17,7 @@ private theorem under (ρ : Fin 8 → M) (x y : M)
     sat (ext nilName (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 9) 10) ∧
     sat (ext nilName (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 8) 10) := by
   simp only [LTF.Endpoint.Signs.below,LaverReflection.someF,LaverReflection.both,
-    LTF.Endpoint.Signs.get,sat_ex,sat_and,sat_read] at h ⊢
+    LTF.Endpoint.Signs.get,sat_ex,sat_and,sat_read,orbitAt] at h ⊢
   obtain ⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,cell⟩ := h
   exact ⟨⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,number_below _ _ _ (num 0) rfl⟩,
     ⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,cell⟩⟩
