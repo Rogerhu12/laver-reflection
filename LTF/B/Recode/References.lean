@@ -78,7 +78,8 @@ theorem uniquePremise : UniqueAt premiseAt x := by
   have hd : UniqueAt Raw.A.id.hd x := UniqueAt.hd uniqueId
   have why : UniqueAt reasonAt x := UniqueAt.child (a := Raw.A.id.hd.tl) (UniqueAt.tl hd)
   have t : UniqueAt reasonAt.tl x := UniqueAt.tl why
-  exact UniqueAt.child (a := reasonAt.tl.tl) (UniqueAt.tl t)
+  intro u v hu hv
+  exact UniqueAt.child (a := reasonAt.tl.tl) (x := x) (UniqueAt.tl t) hu hv
 
 def WFPositive (D : Type) [Ops D] :=
   ∀ a : D, Runs Raw.wf a (num 1) → a ≠ num 0
