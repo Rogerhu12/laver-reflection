@@ -1,4 +1,4 @@
-import LTF.LA34.Collapse
+import LTF.Endpoint.Fixed
 import LTF.LA34.Rules
 import LTF.B.Classify
 
@@ -46,17 +46,18 @@ private theorem atBinary (σ : Fin n → M) (f : Frame) (s : Form 10) (x y : T) 
 
 variable [IsPA M]
 
-theorem defaultIn (ρ : Fin 6 → M) : domain ρ (num 1) := oneWell _
+def EmptySim (M : Type) [Ops M] : Prop :=
+  ∀ (ρ : Fin 8 → M) (x y : M), ¬ sat (ext x (ext y ρ)) (Raw.sim Signs.interior)
 
-private theorem noEq (σ : Fin n → M) (x y : T) : ¬ sat σ (world.same x y n) := by
+private theorem noEq (empty : EmptySim M) (σ : Fin n → M) (x y : T) : ¬ sat σ (world.same x y n) := by
   change ¬ sat σ (Signs.binary frame (Raw.sim Signs.interior) x y n)
   rw [atBinary]
-  exact noSim _ _ _
+  exact empty _ _ _
 
-private theorem noMem (σ : Fin n → M) (x y : T) : ¬ sat σ (world.mem x y n) := by
+private theorem noMem (empty : EmptySim M) (σ : Fin n → M) (x y : T) : ¬ sat σ (world.mem x y n) := by
   intro h
   obtain ⟨z,hz⟩ := (sat_ex ..).mp h
-  exact noEq (ext z σ) (slot n) x ((sat_and ..).mp ((sat_and ..).mp hz).2).2
+  exact noEq empty (ext z σ) (slot n) x ((sat_and ..).mp ((sat_and ..).mp hz).2).2
 
 private theorem valueAt (σ : Fin n → M) (e j x : T)
     (he : ∀ v, val (ext v σ) (e (n+1)) = val σ (e n))
@@ -75,7 +76,7 @@ private theorem valueAt (σ : Fin n → M) (e j x : T)
     · exact (h g).elim
     · exact g
 
-private theorem atomAt (σ : Fin 13 → M) :
+private theorem atomAt (empty : EmptySim M) (σ : Fin 13 → M) :
     sat σ (Signs.atomic world (slot 10) (slot 11) (slot 12) 13) ↔
       Atoms (σ 2) (σ 1) (σ 0) := by
   constructor
@@ -87,8 +88,8 @@ private theorem atomAt (σ : Fin 13 → M) :
     have v := (valueAt η (slot 12) (slot 14) (slot 16) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)).mpr hy
     have t := (sat_and ..).mp (h i j x y u v)
     have visit := signAt η (slot 10 17) (slot 11 17) (slot 12 17)
-    exact ⟨fun eq g => noEq η (slot 15) (slot 16) (((sat_iff ..).mp (t.1 eq)).mp (visit.mpr g)),
-      fun eq g => noMem η (slot 15) (slot 16) (((sat_iff ..).mp (t.2 eq)).mp (visit.mpr g))⟩
+    exact ⟨fun eq g => noEq empty η (slot 15) (slot 16) (((sat_iff ..).mp (t.1 eq)).mp (visit.mpr g)),
+      fun eq g => noMem empty η (slot 15) (slot 16) (((sat_iff ..).mp (t.2 eq)).mp (visit.mpr g))⟩
   · intro h i j x y _ _
     let η := ext y (ext x (ext j (ext i σ)))
     have visit := signAt η (slot 10 17) (slot 11 17) (slot 12 17)
@@ -97,11 +98,11 @@ private theorem atomAt (σ : Fin 13 → M) :
     · intro eq
       apply (sat_iff ..).mpr
       exact ⟨fun g => ((h i j).1 eq (visit.mp g)).elim,
-        fun g => (noEq η (slot 15) (slot 16) g).elim⟩
+        fun g => (noEq empty η (slot 15) (slot 16) g).elim⟩
     · intro eq
       apply (sat_iff ..).mpr
       exact ⟨fun g => ((h i j).2 eq (visit.mp g)).elim,
-        fun g => (noMem η (slot 15) (slot 16) g).elim⟩
+        fun g => (noMem empty η (slot 15) (slot 16) g).elim⟩
 
 private theorem connectAt (σ : Fin 13 → M) :
     sat σ (Signs.propositional (slot 9) (slot 10) (slot 11) (slot 12) 13) ↔
@@ -150,12 +151,12 @@ private theorem binderAt (σ : Fin 13 → M) :
     Signs.hit,sat_and,sat,sat_ex,signAt,Nat.reduceAdd,domAt,updateAt]
   <;> rfl
 
-private theorem positiveAt (ρ : Fin 6 → M) (c e : M) :
+private theorem positiveAt (empty : EmptySim M) (ρ : Fin 6 → M) (c e : M) :
     sat (ext e (ext c ρ)) (Signs.positive world (slot 6) (slot 7) 8) ↔
       Positive (domain ρ) c e := by
   simp only [Signs.positive,LaverReflection.each,LaverReflection.someF,
     LaverReflection.both,LaverReflection.arr,Signs.hit,sat_and,sat_ex,sat,signAt,
-    Nat.reduceAdd,atomAt,connectAt,binderAt]
+    Nat.reduceAdd,atomAt empty,connectAt,binderAt]
   <;> rfl
 
 private theorem assignedAt (ρ : Fin 6 → M) (c e : M) :
@@ -176,11 +177,11 @@ private theorem assignedAt (ρ : Fin 6 → M) (c e : M) :
   | ⟨j+8,h⟩ => omega
 
 /-- The six parameters are unchanged across all suffixes and all assignments. -/
-theorem truthAt (ρ : Fin 6 → M) (c : M) :
+theorem truthOfEmptySim (empty : EmptySim M) (ρ : Fin 6 → M) (c : M) :
     sat (ext c ρ) Signs.truth ↔ ValidAt (domain ρ) c := by
   change sat (ext c ρ) (Signs.holds world (slot 6) 7) ↔ _
   simp only [Signs.holds,LaverReflection.each,LaverReflection.arr,sat,
-    Nat.reduceAdd,assignedAt,positiveAt,ValidAt]
+    Nat.reduceAdd,assignedAt,positiveAt empty,ValidAt]
 
-#print axioms truthAt
+#print axioms truthOfEmptySim
 end LTF.LA34

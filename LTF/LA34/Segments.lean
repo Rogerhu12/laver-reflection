@@ -54,12 +54,13 @@ def segmentValid (truth : Form 7) : Form 7 :=
 
 def ctx : Context 7 := Code.below (segmentValid r.truth) :: r.context
 
-/-- All five fields can be specialized directly from I4. The predicate
+/-- All six fields can be specialized directly from I4. The predicate
 in decompose is True. In particular this input never supplies truth. -/
 structure Geometry : Prop where
   parts : ∀ {N : Type} [Ops N] [IsPA N] {t z p i j a q : N},
     Checked t q → t = row z (three 1 i j a) p →
     q = z ∧ DataAt (fun _ => True) t t p i j a q
+  suffix : ∀ {N : Type} [Ops N] [IsPA N] {d k u : N}, Drops d k u → Segment d u
   drop : ∀ {N : Type} [Ops N] [IsPA N] {d c k u : N},
     Segment d c → Drops c k u → Segment d u
   cut : ∀ {N : Type} [Ops N] [IsPA N] {d u c : N},
@@ -68,6 +69,16 @@ structure Geometry : Prop where
   meta : ∀ {N : Type} [Ops N] [IsPA N] {g s k : N},
     Runs Raw.meta g (pair s k) → Span g s
 
+/-! At integration/I4 8d19c9e, the six arguments below are, in order,
+
+* `fun chk wire => decompose (P := fun _ => True) (fun _ _ _ _ => True.intro)
+    ⟨num 0,drops_start _⟩ chk wire`
+* `Segment.suffix`, `Segment.drop`, `Segment.cut`, `certSpan`, `metaSpan`.
+
+The occurrence of the current tape in the first coordinate of DataAt
+is intentional. The segment proof below returns these drops to the
+ambient proof using the second and third fields.
+-/
 variable [IsPA M]
 
 theorem inTapeAt (ρ : Fin 6 → M) (t : M) :

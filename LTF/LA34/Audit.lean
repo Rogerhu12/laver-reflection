@@ -1,8 +1,10 @@
-import LTF.LA34.Diagram
+import LTF.LA34.SegmentAssembly
+import LTF.LA34.FixedTruth
 import LTF.LA34.Inputs
 import LTF.Endpoint.Remaining
 
-/-! The only external inputs are the two syntactic reference inversions.
+/-! For the direct proof the only external inputs are the two syntactic
+reference inversions.
 They refer to the original suffix of d and to the conclusion currently
 being checked. The syntax table for the shared premise
 is derived locally from the same checked proof. -/
@@ -87,6 +89,9 @@ example : a.sim = Raw.sim edge := rfl
   (.imp (table r.truth).mp (valid r.truth)))
 #check (gen : GenReferences → Proof r.context
   (.imp (table r.truth).gen (valid r.truth)))
+
+#check (Segments.mpFromSegments : Segments.Geometry → GenReferences → Segments.Origins →
+  Proof r.context (.imp (table r.truth).mp (valid r.truth)))
 
 example (m : MPReferences) (g : GenReferences) (logic : r.Logical) (zf : r.ZF)
     (top : Proof r.selected (r.level.inst I.Lines.Reading.height))
