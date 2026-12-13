@@ -1,5 +1,6 @@
 import LTF.B.Graph
 import LTF.B.Target
+import LTF.B.Equations
 
 /-! Public API and regression tests. Symbolic tests avoid evaluation of
 giant natural numbers while exercising constructor and rejection equations. -/
@@ -45,6 +46,10 @@ example (c : UpperInput) :
 #check prfTE_two
 #check prfTE_primitive
 #check scheme_PA
+#check scan_implies_prf
+#check agree_ground
+#check row_ground
+#check scheme_ground
 #check Raw.A.computes
 #check generated_binary
 #check dGraph_spec
@@ -59,6 +64,10 @@ example (c : UpperInput) :
 #print axioms prfTE_row
 #print axioms prfTE_scheme
 #print axioms scheme_PA
+#print axioms scan_implies_prf
+#print axioms agree_ground
+#print axioms row_ground
+#print axioms scheme_ground
 #print axioms generated_binary
 #print axioms dGraph_spec
 #print axioms dGraph_total

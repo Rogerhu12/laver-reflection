@@ -76,4 +76,3 @@ theorem certificate_sound (c : UpperInput) (ρ : Env n) (p q : Term n) :
   accepts_sound (t := TE) (valid c) ρ p q
 
 end LTF.B.Internal.Replay
-
