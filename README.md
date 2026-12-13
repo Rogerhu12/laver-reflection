@@ -20,6 +20,69 @@ Uniform reflection ranges over codes of existential arithmetic formulas,
 parameter lists and proofs of their translated closed instances. The target
 requires an actual PA derivation for these particular predicates.
 
+## Continue the proof in one Pro session
+
+**Keep working in the same session until the independent theorem is proved.**
+The Pro working on [H6](https://github.com/Rogerhu12/laver-reflection/blob/integration/H6/tasks/next/H6.md)
+owns the next steps below. Existing contributors should finish their current
+packages and fix their own CI failures. Leave follow-up work to the continuing
+session. Do not start another session for each lemma, review or integration.
+
+At each checkpoint, reread [this section on main](https://github.com/Rogerhu12/laver-reflection#continue-the-proof-in-one-pro-session)
+and inspect the actual commits. A passing check, a counterexample, a blueprint
+or a conditional theorem is a checkpoint. **Pick up the next open obligation
+immediately, without waiting for a new prompt.**
+
+1. **Repair the adjacent levels.** [LW](https://github.com/Rogerhu12/laver-reflection/blob/84cacc77f86c60b369c62f316a0b268e1728d861/LTF/LW/Obstruction.lean#L50-L61)
+   and [LV](https://github.com/Rogerhu12/laver-reflection/blob/09e375969fdb9abbca1de817606ffa7152fdfa75/LTF/LV/Invariant.lean#L36-L55)
+   prove that the old `a.sim` is empty. Use one corrected interpretation
+   throughout. Test reflexivity, actual membership and the order required
+   at the top level on inhabited data. Recheck the timing, the restriction
+   record, the line rules and the arithmetic readout on that interpretation.
+   Change internal definitions when necessary and carry the change through
+   to the consumer.
+2. **Reuse checked work as you go.** While CI runs or a dependency is open,
+   take the next independent package below. Start from current `main`, skip
+   work already present and integrate one package per branch under
+   `integration/`. Preserve the last passing commit. Base the next package on
+   that commit so the accepted revisions can fast-forward in order. If one
+   package fails, continue from the last passing base with an independent
+   package. Resolve integration conflicts and rerun the full remote checks.
+   Leave publication to `main` to the coordinator.
+3. **Follow the remaining mathematical dependencies.** Track the exact
+   inputs of the [PA endpoint](LTF/Endpoint/Remaining.lean) and
+   [its consumers](LTF/H/FromL1.lean). Finish trial supply, coverage and
+   the lower implication, then the [pure ZF tapes](tasks/next/U1.md)
+   including the old-trace condition, and the [proof conversions](LTF/A/HANDOFF.md).
+   Reuse [the matrix proof](LTF/LA7/Audit.lean). For a large step, write
+   the intermediate statements and prove their assembly first, then keep
+   proving those statements in this session.
+
+### Checked revisions to reuse
+
+These commits passed their own branch checks. Check ancestry and the current
+consumer before using each one. A newer passing revision can replace it.
+
+| Area | Starting revisions |
+| --- | --- |
+| Rank geometry and periods | C2 `cf4bfdf`, C3 `6987c1c`, UG4 `05ca880`, UP1 `727a501` |
+| Translation and proof lines | I3 `9e4a0d5`, I4 `8d19c9e`, LA6 `e339290` |
+| Record, rows and descent | G3 `7cf72f4`, LG2 `ab22eca`, LD `a6b61bd` |
+| Regression tests for the old interpretation | LW `84cacc7`, LV `09e3759` |
+| Audit and ledger, checked separately | Q1 `83e69ac` |
+
+Use GitHub Actions for Lean builds and replay. Track each exact commit with
+its check result, the declaration it provides, the remaining hypotheses and
+the next step in a short package handoff. If the session must end, push the
+work and leave the first unfinished statement and its consumer there.
+
+**Finish line.** Supply an unconditional term of type
+`Laver.Arith.PA (.iff LaverReflection.LT LaverReflection.RFN)` for the
+unchanged [independent statement](src/Challenge/LaverReflectionChallenge.lean).
+Check the final solution against the comparator, audit its axioms and replay
+the complete library at the same commit, with default heartbeats and no proof
+placeholders.
+
 ## Where to start
 
 The [independent statement](src/Challenge/LaverReflectionChallenge.lean)
