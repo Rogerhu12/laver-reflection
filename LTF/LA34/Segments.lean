@@ -96,17 +96,4 @@ theorem segmentAt (ρ : Fin 6 → M) (t : M) (truth : Form 7) :
   simp only [segmentValid,sat,inTapeAt,I.Lines.prf,I.sat_skip]
   <;> rfl
 
-/-- The host suffix clause still has priority. Only a detached
-component needs the stronger induction hypothesis. -/
-theorem earlier {ρ : Fin 6 → M} {t u c : M} (g : SatCtx (ext t ρ) ctx)
-    (sm : lt u t) (st : Segment (ρ 3) u) (chk : Checked u c) :
-    sat (ext c ρ) r.truth := by
-  by_cases suf : sat (ext u ρ) I.Lines.suffix
-  · have prev := (I.Lines.below_iff ρ t (I.Lines.valid r.truth)).mp
-      (g _ (.tail _ (.head _))) u sm
-    exact (I.sat_skip ρ u c r.truth).mp
-      (prev suf c ((I.Lines.prf (ext c (ext u ρ)) (.var 1) (.var 0)).mpr chk))
-  · have prev := (I.Lines.below_iff ρ t (segmentValid r.truth)).mp (g _ (.head _)) u sm
-    exact (segmentAt ρ u r.truth).mp prev st c chk
-
 end LTF.LA34.Segments

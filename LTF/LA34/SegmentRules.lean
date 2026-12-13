@@ -1,4 +1,4 @@
-import LTF.LA34.Segments
+import LTF.LA34.SegmentPrior
 import LTF.LA34.FixedTruth
 
 /-! Two applications at a splice. In each application, retain the

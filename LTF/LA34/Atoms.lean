@@ -14,11 +14,13 @@ variable {M : Type} [Ops M] {n : Nat}
 
 variable [IsPA M]
 
+omit [IsPA M] in
 private theorem noEq (empty : EmptySim M) (σ : Fin n → M) (x y : T) : ¬ sat σ (world.same x y n) := by
   change ¬ sat σ (Signs.binary frame (Raw.sim Signs.interior) x y n)
   rw [atBinary]
   exact empty _ _ _
 
+omit [IsPA M] in
 private theorem noMem (empty : EmptySim M) (σ : Fin n → M) (x y : T) : ¬ sat σ (world.mem x y n) := by
   intro h
   obtain ⟨z,hz⟩ := (sat_ex ..).mp h

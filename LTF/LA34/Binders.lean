@@ -32,6 +32,7 @@ private theorem updateAt (σ : Fin 17 → M) :
     (valueAt η (slot 12) (slot 17) (slot 18) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))
     (valueAt η (slot 16) (slot 17) (slot 18) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))
 
+omit [IsPA M] in
 private theorem domAt (σ : Fin 16 → M) :
     sat σ (world.dom (slot 15) 16) ↔
       domain (fun i => σ (param 10 i)) (σ 0) := by
