@@ -40,8 +40,8 @@ the helpers used in each step.
 * G42j `hitCode`, `absenceCode`, `observeHit`, `observeAbsence` and
   `UG4.transport` use one common code per test in the two truth graphs (260)
 
-All names in the formulas are syntactic slots. Earlier retains the
-upstream G23 interface from U1, including its documented obstruction.
+All names in the formulas are syntactic slots. Earlier uses the repaired
+G23 interface. The historical obstruction is in U1.Junk.
 The ten proofs below do not use G23. The final consumption check in
 UG4.Audit is conditional on the earlier geometry and the two arithmetic
 packages.
