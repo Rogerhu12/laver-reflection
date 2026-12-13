@@ -1,9 +1,10 @@
-import LTF.LA34.Expansion
+import LTF.LA34.Inputs
 import LTF.Endpoint.Remaining
 
 /-! The only external inputs are the two syntactic reference inversions.
 They refer to the original suffix of d and to the conclusion currently
-being checked. The syntax table concerns the shared premise only. -/
+being checked. The syntax table for the shared premise
+is derived locally from the same checked proof. -/
 namespace LTF.LA34
 open Laver.Arith LTF.A.Model LTF.Endpoint
 open LTF.I.Lines (suffix valid table)
@@ -13,22 +14,8 @@ set_option maxHeartbeats 1200000
 
 variable {M : Type} [Ops M]
 
-def Checked (t c : M) : Prop := sat (ext t (ext c Fin.elim0)) B.prfTE
-
-def Earlier (d t c : M) : Prop :=
-  ∃ u j, Drops d j u ∧ lt u t ∧ Checked u c
-
-def MPReferences : Prop :=
-  ∀ (N : Type) [Ops N] [IsPA N] (ρ : Fin 6 → N) (t c : N),
-    sat (ext t ρ) suffix → Checked t c →
-    sat (ext t ρ) (I.Instruction.mp (.var 0)) →
-    ∃ a, Formed a ∧ Earlier (ρ 3) t a ∧ Earlier (ρ 3) t (binaryCode 3 a c)
-
-def GenReferences : Prop :=
-  ∀ (N : Type) [Ops N] [IsPA N] (ρ : Fin 6 → N) (t c : N),
-    sat (ext t ρ) suffix → Checked t c →
-    sat (ext t ρ) (I.Instruction.gen (.var 0)) →
-    ∃ i a, c = binaryCode 4 i a ∧ Formed a ∧ Earlier (ρ 3) t a
+abbrev MPReferences := Proof [] Input.mp
+abbrev GenReferences := Proof [] Input.gen
 
 variable [IsPA M]
 
@@ -64,15 +51,11 @@ theorem mp (refs : MPReferences) : r.Apply := by
   let t := σ 0
   have prior : sat σ (F.Internal.Code.below (valid r.truth)) := ctx _ (.head _)
   rw [splitEnv σ] at prior ⊢
-  intro active tail c proof
-  have tag : sat (ext t ρ) (I.Instruction.mp (.var 0)) :=
-    ((sat_and ..).mp active).2
-  have hc : Checked t c :=
-    (I.Lines.prf (ext c (ext t ρ)) (.var 1) (.var 0)).mp proof
-  obtain ⟨a,wf,left,right⟩ := @refs N ops pa ρ t c tail hc tag
+  intro active _ c proof
+  obtain ⟨a,left,right⟩ := mpAt refs ρ t c active proof
   apply (I.sat_skip ρ t c r.truth).mpr
   apply (truthAt ρ c).mpr
-  exact applyAt (defaultIn ρ) wf (priorAt ρ t a prior left)
+  exact applyAt (defaultIn ρ) left.formed (priorAt ρ t a prior left)
     (priorAt ρ t (binaryCode 3 a c) prior right)
 
 /-- A04. The binder comes from this very instruction. The new masks
@@ -84,16 +67,12 @@ theorem gen (refs : GenReferences) : r.Generalize := by
   let t := σ 0
   have prior : sat σ (F.Internal.Code.below (valid r.truth)) := ctx _ (.head _)
   rw [splitEnv σ] at prior ⊢
-  intro active tail c proof
-  have tag : sat (ext t ρ) (I.Instruction.gen (.var 0)) :=
-    ((sat_and ..).mp active).2
-  have hc : Checked t c :=
-    (I.Lines.prf (ext c (ext t ρ)) (.var 1) (.var 0)).mp proof
-  obtain ⟨i,a,eq,wf,ref⟩ := @refs N ops pa ρ t c tail hc tag
+  intro active _ c proof
+  obtain ⟨i,a,eq,ref⟩ := genAt refs ρ t c active proof
   apply (I.sat_skip ρ t c r.truth).mpr
   apply (truthAt ρ c).mpr
   rw [eq]
-  exact generalizeAt i (defaultIn ρ) wf (priorAt ρ t a prior ref)
+  exact universal i (defaultIn ρ) (priorAt ρ t a prior ref)
 
 example : r = F.Joint.Decode.reading candidate test Signs.truth Signs.level := rfl
 example : q = E.Coded.restriction := rfl
