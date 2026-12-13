@@ -1,4 +1,5 @@
 import LTF.UG1.Assembly
+import LTF.UG1.Frame
 import LTF.I.Assembly
 
 /-! Field types, projection identities, the two checked tapes, and
@@ -18,6 +19,17 @@ example : Rule Geometry.layered (Height.block [92,53] Geometry.restricted) := LT
 example : Rule Geometry.restricted Geometry.inclusion := LTF.UG1.includeLevels
 example : Rule Geometry.restricted Geometry.elementarity := LTF.UG1.restrictMap
 example : Rule Geometry.restricted (Geometry.escapes 53) := LTF.UG1.exitCut
+
+-- The standalone check precedes all uses of the remaining fields.
+example : Checked (Statement.specializes (fromB B.embedding.body)
+    (Statement.backwards (Height.block Geometry.names
+      (Height.block [30,91] (Height.block [92,53] Geometry.frame))))) := Frame.tape
+
+#check Frame.correct
+#check Frame.prf
+#print axioms Frame.tree
+#print axioms Frame.correct
+#print axioms Frame.prf
 
 -- Check the entire record even if a downstream consumer changes its projections.
 example : Remaining → Geometry.Inputs := LTF.UG1.assemble
