@@ -98,12 +98,12 @@ private def read : Tree (imp square (imp definition present)) := by
   have v := Seq.gen 111 u (fresh (by decide +kernel))
   exact (Seq.gen 110 v (fresh (by decide +kernel))).intro.intro.proof
 
-private def part (x : Nat) := all 13 (imp (mem 13 x) (mem 13 D))
-private def power := all 55 (iff (mem 55 60) (part 55))
+def part (x : Nat) := all 13 (imp (mem 13 x) (mem 13 D))
+def power := all 55 (iff (mem 55 60) (part 55))
 private def ambient := all 42 (all 43 (imp (conj (mem 42 60) (mem 43 60)) (query 62 42 43)))
 private def baseData := conj rankData traces
 
-private def subTrace : Rule (tests D (cell D)) (imp (clean 110) (part 110)) := by
+def subTrace : Rule (tests D (cell D)) (imp (clean 110) (part 110)) := by
   let Γ := [mem 13 110,clean 110,tests D (cell D)]
   have a : Seq Γ (tests D (cell D)) := Seq.top.weak.weak
   have k : Seq Γ (clean 110) := Seq.top.weak
