@@ -27,7 +27,7 @@ private def once : Rule twice (singleton 8 15 10) := by
       (Seq.intro (h.spec.second.weak.mp (Seq.intro Seq.top.weak)))
   exact w.intro.proof
 
-private def intrinsic : Rule (op 0 15 16) (pairAt 0) := by
+def intrinsic : Rule (op 0 15 16) (pairAt 0) := by
   have h : Seq [op 0 15 16] (op 0 15 16) := Seq.top
   have e : Seq [op 0 15 16] (ex 8 (ex 9 (conj twice rest))) :=
     Alpha.convert h (by decide)

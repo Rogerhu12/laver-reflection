@@ -1,3 +1,4 @@
+import LTF.UG2.Separate
 import LTF.UG2.Layers
 import LTF.UG2.Relation
 
@@ -39,20 +40,13 @@ def rows := all 116 (ex 19 (row 116 19))
 private theorem names : Relation.Slots (entry 116) := by
   constructor <;> first | rfl | decide
 
-private def separate : Tree (ex 23 (Relation.separated (entry 116))) := by
-  let p := Relation.matrix (entry 116) 0
-  let t := all p.domain (ex p.subset p.defining)
-  let f := all 0 (iff (mem 0 p.subset) (conj (mem 0 62) p))
-  have s : Seq [] t := ⟨Tree.omitBind t t.bound (.leaf (.separation p))⟩
-  have u : Seq [] (ex p.subset f) := s.inst 62 (by decide)
+private def separateRows : Tree (ex 23 (Relation.separated (entry 116))) := by
+  let f := Separate.test (Relation.matrix (entry 116) 0) 62 23
   have a : Seq [f] f := Seq.top
-  have q : Seq [f] (iff (mem 16 p.subset)
+  have q : Seq [f] (iff (mem 16 23)
       (conj (mem 16 62) (Relation.matrix (entry 116) 16))) := a.inst 16 (by decide)
-  have r : Seq [f] (ex 23 (Relation.separated (entry 116))) := by
-    let n := all 23 (neg (Relation.separated (entry 116)))
-    have h : Seq [n,f] n := Seq.top
-    exact Seq.deny (Seq.gen 16 q (fresh (by decide))).weak (h.inst p.subset (by decide))
-  exact (Seq.obtainEx u r (fresh (by decide)) (by decide)).proof
+  have d := (Seq.gen 16 q (fresh (by decide))).intro.proof
+  exact (Stage.liftEx 23 d).mp (Separate.matrixSep (entry 116) (by decide))
 
 private def seed := conj traces (small 60)
 
@@ -73,7 +67,7 @@ private def takeRow : Seq [powers,seed] (ex 19 (row 116 19)) := by
   have s : Seq Γ powers := Seq.top
   have a := Seq.pair s.first s.second.first
   have b : Seq Γ (Relation.bounded (entry 116)) := (Seq.mp.liftTree bounded).mp Seq.top.weak
-  have d := (Seq.mp.liftTree (Relation.boundedGraph names separate)).mp (Seq.pair a b)
+  have d := (Seq.mp.liftTree (Relation.boundedGraph names separateRows)).mp (Seq.pair a b)
   apply Seq.obtainEx d _ (fresh (by decide)) (by decide)
   let Δ := conj (sub 23 62) (Relation.exactGraph (entry 116)) :: Γ
   have h : Seq Δ (conj (sub 23 62) (Relation.exactGraph (entry 116))) := Seq.top
