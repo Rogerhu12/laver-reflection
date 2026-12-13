@@ -1,3 +1,9 @@
+import LTF.C.Height
+import LTF.C.Right
+import LTF.C.Reflection
+import LTF.C.DescentProof
+import LTF.C.Alignment
+import LTF.C.Restriction
 import LTF.C.Upper
 
 namespace LTF.C
@@ -18,4 +24,30 @@ open World
 #print axioms World.upper_model
 #print axioms World.upper_cert
 #print axioms World.upper_sigma_eval
+#check Statement.model
+#check Statement.target_closed
+#check Statement.target_model
+#check Hilbert.Restriction.graphAgreement
+#check Hilbert.Restriction.traceAgreement
+#check Hilbert.criticalDiagonal
+#check Statement.toGenerator
+#check Statement.adapt
+#print axioms Statement.target_model
+#print axioms Hilbert.Restriction.graphAgreement
+#print axioms Hilbert.Restriction.traceAgreement
+#print axioms Hilbert.criticalDiagonal
+#print axioms Statement.toGenerator
+#print axioms Statement.adapt
+#check Hilbert.Descent.containsUnit
+#print axioms Hilbert.Descent.containsUnit
+#check Hilbert.Height.fromInterpolation
+#check Hilbert.Height.unitFromInterpolation
+#check Hilbert.Reflection.transfer
+#check Hilbert.Induction.guardedProof
+#check Hilbert.Right.rightSurvives
+#print axioms Hilbert.Height.fromInterpolation
+#print axioms Hilbert.Height.unitFromInterpolation
+#print axioms Hilbert.Reflection.transfer
+#print axioms Hilbert.Induction.guardedProof
+#print axioms Hilbert.Right.rightSurvives
 end LTF.C

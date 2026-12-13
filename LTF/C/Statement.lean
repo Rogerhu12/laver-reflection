@@ -1,3 +1,4 @@
+import LTF.C.Signature
 import LTF.C.Named
 import LTF.C.Upper
 import LTF.C.Interpret
@@ -47,13 +48,6 @@ def atSlot (p : Sat.Form 1) (x : Nat) : Formula := Sat.name p (fun _ => x) 3
 def guard : Formula := atSlot World.natural.val 0
 def embedding : Formula := atSlot World.graphFormula.val 0
 def sigma : Formula := atSlot (World.arithmetic Arith.sigma).val 0
-
-def successor (x y : Nat) :=
-  all 7 (Formula.iff (mem 7 y) (imp (neg (mem 7 x)) (eq 7 x)))
-
-def body (N E S : Formula) :=
-  all 0 (imp N (all 1 (imp (successor 0 1)
-    (all 2 (imp (successor 1 2) (imp (E.change 0 2) S))))))
 
 def uniform : Formula := body guard embedding sigma
 

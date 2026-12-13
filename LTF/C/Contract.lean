@@ -6,16 +6,6 @@ The bound variable 0 in the inner denial deliberately shadows the threshold. -/
 namespace LTF.C.Statement
 open Hilbert Hilbert.Formula
 
-def inductiveAtZero :=
-  let base := all 4 (imp (all 7 (neg (mem 7 4))) (mem 4 3))
-  let step := all 4 (imp (mem 4 3) (all 5 (imp (successor 4 5) (mem 5 3))))
-  all 3 (imp base (imp step (mem 0 3)))
-
-def denial (E : Formula) :=
-  all 1 (imp (successor 0 1) (all 0 (imp (successor 1 0) (neg E))))
-
-def contract (E S : Formula) := all 0 (imp inductiveAtZero (imp (neg (denial E)) S))
-
 def pointwise := body inductiveAtZero embedding sigma
 def target := contract embedding sigma
 

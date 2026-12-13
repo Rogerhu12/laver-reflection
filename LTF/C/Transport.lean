@@ -56,4 +56,3 @@ def succTransport : Tree (imp (succAt 4 8) (imp (succAt 4 5) (imp (mem 8 6) (mem
   transport succUnique
 
 end LTF.C.Hilbert
-

@@ -160,4 +160,3 @@ def transfer : Tree sentence := by
   exact Tree.bindAll answer.intro.intro.intro.intro.intro.intro.intro.proof
 
 end LTF.C.Hilbert.Reflection
-

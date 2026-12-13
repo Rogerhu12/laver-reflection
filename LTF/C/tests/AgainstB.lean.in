@@ -1,0 +1,262 @@
+import LTF.C.Height
+import LTF.C.Right
+import LTF.C.Reflection
+import LTF.B.Concrete
+import LTF.C.DescentProof
+import LTF.B.Embedding
+import LTF.C.Alignment
+import LTF.B.Generator
+import LTF.C.Restriction
+import LTF.C.Contract
+import LTF.C.Minimum
+
+namespace LTF.C.Hilbert
+open LTF
+open Formula
+
+/-- Structural renaming of the five constructors. -/
+def toB : Formula → B.Fm
+  | .eq i j => .eq i j
+  | .mem i j => .mem i j
+  | .neg p => .neg (toB p)
+  | .imp p q => .imp (toB p) (toB q)
+  | .all i p => .all i (toB p)
+
+theorem occurs_toB (i : Nat) (p : Formula) :
+    (toB p).free i = p.occurs i := by
+  induction p <;> simp_all only [toB,B.Fm.free,occurs]
+
+theorem allowed_toB (i j : Nat) (p : Formula) :
+    (toB p).safe i j = p.allowed i j := by
+  induction p <;> simp_all only [toB,B.Fm.safe,allowed,occurs_toB]
+
+theorem change_toB (i j : Nat) (p : Formula) :
+    (toB p).sub i j = toB (p.change i j) := by
+  induction p with
+  | all x p ih =>
+    simp only [toB,B.Fm.sub,change]
+    split <;> simp [ih]
+  | _ => simp_all only [toB,B.Fm.sub,change]
+
+theorem bound_toB (p : Formula) :
+    B.ZFHelpers.span (toB p) = p.bound := by
+  induction p <;> simp_all only [toB,B.ZFHelpers.span,bound]
+
+theorem bind_toB (p : Formula) (i : Nat) :
+    B.ZFHelpers.bindBelow (toB p) i = toB (p.bind i) := by
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    rw [B.ZFHelpers.bindBelow,Formula.bind,occurs_toB,ih]
+    split <;> rfl
+
+theorem close_toB (p : Formula) : B.ZFHelpers.close (toB p) = toB p.closed := by
+  rw [B.ZFHelpers.close,bound_toB,bind_toB,closed]
+
+theorem sep_toB (p : Formula) : (B.ZAx.sep (toB p)).form = toB p.separate := by
+  unfold separate
+  rw [← close_toB, B.ZAx.form, B.ZFHelpers.separation,bound_toB]
+  rfl
+
+theorem repl_toB (p : Formula) : (B.ZAx.repl (toB p)).form = toB p.imageAx := by
+  unfold imageAx
+  rw [← close_toB, B.ZAx.form, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, bound_toB]
+  rfl
+
+def origin : {p : Formula} → Leaf p → B.Origin
+  | _, .const p q => .k (toB p) (toB q)
+  | _, .apply r p q => .s (toB r) (toB p) (toB q)
+  | _, .classic p q => .contra (toB p) (toB q)
+  | _, .instanceOf i j p _ => .inst i j (toB p)
+  | _, .distribute i p q _ => .dist i (toB p) (toB q)
+  | _, .refl x => .refl x
+  | _, .eqChange i j p _ => .subst i j (toB p)
+  | _, .ext => .zf .ext
+  | _, .empty => .zf .empty
+  | _, .pair => .zf .pair
+  | _, .union => .zf .union
+  | _, .power => .zf .power
+  | _, .infinity => .zf .infinity
+  | _, .replacement p => .zf (.repl (toB p))
+  | _, .foundation => .zf .foundation
+  | _, .separation p => .zf (.sep (toB p))
+
+theorem origin_ok {p : Formula} (h : Leaf p) :
+    (origin h).read .zf = some (toB p) := by
+  cases h with
+  | instanceOf i j p a | eqChange i j p a =>
+    simp only [origin, B.Origin.read, allowed_toB, a, ↓reduceIte, change_toB,toB]
+  | distribute i p q c =>
+    simp only [origin, B.Origin.read, occurs_toB, c, Bool.false_eq_true, ↓reduceIte,toB]
+  | separation p => exact congrArg some (sep_toB p)
+  | replacement p => exact congrArg some (repl_toB p)
+  | _ => rfl
+
+def Checked (p : Formula) := {t : B.Tape // B.check .zf t (toB p) = true}
+
+def single {p} (d : Leaf p) : Checked p :=
+  ⟨B.single (origin d) (toB p), B.single_correct (origin_ok d)⟩
+
+def step {p q} (d : Checked (imp p q)) (h : Checked p) : Checked q :=
+  ⟨B.applyMP d.val h.val (toB p) (toB q), B.applyMP_correct d.property h.property⟩
+
+def generalize (x : Nat) {p} (d : Checked p) : Checked (all x p) :=
+  ⟨B.applyGen d.val x (toB p), B.applyGen_correct x d.property⟩
+
+def compile {p : Formula} (tree : Tree p) : Checked p :=
+  Tree.fold (Out := Checked) single step generalize tree
+
+def code {p : Formula} (tree : Tree p) : Nat := B.tapeCode (compile tree).val
+
+theorem checked {p : Formula} (tree : Tree p) :
+    B.Prf .zf (code tree) (toB p).code = true := by
+  rw [code,B.Prf_code]
+  exact (compile tree).property
+
+theorem firstDiagonalPrf :
+    B.Prf .zf (code firstDiagonal) (toB diagonal.minimumSentence).code = true :=
+  checked firstDiagonal
+
+theorem criticalDiagonalPrf :
+    B.Prf .zf (code criticalDiagonal) (toB diagonal.transitiveSentence).code = true :=
+  checked criticalDiagonal
+
+theorem code_toB (p : Formula) : (toB p).code = p.number := by
+  induction p <;> simp only [toB,B.Fm.code,Formula.number, *] <;> rfl
+
+open LTF.C.Statement
+
+def inputE : B.Unary :=
+  ⟨toB embedding,fun i h => (occurs_toB i _).trans (embedding_free i h)⟩
+
+def inputS : B.Unary :=
+  ⟨toB sigma,fun i h => (occurs_toB i _).trans (sigma_free i h)⟩
+
+theorem wrapping (e s : Formula) (E S : B.Unary) (he : E.body = toB e) (hs : S.body = toB s) :
+    B.X.upper E S = toB (contract e s) := by
+  unfold B.X.upper B.X.upperBody B.X.plusTwoNeg
+  rw [he,hs]
+  rfl
+
+theorem target_toB : B.X.upper inputE inputS = toB target :=
+  wrapping embedding sigma _ _ rfl rfl
+
+theorem wrapperCode :
+    B.Prf .zf (code toGenerator) (B.Fm.imp (toB pointwise) (B.X.upper inputE inputS)).code = true := by
+  rw [target_toB]
+  exact checked toGenerator
+
+theorem graphPrf :
+    B.Prf .zf (code Restriction.graphAgreement)
+      (Restriction.sentence false Restriction.ordered).number = true := by
+  rw [← code_toB]
+  exact checked Restriction.graphAgreement
+
+theorem tracePrf :
+    B.Prf .zf (code Restriction.traceAgreement)
+      (Restriction.sentence true Restriction.ordered).number = true := by
+  rw [← code_toB]
+  exact checked Restriction.traceAgreement
+
+#check criticalDiagonalPrf
+#check graphPrf
+#check tracePrf
+#check wrapperCode
+#print axioms checked
+#print axioms criticalDiagonalPrf
+#print axioms graphPrf
+#print axioms tracePrf
+#print axioms wrapperCode
+
+def fromB : B.Fm → Formula
+  | .eq x y => .eq x y
+  | .mem x y => .mem x y
+  | .neg p => .neg (fromB p)
+  | .imp p q => .imp (fromB p) (fromB q)
+  | .all x p => .all x (fromB p)
+
+theorem roundtrip (p : B.Fm) : toB (fromB p) = p := by
+  induction p <;> simp_all [toB,fromB]
+
+def inputStep (E : B.Unary) := specializes (fromB E.body) embedding
+def outputBridge (S : B.Unary) := outputStep sigma (fromB S.body)
+
+def alignment (E S : B.Unary) :
+    Tree (imp (inputStep E) (imp (outputBridge S)
+      (imp target (contract (fromB E.body) (fromB S.body))))) := by
+  apply adapt (embedding_free _ (by decide))
+  rw [← occurs_toB,roundtrip]
+  exact E.closed _ (by decide)
+
+/-- The conclusion uses the exact unary formulas of the concrete generator.
+The premises remain open and are visible under implications. -/
+theorem alignmentPrf (E S : B.Unary) :
+    B.Prf .zf (code (alignment E S))
+      (B.Fm.imp (toB (inputStep E)) (.imp (toB (outputBridge S))
+        (.imp (toB target) (B.X.upper E S)))).code = true := by
+  rw [wrapping (fromB E.body) (fromB S.body) E S (roundtrip _).symm (roundtrip _).symm]
+  exact checked (alignment E S)
+
+theorem concreteRules :
+    B.Prf .zf (code (alignment B.embedding B.sigmaHat))
+      (B.Fm.imp (toB (inputStep B.embedding)) (.imp (toB (outputBridge B.sigmaHat))
+        (.imp (toB target) (B.X.upper B.embedding B.sigmaHat)))).code = true :=
+  alignmentPrf B.embedding B.sigmaHat
+#check concreteRules
+#print axioms concreteRules
+
+
+theorem descentPrf :
+    B.Prf .zf (code Descent.containsUnit) Descent.conclusion.number = true := by
+  rw [← code_toB]
+  exact checked Descent.containsUnit
+
+/-- There are three outstanding ZF derivations. Their conclusion formulas
+are parameters of Checked. Only the two fixed logical conversions are
+discharged here. -/
+def assemble (he : Checked (inputStep B.embedding))
+    (hs : Checked (outputBridge B.sigmaHat)) (hp : Checked pointwise) :
+    B.UpperInput := by
+  let h := step (compile toGenerator) hp
+  let out := step (step (step (compile (alignment B.embedding B.sigmaHat)) he) hs) h
+  refine ⟨out.val,?_⟩
+  rw [wrapping (fromB B.embedding.body) (fromB B.sigmaHat.body) B.embedding B.sigmaHat
+        (roundtrip _).symm (roundtrip _).symm]
+  exact out.property
+
+#check B.UpperInput
+#check B.CInput.correct
+#check descentPrf
+#check assemble
+#print axioms descentPrf
+#print axioms assemble
+
+theorem heightPrf :
+    B.Prf .zf (code Height.unitFromInterpolation) Height.unitSentence.number = true := by
+  rw [← code_toB]
+  exact checked Height.unitFromInterpolation
+
+theorem transferPrf :
+    B.Prf .zf (code Reflection.transfer) Reflection.sentence.number = true := by
+  rw [← code_toB]
+  exact checked Reflection.transfer
+
+theorem inductionPrf (p : Formula) (h : Induction.Clear p) :
+    B.Prf .zf (code (Induction.guardedProof p h)) (Induction.guarded p).number = true := by
+  rw [← code_toB]
+  exact checked (Induction.guardedProof p h)
+
+theorem rightPrf :
+    B.Prf .zf (code Right.rightSurvives) Right.statement.number = true := by
+  rw [← code_toB]
+  exact checked Right.rightSurvives
+
+#check heightPrf
+#check transferPrf
+#check inductionPrf
+#check rightPrf
+#print axioms heightPrf
+#print axioms transferPrf
+#print axioms inductionPrf
+#print axioms rightPrf
+end LTF.C.Hilbert
