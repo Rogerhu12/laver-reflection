@@ -5,7 +5,8 @@ and tests of its interface. It supplies no proof of the equivalence.
 
 ## Public interface
 
-The base is `817842b`. The statement at `73c6c48` is a 612-line, 28,390-byte
+The original base was `817842b`. Upstream `54319ed` supplies the missing
+package index for clean builds. The statement at `73c6c48` is a 612-line, 28,390-byte
 module with only `public import Init`. Its type, in fully qualified notation, is
 
 ```lean
@@ -37,7 +38,9 @@ LEAN
 
 On Lean 4.34.1 the two sentence definitions had no axioms. PA used
 `propext`. The marked target used `propext` and `sorryAx`, as expected.
-The module also compiled under 4.35.0-rc3. Never import the Challenge in a
+The module also compiled under 4.35.0-rc3. The local 4.34.1 default build
+passed all 21 jobs after syncing `54319ed`. Module replay passed on
+4.34.1, and fresh replay passed on 4.35.0-rc3. Never import the Challenge in a
 proof module. Its copy of the arithmetic syntax deliberately shares public
 names with the proof library.
 
@@ -71,10 +74,14 @@ statement. A different definition behind the same name is checked too.
 
 ## The remaining RFN interface
 
-I checked A at `4d08ff7`, B at `d6d64f1` and I at `9ad56cb`. I's
-`reflection` is `LTF.A.Outer.RFN fixedBackend`, with the translation
-dispatch in I and `LTF.B.scanForm`. Further work is needed even if all
-inputs to I's assembly are provided.
+I compiled the syntax check below against A at `4d08ff7` and reviewed the
+same scope test at `2d18566`. I's `reflection` is
+`LTF.A.Outer.RFN fixedBackend`. At `9ad56cb` it used `LTF.B.scanForm`.
+At `5fc9649` it uses `LTF.B.prfTE` with the same fixed-instance translation
+dispatch. B at `9141f25` includes the generic scan, schematic checks and
+splicing for the same B tape number. The syntax check is independent of
+the choice of these two backend fields. Further work is needed even if
+all inputs to I's assembly are provided.
 
 | Part | Independent sentence | Existing proof-side construction |
 | --- | --- | --- |
