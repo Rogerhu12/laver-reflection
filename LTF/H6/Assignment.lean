@@ -180,7 +180,7 @@ theorem updateAt (σ : Fin 17 → M) :
       Change (σ 4) (σ 3) (σ 1) (σ 0) := by
   simp only [update,value,LaverReflection.eitherF,LaverReflection.arr,
     LaverReflection.no,LaverReflection.someF,LaverReflection.both,
-    LaverReflection.eqn,LaverReflection.each,get,sat,sat_ex,sat_and,sat_read]
+    LaverReflection.eqn,LaverReflection.each,Endpoint.Signs.get,sat,sat_ex,sat_and,sat_read]
   <;> rfl
 
 theorem assignmentAt (σ : Fin 8 → M) (h : T) :
@@ -193,7 +193,7 @@ theorem assignmentAt (σ : Fin 8 → M) (h : T) :
   simp only [assignment,world,value,LaverReflection.eitherF,
     LaverReflection.arr,LaverReflection.no,LaverReflection.someF,
     LaverReflection.both,LaverReflection.eqn,LaverReflection.each,
-    get,sat,sat_ex,sat_and,sat_read,Names.Code.sat_dom]
+    Endpoint.Signs.get,sat,sat_ex,sat_and,sat_read,Names.Code.sat_dom]
   <;> rfl
 
 theorem assigned (σ : Fin 8 → M) (h : T) (k : M)

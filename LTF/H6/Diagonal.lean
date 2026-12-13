@@ -53,14 +53,14 @@ theorem firstValue (ρ : Fin 17 → M) :
     sat ρ (value (slot 12) (slot 13) (slot 15) 17) ↔ Lookup (ρ 4) (ρ 3) (ρ 1) := by
   simp only [value,LaverReflection.eitherF,LaverReflection.arr,
     LaverReflection.no,LaverReflection.someF,LaverReflection.both,
-    LaverReflection.eqn,get,sat,sat_ex,sat_and,sat_read]
+    LaverReflection.eqn,Endpoint.Signs.get,sat,sat_ex,sat_and,sat_read]
   rfl
 
 theorem secondValue (ρ : Fin 17 → M) :
     sat ρ (value (slot 12) (slot 14) (slot 16) 17) ↔ Lookup (ρ 4) (ρ 2) (ρ 0) := by
   simp only [value,LaverReflection.eitherF,LaverReflection.arr,
     LaverReflection.no,LaverReflection.someF,LaverReflection.both,
-    LaverReflection.eqn,get,sat,sat_ex,sat_and,sat_read]
+    LaverReflection.eqn,Endpoint.Signs.get,sat,sat_ex,sat_and,sat_read]
   rfl
 
 /-- `mark` is tested without a bound by Signs.positive, so the

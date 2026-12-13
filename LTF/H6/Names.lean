@@ -87,12 +87,12 @@ theorem sat_alt (p q : Form n) : sat ρ (alt p q) ↔ sat ρ p ∨ sat ρ q := b
   rw [alt,sat,sat,← Classical.or_iff_not_imp_left]
 
 theorem sat_digit (s i : Term n) : sat ρ (digit s i) ↔ bit (val ρ s) (val ρ i) := by
-  simp only [digit,sat_ex,sat_and,sat,pack,Laver.Arith.next,val,val_lift]
+  simp only [digit,sat_ex,sat_and,sat,G.UnitPA.pack,Laver.Arith.next,val,val_lift]
   <;> rfl
 
 theorem sat_pred (x j l : Term n) :
     sat ρ (predF x j l) ↔ predOf (val ρ x) (val ρ j) (val ρ l) := by
-  simp only [predF,sat_ex,sat_and,sat_alt,sat,ordT,pack,val,val_lift]
+  simp only [predF,sat_ex,sat_and,sat_alt,sat,ordT,G.UnitPA.pack,val,val_lift]
   <;> rfl
 
 theorem sat_normal (s : Term n) : sat ρ (normalF s) ↔ normal (val ρ s) := by
@@ -102,7 +102,7 @@ theorem sat_normal (s : Term n) : sat ρ (normalF s) ↔ normal (val ρ s) := by
 theorem sat_rule (h c y : Term n) :
     sat ρ (ruleF h c y) ↔ rule (val ρ h) (val ρ c) (val ρ y) := by
   simp only [ruleF,sat_alt,sat_ex,sat_and,sat_normal,sat_digit,sat,ordT,boundT,
-    bagT,pack,Laver.Arith.next,val,val_lift]
+    bagT,G.UnitPA.pack,Laver.Arith.next,val,val_lift]
   <;> rfl
 
 theorem sat_dom (x h : Term n) : sat ρ (domF x h) ↔ domain (val ρ x) (val ρ h) := by
@@ -111,7 +111,7 @@ theorem sat_dom (x h : Term n) : sat ρ (domF x h) ↔ domain (val ρ x) (val ρ
 
 theorem sat_mem (x y : Term n) : sat ρ (memF x y) ↔ mem (val ρ x) (val ρ y) := by
   simp only [memF,sat_alt,sat_ex,sat_and,sat_pred,sat_dom,sat_digit,sat,
-    ordT,boundT,bagT,pack,Laver.Arith.next,val,val_lift]
+    ordT,boundT,bagT,G.UnitPA.pack,Laver.Arith.next,val,val_lift]
   <;> rfl
 end Code
 
