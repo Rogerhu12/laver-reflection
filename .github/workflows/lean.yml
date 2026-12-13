@@ -70,6 +70,14 @@ jobs:
         if: github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')
         run: |
           set -euo pipefail
+          # Exercise the actual Lean command with every LTF import removed.
+          sed '/^import LTF/d' Audit.lean > "$RUNNER_TEMP/Omitted.lean"
+          if lake env lean "$RUNNER_TEMP/Omitted.lean" > "$RUNNER_TEMP/omitted.log" 2>&1; then
+            echo 'Audit accepted an incomplete project'
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/omitted.log"
+          grep -Fq 'Missing project import LTF' "$RUNNER_TEMP/omitted.log"
           export LT_AUDIT_REPORT="$RUNNER_TEMP/q1/audited.txt"
           lake env lean "$RUNNER_TEMP/q1/WholeAudit.lean" | tee "$RUNNER_TEMP/q1/lt-audit.log"
           if grep -E 'sorryAx|Lean\.ofReduce(Bool|Nat)' "$RUNNER_TEMP/q1/lt-audit.log"; then
@@ -109,9 +117,13 @@ jobs:
           COMPARATOR: ${{ steps.comparator.outcome }}
         run: python3 ci/audit.py publish "$RUNNER_TEMP/q1"
       - name: Upload verified module inventory and replay evidence
+        id: evidence
         if: success() && steps.ledger.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: lean-audit-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/q1/
           if-no-files-found: error
+      - name: Publish the verified ledger
+        if: success() && steps.evidence.outcome == 'success'
+        run: cat "$RUNNER_TEMP/q1/ledger.md" >> "$GITHUB_STEP_SUMMARY"

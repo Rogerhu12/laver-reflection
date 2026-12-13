@@ -52,16 +52,23 @@ def require_exact(label, modules, names):
 def prepare(out, data):
     modules = data["modules"]
     root = Path("Audit.lean").read_text()
-    # Generating all imports must not conceal a missing package audit in the driver.
+    # Only generate extra imports. Package audit imports must come from the
+    # driver itself, even if its commented-out lines resemble real imports.
+    direct = set()
+    for line in root.splitlines():
+        if not line.startswith("import "):
+            break
+        direct.add(line.removeprefix("import "))
     for name in modules:
-        if name.endswith(".Audit") and f"import {name}" not in root.splitlines():
+        if name.endswith(".Audit") and name not in direct:
             raise ValueError(f"missing root audit import {name}")
     joint = "".join(f"import {name}\n" for name in sorted(modules))
     out.mkdir(parents=True, exist_ok=True)
     (out / "inventory.json").write_text(json.dumps(data, indent=2) + "\n")
     (out / "Joint.lean").write_text(joint)
     # The audit command runs in the very environment that imports every source.
-    (out / "WholeAudit.lean").write_text(joint + root)
+    extra = "".join(f"import {m}\n" for m in sorted(modules.keys() - direct))
+    (out / "WholeAudit.lean").write_text(extra + root)
 
 
 def verify(out, data):
@@ -105,8 +112,6 @@ def publish(out, data):
     (out / "checks.json").write_text(json.dumps({
         "sha": sha, "gates": gates, "packages": totals, "modules": count, "lines": lines
     }, indent=2) + "\n")
-    with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-        summary.write(markdown)
 
 
 if __name__ == "__main__":

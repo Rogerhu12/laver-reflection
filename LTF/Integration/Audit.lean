@@ -40,3 +40,14 @@ import LTF.I.Integration
 #check (LTF.A.Direct.substitution : LTF.I.Direct.Substitution LTF.I.Direct.implementation LTF.I.Direct.independent)
 #check LTF.A.Direct.target_iff_of_remaining LTF.H.formation LTF.H.substitution
 #check LTF.A.Direct.target_iff_of_remaining LTF.H.formation LTF.H.substitution (ht := LTF.H.readTruth) (it := LTF.H.readTruthRev)
+
+-- Pin the two outstanding conversions and the exact PA target after applying
+-- all six available arguments. This checks the conditional comparison only.
+section
+open LTF.I.Direct
+variable (hc : Recode independent implementation) (ic : Recode implementation independent)
+#check (LTF.A.Direct.target_iff_of_remaining LTF.H.formation LTF.H.substitution
+  hc LTF.H.readTruth ic LTF.H.readTruthRev :
+  LTF.I.target ↔ Laver.Arith.PA (.iff LaverReflection.LT LaverReflection.RFN))
+#print axioms LTF.A.Direct.target_iff_of_remaining
+end

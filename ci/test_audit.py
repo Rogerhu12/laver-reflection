@@ -43,10 +43,12 @@ class AuditTest(unittest.TestCase):
         audit.verify(self.out, self.data)
         row = self.data["modules"][self.modules[-1]]
         self.assertEqual((row["package"], row["lines"]), ("LTF.New", 2))
-        self.assertIn("import LTF.New.Sub.Orphan\n", (self.out / "WholeAudit.lean").read_text())
+        whole = (self.out / "WholeAudit.lean").read_text()
+        self.assertIn("import LTF.New.Sub.Orphan\n", whole)
+        self.assertEqual(whole.count("import LTF.New.Audit\n"), 1)
 
     def test_missing_root_import(self):
-        Path("Audit.lean").write_text("import LT.Audit\n")
+        Path("Audit.lean").write_text("import LT.Audit\n/-\nimport LTF.New.Audit\n-/\n")
         with self.assertRaisesRegex(ValueError, "missing root audit import LTF.New.Audit"):
             audit.prepare(self.out, self.data)
 
