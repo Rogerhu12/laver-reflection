@@ -56,7 +56,8 @@ distinguishes accepted code from unverified templates.
 [A2](next/A.md) now supplies the uniform derivation. [I2](next/I.md) supplies
 standard syntactic correctness. [B2](next/B.md) provides proof classification
 and [H2](next/H.md), [H3](next/H3.md) and [A3](next/A3.md) provide formation
-and substitution in both directions. [E2](next/E.md) supplies the record,
+and substitution in both directions. [H4](next/H4.md) supplies both truth
+readings. [E2](next/E.md) supplies the record,
 timing and decision proofs for the restriction. [G2](next/G.md) establishes
 the raw row for a different, specialized query. The tasks below still need
 their own checks.
@@ -66,9 +67,10 @@ their own checks.
 * [B4 · Import a proof from the independent checker](next/FromTape.md)
 * [E3 · Compare the two readings of the restriction in PA](next/E3.md)
 * [G3 · Use the same two-input record at the adjacent levels](next/CommonRecord.md)
-* [H4 · Read truth in both directions](next/H4.md)
+* [H5 · Assemble the grouped argument at the independent target](next/H5.md)
 * [C3 · Arithmetic readout, independent of the geometric input C2](next/Readout.md)
 * [I3 · Satisfaction for the ordinary translation](next/I3.md)
+* [I4 · Recover checked references to earlier lines](next/References.md)
 
 ## Working conventions
 
