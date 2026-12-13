@@ -1,3 +1,4 @@
+import LTF.C.GeometryCuts
 import LTF.C.GeometryStart
 import LTF.C.GeometryLevels
 import LTF.C.GeometryTyped
@@ -35,7 +36,6 @@ structure Remaining where
   agree : Rule interpolationBody Height.compatible
   left : Rule selected (Height.block [Right.L,Orbit.Q,X] leftGraphs)
   right : Rule leftGraphs (Height.block [Right.U,Right.P] powers)
-  cutRows : Rule powers (ex Diagonal.cuts system)
   transport : Rule system Diagonal.transport
 
 section
@@ -142,7 +142,7 @@ private def bindStep {p q : Formula} (vs : List Nat) (hv : 0 ∉ vs)
 def build (a : Remaining) : Rule seed LocalProduct.input := by
   have endStep : Rule system LocalProduct.input :=
     compose (setup a) (introduceBind LocalProduct.setup 76)
-  have k := bindStep [Diagonal.cuts] (by decide) a.cutRows endStep
+  have k := bindStep [Diagonal.cuts] (by decide) cutRows endStep
   have j := bindStep [Right.U,Right.P] (by decide) a.right k
   have i := bindStep [Right.L,Orbit.Q,X] (by decide) a.left j
   have h := bindStep [R,segments] (by decide) (chooseG a.generator) i
