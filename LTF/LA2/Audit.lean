@@ -1,6 +1,6 @@
 import LTF.LA2.Stripped
 import LTF.LA2.Diagonal
-import LTF.LA2.AllLanes
+import LTF.LA2.Guards
 import LTF.LA2.Pad
 import LTF.LA2.Direct
 import LTF.LA2.Suffix
@@ -25,6 +25,10 @@ set_option maxRecDepth 4096
 
 #check (Scan.invalid : Proof [I.Lines.suffix,Scan.tag5,.ex L1.ZFStep.directLane]
   (.neg (valid r.truth)))
+#check Guards.replacement
+#check Guards.specialization
+#check Guards.directDistribution
+#check Scan.counterAt
 #check Scan.sameClaim
 #check Scan.equalityTrace
 #check Scan.readDiagonal

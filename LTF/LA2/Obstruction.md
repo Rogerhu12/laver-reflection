@@ -32,6 +32,28 @@ its drop index is then at most the one for $t$, so its code is at
 least $t$. Thus `prior` holds and `valid` fails. The three hypotheses
 in `r.plan.localCtx` are still needed.
 
+## Scope of the PA tests
+
+[Catalogue.source](Catalogue.lean) retains both the logical
+annotation and the original conclusion in all lanes of `B.prfAt`.
+[Scan.sameClaim](AllLanes.lean) expresses the shared conclusion in PA.
+The fixed catalogue uses verified constant tapes or emitted leaves.
+Only the former can contribute an equality axiom. A splice ends in MP.
+
+[Guards.replacement](Guards.lean) keeps the formation run, the
+capture test and the substituted code at the same argument triple.
+`Guards.specialization` also allows the compiler's identity instance.
+`Guards.directDistribution` extracts the zero free-variable test
+in the direct lane. The separate fixed constructor records the
+occurrence condition on its template. These are checker facts.
+They do not assert semantic invariance under a change of assignment.
+
+[Scan.counterAt](AllLanes.lean) derives the original logical head
+and negated validity at **every** active reflexivity row in PA.
+`Scan.readDiagonal` supplies the positive line rule for this one
+constructor whenever a reading has a uniform diagonal proof.
+[rejectsAll](Diagonal.lean) refutes that premise for the fixed H5 data.
+
 ## A conditional counterexample to the full context
 
 Use standard numbers in the rest of this note. Write $[v]$ for the

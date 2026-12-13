@@ -110,6 +110,24 @@ theorem invalidAll : Proof [active,tag5] (.neg (valid r.truth)) := by
   · have v := Proof.here (valid r.truth) [active,tag5]
     exact ((incompatible.weak (by intro _ h; cases h)).mp v).mp ((Proof.here active [tag5]).more _).fst
 
+private theorem headAt (t : Form 7) :
+    Proof [active,tag5] (I.Lines.table t).logic := by
+  apply I.consequence
+  intro N ops pa ρ g
+  obtain ⟨i,q,p,ht⟩ := tagAt ρ (g _ (.tail _ (.head _)))
+  change sat ρ (.and active (I.Instruction.logical (.var 0)))
+  rw [sat_and]
+  refine ⟨g _ (.head _),?_⟩
+  simp only [I.Instruction.logical,I.Instruction.starts,sat_ex,sat_and,sat]
+  exact ⟨num 5,pair i (num 0),small (i := 5) (by decide),q,p,ht⟩
+
+/-- PA reads the very same line both ways, without constructing a
+new proof or changing the ambient assignment, trial, block or index. -/
+theorem counterAt :
+    Proof [active,tag5] (.and (I.Lines.table r.truth).logic (.neg (valid r.truth))) :=
+  .pair (headAt r.truth) invalidAll
+
+#print axioms counterAt
 #print axioms sameClaim
 #print axioms equalityTrace
 #print axioms readDiagonal
