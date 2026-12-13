@@ -11,7 +11,8 @@ open LTF.D.Internal.Supply (Fields hide raise column orbit edge radix chain usab
 open LTF.D.Internal.Path (height penultimate heightBounds)
 
 def fixed : Fields 22 :=
-  { compact with predH := penultimate (var 21),
+  { compact with
+    predH := penultimate (var 21)
     w := { compact.w with H := height (var 21) } }
 
 def markL : Term 22 := var 17
