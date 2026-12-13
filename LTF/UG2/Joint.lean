@@ -10,7 +10,12 @@ open Height (segments inSquare tests D)
 open Bounds (fresh)
 open NestedLevels (sub)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
+set_option maxHeartbeats 18000000
+
+private def renameWide {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
+    (h : Alpha.check 96 p q = true) : Seq Γ q :=
+  (Seq.mp.liftTree (Alpha.sound 96 p q h)).mp d
+
 
 def registered := conj (edge segments 15 17) (edge segments 16 17)
 def common := ex 121 (conj (pieceAt 41 121 17) (inSquare 121))
@@ -33,7 +38,7 @@ private def merge : Rule layered (imp left (imp right common)) := by
     (Seq.top : Seq (sub 121 60::Γ) (sub 121 60)).inst 16 (by decide)
   have a : Seq (sub 121 60::Γ) (ex 60 (conj (pieceAt 41 60 17) (inSquare 60))) :=
     Seq.witness 60 (Seq.pair l.first.weak (Seq.pair l.second.weak (u.mp r.second.weak)))
-  have c : Seq (sub 121 60::Γ) common := Alpha.convert a (by decide)
+  have c : Seq (sub 121 60::Γ) common := renameWide a (by decide +kernel)
   have n : Seq (neg common::Γ) (neg (sub 121 60)) :=
     Seq.deny (c.intro.weak.weak.mp Seq.top) Seq.top.weak
   have v : Seq (neg common::Γ) (imp (mem 15 60) (mem 15 121)) :=
@@ -49,9 +54,9 @@ private def rules := conj (iff (edge segments 15 17) (ex 60 left))
 private def twoRules : Rule (coords 41) rules := by
   have h : Seq [coords 41] (coords 41) := Seq.top
   have a : Seq [coords 41] (iff (edge segments 15 17) (ex 60 left)) :=
-    Alpha.convert ((h.inst 15 (by decide)).inst 17 (by decide)) (by decide)
+    renameWide ((h.inst 15 (by decide)).inst 17 (by decide)) (by decide +kernel)
   have b : Seq [coords 41] (iff (edge segments 16 17) (ex 121 right)) :=
-    Alpha.convert ((h.inst 16 (by decide)).inst 17 (by decide)) (by decide)
+    renameWide ((h.inst 16 (by decide)).inst 17 (by decide)) (by decide +kernel)
   exact (Seq.pair a b).intro.proof
 
 private def forward : Rule base (imp registered common) := by
@@ -76,7 +81,7 @@ private def reverse : Rule base (imp common registered) := by
     have x : Seq (b::Γ) (ex 121 (conj (pieceAt 41 121 17) (mem 15 121))) :=
       Seq.witness 121 (Seq.pair w.first w.second.first)
     have y : Seq (b::Γ) (ex 121 right) := Seq.witness 121 (Seq.pair w.first w.second.second)
-    exact Seq.pair (t.first.second.weak.mp (Alpha.convert x (by decide)))
+    exact Seq.pair (t.first.second.weak.mp (renameWide x (by decide +kernel)))
       (t.second.second.weak.mp y)
   exact u.intro.intro.proof
 

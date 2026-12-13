@@ -54,7 +54,7 @@ theorem argumentFresh (p : Formula) (i : Nat) (k : ports s t) (h : 500 ≤ b)
     (u : v = 3 ∨ v = 4) : (needs (all i p) b s v).occurs (b+i) = false := by
   unfold ports at k
   have a : conditions.occurs (b+i) = false :=
-    conditions.above ((show conditions.bound ≤ 500 by decide +kernel).trans (by omega))
+    conditions.above (Nat.le_trans (show conditions.bound ≤ 500 by decide +kernel) (by omega))
   apply freeEnv (highUnused (by omega)) (by omega) (by omega) a
   intro j e neq
   have same : i = j := by omega

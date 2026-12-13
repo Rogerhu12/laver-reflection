@@ -120,7 +120,7 @@ private def transport (other : Seq [traceData] (tests D (iff (cell B) p)))
   exact chain (vis.spec.spec.mp Seq.top)
     (other.weak.weak.spec.spec.mp Seq.top)
 
-private def traceFacts : Seq [cut.defining,traceData]
+def traceFacts : Seq [cut.defining,traceData]
     (conj (clean T) (conj (describes D T K) (tests D (iff (cell T) lookup)))) := by
   have c : Seq [cut.defining,traceData] (clean T) :=
     (Seq.mp.liftTree proper.intro.proof).mp Seq.top

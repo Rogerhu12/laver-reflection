@@ -12,7 +12,12 @@ open EntryCanon (query)
 open Relation (fresh)
 open PrefixStage (raw)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
+set_option maxHeartbeats 18000000
+
+private def renameWide {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
+    (h : Alpha.check 96 p q = true) : Seq Γ q :=
+  (Seq.mp.liftTree (Alpha.sound 96 p q h)).mp d
+
 
 private def small := Square.smallGraph 128 121 D H
 private def down := LimitPair.down.change 30 128
@@ -113,7 +118,7 @@ private def inside : Rule layered (all 121 (imp (ex 128 (layer 128 121))
     have x : Seq (layer 128 121::Γ) (layer 128 121) := Seq.top
     have d := ((Seq.mp.liftTree inherited).mp h.weak).mp x.first
     have v : Seq (layer 128 121::Γ) (ex D (ex H small)) :=
-      Alpha.convert ((Seq.mp.liftTree Square.graphAt).mp x) (by decide)
+      renameWide ((Seq.mp.liftTree Square.graphAt).mp x) (by decide +kernel)
     apply Seq.obtainEx v _ (fresh (by decide)) (by decide)
     apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
     exact (Seq.mp.liftTree descend).mp (Seq.pair x.first.weak.weak
@@ -126,11 +131,11 @@ def links : Rule layered (all 81 (imp (ex 128 (layer 128 81))
         (all 77 (imp (all 76 (imp (mem 76 77) (mem 76 75))) (mem 77 81))))))))))) := by
   have h : Seq [layered] (all 121 (imp (ex 128 (layer 128 121))
       (all 74 (imp (mem 74 121) result)))) := ⟨inside⟩
-  exact (Alpha.convert h
+  exact (renameWide h
     (q := all 81 (imp (ex 128 (layer 128 81))
       (all 74 (imp (mem 74 81) (ex 75 (conj (ex 128 (layer 128 75))
         (conj (mem 75 81) (conj (all 76 (imp (mem 76 74) (mem 76 75)))
           (all 77 (imp (all 76 (imp (mem 76 77) (mem 76 75))) (mem 77 81)))))))))))
-    (by decide)).intro.proof
+    (by decide +kernel)).intro.proof
 
 end LTF.UG2.Descending

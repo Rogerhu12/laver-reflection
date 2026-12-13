@@ -124,7 +124,7 @@ def update (s t v x i : Nat) :
   have n : (all 245 (step s t v 244 245)).bound ≤ key i := by
     have h := high i
     change max (245+1) (step s t v 244 245).bound ≤ key i
-    exact max_le (by omega) (by omega)
+    omega
   have b : Seq [] (all 245 ((step s t v 244 245).change 244 (key i))) :=
     a.inst (key i) (ChangeName.high n)
   have d := b.inst x (ChangeName.highAfter (by omega))

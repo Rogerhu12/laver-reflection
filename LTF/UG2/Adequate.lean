@@ -88,7 +88,7 @@ private def rev (hb : 500 ≤ b) (hv : v = 3 ∨ v = 4)
 
 def adequacy (p : Formula) (l : legal p) (b v r : Nat) (hb : 500 ≤ b)
     (hv : v = 3 ∨ v = 4) : Adequate p b v r := by
-  induction p with
+  cases p with
   | eq i j =>
     intro s t k
     have h : Bind [needs (eq i j) b s v] (eq i j) b s v := extract Seq.top
@@ -107,18 +107,18 @@ def adequacy (p : Formula) (l : legal p) (b v r : Nat) (hb : 500 ≤ b)
     have d := (Seq.mp.liftTree a).mp h.function
     exact ((d.mp (h.seen i l.1 (by simp [occurs]))).mp
       (h.seen j l.2 (by simp [occurs]))).intro.proof
-  | neg p ih =>
+  | neg p =>
     intro s t k
     have h : Bind [needs (neg p) b s v] (neg p) b s v := extract Seq.top
-    exact (Relativize.negative (applyAt (ih l) k (h.imply fun _ u => u))).intro.proof
-  | imp p q ih jh =>
+    exact (Relativize.negative (applyAt (adequacy p l b v r hb hv) k (h.imply fun _ u => u))).intro.proof
+  | imp p q =>
     intro s t k
     have h : Bind [needs (imp p q) b s v] (imp p q) b s v := extract Seq.top
-    have a := applyAt (ih l.1) k (h.imply fun _ z => by simp [occurs,z])
-    have c := applyAt (jh l.2) k (h.imply fun _ z => by simp [occurs,z])
+    have a := applyAt (adequacy p l.1 b v r hb hv) k (h.imply fun _ z => by simp [occurs,z])
+    have c := applyAt (adequacy q l.2 b v r hb hv) k (h.imply fun _ z => by simp [occurs,z])
     exact (Relativize.arrow a c).intro.proof
-  | all i p ih =>
+  | all i p =>
     intro s t k
-    exact both (fwd hb hv k l.1 l.2 (ih l.2)) (rev hb hv k l.1 l.2 (ih l.2))
+    exact both (fwd hb hv k l.1 l.2 (adequacy p l.2 b v r hb hv)) (rev hb hv k l.1 l.2 (adequacy p l.2 b v r hb hv))
 
 end LTF.UG2.Bindings

@@ -119,8 +119,9 @@ private def growth : Rule (conj (TransferCell.admissible 81 D 41) mapData)
     apply Seq.pair r.second.first
     apply Seq.gen 87 _ (fresh (by decide))
     apply Seq.intro
-    have b := (t.weak.weak.spec.mp Seq.top).first.mp
-      (a.second.second.second.weak.weak.spec.mp Seq.top)
+    have b : Seq [mem 87 81,value 81 84,p] (ex 18 (conj (edge 73 81 18) (mem 87 18))) :=
+      (t.weak.weak.spec.mp Seq.top).first.mp
+        (a.second.second.second.weak.weak.spec.mp Seq.top)
     apply Seq.obtainEx b _ (fresh (by decide)) (by decide)
     let Γ := [conj (edge 73 81 18) (mem 87 18),mem 87 81,value 81 84,p]
     have m : Seq Γ (conj (edge 73 81 18) (mem 87 18)) := Seq.top

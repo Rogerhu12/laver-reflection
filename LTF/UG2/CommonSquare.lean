@@ -83,6 +83,15 @@ private def restrictRight : Rule (pieceAt 45 60 63) (piece 45 60 63) :=
   forgetOne 128 (by decide)
     (Seq.top (Γ := []) (p := conj (layer 128 60) (piece 45 60 63))).second.intro.proof
 
+private def fit : Rule (conj (sub 61 70) (Source.fits 60)) (TransferCell.fits 60 70) := by
+  let c := conj (sub 61 70) (Source.fits 60)
+  let Γ := [Lift.ordered 79 15 16,inSquare 60,c]
+  have h : Seq Γ c := Seq.top.weak.weak
+  have j : Seq Γ (imp (mem 79 61) (mem 79 70)) := h.first.inst 79 (by decide)
+  have g := j.mp ((h.second.spec.spec.mp Seq.top.weak).spec.mp Seq.top)
+  have w := Seq.gen 79 g.intro (fresh (by decide))
+  exact (Seq.gen 15 (Seq.gen 16 w.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+
 private def wider : Rule data (TransferCell.admissible 60 70 68) := by
   have h : Seq [data] data := Seq.top
   have r := h.second.second.second.first
@@ -92,13 +101,8 @@ private def wider : Rule data (TransferCell.admissible 60 70 68) := by
   have b : Seq [data] (imp (mem 60 61) (mem 60 70)) := k.inst 60 (by decide)
   have d : Seq [data] (sub 60 70) := Seq.gen 84
     (Seq.intro (k.spec.weak.mp (a.second.spec.weak.mp Seq.top))) (fresh (by decide))
-  have f : Seq [data] (TransferCell.fits 60 70) := by
-    let Γ := [Lift.ordered 79 15 16,inSquare 60,data]
-    have z := h.first.second.second.second.second.second.first
-    have j : Seq Γ (imp (mem 79 61) (mem 79 70)) := k.weak.weak.inst 79 (by decide)
-    have g := j.mp ((z.weak.weak.spec.spec.mp Seq.top.weak).spec.mp Seq.top)
-    have w := Seq.gen 79 g.intro (fresh (by decide))
-    exact Seq.gen 15 (Seq.gen 16 w.intro (fresh (by decide))) (fresh (by decide))
+  have f := (Seq.mp.liftTree fit).mp
+    (Seq.pair k h.first.second.second.second.second.second.first)
   have e : Seq [data] (TransferCell.expands 60 68) := by
     have q : Seq [data] (imp (conj (mem 60 61) (mem 87 61))
         (iff (edge 44 60 87) (edge 68 60 87))) :=
@@ -171,3 +175,4 @@ def readings (t : Rule ready Stage.total)
   Interchange.fromComparison t left (LTF.U1.cut d reduce)
 
 end LTF.UG2.CommonSquare
+

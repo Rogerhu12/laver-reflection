@@ -158,11 +158,11 @@ private def quantify (i : Nat) (hi : i ∈ Alphabet.names) (l : legal p)
     (CodeMove.clear l' (.inr rfl))).intro.proof
 
 def construct (p : Formula) (h : legal p) : Rule base (ex 250 (cert p 250)) := by
-  induction p with
+  cases p with
   | eq i j => exact CodeAtoms.equal i j h.1 h.2
   | mem i j => exact CodeAtoms.member i j h.1 h.2
-  | neg p ih => exact negative h (ih h)
-  | imp p q ih jh => exact arrow h.1 h.2 (ih h.1) (jh h.2)
-  | all i p ih => exact quantify i h.1 h.2 (ih h.2)
+  | neg p => exact negative h (construct p h)
+  | imp p q => exact arrow h.1 h.2 (construct p h.1) (construct q h.2)
+  | all i p => exact quantify i h.1 h.2 (construct p h.2)
 
 end LTF.UG2.CodeSyntax

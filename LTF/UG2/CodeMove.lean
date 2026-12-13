@@ -16,13 +16,13 @@ private theorem allows {x y : Nat} {p : Formula} (h : p.occurs x = false) :
   induction p with
   | eq _ _ | mem _ _ => rfl
   | neg _ ih => exact ih h
-  | imp _ _ ih jh =>
-    have u := Bool.or_eq_false_iff.mp h
+  | imp p q ih jh =>
+    have u : p.occurs x = false ∧ q.occurs x = false := by simpa [occurs] using h
     simp [allowed,ih u.1,jh u.2]
   | all i p ih =>
     by_cases e : x = i
     · simp [allowed,e]
-    have a : p.occurs x = false := by simpa [occurs,e] using h
+    have a : p.occurs x = false := by simpa [occurs,bne,e] using h
     simp [allowed,a,ih a]
 
 private theorem positions {p : Formula} {c : Nat} (h : legal p) (k : c = 251 ∨ c = 252) :
@@ -42,7 +42,8 @@ private theorem positions {p : Formula} {c : Nat} (h : legal p) (k : c = 251 ∨
   have me := ChangeName.inert (y := 250) e
   rcases k with rfl|rfl <;> constructor
   all_goals
-    simp [cert,record,item,iff,conj,change,allowed,fa,fb,fd,fe,ma,mb,md,me] <;> rfl
+    simp [cert,record,item,iff,conj,change,allowed,fa,fb,fd,fe,ma,mb,md,me,
+      AtomicClause.maps,Coordinate.total,Ordered.op,EntryCanon.query,Restriction.unordered,ex] <;> rfl
 
 def switch {p : Formula} (h : legal p) (c : Nat) (k : c = 251 ∨ c = 252) :
     Rule (ex 250 (cert p 250)) (ex c (cert p c)) := by

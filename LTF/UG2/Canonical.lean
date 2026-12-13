@@ -52,6 +52,8 @@ private theorem nextSlot {σ n k} (h : Safe σ n k) (h0 : n ≤ k) (j : Nat) :
     simp only [put, if_neg e]
     omega
 
+private theorem maxParts {a b c : Nat} : max a b ≤ c ↔ a ≤ c ∧ b ≤ c := by omega
+
 private theorem small {σ n k} {p : Formula} (h : Safe σ n k) (h0 : n ≤ k)
     (u : p.bound ≤ n) : (free σ p).bound ≤ k := by
   induction p generalizing σ with
@@ -63,11 +65,11 @@ private theorem small {σ n k} {p : Formula} (h : Safe σ n k) (h0 : n ≤ k)
     omega
   | neg p ih => exact ih h u
   | imp p q ih jh =>
-    have a := (max_le_iff.mp u)
-    exact max_le (ih h a.1) (jh h a.2)
+    have a := (maxParts.mp u)
+    exact maxParts.mpr ⟨ih h a.1, jh h a.2⟩
   | all j p ih =>
-    simp only [bound, max_le_iff] at u
-    exact max_le (by omega) (ih (fixSlot h j) u.2)
+    simp only [bound, maxParts] at u
+    exact maxParts.mpr ⟨by omega, ih (fixSlot h j) u.2⟩
 
 private theorem atom {σ n k i x} (h : Safe σ n k) (hi : i < n) (hx : x < n) :
     (if put σ i i x = i then k else put σ i i x) = put σ i k x := by
@@ -93,15 +95,15 @@ private theorem expose {σ n k i} {p : Formula} (h : Safe σ n k) (hi : i < n)
     simp only [free, change, atom h hi (x:=x) (by omega), atom h hi (x:=y) (by omega)]
   | neg p ih => exact congrArg neg (ih h u)
   | imp p q ih jh =>
-    have a := max_le_iff.mp u
-    exact congrArg₂ imp (ih h a.1) (jh h a.2)
+    have a := maxParts.mp u
+    simp only [free, change, ih h a.1, jh h a.2]
   | all j p ih =>
-    have a := max_le_iff.mp u
+    have a := maxParts.mp u
     by_cases e : j = i
     · subst j
       have f (y : Nat) : put (put σ i y) i i = put σ i i := by
         funext x
-        simp [put]
+        by_cases e : x = i <;> simp [put, e]
       simp [free, change, f]
     · simp only [free, change, if_neg e, commute σ i j i e, commute σ i j k e]
       exact congrArg (all j) (ih (fixSlot h j) a.2)
@@ -130,18 +132,17 @@ private theorem room {p : Formula} {i k : Nat} (h : p.bound ≤ k) (e : i < k) :
     obtain ⟨a,b,c,d,f,g,r⟩ := ih h
     constructor <;> simp only [change, occurs, allowed, a, b, c, d, f, g, r]
   | imp p q ih jh =>
-    obtain ⟨a,b,c,d,f,g,r⟩ := ih (max_le_iff.mp h).1
-    obtain ⟨a',b',c',d',f',g',r'⟩ := jh (max_le_iff.mp h).2
+    obtain ⟨a,b,c,d,f,g,r⟩ := ih (maxParts.mp h).1
+    obtain ⟨a',b',c',d',f',g',r'⟩ := jh (maxParts.mp h).2
     constructor <;> simp [change, occurs, allowed, a,b,c,d,f,g,r,a',b',c',d',f',g',r']
   | all j p ih =>
-    simp only [bound, max_le_iff] at h
+    simp only [bound, maxParts] at h
     obtain ⟨a,b,c,d,f,g,r⟩ := ih h.2
     have jk : j ≠ k := by omega
     by_cases y : j = i
     · subst j
-      constructor <;> simp [change, occurs, allowed, a,b,c,d,ik,ki]
-    · have ij : i ≠ j := Ne.symm y
-      constructor <;> simp [change, occurs, allowed, a,b,c,d,f,g,r,jk,y,ij] <;> omega
+      constructor <;> simp [change, occurs, allowed, a,b,c,d,ik]
+    · constructor <;> simp [change, occurs, allowed, a,b,c,d,f,g,r,jk,y] <;> omega
 
 variable {p q r s : Formula}
 
@@ -165,39 +166,49 @@ private def quant {i k : Nat} (h : Room p i k) (u : Seq [] (iff (p.change i k) q
   have z := Seq.gen k (u.second.weak.mp b.spec) (by simp [Fresh, occurs])
   have hq : Seq [] (imp (all k (p.change i k)) (all i p)) := by
     have c : Seq [all k (p.change i k)] (all k (p.change i k)) := Seq.top
-    have d : Seq [all k (p.change i k)] p := h.undo ▸ c.inst i h.back
+    have d := c.inst i h.back
+    rw [h.undo] at d
     exact (Seq.gen i d (by simp [Fresh, occurs, h.gone])).intro
   exact Seq.pair y.intro (hq.weak.mp z).intro
 
-private def normalize {σ n k} {p : Formula} (h : Safe σ n k)
-    (h0 : n ≤ k) (u : p.bound ≤ n) : Seq [] (iff (free σ p) (form σ k p)) := by
-  induction p generalizing σ k with
-  | eq x y | mem x y => exact Seq.pair (Seq.self _) (Seq.self _)
-  | neg p ih => exact flipNeg (ih h h0 u)
-  | imp p q ih jh =>
-    exact arrows (ih h h0 (max_le_iff.mp u).1) (jh h h0 (max_le_iff.mp u).2)
-  | all i p ih =>
-    simp only [bound, max_le_iff] at u
-    have a := ih (nextSlot h h0 i) (by omega) u.2
+private def normalize {n : Nat} : (p : Formula) → (σ : Nat → Nat) → (k : Nat) →
+    Safe σ n k → n ≤ k → p.bound ≤ n → Seq [] (iff (free σ p) (form σ k p))
+  | .eq _ _, _, _, _, _, _ => Seq.pair (Seq.self _) (Seq.self _)
+  | .mem _ _, _, _, _, _, _ => Seq.pair (Seq.self _) (Seq.self _)
+  | .neg p, σ, k, h, h0, u => flipNeg (normalize p σ k h h0 u)
+  | .imp p q, σ, k, h, h0, u =>
+    arrows (normalize p σ k h h0 (maxParts.mp u).1)
+      (normalize q σ k h h0 (maxParts.mp u).2)
+  | .all i p, σ, k, h, h0, u => by
+    simp only [bound, maxParts] at u
+    have a := normalize p (put σ i k) (k+1) (nextSlot h h0 i) (by omega) u.2
     have b := small (fixSlot h i) h0 u.2
     have c := room (i:=i) b (by omega)
     have v : Seq [] (iff ((free (put σ i i) p).change i k)
         (form (put σ i k) (k+1) p)) := by
-      rw [expose h (by omega) u.2]
+      rw [expose (i:=i) h (by omega) u.2]
       exact a
     exact quant c v
 
-private def bothWays (p : Formula) (hp : p.bound ≤ 512) :
-    Seq [] (iff p (form id 512 p)) := by
-  have h : Safe id 512 512 := fun x _ => Or.inl rfl
-  have a := normalize h (Nat.le_refl 512) hp
+private def bothWays {n : Nat} (p : Formula) (hp : p.bound ≤ n) :
+    Seq [] (iff p (form id n p)) := by
+  have h : Safe id n n := fun x _ => Or.inl rfl
+  have a := normalize p id n h (Nat.le_refl n) hp
   rw [unchanged] at a
   exact a
 
-def convert (p q : Formula) (hp : p.bound ≤ 512) (hq : q.bound ≤ 512)
-    (e : form id 512 p = form id 512 q) : Tree (imp p q) := by
+def atDepth (n : Nat) (p q : Formula) (hp : p.bound ≤ n) (hq : q.bound ≤ n)
+    (e : form id n p = form id n q) : Tree (imp p q) := by
   have a := (bothWays p hp).first
   rw [e] at a
   exact ((bothWays q hq).second.weak.mp (a.weak.mp Seq.top)).intro.proof
+
+def convert (p q : Formula) (hp : p.bound ≤ 512) (hq : q.bound ≤ 512)
+    (e : form id 512 p = form id 512 q) : Tree (imp p q) :=
+  atDepth 512 p q hp hq e
+
+def convertL (p q : Formula) (hp : p.bound ≤ 1024) (hq : q.bound ≤ 1024)
+    (e : form id 1024 p = form id 1024 q) : Tree (imp p q) :=
+  atDepth 1024 p q hp hq e
 
 end LTF.UG2.Canonical

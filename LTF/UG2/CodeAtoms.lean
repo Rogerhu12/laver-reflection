@@ -28,6 +28,7 @@ private theorem pairShift (x y : Nat) (r : Nat → Nat → Formula)
   have ne : key x ≠ 252 := by have h := keyLow (i := x); omega
   rcases hr with rfl|rfl <;>
     simp [staticPair,typedPair,record,item,atom,TupleAtom.atom,
+      AtomicClause.maps,Coordinate.total,Ordered.op,
       EntryCanon.query,Restriction.unordered,conj,iff,ex,change,ne,f,g] <;> rfl
 
 private def paired (x y : Nat) (r : Nat → Nat → Formula)
@@ -41,7 +42,7 @@ private def paired (x y : Nat) (r : Nat → Nat → Formula)
     ⟨.generalize 251 (.generalize 252 h)⟩
   have d : Seq [] (all 252 ((staticPair r).change 251 (key x))) :=
     w.inst (key x) (ChangeName.high a)
-  have e := d.inst (key y) (ChangeName.highAfter (k.trans keyLow))
+  have e := d.inst (key y) (ChangeName.highAfter (Nat.le_trans k keyLow))
   rw [pairShift x y r hr] at e
   exact e.proof
 
@@ -68,12 +69,13 @@ def binder (x : Nat) := imp laws (imp (conj (mem (key x) 6) (mem 252 7))
 private theorem bindShift (x : Nat) : template.change 251 (key x) = binder x := by
   have f : laws.change 251 (key x) = laws := ChangeName.inert (by decide +kernel)
   simp [template,binder,record,item,CodeRecord.a,CodeLaws.matrix,Assignment.off,
-    EntryCanon.query,Restriction.unordered,conj,iff,ex,change,f] <;> rfl
+    AtomicClause.maps,Coordinate.total,Ordered.op,
+      EntryCanon.query,Restriction.unordered,conj,iff,ex,change,f] <;> rfl
 
 def quantify (x : Nat) : Tree (binder x) := by
   have k : template.bound ≤ 300 := by decide +kernel
   have s : Seq [] (all 251 template) := ⟨.generalize 251 CodeRecord.quantifier⟩
-  have e := s.inst (key x) (ChangeName.high (k.trans keyLow))
+  have e := s.inst (key x) (ChangeName.high (Nat.le_trans k keyLow))
   rw [bindShift x] at e
   exact e.proof
 

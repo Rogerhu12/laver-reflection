@@ -49,24 +49,24 @@ def Bind.imply (e : Bind Γ p b s v)
 
 private def get {is : List Nat} (h : Seq Γ (pack b s is)) (m : i ∈ is) :
     Seq Γ (env b s i) := by
-  induction is with
+  cases is with
   | nil => simp at m
-  | cons j js ih =>
+  | cons j js =>
     by_cases e : i = j
     · subst j
       exact h.first
     have k : i ∈ js := (List.mem_cons.mp m).resolve_left e
-    exact ih h.second k
+    exact get (is := js) h.second k
 
 def extract (h : Seq Γ (needs p b s v)) : Bind Γ p b s v :=
   ⟨h.first,h.second.first,fun _ k u => get h.second.second (List.mem_filter.mpr ⟨k,u⟩)⟩
 
 def collect (is : List Nat) (h : ∀ i, i ∈ is → Seq Γ (env b s i)) :
     Seq Γ (pack b s is) := by
-  induction is with
+  cases is with
   | nil => exact Seq.ax (.refl _)
-  | cons j js ih =>
-    exact Seq.pair (h j List.mem_cons_self) (ih fun i m => h i (List.mem_cons_of_mem j m))
+  | cons j js =>
+    exact Seq.pair (h j List.mem_cons_self) (collect js fun i m => h i (List.mem_cons_of_mem j m))
 
 def Bind.gather (d : Bind Γ p b s v) : Seq Γ (needs p b s v) :=
   Seq.pair d.alpha (Seq.pair d.function (collect _ fun i h =>

@@ -6,7 +6,8 @@ is quantified over every member of the common row bound satisfying
 the exact cell law. The application proof uses only this law. -/
 namespace LTF.UG2
 open LTF.C.Hilbert LTF.C.Hilbert.Formula
-open LTF.U1 LTF.U1.Geometry
+open LTF.U1 (Rule cut)
+open LTF.U1.Geometry (acts traces carrierData law products)
 open Stage (elt mul)
 open Descent (edge)
 open RankRule (sub)
