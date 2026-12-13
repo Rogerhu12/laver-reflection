@@ -15,6 +15,7 @@ set_option maxRecDepth 4096
 
 variable {M : Type} [Ops M] [IsPA M] {n : Nat}
 
+omit [IsPA M] in
 /-- Expose the valuation quantifier without reducing the graph of the
 specific interior. All conversions here are uniform in the world. -/
 private theorem useHolds (σ : Fin 7 → M) (w : World)

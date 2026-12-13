@@ -122,7 +122,7 @@ theorem ruleForbids (logic : r.Logical) : Proof [] (.neg (.ex (.ex counter))) :=
   rw [sat,sat_ex]
   rintro ⟨z,ht⟩
   obtain ⟨t,h⟩ := (sat_ex ..).mp ht
-  rw [counter,sat_and,failure,sat_and,sat_and,sat_lift,localData,sat_and,sat_and] at h
+  rw [counter,sat_and,failure,broken,sat_and,sat_and,sat_lift,localData,sat_and,sat_and] at h
   obtain ⟨⟨prior,head,bad⟩,values,final,acc⟩ := h
   have nil : SatCtx (ext z ρ) [] := by simp [SatCtx]
   have ctx : SatCtx (ext z ρ) r.plan.localCtx := ((nil.cons acc).cons final).cons values

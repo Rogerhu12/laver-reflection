@@ -1,5 +1,5 @@
 import LTF.LA2.Direct
-import LTF.LA2.Suffix
+import LTF.LA2.Invalid
 
 /-! Reject every direct row with a reflexivity annotation. Neither its
 conclusion, variable, tape nor the position in d is specialized. -/

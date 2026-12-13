@@ -1,3 +1,4 @@
+import LTF.LA2.Stripped
 import LTF.LA2.Diagonal
 import LTF.LA2.Row5
 import LTF.LA2.Pad
