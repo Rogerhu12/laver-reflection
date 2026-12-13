@@ -71,7 +71,8 @@ def asCell (z : Nat) : Cell := ⟨hd z, fun i => read (tl z) i.val⟩
   have h : (fun i : Fin 6 =>
       read (pack 6 fun j => if hj : j < 6 then c.a ⟨j,hj⟩ else 0) i.val) = c.a := by
     funext i
-    rw [read_pack i.isLt, dif_pos i.isLt]
+    rw [read_pack i.isLt]
+    simp [i.isLt]
   unfold asCell cell
   rw [hd_cons, tl_cons, h]
 

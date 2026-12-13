@@ -103,6 +103,13 @@ existential packaging give two seven-entry cell codes, strict order,
 eligibility, restricted transport and zero admission. This is a local
 implication. It does not produce those inputs from LT.
 
+`Internal.uniquenessProof` treats arbitrary table codes. Two cell
+readings at the same address coincide by two uses of Euclidean division
+uniqueness. `Internal.Step.proof` identifies three independent cell
+readings with the existential witnesses of the distributive law.
+`Internal.Step.nextProof` uses the successor rule, including wrap at d,
+to give a common value below d for a*(b+1) and (a*b)*(a+1).
+
 The natural-number construction is separate from a PA proof. Internal
 table arithmetic, orbit iteration, construction of a coded synchronous
 ladder and full trial verification from `Laver.Arith.ltSentence` remain open.
@@ -118,11 +125,12 @@ lake build
 lake env leanchecker --verbose LT LTF
 ```
 
-The shared work ledger at main 817842b records a successful build of
-all five modules at 38a8b5174061 against 56dd896. This includes LT_trial
-and Code.LT_code. The change removed two non-Std tactics and corrected
-the path index. The integration build at 4e31da4 reported 15/16 with
-two failures in Meaning (the row at slot zero under one or two binders).
-Commit e1d5423 changes the goals in payload_eval and fixing_eval before
-rewriting the lifted level. Rechecking those two changes and the later
-arithmetic lemmas, dependency inspection and kernel replay are pending.
+The joint build and declaration audit at main 54319ed covered all 19
+D modules of a863cb39234f, including both corrected row-slot evaluations.
+At cbb2fad1f4ab the branch build (run 49090780049) used Lean 4.34.1
+with no restored cache. All 45 Lake jobs passed, including the checks
+in LTF.D.Check. The printed dependencies of LT_trial are propext,
+Classical.choice and Quot.sound. The printed PA results through
+stabilityProof use only propext and Quot.sound or a subset. The branch
+workflow does not run separate replay or a standalone invocation of
+Check.lean. Subsequent changes require another build.
