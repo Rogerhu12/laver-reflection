@@ -27,7 +27,7 @@ private def compare : Tree (imp (op 16 37 38) (imp (op 16 24 26)
       24 (by decide)).inst 26 (by decide)
   exact h.proof
 
-private def inside : Tree (imp Truncated.definition (imp (query 53 24 26) (mem 24 51))) := by
+def inside : Tree (imp Truncated.definition (imp (query 53 24 26) (mem 24 51))) := by
   let Γ := [query 53 24 26,Truncated.definition]
   have h : Seq Γ Truncated.definition := Seq.top.weak
   have a : Seq Γ (iff (mem 16 53) (conj (mem 16 52) (Truncated.keep 16))) :=
