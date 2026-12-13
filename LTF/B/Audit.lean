@@ -1,3 +1,5 @@
+import LTF.B.Classify
+import LTF.B.Uniform
 import LTF.B.FinalRows
 import LTF.B.Graph
 import LTF.B.Target
@@ -86,3 +88,10 @@ example (c : UpperInput) :
 #print axioms uniform
 #print axioms ArithGraph.translate_subst
 end LTF.B
+
+#check LTF.B.generator_PA
+#print axioms LTF.B.generator_PA
+#check LTF.B.prfTE_spec
+#print axioms LTF.B.prfTE_spec
+#check LTF.B.classify
+#print axioms LTF.B.classify

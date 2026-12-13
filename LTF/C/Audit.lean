@@ -1,3 +1,9 @@
+import LTF.C.AppliedCut
+import LTF.C.RankCut
+import LTF.C.Readout.Bundle
+import LTF.C.Readout.Half
+import LTF.C.Readout.Witness
+import LTF.C.Witness
 import LTF.C.LevelQuery
 import LTF.C.StrictTail
 import LTF.C.Growth
@@ -139,3 +145,32 @@ open World
 #print axioms Hilbert.LevelQuery.domain
 #print axioms Hilbert.LevelQuery.target
 end LTF.C
+
+#check LTF.C.Hilbert.Direct.withStages
+#print axioms LTF.C.Hilbert.Direct.withStages
+#check LTF.C.Hilbert.Direct.lastRows
+#print axioms LTF.C.Hilbert.Direct.lastRows
+#check LTF.C.Hilbert.Motion.growPrf
+#print axioms LTF.C.Hilbert.Motion.growPrf
+#check LTF.C.Hilbert.OpenB.domainPairPrf
+#print axioms LTF.C.Hilbert.OpenB.domainPairPrf
+#check LTF.C.Hilbert.OpenB.targetPairPrf
+#print axioms LTF.C.Hilbert.OpenB.targetPairPrf
+#check LTF.C.Hilbert.Motion.strictPrf
+#print axioms LTF.C.Hilbert.Motion.strictPrf
+#check LTF.C.Hilbert.FixedMotion.dataPrf
+#print axioms LTF.C.Hilbert.FixedMotion.dataPrf
+#check LTF.C.Hilbert.InternalCut.dataPrf
+#print axioms LTF.C.Hilbert.InternalCut.dataPrf
+#check LTF.C.Hilbert.AppliedCut.dataPrf
+#print axioms LTF.C.Hilbert.AppliedCut.dataPrf
+#check LTF.C.Hilbert.AppliedCut.consume
+#print axioms LTF.C.Hilbert.AppliedCut.consume
+#check LTF.C.Hilbert.WitnessTransfer.derivePrf
+#print axioms LTF.C.Hilbert.WitnessTransfer.derivePrf
+#check LTF.C.Hilbert.RankCut.derivePrf
+#print axioms LTF.C.Hilbert.RankCut.derivePrf
+#check LTF.C.Hilbert.Readout.Bundle.tape
+#print axioms LTF.C.Hilbert.Readout.Bundle.tape
+#check LTF.C.Hilbert.Readout.Bundle.verified
+#print axioms LTF.C.Hilbert.Readout.Bundle.verified
