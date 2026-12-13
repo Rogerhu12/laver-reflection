@@ -2,7 +2,7 @@ import LTF.I.Upper
 import LTF.I.Translate
 import LTF.I.Trial
 import LTF.I.Payload
-import LTF.B.Verifier
+import LTF.B.Uniform
 import LTF.F.Endpoint
 import LTF.A.Residual
 
@@ -13,7 +13,7 @@ open Laver.Arith
 open F.Internal
 
 def fixedBackend : A.Outer.Backend :=
-  ⟨translation Translate.ordinary, B.scanForm⟩
+  ⟨translation Translate.ordinary, B.prfTE⟩
 
 def reflection : Form 0 := A.Outer.RFN fixedBackend
 def target : Prop := PA (.iff ltSentence reflection)
@@ -29,7 +29,7 @@ theorem sameSupply : datum.supply = D.Internal.Supply.supply5 := rfl
 a derivation on a symbolic input. -/
 theorem verifier (d q : Nat) :
     A.Outer.denotes fixedBackend.prfTE d q ↔ B.Prf_TE d q = true :=
-  B.scanForm_spec (push d (push q empty))
+  B.prfTE_spec (push d (push q empty))
 
 def translated (r q : Nat) : Prop :=
   (∃ k, FixedInstance k r ∧ q = B.sigmaCode k) ∨

@@ -12,12 +12,12 @@ from the branch. A checkout containing only I cannot resolve the imports.
 
 ```sh
 git fetch origin '+refs/heads/ltf/*:refs/remotes/origin/ltf/*'
-git restore -W --source=088f0ac927da5ae3a3c3ecd4427a4b2b9599898d LTF/A
-git restore -W --source=c3012beca17f64f3206b4e3706e7108da51bed19 LTF/B
+git restore -W --source=4d08ff75897a35580ee6fd5adeaf359bf6156c4f LTF/A
+git restore -W --source=d6d64f14d995ca44b3490b49b2962e980cf8f45a LTF/B
 git restore -W --source=4e31da4deb52384e5aa923712ae9ea2d728f2348 LTF/D
-git restore -W --source=24bdb5c368b637c70c776141636ebbf0139fa455 LTF/F
+git restore -W --source=141878e32302d799eaa1cc8621a8f860c72b6f52 LTF/F
 git restore -W --source=f446665092d9c393814fec4ec3cb6624997dba68 LTF/G
-lake build LTF.I.Assembly LTF.I.Period
+lake build LTF.I.Assembly LTF.I.PeriodPA
 printf 'import LTF.I.Assembly\n#check LTF.I.assemble\n#print axioms LTF.I.assemble\n' | lake env lean --stdin
 ```
 
@@ -26,11 +26,13 @@ their external theorems would not discharge a PA sequent.
 
 ## Fixed formulas and proved adapters
 
-* The backend is fixed before taking any input. It uses B's unrestricted
-  `scanForm` in slots (proof, conclusion). The catalogue in
-  `Replay.certified` is used only in the generator. `verifier` checks all
-  tapes in the standard model. `scan_packet_eval` is the semantic counterpart
-  of the remaining symbolic scanner proof.
+* The fixed backend uses B's `prfTE` in slots (proof, conclusion).
+  B proves `prfTE_spec` for the full checker. It includes the scan,
+  fixed rules and proof splicing. This is a syntactic update from
+  the scan-only endpoint at 9ad56cb. The two standard interpretations
+  coincide via `Prf_TE`. No equivalence of the checker formulas in PA
+  is assumed. `Scan.generated` uses `B.generator_PA` directly and
+  A's `upper_of_generated` already discharges the truth equation.
 * `Upper` projects the conclusion from the same nine-register state.
   A literal instance of the fixed block uses B's packed numeral wrapper.
   `fixedInstance_unique`, `translation_fixed` and `translation_other`
@@ -47,36 +49,35 @@ their external theorems would not discharge a PA sequent.
   in one trial. `Payload.parsed` joins them and `suffixesOfTrace` performs
   induction on the parameter chains.
 
+* `Plan` fixes F's selector, the b+a+1 group count, the two name lists
+  and the downward numeral chains. `Plan.convertHeader` is needed because
+  the two in A's compiled pair is written as two successors of zero
+  while F uses a numeral. The header equality in F's standalone joint
+  sample cannot be proved by reduction at these pins. Our proof uses
+  PA equality replacement before `Component.boundList`.
+
 ## Inputs to the assembly
 
-The schedule is a choice of four auxiliary formulas and a chain for
-F's finite construction. Its primitives are not in the target. A single
-choice must serve every argument. There is no per-numeral family of proofs.
+The plan is a choice of four PA formulas for the auxiliary construction.
+One choice serves every argument. These formulas do not occur in the
+target. The final prefix fixes a common trial and a numeric list.
 
 | Provider | Proposition | Remaining deduction |
 | --- | --- | --- |
 | C | FixedProof | Exhibit B.UpperInput, including the pure ZF scan |
-| A | TwoDrops | Drop exactly two witness fields |
-| A | MatrixTruth | Interpret the bounded period matrix on the open assignment |
-| A | SubstituteFixed | Construct the closed instance code for arbitrary k |
-| B | CertifiedScan | Convert the generated pair and its Horn certificate to scanForm in PA |
+| A | SubstituteFixed | Construct the closed instance code at an arbitrary exponent |
 | D | Coordinates | Derive dataSentence uniformly in the requested length |
-| F | Length | Obtain a sufficient prefix length |
-| F | Items | Provide each scheduled item |
-| F | Start | Start a simultaneous prefix at length zero |
-| F | Extend | Merge the next item with the previous realization |
-| F | ReadList | Produce a shared valuation at a full prefix |
-| F | Small | Bound each witness by the very same level |
+| F | Extend | Merge the next item with the old realization, including failed selection |
 | F | Zero | Place zero in each numeral chain |
-| F | Down | Restrict active parameter chains to predecessors |
 | F | Move | Advance each recorded value by successor |
-| F | Tail | Identify the final values with the original parameter suffix |
+| F | Tail | Identify final values with the original parameter suffix |
 | F | Matrix | Read the selected bounded matrix at this valuation |
+| F | Names | Read each requested witness in this list with eligibility evidence |
+| F | Initial | Turn that evidence into a strict bound by this trial's level |
 
-F's external readback theorem quantifies over semantic structures.
-E's two-input qualification and G's adjacent-level representation are also
-external. The open PA interpretations of those results must be coordinated
-with the same schedule. No existence of a model is an input to this proof.
+F's model readback, E's finite two-input qualification and G's quotient
+representation do not directly yield these PA sequents. No existence of
+a ZF model is an input.
 
 ## Independent check of H at 62c0bd4
 
@@ -114,3 +115,31 @@ lake build LTF.I.PeriodPA
   echo '#print axioms LTF.I.Bridge.transport_goal'
 } | lake env lean --stdin
 ```
+
+## Updated H at 73c6c48
+
+This revision uses the shared names and a first-return sentence.
+`Direct.first_return` verifies the LT syntax by reduction. The test below
+takes only H's sentence builders, resolving their names in the shared PA
+library. It omits H's own copy of the calculus and the open theorem.
+
+```sh
+{
+  echo 'import LTF.I.Endpoint'
+  echo 'import LTF.A.Henkin'
+  git show 73c6c4875bb8369c0c2b18e4beabeacb032fb6e0:src/Challenge/LaverReflectionChallenge.lean | sed -n '129,607p'
+  echo 'end LaverReflection'
+  cat LTF/I/Direct.inc
+  echo '#print axioms LTF.I.Direct.first_return'
+  echo '#print axioms LTF.I.Direct.target_iff'
+} | lake env lean --stdin
+```
+
+`Direct.compare` reduces PA equivalence of the reflection predicates
+to four separate sequents in each direction. `Formation` transports
+well-formedness. `Substitution` keeps the closed instance. `Recode`
+allows a different translated conclusion and proof tape with that
+same instance. `ReadTruth` returns truth in the opposite direction.
+These eight comparison inputs are open. They are independent of the
+inputs to `assemble`. In particular H defines formation by successful
+substitution, and the two tape formats have different row checks.
