@@ -111,6 +111,39 @@ theorem precise (Γ : Context 8) : Proof Γ (.iff (.ex clock) budget) := by
       rw [clock,sat_and,bot,sat_inst,sat_inst,E.Coded.window,sat_and]
       exact ⟨lt_irrefl (val ρ start),h,hm⟩
 
+/-- Both lower bounds in the original block and assignment slots. -/
+def trialLength : Term 8 :=
+  Laver.Arith.next (Laver.Arith.next (.add (.var 7) (.var 6)))
+
+def minimum : Form 8 :=
+  .and (.neg (.lt trialLength (.num 323)))
+    (.neg (.lt trialLength (.add (.var 0) (.num 322))))
+
+private theorem lastStart {M : Type} [Ops M] [IsPA M] (ρ : Fin 8 → M) :
+    val ρ (I.Query.lastIndex start (.num 8)) = add (ρ 0) (num 322) := by
+  let d : Term 0 := I.Query.distance (.num 8)
+  let t : Term 0 := .add (.add (.add (.add (.add (.num 2) (.num 162)) (.num 1)) d)
+    (.num 3)) (.add (.num 8) (.num 2))
+  have e : val (M := M) Fin.elim0 t = num 322 :=
+    sound (A.Outer.norm t) (M := M) Fin.elim0
+  change add (add (add (add (add (add (ρ 0) (num 2)) (num 162)) (num 1))
+    (val Fin.elim0 d)) (num 3)) (add (num 8) (num 2)) = _
+  rw [add_assoc (ρ 0), add_assoc (ρ 0), add_assoc (ρ 0), add_assoc (ρ 0), add_assoc (ρ 0)]
+  exact congrArg (add (ρ 0)) e
+
+theorem criterion (r : Reading) : Proof r.selected (.iff (.ex clock) minimum) := by
+  apply I.consequence
+  intro M _ _ ρ ctx
+  have e : val ρ E.Coded.length = val ρ trialLength := soundCtx (selectedLength r) ρ ctx
+  have b : val ρ (I.Query.lastIndex (.num 165) (.num 8)) = num 323 :=
+    sound (A.Outer.norm (I.Query.lastIndex (.num 165) (.num 8))) (M := M) Fin.elim0
+  have eq := (sat_iff ..).mp (soundCtx (precise r.selected) ρ ctx)
+  rw [sat_iff,eq,budget,minimum,sat_and,sat_and]
+  change (¬ lt (val ρ E.Coded.length) (val ρ (I.Query.lastIndex (.num 165) (.num 8)))) ∧
+      (¬ lt (val ρ E.Coded.length) (val ρ (I.Query.lastIndex start (.num 8)))) ↔
+    (¬ lt (val ρ trialLength) (num 323)) ∧ (¬ lt (val ρ trialLength) (add (ρ 0) (num 322)))
+  rw [e,b,lastStart]
+
 /-- The second conjunct of E's scope, evaluated at the very same time. -/
 def cells : Form 11 :=
   let d := E.Coded.fields 11

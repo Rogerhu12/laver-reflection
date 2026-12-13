@@ -17,14 +17,14 @@ def un (k : Nat) (p : Form 9) (i : Fin (8+k)) : Form (8+k) :=
 def rel (k : Nat) (p : Form 10) (i j : Fin (8+k)) : Form (8+k) :=
   p.sub (Fin.cases (.var i) (Fin.cases (.var j) (fun l => .var (param k l))))
 
-private def env (k : Nat) (ρ : Fin (8+k) → M) : Fin 8 → M :=
+def env (k : Nat) (ρ : Fin (8+k) → M) : Fin 8 → M :=
   fun i => ρ (param k i)
 
 omit [Ops M] in
-private theorem pop (k : Nat) (ρ : Fin (8+k) → M) (x : M) :
+theorem pop (k : Nat) (ρ : Fin (8+k) → M) (x : M) :
     env (k+1) (ext x ρ) = env k ρ := rfl
 
-private theorem atUn (k : Nat) (ρ : Fin (8+k) → M) (p : Form 9) (i : Fin (8+k)) :
+theorem atUn (k : Nat) (ρ : Fin (8+k) → M) (p : Form 9) (i : Fin (8+k)) :
     sat ρ (un k p i) ↔ sat (ext (ρ i) (env k ρ)) p := by
   rw [un,sat_sub]
   apply Iff.of_eq
@@ -32,7 +32,7 @@ private theorem atUn (k : Nat) (ρ : Fin (8+k) → M) (p : Form 9) (i : Fin (8+k
   funext j
   refine Fin.cases ?_ (fun l => ?_) j <;> rfl
 
-private theorem atRel (k : Nat) (ρ : Fin (8+k) → M) (p : Form 10) (i j : Fin (8+k)) :
+theorem atRel (k : Nat) (ρ : Fin (8+k) → M) (p : Form 10) (i j : Fin (8+k)) :
     sat ρ (rel k p i j) ↔ sat (ext (ρ i) (ext (ρ j) (env k ρ))) p := by
   rw [rel,sat_sub]
   apply Iff.of_eq
@@ -87,9 +87,9 @@ def matchEdge : Form 8 :=
     (.imp (rel 2 a.sim 1 0) (.all (.imp (rel 3 a.edge 0 2)
       (.ex (.and (rel 4 a.edge 0 2) (rel 4 a.sim 1 0)))))))))
 
-private def edge (ρ : Fin 8 → M) (x y : M) := sat (ext x (ext y ρ)) a.edge
+def edge (ρ : Fin 8 → M) (x y : M) := sat (ext x (ext y ρ)) a.edge
 
-private theorem fallingAt (ρ : Fin 8 → M) (s : M) :
+theorem fallingAt (ρ : Fin 8 → M) (s : M) :
     sat (ext s ρ) (falling a) ↔ G.Falling (edge a ρ) s := by
   simp only [falling,sat,sat_ex,sat_and,atRel 2,atRel 3,pop 0,pop 1,pop 2]
   <;> rfl
