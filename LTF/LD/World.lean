@@ -165,28 +165,33 @@ private theorem atOrbit (ρ : Fin n → M) (a b c i y z : Term n) :
   rw [orbitSub,e] at h
   exact h
 
-omit [IsPA M] in
 private theorem atCell (ρ : Fin n → M) (y p : Term n) :
     sat ρ (cellBelow y p) ↔ ∃ c v, val ρ y = pair c v ∧
       (c ≠ num 0 → ∃ t, Gets c (num 6) t ∧ lt t (val ρ p)) := by
   simp only [cellBelow,sat_ex,sat_and,sat,val_lift,sat_read,val] <;> rfl
 
-private theorem firstCut (σ : Fin 9 → M) (x : M)
-    (h : sat (ext x σ) (Signs.below (slot 4) (slot 6) (slot 9) 10)) :
-    sat (ext bottom σ) (Signs.below (slot 4) (slot 6) (slot 9) 10) := by
+private def cutPred (u j x : M) : Prop :=
+  ∃ s t p l y z, Gets u (num 0) s ∧ Gets u (num 2) t ∧
+    Gets u (num 4) p ∧ Gets u (num 6) l ∧ Gets l (num 0) y ∧
+    travels s t p j y z ∧ ∃ c v, x = pair c v ∧
+      (c ≠ num 0 → ∃ k, Gets c (num 6) k ∧ lt k z)
+
+private theorem leftAt (σ : Fin 10 → M) :
+    sat σ (Signs.below (slot 4) (slot 6) (slot 9) 10) ↔
+      cutPred (σ 5) (σ 3) (σ 0) := by
   simp only [Signs.below,LaverReflection.someF,LaverReflection.both,
-    sat_ex,sat_and,Signs.get,sat_read,atOrbit] at h ⊢
-  obtain ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,ho,_⟩ := h
-  refine ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,ho,?_⟩
-  exact number_below _ _ _ (num 0) rfl
+    sat_ex,sat_and,Signs.get,sat_read,atOrbit,atCell] <;> rfl
+
+private theorem rightAt (σ : Fin 10 → M) :
+    sat σ (Signs.below (slot 4) (slot 6) (slot 8) 10) ↔
+      cutPred (σ 5) (σ 3) (σ 1) := by
+  simp only [Signs.below,LaverReflection.someF,LaverReflection.both,
+    sat_ex,sat_and,Signs.get,sat_read,atOrbit,atCell] <;> rfl
 
 omit [IsPA M] in
-private theorem otherCut (σ : Fin 9 → M) (x : M)
-    (h : sat (ext x σ) (Signs.below (slot 4) (slot 6) (slot 8) 10)) :
-    sat (ext bottom σ) (Signs.below (slot 4) (slot 6) (slot 8) 10) := by
-  simp only [Signs.below,LaverReflection.someF,LaverReflection.both,
-    sat_ex,sat_and,Signs.get,sat_read,atOrbit,atCell] at h ⊢
-  exact h
+private theorem keepPath {u j x : M} (h : cutPred u j x) : cutPred u j bottom := by
+  obtain ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,ho,_⟩ := h
+  exact ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,ho,num 0,num 0,rfl,fun ne => (ne rfl).elim⟩
 
 omit [IsPA M] in
 private theorem ambientAt (ρ : Fin 8 → M) (z x : M) :
@@ -227,7 +232,8 @@ theorem middle : Rooted interior := by
   constructor
   · intro N _ _ ρ z x h
     rw [splitInterior] at h ⊢
-    exact ⟨firstCut _ x h.1,otherCut _ x h.2.1,common ρ z x h.2.2⟩
+    exact ⟨(leftAt _).mpr (keepPath ((leftAt _).mp h.1)),
+      (rightAt _).mpr ((rightAt _).mp h.2.1),common ρ z x h.2.2⟩
   · intro N _ _ ρ x h
     exact empty ρ x ((splitInterior ..).mp h).2.2
 
