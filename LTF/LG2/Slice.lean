@@ -34,6 +34,8 @@ private theorem unary (ρ : Fin 8 → M) (x t z : M) (p : Form 9) :
   funext i
   refine Fin.cases ?_ (fun _ => ?_) i <;> rfl
 
+variable [IsPA M]
+
 private theorem moveCut (ρ : Fin 8 → M) (z y : M)
     (h : sat (ext y (ext z ρ)) cut) : sat (ext (rootLabel M) (ext z ρ)) cut := by
   rw [cut, sat_ex] at h ⊢
@@ -43,8 +45,6 @@ private theorem moveCut (ρ : Fin 8 → M) (z y : M)
   rw [sat_and, I.sat_skip, sat_sub, sat_sub]
   refine ⟨hp.1,?_⟩
   exact G.UnitPA.Coded.number_below _ _ _ (num 0) rfl
-
-variable [IsPA M]
 
 private theorem moveOutside (ρ : Fin 8 → M) (z y : M)
     (off : ¬ sat (ext z ρ) q.record) (h : sat (ext y (ext z ρ)) outside) :
