@@ -23,27 +23,58 @@ private theorem forget (ρ : Fin 6 → M) (c e b p s k v : M) :
   funext i
   simp only [param,ext_succ]
 
-private theorem equations (ρ : Fin 6 → M) (c e b p s k v : M) :
-    sat (ext v (ext k (ext s (ext p (ext b (ext e (ext c ρ)))))))
-      (Signs.binder world (slot 8) (slot 9) (slot 10) (slot 11) (slot 12) 13) ↔
-      Binders (domain ρ) b p s k v := by
-  rw [binderAt,forget]
+private def clauses : Form 13 :=
+  .and (Signs.atomic world (slot 10) (slot 11) (slot 12) 13)
+    (.and (Signs.propositional (slot 9) (slot 10) (slot 11) (slot 12) 13)
+      (Signs.binder world (slot 8) (slot 9) (slot 10) (slot 11) (slot 12) 13))
+
+private def visit : Form 13 :=
+  .imp (Signs.hit (slot 9) (slot 11) (slot 12) 13) clauses
+
+private def masks : Form 11 :=
+  .and (Signs.hit (slot 9) (slot 6) (slot 7) 11)
+    (.and (Signs.hit (slot 10) (slot 6) (slot 7) 11) (.all (.all visit)))
+
+private theorem visitAt (empty : EmptySim M) (σ : Fin 13 → M) :
+    sat σ visit ↔ (mark (σ 3) (σ 1) (σ 0) →
+      Atoms (σ 2) (σ 1) (σ 0) ∧ Connectives (σ 3) (σ 2) (σ 1) (σ 0) ∧
+      Binders (domain (fun i => σ (param 7 i))) (σ 4) (σ 3) (σ 2) (σ 1) (σ 0)) := by
+  simp only [visit,sat,Signs.hit,signAt,clauses,sat_and,atomAt empty,connectAt,binderAt]
+  <;> rfl
+
+private theorem masksAt (empty : EmptySim M) (ρ : Fin 6 → M) (c e b p s : M) :
+    sat (ext s (ext p (ext b (ext e (ext c ρ))))) masks ↔
+      mark p c e ∧ mark s c e ∧ Diagram (domain ρ) b p s := by
+  simp only [masks,sat_and,Signs.hit,signAt]
+  refine and_congr Iff.rfl (and_congr Iff.rfl ?_)
+  rw [sat]
+  refine forall_congr' fun k => ?_
+  rw [sat]
+  refine forall_congr' fun v => ?_
+  rw [visitAt empty,forget]
   <;> rfl
 
 private theorem positiveAt (empty : EmptySim M) (ρ : Fin 6 → M) (c e : M) :
     sat (ext e (ext c ρ)) (Signs.positive world (slot 6) (slot 7) 8) ↔
       Positive (domain ρ) c e := by
-  simp only [Signs.positive,LaverReflection.each,LaverReflection.someF,
-    LaverReflection.both,LaverReflection.arr,Signs.hit,sat_and,sat_ex,sat,signAt,
-    Nat.reduceAdd,atomAt empty,connectAt,equations,Positive,Diagram]
-  <;> rfl
+  have shape : Signs.positive world (slot 6) (slot 7) 8 =
+      Form.all (.ex (.ex masks)) := rfl
+  rw [shape,sat]
+  refine forall_congr' fun b => ?_
+  rw [sat_ex]
+  refine exists_congr fun p => ?_
+  rw [sat_ex]
+  exact exists_congr (masksAt empty ρ c e b p)
 
 /-- The six parameters are unchanged across all suffixes and all assignments. -/
 theorem truthOfEmptySim (empty : EmptySim M) (ρ : Fin 6 → M) (c : M) :
     sat (ext c ρ) Signs.truth ↔ ValidAt (domain ρ) c := by
-  change sat (ext c ρ) (Signs.holds world (slot 6) 7) ↔ _
-  simp only [Signs.holds,LaverReflection.each,LaverReflection.arr,sat,
-    Nat.reduceAdd,assignedAt,positiveAt empty,ValidAt]
+  have shape : Signs.truth = Form.all (.imp (Signs.assignment world (slot 7) 8)
+      (Signs.positive world (slot 6) (slot 7) 8)) := rfl
+  rw [shape,sat]
+  refine forall_congr' fun e => ?_
+  rw [sat]
+  exact imp_congr (assignedAt ρ c e) (positiveAt empty ρ c e)
 
 #print axioms truthOfEmptySim
 end LTF.LA34
