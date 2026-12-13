@@ -27,14 +27,14 @@ def tailZ (m : T) : Z := ex₃ fun w l r =>
 namespace Builder
 variable (kit : Builder.{u})
 
-private def conj {p q : Z} (a : kit.out p) (b : kit.out q) :
+def conj {p q : Z} (a : kit.out p) (b : kit.out q) :
     kit.out (joinZ LaverReflection.andS p q) := kit.neg (kit.arr a (kit.neg b))
 private def disj {p q : Z} (a : kit.out p) (b : kit.out q) :
     kit.out (joinZ LaverReflection.orS p q) := kit.arr (kit.neg a) b
 private def equiv {p q : Z} (a : kit.out p) (b : kit.out q) :
     kit.out (joinZ LaverReflection.iffS p q) := kit.conj (kit.arr a b) (kit.arr b a)
 
-private def exist {p : T → Z} (a : ∀ x, kit.name x → kit.out (p x)) : kit.out (exZ p) :=
+def exist {p : T → Z} (a : ∀ x, kit.name x → kit.out (p x)) : kit.out (exZ p) :=
   kit.neg (kit.univ (p := fun x => notZ (p x)) fun x h => kit.neg (a x h))
 
 private def u2 {p : T → T → Z} (a : ∀ x, kit.name x → ∀ y, kit.name y → kit.out (p x y)) :
@@ -50,12 +50,12 @@ private def e2 {p : T → T → Z} (a : ∀ x, kit.name x → ∀ y, kit.name y 
     kit.out (ex₂ p) :=
   kit.exist fun x h => kit.exist (a x h)
 
-private def e3 {p : T → T → T → Z}
+def e3 {p : T → T → T → Z}
     (a : ∀ x, kit.name x → ∀ y, kit.name y → ∀ z, kit.name z → kit.out (p x y z)) :
     kit.out (ex₃ p) :=
   kit.exist fun x h => kit.e2 (a x h)
 
-private def onS {a : T} {p : T → Z} (A : kit.name a) (h : ∀ x, kit.name x → kit.out (p x)) :
+def onS {a : T} {p : T → Z} (A : kit.name a) (h : ∀ x, kit.name x → kit.out (p x)) :
     kit.out (onSet a p) :=
   kit.univ fun x X => kit.arr (kit.mem X A) (h x X)
 
@@ -69,7 +69,7 @@ private def subS {a b : T} (A : kit.name a) (B : kit.name b) : kit.out (subSet a
 private def empty {a : T} (A : kit.name a) : kit.out (emptyZ a) :=
   kit.univ fun _ X => kit.neg (kit.mem X A)
 
-private def succ {a b : T} (A : kit.name a) (B : kit.name b) : kit.out (succZ a b) :=
+def succ {a b : T} (A : kit.name a) (B : kit.name b) : kit.out (succZ a b) :=
   kit.univ fun _ X => kit.equiv (kit.mem X B) (kit.disj (kit.mem X A) (kit.eqn X A))
 
 private def pr {p x y : T} (P : kit.name p) (X : kit.name x) (Y : kit.name y) :
@@ -80,7 +80,7 @@ private def op {p x y : T} (P : kit.name p) (X : kit.name x) (Y : kit.name y) :
     kit.out (ordered p x y) :=
   kit.e2 fun _ U _ V => kit.conj (kit.pr U X X) (kit.conj (kit.pr V X Y) (kit.pr P U V))
 
-private def entry {f x y : T} (F : kit.name f) (X : kit.name x) (Y : kit.name y) :
+def entry {f x y : T} (F : kit.name f) (X : kit.name x) (Y : kit.name y) :
     kit.out (atZ f x y) :=
   kit.inS F fun _ P => kit.op P X Y
 
