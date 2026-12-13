@@ -25,10 +25,13 @@ private def earlier := all 2 (imp (mem 2 1) (neg (Orbit.atUnit 2)))
 
 private def positiveStep : Rule (natural 16) (imp (succAt 16 5) (pos 5)) := by
   let Γ := [succAt 16 5,natural 16]
-  have h : Seq Γ (imp (natural 16) (interval 16)) :=
-    (Seq.mp.liftTree OrbitCover.bounds).inst 16 (by decide)
+  -- The rise clause binds 16. Project the bottom clause before instantiation.
+  have b : Seq [inductiveAtZero] (OrbitCover.bottom 0) :=
+    ((Seq.mp.liftTree OrbitCover.bounds).spec.mp Seq.top).first
+  have h : Seq Γ (imp (natural 16) (OrbitCover.bottom 16)) :=
+    (Seq.mp.liftTree (Tree.generalize 0 b.intro.proof)).inst 16 (by decide)
   have k : Seq Γ (imp (vacuous 0) (le 0 16)) :=
-    (h.mp Seq.top.weak).first.inst 0 (by decide)
+    (h.mp Seq.top.weak).inst 0 (by decide)
   have w : Seq Γ (iff (mem 0 5) (le 0 16)) :=
     (Seq.top : Seq Γ (succAt 16 5)).inst 0 (by decide)
   have d : Seq Γ (pos 5) := by
