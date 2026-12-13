@@ -1,0 +1,56 @@
+name: Independent statement
+
+on:
+  push:
+    paths:
+      - 'src/Challenge/LaverReflectionChallenge.lean'
+      - 'src/Challenge/comparator.json'
+      - 'src/Challenge/test_comparator.py'
+      - '.github/workflows/statement.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/Challenge/**'
+      - 'LT/PA.lean'
+      - 'LT/Syntax.lean'
+      - 'LT/Substitution.lean'
+      - 'LT/LTForm.lean'
+      - '.github/workflows/statement.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: statement-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comparator:
+    name: Reject weaker statements and check a matching control
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Check the independent statement on the repository toolchain
+        run: lake build LaverReflectionChallenge
+      - name: Prepare the sandboxed comparator
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y bubblewrap
+          fi
+          elan toolchain install leanprover/lean4:v4.35.0-rc3
+      - name: Test the comparator with three disposable candidates
+        run: python3 src/Challenge/test_comparator.py --control
