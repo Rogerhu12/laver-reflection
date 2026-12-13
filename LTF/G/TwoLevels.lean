@@ -68,6 +68,9 @@ structure Source (r : α → α → Prop) (cut : Nat → α → Prop)
 variable {r : α → α → Prop} {cut : Nat → α → Prop}
   {ψ : σ → α → Prop} {h : α → α} {j : σ → σ}
 
+theorem put_same (v : Fin n → α) (k : Fin n) (a : α) : put v k a k = a := by
+  simp [put]
+
 theorem rel_ok (i d : Nat) (p : σ) (v : Fin n → α) (f : Frm n) :
     holds r cut ψ i p v (rel d f) ↔ eval r (cut (i + d)) v f := by
   induction f generalizing v with
@@ -75,7 +78,7 @@ theorem rel_ok (i d : Nat) (p : σ) (v : Fin n → α) (f : Frm n) :
   | mem k l => simp [rel, holds, eval]
   | neg f ih => simp [rel, holds, eval, ih]
   | imp f g ih ig => simp [rel, holds, eval, ih, ig]
-  | all k f ih => simp [rel, holds, eval, ih]
+  | all k f ih => simp [rel, holds, eval, ih, put_same]
 
 theorem shift (S : Source r cut ψ h j) (p : σ) (i : Nat)
     (v : Fin n → α) (f : Frm n) :
