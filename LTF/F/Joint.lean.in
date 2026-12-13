@@ -1,4 +1,4 @@
-import LTF.F.Prefix
+import LTF.F.Selection
 import LTF.I.Endpoint
 import LTF.A.Order
 
@@ -19,18 +19,33 @@ theorem bound : I.datum.bound = Triple.Component.bound entry := rfl
 theorem supply : PA (.imp D.Internal.Supply.dataSentence I.datum.supply) :=
   D.Internal.Supply.packTriple
 
-def schedule (item : Form 5) (test : Form 7) (values : Form 6)
-    (chain : Trace.Chain 7) : I.Schedule :=
-  ⟨item, Prefix.tests test, Prefix.enough, values, chain⟩
+def parameter : Form 8 := I.Trial.read (.var 6) (.var 1) (.var 0)
 
-variable (item : Form 5) (test : Form 7) (values : Form 6) (chain : Trace.Chain 7)
+def schedule (item : Form 5) (test : Form 8) (cell : Form 9) : I.Schedule :=
+  ⟨Selection.item item, Valuation.allNames test, Prefix.enough, Valuation.numeric test,
+    Valuation.chain parameter cell⟩
 
-theorem length : (schedule item test values chain).Length := Prefix.length
+variable (item : Form 5) (test : Form 8) (cell : Form 9)
 
-theorem start : (schedule item test values chain).Start :=
-  Prefix.start I.datum item test values I.pieces
+theorem length : (schedule item test cell).Length := Prefix.length
+
+theorem order : OrderRules where
+  wk := fun {_} {_} {_} h => A.Outer.wk h
+  ltZ := fun {_} {_} t => A.Outer.ltZ t
+  ltSplit := fun {_} {_} {_} {_} {_} h a b => A.Outer.ltSplit h a b
+
+theorem items : (schedule item test cell).Items := Selection.items order item
+
+theorem start : (schedule item test cell).Start :=
+  Valuation.start I.datum (Selection.item item) test I.pieces
     (fun {_} {_} t => A.Outer.ltZ t)
     (Proof.here I.datum.fails [I.datum.accepted])
+
+theorem readList : (schedule item test cell).ReadList :=
+  Valuation.readList I.datum (Selection.item item) test I.pieces
+
+theorem down : (schedule item test cell).Down :=
+  Valuation.down parameter cell (fun {_} {_} {_} {_} h => A.Outer.ltStep h)
 
 theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
     (names : Proof (Triple.Component.fixed s.atList)
@@ -41,8 +56,31 @@ theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
     (Triple.Component.blockHeader I.pieces code m)
     (Triple.Component.allSmall entry eligible names initial)
 
+/-- The remaining schedule-dependent inputs at the concrete endpoint. -/
+theorem lower (d : I.Coordinates)
+    (extend : (schedule item test cell).Extend)
+    (zero : (schedule item test cell).Zero)
+    (move : (schedule item test cell).Move)
+    (tail : (schedule item test cell).Tail)
+    (matrix : (schedule item test cell).Matrix)
+    (eligible : Form 12)
+    (names : Proof (Triple.Component.fixed (schedule item test cell).atList)
+      (.all (.imp Triple.Component.requested (.ex (.and entry eligible)))))
+    (initial : Proof (Triple.Component.fixed (schedule item test cell).atList)
+      (.all (.all (.imp eligible Triple.Component.range)))) :
+    PA (.imp ltSentence I.reflection) :=
+  (schedule item test cell).lower d (length item test cell) (items item test cell)
+    (start item test cell) extend (readList item test cell)
+    (small _ eligible matrix names initial) zero (down item test cell) move tail matrix
+
+#check lower
+#print axioms lower
+#check items
+#print axioms items
 #check length
 #check start
+#check readList
+#check down
 #check small
 #print axioms slots
 #print axioms level
@@ -50,5 +88,7 @@ theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
 #print axioms bound
 #print axioms length
 #print axioms start
+#print axioms readList
+#print axioms down
 #print axioms small
 end LTF.F.Joint

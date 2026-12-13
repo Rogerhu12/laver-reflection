@@ -32,11 +32,15 @@ the zero-input supply, with b,a,d universally quantified.
 The interface at I revision `9ad56cb` uses `I.triple`, `I.pieces`,
 `I.Trial.hasLevel` and `I.witnessBound`. The component proof binds
 s,rest,t,m outside j and v. Its final slots are v,j,m,t,rest,s,z,r,i,d,a,b.
-`Prefix.tests` puts a single name assignment outside the group index.
+`Valuation.allNames` puts one joint assignment (numeric list z, other
+names u) outside the group index. `Valuation.swap` recovers that list
+without changing the other names. `Selection.items` minimizes the
+candidate predicate if a candidate exists. A failed search still needs
+the negative branch of the extension proof.
 Group zero is for the matrix. The next b+a positions are available
 to witness and parameter groups. The choice of b+a+1 does not bound
-the selection stages. `Prefix.length` and `Prefix.start` use no LT.
-`Joint.lean.in` tests Length, Start and Small against I's actual
+the selection stages. `Prefix.length` and `Valuation.start` use no LT.
+`Joint.lean.in` tests the schedule against I’s actual
 `datum`, B's `scanForm` and D's `trial5` and `packTriple` at
 `4e31da4`. The joint test requires the absent packages A, B, D and I.
 The Small adapter needs the matrix, local digit reads and eligibility.
@@ -50,7 +54,7 @@ lemmas do not instantiate those sequents.
 
 The joint review reports compilation and replay of all 12 modules at
 `aa2914c`, then compilation of all 15 at `24bdb5c`. The new Extension,
-Components and Prefix proofs, updated Check, joint test and current dependency
+Components, Prefix, Valuation and Selection proofs, updated Check, joint test and current dependency
 prints await verification.
 
 ```sh

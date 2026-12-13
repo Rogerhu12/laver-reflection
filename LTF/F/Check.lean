@@ -2,7 +2,7 @@ import LTF.F.Saturation
 import LTF.F.Strong
 import LTF.F.Omega
 import LTF.F.Endpoint
-import LTF.F.Prefix
+import LTF.F.Selection
 import LTF.F.Extension
 
 namespace LTF.F.Check
