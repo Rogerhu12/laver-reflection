@@ -1,10 +1,5 @@
-import LTF.E.Tests
-import LTF.E.Signs
-import LTF.E.ReaderLaws
-import LTF.E.Reverse
-import LTF.E.Compression
-import LTF.E.Rows
-import LTF.E.Geometry
+import LTF.E.Total
+import LTF.E.Decode
 
 namespace LTF.E
 #check Test.wide
@@ -33,4 +28,39 @@ namespace LTF.E
 #print axioms Signs.Walk.eight
 #print axioms Signs.Links.dual
 #print axioms Signs.Links.cross
+#check fixed_record
+#check restrictionGraph
+#check trialGraph
+#check trialRestriction
+#check History.qualification
+#check Transfer.graphOfTrials
+#check Transfer.outputs
+#print axioms SlotOrder.liftInput
+#print axioms Window.fromRead
+#print axioms Window.fromRefusal
+#print axioms Horizon.fresh
+#print axioms Horizon.query
+#print axioms Qualified.direct
+#print axioms Qualified.inverse
+#print axioms sync_full
+#print axioms fixed_record
+#print axioms restrictionGraph
+#print axioms trialGraph
+#print axioms trialRestriction
+#print axioms History.qualification
+#print axioms Transfer.Presentation.decode
+#print axioms Transfer.graphOfTrials
+#print axioms Transfer.comprehension
+#print axioms Transfer.outputs
+
+example (k : Nat) : lastIndex k 8 = k + 158 := by
+  unfold lastIndex distance
+  omega
+
+example : qualifiedIndex 2 8 = 162 := by decide
+
+example (k : Nat) : answerIndex k 8 = k + 147 := by
+  unfold answerIndex distance
+  omega
+
 end LTF.E
