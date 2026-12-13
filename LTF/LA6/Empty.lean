@@ -138,33 +138,54 @@ theorem edge_zero (ρ : Fin 8 → M) (y z : M)
   obtain ⟨ne,ok⟩ := nonnumeric ρ y z hz (o a)
   exact ⟨ne,fun hr => (hz hr).elim,fun _ _ => ok⟩
 
-/-- Change just the candidate member. The orbit and the bound on the
-row label are insensitive to this slot. -/
-private theorem lowerRoot (ρ : Fin 8 → M) (x y : M) (i : Nat) (hi : i = 9 ∨ i = 8)
-    (h : sat (ext x (ext y ρ)) (Signs.below (slot 4) (slot 6) (slot i) 10)) :
-    sat (ext botName (ext y ρ)) (Signs.below (slot 4) (slot 6) (slot i) 10) := by
-  simp only [Signs.below,someF,both,sat_ex,sat_and,Signs.get,sat_read] at h ⊢
-  obtain ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,path,cell⟩ := h
-  let env := fun b : M => ext v (ext u (ext l (ext p (ext t (ext s (ext b (ext y ρ)))))))
-  have move (f : Form 16)
-      (hf : f = f.sub (fun j => if j.val = 6 then .num 0 else .var j)) :
-      sat (env x) f → sat (env botName) f := by
-    rw [hf,sat_sub,sat_sub]
-    have e : (fun j : Fin 16 => val (env x) (if j.val = 6 then .num 0 else .var j)) =
-        (fun j : Fin 16 => val (env botName) (if j.val = 6 then .num 0 else .var j)) := by
-      funext j
-      match j with
-      | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ | ⟨3,_⟩ | ⟨4,_⟩ | ⟨5,_⟩ | ⟨6,_⟩ | ⟨i+7,_⟩ => rfl
-    rw [e]
-    exact id
-  refine ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,?_,?_⟩
-  · exact move (orbit (.var 5) (.var 4) (.var 3) (.var 9) (.var 1) (.var 0)) (by rw [Erase.path] <;> rfl) path
-  · rcases hi with rfl|rfl
-    · exact number_below (env botName) (.var 6) (.var 0) (num 0) rfl
-    · exact move (cellBelow (.var 7) (.var 0)) (by rw [Erase.cell] <;> rfl) cell
+open LTF.F.Joint.Decode (coordinate emptyEq)
+
+private def trajectory (s t p j x y : M) : Prop :=
+  sat (ext s (ext t (ext p (ext j (ext x (ext y Fin.elim0))))))
+    (orbit (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5))
+
+omit [IsPA M] in
+private theorem pathAt (ρ : Fin n → M) (s t p j x y : Term n) :
+    sat ρ (orbit s t p j x y) ↔
+      trajectory (val ρ s) (val ρ t) (val ρ p) (val ρ j) (val ρ x) (val ρ y) := by
+  let σ : Laver.Arith.Sub 6 n :=
+    Fin.cases s (Fin.cases t (Fin.cases p (Fin.cases j (Fin.cases x (Fin.cases y Fin.elim0)))))
+  have h := sat_sub ρ σ (orbit (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5))
+  rw [Erase.path] at h
+  have eq : (fun i => val ρ (σ i)) = ext (val ρ s) (ext (val ρ t) (ext (val ρ p)
+      (ext (val ρ j) (ext (val ρ x) (ext (val ρ y) Fin.elim0))))) := by
+    repeat' first | apply coordinate | rfl | exact emptyEq
+  rw [eq] at h
+  exact h
+
+private def under (x y : M) :=
+  sat (ext x (ext y Fin.elim0)) (cellBelow (.var 0) (.var 1))
+
+omit [IsPA M] in
+private theorem cellAt (ρ : Fin n → M) (x y : Term n) :
+    sat ρ (cellBelow x y) ↔ under (val ρ x) (val ρ y) := by
+  let σ : Laver.Arith.Sub 2 n := Fin.cases x (Fin.cases y Fin.elim0)
+  have h := sat_sub ρ σ (cellBelow (.var 0) (.var 1))
+  rw [Erase.cell] at h
+  have eq : (fun i => val ρ (σ i)) = ext (val ρ x) (ext (val ρ y) Fin.elim0) := by
+    repeat' first | apply coordinate | rfl | exact emptyEq
+  rw [eq] at h
+  exact h
 
 private def left : Form 10 := Signs.below (slot 4) (slot 6) (slot 9) 10
 private def right : Form 10 := Signs.below (slot 4) (slot 6) (slot 8) 10
+
+private theorem leftRoot (ρ : Fin 8 → M) (x y : M)
+    (h : sat (ext x (ext y ρ)) left) : sat (ext botName (ext y ρ)) left := by
+  simp only [left,Signs.below,someF,both,sat_ex,sat_and,Signs.get,sat_read,pathAt,cellAt] at h ⊢
+  obtain ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,path,_⟩ := h
+  refine ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,path,?_⟩
+  exact number_below (ext botName (ext v Fin.elim0)) (.var 0) (.var 1) (num 0) rfl
+
+private theorem rightRoot (ρ : Fin 8 → M) (x y : M)
+    (h : sat (ext x (ext y ρ)) right) : sat (ext botName (ext y ρ)) right := by
+  simp only [right,Signs.below,someF,both,sat_ex,sat_and,Signs.get,sat_read,pathAt,cellAt] at h ⊢
+  exact h
 
 private def lastEdge : Form 10 :=
   Signs.binary Signs.ambient edge (slot 9) (slot 8) 10
@@ -193,7 +214,7 @@ private theorem interior_zero (ρ : Fin 8 → M) (y z : M)
   change _ ∧ sat _ (.and left (.and right lastEdge))
   simp only [sat_and,read_edge] at h ⊢
   obtain ⟨ne,ok⟩ := edge_zero ρ y z h.2.2
-  exact ⟨ne,lowerRoot ρ y z 9 (.inl rfl) h.1,lowerRoot ρ y z 8 (.inr rfl) h.2.1,ok⟩
+  exact ⟨ne,leftRoot ρ y z h.1,rightRoot ρ y z h.2.1,ok⟩
 
 private def env (k : Nat) (σ : Fin (8+k) → M) (i : Fin 8) := σ (param k i)
 omit [Ops M] [IsPA M] in

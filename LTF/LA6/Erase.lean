@@ -47,7 +47,7 @@ def del : Laver.Arith.Sub 13 13 := Fin.cases (.var 0)
 theorem fixed : visit = visit.sub del := by
   simp only [visit, hide, tests, List.foldr, parameters, Form.ex, Form.and,
     Form.sub, code, D.Internal.consT, read, readSub, test, radix, Laver.Arith.next,
-    Term.sub, upTerm] <;> rfl
+    Term.sub] <;> rfl
 
 theorem path (s t p j x y : Term n) (σ : Laver.Arith.Sub n m) :
     (orbit s t p j x y).sub σ =
