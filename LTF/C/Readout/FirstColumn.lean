@@ -154,7 +154,7 @@ def readNext : Tree (imp (succAt 70 72) (imp (label 72 83) (edge Q 70 83))) := b
   exact u.intro.intro.proof
 
 private def facts := conj fixed (conj column (conj (interval 1)
-  (conj (edge Q 1 I) (conj Coordinates.atUnit (imp (label 71 82) (eq 82 g))))))
+  (conj (edge Q 1 I) (conj Coordinates.atUnit (all 82 (imp (label 71 82) (eq 82 g)))))))
 private def inside := [succAt 70 72,mem 70 1,facts]
 private def internalCtx := triple 70 71 72 81 82 83::inside
 
@@ -163,7 +163,7 @@ private def insideProduct : Seq internalCtx (mul 81 82 83) := by
   have a : Seq internalCtx (triple 70 71 72 81 82 83) := Seq.top
   have t := (Seq.mp.liftTree readNext).mp (Seq.top.weak : Seq internalCtx (succAt 70 72))
   have m := (h.second.first.spec.spec.spec.mp a.first).mp (t.mp a.second.second)
-  have e := h.second.second.second.second.second.mp a.second.first
+  have e := h.second.second.second.second.second.spec.mp a.second.first
   let Γ := neg (mul 81 82 83)::internalCtx
   have n : Seq Γ (neg (mul 81 g 83)) :=
     eqMove e.weak (Seq.top : Seq Γ (neg (mul 81 82 83))) (by decide)
@@ -195,7 +195,7 @@ private def wrapProduct : Seq wrapCtx (mul 81 82 83) := by
   have b : Seq wrapCtx (imp (label 72 83) (iff (vacuous 72) (eq 83 I))) :=
     (p.second.first.inst 72 (by decide)).inst 83 (by decide)
   have d := (b.mp a.second.second).first.mp (Seq.top.weak : Seq wrapCtx (vacuous 72))
-  have e := p.second.second.mp a.second.first
+  have e := p.second.second.spec.mp a.second.first
   have z : Seq wrapCtx (imp (label 1 81) (imp (edge Q 1 I) (mul 81 g I))) :=
     ((h.second.first.inst 1 (by decide)).spec).inst I (by decide)
   let Γ := neg (mul 81 82 83)::wrapCtx
@@ -229,9 +229,10 @@ private def fix : Tree (imp Reduction.data (imp Reduction.positive (imp (one 71)
   have f : Seq Γ (imp (Statement.inductiveAtZero.change 0 1) (interval 1)) :=
     (Seq.mp.liftTree OrbitCover.bounds).inst 1 (by decide)
   have b := (Seq.mp.liftTree Coordinates.isZero).mp p
+  have same := Seq.gen 82 (Seq.intro ((t.weak.mp Seq.top).mp y.second.weak)) (fresh (by decide))
   have w : Seq Γ facts := Seq.pair y (Seq.pair ((Seq.mp.liftTree read).mp d)
     (Seq.pair (f.mp p.first) (Seq.pair p.second.first
-      (Seq.pair b (Seq.intro ((t.weak.mp Seq.top).mp y.second.weak))))))
+      (Seq.pair b same))))
   exact w.intro.intro.intro.proof
 
 def derive : Tree (imp Reduction.data (imp Reduction.positive laws)) := by

@@ -83,7 +83,7 @@ private def bounded : Tree (imp Reduction.data (ex 14
     exact n.inst 1 (by decide)
   exact d.intro.proof
 
-private def trans : Tree (Induction.result (transitive 0)) := by
+def trans : Tree (Induction.result (transitive 0)) := by
   have b : Seq [] (Induction.base (transitive 0)) := by
     change Seq [] (all 4 (imp (vacuous 4) (transitive 4)))
     apply Seq.gen 4 _ (fresh (by decide))

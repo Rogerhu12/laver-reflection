@@ -335,7 +335,7 @@ private def inputNat : Tree (imp (natAt 20) (imp (eq 20 22) (natAt 22))) := by
   let Γ := [eq 20 22,natAt 20]
   have x : Seq Γ (natAt 20) := Seq.top.weak
   have e : Seq Γ (eq 20 22) := Seq.top
-  have a : Seq Γ (natAt 22) := eqMove e x (by decide)
+  have a : Seq Γ (natAt 22) := ((Seq.ax (.eqChange 20 22 (natAt 20) (by decide))).mp e).mp x
   exact a.intro.intro.proof
 
 private theorem initZero : Names (vacuous 25) :=
@@ -393,7 +393,7 @@ private def typedCell : Seq readEnd (natAt 22) := by
     (((((Seq.mp.liftTree t).inst 24 (by decide)).inst 25 (by decide)).inst 26
       (by decide)).inst 21 (by decide)).inst 22 (by decide)
   have e := ((k.mp d.second.second).mp w.second).second
-  exact eqMove e d.second.first (by decide)
+  exact ((Seq.ax (.eqChange 26 22 (natAt 26) (by decide))).mp e).mp d.second.first
 
 private def endpoint : Tree (imp actualPairs (imp (en 24 21 22) (natAt 22))) := by
   have e : Seq endArgs (ex 24 last) :=
