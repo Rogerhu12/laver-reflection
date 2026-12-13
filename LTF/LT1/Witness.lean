@@ -71,4 +71,21 @@ theorem noRight : Proof [] (.neg (Top.rightLimit a)) :=
 theorem noBeyond : Proof [] (.neg (Top.beyond a)) :=
   LT3.partNo (j := 6) (aboveOmega 1) rfl
 
+/-- Any *one* of the six refuted projections forces the represented
+context to be inconsistent, even if a different witness cut is chosen.
+The existential proof is essential here. -/
+theorem necessary {Γ : Context 8} {c p : Form 14}
+    (choose : Proof Γ (hide 8 6 c)) (bad : Proof [] (.neg p))
+    (projection : Proof (c :: Top.raised Γ 6) p) :
+    Proof Γ (.neg (.eq (.num 0) (.num 0))) := by
+  have h := Top.mapHidden 6 choose projection
+  apply I.consequence
+  intro M _ _ ρ ctx _
+  have existsP := soundCtx h ρ ctx
+  simp only [hide,sat_ex] at existsP
+  obtain ⟨k,l,t,v,w,e,hp⟩ := existsP
+  have no := soundCtx bad (ext e (ext w (ext v (ext t (ext l (ext k ρ))))))
+    (by simp [SatCtx])
+  exact no hp
+
 end LTF.LT1

@@ -47,7 +47,7 @@ private theorem extendTrace (hs : lt (num 0) s) (hz : lt z (pow s (S i)))
     rw [mul_zero,add_zero,add_comm]
   refine ⟨w,?_,keepDigit hs g.1 (zero_lt_succ _) v,last,?_⟩
   · unfold w
-    rw [pow_succ]
+    rw [pow_succ s (S i)]
     apply lt_of_lt_of_le (add_lt_add_left hz _)
     rw [← mul_succ]
     exact mul_le_mul_left (succ_le_of_lt hv) _
@@ -76,6 +76,7 @@ private theorem traceUnique (L : ActionLaws s t) (hp : lt p (pow (num 2) s))
   obtain ⟨a,ga,ha⟩ := allAt (le_refl _)
   exact (g.2.1.unique ga).trans (ha.unique h.2.1)
 
+set_option maxHeartbeats 800000 in
 private theorem buildTrace (L : ActionLaws s t) (hp : lt p (pow (num 2) s))
     {H X n : M} (first : ∃ u, HeadM s H X (num 0) u ∧ lt x u)
     (move : ∀ k, lt k n → ∀ u, HeadM s H X k u →
@@ -115,7 +116,6 @@ private theorem buildTrace (L : ActionLaws s t) (hp : lt p (pow (num 2) s))
       exact ⟨_,w,v,hv,less,rise,hw,trace⟩
   obtain ⟨y,z,_,_,_,h,_,g⟩ := allAt fit
   exact ⟨y,z,g,h⟩
-
 
 private theorem headMove {n : Nat} (σ : Fin n → M) (f : Fields n)
     (h : sat σ f.checked) (k : M) (hk : lt k (S (val σ f.count)))
@@ -160,18 +160,21 @@ private theorem initial {n : Nat} (σ : Fin n → M) (f : Fields n) (h : sat σ 
   exact ⟨lt_of_le_of_lt (zero_le _) l.1,val σ f.w.t,⟨val σ f.w.T,start,hd⟩,
     lt_trans l.2.1 (lt_trans span l.2.2.2.1)⟩
 
+omit [IsPA M] in
 private theorem testCons {n : Nat} (ρ : Fin n → M) (p : Form n) (ps : List (Form n)) :
     sat ρ (tests (p :: ps)) ↔ sat ρ p ∧ sat ρ (tests ps) :=
   sat_and ρ p (tests ps)
 
+omit [IsPA M] in
+private theorem testNil {n : Nat} (ρ : Fin n → M) : sat ρ (tests []) ↔ True :=
+  ⟨fun _ => trivial, fun _ => rfl⟩
+
+omit [IsPA M] in
 private theorem atOrbit {n : Nat} (ρ : Fin n → M) (s t p j x y : Term n) :
     sat ρ (G.UnitPA.Coded.orbit s t p j x y) ↔
       ∃ z, TraceAt (val ρ s) (val ρ t) (val ρ p) z (val ρ j) (val ρ x) (val ρ y) := by
-  simp only [G.UnitPA.Coded.orbit,sat_ex,testCons,sat_read,sat_below,sat_adjacent,
-    sat_action,val_lift,val]
-  apply exists_congr
-  intro z
-  exact and_congr Iff.rfl (and_congr Iff.rfl ⟨And.left,fun h => ⟨h,rfl⟩⟩)
+  simp only [G.UnitPA.Coded.orbit,sat_ex,testCons,testNil,and_true,sat_read,sat_below,
+    sat_adjacent,sat_action,val_lift,val,TraceAt] <;> rfl
 
 private theorem pathAt (ρ : Fin 8 → M) (σ : Fin 33 → M)
     (h : ρ 3 = E.Coded.PAQuery.pack (input σ)) (y : M) :
@@ -188,10 +191,10 @@ private theorem pathAt (ρ : Fin 8 → M) (σ : Fin 33 → M)
     gets_first (val σ slots.w.left.p)
       (pair (σ 16) (pair (σ 15) (pair (σ 14) (pair (σ 13) (pair (σ 12) (pair (σ 11) (num 0)))))))
   change sat (ext y ρ) G.UnitPA.Coded.path ↔ _
-  simp only [G.UnitPA.Coded.path,hide,sat_ex,testCons,G.UnitPA.Coded.sat_read,
+  simp only [G.UnitPA.Coded.path,hide,sat_ex,testCons,testNil,and_true,G.UnitPA.Coded.sat_read,
     atOrbit,G.UnitPA.Coded.index,val]
   constructor
-  · rintro ⟨s,t,p,c,x,hs,ht,hp,hc,hx,hz,_⟩
+  · rintro ⟨s,t,p,c,x,hs,ht,hp,hc,hx,hz⟩
     have ec : c = fields 6 := gets_unique hc (get 6)
     subst c
     have es : s = fields 0 := gets_unique hs (get 0)
@@ -201,7 +204,8 @@ private theorem pathAt (ρ : Fin 8 → M) (σ : Fin 33 → M)
     subst s t p x
     exact hz
   · intro hz
-    exact ⟨_,_,_,_,_,get 0,get 2,get 4,get 6,fst,hz,rfl⟩
+    exact ⟨fields 0,fields 2,fields 4,fields 6,val σ slots.w.left.p,
+      get 0,get 2,get 4,get 6,fst,hz⟩
 
 /-- The old marker exists and is positive even for a nonstandard path length. -/
 theorem pathPositive (ρ : Fin 8 → M) (trial : sat ρ I.Trial.atTriple.lift.lift.lift)
