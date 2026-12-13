@@ -118,25 +118,30 @@ private theorem provAtom (k c d p : M) :
     I.Translate.program (nodeT 5 [.var 0,.var 1,.var 2,.var 3])
 
 private theorem diff {j : Nat} (h : j ≠ 5) : (num j : M) ≠ num 5 :=
-  sound (A.Outer.neNum h) (M := M) Fin.elim0
+  sound (A.Outer.neNum (x := j) (y := 5) h) (M := M) Fin.elim0
+
+private theorem wrongTag {k c d p : M} {j : Nat} (hj : j ≠ 5) (γ : Fin n → M)
+    (xs : List (Term n)) (h : val γ (nodeT j xs) = blockCode (S k) c d p) : False :=
+  diff (M := M) hj (pair_inj h).1
 
 private theorem splitHead {k c d p : M} (r : Clause) (hr : r ∈ I.Translate.program)
     (γ : Fin r.arity → M) (e : val γ r.head = blockCode (S k) c d p)
     (l : atom I.Translate.program (val γ r.lhs)) :
     ∃ u, Prov k c (S d) u ∧ p = wrapper d u := by
-  rcases List.mem_append.mp hr with h|h
+  rw [I.Translate.program,List.mem_append] at hr
+  rcases hr with h|h
   · simp only [I.Translate.terms,List.mem_cons,List.not_mem_nil,or_false] at h
     rcases h with rfl|rfl|rfl|rfl|rfl|rfl <;>
-      exact (diff (M := M) (j := 3) (by decide) (pair_inj e).1).elim
+      exact (wrongTag (j := 3) (by decide) γ _ e).elim
   · simp only [I.Translate.formulas,List.mem_cons,List.not_mem_nil,or_false] at h
     rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-    · exact (diff (M := M) (j := 4) (by decide) (pair_inj e).1).elim
-    · exact (diff (M := M) (j := 4) (by decide) (pair_inj e).1).elim
-    · exact (diff (M := M) (j := 4) (by decide) (pair_inj e).1).elim
-    · exact (diff (M := M) (j := 4) (by decide) (pair_inj e).1).elim
-    · exact (diff (M := M) (j := 4) (by decide) (pair_inj e).1).elim
-    · exact (diff (M := M) (j := 4) (by decide) (pair_inj e).1).elim
-    · exact (diff (M := M) (j := 4) (by decide) (pair_inj e).1).elim
+    · exact (wrongTag (j := 4) (by decide) γ _ e).elim
+    · exact (wrongTag (j := 4) (by decide) γ _ e).elim
+    · exact (wrongTag (j := 4) (by decide) γ _ e).elim
+    · exact (wrongTag (j := 4) (by decide) γ _ e).elim
+    · exact (wrongTag (j := 4) (by decide) γ _ e).elim
+    · exact (wrongTag (j := 4) (by decide) γ _ e).elim
+    · exact (wrongTag (j := 4) (by decide) γ _ e).elim
     · exact (succ_ne_zero k (pair_inj (pair_inj e).2).1.symm).elim
     · change Fin 10 → M at γ
       change blockCode (S (γ 5)) (γ 0) (γ 2) (wrapper (γ 2) (γ 3)) = _ at e
@@ -150,7 +155,7 @@ private theorem splitHead {k c d p : M} (r : Clause) (hr : r ∈ I.Translate.pro
         exact l
       · rw [← h₃.1]
         exact (pair_inj h₃.2).1.symm
-    · exact (diff (M := M) (j := 6) (by decide) (pair_inj e).1).elim
+    · exact (wrongTag (j := 6) (by decide) γ _ e).elim
 
 /-- The output under the binder still satisfies the same internal Horn test. -/
 theorem invert {k c d p : M} (h : Prov (S k) c d p) :
