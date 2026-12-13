@@ -7,6 +7,7 @@ import LTF.H.FromL1
 window, a budget, a read at a chosen time, or a completed Remaining. -/
 namespace LTF.LW.Audit
 open Laver.Arith
+open LTF.A.Model (SatCtx soundCtx)
 open LTF.Endpoint (r q a available Remaining)
 open LTF.I.Direct (Recode independent implementation)
 
