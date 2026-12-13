@@ -6,6 +6,47 @@ import LTF.UG4.Pick
 import LTF.UG4.Transport
 import LTF.U1.Assembly
 
+/-!
+# G33–G42 and the upper tape
+
+The construction uses the prefix through k, including k = 0. The
+value of the full sequence just beyond the prefix is still available
+in the proof of the first diagonal. The action proof applies the
+product law to the generator using exactly G11. Its two directions
+use one ordered pair in one image of a chosen restriction. The rank
+comparison in Comparison and Layers handles independently presented
+rank graphs by internal Foundation.
+
+## Subgoals and incremental line budgets
+
+G41 was split at the common-cut interface. The local sequents are
+* G41a `Common.assemble`, which joins the row, the cut and the image (130)
+* G41b `Slice.derive`, separation and the size bound in the source (200)
+* G41c `RankRow.derive`, the hierarchy through the chosen successor (175)
+* G41d `Pick.derive`, a single level for the unordered pair (175)
+
+G42 was split at the two evaluations in `Transfer.fromTests` and the
+two equivalent shapes in `Transfer.Shape.fromShapes`. Budgets include
+the helpers used in each step.
+* G42a `Transfer.transport` applies elementarity on the actual map (250)
+* G42b `Transfer.assignment` constructs an assignment of length three (250)
+* G42c `Transfer.Shape.diagonal` and `earlier` read the diagonal pair (250)
+* G42d `Transfer.Syntax.project` extracts the internal Tarski rules (160)
+* G42e `repNeg` and `repImp` preserve a representation under connectives (160)
+* G42f `readAtom` and its instances evaluate actual tuple entries (200)
+* G42g `Update.derive` constructs the graph with one slot replaced (260)
+* G42h `slot20`, `slot21`, `slot23` and their patch rules retain the other slots (210)
+* G42i `repAll` uses arbitrary updates in each of the two domains (160)
+* G42j `hitCode`, `absenceCode`, `observeHit`, `observeAbsence` and
+  `UG4.transport` use one common code per test in the two truth graphs (260)
+
+All names in the formulas are syntactic slots. Earlier retains the
+upstream G23 interface from U1, including its documented obstruction.
+The ten proofs below do not use G23. The final consumption check in
+UG4.Audit is conditional on the earlier geometry and the two arithmetic
+packages.
+-/
+
 namespace LTF.UG4
 open LTF.U1 LTF.U1.Geometry
 open LTF.C LTF.C.Hilbert

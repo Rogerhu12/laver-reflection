@@ -13,7 +13,7 @@ set_option maxRecDepth 8192
 def revised (k : Nat) := conj (maps 40 6 50) (all 36 (all 37
   (imp (conj (neg (eq 36 k)) (query 10 36 37)) (query 40 36 37))))
 def literal (k : Nat) := all 40 (imp (revised k) (query 51 32 40))
-def tested (k : Nat) := conj (mem 33 7) (imp g (iff (query 51 33 10) (literal k)))
+def tested (k : Nat) := token 33 (literal k)
 def updated (k : Nat) := conj (revised k) (query 40 k 63)
 def supplyAt (k : Nat) := all 63 (imp (mem 63 50) (ex 40 (updated k)))
 def foundAt (k : Nat) := all 40 (imp (revised k) (ex 63 (query 40 k 63)))
@@ -28,7 +28,8 @@ private def universal : Tree (all 30 (imp (mem 30 6) (imp syntaxData
   have d := v.second.second.second.spec.spec.spec.mp a
   have h : Seq (g::Γ) g := Seq.top
   have t := (lawsHere h).second.second.second.second.spec.spec.spec.mp a.weak
-  have u : Seq Γ (ex 33 (tested 30)) := Seq.witness 33 (Seq.pair d t.intro)
+  have z : Seq Γ (verified 33 (literal 30)) := seal (by decide +kernel) t
+  have u : Seq Γ (ex 33 (tested 30)) := Seq.witness 33 (Seq.pair d z)
   have x := Seq.obtainEx (Seq.mp.liftTree SyntaxTags.allExists) u
     (clearSlots (by decide)) (by simp [ex,occurs])
   exact .generalize 30 x.intro.intro.intro.proof
