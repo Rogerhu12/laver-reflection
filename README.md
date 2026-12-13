@@ -31,13 +31,17 @@ The following are the concrete proof interfaces.
 
 | Entry point | Current result |
 | --- | --- |
+| [Uniform substitution](LTF/A/InstanceTotal.lean) | PA proves that every well-formed block and parameter list has a unique closed instance |
+| [Translation output](LTF/I/Range.lean) | In the standard numbers, every closed input has an output and every output is a well-formed closed sentence |
 | [Uniform arithmetic truth](LTF/A/TruthEquation.lean) | PA proves the evaluation law for the fixed period formula at every exponent |
 | [Upper direction](LTF/I/Assembly.lean) | A checked pure ZF tape supplies the remaining input for reflection to imply LT on the implementation |
 | [Lower direction](LTF/Integration/Readback.lean) | A trial, a selection rule and explicit history, eligibility and matrix checks imply the implementation's reflection sentence |
 | [Line interpretation](LTF/I/Integration.lean) | A separate expansion of the lower argument into PA sequents about one proof tape, records and adjacent levels |
 | [Assembly](LTF/Integration/Assembly.lean) | Closed conditional implications linking the fixed formulas, the ZF tape checks and the trial histories |
 
-The remaining inputs of these theorems are substantive proof obligations.
+The [stage deductions](LTF/C/FixedStages.lean) reduce the upper input to two
+checked sequents in pure ZF. Both sequents remain open. The translation
+result also leaves the semantic comparison and its internal proof open.
 The [ledger](docs/WORK_LEDGER.md) lists the exact revisions checked together.
 
 ## Foundational library
@@ -52,16 +56,13 @@ The [ledger](docs/WORK_LEDGER.md) lists the exact revisions checked together.
 
 ## Checking the project
 
-Install the version of Lean specified in [lean-toolchain](lean-toolchain).
-The initial project uses Lean's standard library only.
-
-```sh
-lake build
-lake env lean Audit.lean
-lake env lean src/Challenge/LaverReflectionChallenge.lean
-lake env leanchecker --verbose LT LTF
-lake env leanchecker --fresh LTF
-```
+For a complete check, open [Lean on GitHub Actions](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml)
+and select **Run workflow** on the candidate branch. The workflow uses
+the pinned [Lean version](lean-toolchain), builds the standard-library project,
+imports all submitted modules, audits the declarations and replays the proofs.
+The default-branch workflow repeats these checks after integration.
+The [independent statement tests](https://github.com/Rogerhu12/laver-reflection/actions/workflows/statement.yml)
+run separately.
 
 [Audit.lean](Audit.lean) inspects the proof library and prints selected types
 and axiom dependencies. The statement-only check issues a warning for its

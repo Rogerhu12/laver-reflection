@@ -18,7 +18,7 @@ records tested revisions separately from outstanding mathematical obligations.
 
 ## Follow-up statements
 
-These are the next independently checkable statements for each package.
+The following statements have their own acceptance tests.
 Each package keeps its own directory under `LTF/`. The proof-side adapter
 for H belongs under `LTF/H/`. The isolated Challenge stays outside the
 library. The [ledger](../docs/WORK_LEDGER.md) gives the tested base and
@@ -52,6 +52,13 @@ distinguishes accepted code from unverified templates.
   over the actual language. Passing a conditional assembly does not close
   the main equivalence.
 
+[A2](next/A.md) now supplies the uniform derivation. [I2](next/I.md) supplies
+standard syntactic correctness. Continue with the following proof obligations.
+
+* [A3 · Substitution and formation for the independent checker](next/A3.md)
+* [C3 · Arithmetic readout, independent of the geometric input C2](next/Readout.md)
+* [I3 · Satisfaction for the ordinary translation](next/I3.md)
+
 ## Working conventions
 
 Use the assigned branch, with files under `LTF/<letter>/` and namespace
@@ -60,9 +67,11 @@ interfaces at their named revisions. A necessary change to a shared
 definition should be proposed with the affected consumers and their tests.
 Keep the default branch free of work in progress.
 
-Use Lake to compile changed targets locally, then inspect types and axioms.
-Report exact claims and unproved inputs in the package handoff. A statement
-template belongs in the isolated Challenge. The proof library must build
+Check the changed target in the assigned Pro environment or use GitHub
+Actions. Keep all Lean builds, type checks and kernel replays off the
+coordinator’s desktop. The integration check runs on GitHub Actions at
+the exact candidate commit. Report claims and unresolved inputs in the handoff.
+A statement template belongs in the isolated Challenge. The proof library must build
 without placeholders or additional axioms. The permitted axioms are
 `propext`, `Classical.choice`, and `Quot.sound`.
 
