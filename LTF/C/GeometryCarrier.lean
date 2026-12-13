@@ -1,3 +1,4 @@
+import LTF.C.FastAlpha
 import LTF.C.FibreGraph
 import LTF.C.GeometryGenerators
 import LTF.C.GeometrySuccessor
