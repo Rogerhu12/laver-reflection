@@ -204,10 +204,10 @@ def initial (p : Formula) : Rule (conj (agreement 60 65) (starts p 60)) (starts 
   have u : Seq [ex 162 a,f] (starts p 65) :=
     Seq.obtainEx Seq.top z
       (by simp [Fresh,f,conj,starts,ex,occurs,show (agreement 60 65).occurs 162 = false by decide])
-      (by simp [ex,occurs])
+      (by simp [starts,ex,occurs])
   exact (Seq.obtainEx h.second u
     (by simp [Fresh,f,conj,starts,ex,occurs,show (agreement 60 65).occurs 161 = false by decide])
-    (by simp [ex,occurs])).intro.proof
+    (by simp [starts,ex,occurs])).intro.proof
 
 def input (p r : Formula) := conj (natural 156) (conj (succAt 156 155) (conj (natural 111)
   (conj (link r) (ex 60 (state p r 60 156 113)))))

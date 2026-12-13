@@ -133,9 +133,11 @@ def column : Rule (conj Stage.total (elt 114)) (ex R (Stage.column 114)) := by
   have t : Seq Γ (iff (edge R 42 43) (Graph.cell colAt 42 43)) :=
     (c.inst 42 (by decide)).inst 43 (by decide)
   have d := ((Seq.mp.liftTree Distribution.outputs).mp h.first).second
+  have k : Seq Γ (all 41 (imp (conj (elt 41) (elt 114))
+      (all 49 (imp (mul 41 114 49) (elt 49))))) :=
+    Seq.gen 41 (d.spec.inst 114 (by decide)) (fresh (by decide))
   have b : Seq Γ (imp (mul 42 114 43) (elt 43)) :=
-    (((d.inst 42 (by decide)).inst 114 (by decide)).mp
-      (Seq.pair x h.second)).inst 43 (by decide)
+    ((k.inst 42 (by decide)).mp (Seq.pair x h.second)).inst 43 (by decide)
   have s : Seq Γ (iff (edge R 42 43) (mul 42 114 43)) := by
     apply Seq.pair
     · exact Seq.intro (t.first.weak.mp Seq.top).second.second

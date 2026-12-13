@@ -172,54 +172,12 @@ private def positive : Rule (conj (inductiveAtZero.change 0 1) (neg (vacuous 1))
 
 private def candidate := conj (nat 1) (pow2 1 70)
 
-/-- Substitution does not traverse the multiplication test in the
-kernel when neither argument of that test is being changed. -/
-private theorem idle {x : Nat} (y : Nat) (p : Formula) (h : p.occurs x = false) :
-    p.change x y = p := by
-  induction p with
-  | eq i j | mem i j =>
-    simp [occurs] at h
-    simp [change,Ne.symm h.1,Ne.symm h.2]
-  | neg p ih => exact congrArg neg (ih h)
-  | imp a b ha hb =>
-    simp only [occurs,Bool.or_eq_false_iff] at h
-    simp only [change,ha h.1,hb h.2]
-  | all i p ih =>
-    by_cases e : i = x
-    · simp [change,e]
-    · have w : p.occurs x = false := by simpa [occurs,Ne.symm e] using h
-      simp [change,e,ih w]
-
-private def inner := all 162 (imp (succAt 161 162)
-  (all 163 (imp (OpenB.read (B.ArithGraph.entry (160 : Fin 164) 161 163))
-    (all 164 (imp (OpenB.read (B.ArithGraph.entry (160 : Fin 165) 162 164))
-      (OpenB.read (B.ArithGraph.multiplication (163 : Fin 165) 158 164)))))))
-
-private def frame (i : Fin 160) (z : Fin 161) (t : Formula) :=
-  conj (nat i) (ex 158 (conj (OpenB.read (B.ArithGraph.numeral 2 (158 : Fin 160)))
-    (conj (nat 158) (conj (nat i) (ex 160
-      (conj (OpenB.read (B.ArithGraph.pairsOnly (160 : Fin 161) i.castSucc))
-        (conj (OpenB.read (B.ArithGraph.totalSingle (160 : Fin 161) i.castSucc))
-          (conj (OpenB.read (B.ArithGraph.starts
-            (fun _ a => B.ArithGraph.numeral 1 a) (158 : Fin 161) 160))
-            (conj (all 161 (imp (mem 161 i.val) t))
-              (OpenB.read (B.ArithGraph.entry (160 : Fin 161) i.castSucc z)))))))))))
-
 private theorem atSeventy : (imp (image 110 111) (dyadic 111)).change 111 70 =
     imp (image 110 70) (dyadic 70) := by
-  have e (t : Formula) :
-      (imp (image 110 111) (ex 156 (frame 156 111 t))).change 111 70 =
-        imp (image 110 70) (ex 156 (frame 156 70 (t.change 111 70))) := rfl
-  have u := e inner
-  rw [idle 70 inner (x:=111) (by decide)] at u
-  exact u
+  decide +kernel
 
 private theorem atExponent : (neg candidate).change 1 156 = neg (conj (nat 156) (pow2 156 70)) := by
-  have e (t : Formula) : (neg (frame 1 70 t)).change 1 156 =
-      neg (frame 156 70 (t.change 1 156)) := rfl
-  have u := e inner
-  rw [idle 156 inner (x:=1) (by decide)] at u
-  exact u
+  decide +kernel
 
 private def identityPower : Rule (conj initial classified) (dyadic 70) := by
   let p := conj initial classified
