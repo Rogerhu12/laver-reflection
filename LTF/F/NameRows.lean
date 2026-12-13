@@ -137,7 +137,6 @@ private def visitCore : Form 28 :=
     visitTest (var 14) (var 13) (var 12) (var 11) (var 8) (var 7)
       (var 4) (var 6) (var 3) (var 2) (var 1) (var 0)]
 
-omit [IsPA M] in
 private theorem sameCore (σ τ : Fin 28 → M)
     (e0 : σ 0 = τ 0)
     (e1 : σ 1 = τ 1)
@@ -167,9 +166,11 @@ private theorem sameCore (σ τ : Fin 28 → M)
 theorem visitInput (ρ : Fin 9 → M) (k x y t y' : M)
     (h : sat (ext t (ext y (ext x (ext k ρ)))) visit) :
     sat (ext t (ext y' (ext x (ext k ρ)))) visit := by
-  rw [visit,hidden] at h ⊢
-  obtain ⟨η,hη⟩ := h
-  refine ⟨η,?_⟩
+  change sat (ext t (ext y (ext x (ext k ρ)))) (D.Internal.Supply.hide 13 15 visitCore) at h
+  change sat (ext t (ext y' (ext x (ext k ρ)))) (D.Internal.Supply.hide 13 15 visitCore)
+  simp only [D.Internal.Supply.hide,sat_ex] at h ⊢
+  obtain ⟨s,b,c,d,a,o,p,w,v,x₁,x₂,x₃,x₄,x₅,x₆,hη⟩ := h
+  refine ⟨s,b,c,d,a,o,p,w,v,x₁,x₂,x₃,x₄,x₅,x₆,?_⟩
   refine sameCore _ _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hη <;> rfl
 
 end
