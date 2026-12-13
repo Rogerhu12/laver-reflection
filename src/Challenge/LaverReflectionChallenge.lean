@@ -390,4 +390,191 @@ def translationRule : Rule := fun H r => valueRule H r ⋎ matrixRule H r ⋎
 
 def translate (b f : T) := trace translationRule 2 [N 0,b,f]
 
+/-! ## ZF in the pure language -/
+
+def fixedZF : List Z := [
+  all₂ fun a b => (allZ fun x => x ∈ₛ a ↔ₛ x ∈ₛ b) →ₛ a ≡ₛ b,
+  exZ emptyZ,
+  all₂ fun x y => exZ fun p => pairZ p x y,
+  allZ fun a => exZ fun u => allZ fun x => x ∈ₛ u ↔ₛ (inSet a fun b => x ∈ₛ b),
+  allZ fun a => exZ fun p => allZ fun x => x ∈ₛ p ↔ₛ subSet x a,
+  exZ inductiveSet,
+  allZ fun a => notZ (emptyZ a) →ₛ (inSet a fun x => onSet x fun y => notZ (y ∈ₛ a)) ]
+
+/-- The matrix p uses names below h. Names 0 and 1 are the input and
+output of replacement. All other free names are parameters. -/
+def separation (h p : T) :=
+  let a := h +ₐ N 2
+  let b := inc a
+  allS a (exS b (allS (N 0)
+    (iffS (member (N 0) b) (andS (member (N 0) a) p))))
+
+def replacement (h p : T) :=
+  let x := N 0
+  let y := N 1
+  let a := h +ₐ N 2
+  let b := inc a
+  let t := inc b
+  let unique := exS y (andS p (exS t (andS (equal t y)
+    (allS y (impS p (equal y t))))))
+  let image := iffS (member y b) (exS x (andS (member x a) p))
+  allS a (impS (allS x (impS (member x a) unique)) (exS b (allS y image)))
+
+/-! ## The single pure formula E(m)
+
+The hierarchy runs through the endpoint. The index-zero stage is empty,
+and stage i consists of the subsets of some earlier stage. -/
+
+def transZ (a : T) := onSet a fun b => subSet b a
+def ordinal (a : T) := transZ a ∧ₛ onSet a transZ ∧ₛ
+  (onSet a fun x => onSet a fun y => x ∈ₛ y ∨ₛ x ≡ₛ y ∨ₛ y ∈ₛ x)
+def limitZ (a : T) := ordinal a ∧ₛ notZ (emptyZ a) ∧ₛ
+  (onSet a fun i => inSet a fun j => i ∈ₛ j)
+def level (l V : T) := ex₂ fun D f =>
+  succZ l D ∧ₛ functionOn f D ∧ₛ atZ f l V ∧ₛ
+  (all₂ fun i a => atZ f i a →ₛ (allZ fun x =>
+    x ∈ₛ a ↔ₛ (inSet i fun j => exZ fun b => atZ f j b ∧ₛ subSet x b)))
+
+/-- Internal syntax in the set universe. Use nested Kuratowski pairs with
+finite ordinal tags. Quantifiers can rebind any of the n names. -/
+def finiteZ : Nat → T → Z
+  | 0, x => emptyZ x
+  | k+1, x => exZ fun y => finiteZ k y ∧ₛ succZ y x
+def unaryZ (k : Nat) (p a : T) := exZ fun t => finiteZ k t ∧ₛ ordered p t a
+def binaryZ (k : Nat) (p a b : T) := exZ fun u => ordered u a b ∧ₛ unaryZ k p u
+
+def closedUnder (n L : T) :=
+  (all₃ fun i j p => i ∈ₛ n ∧ₛ j ∈ₛ n ∧ₛ (binaryZ 0 p i j ∨ₛ binaryZ 1 p i j) →ₛ p ∈ₛ L) ∧ₛ
+  (all₂ fun a p => a ∈ₛ L ∧ₛ unaryZ 2 p a →ₛ p ∈ₛ L) ∧ₛ
+  (all₃ fun a b p => a ∈ₛ L ∧ₛ b ∈ₛ L ∧ₛ binaryZ 3 p a b →ₛ p ∈ₛ L) ∧ₛ
+  (all₃ fun i a p => i ∈ₛ n ∧ₛ a ∈ₛ L ∧ₛ binaryZ 4 p i a →ₛ p ∈ₛ L)
+def language (n L : T) :=
+  closedUnder n L ∧ₛ (allZ fun M => closedUnder n M →ₛ subSet L M)
+
+def atomClause (n R s : T) (k : Nat) (rel : T → T → Z) :=
+  all₃ fun i j p => i ∈ₛ n ∧ₛ j ∈ₛ n ∧ₛ binaryZ k p i j →ₛ
+    (atZ R p s ↔ₛ (ex₂ fun x y => atZ s i x ∧ₛ atZ s j y ∧ₛ rel x y))
+def agreeExcept (i s t : T) :=
+  all₂ fun j x => notZ (i ≡ₛ j) ∧ₛ atZ s j x →ₛ atZ t j x
+
+/-- R is a relation on L and all assignments n → V, defined by Tarski recursion. -/
+def satisfaction (n V L R : T) :=
+  (onSet R fun u => inSet L fun p => exZ fun s => maps s n V ∧ₛ ordered u p s) ∧ₛ
+  (allZ fun s => maps s n V →ₛ
+    atomClause n R s 0 eqZ ∧ₛ atomClause n R s 1 memZ ∧ₛ
+    (all₂ fun a p => a ∈ₛ L ∧ₛ unaryZ 2 p a →ₛ (atZ R p s ↔ₛ notZ (atZ R a s))) ∧ₛ
+    (all₃ fun a b p => a ∈ₛ L ∧ₛ b ∈ₛ L ∧ₛ binaryZ 3 p a b →ₛ
+      (atZ R p s ↔ₛ (atZ R a s →ₛ atZ R b s))) ∧ₛ
+    (all₃ fun i a p => i ∈ₛ n ∧ₛ a ∈ₛ L ∧ₛ binaryZ 4 p i a →ₛ
+      (atZ R p s ↔ₛ (allZ fun t => maps t n V ∧ₛ agreeExcept i s t →ₛ atZ R a t))))
+
+def transport (e n s t : T) := onSet n fun i =>
+  ex₂ fun x y => atZ s i x ∧ₛ atZ t i y ∧ₛ atZ e x y
+
+def elementary (e V W : T) :=
+  maps e V W ∧ₛ (allZ fun n => natZ n →ₛ
+    (ex₃ fun L R U => language n L ∧ₛ satisfaction n V L R ∧ₛ satisfaction n W L U ∧ₛ
+      (allZ fun s => maps s n V →ₛ (exZ fun t => maps t n W ∧ₛ transport e n s t ∧ₛ
+        (onSet L fun p => atZ R p s ↔ₛ atZ U p t)))))
+
+/-- u has domain m+1, including the final iterate, and range inside l.
+Its first value is the least ordinal moved by the embedding. -/
+def critical (e l m : T) := ex₂ fun D u =>
+  succZ m D ∧ₛ maps u D l ∧ₛ
+  (ex₂ fun o a => emptyZ o ∧ₛ atZ u o a ∧ₛ ordinal a ∧ₛ notZ (atZ e a a) ∧ₛ
+    (onSet a fun b => atZ e b b)) ∧ₛ
+  (onSet m fun i => ex₃ fun j x y =>
+    succZ i j ∧ₛ atZ u i x ∧ₛ atZ u j y ∧ₛ atZ e x y)
+
+def embedding (m : T) := natZ m ∧ₛ (ex₃ fun w l r =>
+  omegaZ w ∧ₛ limitZ l ∧ₛ limitZ r ∧ₛ w ∈ₛ l ∧ₛ l ∈ₛ r ∧ₛ
+  (ex₃ fun V W e => level l V ∧ₛ level r W ∧ₛ elementary e V W ∧ₛ critical e l m))
+
+/-! ## Checking a Hilbert proof in the numeral scheme
+
+A proof tape includes syntax certificates. The first three kinds of row
+check (0) a strict name bound, (1) absence of a free name, and (2) safe
+substitution of y for x with result q. Substitution can stop at any
+subtree with no free x. It cannot carry a free occurrence under a binder
+for y. Every theorem row independently requires a well-formed conclusion.
+-/
+
+def isAtom (p x y : T) := p ≐ equal x y ⋎ p ≐ member x y
+def wfRule : Rule := fun H r => row₂ r 0 fun p h =>
+  (two fun x y => isAtom p x y ⋏ x ≺ₐ h ⋏ y ≺ₐ h) ⋎
+  (someF fun a => p ≐ negS a ⋏ H 0 [a,h]) ⋎
+  (two fun a b => p ≐ impS a b ⋏ H 0 [a,h] ⋏ H 0 [b,h]) ⋎
+  (two fun x a => p ≐ allS x a ⋏ x ≺ₐ h ⋏ H 0 [a,h])
+
+def absentRule : Rule := fun H r => row₂ r 1 fun p x =>
+  (two fun i j => isAtom p i j ⋏ no (i ≐ x) ⋏ no (j ≐ x)) ⋎
+  (someF fun a => p ≐ negS a ⋏ H 1 [a,x]) ⋎
+  (two fun a b => p ≐ impS a b ⋏ H 1 [a,x] ⋏ H 1 [b,x]) ⋎
+  (two fun i a => p ≐ allS i a ⋏ (i ≐ x ⋎ H 1 [a,x]))
+
+def replaceName (x y i u : T) := (i ≐ x ⋏ u ≐ y) ⋎ (no (i ≐ x) ⋏ u ≐ i)
+def replaceRule : Rule := fun H r => row₄ r 2 fun p x y q =>
+  let sub := fun a b => H 2 [a,x,y,b]
+  (H 1 [p,x] ⋏ q ≐ p) ⋎
+  (four fun i j u v => replaceName x y i u ⋏ replaceName x y j v ⋏
+    ((p ≐ equal i j ⋏ q ≐ equal u v) ⋎ (p ≐ member i j ⋏ q ≐ member u v))) ⋎
+  (two fun a b => p ≐ negS a ⋏ q ≐ negS b ⋏ sub a b) ⋎
+  (four fun a b c d => p ≐ impS a b ⋏ q ≐ impS c d ⋏ sub a c ⋏ sub b d) ⋎
+  (three fun i a b => p ≐ allS i a ⋏ q ≐ allS i b ⋏
+    no (i ≐ x) ⋏ no (i ≐ y) ⋏ sub a b)
+
+/-- Row 3 binds all potential parameter names, including unused ones.
+Row 4 builds the pure numeral test at name x, alternating names 0 and 1
+for successive predecessors. Name 2 is local to empty and successor. -/
+def closureRule : Rule := fun H r => row₃ r 3 fun p h q =>
+  (h ≐ N 0 ⋏ q ≐ p) ⋎ (two fun j a =>
+    h ≐ inc j ⋏ H 3 [p,j,a] ⋏ q ≐ allS j a)
+def numeralRule : Rule := fun H r => row₃ r 4 fun m x p =>
+  x ≺ₐ N 2 ⋏ ((m ≐ N 0 ⋏ p ≐ emptyZ x (N 2)) ⋎
+    (three fun k y a => m ≐ inc k ⋏ x +ₐ y ≐ N 1 ⋏ H 4 [k,y,a] ⋏
+      p ≐ exS y (andS a (succZ y x (N 2)))))
+
+def logical (H : Prior) (q : T) :=
+  (two fun a b => q ≐ impS a (impS b a)) ⋎
+  (three fun a b c => q ≐ impS (impS a (impS b c)) (impS (impS a b) (impS a c))) ⋎
+  (two fun a b => q ≐ impS (impS (negS b) (negS a)) (impS a b)) ⋎
+  (three fun x a b => H 1 [a,x] ⋏ q ≐ impS (allS x (impS a b)) (impS a (allS x b))) ⋎
+  (someF fun x => q ≐ equal x x) ⋎
+  (four fun a x y b => H 2 [a,x,y,b] ⋏
+    (q ≐ impS (allS x a) b ⋎ q ≐ impS (equal x y) (impS a b)))
+
+def zfAxiom (H : Prior) (q : T) :=
+  (fixedZF.map (fun a => q ≐ a (N 0))).foldr eitherF (no (N 0 ≐ N 0)) ⋎
+  (two fun p h => H 0 [p,h] ⋏ (H 3 [separation h p,h,q] ⋎ H 3 [replacement h p,h,q]))
+
+/-- One row certifies one numeral m. There is no universal E axiom. -/
+def scheme (H : Prior) (q : T) :=
+  two fun m a => H 4 [m,N 0,a] ⋏ q ≐ exS (N 0) (andS a (embedding (N 0) (N 1)))
+
+def theoremRow : Rule := fun H r => someF fun q =>
+  let proved := fun a => H 5 [a]
+  r ≐ tag 5 [q] ⋏ (someF fun h => H 0 [q,h]) ⋏
+    (logical H q ⋎ zfAxiom H q ⋎ scheme H q ⋎
+     (someF fun a => proved a ⋏ proved (impS a q)) ⋎
+     (two fun x a => proved a ⋏ q ≐ allS x a))
+
+def proofRule : Rule := fun H r =>
+  wfRule H r ⋎ absentRule H r ⋎ replaceRule H r ⋎ closureRule H r ⋎
+  numeralRule H r ⋎ theoremRow H r
+
+def prfTE (d q : T) := tape proofRule d (tag 5 [q])
+
+/-! ## Closed target -/
+
+def checked (b a d : T) : F :=
+  two fun u q => instanceGraph b a u ⋏ translate u q ⋏ prfTE d q
+
+def RFN : Form 0 :=
+  (each fun b => each fun a => each fun d =>
+    formSigma b a ⋏ checked b a d ⟹ truth b a) 0
+
+/-- Open challenge. Supply a PA derivation of the object-language equivalence. -/
+theorem pa_equivalence : PA (Form.iff LT RFN) := by
+  sorry
+
 end LaverReflection
