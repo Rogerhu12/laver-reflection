@@ -71,3 +71,18 @@ namespace LTF.I
 #check References.mixedCarry_eval
 #print axioms References.mixedCarry_eval
 end LTF.I
+
+#check LTF.I.upperFromZF
+#print axioms LTF.I.upperFromZF
+#check LTF.I.assemble
+#print axioms LTF.I.assemble
+#check LTF.I.assembleAll
+#print axioms LTF.I.assembleAll
+#check LTF.I.ordinary_check
+#print axioms LTF.I.ordinary_check
+#check LTF.I.backend_check
+#print axioms LTF.I.backend_check
+#check LTF.I.instance_check
+#print axioms LTF.I.instance_check
+#check LTF.I.Lines.conclude
+#print axioms LTF.I.Lines.conclude
