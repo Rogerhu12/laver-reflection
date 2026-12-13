@@ -9,6 +9,7 @@ open Endpoint
 
 variable {M : Type} [Ops M] [IsPA M]
 
+omit [IsPA M] in
 private theorem witness (η : Fin 11 → M) (t : Form 12) (b l p : Form 13)
     (hb : ∀ u v, sat (ext v (ext u η)) b)
     (hw : ∀ u, sat (ext u η) t → ∃ v, sat (ext v (ext u η)) l ∧ sat (ext v (ext u η)) p) :
