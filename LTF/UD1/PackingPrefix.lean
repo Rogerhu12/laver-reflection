@@ -179,25 +179,39 @@ private def ending (y : Fin 161) := OpenB.read (B.ArithGraph.entry (160 : Fin 16
 private theorem partsChanged : (pairs 139).change 139 135 = pairs 135 := by rfl
 private theorem singleChanged : (single 139).change 139 135 = single 135 := by rfl
 private theorem endingChanged : (ending 139).change 139 135 = ending 135 := by rfl
-private theorem naturalChanged : (nat 139).change 139 135 = nat 135 := by decide
+private def powerBody (y : Fin 161) := ex 160
+  (conj (pairs y) (conj (single y) (conj initGraph
+    (conj (all 161 (imp (mem 161 y.val) inner)) (ending y)))))
+
 private theorem insideChanged : inner.change 139 135 = inner :=
   unchanged inner 139 135 (by decide)
 private theorem initChanged : initGraph.change 139 135 = initGraph :=
   unchanged initGraph 139 135 (by decide)
-private theorem baseChanged : (nat 134).change 139 135 = nat 134 :=
-  unchanged (nat 134) 139 135 (by decide)
 
-set_option maxRecDepth 4096 in
-private theorem powerChanged : power.change 139 135 =
-    OpenB.read (B.ArithGraph.exponentiation (134 : Fin 160) 135 136) := by
-  change (conj (nat 134) (conj (nat 139) (ex 160
-      (conj (pairs 139) (conj (single 139) (conj initGraph
-        (conj (all 161 (imp (mem 161 139) inner)) (ending 139)))))))).change 139 135 =
-    conj (nat 134) (conj (nat 135) (ex 160
-      (conj (pairs 135) (conj (single 135) (conj initGraph
-        (conj (all 161 (imp (mem 161 135) inner)) (ending 135)))))))
-  simp [conj,ex,change,partsChanged,singleChanged,endingChanged,
-    naturalChanged,insideChanged,initChanged,baseChanged]
+private theorem movedBody : (powerBody 139).change 139 135 = powerBody 135 := by
+  change (ex 160 (conj (pairs 139) (conj (single 139) (conj initGraph
+    (conj (all 161 (imp (mem 161 139) inner)) (ending 139)))))).change 139 135 =
+    ex 160 (conj (pairs 135) (conj (single 135) (conj initGraph
+      (conj (all 161 (imp (mem 161 135) inner)) (ending 135)))))
+  simp [conj,ex,change,partsChanged,singleChanged,endingChanged,insideChanged,initChanged]
+
+private def moveNat : Rule (conj (eq 139 135) (nat 139)) (nat 135) := by
+  let H := conj (eq 139 135) (nat 139)
+  have h : Seq [H] H := Seq.top
+  have a : Seq [H] (inductiveAtZero.change 0 139) := Alpha.convert h.second (by decide)
+  have b := eqMove h.first a (by decide)
+  have v : Seq [H] (inductiveAtZero.change 0 135) := b
+  have c : Seq [H] (nat 135) := Alpha.convert v (by decide)
+  exact c.intro.proof
+
+private def movePower {Γ : List Formula} (p : Seq Γ power) (e : Seq Γ (eq 139 135)) :
+    Seq Γ (OpenB.read (B.ArithGraph.exponentiation (134 : Fin 160) 135 136)) := by
+  have d : Seq Γ (powerBody 139) := p.second.second
+  have t : Seq Γ (powerBody 135) := by
+    rw [← movedBody]
+    exact eqMove e d (by decide)
+  have n := (Seq.mp.liftTree moveNat).mp (Seq.pair e p.second.first)
+  exact Seq.pair p.first (Seq.pair n t)
 
 private def cap := conj (eq 139 135)
   (conj (succAt 70 134) (conj power (mem 2 136)))
@@ -212,9 +226,7 @@ def inRange : Rule (conj square (limitAt 135)) small := by
     let Γ := [cap,ex 136 cap,ex 139 (ex 136 cap),H]
     have c : Seq Γ cap := Seq.top
     have e : Seq Γ (OpenB.read (B.ArithGraph.exponentiation (134 : Fin 160) 135 136)) :=
-      by
-        rw [← powerChanged]
-        exact eqMove c.first c.second.second.first (by decide)
+      movePower c.second.second.first c.first
     exact Seq.witness 134 (Seq.witness 135 (Seq.witness 136 (Seq.pair c.second.first
       (Seq.pair h.first.weak.weak.weak (Seq.pair e c.second.second.second)))))
   exact d.intro.proof

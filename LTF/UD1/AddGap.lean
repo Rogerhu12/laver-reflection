@@ -96,7 +96,7 @@ private def request : Seq (eq 4 162::context) (ex 150 (history 162 150)) := by
   have h : Seq context inputs := Seq.top.weak.weak.weak.weak.weak
   have n : Seq context (inductiveAtZero.change 0 4) := Seq.top.weak.weak.weak.weak
   have a : Seq (eq 4 162::context) (inductiveAtZero.change 0 162) :=
-    eqMove Seq.top n.weak (by decide)
+    eqMove (x := 4) (y := 162) (p := inductiveAtZero.change 0 4) Seq.top n.weak (by decide)
   exact h.first.spec.weak.mp a
 
 private def chosen := history 162 150::eq 4 162::context

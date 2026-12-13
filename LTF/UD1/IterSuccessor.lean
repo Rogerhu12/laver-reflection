@@ -64,7 +64,8 @@ private def forceNext (k : Kind) : Rule (inputs k) (forced k 5 142) := by
       cases k <;> exact (x.weak.mp d.first).inst 143 (by decide)
     have e := s.weak.mp (a.weak.mp d.first)
     have b : Seq Δ (advance k 139 143) := by
-      cases k <;> exact eqMove e (p.mp Seq.top.weak) (by decide)
+      have w := eqMove e (p.mp Seq.top.weak) (by cases k <;> decide)
+      cases k <;> exact w
     exact h.second.second.second.second.second.spec.weak.mp b
   have g := Seq.gen 143 y.intro (fresh (by cases k <;> decide))
   exact (Seq.gen 127 (Seq.gen 128 g.intro (fresh (by cases k <;> decide)))

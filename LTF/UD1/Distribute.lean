@@ -110,7 +110,7 @@ def transport : Map sizeHyp law viewLaw :=
 def translated : Rule packed viewLaw := withData provide (strengthen sizeFacts transport)
 
 def distrib : Rule packed Witness.distrib :=
-  cut translated (Alpha.sound 300 _ _ (by decide))
+  cut translated (Alpha.sound 300 _ _ (by decide +kernel))
 
 #print axioms provide
 #print axioms translated

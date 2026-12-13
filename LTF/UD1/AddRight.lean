@@ -28,7 +28,7 @@ private def firstValue : Rule inputs (Induction.base (progress 0)) := by
   have v : Seq Γ (vacuous 4) := Seq.top.weak.weak
   have p : Seq Γ (slot 4 151) := Seq.top
   have e := ((h.second.first.spec.mp v).mp Seq.top.weak).spec.mp p
-  have n : Seq Γ (inductiveAtZero.change 0 151) := eqMove e h.first.second (by decide)
+  have n : Seq Γ (inductiveAtZero.change 0 151) := eqMove (x := 162) (y := 151) (p := inductiveAtZero.change 0 162) e h.first.second (by decide)
   have b : Seq Γ (imp (inductiveAtZero.change 0 151) (OrbitCover.interval 151)) :=
     (Seq.mp.liftTree OrbitCover.bounds).inst 151 (by decide)
   have c : Seq Γ (imp (vacuous 4) (le 4 151)) := (b.mp n).first.inst 4 (by decide)

@@ -120,7 +120,7 @@ private def named (a : (naturalAt 145).allowed 145 x.val = true)
     Alpha.convert h.second.second.second.second.first.second.first (by decide)
   have r : Seq [H] (naturalAt 139) :=
     Alpha.convert h.second.second.second.second.second.first (by decide)
-  exact (Seq.pair (eqMove h.first q a) (eqMove h.second.first r b)).intro.proof
+  exact (Seq.pair (eqMove (x := 145) (p := naturalAt 145) h.first q a) (eqMove (x := 139) (p := naturalAt 139) h.second.first r b)).intro.proof
 
 private def natural1 : Rule (BlockView.first 130 131 132) (numbers 130 131) :=
   forgetOne 145 (by decide) (forgetOne 139 (by decide) (forgetOne 151 (by decide)

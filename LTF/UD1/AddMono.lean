@@ -33,7 +33,7 @@ private def firstValue : Rule inputs (Induction.base (progress 0)) := by
   have t : Seq Γ (imp (atIndex 164 4 152) (eq 158 152)) :=
     ((h.second.second.first.spec.mp v).mp y).inst 152 (by decide)
   have z := t.mp u.second
-  have n : Seq Γ (inductiveAtZero.change 0 152) := eqMove z h.second.first.second (by decide)
+  have n : Seq Γ (inductiveAtZero.change 0 152) := eqMove (x := 158) (y := 152) (p := inductiveAtZero.change 0 158) z h.second.first.second (by decide)
   have a : Seq Γ (imp (mem 162 158) (mem 151 152)) := by
     have b : Seq (mem 162 158::Γ) (mem 151 158) := eqMove x.weak Seq.top rfl
     exact Seq.intro (eqMove z.weak b rfl)

@@ -102,8 +102,10 @@ private def boundary (k : Kind) :
   have p := ((Seq.mp.liftTree identify).mp h.first).mp h.second.first.second.second.second.second
   have e : Seq Γ (conj (eq 139 114) (eq 142 115)) := (p.mp Seq.top.weak).mp Seq.top
   have q : Seq Γ (advance k 114 142) := by
-    cases k <;> exact eqMove e.first h.second.second.second (by decide)
-  have s : Seq Γ (advance k 114 115) := by cases k <;> exact eqMove e.second q (by decide)
+    have v := eqMove e.first h.second.second.second (by cases k <;> decide)
+    cases k <;> exact v
+  have w := eqMove e.second q (by cases k <;> decide)
+  have s : Seq Γ (advance k 114 115) := by cases k <;> exact w
   exact s.intro.intro.intro.proof
 
 def carry (k : Kind) : Rule (ready k) (path k 160 5) := by

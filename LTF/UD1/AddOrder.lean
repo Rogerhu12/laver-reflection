@@ -194,7 +194,7 @@ private def firstValue : Rule inputs (Induction.base (progress 0)) := by
     apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
     have a : Seq Γ (neg (mem 157 4)) := v.inst 157 (by decide)
     exact Seq.boom Seq.top.second a.weak.weak
-  have y : Seq Γ (lower 4 151) := Seq.pair (eqMove e h.first.second (by decide))
+  have y : Seq Γ (lower 4 151) := Seq.pair (eqMove (x := 162) (y := 151) (p := inductiveAtZero.change 0 162) e h.first.second (by decide))
     (Seq.pair e.weak.intro c)
   have k := Seq.gen 151 y.intro (fresh (by decide))
   exact (Seq.gen 4 k.intro.intro (fresh (by decide))).intro.proof

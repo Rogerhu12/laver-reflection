@@ -50,139 +50,139 @@ private def liftAddCore : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 160) 141 142))
     (OpenB.read (B.ArithGraph.addition (140 : Fin 165) 141 142)) := by
   apply history
-  · decide
-  · decide
+  · decide +kernel
+  · decide +kernel
   apply pieces
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def liftMulCoreInner : Rule
     (OpenB.read (B.ArithGraph.addition (163 : Fin 165) 140 164))
     (OpenB.read (B.ArithGraph.addition (163 : Fin 173) 140 164)) := by
   apply history
-  · decide
-  · decide
+  · decide +kernel
+  · decide +kernel
   apply pieces
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def liftMulCore : Rule
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 141 142))
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 168) 141 142)) := by
   apply history
-  · decide
-  · decide
+  · decide +kernel
+  · decide +kernel
   apply pieces
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
   · apply under
-    · decide
-    · decide
-    · rfl
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
     · exact same
     apply under
-    · decide
-    · decide
-    · rfl
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
     · exact same
     apply under
-    · decide
-    · decide
-    · rfl
-    · exact Alpha.sound 140 _ _ (by decide)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact Alpha.sound 140 _ _ (by decide +kernel)
     apply under
-    · decide
-    · decide
-    · rfl
-    · exact Alpha.sound 140 _ _ (by decide)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact Alpha.sound 140 _ _ (by decide +kernel)
     exact liftMulCoreInner
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def liftPowCoreInnerInner : Rule
     (OpenB.read (B.ArithGraph.addition (168 : Fin 170) 163 169))
     (OpenB.read (B.ArithGraph.addition (168 : Fin 178) 163 169)) := by
   apply history
-  · decide
-  · decide
+  · decide +kernel
+  · decide +kernel
   apply pieces
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def liftPowCoreInner : Rule
     (OpenB.read (B.ArithGraph.multiplication (163 : Fin 165) 140 164))
     (OpenB.read (B.ArithGraph.multiplication (163 : Fin 173) 140 164)) := by
   apply history
-  · decide
-  · decide
+  · decide +kernel
+  · decide +kernel
   apply pieces
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
   · apply under
-    · decide
-    · decide
-    · rfl
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
     · exact same
     apply under
-    · decide
-    · decide
-    · rfl
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
     · exact same
     apply under
-    · decide
-    · decide
-    · rfl
-    · exact Alpha.sound 140 _ _ (by decide)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact Alpha.sound 140 _ _ (by decide +kernel)
     apply under
-    · decide
-    · decide
-    · rfl
-    · exact Alpha.sound 140 _ _ (by decide)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact Alpha.sound 140 _ _ (by decide +kernel)
     exact liftPowCoreInnerInner
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def liftPowCore : Rule
     (OpenB.read (B.ArithGraph.exponentiation (140 : Fin 160) 141 142))
     (OpenB.read (B.ArithGraph.exponentiation (140 : Fin 168) 141 142)) := by
   apply history
-  · decide
-  · decide
+  · decide +kernel
+  · decide +kernel
   apply pieces
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
   · apply under
-    · decide
-    · decide
-    · rfl
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
     · exact same
     apply under
-    · decide
-    · decide
-    · rfl
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
     · exact same
     apply under
-    · decide
-    · decide
-    · rfl
-    · exact Alpha.sound 140 _ _ (by decide)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact Alpha.sound 140 _ _ (by decide +kernel)
     apply under
-    · decide
-    · decide
-    · rfl
-    · exact Alpha.sound 140 _ _ (by decide)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact Alpha.sound 140 _ _ (by decide +kernel)
     exact liftPowCoreInner
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def liftAdd : Tree (all 140 (all 141 (all 142 (imp
     (OpenB.read (B.ArithGraph.addition (140 : Fin 160) 141 142))
@@ -210,7 +210,10 @@ private def rewind {a b p q : Formula} {i j : Nat}
     Rule (conj a (conj b (ex i p))) (conj a (conj b (ex j q))) := by
   let t := all j (neg (p.change i j))
   have n : Seq [t,ex i p] t := Seq.top
-  have u : Seq [t,ex i p] (neg p) := e ▸ n.inst i s
+  have u : Seq [t,ex i p] (neg p) := by
+    have a : Seq [t,ex i p] (neg ((p.change i j).change j i)) := n.inst i s
+    rw [e] at a
+    exact a
   have z : Fresh i [ex i p] := by simp [Fresh,ex,occurs]
   have v := Seq.gen i u (z.cons f)
   have r : Seq [ex i p] (ex j (p.change i j)) := Seq.deny v Seq.top.weak
@@ -231,45 +234,45 @@ private def lowerMulCoreInner : Rule
     (OpenB.read (B.ArithGraph.addition (163 : Fin 170) 140 164))
     (OpenB.read (B.ArithGraph.addition (163 : Fin 165) 140 164)) := by
   apply rewind
-  · decide
-  · rfl
-  · decide
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
   apply pieces
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def lowerMulCore : Rule
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 165) 141 142))
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 141 142)) := by
   apply rewind
-  · decide
-  · rfl
-  · decide
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
   apply pieces
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
   · apply backward
-    · decide
-    · decide
+    · decide +kernel
+    · decide +kernel
     · exact same
     apply backward
-    · decide
-    · decide
+    · decide +kernel
+    · decide +kernel
     · exact same
     apply backward
-    · decide
-    · decide
-    · exact Alpha.sound 140 _ _ (by decide)
+    · decide +kernel
+    · decide +kernel
+    · exact Alpha.sound 140 _ _ (by decide +kernel)
     apply backward
-    · decide
-    · decide
-    · exact Alpha.sound 140 _ _ (by decide)
+    · decide +kernel
+    · decide +kernel
+    · exact Alpha.sound 140 _ _ (by decide +kernel)
     exact lowerMulCoreInner
-  · exact Alpha.sound 140 _ _ (by decide)
+  · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def lowerMul : Tree (all 140 (all 141 (all 142 (imp
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 165) 141 142))

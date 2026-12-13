@@ -66,9 +66,9 @@ private def initialRecord (k : Kind) : Rule ctx
     (Seq.pair ((Seq.mp.liftTree initialSingle).mp h)
       (Seq.pair t (Seq.pair p h.first.first)))).intro.intro.proof
 
-private def beginAt (k : Kind) := conj (vacuous 4) (conj (N 142) (initial k 142))
+def beginAt (k : Kind) := conj (vacuous 4) (conj (N 142) (initial k 142))
 
-private def startHistory (k : Kind) : Rule (beginAt k) (ex 160 (record k 160 4 142)) := by
+def startHistory (k : Kind) : Rule (beginAt k) (ex 160 (record k 160 4 142)) := by
   have h : Seq [beginAt k] (beginAt k) := Seq.top
   have e : Seq [beginAt k] (ex 130 (vacuous 130)) :=
     Alpha.convert (Seq.ax .empty) (by decide)

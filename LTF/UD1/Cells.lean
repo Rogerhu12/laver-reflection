@@ -40,7 +40,7 @@ def translatedCells : Rule packed checkedCells :=
         (underExistential 122 (by decide) show122 (withSize 120 121 122)))))
 
 def cells : Rule packed Witness.cells :=
-  cut translatedCells (Alpha.sound 300 _ _ (by decide))
+  cut translatedCells (Alpha.sound 300 _ _ (by decide +kernel))
 
 #print axioms onSquare
 #print axioms translatedCells

@@ -14,12 +14,9 @@ abbrev TermView := Nat → Formula
 def lit (k z : Nat) := read (B.ArithGraph.numeral k (⟨z%220, Nat.mod_lt _ (by decide)⟩ : Fin 220))
 def slot (j : Nat) : Fin 220 := ⟨j%220, Nat.mod_lt _ (by decide)⟩
 
-def op (i : Nat) (g : B.ArithGraph.Ternary) (a b : TermView) : TermView :=
-  fun z => node i (a i) (b (i+1)) (read (g (slot i) (slot (i+1)) (slot z)))
-
 /-- Keep each operation's own bound names so the variable-only version
 is definitionally the checker formula. -/
-def calc (k : Nat) (g : B.ArithGraph.Ternary) (a b : TermView) : TermView :=
+def binaryTerm (k : Nat) (g : B.ArithGraph.Ternary) (a b : TermView) : TermView :=
   fun z => node k (a k) (b (k+1)) (read (g (⟨k%(k+2), Nat.mod_lt _ (by omega)⟩ : Fin (k+2))
     (Fin.last (k+1)) ⟨z%(k+2), Nat.mod_lt _ (by omega)⟩))
 
@@ -28,18 +25,18 @@ def test (k : Nat) (r : Nat → Nat → Formula) (a b : TermView) :=
 
 open LTF.B.ArithGraph (addition multiplication exponentiation)
 
-def radix (k : Nat) (d : TermView) := calc k addition d (lit 1)
-def scale (k : Nat) (d a b : TermView) := calc k exponentiation (radix (k+2) d)
-  (calc (k+2) addition b (calc (k+4) multiplication d a))
+def radix (k : Nat) (d : TermView) := binaryTerm k addition d (lit 1)
+def scale (k : Nat) (d a b : TermView) := binaryTerm k exponentiation (radix (k+2) d)
+  (binaryTerm (k+2) addition b (binaryTerm (k+4) multiplication d a))
 
-def rhs (d a b x : TermView) := calc 164 addition (eq 161)
-  (calc 166 multiplication (scale 168 d a b)
-    (calc 168 addition x (calc 170 multiplication (radix 172 d) (eq 160))))
+def rhs (d a b x : TermView) := binaryTerm 164 addition (eq 161)
+  (binaryTerm 166 multiplication (scale 168 d a b)
+    (binaryTerm 168 addition x (binaryTerm 170 multiplication (radix 172 d) (eq 160))))
 
 def nt (i : Nat) := read (B.ArithGraph.natural (slot i))
 def cell (d a b x : TermView) :=
   conj (test 160 mem x (radix 162 d))
-    (guarded 160 (nt 160) (conj (test 161 mem (eq 160) (calc 163 addition (eq 2) (lit 1)))
+    (guarded 160 (nt 160) (conj (test 161 mem (eq 160) (binaryTerm 163 addition (eq 2) (lit 1)))
       (guarded 161 (nt 161) (conj (test 162 mem (eq 161) (scale 164 d a b))
         (test 162 eq (eq 2) (rhs d a b x))))))
 

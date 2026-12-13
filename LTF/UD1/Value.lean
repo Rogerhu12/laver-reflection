@@ -28,10 +28,10 @@ def evalAt (j z : Nat) := ex 158 (ex 149 (conj (lit 2 158) (conj (eq j 149) (raw
 def sizeTerm (z : Nat) := (evalAt 1 144).change 144 z
 
 def enlarge : Rule (Powers.power 158 1 70) (rawPow 1 70) :=
-  Alpha.sound 300 _ _ (by decide)
+  Alpha.sound 300 _ _ (by decide +kernel)
 
 def contract : Rule (rawPow 1 144) (Powers.power 158 1 144) :=
-  Alpha.sound 300 _ _ (by decide)
+  Alpha.sound 300 _ _ (by decide +kernel)
 
 def readSize : Rule (evalAt 1 144) (pow2 1 144) := by
   let t := conj (lit 2 158) (conj (eq 1 149) (rawPow 149 144))
