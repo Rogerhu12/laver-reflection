@@ -1,4 +1,5 @@
 import LTF.F.FixedVisits
+import LTF.D.EdgeRead
 
 /-! Test the rows used by H5.extra at the actual value of the
 numeric label beta(0). The proof uses the non-record branch as well
@@ -41,13 +42,62 @@ theorem nilNotRecord (ρ : Fin 8 → M) : ¬ sat (ext nilName ρ) q.record := by
   have e := (pair_inj eq).2
   exact not_lt_zero _ (lt_of_lt_of_le (pair_pos _ _) (show le _ (num 0) from .inr e.symm))
 
+section
+open LTF.D.Internal (readF actionF witnessesF fixesF fixBody hitF below)
+open LTF.D.Internal.Coordinates (family familyInst assign)
+open LTF.D.Internal.Supply (adjacent column radix)
+open LTF.G.UnitPA.Coded (tests visitTest edgeF walk movedPrefix samePrefix parameters)
+open Laver.Arith.Term (var)
+variable {n : Nat}
+
+private def rawRead : Form 4 := readF (var 0) (var 1) (var 2) (var 3)
+
+private theorem dataAt (σ : Fin n → M) (s t u v : Term n) :
+    sat σ (readF s t u v) ↔
+    sat (ext (val σ s) (ext (val σ t) (ext (val σ u) (fun _ : Fin 1 => val σ v))))
+      rawRead := by
+  let f : Sub 4 n := Fin.cases s (Fin.cases t (Fin.cases u (fun _ => v)))
+  change sat σ ((readF (var 0) (var 1) (var 2) (var 3)).sub f) ↔ _
+  rw [sat_sub]
+  apply Iff.of_eq
+  apply congrArg (fun η => sat η rawRead)
+  repeat' first | apply Joint.Decode.coordinate | rfl | exact Joint.Decode.emptyEq
+
+private def rawAction : Form 5 := actionF (var 0) (var 1) (var 2) (var 3) (var 4)
+
+private theorem moveAt (σ : Fin n → M) (s t u v w : Term n) :
+    sat σ (actionF s t u v w) ↔
+    sat (ext (val σ s) (ext (val σ t) (ext (val σ u) (ext (val σ v)
+      (fun _ : Fin 1 => val σ w))))) rawAction := by
+  let f : Sub 5 n := Fin.cases s (Fin.cases t (Fin.cases u (Fin.cases v (fun _ => w))))
+  change sat σ (rawAction.sub f) ↔ _
+  rw [sat_sub]
+  apply Iff.of_eq
+  apply congrArg (fun η => sat η rawAction)
+  repeat' first | apply Joint.Decode.coordinate | rfl | exact Joint.Decode.emptyEq
+
+private theorem rowAt (σ : Fin n → M) (a b c d e f : Term n) :
+    sat σ (witnessesF a b c d e f) ↔
+    sat (ext (val σ f) (ext (val σ e) (ext (val σ d) (ext (val σ c)
+      (ext (val σ b) (fun _ : Fin 1 => val σ a)))))) family := by
+  rw [← familyInst,sat_sub]
+  apply Iff.of_eq
+  apply congrArg (fun η => sat η family)
+  repeat' first | apply Joint.Decode.coordinate | rfl | exact Joint.Decode.emptyEq
+
 /-- The constant-test visit has no occurrence of the second input. -/
 theorem visitInput (ρ : Fin 9 → M) (k x y t y' : M)
     (h : sat (ext t (ext y (ext x (ext k ρ)))) visit) :
     sat (ext t (ext y' (ext x (ext k ρ)))) visit := by
   rw [visit,hidden] at h ⊢
   obtain ⟨η,hη⟩ := h
-  exact ⟨η,hη⟩
+  refine ⟨η,?_⟩
+  simp only [tests,List.foldr,parameters,visitTest,edgeF,walk,movedPrefix,samePrefix,
+    D.Internal.Supply.edge,column,adjacent,hitF,fixesF,fixBody,below,
+    sat_read,dataAt,rowAt,moveAt,sat_and,sat_ex,sat,val_lift] at hη ⊢
+  exact hη
+
+end
 
 theorem changeRead (ρ : Fin 8 → M) (Z k x y t : M)
     (no : ¬ sat (ext Z ρ) q.record)
