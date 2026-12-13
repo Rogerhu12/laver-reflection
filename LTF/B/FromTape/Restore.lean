@@ -1,4 +1,5 @@
 import LTF.B.FromTape.Shift
+import LTF.B.FromTape.Pad
 
 /-! The same certificate gives both safe specialization graphs.
 At an old binder for x the forward scan stops. The reverse scan
@@ -139,6 +140,22 @@ theorem reversible (x : M) (w : Formed a) (small : lt a t) (e : x ≠ t) :
   obtain ⟨b,h⟩ := openAt x w small
   exact ⟨b,h.view.2.2.1,h.forward,h.backward,h.free e⟩
 
+theorem Shift.allBinder (h : Shift x t a b) (bound : lt (allS x a) t) :
+    Pad.Both (allS x a) (allS t b) := by
+  obtain ⟨_,wa,wb,_⟩ := h.view
+  exact ⟨(h.forward.specialize wa wb).bindAfter (Absence.high (Syntax.all x wa) bound),
+    (h.backward.specialize wb wa).bindAfter (h.free (smaller (k := 4) bound).1)⟩
+
+theorem Shift.exBinder (h : Shift x t a b) (bound : lt (Source.exS x a) t) :
+    Pad.Both (Source.exS x a) (Source.exS t b) := by
+  have g : lt (allS x (negS a)) t :=
+    lt_trans (lt_trans (fst_lt_pair _ _) (snd_lt_pair _ _)) bound
+  exact ((h.neg (smaller (k := 4) g).2).allBinder g).neg
+
+#check Shift.allBinder
+#print axioms Shift.allBinder
+#check Shift.exBinder
+#print axioms Shift.exBinder
 #check reversible
 #print axioms reversible
 end LTF.B.FromTape.Fresh

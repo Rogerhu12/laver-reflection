@@ -45,11 +45,11 @@ private theorem impUnder (p : Under C x a) (q : Under C b y) :
   exact ⟨p.1,Syntax.imp w (Syntax.imp wx wy),
     (Local.discharge p.1 (Local.discharge w (Local.discharge wx v))).closed⟩
 
-private theorem Bi.neg (p : Bi C a x) : Bi C (negS a) (negS x) :=
+theorem Bi.neg (p : Bi C a x) : Bi C (negS a) (negS x) :=
   ⟨Under.turn p.2,Under.turn p.1⟩
-private theorem Bi.imp (p : Bi C a x) (q : Bi C b y) : Bi C (impS a b) (impS x y) :=
+theorem Bi.imp (p : Bi C a x) (q : Bi C b y) : Bi C (impS a b) (impS x y) :=
   ⟨impUnder p.2 q.1,impUnder q.2 p.1⟩
-private theorem Bi.conj (p : Bi C a x) (q : Bi C b y) : Bi C (andS a b) (andS x y) :=
+theorem Bi.conj (p : Bi C a x) (q : Bi C b y) : Bi C (andS a b) (andS x y) :=
   (p.imp q.neg).neg
 
 private theorem fromBottom (w : Formed C) (x y : M) : Under C (bot x) (bot y) := by

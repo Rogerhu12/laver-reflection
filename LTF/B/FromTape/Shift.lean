@@ -27,6 +27,25 @@ theorem definableShift (x t : M) : Definable₂ (Shift x t) := by
   unfold bit pair S
   definable
 
+theorem shiftFour : Definable₄ (Shift (M := M)) := by
+  have dw := Syntax.formed_def (M := M)
+  unfold Definable₄ Shift Closed Rule Next Change equal member negS impS allS H.pack Table
+  simp only [List.foldr]
+  repeat' first
+    | apply dt_var
+    | apply dt_const
+    | apply dt_pair
+    | apply dp_bit
+    | apply app₁ dw
+    | apply dp_eq
+    | apply dp_lt
+    | apply dp_not
+    | apply dp_and
+    | apply dp_or
+    | apply dp_imp
+    | apply dp_all
+    | apply dp_ex
+
 private theorem mono {P Q : M → M → Prop} (h : Rule x t P a b)
     (f : ∀ i j, P i j → Q i j) : Rule x t Q a b := by
   refine ⟨h.1,h.2.1,h.2.2.1,?_⟩
