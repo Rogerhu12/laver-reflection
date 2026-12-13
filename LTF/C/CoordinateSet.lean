@@ -22,7 +22,7 @@ private def link (x y : Nat) := ex 126 (conj (pieceAt 115 126 y) (mem x 126))
 private def narrow := conj (Height.clean 125)
   (Height.tests D (imp (Height.cell 125) (Height.inSquare 126)))
 
-private def trans : Tree (imp rankData (Endpoint.trans D)) := by
+def trans : Tree (imp rankData (Endpoint.trans D)) := by
   have h : Seq [rankData] (conj smallLimit smallStage) := ⟨IdentityDiagonal.localRank⟩
   have u : Seq [rankData] (imp (conj smallLimit smallStage) (Endpoint.trans D)) :=
     ((Seq.mp.liftTree (Tree.generalize 1 (Tree.generalize 3 OpenB.transitiveDomain))).inst
@@ -40,7 +40,7 @@ private def restrictPiece : Tree (imp (piece 115 126 125) narrow) := by
     exact Seq.intro (r.first.weak.mp Seq.top).first
   exact (Seq.pair h.first p).intro.proof
 
-private def bounded : Tree (imp rankData (imp (mem 126 D)
+def bounded : Tree (imp rankData (imp (mem 126 D)
     (imp (piece 115 126 125) (mem 125 D)))) := by
   let Γ := [piece 115 126 125,mem 126 D,rankData]
   have h : Seq Γ rankData := Seq.top.weak.weak

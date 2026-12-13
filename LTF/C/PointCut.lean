@@ -23,7 +23,7 @@ private theorem fresh {i : Nat} {Γ : List Formula}
   intro a ha
   simpa using List.all_eq_true.mp h a ha
 
-private def indices : Tree (imp input atCut) := by
+def indices : Tree (imp input atCut) := by
   have h : Seq [input] input := Seq.top
   have d := h.second.second.first
   have s := d.second.first

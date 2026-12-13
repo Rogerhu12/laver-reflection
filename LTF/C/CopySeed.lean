@@ -14,7 +14,7 @@ set_option maxRecDepth 8192
 def names := [80,81,82,83,84,85,86,87,88,89,90,93,95,27]
 def copyGoal := Statement.backwards (Height.block names seed)
 
-private def oldNames := [31,0,1,2,3,4,5,7,8,9,36,6,33,34]
+def oldNames := [31,0,1,2,3,4,5,7,8,9,36,6,33,34]
 private def oldRanks := conj OpenB.low (conj OpenB.high (conj OpenB.aboveω
   (conj OpenB.increasing (conj OpenB.domainStage OpenB.targetStage))))
 private def oldChain := conj OpenB.sequenceMap (conj OpenB.zeroIndex
@@ -25,7 +25,7 @@ private def oldLast := conj (query 7 30 33) (conj (query 7 31 34) (conj (query 7
   (conj (mem 33 34) (conj (mem 34 36) (conj (query 5 33 34) (query 5 34 36))))))
 private def oldSize := conj (StrictTail.natural 30) (conj (succAt 30 31)
   (conj (succAt 31 0) (conj OpenB.sequenceDomain OpenB.natArg)))
-private def oldSeed := conj oldSize (conj oldRanks
+def oldSeed := conj oldSize (conj oldRanks
   (conj OpenB.elementary (conj oldChain oldLast)))
 private def packed := Height.block oldNames oldSeed
 private def oldGoal := all 31 (imp (succAt 31 0) (all 30 (imp (StrictTail.natural 30)
@@ -84,7 +84,7 @@ private def qChain := conj (read (B.EmbeddingFormula.mapsTo (87 : Fin 100) 93 82
       (all 94 (imp (mem 94 81) (read (B.EmbeddingFormula.iterateAt (87 : Fin 100) 86 94)))))))
 private def qLast := conj (query 87 0 95) (conj (query 87 80 27) (conj (query 87 81 90)
   (conj (mem 95 27) (conj (mem 27 90) (conj (query 86 95 27) (query 86 27 90))))))
-private def qSeed := conj sizeFacts (conj ranks
+def qSeed := conj sizeFacts (conj ranks
   (conj (read (B.EmbeddingFormula.elementary (86 : Fin 100) 84 85)) (conj qChain qLast)))
 private def qGoal := Statement.backwards (Height.block names qSeed)
 
@@ -106,6 +106,27 @@ private def canonical : Tree (imp qSeed seed) := by
         (Seq.pair t.first (Seq.pair t.second.first
           (Seq.pair (((j.inst 95 (by decide)).inst 27 (by decide)).first.mp t.second.second.first)
             (((j.inst 27 (by decide)).inst 90 (by decide)).first.mp t.second.second.second))))))
+  exact (Seq.pair h.first (Seq.pair h.second.first
+    (Seq.pair h.second.second.first (Seq.pair u v)))).intro.proof
+
+def reverse : Rule seed qSeed := by
+  have h : Seq [seed] seed := Seq.top
+  have e : Seq [seed] (all 20 (all 21 (all 22 (iff (query 20 21 22) (edge 20 21 22))))) :=
+    Seq.mp.liftTree (.generalize 20 (.generalize 21 (.generalize 22 EntryCanon.canonical)))
+  have s := e.inst 87 (by decide)
+  have j := e.inst 86 (by decide)
+  have a := h.second.second.second.first
+  have b := h.second.second.second.second
+  have u : Seq [seed] qChain := Seq.pair a.first (Seq.pair a.second.first
+    (Seq.pair (((s.inst 88 (by decide)).inst 89 (by decide)).second.mp a.second.second.first)
+      a.second.second.second))
+  have t := b.second.second.second
+  have v : Seq [seed] qLast := Seq.pair (((s.inst 0 (by decide)).inst 95 (by decide)).second.mp b.first)
+    (Seq.pair (((s.inst 80 (by decide)).inst 27 (by decide)).second.mp b.second.first)
+      (Seq.pair (((s.inst 81 (by decide)).inst 90 (by decide)).second.mp b.second.second.first)
+        (Seq.pair t.first (Seq.pair t.second.first
+          (Seq.pair (((j.inst 95 (by decide)).inst 27 (by decide)).second.mp t.second.second.first)
+            (((j.inst 27 (by decide)).inst 90 (by decide)).second.mp t.second.second.second))))))
   exact (Seq.pair h.first (Seq.pair h.second.first
     (Seq.pair h.second.second.first (Seq.pair u v)))).intro.proof
 

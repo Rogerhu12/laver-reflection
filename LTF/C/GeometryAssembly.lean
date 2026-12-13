@@ -1,3 +1,4 @@
+import LTF.C.GeometryPrefix
 import LTF.C.GeometryOrbit
 import LTF.C.MapIdentity
 import LTF.C.CopySeed
@@ -33,8 +34,6 @@ structure Remaining where
   realized : Rule leftGraphs Orbit.realized
   right : Rule leftGraphs (Height.block [Right.U,Right.P] powers)
   start : Rule powers Right.start
-  below : Rule powers Right.below
-  points : Rule powers Right.points
   cutRows : Rule powers (ex Diagonal.cuts system)
   action : Rule system Diagonal.action
   restrictDiagonal : Rule system Diagonal.restricts
@@ -120,8 +119,8 @@ def criticalStep (a : Remaining) : Rule system Stage.criticalData := by
     (parallelRules a.restrictDiagonal (parallelRules a.common a.transport))
   exact (Seq.pair ((Seq.mp.liftTree diagonalFree).mp c)
     (Seq.pair ((Seq.mp.liftTree a.start).mp p)
-    (Seq.pair ((Seq.mp.liftTree a.below).mp p)
-    (Seq.pair ((Seq.mp.liftTree a.points).mp p)
+    (Seq.pair ((Seq.mp.liftTree below).mp p)
+    (Seq.pair ((Seq.mp.liftTree points).mp p)
     (Seq.pair ((Seq.mp.liftTree d).mp h) ((Seq.mp.liftTree endpoints).mp p)))))).intro.proof
 
 def setup (a : Remaining) : Rule system LocalProduct.setup := by
