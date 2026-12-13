@@ -68,6 +68,7 @@ theorem giveTicket (ρ : Fin n → M) (k a b : Term n)
   refine ⟨fun d w l q h => ?_,fun _ _ _ _ => (ticketAt ρ _).mp hk⟩
   exact (HeadCheck.oneNe (pair_inj h).1).elim
 
+omit [IsPA M] in
 theorem readTicket (ρ : Fin n → M) (k a b : Term n)
     (hk : Evidence (val ρ (ticket k a b))) :
     sat ρ (Horn.prov numeralRules (ticket k a b)) :=

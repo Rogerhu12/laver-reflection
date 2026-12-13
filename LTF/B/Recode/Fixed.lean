@@ -51,7 +51,7 @@ private theorem groundScan (scan : Scan (Built (M := M))) {p : Tape} {a : Fm}
 
 private theorem firstExpr (ρ : Fin 0 → M) (a : X) :
     val ρ ((expr Circuit.regs a).sub (Trace.first machine)) = num (a.eval 1).code := by
-  let t := (expr Circuit.regs a).sub (Trace.first machine)
+  let t : Term 0 := (expr Circuit.regs a).sub (Trace.first machine)
   have h : val ρ t = num (t.eval Laver.Arith.empty) := sound (A.Outer.norm t) ρ
   unfold t at h
   rw [Laver.Arith.Term.eval_sub] at h
@@ -71,6 +71,7 @@ theorem stableStart (scan : Scan (Built (M := M))) (v : Nat) (hv : v ≤ 1) :
   rw [firstExpr]
   exact groundScan scan (inv_all 1 v hv)
 
+omit [IsPA M] in
 private theorem constantExpr (ρ σ : Fin 9 → M) {a : X} (ha : a.rigid = true) :
     val ρ (expr Circuit.regs a) = val σ (expr Circuit.regs a) := by
   induction a with
