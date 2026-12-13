@@ -1,4 +1,4 @@
-import LTF.B.Deduction
+import LTF.B.Conditional
 import LTF.B.Wire
 
 namespace LTF.B
@@ -124,8 +124,10 @@ opaque initBlock (v : Nat) (h : v ≤ 1) :
     Block false (imp (lit (emptyAt v)) (natAt v)) := (D.initial v h).block
 opaque stepBlock (v : Nat) (h : v ≤ 1) :
     Block true (imp (nxt v) (natAt v)) := (D.advance v h).block
-opaque endBlock {e s : Unary} (c : CInput e s) :
-    Block true (imp (two e) (goal s)) := (D.finish c).block
+def endBlock {e s : Unary} (c : CInput e s) :
+    Block true (imp (two e) (goal s)) :=
+  ⟨.mp (all 0 (upperBody e s)) (imp (two e) (goal s)) (condBlock e s).plan (.const c.tape),
+    .mp (condBlock e s).typed (.const c.correct rfl)⟩
 
 def start (v : Nat) (h : v ≤ 1) := (initBlock v h).plan.run 0 ⟨[],[]⟩
 def transition (k : Nat) (r : Reg) (v : Nat) (h : v ≤ 1) :=
