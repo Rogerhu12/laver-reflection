@@ -76,6 +76,7 @@ private def testSlots : Laver.Arith.Sub 12 28 :=
 private def Agree (k hole : Nat) (σ τ : Fin n → M) :=
   ∀ i : Fin n, i.val < k → i.val ≠ hole → σ i = τ i
 
+omit [Ops M] in
 private theorem keep {σ τ : Fin n → M} {k hole : Nat} (x : M)
     (h : Agree k hole σ τ) : Agree (k+1) (hole+1) (ext x σ) (ext x τ) := by
   intro i
@@ -84,6 +85,7 @@ private theorem keep {σ τ : Fin n → M} {k hole : Nat} (x : M)
   · intro hj ne
     exact h j (Nat.lt_of_succ_lt_succ hj) (fun e => ne (congrArg Nat.succ e))
 
+omit [Ops M] in
 private theorem omitCell {σ τ : Fin n → M} (x y : M)
     (h : Agree 9 9 σ τ) : Agree 10 0 (ext x σ) (ext y τ) := by
   intro i

@@ -76,6 +76,22 @@ theorem noRepresentation (h : OrderData) :
   obtain ⟨k,l,b,v,w,f,t⟩ := e
   exact sound noOrder (ext f (ext w (ext v (ext b (ext l (ext k σ)))))) t
 
+/-- Even without trim or invariance, the raw copy row suffices at
+this particular interpretation. All its points are high and there
+are no comparison pairs to check. -/
+theorem fromUnit (u : a.Unit (r.qualified q)) : Proof (r.qualified q) a.represented := by
+  apply I.consequence
+  intro N _ _ σ ctx
+  have row := soundCtx u σ ctx
+  change sat σ (.ex (.all (.iff (L1.Rows.rel 2 a.edge 0 1)
+    (.ex (L1.Rows.rel 3 a.copy 0 1))))) at row
+  simp only [sat,sat_iff,sat_ex,binary 2,binary 3,peel 2,peel 1,peel 0] at row
+  obtain ⟨w,hw⟩ := row
+  apply representedOf (allHighOf (emptyOff (notRecord σ)) (fun _ _ => universalMember))
+    (fun x y => sound noComparison σ y x)
+  exact ⟨w,fun y => (hw y).trans (imageAt σ y)⟩
+
+#print axioms fromUnit
 #print axioms noComparison
 #print axioms noOrder
 #print axioms noRepresentation

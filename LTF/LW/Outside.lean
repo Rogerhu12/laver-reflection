@@ -103,23 +103,36 @@ private theorem firstField {c b : M} (r : RecAt ρ (pair c b)) : lt c (ρ 3) := 
   rw [(pair_inj eq).1,code]
   exact fst_lt_pair _ _
 
-/-- A tagged visit makes a raw row for every marker. The last tail
-of the cell ensures this row cannot collide with the E descriptor.
-No second trial or new answer time is used. -/
+/-- A tagged visit gives a raw row at every marker. Make its seventh
+entry zero so that the new row itself lies below every positive marker.
+The final tail keeps the cell strictly above the trial code. -/
 theorem rowFor (h : sat (atRead ρ y z) visit) (p : M) :
-    ∃ w, ∀ x, Elt ρ x w ↔ Below ρ x p := by
+    ∃ w, (∀ r, lt (num 0) r → Below ρ w r) ∧ (∀ x, Elt ρ x w ↔ Below ρ x p) := by
   obtain ⟨c,l,u,v,P,_,_,move⟩ := visitData _ h
-  let d := pair p (pair l (ρ 3))
+  let zero : M := num 0
+  let rest := pair zero (pair zero (pair zero (pair zero (pair zero (ρ 3)))))
+  let d := pair p (pair l rest)
+  let tail := pair zero (pair (ρ 3) (pair u (pair v P)))
   let w := address d (ρ 3) u v P
-  have large : lt (ρ 3) d := lt_trans (snd_lt_pair _ _) (snd_lt_pair _ _)
-  have away : ¬ RecAt ρ w := fun hw => lt_asymm large (firstField (c := d)
-    (b := pair (num 0) (pair (ρ 3) (pair u (pair v P)))) hw)
-  have pos : sat (ext p (ext w ρ)) positive := (positive_spec ..).mpr
-    ⟨pair l (ρ 3),pair (num 0) (pair (ρ 3) (pair u (pair v P))),rfl⟩
+  have grow (a b : M) (bigger : lt (ρ 3) b) : lt (ρ 3) (pair a b) :=
+    lt_trans bigger (snd_lt_pair _ _)
+  have large : lt (ρ 3) d := grow p _ (grow l _ (grow zero _ (grow zero _
+    (grow zero _ (grow zero _ (snd_lt_pair zero (ρ 3)))))))
+  have away : ¬ RecAt ρ w :=
+    fun hw => lt_asymm large (firstField (c := d) (b := tail) hw)
+  have pos : sat (ext p (ext w ρ)) positive :=
+    (positive_spec ..).mpr ⟨pair l rest,tail,rfl⟩
   have got : Gets d (num 1) l := by
     rw [numeral 0]
-    exact gets_next p (gets_first l (ρ 3))
-  refine ⟨w,fun x => ⟨?_,?_⟩⟩
+    exact gets_next p (gets_first l rest)
+  have last : Gets d (num 6) zero := by
+    rw [numeral 5,numeral 4,numeral 3,numeral 2,numeral 1,numeral 0]
+    exact gets_next p (gets_next l (gets_next zero (gets_next zero (gets_next zero
+      (gets_next zero (gets_first zero (ρ 3)))))))
+  refine ⟨w,?_,fun x => ⟨?_,?_⟩⟩
+  · intro r hr
+    exact (G.UnitPA.Coded.sat_cell (ext w (ext r ρ)) (.var 0) (.var 1) d tail rfl).mpr
+      (fun _ => ⟨zero,last,hr⟩)
   · intro e
     obtain ⟨⟨t,pt,b⟩,_⟩ := readOutside away (not_numeric ρ p x w pos) e
     rwa [G.UnitPA.positive_unique ρ p t w pos pt]
