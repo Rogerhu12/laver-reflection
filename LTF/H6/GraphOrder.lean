@@ -71,7 +71,7 @@ theorem target_order (a : target (ord i k) u) (b : target (ord j l) v) :
       rw [comparable,comparable]
       exact or_congr succOrder.symm (and_congr
         ⟨fun e => congrArg S e,succ_inj⟩ Iff.rfl)
-    · exact iff_of_false (late n p q) (late n (S p) q)
+    · exact iff_of_false (late n p k) (late n (S p) k)
   · rcases b with ⟨r,s,ff,rfl⟩|⟨_,rfl⟩
     · obtain ⟨rfl,rfl⟩ := ord_inj ff
       exact iff_of_true (comparable.mpr (.inl (early n r)))
@@ -95,7 +95,7 @@ theorem target_member (a : target x u) (b : target (ord j l) v) :
   rcases a with ⟨i,k,ex,_⟩|⟨_,rfl⟩
   · exact (o ⟨_,_,ex⟩).elim
   · obtain ⟨p,q,rfl⟩ := target_ordinal b
-    exact iff_of_false (bad ..) (bad ..)
+    exact iff_of_false (bad j l) (bad p q)
 
 theorem graph_member (a : G.Reads mem (graph h) x u)
     (b : G.Reads mem (graph h) (ord j l) v) : mem x (ord j l) ↔ mem u v :=

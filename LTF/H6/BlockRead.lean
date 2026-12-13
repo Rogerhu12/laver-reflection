@@ -21,7 +21,7 @@ set_option pp.proofs false
 
 variable {M : Type} [Ops M] {n : Nat}
 
-private theorem provAt (ρ : Fin n → M) (k c d p : Term n) :
+theorem provAt (ρ : Fin n → M) (k c d p : Term n) :
     sat ρ (B.Internal.Horn.prov I.Translate.program (B.Internal.nodeT 5 [k,c,d,p])) ↔
       Prov (val ρ k) (val ρ c) (val ρ d) (val ρ p) := by
   let σ : Laver.Arith.Sub 4 n := Fin.cases k (Fin.cases c (Fin.cases d (Fin.cases p Fin.elim0)))

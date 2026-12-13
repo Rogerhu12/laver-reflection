@@ -85,10 +85,14 @@ def Row (P : M → M → Prop) (i w : M) :=
   ∃ y, P i y ∧ G.OP mem (ord (num 0) i) y w
 
 omit [IsPA M] in
-theorem rowDef (dp : Definable₂ P) : Definable₂ (Row P) := by
-  have dm := memDef (M := M)
-  unfold Row G.OP G.Double ord pair S
+private theorem rowFor (R : M → M → Prop) (dm : Definable₂ R) (dp : Definable₂ P) :
+    Definable₂ (fun i w => ∃ y, P i y ∧ G.OP R (ord (num 0) i) y w) := by
+  unfold G.OP G.Double ord pair S
   definable
+
+omit [IsPA M] in
+theorem rowDef (dp : Definable₂ P) : Definable₂ (Row P) :=
+  rowFor mem memDef dp
 
 theorem graph (dp : Definable₂ P)
     (ok : ∀ i, lt i n → ∃ x, domain x h ∧ P i x) :

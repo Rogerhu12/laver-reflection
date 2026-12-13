@@ -79,7 +79,9 @@ theorem typed (d : Witness σ) (i : Fin 14) (b : i.val < 6) :
     change domain (σ 5) _
     rw [d.numEq]
     exact Names.finite_dom _ _
-  | ⟨_+6,_⟩ => omega
+  | ⟨z+6,_⟩ =>
+    change z+6 < 6 at b
+    omega
 
 def assignment (d : Witness σ) (i : Nat) : Obj (S (h σ)) :=
   ⟨σ (Semantics.index 6 i),typed d _ (by simp only [Semantics.index]; omega)⟩
@@ -97,12 +99,12 @@ theorem raw (d : Witness σ) : sat σ (un 6 a.raw 1) := by
   exact Adjacent.chosen stage (env 6 σ)
 
 theorem ordered (d : Witness σ) : sat σ (Top.ordered a) := by
-  apply (Semantics.member stage σ 4 3 (typed d 3 (by decide))).mpr
+  apply (Semantics.member (j := 6) stage σ 4 3 (typed d 3 (by decide))).mpr
   rw [d.left,d.right,Names.comparable]
   exact .inl (lt_succ_self _)
 
 theorem nested (d : Witness σ) : sat σ (Top.member a 6 2 1) := by
-  apply (Semantics.member stage σ 2 1 (typed d 1 (by decide))).mpr
+  apply (Semantics.member (j := 6) stage σ 2 1 (typed d 1 (by decide))).mpr
   rw [d.src,d.tgt,norm]
   exact Names.strict _
 

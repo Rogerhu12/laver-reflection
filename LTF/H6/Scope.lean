@@ -123,7 +123,7 @@ theorem contained (h i j : M) (ne : j ≠ i) :
   have dv := t.2 h dx dx
   obtain ⟨a,k⟩ := Choice.nextExists e i v
   apply Choice.negate
-  apply Choice.negativeAll dv w k
+  apply Choice.negativeAll (D := Tower.names h) (W := Choice.chart selector) dv w k
   apply Choice.negativeNeg
   apply Choice.positiveMem.mpr
   intro y z hy hz

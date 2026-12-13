@@ -12,6 +12,7 @@ def disjCode (a b : M) := atom 3 (negCode a) b
 def iffCode (a b : M) := conjCode (atom 3 a b) (atom 3 b a)
 def existsCode (i y : M) := negCode (atom 4 i (negCode y))
 
+omit [IsPA M] in
 theorem Realizes.map (h : Realizes D W e a P) (k : P ↔ Q) :
     Realizes D W e a Q := by
   intro c

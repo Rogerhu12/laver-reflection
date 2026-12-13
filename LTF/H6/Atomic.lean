@@ -84,7 +84,7 @@ theorem from_tarski (n V F S : Fin m) (ht : Holds r θ (tarski n V F S).body) :
   rw [tarski,holds_conj] at ht
   intro s hs
   have g := ht.2 s
-  simp only [holds_arr,holds_maps,holds_conj,read_old] at g
+  simp only [holds_arr,holds_maps,holds_conj,read_old,read_new] at g
   have x := (g hs).1
   have y := (g hs).2.1
   have eqn := from_rule 0 eq Eq (fun _ => holds_eq) _ _ _ x

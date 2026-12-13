@@ -27,8 +27,10 @@ variable [IsPA M] {x y a d t e p s r u : M} {D : M → Prop} {W : Choices M}
 
 theorem renamed {i j z : M} (same : ∀ v w, Lookup e x v → Lookup e y w → v = w)
     (f : changeIndex x y i j) (g : Lookup e i z) : Lookup e j z := by
-  rcases f with ⟨rfl,rfl⟩ | ⟨_,rfl⟩
-  · obtain ⟨w,k⟩ := Diagonal.existsLookup e y
+  rcases f with ⟨eqx,eqy⟩ | ⟨_,rfl⟩
+  · rw [eqx] at g
+    rw [eqy]
+    obtain ⟨w,k⟩ := Diagonal.existsLookup e y
     rw [same z w g k]
     exact k
   · exact g
