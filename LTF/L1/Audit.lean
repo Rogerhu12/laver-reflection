@@ -1,4 +1,4 @@
-import LTF.L1.Assembly
+import LTF.L1.Fixed
 
 /-! Verify both the types of the six outputs and their argument order
 at the actual PA consumers. No independent target is declared. -/
@@ -25,6 +25,11 @@ example : Proof r.selected I.Trial.atTriple.lift.lift.lift :=
 
 example (ρ : Env 8) (h : Holds ρ r.selected) : restriction.law.eval ρ :=
   E.Coded.standard r ρ h
+
+example : Proof r.selected (.iff (.ex Clock.clock)
+    (.and (.neg (.lt Clock.trialLength (.num 323)))
+      (.neg (.lt Clock.trialLength (.add (.var 0) (.num 322)))))) :=
+  Clock.criterion r
 
 example : restriction.Make r.selected := E.Coded.make r
 example : restriction.Time r.selected := E.Coded.time _
@@ -84,6 +89,7 @@ example (item : Form 5) (test : Form 8) (D : Block.Data) (s : Form 7) (l : Form 
 #print axioms Clock.heightBound
 #print axioms Clock.suffixBound
 #print axioms Clock.precise
+#print axioms Clock.criterion
 #print axioms Clock.necessary
 #print axioms ZFStep.zf
 #print axioms Rows.wf
@@ -99,3 +105,60 @@ example (item : Form 5) (test : Form 8) (D : Block.Data) (s : Form 7) (l : Form 
 #print axioms L1.grouped
 
 end LTF.L1.Audit
+
+namespace LTF.L1.AuditFixed
+open Laver.Arith
+open LTF.I.Lines (Reading)
+open LTF.E.Coded (restriction)
+open LTF.F.Internal
+open LTF.F.Joint.Decode (reading linked semanticCtx)
+
+open LTF.Endpoint (r q a)
+open LTF.I.Direct (Recode independent implementation)
+
+set_option maxRecDepth 4096
+
+example : r = reading Endpoint.candidate (linked Endpoint.extra Endpoint.block)
+    Endpoint.Signs.truth Endpoint.Signs.level := rfl
+example : q = restriction := rfl
+example : Clock.visit = Endpoint.available := Fixed.visitEq
+example : Proof r.selected Endpoint.available → Proof r.selected Clock.minimum := Fixed.bounds
+
+example : a.WellFounded (r.qualified q) := Fixed.wf
+
+variable (o : Fixed.Obligations)
+include o
+
+example : r.ZF := L1.zf (Fixed.leaves o)
+example : r.Top q a := L1.top (Fixed.leaves o)
+example : r.Back := L1.down (Fixed.leaves o)
+example : a.Inclusion (r.qualified q) := L1.inc (Fixed.leaves o)
+example : a.Invariant (r.qualified q) := L1.inv (Fixed.leaves o)
+
+example : Proof (r.qualified q) Endpoint.certificate := Fixed.record o
+example : Proof r.selected (r.level.inst Reading.height) :=
+  r.topOfRecord q a (E.Coded.make r) (E.Coded.time _) o.domain
+    (E.Coded.decision _) o.forward o.reverse (Endpoint.unitRow o.domain (Fixed.available o))
+    o.trim Fixed.wf (L1.inc (Fixed.leaves o)) (L1.inv (Fixed.leaves o)) (L1.top (Fixed.leaves o))
+
+/-- The result goes directly to H5's sole public endpoint. -/
+example (c : B.UpperInput) (d : I.Coordinates)
+    (cover : Proof I.Schedule.bad (.all (.ex r.plan.schedule.batch.cover)))
+    (b : Proof (semanticCtx Endpoint.Signs.truth) (Block.beginBlock Endpoint.block))
+    (u : Proof (semanticCtx Endpoint.Signs.truth) (Block.openBinder Endpoint.block))
+    (m : Proof (semanticCtx Endpoint.Signs.truth) (Block.matrix Endpoint.block))
+    (l : r.Logical) (mp : r.Apply) (g : r.Generalize)
+    (hc : Recode independent implementation) (ic : Recode implementation independent) :
+    PA (.iff LaverReflection.LT LaverReflection.RFN) :=
+  Endpoint.endpoint (Fixed.fill o c d cover b u m l mp g hc ic)
+
+#check Fixed.fill
+#print axioms Fixed.bounds
+#print axioms Fixed.upper
+#print axioms Fixed.matching
+#print axioms Fixed.exterior
+#print axioms Fixed.record
+#print axioms Fixed.selected
+#print axioms Fixed.fill
+
+end LTF.L1.AuditFixed
