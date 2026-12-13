@@ -40,7 +40,8 @@ The [work ledger](docs/WORK_LEDGER.md) identifies the checked inputs.
 | [Lower direction](LTF/Integration/Readback.lean) | The grouped test recovers histories and names. The remaining inputs to `Decode.finish` include trial supply, stage realizations, semantic line rules and the arithmetic sign |
 | [Proof classification](LTF/B/Classify.lean) | PA classifies the head of any accepted proof into the five cases used by the line interpretation |
 | [Representation](LTF/G/CodedUnit.lean) | The inclusion has a raw row for a qualified true-test query, with the other level conditions shown in `Coded.top` |
-| [Statement agreement](LTF/H/Substitution.lean) | Independent formation and substitution imply their implementation counterparts for the same closed instance |
+| [Restriction record](LTF/E/Make.lean) | The same record has proofs of creation, timing and sign choice. Its domain and the two comparison sequents are open in PA |
+| [Statement agreement](LTF/A/DirectBridge.lean) | Formation and substitution preserve the same instance in [both directions](LTF/H/Substitution.lean). Proof conversion and truth readback are open |
 | [Line interpretation](LTF/I/Integration.lean) | A separate expansion of the lower argument into PA sequents about one proof tape, records and adjacent levels |
 | [Assembly](LTF/Integration/Assembly.lean) | Closed conditional implications linking the fixed formulas, the ZF tape checks and the trial histories |
 
