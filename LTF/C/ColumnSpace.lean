@@ -47,7 +47,7 @@ private def pairBound : Tree (imp covers (imp (conj (elt 42) (elt 43))
 
 def square := all 42 (all 43 (imp (conj (elt 42) (elt 43)) (EntryCanon.query 62 42 43)))
 
-private def cells : Tree (imp covers square) := by
+def cells : Tree (imp covers square) := by
   let Γ := [conj (elt 42) (elt 43),covers]
   have b : Seq Γ (imp (op 16 42 43) (mem 16 62)) :=
     ((Seq.mp.liftTree pairBound).mp Seq.top.weak).mp Seq.top
