@@ -1,3 +1,4 @@
+import LTF.LT3.Visit
 import LTF.Endpoint.Fixed
 
 /-! Incidence in the fixed upper world. The answer in the constant
@@ -26,10 +27,6 @@ private theorem readRecord (ρ : Fin 8 → M) (z k x y t : M)
     E.Coded.rawRecord, hide, sat_ex, E.Coded.Data.equations, sat_and] at h ⊢
   obtain ⟨s,H,N,B,P,X,L,R,trial,desc,_⟩ := h
   exact ⟨s,H,N,B,P,X,L,R,trial,desc⟩
-
-private theorem visitChange (σ : Fin 11 → M) (t y v : M) :
-    sat (ext t (ext y σ)) visit ↔ sat (ext t (ext v σ)) visit := by
-  rfl
 
 private theorem otherInput (ρ : Fin 8 → M) (z k x y t : M)
     (no : ¬ sat (ext z ρ) q.record)
