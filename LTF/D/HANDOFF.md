@@ -36,6 +36,22 @@ actual `ltSentence`. For every t it requests the certificate for t+1 and
 extracts the negative zero test at column 2^t of row 1. This uses induction
 for positivity of powers and an explicit existential elimination rule.
 
+`Internal.sixthProof : Laver.Arith.PA Internal.sixthSentence` specializes
+the bounded family of row witnesses at 5. `Internal.Window.proof` is a PA
+derivation of `Internal.Window.sentence`. Its 28 universally quantified slots
+are specified by `Window.slots`. It uses source columns as base-s digit
+blocks, with the six digits tied to each block by `readF`. The table is the
+original arithmetic certificate in base 2^s+1. `actionF` requires both
+arguments below s and tests exact 2-adic valuation of the looked-up value.
+See `action_eval` and `fixes_eval` for their standard interpretations.
+
+`Window.input` asks for two bands of coordinates with the endpoint
+separations, the indexed edge witnesses to T, the jump on the two source
+blocks, and B's two final coordinates in order. `Window.result` and its
+existential packaging give two seven-entry cell codes, strict order,
+eligibility, restricted transport and zero admission. This is a local
+implication. It does not produce those inputs from LT.
+
 The natural-number construction is separate from a PA proof. Internal
 table arithmetic, orbit iteration, construction of a coded synchronous
 ladder and full trial verification from `Laver.Arith.ltSentence` remain open.

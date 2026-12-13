@@ -1,5 +1,5 @@
 import LTF.D.Codec
-import LTF.D.Power
+import LTF.D.Window
 
 open LTF.D
 
@@ -31,3 +31,13 @@ open LTF.D
 
 #check Internal.ltPower
 #print axioms Internal.ltPower
+
+#check Internal.action_eval
+#print axioms Internal.action_eval
+#check Internal.fixes_eval
+#print axioms Internal.fixes_eval
+#check Internal.takeSix
+#print axioms Internal.sixthProof
+#check Internal.Window.derive
+#check Internal.Window.proof
+#print axioms Internal.Window.proof

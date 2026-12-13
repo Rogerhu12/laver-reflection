@@ -7,11 +7,11 @@ open Laver.Arith.Term (var num add mul pow)
 
 variable {n m : Nat} {Γ : Context n}
 
-theorem cancelTerm (t : Term n) (σ : Sub n m) (τ : Sub m n)
+theorem cancelTerm (t : Term n) (σ : Laver.Arith.Sub n m) (τ : Laver.Arith.Sub m n)
     (h : ∀ i, (σ i).sub τ = .var i) : (t.sub σ).sub τ = t := by
   induction t <;> simp_all [Term.sub]
 
-theorem cancelUp (σ : Sub n m) (τ : Sub m n)
+theorem cancelUp (σ : Laver.Arith.Sub n m) (τ : Laver.Arith.Sub m n)
     (h : ∀ i, (σ i).sub τ = .var i) :
     ∀ i, (σ.up i).sub τ.up = .var i := by
   intro i
@@ -19,7 +19,7 @@ theorem cancelUp (σ : Sub n m) (τ : Sub m n)
   · rfl
   · rw [show σ.up j.succ = (σ j).lift by simp [Sub.up], upTerm, h] <;> rfl
 
-theorem cancelForm (p : Form n) (σ : Sub n m) (τ : Sub m n)
+theorem cancelForm (p : Form n) (σ : Laver.Arith.Sub n m) (τ : Laver.Arith.Sub m n)
     (h : ∀ i, (σ i).sub τ = .var i) : (p.sub σ).sub τ = p := by
   induction p generalizing m with
   | eq x y | lt x y => simp only [Form.sub, cancelTerm _ σ τ h]
@@ -39,7 +39,7 @@ theorem repack {p : Form (n+1)} {Δ : Context (n+1)} (h : Proof Δ p) :
   change Proof Δ (.ex (p.sub (Sub.shift n).up))
   apply Proof.exI (var 0)
   have e : (p.sub (Sub.shift n).up).inst (var 0) = p := by
-    apply cancelForm
+    refine cancelForm p (Sub.shift n).up (Sub.plug (var 0)) ?_
     intro i
     refine Fin.cases ?_ (fun j => ?_) i
     · rfl
