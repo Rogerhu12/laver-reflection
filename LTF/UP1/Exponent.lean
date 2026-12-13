@@ -7,7 +7,7 @@ The arithmetic graph below is the graph in the translated power test.
 At exponent zero its two entries, from the starting clause and the
 output clause, have the same argument. Single-valuedness forces the
 output numeral to be one. On the orbit side the origin and the nonunit
-generator exclude exactly that numeral.
+generator excludeEarlier exactly that numeral.
 -/
 namespace LTF.UP1
 open LTF.C LTF.C.Hilbert
@@ -137,7 +137,7 @@ private def originContradiction : Seq ctx (eq g I) := by
   have e := h.second.second.mp (Seq.deny m.weak z)
   exact Seq.obtainEx e atOrigin (fresh (by decide)) (by decide)
 
-private def exclude : Rule data (neg (isOne 70)) := by
+private def excludeEarlier : Rule data (neg (isOne 70)) := by
   have h : Seq ctx data := Seq.top.weak.weak
   have n := Seq.deny originContradiction h.second.first
   have r := Seq.gen 0 n.intro (fresh (by decide))
@@ -149,7 +149,7 @@ def notOne : Rule counted (neg (isOne 70)) := by
   have o := d.second.second.second.first.first.second.second
   have g' := (Seq.mp.liftTree RightPower.generator).mp d
   have k : Seq [counted] data := Seq.pair o (Seq.pair g' h.second.first.second.second.first)
-  exact ((Seq.mp.liftTree exclude).mp k).intro.proof
+  exact ((Seq.mp.liftTree excludeEarlier).mp k).intro.proof
 
 private def positive : Rule (conj (inductiveAtZero.change 0 1) (neg (vacuous 1)))
     Witness.positive := by

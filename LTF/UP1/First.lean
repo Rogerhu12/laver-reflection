@@ -1,4 +1,5 @@
 import LTF.U1.Orbit
+import LTF.C.Growth
 
 /-!
 # P01. From the return index to the least positive length
@@ -22,25 +23,8 @@ private theorem fresh {n : Nat} {Γ : List Formula}
 
 /-- A version usable at every index, including the domain of a later
 least-element argument. -/
-def transitiveNatural : Tree (Induction.result (transitive 0)) := by
-  have z : Seq [vacuous 4] (transitive 4) := by
-    apply Seq.gen 1 _ (fresh (by decide))
-    apply Seq.intro
-    have h : Seq [vacuous 4] (neg (mem 1 4)) :=
-      (Seq.top : Seq [vacuous 4] (vacuous 4)).inst 1 (by decide)
-    exact Seq.boom Seq.top h.weak
-  have a : Tree (Induction.base (transitive 0)) :=
-    Tree.generalize 4 z.intro.proof
-  have s : Seq [succAt 4 5,transitive 4] (transitive 5) := by
-    let t := Tree.generalize 30 (Tree.generalize RankRule.D SuccTrans.transfer)
-    have u : Seq [succAt 4 5,transitive 4]
-        (imp (transitive 4) (imp (succAt 4 5) (conj (transitive 5) (mem 4 5)))) :=
-      ((Seq.mp.liftTree t).inst 4 (by decide)).inst 5 (by decide)
-    exact ((u.mp Seq.top.weak).mp Seq.top).first
-  have b : Tree (Induction.step (transitive 0)) :=
-    Tree.generalize 4 (Seq.gen 5 s.intro (fresh (by decide))).intro.proof
-  exact Tree.mp (Tree.mp (Induction.unrestricted (transitive 0)
-    ⟨by decide,by decide,by decide,by decide⟩) a) b
+def transitiveNatural : Tree (Induction.result (transitive 0)) :=
+  Tree.generalize 0 NatTrans.derive
 
 namespace FirstLength
 
@@ -107,7 +91,7 @@ private def earlier : Seq (entry::trial) (mem 150 14) := by
     eqMove (d.weak.mp n) b.weak rfl
   exact Seq.raa m Seq.top
 
-private def exclude : Seq trial (all 150 (neg entry)) := by
+private def excludeEarlier : Seq trial (all 150 (neg entry)) := by
   have l : Seq (entry::trial) (First.limit 14) := Seq.top.weak.weak.weak
   have q : Seq (entry::trial) (imp (mem 150 14) (neg (Orbit.atUnit 150))) :=
     l.second.second.inst 150 (by decide)
@@ -130,7 +114,7 @@ private def minimal : Seq ctx (all 151 (imp (mem 151 70)
     (Seq.mp.liftTree nonempty.intro.proof).mp Seq.top.weak
   have z : Seq Γ (neg (conj (vacuous 151) (eq I I))) :=
     Seq.deny Seq.top.first n.weak
-  exact Seq.gen 151 (Seq.deny exclude.weak.weak (h.mp z)).intro.intro
+  exact Seq.gen 151 (Seq.deny excludeEarlier.weak.weak (h.mp z)).intro.intro
     (fresh (by decide))
 
 def fromLimit : Rule (First.limit 14) (ex 70 length) := by
