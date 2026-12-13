@@ -1,3 +1,4 @@
+import LTF.F.LinkedCover
 import LTF.F.Fair
 import LTF.F.Sweep
 import LTF.F.Finite

@@ -12,49 +12,90 @@ private theorem trialForNames (ρ : Fin 3 → M) (ctx : SatCtx ρ I.Schedule.bad
   obtain ⟨r,h⟩ := failureAt ρ ctx (S (add (ρ 2) (ρ 1)))
   exact ⟨r,((sat_and ..).mp h).1⟩
 
-theorem signLength (ρ : Fin 3 → M) (ctx : SatCtx ρ I.Schedule.bad) (m t e : M)
-    (h : sat (ext e (ext m (ext t ρ))) LTF.Endpoint.block.selected) :
-    Drops e t (num 0) := by
-  obtain ⟨b,hb⟩ := (sat_ex ..).mp h
+open LaverReflection (plus inc)
+
+private def nameFields (n : Nat) : Sub 5 (n+5) :=
+  Fin.cases (motive := fun _ => Term (n+5)) (.var 0) (Fin.cases
+    (inc (plus (LaverReflection.slot 0) (LaverReflection.slot 1)) (n+5))
+    (fun j => LaverReflection.slot (2 - j.val) (n+5)))
+
+private def layout (n : Nat) (t k : Term (n+4)) (A B C : Form (n+4)) (X Y : Form (n+6)) :
+    Form n :=
+  .ex (.ex (.ex (.ex (.and A (.and B (.and (.eq t (.add k (.var 1))) (.and C
+    (.all (.imp (I.datum.trial.sub (nameFields n))
+      (.ex (.and (.and (LTF.A.Outer.suffix (LaverReflection.slot (n-1) (n+6)) (.var 3) (.num 0)) X)
+        Y)))))))))))
+
+private theorem extractLength (n : Nat) (t k : Term (n+4)) (A B C : Form (n+4))
+    (X Y : Form (n+6)) (σ : Fin n → M) (r : M)
+    (get : ∀ b c d p, sat (ext r (ext p (ext d (ext c (ext b σ)))))
+      (I.datum.trial.sub (nameFields n)))
+    (h : sat σ (layout n t k A B C X Y)) :
+    ∃ b c d p v, val (ext p (ext d (ext c (ext b σ)))) t =
+        add (val (ext p (ext d (ext c (ext b σ)))) k) d ∧
+      Drops (val (ext v (ext r (ext p (ext d (ext c (ext b σ))))))
+        (LaverReflection.slot (n-1) (n+6))) d (num 0) := by
+  rw [layout,sat_ex] at h
+  obtain ⟨b,hb⟩ := h
   obtain ⟨c,hc⟩ := (sat_ex ..).mp hb
   obtain ⟨d,hd⟩ := (sat_ex ..).mp hc
   obtain ⟨p,hp⟩ := (sat_ex ..).mp hd
   have z := (sat_and ..).mp ((sat_and ..).mp ((sat_and ..).mp hp).2).2
-  have len : t = add (num 0) d := z.1
-  rw [zero_add] at len
   have allNames := ((sat_and ..).mp z.2).2
-  obtain ⟨r,hr⟩ := trialForNames ρ ctx
+  rw [sat] at allNames
   have atR := allNames r
-  have useR := atR (by
-    rw [sat_sub]
-    refine (show ∀ σ : Fin 5 → M, σ = ext r (ext (S (add (ρ 2) (ρ 1))) ρ) →
-        sat σ I.datum.trial from fun _ eq => eq.symm ▸ hr) _ ?_
-    repeat' first | apply coordinate | rfl | exact emptyEq)
-  obtain ⟨v,hv⟩ := (sat_ex ..).mp useR
+  rw [sat] at atR
+  obtain ⟨v,hv⟩ := (sat_ex ..).mp (atR (get b c d p))
   have suffix := ((sat_and ..).mp ((sat_and ..).mp hv).1).1
-  rw [len]
-  exact (sat_suffix ..).mp suffix
+  rw [sat_suffix] at suffix
+  exact ⟨b,c,d,p,v,z.1,suffix⟩
+
+private theorem signShape :
+    ∃ (A B C : Form 10) (X Y : Form 12),
+      LTF.Endpoint.block.selected = layout 6 (.var 6) (.num 0) A B C X Y :=
+  ⟨_,_,_,_,_,rfl⟩
+
+theorem signLength (ρ : Fin 3 → M) (ctx : SatCtx ρ I.Schedule.bad) (m t e : M)
+    (h : sat (ext e (ext m (ext t ρ))) LTF.Endpoint.block.selected) :
+    Drops e t (num 0) := by
+  obtain ⟨A,B,C,X,Y,shape⟩ := signShape
+  rw [shape] at h
+  obtain ⟨r,hr⟩ := trialForNames ρ ctx
+  have get (b c d p : M) : sat (ext r (ext p (ext d (ext c (ext b (ext e (ext m (ext t ρ))))))))
+      (I.datum.trial.sub (nameFields 6)) := by
+    rw [sat_sub]
+    have eq : (fun j => val (ext r (ext p (ext d (ext c (ext b (ext e (ext m (ext t ρ))))))))
+        (nameFields 6 j)) = ext r (ext (S (add (ρ 2) (ρ 1))) ρ) := by
+      repeat' first | apply coordinate | rfl | exact emptyEq
+    rw [eq]
+    exact hr
+  obtain ⟨b,c,d,p,v,len,suffix⟩ := extractLength _ _ _ A B C X Y _ r get h
+  have eq : t = add (num 0) d := len
+  rw [zero_add] at eq
+  rw [eq]
+  exact suffix
+
+private theorem bodyShape :
+    ∃ (A B C : Form 11) (X Y : Form 13),
+      LTF.Endpoint.block.continuation = layout 7 (.var 7) (.var 5) A B C X Y :=
+  ⟨_,_,_,_,_,rfl⟩
 
 theorem bodyLength (ρ : Fin 3 → M) (ctx : SatCtx ρ I.Schedule.bad) (m t k e : M)
     (h : sat (ext e (ext k (ext m (ext t ρ)))) LTF.Endpoint.block.continuation) :
     ∃ d, t = add k d ∧ Drops e d (num 0) := by
-  obtain ⟨b,hb⟩ := (sat_ex ..).mp h
-  obtain ⟨c,hc⟩ := (sat_ex ..).mp hb
-  obtain ⟨d,hd⟩ := (sat_ex ..).mp hc
-  obtain ⟨p,hp⟩ := (sat_ex ..).mp hd
-  have z := (sat_and ..).mp ((sat_and ..).mp ((sat_and ..).mp hp).2).2
-  refine ⟨d,z.1,?_⟩
-  have allNames := ((sat_and ..).mp z.2).2
+  obtain ⟨A,B,C,X,Y,shape⟩ := bodyShape
+  rw [shape] at h
   obtain ⟨r,hr⟩ := trialForNames ρ ctx
-  have atR := allNames r
-  have useR := atR (by
+  have get (b c d p : M) : sat (ext r (ext p (ext d (ext c (ext b (ext e (ext k (ext m (ext t ρ)))))))))
+      (I.datum.trial.sub (nameFields 7)) := by
     rw [sat_sub]
-    refine (show ∀ σ : Fin 5 → M, σ = ext r (ext (S (add (ρ 2) (ρ 1))) ρ) →
-        sat σ I.datum.trial from fun _ eq => eq.symm ▸ hr) _ ?_
-    repeat' first | apply coordinate | rfl | exact emptyEq)
-  obtain ⟨v,hv⟩ := (sat_ex ..).mp useR
-  have suffix := ((sat_and ..).mp ((sat_and ..).mp hv).1).1
-  exact (sat_suffix ..).mp suffix
+    have eq : (fun j => val (ext r (ext p (ext d (ext c (ext b (ext e (ext k (ext m (ext t ρ)))))))))
+        (nameFields 7 j)) = ext r (ext (S (add (ρ 2) (ρ 1))) ρ) := by
+      repeat' first | apply coordinate | rfl | exact emptyEq
+    rw [eq]
+    exact hr
+  obtain ⟨b,c,d,p,v,len,suffix⟩ := extractLength _ _ _ A B C X Y _ r get h
+  exact ⟨d,len,suffix⟩
 
 theorem nilLength {d : M} (h : Drops (num 0) d (num 0)) : d = num 0 := by
   have a := drops_budget h
