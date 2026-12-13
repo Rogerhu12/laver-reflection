@@ -71,7 +71,7 @@ theorem selectedCount (r : Reading) :
 
 open LTF.B.HeadCheck (row one)
 
-private theorem rowHeight {M : Type} [Ops M] [IsPA M] (m u p : M) :
+theorem rowHeight {M : Type} [Ops M] [IsPA M] (m u p : M) :
     lt (add m (num 3)) (row u (one 0 (one 8 m)) p) := by
   rw [numeral 2, numeral 1, numeral 0, add_succ, add_succ, add_succ, add_zero]
   have h : lt (S m) (one 8 m) :=
@@ -121,16 +121,19 @@ theorem cost {M : Type} [Ops M] [IsPA M] (ρ : Fin 8 → M) :
 
 /-- The anchored visit and the orbit-dependent visit both fit the
 very same trial, even when m and d are nonstandard. -/
-theorem budget (r : Reading) : Proof (selected r) Clock.budget := by
+theorem budgetFrom {Γ : Context 8}
+    (cnt : Proof Γ (.eq (.var 4) (.add (.add (.var 5) (.num 323)) (.add (.var 7) (.var 6)))))
+    (height : Proof Γ (.lt Reading.height (.var 1)))
+    (bound : Proof Γ (.neg (.lt (.var 5) (.var 1)))) : Proof Γ Clock.budget := by
   apply I.consequence
   intro M _ _ ρ ctx
   have i : ρ 4 = add (add (ρ 5) (num 323)) (add (ρ 7) (ρ 6)) :=
-    soundCtx (selectedCount r) ρ ctx
+    soundCtx cnt ρ ctx
   have large : le (add (ρ 5) (num 323)) (S (ρ 4)) := by
     rw [i]
     exact .inl (lt_succ.mpr (le_add_right _ _))
-  have ht : lt (add (ρ 0) (num 3)) (ρ 1) := soundCtx (heightBound r) ρ ctx
-  have suf : le (ρ 1) (ρ 5) := le_of_not_lt (soundCtx (suffixBound r) ρ ctx)
+  have ht : lt (add (ρ 0) (num 3)) (ρ 1) := soundCtx height ρ ctx
+  have suf : le (ρ 1) (ρ 5) := le_of_not_lt (soundCtx bound ρ ctx)
   have small : le (ρ 0) (ρ 5) := le_trans (le_add_right (ρ 0) (num 3)) (le_trans (le_of_lt ht) suf)
   have price : le (num 322 : M) (num 323) := by
     rw [numeral 322]
@@ -144,6 +147,9 @@ theorem budget (r : Reading) : Proof (selected r) Clock.budget := by
   exact ⟨not_lt_of_le (le_trans (le_add_left _ _) large),
     not_lt_of_le (le_trans (add_le_add_right small _)
       (le_trans (add_le_add_left price _) large))⟩
+
+theorem budget (r : Reading) : Proof (selected r) Clock.budget :=
+  budgetFrom (selectedCount r) (heightBound r) (suffixBound r)
 
 open LTF.D.Internal (readF below)
 open LTF.D.Internal.Supply (Fields usable column adjacent radix hide slots)
@@ -230,13 +236,13 @@ private theorem lookupAt {ρ : Fin 8 → M} (k : M)
   · exact fun _ h => (h rfl).elim
   · exact fun h => (h rfl).elim
 
-theorem inputsFor (r : I.Lines.Reading) :
-    Proof (Clock.clock :: raiseCtx (selected r)) (Clock.bot Clock.cells) := by
+theorem inputsFrom {Γ : Context 8} (trial : Proof Γ I.Trial.atTriple.lift.lift.lift) :
+    Proof (Clock.clock :: raiseCtx Γ) (Clock.bot Clock.cells) := by
   apply I.consequence
   intro N _ _ σ ctx
   let ρ : Fin 8 → N := fun j => σ j.succ
-  have sel : SatCtx ρ (selected r) := F.Joint.Decode.shrink (F.Joint.Decode.pop ctx)
-  have data := dataOfTrial ρ (soundCtx (selectedTrial r) ρ sel)
+  have sel : SatCtx ρ Γ := F.Joint.Decode.shrink (F.Joint.Decode.pop ctx)
+  have data := dataOfTrial ρ (soundCtx trial ρ sel)
   have h : sat σ Clock.clock := ctx _ (.head _)
   rw [Clock.clock,sat_and,Clock.bot,sat_inst,sat_inst,E.Coded.window,sat_and] at h
   have hi : le (σ 0) (S (ρ 4)) :=
@@ -248,6 +254,10 @@ theorem inputsFor (r : I.Lines.Reading) :
     refine Fin.cases ?_ (fun _ => ?_) j <;> rfl
   rw [eq]
   exact lookupAt (σ 0) data lo hi
+
+theorem inputsFor (r : Reading) :
+    Proof (Clock.clock :: raiseCtx (selected r)) (Clock.bot Clock.cells) :=
+  inputsFrom (selectedTrial r)
 
 /-- An actual guard at legal zero inputs. Does not use E01–03, an old
 element, a cover, a supposed order, or a comparison at the upper level. -/
@@ -323,7 +333,7 @@ theorem uniqueRecord [IsPA M] (ρ : Fin 8 → M) {z w : M} (hz : sat (ext z ρ) 
 
 /-- The actual lookup of column k+1 is needed even for the two zero
 cells. Project the head of that column out of the same usable segment. -/
-theorem guardAt [IsPA M] (r : Reading) (ρ : Fin 8 → M) (ctx : SatCtx ρ (selected r))
+theorem guardFrom [IsPA M] {Γ : Context 8} (trial : Proof Γ I.Trial.atTriple.lift.lift.lift) (ρ : Fin 8 → M) (ctx : SatCtx ρ Γ)
     (z k : M) (hz : sat (ext z ρ) q.record) (hk : sat (ext k ρ) permitted) :
     sat (ext (num 0) (ext (num 0) (ext k (ext z ρ)))) q.guard := by
   have hi : le (S k) (S (ρ 4)) := by
@@ -333,7 +343,7 @@ theorem guardAt [IsPA M] (r : Reading) (ρ : Fin 8 → M) (ctx : SatCtx ρ (sele
     exact le_trans (le_trans (le_trans (le_add_right _ _) (le_add_right _ _))
       (le_add_right _ _)) (le_of_not_lt w.2)
   obtain ⟨s,H,n,b,p,x,l,u,code,⟨base,hb⟩,heads,_⟩ :=
-    dataOfTrial ρ (soundCtx (selectedTrial r) ρ ctx)
+    dataOfTrial ρ (soundCtx trial ρ ctx)
   have tag := atTicket (ρ := ρ) (s := s) (H := H) (n := n) (b := b)
     (p := p) (x := x) (l := l) (u := u) code hz
   obtain ⟨c,v,hc,hv⟩ := heads (S k) hi
@@ -347,6 +357,11 @@ theorem guardAt [IsPA M] (r : Reading) (ρ : Fin 8 → M) (ctx : SatCtx ρ (sele
   change sat σ ((Form.and E.Coded.gate E.Coded.compareAt).inst (Laver.Arith.next (.var 2)))
   exact (sat_inst ..).mpr ((sat_and ..).mpr ⟨gate,zeroTest _ rfl rfl gate⟩)
 
+theorem guardAt [IsPA M] (r : Reading) (ρ : Fin 8 → M) (ctx : SatCtx ρ (selected r))
+    (z k : M) (hz : sat (ext z ρ) q.record) (hk : sat (ext k ρ) permitted) :
+    sat (ext (num 0) (ext (num 0) (ext k (ext z ρ)))) q.guard :=
+  guardFrom (selectedTrial r) ρ ctx z k hz hk
+
 def zeroGuard : Form 10 := (q.guard.inst (.num 0)).inst (.num 0)
 
 theorem guard (r : Reading) :
@@ -359,20 +374,25 @@ theorem guard (r : Reading) :
 
 /-- The answer comes from the record's own universal comparison. No
 global domain or comparison sequent is required in this projection. -/
-theorem answer (r : Reading) :
-    Proof (selected r) (.all (.imp q.record (.imp replies found))) := by
+theorem answerFrom {Γ : Context 8} (trial : Proof Γ I.Trial.atTriple.lift.lift.lift)
+    (win : Proof Γ Endpoint.available) :
+    Proof Γ (.all (.imp q.record (.imp replies found))) := by
   apply I.consequence
   intro N _ _ ρ ctx z hz ans
-  obtain ⟨k,hk⟩ := (sat_ex ρ permitted).mp (soundCtx (window r) ρ ctx)
+  obtain ⟨k,hk⟩ := (sat_ex ρ permitted).mp (soundCtx win ρ ctx)
   let o : N := num 0
   let σ := ext o (ext o (ext k (ext z ρ)))
   have sc : sat σ (I.Query.insertRecord q.scope) :=
     (G.UnitPA.Data.insert q.scope ρ k o o z).mpr
       ((zeroPair (ext k ρ) q.scope).mp ((sat_and ..).mp hk).2)
   have read : sat σ q.read :=
-    ((sat_iff ..).mp (ans k o o sc)).mpr (guardAt r ρ ctx z k hz hk)
+    ((sat_iff ..).mp (ans k o o sc)).mpr (guardFrom trial ρ ctx z k hz hk)
   exact (sat_ex ..).mpr ⟨k,(sat_and ..).mpr
     ⟨(I.sat_skip ρ z k permitted).mpr hk,(zeroPair _ q.read).mpr read⟩⟩
+
+theorem answer (r : Reading) :
+    Proof (selected r) (.all (.imp q.record (.imp replies found))) :=
+  answerFrom (selectedTrial r) (window r)
 
 theorem response (r : Reading) :
     Proof (qualified r q) (.ex (.and q.record (.and replies found))) := by
