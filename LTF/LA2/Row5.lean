@@ -35,25 +35,35 @@ private theorem checked :
     Proof [] (.imp L1.ZFStep.directLane (B.prfAt (.var 1) (.var 0))) :=
   .intro (B.Raw.unionL (.here _ _))
 
+private theorem tagAt (ρ : Fin 7 → M) (ht : sat ρ tag5) :
+    ∃ i q p, ρ 0 = row q (one 0 (one 5 i)) p := by
+  simp only [tag5,I.Instruction.starts,sat_ex,sat] at ht
+  exact ht
+
+private theorem conclusionAt (ρ : Fin 7 → M) (q i p c : M)
+    (ht : ρ 0 = row q (one 0 (one 5 i)) p)
+    (hc : sat (ext c ρ) L1.ZFStep.directLane) : c = diag i := by
+  rw [L1.ZFStep.directLane,satGraph,valPair] at hc
+  change Runs (B.Raw.verify B.embedding) (pair (ρ 0) c) (num 1) at hc
+  rw [ht] at hc
+  have h := directCases (i := num 5) (b := pair i (num 0)) (p := p)
+    (q := q) (c := c) (small (i := 5) (by decide)) hc
+  exact diagonalOf h.2 i rfl
+
+private theorem moveClaim (ρ : Fin 7 → M) (c i : M) (eq : c = diag i)
+    (pr : sat (ext c ρ) (B.prfAt (.var 1) (.var 0))) :
+    sat ρ hasReflexive := by
+  subst c
+  rw [hasReflexive,sat_ex]
+  refine ⟨i,(I.Lines.prf (ext i ρ) (.var 1) (nodeT 0 [.var 0,.var 0])).mpr ?_⟩
+  exact (I.Lines.prf (ext (diag i) ρ) (.var 1) (.var 0)).mp pr
+
 theorem extracts : Proof [tag5,.ex L1.ZFStep.directLane] hasReflexive := by
   apply I.consequence
   intro N o a ρ g
-  have ht : sat ρ tag5 := g _ (.head _)
-  simp only [tag5,I.Instruction.starts,sat_ex,sat] at ht
-  obtain ⟨i,q,p,ht⟩ := ht
-  change ρ 0 = row q (one 0 (one 5 i)) p at ht
+  obtain ⟨i,q,p,ht⟩ := tagAt ρ (g _ (.head _))
   obtain ⟨c,hc⟩ := (sat_ex ρ L1.ZFStep.directLane).mp (g _ (.tail _ (.head _)))
-  have pr := sound checked (ext c ρ) hc
-  rw [L1.ZFStep.directLane,satGraph,valPair] at hc
-  change Runs _ (pair (ρ 0) c) (num 1) at hc
-  rw [ht] at hc
-  have casesC := (directCases (i := num 5) (b := pair i (num 0))
-    (small (i := 5) (by decide)) hc).2
-  have eq := diagonalOf casesC i rfl
-  rw [hasReflexive,sat_ex]
-  refine ⟨i,(I.Lines.prf ..).mpr ?_⟩
-  rw [eq] at pr
-  exact (I.Lines.prf ..).mp pr
+  exact moveClaim ρ c i (conclusionAt ρ q i p c ht hc) (sound checked (ext c ρ) hc)
 
 theorem invalid :
     Proof [suffix,tag5,.ex L1.ZFStep.directLane] (.neg (valid r.truth)) := by
