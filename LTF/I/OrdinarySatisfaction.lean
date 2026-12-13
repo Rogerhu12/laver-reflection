@@ -54,34 +54,51 @@ private theorem evalMem (ρ : Env 10) (x y : T) :
 private theorem evalLocal (ρ : Env 10) (i : Nat) (x : T) (p : B.Fm) :
     (localize i x (.num p.code)).eval ρ = (bindName i (x.eval ρ) p).code := rfl
 
+private theorem nest (ρ : Env 10) (i : Nat) (x p : T) (P : B.Fm)
+    (hp : p.eval ρ = P.code) :
+    (localize i x p).eval ρ = (bindName i (x.eval ρ) P).code := by
+  rw [localize, evalEx, evalConj, hp, evalEq]
+  rfl
+
 private theorem evalNat (ρ : Env 10) (x : T) :
-    (natAt x).eval ρ = (number (x.eval ρ)).code := rfl
+    (natAt x).eval ρ = (number (x.eval ρ)).code :=
+  evalLocal ρ 0 x (B.ArithGraph.natural (m := 1) 0).body
 
 private theorem evalSucc (ρ : Env 10) (x y : T) :
     (succAt x y).eval ρ =
-      (bindName 0 (x.eval ρ) (bindName 1 (y.eval ρ) (B.succAt 0 1))).code := rfl
+      (bindName 0 (x.eval ρ) (bindName 1 (y.eval ρ) (B.succAt 0 1))).code :=
+  nest ρ 0 x _ _ (evalLocal ρ 1 y (B.succAt 0 1))
 
 private theorem evalGraph (ρ : Env 10) (x y z : T) (g : B.Fm) :
     (localize 0 x (localize 1 y (localize 2 z (.num g.code)))).eval ρ =
-      (bindName 0 (x.eval ρ) (bindName 1 (y.eval ρ) (bindName 2 (z.eval ρ) g))).code := rfl
+      (bindName 0 (x.eval ρ) (bindName 1 (y.eval ρ) (bindName 2 (z.eval ρ) g))).code :=
+  nest ρ 0 x _ _ (nest ρ 1 y _ _ (evalLocal ρ 2 z g))
+
+private theorem binCorrect (g : B.ArithGraph.Ternary) (k : Nat)
+    (f : Nat → Nat → Nat) (mk : {n : Nat} → A.Tm n → A.Tm n → A.Tm n)
+    (hf : Computes C.mem C.ν g f)
+    (code : ∀ {n} (t u : A.Tm n), (mk t u).code = raw k t.code u.code)
+    (ev : ∀ {n} (t u : A.Tm n) η, (mk t u).eval η = f (t.eval η) (u.eval η)) :
+    Horn.Sound C.Correct (binary k g) := by
+  simp only [Horn.Sound,binary,two,valRow,evalEx,evalConj,evalGraph]
+  intro ρ l r
+  exact operation (j := ρ 3) (op := g) hf k mk code ev l r (ρ 4)
 
 private theorem termsCorrect (c : Clause) (hc : c ∈ terms) : Horn.Sound C.Correct c := by
   simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl
-  all_goals simp only [Horn.Sound, fact, one, binary, two, valRow, evalEx, evalConj,
-    evalGraph, evalLocal, evalSucc, evalEq]
-  · exact fun ρ _ _ => C.variableAt (ρ 0) (ρ 1) (ρ 2) (ρ 3)
-  · exact fun ρ _ _ => C.zeroAt (ρ 6) (ρ 2) (ρ 3)
-  · exact fun ρ h _ => successor (j := ρ 2) h (ρ 3)
-  · intro ρ l r
-    exact operation (j := ρ 3) (op := B.ArithGraph.addition) C.plus 3 A.Tm.add
-      (fun _ _ => rfl) (fun _ _ _ => rfl) l r (ρ 4)
-  · intro ρ l r
-    exact operation (j := ρ 3) (op := B.ArithGraph.multiplication) C.times 4 A.Tm.mul
-      (fun _ _ => rfl) (fun _ _ _ => rfl) l r (ρ 4)
-  · intro ρ l r
-    exact operation (j := ρ 3) (op := B.ArithGraph.exponentiation) C.power 5 A.Tm.pow
-      (fun _ _ => rfl) (fun _ _ _ => rfl) l r (ρ 4)
+  · simp only [Horn.Sound, fact, valRow, evalEq]
+    exact fun ρ _ _ => C.variableAt (ρ 0) (ρ 1) (ρ 2) (ρ 3)
+  · simp only [Horn.Sound, fact, valRow, evalLocal]
+    exact fun ρ _ _ => C.zeroAt (ρ 6) (ρ 2) (ρ 3)
+  · simp only [Horn.Sound, one, valRow, evalEx, evalConj, evalSucc]
+    exact fun ρ h _ => successor (j := ρ 2) h (ρ 3)
+  · exact C.binCorrect B.ArithGraph.addition 3 Nat.add (A.Tm.add) C.plus
+      (fun _ _ => rfl) (fun _ _ _ => rfl)
+  · exact C.binCorrect B.ArithGraph.multiplication 4 Nat.mul (A.Tm.mul) C.times
+      (fun _ _ => rfl) (fun _ _ _ => rfl)
+  · exact C.binCorrect B.ArithGraph.exponentiation 5 (fun x y => x ^ y) (A.Tm.pow)
+      C.power (fun _ _ => rfl) (fun _ _ _ => rfl)
 
 private theorem formulasCorrect (c : Clause) (hc : c ∈ formulas) : Horn.Sound C.Correct c := by
   simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hc
