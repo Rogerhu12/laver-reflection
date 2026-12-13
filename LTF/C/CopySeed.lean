@@ -124,8 +124,10 @@ def underBackwards {p q : Formula} (d : Tree (imp p q)) :
   DirectRules.underAll 1 (underImp (Statement.successor 1 0) (DirectRules.underAll 0
     (underImp Statement.inductiveAtZero (underImp (Statement.successor 0 1) d))))
 
+private theorem renamed : Alpha.check 220 oldGoal qGoal = true := by decide +kernel
+
 private def renameSeed : Tree (imp oldGoal qGoal) :=
-  Alpha.sound 220 oldGoal qGoal (by decide +kernel)
+  Alpha.sound 220 oldGoal qGoal renamed
 
 def collect : Seq OpenB.context copyGoal :=
   (Seq.mp.liftTree (underBackwards (liftNames canonical names))).mp
