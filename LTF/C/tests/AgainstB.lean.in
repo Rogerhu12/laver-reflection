@@ -1,3 +1,7 @@
+import LTF.C.NoCycles
+import LTF.C.Atom
+import LTF.C.RankStep
+import LTF.C.ChainTail
 import LTF.C.Cut
 import LTF.C.Squares
 import LTF.C.Reduction

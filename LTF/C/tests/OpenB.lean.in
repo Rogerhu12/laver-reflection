@@ -227,3 +227,28 @@ theorem inputPrf :
 #print axioms inputPrf
 
 end LTF.C.Hilbert.OpenB
+
+namespace LTF.C.Hilbert.OpenB
+open Formula
+
+def tailPremise := conj sequenceDomain (conj sequenceMap iteration)
+def tailFormula := imp tailPremise ChainTail.result
+
+/- Extract the actual final two steps. This consumes the mapsTo clause
+with exactly the slots used in the embedding axiom. -/
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1200000 in
+def tailProof : Tree tailFormula := by
+  have h : Seq [tailPremise] tailPremise := Seq.top
+  have a : Seq [tailPremise] ChainTail.single := Alpha.convert h.second.first.first.second (by decide)
+  have b : Seq [tailPremise] ChainTail.ranged := Alpha.convert h.second.first.second (by decide)
+  have c : Seq [tailPremise] ChainTail.iteration := (Seq.mp.liftTree (Alpha.sound 64 iteration ChainTail.iteration (by decide))).mp h.second.second
+  have d : Seq [tailPremise] ChainTail.laws := Seq.pair h.first (Seq.pair a (Seq.pair b c))
+  exact ((Seq.mp.liftTree ChainTail.triples).mp d).intro.proof
+
+theorem tailPrf :
+    LTF.B.Prf .zf (code tailProof) (toB tailFormula).code = true := checked tailProof
+
+#check tailPrf
+#print axioms tailPrf
+end LTF.C.Hilbert.OpenB

@@ -46,11 +46,21 @@ Results with implications retain their object-language antecedents.
 * `Squares.fromAlgebra` proves by internal induction that on each right
   power x, multiplication by the generator has the same value as x acting
   on itself. Only the backward recurrence is needed.
-
 * `Cut.escape` derives an edge crossing a transitive cut from a moved
   comparable point in the cut, fixed points below the first critical
   point and a sequence reaching outside. The proof uses induction on
   the internal index and the backward recurrence.
+
+* `RankStep.rankStep` proves membership and inclusion along the rank
+  recursion by a first failure of transitivity. `Atom.square` uses the
+  member-atom Tarski clauses for the graph square.
+* `Alpha.sound` produces an implication proof when a change of binders
+  passes its syntactic tests. `EntryCanon.canonical` also converts the
+  two presentations of a singleton in the Kuratowski pair.
+* `ChainTail.triples` obtains the last two links and all three bounds.
+  `OpenB.tailPrf` checks it from B's successor, map and iteration clauses.
+* `NoCycles.noTwo` uses separation to exclude a two-cycle on nonunits
+  with possibly different right factors. `noLoop` identifies the vertices.
 
 ## Exact downstream test
 
@@ -73,6 +83,11 @@ bypasses the separate three-premise conversion via `Statement.pointwise`.
    Prove the return length is a power of two, identify the classical table
    on the left orbit, lift right powers, derive the least period bound and
    realize the encoded certificate using B's arithmetic graphs.
+
+`Direct.withTail : Checked segmentInput → Checked readout → B.UpperInput`
+supplies the final two links in the first obligation and both squaring and
+the exclusion of two-cycles in the second. `newJoinPrf` verifies this
+version of the implication against the same B verifier.
 
 ## External interpretation
 
