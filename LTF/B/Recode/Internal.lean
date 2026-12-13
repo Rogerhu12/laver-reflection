@@ -10,25 +10,27 @@ open Internal
 open LTF.I.Direct (independent implementation newRow)
 variable {M : Type} [Ops M] {n : Nat}
 
-def rightF (B c i r : Term n) : Form n :=
+def sidesF (B c i r : Term n) : Form n :=
   .all (.all (.all (.imp
     (.eq r.lift.lift.lift (nodeT 0 [nodeT 3 [.var 2,.var 1],.var 0]))
-    (seenF B.lift.lift.lift c.lift.lift.lift i.lift.lift.lift (nodeT 0 [.var 1,.var 0])))))
+    (.and (seenF B.lift.lift.lift c.lift.lift.lift i.lift.lift.lift (nodeT 0 [.var 2,.var 0]))
+      (seenF B.lift.lift.lift c.lift.lift.lift i.lift.lift.lift (nodeT 0 [.var 1,.var 0]))))))
 
-theorem satRightF (ρ : Fin n → M) (B c i r : Term n) :
-    sat ρ (rightF B c i r) ↔
-    ∀ a b h, val ρ r = well (arrow a b) h → Seen (val ρ B) (val ρ c) (val ρ i) (well b h) := by
-  simp only [rightF,sat,satSeenF,val_lift] <;> rfl
+theorem satSidesF (ρ : Fin n → M) (B c i r : Term n) :
+    sat ρ (sidesF B c i r) ↔
+    ∀ a b h, val ρ r = well (arrow a b) h →
+      Seen (val ρ B) (val ρ c) (val ρ i) (well a h) ∧ Seen (val ρ B) (val ρ c) (val ρ i) (well b h) := by
+  simp only [sidesF,sat,sat_and,satSeenF,val_lift] <;> rfl
 
 def rowsF (B c l : Term n) : Form n :=
   .all (.imp (.lt (.var 0) l.lift) (.ex (.and
     (digitF B.lift.lift c.lift.lift (.var 1) (.var 0))
     (.and (placement B.lift.lift c.lift.lift (.var 1) (.var 0))
-      (rightF B.lift.lift c.lift.lift (.var 1) (.var 0))))))
+      (sidesF B.lift.lift c.lift.lift (.var 1) (.var 0))))))
 
 theorem satRowsF (ρ : Fin n → M) (B c l : Term n) :
     sat ρ (rowsF B c l) ↔ ValidRows Ready (val ρ B) (val ρ c) (val ρ l) := by
-  simp only [rowsF,sat,sat_ex,sat_and,satDigitF,satPlacement,satRightF,val_lift,val] <;> rfl
+  simp only [rowsF,sat,sat_ex,sat_and,satDigitF,satPlacement,satSidesF,val_lift,val] <;> rfl
 
 /-- Under the three witnesses the slots are c,l,B,m,q. -/
 def produced : Form 1 :=

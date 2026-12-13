@@ -30,16 +30,16 @@ def rowEnv (ρ : Fin 5 → M) (B l c i r : M) : Fin 10 → M :=
 def checkRow (ρ : Fin 5 → M) (B l c i r : M) :=
   sat (rowEnv ρ B l c i r) (LaverReflection.proofRule prior (LaverReflection.slot 9) 10)
 
-/-- Alongside the actual rule, remember the right premise of an implication
-formation. This is useful for the independent wf obligation of a new MP. -/
+/-- Alongside the actual rule, retain both premises of an implication
+formation for later MP and for replay of a converted scheme. -/
 def Ready (P : M → Prop) (r : M) :=
   (∀ (ρ : Fin 5 → M) B l c i, (∀ x, P x → Seen B c i x) → checkRow ρ B l c i r) ∧
-  (∀ a b h, r = well (arrow a b) h → P (well b h))
+  (∀ a b h, r = well (arrow a b) h → P (well a h) ∧ P (well b h))
 
 theorem readyMono : MonotoneRows (Ready (M := M)) := by
   intro P Q r f h
   exact ⟨fun ρ B l c i g => h.1 ρ B l c i (fun x hx => g x (f x hx)),
-    fun a b k e => f _ (h.2 a b k e)⟩
+    fun a b k e => ⟨f _ (h.2 a b k e).1,f _ (h.2 a b k e).2⟩⟩
 
 /-- A construction invariant for producing a tape with conclusion q.
 The wf witness must be in that same tape. Its height can be chosen
@@ -48,17 +48,17 @@ def Built (q : M) := ∀ m : M, ∃ B l c, lt (num 1) B ∧ lt c (pow B l) ∧
   (∃ i, lt i l ∧ S i = l ∧ Dig B c i (line q)) ∧
   ValidRows Ready B c l ∧ ∃ h, lt m h ∧ Seen B c l (well q h)
 
-private theorem supply {n : Nat} {ρ : Fin n → M} {p : Form (n+1)}
+theorem supply {n : Nat} {ρ : Fin n → M} {p : Form (n+1)}
     (x : M) (h : sat (ext x ρ) p) : sat ρ (.ex p) :=
   (sat_ex ρ p).mpr ⟨x,h⟩
 
-private theorem combine {n : Nat} {ρ : Fin n → M} {p q : Form n}
+theorem combine {n : Nat} {ρ : Fin n → M} {p q : Form n}
     (h : sat ρ p) (g : sat ρ q) : sat ρ (.and p q) :=
   (sat_and ρ p q).mpr ⟨h,g⟩
 
 variable [IsPA M]
 
-local macro "writeDigit " d:term : tactic =>
+scoped macro "writeCertifiedDigit " d:term : tactic =>
   `(tactic|
     (obtain ⟨hv,q,hq,r,hr,e⟩ := Dig.spec.mp $d
      refine combine hv ?_
@@ -85,13 +85,13 @@ theorem Built.out {q : M} (p : Built q) (u a b : M) :
   · refine supply i ?_
     refine combine hi ?_
     refine combine hl ?_
-    writeDigit last
+    writeCertifiedDigit last
   · intro j hj
     obtain ⟨r,d,g⟩ := rows j hj
     refine supply r ?_
     refine combine d.1 ?_
     refine combine ?_ ?_
-    · writeDigit d
+    · writeCertifiedDigit d
     · exact g.1 ρ B l c j (fun _ h => h)
 
 /-- The rule-5 MP alternative refers to three earlier rows, including the
@@ -112,7 +112,7 @@ theorem readyMP {P : M → Prop} {a b h : M}
     · refine supply h ?_
       refine supply w ?_
       refine combine hw' ?_
-      writeDigit dw
+      writeCertifiedDigit dw
     · intro _ _ _ hn
       apply False.elim
       apply hn
@@ -120,10 +120,10 @@ theorem readyMP {P : M → Prop} {a b h : M}
       refine combine ?_ ?_
       · refine supply j ?_
         refine combine hj ?_
-        writeDigit dj
+        writeCertifiedDigit dj
       · refine supply k ?_
         refine combine hk ?_
-        writeDigit dk
+        writeCertifiedDigit dk
   · intro x y z e
     have ht : (5 : Nat) = 0 := (A.Model.node_inj (i := 5) (j := 0) e).1
     cases ht
@@ -134,7 +134,7 @@ theorem builtMP : Modus (Built (M := M)) := by
   obtain ⟨C,l,d,_,_,⟨j,hj,_,dj⟩,rows',_⟩ := right m
   obtain ⟨r,dr,ready⟩ := rows w hw
   have eq := dr.unique dw
-  obtain ⟨k,hk,dk⟩ := ready.2 a b h eq
+  obtain ⟨k,hk,dk⟩ := (ready.2 a b h eq).2
   have wf : Seen B c n (well b h) := ⟨k,lt_trans hk hw,dk⟩
   have last : Ready (fun x => Seen B c n x ∨ Seen C d l x) (line b) :=
     readyMP (a := a) (h := h) (.inr ⟨j,hj,dj⟩) (.inl ⟨i,hi,di⟩) (.inl wf)
@@ -162,7 +162,7 @@ theorem readyQuant {P : M → Prop} {x a h : M} (hx : lt x h) (ha : P (well a h)
     refine combine hx ?_
     refine supply w ?_
     refine combine hw ?_
-    writeDigit dw
+    writeCertifiedDigit dw
   · intro u v k e
     have eq := (A.Model.node_inj (i := 0) (j := 0) e).2.1
     have tag : (4 : Nat) = 3 := (A.Model.node_inj (i := 4) (j := 3) eq).1
@@ -182,14 +182,14 @@ theorem readyGen {P : M → Prop} {x a h : M} (ha : P (line a))
     · refine supply h ?_
       refine supply w ?_
       refine combine hw' ?_
-      writeDigit dw
+      writeCertifiedDigit dw
     · intro _ _ _ _
       refine supply x ?_
       refine supply a ?_
       refine combine ?_ rfl
       refine supply j ?_
       refine combine hj ?_
-      writeDigit dj
+      writeCertifiedDigit dj
   · intro u v k e
     have tag : (5 : Nat) = 0 := (A.Model.node_inj (i := 5) (j := 0) e).1
     cases tag
