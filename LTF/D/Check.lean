@@ -20,6 +20,7 @@ import LTF.D.RunPower
 import LTF.D.OrbitPowers
 import LTF.D.LadderPair
 import LTF.D.TargetDigits
+import LTF.D.BlockIntro
 
 open LTF.D
 
@@ -378,3 +379,14 @@ open LTF.D
 #print axioms Internal.Exact.LadderData.moveTarget
 #check Internal.Exact.collectTargets
 #print axioms Internal.Exact.collectTargets
+
+#check Internal.Exact.LadderData.track
+#print axioms Internal.Exact.LadderData.track
+#check Internal.Exact.LadderData.chooseP
+#print axioms Internal.Exact.LadderData.chooseP
+#check Internal.Exact.LadderData.verify
+#print axioms Internal.Exact.LadderData.verify
+#check Internal.Exact.putBlocks
+#print axioms Internal.Exact.putBlocks
+#check Internal.Exact.LadderData.fromBands
+#print axioms Internal.Exact.LadderData.fromBands
