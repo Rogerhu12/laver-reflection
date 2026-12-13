@@ -30,8 +30,13 @@ to the image of an old good label. The raw row itself need not be saturated.
 The joint build on Lean 4.34.1 recorded in docs/WORK_LEDGER.md at 54319ed
 passed all 23 modules at 6d4c2dafd30e, joint import and axiom audit.
 The only dependencies reported were propext, Classical.choice and Quot.sound.
-The earlier 14-module version efb9067 passed kernel replay. Full replay of
-the current version and the optional F test are unconfirmed.
+The [branch build](https://github.com/Rogerhu12/laver-reflection/actions/runs/49090120103)
+independently built all 23 G modules from scratch on Lean 4.34.1 at the
+same revision. All 44 jobs passed. The runner saved a branch cache.
+The type and dependency queries ran with the build. Warnings concern
+deprecated simplification names, an unused argument and proposition-valued
+definitions. The earlier 14-module version efb9067 passed kernel replay.
+Full replay of this version and the optional F test are unconfirmed.
 
 ```sh
 lake build
