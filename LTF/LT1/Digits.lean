@@ -30,36 +30,47 @@ theorem readable {h m k : M} (last : Gets h m k) (j : M) (hj : le j m) :
     exact get_of_drop hd ltj
   · exact ⟨k,last⟩
 
-theorem zeroDigit (ρ : Fin 14 → M) (h : M) (last : Gets h (ρ 6) (ρ 5)) :
-    sat (ext h ρ) (Top.first a) := by
-  obtain ⟨x,hx⟩ := readable last (num 0) (zero_le _)
-  rw [Top.first,sat_ex]
-  refine ⟨x,?_⟩
-  rw [sat_and,sat_read,sat_and,LT3.interpretAt 8]
-  exact ⟨hx,LT3.typed 8 _ 0,rfl⟩
-
-theorem adjacentDigits (ρ : Fin 14 → M) (h : M) (last : Gets h (ρ 6) (ρ 5)) :
-    sat (ext h ρ) (Top.chain a) := by
-  intro j hj
-  have ltj : lt j (ρ 6) := hj
-  obtain ⟨x,hx⟩ := readable last j (le_of_lt ltj)
-  obtain ⟨y,hy⟩ := readable last (S j) (succ_le_of_lt ltj)
-  rw [sat_ex]
-  refine ⟨x,?_⟩
-  rw [sat_ex]
-  refine ⟨y,?_⟩
-  let σ := ext y (ext x (ext j (ext h ρ)))
-  simp only [sat_and,sat_read,LT3.interpretAt 10]
-  exact ⟨hx,hy,LT3.typed 10 σ 1,LT3.typed 10 σ 0,rfl⟩
-
-theorem nameAt (ρ : Fin 14 → M) : sat ρ (Top.name a) := by
+/- Keep b abstract during the reads. No unfolding of the fixed H5
+edge is needed to align the four inner binders. -/
+private theorem writeName (b : I.Levels) (ρ : Fin 14 → M)
+    (typeAt : ∀ (j : Nat) (τ : Fin (8+j) → M) (i : Fin (8+j)),
+      sat τ (Rows.un j b.upper i))
+    (emptyAt : ∀ τ : Fin 16 → M, sat τ (Top.interpret b 8 (fun _ => 0) (B.emptyAt 0)))
+    (succAt : ∀ τ : Fin 18 → M,
+      sat τ (Top.interpret b 10 (fun i => if i = 0 then 1 else 0) (B.succAt 0 1))) :
+    sat ρ (Top.name b) := by
   obtain ⟨h,last⟩ := terminal (ρ 6) (ρ 5)
   rw [Top.name,sat_ex]
   refine ⟨h,?_⟩
   rw [sat_and,sat_read,sat_and]
-  exact ⟨last,zeroDigit ρ h last,adjacentDigits ρ h last⟩
+  refine ⟨last,?_,?_⟩
+  · obtain ⟨x,hx⟩ := readable last (num 0) (zero_le _)
+    rw [Top.first,sat_ex]
+    refine ⟨x,?_⟩
+    rw [sat_and,sat_read,sat_and]
+    let τ := ext x (ext h ρ)
+    exact ⟨hx,typeAt 8 τ 0,emptyAt τ⟩
+  · intro j hj
+    have ltj : lt j (ρ 6) := hj
+    obtain ⟨x,hx⟩ := readable last j (le_of_lt ltj)
+    obtain ⟨y,hy⟩ := readable last (S j) (succ_le_of_lt ltj)
+    rw [sat_ex]
+    refine ⟨x,?_⟩
+    rw [sat_ex]
+    refine ⟨y,?_⟩
+    let τ := ext y (ext x (ext j (ext h ρ)))
+    simp only [sat_and,sat_read]
+    exact ⟨hx,hy,typeAt 10 τ 1,typeAt 10 τ 0,succAt τ⟩
+
+theorem nameAt (ρ : Fin 14 → M) : sat ρ (Top.name a) :=
+  writeName a ρ LT3.typed
+    (fun τ => (LT3.interpretAt 8 τ (fun _ => 0) (B.emptyAt 0)).mpr rfl)
+    (fun τ => (LT3.interpretAt 10 τ (fun i => if i = 0 then 1 else 0)
+      (B.succAt 0 1)).mpr rfl)
 
 theorem t04 : Proof Δ (Top.name a) :=
   I.consequence fun _ _ _ ρ _ => nameAt ρ
 
+#print axioms terminal
+#print axioms t04
 end LTF.LT1
