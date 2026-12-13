@@ -147,6 +147,7 @@ theorem fixedInversion (ρ : Fin n → M) (d q : Term n)
   obtain ⟨c,hc,γ,eq,h₁,h₂⟩ := splitHorn _ fixedRules a hn hl
   exact ⟨w,l,c,hc,γ,eq.trans he,h₁,h₂⟩
 
+omit [IsPA M] in
 theorem checkProved (d w l q : M) (h : Proved fixedRules (recCode d w l q)) :
     Checked d q := by
   unfold Checked B.prfTE

@@ -1,6 +1,6 @@
 import LTF.I.ReferenceFamily
 import LTF.A.ArithmeticNum
-import LTF.A.AssignmentAccess
+import LTF.I.ReferenceContext
 
 /-! Every redundant length on a fixed certificate counts real cells.
 Appending an arbitrary older tape at the certified multiplier and dropping
@@ -10,25 +10,6 @@ open Laver.Arith (Term Form)
 open LTF.A.Model LTF.B LTF.B.HeadCheck LTF.B.Internal
 open LTF.B.Internal.Replay
 variable {M : Type} [Ops M] [IsPA M]
-
-private theorem compose {d i p j t : M} (hd : Drops d i p) (hp : Drops p j t) :
-    Drops d (add i j) t := by
-  have dd := drops_def d
-  have dp := drops_def p
-  let P := fun k => ∀ u, Drops p k u → Drops d (add i k) u
-  have dP : Definable P := by unfold P; definable
-  suffices h : P j from h _ hp
-  apply induction_on j dP
-  · intro u hu
-    rw [add_zero,drops_zero.mp hu]
-    exact hd
-  · intro k ih u hu
-    obtain ⟨v,_,_,_,_,hv⟩ := drops_pair.mp hu
-    have h := ih _ hv
-    have hvu : le (pair v u) d := lt_succ.mp h.2.1
-    rw [add_succ]
-    exact drops_step (lt_of_lt_of_le (lt_add_of_pos_right _ (pair_pos _ _)) (drops_budget h))
-      (lt_of_lt_of_le (fst_lt_pair _ _) hvu) (lt_of_lt_of_le (snd_lt_pair _ _) hvu) hvu h
 
 private theorem pushJoin (z d w t : M) :
     joinTape (pair z d) (shift z w) t = pair z (joinTape d w t) := by
@@ -70,9 +51,9 @@ private theorem belowStep {b : M} (ih : WidthBelow b) : WidthBelow (S b) := by
   intro d w l q hl h t
   cases detailed h with
   | ground p a _ => exact groundDrops p t
-  | ax c o =>
-    change Drops (joinTape (pair (lineEntry c (one 0 o)) (num 0))
-      (shift (lineEntry c (one 0 o)) (num 1)) t) (S (num 0)) t
+  | ax q o =>
+    change Drops (joinTape (pair (lineEntry q (one 0 o)) (num 0))
+      (shift (lineEntry q (one 0 o)) (num 1)) t) (S (num 0)) t
     rw [pushJoin]
     apply drops_next
     rw [joinTape,one_mul,zero_add]
@@ -84,13 +65,13 @@ private theorem belowStep {b : M} (ih : WidthBelow b) : WidthBelow (S b) := by
     have hk : lt k b := lt_of_lt_of_le (lt_succ_self _) (lt_succ.mp hl)
     exact drops_next _ (ih p v k a hk hp t)
   | mp p v r u s k a c hp hu =>
-    let z := lineEntry c (three 1 k (num 0) a)
+    let z := lineEntry q (three 1 k (num 0) a)
     change Drops (joinTape (pair z (joinTape u s p)) (shift z (mul s v)) t) (S (add k r)) t
     rw [pushJoin,nestedJoin]
     have hs : lt (add k r) b := lt_of_lt_of_le (lt_succ_self _) (lt_succ.mp hl)
     have hk := lt_of_le_of_lt (le_add_right k r) hs
     have hr := lt_of_le_of_lt (le_add_left k r) hs
-    exact drops_next _ (compose (ih u s k a hk hu _) (ih p v r _ hr hp t))
+    exact drops_next _ (chainDrops (ih u s k a hk hu _) (ih p v r _ hr hp t))
 
 theorem certDrops {u s i a : M} (h : Cert u s i a) (t : M) :
     Drops (joinTape u s t) i t := by
@@ -118,9 +99,9 @@ theorem certHead {u s i a : M} (h : Cert u s i a) (t : M) :
     ∃ r p, joinTape u s t = row a r p := by
   cases detailed h with
   | ground p b ok => exact groundHead p b ok t
-  | ax b o => exact ⟨one 0 o,_,rowJoin b _ (num 0) (num 1) t⟩
+  | ax b o => exact ⟨one 0 o,_,rowJoin a _ (num 0) (num 1) t⟩
   | gen p v k x b _ => exact ⟨three 2 (num 0) x b,_,rowJoin _ _ p v t⟩
   | mp p v r d w k b c _ _ =>
-    exact ⟨three 1 k (num 0) b,_,rowJoin c _ (joinTape d w p) (mul w v) t⟩
+    exact ⟨three 1 k (num 0) b,_,rowJoin a _ (joinTape d w p) (mul w v) t⟩
 
 end LTF.I.References
