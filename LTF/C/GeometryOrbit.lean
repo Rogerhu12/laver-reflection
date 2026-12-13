@@ -103,7 +103,7 @@ def bounded : Rule leftGraphs Orbit.bounded := by
 
 #print axioms bounded
 
-private def uAtZero : Rule (conj prefixU (conj (succAt 0 80) (edge 87 0 95))) (edge Right.U 0 95) := by
+def uAtZero : Rule (conj prefixU (conj (succAt 0 80) (edge 87 0 95))) (edge Right.U 0 95) := by
   let p := conj prefixU (conj (succAt 0 80) (edge 87 0 95))
   have h : Seq [p] p := Seq.top
   have v : Seq [p] (iff (mem 0 80) (imp (neg (mem 0 0)) (eq 0 0))) :=

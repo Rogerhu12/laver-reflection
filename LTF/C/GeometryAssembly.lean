@@ -1,3 +1,4 @@
+import LTF.C.GeometryEscape
 import LTF.C.IterationBuild
 import LTF.C.CarrierEnds
 import LTF.C.GeometryTable
@@ -28,7 +29,6 @@ structure Remaining where
   limit : Rule seed limits
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
-  exitCut : Rule restricted (escapes 53)
   closure : Rule products onCarrier
   units : Rule ready Stage.units
   readings : Rule ready Distribution.readings
@@ -149,7 +149,7 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have e := bindStep [Stage.carrier,H,A,I,g] (by decide) carrier f
   have d := bindStep [Height.pool] (by decide) Pool.derive e
   have l : Rule restricted frame :=
-    retain (parallelRules a.includeLevels (parallelRules a.restrictMap a.exitCut))
+    retain (parallelRules a.includeLevels (parallelRules a.restrictMap Escape.build))
   have b := bindStep [92,53] (by decide) maps (compose l d)
   exact compose (retain a.limit) (bindStep [30,91] (by decide) levelsAt b)
 
