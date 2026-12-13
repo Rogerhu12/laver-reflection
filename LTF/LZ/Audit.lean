@@ -1,6 +1,6 @@
 import LTF.LZ.Horn
 import LTF.LZ.Open
-import LTF.LZ.Literal
+import LTF.LZ.Transfer
 import LTF.Endpoint.Remaining
 
 /-! Characterization at the exact H5 consumer. For the three negative
@@ -130,6 +130,12 @@ example : r.truth = Endpoint.Signs.truth := rfl
   (.neg (Endpoint.Signs.truth.inst (.num (B.ZAx.form .power).code))))
 #check (failsOnEveryTrial .infinity rfl : Proof []
   (.neg (Endpoint.Signs.truth.inst (.num (B.ZAx.form .infinity).code))))
+#check (Terminal.excludes : r.ZF → ∀ z : B.ZAx, flag z.form = false →
+  Proof r.plan.localCtx (.neg (Terminal.oldest z)))
+#check Terminal.onExample
+#print axioms Terminal.failure
+#print axioms Terminal.witness
+#print axioms Terminal.onExample
 #print axioms noReflexivity
 #print axioms failsOnEveryTrial
 #print axioms checkedAt
