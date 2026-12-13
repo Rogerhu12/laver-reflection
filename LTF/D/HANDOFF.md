@@ -1,21 +1,35 @@
-# D2 · Internal actions, edges and iteration
+# D2 · Uniform trial coordinates
 
-Baseline 5ef4d3f passed integration. New declarations are pending
-Lean verification. Check with `lake build LTF.D.Check` and
-`lake env lean LTF/D/Check.lean`, including the axiom reports.
+The intended closed theorem is `LTF.D.Internal.Supply.dataProof` in
+[SupplyProof.lean](SupplyProof.lean). Its type is the original
+`PA Supply.dataSentence`. [SupplyLink.lean](SupplyLink.lean) instantiates
+`I.Coordinates`, `I.trials`, `Decode.useLength`, `Decode.finish` and
+`I.assembleAll`. The other lower-direction inputs remain separate.
 
-* `Step.leastPeriodProof` and `Step.compositionProof` treat active
-  rows and composition in PA.
-* `Exact.actSpec`, `actionStrict` and `realizedBelow` track the
-  domain of the unsaturated partial action.
-* `Exact.mapProof`, `transProof`, `imageProof` and `powerProof`
-  target closed PA implications from LT. The auxiliary levels
-  come from `Exact.levelsProof`. The column uses the full radix
-  s. The power construction quantifies the exponent inside PA.
-  `Exact.poweredBaseProof` keeps the actual orbit, final gap and
-  the internally quantified powers of row one in the same table.
+## Construction
 
-The external ladder is separate. Remaining work includes the
-initial jump, the synchronized chain and its encoding into
-`Coordinates.blocks`. The target `PA Supply.dataSentence` via
-`Coordinates.blockData` is open.
+* Work with the strict row-one orbit B in one table. For arithmetic
+  index k the checker uses H = k + 5 + 1 and path length k + 1.
+* [Threshold](Threshold.lean) and [Jump](Jump.lean) build prefix rows
+  with shifts w(i) = (H + 1) · 2^i. The final row J shifts every orbit
+  index at or above H by D = w(H). At prefix i the second application
+  reaches i + 2w(i), one index before i + 1 + w(i+1).
+  [FirstEdge](FirstEdge.lean) gives the guard and strict initial gap.
+* Use B,L,U,R,V,T at stages 0 through 5. On J-images the table
+  product J * J acts as J. Its composition square P fixes the segment
+  below the head of L and carries L to R and U to V.
+* [SyncRun](SyncRun.lean) retains the penultimate column to transport
+  the next edge. [PathPack](PathPack.lean) appends every second image
+  starting at T in radix s^(H+1). The selected orbit extends to
+  H + 5D + 2D(k+1) + 1, so every required address is strictly in range.
+* [SyncBands](SyncBands.lean) and [TrialGoal](TrialGoal.lean) supply
+  the original block matrix. The existing `blockData` and `packTriple`
+  perform all coordinate and realization packing.
+
+## Verification
+
+The inherited Allocate module built at 57214ca. The starting main
+revision also has the qualified Step.residueSub in ActionCut.
+Use the integration run on the exact branch head for the new Lean
+sources, joint imports, axiom reports and kernel replay. Verification
+of these new declarations is pending.

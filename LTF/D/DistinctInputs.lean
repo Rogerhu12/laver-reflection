@@ -29,6 +29,7 @@ theorem distinctPowers (f : Proof Γ (active (two s) M a))
     (c : Proof Γ (C (two s) M a (two x) z)) (l : Proof Γ (C (two s) M a (two w) z)) :
     Proof Γ (.eq z (num 0)) := by
   apply Proof.mp ((entryProof (two s) M a (two x) z (num 0)).closed.mp c)
+  change Proof Γ (C (two s) M a (two x) (num 0))
   let q := Form.eq (two w.lift) (add (two x.lift) (Laver.Arith.next (var 0)))
   apply Proof.exE (p := q) ((Proof.base (.ldef (two x) (two w))).fst.mp (Projection.powerLt h))
   rw [entryLift]

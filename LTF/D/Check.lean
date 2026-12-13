@@ -24,6 +24,7 @@ import LTF.D.PathPack
 import LTF.D.FirstEdge
 import LTF.D.TrialGoal
 import LTF.D.SyncRun
+import LTF.D.SupplyLink
 
 open LTF.D
 
@@ -376,3 +377,14 @@ open LTF.D
 #print axioms Internal.Exact.Sync.Course.runTo
 #check Internal.Exact.Sync.finishRun
 #print axioms Internal.Exact.Sync.finishRun
+
+#check Internal.Exact.Sync.blockProof
+#print axioms Internal.Exact.Sync.blockProof
+#check Internal.Supply.dataProof
+#print axioms Internal.Supply.dataProof
+#check Internal.Supply.trialProof
+#print axioms Internal.Supply.trialProof
+#check Internal.Supply.windowProof
+#print axioms Internal.Supply.windowProof
+#check Internal.Supply.tripleProof
+#print axioms Internal.Supply.tripleProof
