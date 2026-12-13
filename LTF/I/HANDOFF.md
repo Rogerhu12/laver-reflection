@@ -208,3 +208,50 @@ same instance. `ReadTruth` returns truth in the opposite direction.
 These eight comparison inputs are open. They are independent of the
 inputs to `assemble`. In particular H defines formation by successful
 substitution, and the two tape formats have different row checks.
+
+## Further tests with C and F
+
+These separate adapters use definitions supplied in other packages'
+integration tests. They are outside the regular module graph.
+Use the disposable joint checkout above for both tests.
+
+```sh
+git restore -W --source=6b9101e7f5ed9cf47009b0a487f6d08f0f20c58d LTF/C
+lake build LTF.I.Assembly $(awk '/^import LTF.C/{print $2}' LTF/C/tests/AgainstB.lean.in)
+{
+  echo 'import LTF.I.Assembly'
+  cat LTF/C/tests/AgainstB.lean.in LTF/C/tests/OpenB.lean.in LTF/C/tests/Direct.lean.in LTF/I/Input.inc
+  echo '#print axioms LTF.I.Input.assembled'
+} | lake env lean --stdin
+
+git restore -W --source=3501b1335dc94bf39bf8cd2cf043aab2e048fae3 LTF/F
+lake build LTF.I.Assembly LTF.F.Spine LTF.F.Paths LTF.F.Marks
+{
+  echo 'import LTF.I.Assembly'
+  cat LTF/F/Joint.lean.in LTF/I/Decode.inc
+  echo '#print axioms LTF.I.Histories.fromTests'
+} | lake env lean --stdin
+```
+
+`Input.tape` builds the single fixed tape via C's `Direct.assemble`.
+`Input.assembled` thus replaces the C row of the short assembly by
+two C obligations, `Input.Geometry` and `Input.Arithmetic`. Both
+require checked pure ZF derivations of specific formulas.
+
+`Histories.fromTests` fixes the selector's cell and qualification
+formulas from F. Choose one item formula in five slots and one test
+in eight slots. It retains C's `FixedProof` and D's `Coordinates`
+and replaces the seven F inputs by the following five, all from F.
+
+| Proposition | Remaining work |
+| --- | --- |
+| Extend | Merge realizations for this particular plan |
+| Decode.Histories | Realize the chains for the common parameter and witness lists |
+| Decode.Eligible | Bound the prefix entries by the trial level |
+| Decode.Roots | Mark the same bounded matrix and valuation in both masks |
+| Decode.Steps | Check the marked evaluation rules in these masks |
+
+The last four requirements quantify over arbitrary PA models.
+The obligation to obtain the marks and step checks from the trial
+still requires the interpretation work. The detailed line-by-line
+route in `assembleAll` splits this part of the problem differently.
