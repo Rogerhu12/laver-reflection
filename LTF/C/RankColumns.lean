@@ -87,7 +87,7 @@ def derive : Tree (imp (conj low domainStage) result) := by
 
 def collect : Seq context result := by
   have h : Seq context domainStage := Seq.top.weak.weak.weak.weak.weak.weak.weak.weak
-  have l : Seq context low := Seq.top.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak
+  have l : Seq context low := Seq.top.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak
   exact (Seq.mp.liftTree derive).mp (Seq.pair l h)
 
 def tape : Checked (universal result) := compile (PointSequence.universalize collect.proof 10)

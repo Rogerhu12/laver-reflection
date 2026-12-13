@@ -130,7 +130,9 @@ private def full : Tree (imp allResults Stage.total) := by
     apply Seq.intro
     let p := conj (elt 41) (elt 42)
     have a : Seq [p,allResults] p := Seq.top
-    have u := ((h.weak.inst 42 (by decide +kernel)).mp a.second).first
+    have v : Seq [allResults] (all 49 (imp (elt 49) totalAt)) :=
+      Seq.gen 49 (Seq.intro (h.spec.weak.mp Seq.top).first) (fr (by decide +kernel))
+    have u := (v.weak.inst 42 (by decide +kernel)).mp a.second
     have b := (u.inst 41 (by decide +kernel)).mp a.first
     exact Alpha.convert b (by decide +kernel)
   exact t.intro.proof

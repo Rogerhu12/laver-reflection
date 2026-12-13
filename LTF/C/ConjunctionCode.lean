@@ -122,7 +122,7 @@ def evaluate : Tree (all 50 (all 51 (test 50 51))) := by
   have q : Seq Γ (imp lastGuard (iff (query 51 34 10) (neg (query 51 33 10)))) :=
     (v.inst 33 (by decide)).inst 34 (by decide)
   have t := Seq.gen 10 (logic n i (q.mp g.second.second)).intro (fr (by decide))
-  exact Tree.generalize 50 (Tree.generalize 51 t.intro.intro.intro.proof)
+  exact Tree.generalize 50 (Tree.generalize 51 t.intro.intro.proof)
 
 def ready := conj (mem 30 7) (mem 31 7)
 def conclusion := conj (mem 34 7) (conj (valueAt 3 8) (valueAt 4 9))

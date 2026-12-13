@@ -18,7 +18,7 @@ def facts := conj AppliedCut.conclusion
 def collect : Seq context facts := by
   have e : Seq context elementary := Seq.top.weak.weak.weak.weak.weak.weak
   have h : Seq context domainStage := Seq.top.weak.weak.weak.weak.weak.weak.weak.weak
-  have l : Seq context low := Seq.top.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak
+  have l : Seq context low := Seq.top.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak
   have r := (Seq.mp.liftTree RankCut.derive).mp (Seq.pair l h)
   have w := (Seq.mp.liftTree WitnessTransfer.derive).mp e
   exact Seq.pair AppliedCut.collect (Seq.pair r (Seq.pair w PointSequence.collect))

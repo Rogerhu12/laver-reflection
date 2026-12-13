@@ -78,7 +78,7 @@ def specialize : Tree (imp RankColumns.result (imp low
 
 def clause := imp C2.matrix (imp unbounded result)
 def collect : Seq context clause := by
-  have h : Seq context low := Seq.top.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak
+  have h : Seq context low := Seq.top.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak.weak
   exact ((Seq.mp.liftTree specialize).mp RankColumns.collect).mp h
 
 def tape : Checked (universal clause) :=
