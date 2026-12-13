@@ -55,17 +55,17 @@ private def universal (v r i : Nat) (p : Formula) (d : World v) (hi : Name i)
   obtain ⟨src,ok⟩ := headCheck ok
   obtain ⟨dst,ok⟩ := headCheck ok
   obtain ⟨testFree,ok⟩ := headCheck ok
-  have testFree := Bool.not_eq_true'.mp testFree
+  rw [Bool.not_eq_true'] at testFree
   obtain ⟨qFree,ok⟩ := headCheck ok
-  have qFree := Bool.not_eq_true'.mp qFree
+  rw [Bool.not_eq_true'] at qFree
   obtain ⟨eachFree,ok⟩ := headCheck ok
-  have eachFree := Bool.not_eq_true'.mp eachFree
+  rw [Bool.not_eq_true'] at eachFree
   obtain ⟨exFree,ok⟩ := headCheck ok
-  have exFree := Bool.not_eq_true'.mp exFree
+  rw [Bool.not_eq_true'] at exFree
   obtain ⟨free56,ok⟩ := headCheck ok
-  have free56 := Bool.not_eq_true'.mp free56
+  rw [Bool.not_eq_true'] at free56
   obtain ⟨free11,ok⟩ := headCheck ok
-  have free11 := Bool.not_eq_true'.mp free11
+  rw [Bool.not_eq_true'] at free11
   obtain ⟨cleared,_⟩ := headCheck ok
   have a : Seq [core v r i p] (core v r i p) := Seq.top
   have read := a.second.spec.spec.spec.spec.spec

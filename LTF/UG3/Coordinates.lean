@@ -86,7 +86,7 @@ def reassign {x : Nat} (a : Assigned Γ 10 slots vals (all i p))
   by_cases e : i = j
   · subst j
     simpa [replace] using t
-  · have old : (all i p).occurs j = true := by simp [occurs,e,hj]
+  · have old : (all i p).occurs j = true := by simp [occurs,Ne.symm e,hj]
     have y := atOff d (hs i) (hs j) (hv j) (apart j old) (a j old)
     simpa only [replace,if_neg e] using y
 

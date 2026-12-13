@@ -44,10 +44,10 @@ def down : Rule (accurate 91) (imp (accurate D) (imp reverseTest reflectAt)) := 
   have s := ((Seq.mp.liftTree enterLarge).mp Seq.top.weak.weak.weak).mp Seq.top
   exact (((Seq.mp.liftTree readSmall).mp Seq.top.weak.weak).mp (r.mp s)).intro.intro.intro.intro.proof
 
-def moves := all small (all 119 (imp positions
+def moves := all small (all 119 (imp imagePositions
   (all Height.j (all Height.K (all Height.V (imp images
     (imp (rel D low) (rel 107 high))))))))
-def output := all small (all 119 (imp positions
+def output := all small (all 119 (imp imagePositions
   (all Height.j (all Height.K (all Height.V (imp images
     (imp (rel 107 high) high)))))))
 
@@ -57,7 +57,7 @@ def up : Rule (mem 117 D) (imp (accurate D) (imp moves (imp output preserves))) 
   have h : Seq Γ output := Seq.top.weak.weak
   have f : Seq Γ moves := Seq.top.weak.weak.weak
   have a : Seq Γ (accurate D) := Seq.top.weak.weak.weak.weak
-  have y : Seq Γ positions := Seq.pair p.first (Seq.pair p.second.first Seq.top.weak.weak.weak.weak.weak)
+  have y : Seq Γ imagePositions := Seq.pair p.first (Seq.pair p.second.first Seq.top.weak.weak.weak.weak.weak)
   have s := ((a.spec.mp p.first).spec.mp p.second.first).first.mp p.second.second
   have u := ((f.spec.spec.mp y).spec.spec.spec.mp Seq.top).mp s
   have v := ((h.spec.spec.mp y).spec.spec.spec.mp Seq.top).mp u

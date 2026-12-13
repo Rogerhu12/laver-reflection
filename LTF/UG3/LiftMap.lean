@@ -15,11 +15,11 @@ def preserves := all small (all 119 (imp (body D)
   (all j (all K (all V (imp images high))))))
 def reflectAt := imp (existsIn 91) (existsIn D)
 
-def positions := conj (mem small D) (conj (mem 119 D) (mem 117 D))
+def imagePositions := conj (mem small D) (conj (mem 119 D) (mem 117 D))
 def imageNames := [j,K,V]
-def chooseImages : Rule Square.onDomain (imp positions (Height.block imageNames images)) := by
-  let Γ := [positions,Square.onDomain]
-  have p : Seq Γ positions := Seq.top
+def chooseImages : Rule Square.onDomain (imp imagePositions (Height.block imageNames images)) := by
+  let Γ := [imagePositions,Square.onDomain]
+  have p : Seq Γ imagePositions := Seq.top
   have h : Seq Γ Square.onDomain := Seq.top.weak
   have u : Seq Γ (imp (mem small D) (ex 123 (edge F small 123))) := h.inst small (by decide)
   have v : Seq Γ (imp (mem 119 D) (ex 123 (edge F 119 123))) := h.inst 119 (by decide)
@@ -45,7 +45,7 @@ def underMap : Rule opened (imp condition (imp preserves (imp (existsIn D) witne
   have l := r0.first.first
   have d : Seq Γ (imp (layer 116 117) (conj (mem 117 D) (Endpoint.trans 117))) :=
     (((Seq.mp.liftTree Square.layerFacts).mp l).inst 116 (by decide)).inst 117 (by decide)
-  have p : Seq Γ positions := Seq.pair h.first (Seq.pair h.second.first (d.mp c.first).first)
+  have p : Seq Γ imagePositions := Seq.pair h.first (Seq.pair h.second.first (d.mp c.first).first)
   have t : Seq Γ Square.onDomain := o.second.second.first.second.second.second.second.second
   have a := ((Seq.mp.liftTree chooseImages).mp t).mp p
   have k := (((Seq.mp.liftTree collect).mp r0).mp c.second.second.second).mp h
