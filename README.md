@@ -51,4 +51,5 @@ lake env leanchecker --fresh LTF
 Kernel replay checks the compiled declarations. The mathematical meaning and
 remaining hypotheses of each statement need separate review.
 
-See [the work packages](tasks/README.md) for the interfaces and acceptance criteria.
+See [the work packages](tasks/README.md) for the interfaces and acceptance criteria
+and [the work ledger](docs/WORK_LEDGER.md) for pinned verification results.
