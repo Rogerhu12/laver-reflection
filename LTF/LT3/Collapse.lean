@@ -5,7 +5,8 @@ import LTF.L1.Top
 test called equality by Top.interpret fails even at equal labels.
 Everything below is uniform in the eight ambient slots. -/
 namespace LTF.LT3
-open Laver.Arith LTF.A.Model LTF.Endpoint (a edge)
+open Laver.Arith LTF.A.Model
+open LTF.Endpoint (a edge)
 open LTF.L1
 open LTF.Endpoint.Raw (two double reads well sim)
 
@@ -65,9 +66,13 @@ theorem noSim (ρ : Fin 8 → M) (x y : M) : ¬ sat (ext x (ext y ρ)) a.sim := 
   intro h
   obtain ⟨z,hz⟩ := (sat_ex ..).mp h
   have hread := ((sat_and ..).mp hz).2
-  simp only [reads,sat_ex,sat_and,doubleAt,pop 5,pop 4,pop 3] at hread
+  simp only [reads,sat_ex,sat_and] at hread
   obtain ⟨w,_,b,c,hb,hc,hw⟩ := hread
-  exact noPair _ _ _ b c w hb hc hw
+  let σ := ext c (ext b (ext w (ext z (ext x (ext y ρ)))))
+  have ab : Double ρ x x b := (doubleAt 6 σ 4 4 1).mp hb
+  have ac : Double ρ x y c := (doubleAt 6 σ 4 5 0).mp hc
+  have aw : Double ρ b c w := (doubleAt 6 σ 1 0 2).mp hw
+  exact noPair ρ x y b c w ab ac aw
 
 theorem noEq (k : Nat) (σ : Fin (8+k) → M) (i j : Fin (8+k)) :
     ¬ sat σ (Rows.rel k a.sim i j) :=

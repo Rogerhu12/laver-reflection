@@ -45,6 +45,18 @@ theorem top (choose : Proof R (hide 8 6 P)) (f : Earlier (P :: Top.raised R 6))
     (window : Proof r.selected Endpoint.available) : r.Top q a :=
   Top.top a r q (construction choose f) window t29
 
+/-- The exact application at the consumer of Remaining.top, with
+only the other groups' fields of Remaining in scope. -/
+theorem atHeight (choose : Proof R (hide 8 6 P)) (f : Earlier (P :: Top.raised R 6))
+    (window : Proof r.selected Endpoint.available)
+    (domain : q.Domain r.selected) (forward : q.Forward r.selected)
+    (reverse : q.Reverse r.selected) (trim : a.Trim (r.qualified q))
+    (inc : a.Inclusion (r.qualified q)) (inv : a.Invariant (r.qualified q)) :
+    Proof r.selected (r.level.inst Reading.height) :=
+  r.topOfRecord q a (E.Coded.make r) (E.Coded.time _) domain (E.Coded.decision _)
+    forward reverse (Endpoint.unitRow domain window) trim Endpoint.upward inc inv
+    (top choose f window)
+
 theorem incompatible (choose : Proof R (hide 8 6 P)) (f : Earlier (P :: Top.raised R 6)) :
     Proof R (.neg (.eq (.num 0) (.num 0))) :=
   obstruction (t28 choose f)
@@ -93,6 +105,7 @@ example (choose : Proof R (hide 8 6 P)) (f : Earlier (P :: Top.raised R 6))
 #print axioms rejectBody
 #print axioms readTrace
 #print axioms zeroLength
+#print axioms runIff
 #print axioms t20
 #print axioms t21
 #print axioms t22
@@ -104,6 +117,7 @@ example (choose : Proof R (hide 8 6 P)) (f : Earlier (P :: Top.raised R 6))
 #print axioms t28
 #print axioms t29
 #print axioms top
+#print axioms atHeight
 #print axioms incompatible
 
 end Audit
