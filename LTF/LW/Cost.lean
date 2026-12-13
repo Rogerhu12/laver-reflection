@@ -1,4 +1,5 @@
 import LTF.LW.Anchor
+import LTF.LW.Cells
 
 /-! A check of what can be inferred using only the timing equations.
 This file does not select a different schedule or replace a trial. -/
@@ -28,5 +29,30 @@ theorem shortfall (r : I.Lines.Reading) :
   rw [sat_iff,L1.Clock.fit,sat,sat,l,cost]
   rfl
 
+/-- At the fixed reading, the fixed anchor and the two cell guards
+are already paid for. The remaining scalar bound is both necessary
+and sufficient, without any premise from the representation proof. -/
+theorem criterion : Proof Endpoint.r.selected (.iff Endpoint.available
+    (.neg (.lt (Laver.Arith.next (Laver.Arith.next (.add (.var 7) (.var 6))))
+      (.add (.var 0) (.num 322))))) := by
+  let Γ := Endpoint.r.selected
+  let b : Form 8 := .neg (.lt (Laver.Arith.next (Laver.Arith.next
+    (.add (.var 7) (.var 6)))) (.add (.var 0) (.num 322)))
+  have e := shortfall Endpoint.r
+  refine .pair (.intro ?_) (.intro ?_)
+  · exact (e.fst.more Endpoint.available).mp
+      (L1.Clock.necessary (Proof.here L1.Clock.visit Γ)).snd
+  · have late : Proof (b :: Γ) (L1.Clock.fit G.UnitPA.Coded.start) :=
+      (e.snd.more b).mp (.here _ _)
+    have guarded : Proof (L1.Clock.clock :: raiseCtx (b :: Γ))
+        (L1.Clock.bot L1.Clock.cells) := by
+      apply cells.weak
+      intro p hp
+      rcases List.mem_cons.mp hp with eq|old
+      · exact List.mem_cons.mpr (.inl eq)
+      · exact .tail _ (.tail _ old)
+    exact L1.Clock.permitted (baseTime.more b) late guarded
+
 #print axioms shortfall
+#print axioms criterion
 end LTF.LW

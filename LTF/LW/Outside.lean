@@ -87,7 +87,7 @@ theorem writeOutside [IsPA M] {p : M} (r : ¬ RecAt ρ z)
 theorem addressTag {c u v p : M} (e : z = address c (ρ 3) u v p) :
     sat (ext z ρ) truthTag := by
   rw [truthTag,sat_ex]
-  exact ⟨pair (ρ 3) (pair u (pair v p)),(sat_ex ..).mpr ⟨c,e⟩⟩
+  exact ⟨c,(sat_ex ..).mpr ⟨pair (ρ 3) (pair u (pair v p)),e⟩⟩
 
 variable [IsPA M]
 
