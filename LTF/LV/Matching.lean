@@ -1,5 +1,4 @@
-import LTF.Endpoint.Fixed
-import LTF.L1.Rows
+import LTF.L1.Fixed
 import LTF.G.Bisim
 
 /-! Interpret the internal row of ordered pairs over an arbitrary raw edge.
@@ -12,34 +11,11 @@ variable {M : Type} [Ops M]
 
 def rel (s : Form 10) (ρ : Fin 8 → M) (x y : M) := sat (ext x (ext y ρ)) s
 
-def env (k : Nat) (ρ : Fin (8+k) → M) : Fin 8 → M :=
-  fun i => ρ (param k i)
-
-omit [Ops M] in
-theorem pop (k : Nat) (ρ : Fin (8+k) → M) (x : M) :
-    env (k+1) (ext x ρ) = env k ρ := rfl
-
-theorem oneAt (k : Nat) (ρ : Fin (8+k) → M) (p : Form 9) (i : Fin (8+k)) :
-    sat ρ (L1.Rows.un k p i) ↔ sat (ext (ρ i) (env k ρ)) p := by
-  rw [L1.Rows.un,sat_sub]
-  apply Iff.of_eq
-  apply congrArg (fun σ => sat σ p)
-  funext j
-  refine Fin.cases ?_ (fun l => ?_) j <;> rfl
-
-theorem twoAt (k : Nat) (ρ : Fin (8+k) → M) (p : Form 10) (i j : Fin (8+k)) :
-    sat ρ (L1.Rows.rel k p i j) ↔ sat (ext (ρ i) (ext (ρ j) (env k ρ))) p := by
-  rw [L1.Rows.rel,sat_sub]
-  apply Iff.of_eq
-  apply congrArg (fun σ => sat σ p)
-  funext l
-  refine Fin.cases ?_ (fun t => ?_) l
-  · rfl
-  · refine Fin.cases ?_ (fun u => ?_) t <;> rfl
+open LTF.L1.Rows (env pop)
 
 theorem rawAt (k : Nat) (σ : Fin (8+k) → M) (p : Form 10) (i j : Fin (8+k)) :
     sat σ (Raw.two k p i j) ↔ rel p (env k σ) (σ i) (σ j) :=
-  twoAt k σ p i j
+  L1.Rows.atRel k σ p i j
 
 theorem wellAt (s : Form 10) (ρ : Fin 8 → M) (x : M) :
     sat (ext x ρ) (Raw.well s) ↔ G.W (rel s ρ) x := by
@@ -88,13 +64,10 @@ theorem rawMatching (s : Form 10) (Γ : Context 8) : Proof Γ (bothWays s) := by
     pop 0, pop 1, pop 2, pop 3]
   exact fun x y h => matching s ρ x y h
 
-/-- R08 at the original qualified context. -/
-theorem matchEdge : Proof (r.qualified q) (L1.Rows.matchEdge a) := by
-  apply I.consequence
-  intro N _ _ ρ _
-  simp only [L1.Rows.matchEdge, sat, sat_ex, sat_and, twoAt 2, twoAt 3, twoAt 4,
-    pop 0, pop 1, pop 2, pop 3]
-  exact fun x _ y _ h => (matching edge ρ x y h).1
+/-- The fixed forward sequent now comes directly from the shared L1 module.
+The two-sided result above also applies to a replacement raw edge. -/
+theorem matchEdge : Proof (r.qualified q) (L1.Rows.matchEdge a) :=
+  L1.Fixed.matching
 
 #print axioms rawMatching
 #print axioms matchEdge

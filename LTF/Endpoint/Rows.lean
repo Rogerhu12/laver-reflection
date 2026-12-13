@@ -213,9 +213,12 @@ private theorem rowAt (ρ : Fin 8 → M) (z : M) (hz : sat (ext z ρ) q.record)
     have old := (cutAt ρ z hz y).mp ((sat_and ..).mp (h.1 recAt)).1
     exact ⟨y,(source.copy_spec ..).mpr ⟨old,rfl⟩⟩
   · rintro ⟨x,hx⟩
-    obtain ⟨old,rfl⟩ := (source.copy_spec ..).mp hx
-    exact ⟨fun _ => (sat_and ..).mpr
-      ⟨(cutAt ρ z hz y).mpr old,(sat_lift ..).mpr ok⟩,fun h => (h recAt).elim⟩
+    obtain ⟨old,hxy⟩ := (source.copy_spec ρ x y).mp hx
+    rw [hxy] at old
+    have hc := (cutAt ρ z hz y).mpr old
+    have hf := (sat_lift (ext z ρ) y found).mpr ok
+    exact ⟨fun _ => (sat_and (ext y (ext z ρ)) cut found.lift).mpr ⟨hc,hf⟩,
+      fun h => (h recAt).elim⟩
 
 def certificate : Form 8 := .ex (.and q.record (.and replies (.and found row)))
 

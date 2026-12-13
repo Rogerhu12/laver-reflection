@@ -7,6 +7,7 @@ record the obstruction as PA sequents in the empty context, separately
 from the four sequents consumed by L1. -/
 namespace LTF.LV
 open Laver.Arith LTF.A.Model LTF.Endpoint
+open LTF.L1.Rows (atUn atRel pop)
 
 variable {M : Type}
 
@@ -40,14 +41,14 @@ theorem noSimAt (ρ : Fin 8 → M) (x y : M) : ¬ sat (ext x (ext y ρ)) a.sim :
 theorem universalUpper : Proof [] (.all (L1.Rows.un 1 a.upper 0)) := by
   apply I.consequence
   intro N _ _ ρ _
-  simp only [sat, oneAt 1, pop 0]
+  simp only [sat, atUn 1, pop 0]
   exact upperAt ρ
 
 /-- In particular, even two identical labels are never related. -/
 theorem noSim : Proof [] (.all (.all (.neg (L1.Rows.rel 2 a.sim 1 0)))) := by
   apply I.consequence
   intro N _ _ ρ _
-  simp only [sat, twoAt 2, pop 0, pop 1]
+  simp only [sat, atRel 2, pop 0, pop 1]
   exact noSimAt ρ
 
 /-- The actual quotient membership formula of I.Levels is empty. -/
@@ -56,7 +57,7 @@ theorem noMember (j : Fin 12) : Proof [] (.all (.all (.all (.neg (a.member j))))
   intro N _ _ ρ _
   change sat ρ (.all (.all (.all (.neg (.ex (.and (L1.Rows.rel 4 a.edge 0 j)
     (.and (L1.Rows.un 4 a.upper 0) (L1.Rows.rel 4 a.sim 0 1))))))))
-  simp only [sat, sat_ex, sat_and, twoAt 4, pop 0, pop 1, pop 2, pop 3]
+  simp only [sat, sat_ex, sat_and, atRel 4, pop 0, pop 1, pop 2, pop 3]
   rintro t u v ⟨x,_,_,h⟩
   exact noSimAt ρ x v h
 
@@ -64,21 +65,21 @@ theorem noMember (j : Fin 12) : Proof [] (.all (.all (.all (.neg (a.member j))))
 theorem closed : Proof (r.qualified q) (L1.Rows.closed a) := by
   apply I.consequence
   intro N _ _ ρ _
-  simp only [L1.Rows.closed, sat, oneAt 2, pop 0, pop 1]
+  simp only [L1.Rows.closed, sat, atUn 2, pop 0, pop 1]
   exact fun _ _ x _ => upperAt ρ x
 
 /-- R06 for the fixed H5 relation. -/
 theorem mirror : Proof (r.qualified q) (L1.Rows.mirror a) := by
   apply I.consequence
   intro N _ _ ρ _
-  simp only [L1.Rows.mirror, sat, twoAt 2, pop 0, pop 1]
+  simp only [L1.Rows.mirror, sat, atRel 2, pop 0, pop 1]
   exact fun x _ y _ h => (noSimAt ρ x y h).elim
 
 /-- R07 for the same relation and the same eight parameters. -/
 theorem compose : Proof (r.qualified q) (L1.Rows.compose a) := by
   apply I.consequence
   intro N _ _ ρ _
-  simp only [L1.Rows.compose, sat, twoAt 3, pop 0, pop 1, pop 2]
+  simp only [L1.Rows.compose, sat, atRel 3, pop 0, pop 1, pop 2]
   exact fun x _ y _ _ _ h _ => (noSimAt ρ x y h).elim
 
 theorem inv : a.Invariant (r.qualified q) :=
