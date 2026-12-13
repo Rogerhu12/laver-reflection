@@ -47,6 +47,12 @@ the selection stages. `Prefix.length` and `Valuation.start` use no LT.
 history tables with a zero entry and local successor edges. The joint
 adapter uses the real get graph. `convertedHeader` now accepts a PA
 conversion, as the compiled coefficient 2 uses two successors of zero.
+The joint test imports A at `4d08ff7` for `Model.completeness`.
+`Decode.completeCtx` works for every model of the shared PA schemas.
+`Spine.suffix` compares lists by reverse induction from a common
+terminator. `Decode.tail` takes `Histories`, i.e. local reads of the
+candidate suffix and the numeral histories. The two needed induction
+formulas are definable by `indexInd` and `reverseInd`.
 The Small adapter needs the matrix, local digit reads and eligibility.
 
 F still needs coded conditions and quotients, the task and graph
@@ -58,7 +64,7 @@ lemmas do not instantiate those sequents.
 
 The joint review reports compilation and replay of all 12 modules at
 `aa2914c`, then compilation of all 15 at `24bdb5c`. The new Extension,
-Components, Prefix, Valuation, Selection and Paths
+Components, Prefix, Valuation, Selection, Paths and Spine
 proofs, updated Check, joint test and current dependency prints await
 verification.
 

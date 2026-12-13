@@ -1,3 +1,6 @@
+import LTF.A.TruthEquation
+import LTF.A.TruthPA
+import LTF.F.Spine
 import LTF.F.Selection
 import LTF.F.Paths
 import LTF.A.Decompose
@@ -62,6 +65,190 @@ theorem move : (schedule item test).Move :=
   Paths.move parameter digit (fun {_} {_} {_} {_} h => A.Outer.ltStep h)
     (fun {_} {_} t => A.Outer.ltSelf t)
 
+namespace Decode
+open LTF.A.Model
+
+theorem completeOpen {n : Nat} {p : Form n}
+    (h : ∀ (M : Type) [Ops M] [IsPA M] (e : Fin n → M), sat e p) :
+    Proof [] p := by
+  induction n with
+  | zero =>
+    apply LTF.A.Model.completeness
+    intro M o a
+    exact @h M o a Fin.elim0
+  | succ n ih =>
+    have d : Proof [] (Form.all p) := by
+      apply ih
+      intro M o a e
+      rw [sat]
+      intro x
+      exact @h M o a (LTF.A.Model.ext x e)
+    exact d.fresh
+
+theorem completeCtx {n : Nat} {Γ : Context n} {p : Form n}
+    (h : ∀ (M : Type) [Ops M] [IsPA M] (e : Fin n → M), SatCtx e Γ → sat e p) :
+    Proof Γ p := by
+  induction Γ generalizing p with
+  | nil =>
+    apply completeOpen
+    intro M o a e
+    exact @h M o a e (by simp [SatCtx])
+  | cons q Γ ih =>
+    have d : Proof Γ (Form.imp q p) := by
+      apply ih
+      intro M o a e he
+      rw [sat]
+      intro hq
+      exact @h M o a e (he.cons hq)
+    exact (d.more q).mp (Proof.here q Γ)
+
+variable {M : Type} [Ops M] [IsPA M] {n : Nat}
+
+def lists (M : Type) [Ops M] [IsPA M] : Spine M where
+  z := num 0
+  s := S
+  lt := lt
+  add := add
+  pair := pair
+  drop := Drops
+  get := Gets
+  plusZero := add_zero
+  zeroPlus := zero_add
+  plusSucc := fun i k => (add_succ i k).trans (succ_add i k).symm
+  noZero := not_lt_zero
+  split := fun {_} {_} h => lt_succ.mp h
+  root := fun {_} {_} h => drops_zero.mp h
+  previous := by
+    intro a i y h
+    obtain ⟨x,_,_,hy,_,hd⟩ := drops_pair.mp h
+    exact ⟨x,hd,y,hy,hd⟩
+  unique := fun {_} {_} {_} {_} h k => gets_unique h k
+
+theorem indexInd (a : M) : (lists M).Inducts ((lists M).positions a) := by
+  have d := drops_def a
+  have g := gets_def a
+  have dp : Definable (fun t => ∀ u, Drops a t u →
+      ∀ j, lt j t → ∃ v, Gets a j v) := by definable
+  exact fun z s i => induction_on i dp z s
+
+theorem reverseInd (a c l : M) : (lists M).Inducts ((lists M).back a c l) := by
+  have d := drops_def a
+  have g := drops_def c
+  have dp : Definable (fun k => ∀ i, add i k = l →
+      ∃ u, Drops a i u ∧ Drops c i u) := by definable
+  exact fun z s i => induction_on i dp z s
+
+theorem getAt (ρ : Fin n → M) (h k v : Term n) :
+    sat ρ (Paths.get digit h k v) ↔ Gets (val ρ h) (val ρ k) (val ρ v) := by
+  rw [Paths.get, digit, ← A.Bd.out_toFm, sat_sub, ← bv, bv_get]
+  rfl
+
+def ChainAt (h x : M) : Prop :=
+  Gets h (num 0) (num 0) ∧
+    ∀ i, lt i x → ∀ y, Gets h i y → Gets h (S i) (S y)
+
+theorem history (ρ : Fin n → M) (h k : Term n) :
+    sat ρ (Paths.path digit h k) ↔ ChainAt (val ρ h) (val ρ k) := by
+  simp only [Paths.path, sat_and, getAt, Paths.edge, sat, Laver.Arith.next,
+    val_lift, val, ChainAt, S, ext_zero] <;> rfl
+
+theorem readParameter (ρ : Fin 6 → M) (j x : M) (got : Gets (ρ 4) j x)
+    (p : sat ρ (.all (.all (Valuation.chain parameter cell).correct))) :
+    ∀ h, ChainAt h x → Gets h x x := by
+  rw [sat] at p
+  have r := p j
+  rw [sat] at r
+  have atX := r x
+  change sat (ext x (ext j ρ)) (.imp (Valuation.active parameter) (Trace.diag cell)) at atX
+  rw [sat] at atX
+  have a : sat (ext x (ext j ρ)) (Valuation.active parameter) := by
+    rw [Valuation.active, sat]
+    intro y
+    rw [sat]
+    have e : sat (ext y (ext x (ext j ρ))) (skip parameter) ↔ Gets (ρ 4) j y := by
+      change sat (ext y (ext x (ext j ρ))) ((Paths.get digit (.var 6) (.var 1) (.var 0) (n := 8)).sub
+        (Sub.shift 7).up) ↔ _
+      rw [Paths.get_sub, getAt]
+      rfl
+    intro hy
+    change ¬lt y x
+    rw [gets_unique (e.mp hy) got]
+    exact lt_irrefl _
+  have final := atX a
+  rw [Trace.diag, cell, sat_inst, Paths.cells, Paths.track, sat] at final
+  intro h ph
+  have f := final h
+  rw [sat, history, getAt] at f
+  exact f ph
+
+/-- Data from local numeral and list readings. The suffix c is a new
+variable. Neither the history endpoints nor c are identified in advance. -/
+def HistoryData (ρ : Fin 6 → M) (t : M) : Prop :=
+  ∃ c l, Drops (ρ 0) t c ∧ Drops (ρ 4) l (num 0) ∧ Drops c l (num 0) ∧
+    ∀ j x, Gets (ρ 4) j x → ∃ v h, Gets c j v ∧ ChainAt h x ∧ Gets h x v
+
+theorem recover (ρ : Fin 6 → M) (t : M) (h : HistoryData ρ t)
+    (p : sat ρ (.all (.all (Valuation.chain parameter cell).correct))) :
+    Drops (ρ 0) t (ρ 4) := by
+  obtain ⟨c,l,w,a,b,ends⟩ := h
+  exact (lists M).suffix (reverseInd _ _ _) a b w ChainAt ends
+    (fun j x hx => readParameter ρ j x hx p)
+
+theorem headAt (ρ : Fin 8 → M) :
+    sat ρ (Payload.widen I.pieces.header) ↔ ρ 7 = pair (ρ 1) (ρ 0) := by
+  change sat ρ (.eq (.var 7) (A.Outer.Unpack.rawPair (.var 1) (.var 0))) ↔ _
+  rw [sat]
+  have e := sound (A.Outer.Unpack.adjust (Γ := []) (.var 1) (.var 0)) ρ
+  rw [sat] at e
+  rw [e]
+  rfl
+
+theorem suffixAt (ρ : Fin 8 → M) :
+    sat ρ (Payload.widen I.pieces.suffix) ↔ Drops (ρ 2) (ρ 1) (ρ 6) := by
+  let p : A.Bd 5 := A.dropG (.var 4) (.var 1) (.var 3)
+  let s : Sub 5 6 := (A.Outer.three (.var 3) (.var 2) (.var 0) : Sub 3 4).up.up
+  change sat ρ (Payload.widen (p.toFm.out.sub s)) ↔ _
+  rw [Payload.widen, sat_sub, sat_sub, sat_sub, ← bv]
+  unfold p
+  rw [bv_drop]
+  rfl
+
+theorem matrixAt (ρ : Fin 8 → M) :
+    sat ρ (Payload.widen I.pieces.matrix) ↔ A.Model.Holds (ρ 0) (ρ 2) := by
+  let p : A.Fm 5 := A.truthBdG (.var 0) (.var 4)
+  let s : Sub 5 6 := (A.Outer.three (.var 3) (.var 2) (.var 0) : Sub 3 4).up.up
+  change sat ρ (Payload.widen (p.out.sub s)) ↔ _
+  rw [Payload.widen, sat_sub, sat_sub, sat_sub]
+  unfold p
+  rw [sat_truthBdG]
+  rfl
+
+def Histories : Prop :=
+  ∀ (N : Type) [Ops N] [IsPA N] (ρ : Fin 6 → N),
+    SatCtx ρ (schedule item test).atList → ∀ t m, ρ 5 = pair t m → HistoryData ρ t
+
+theorem tail (h : Histories item test) : (schedule item test).Tail := by
+  apply completeCtx
+  intro N o a ρ ctx
+  change sat ρ (.imp (.all (.all (Valuation.chain parameter cell).correct))
+    I.pieces.suffixes)
+  rw [sat, Payload.Pieces.suffixes, sat]
+  intro p t
+  rw [sat]
+  intro m
+  rw [sat, headAt, suffixAt]
+  intro eq
+  exact recover ρ t (@h N o a ρ ctx t m eq) p
+
+#check completeCtx
+#check tail
+#print axioms indexInd
+#print axioms reverseInd
+#print axioms readParameter
+#print axioms recover
+#print axioms tail
+end Decode
+
 theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
     (names : Proof (Triple.Component.fixed s.atList)
       (.all (.imp Triple.Component.requested (.ex (.and entry eligible)))))
@@ -74,7 +261,7 @@ theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
 /-- The remaining schedule-dependent inputs at the concrete endpoint. -/
 theorem lower (d : I.Coordinates)
     (extend : (schedule item test).Extend)
-    (tail : (schedule item test).Tail)
+    (hist : Decode.Histories item test)
     (matrix : (schedule item test).Matrix)
     (eligible : Form 12)
     (names : Proof (Triple.Component.fixed (schedule item test).atList)
@@ -85,7 +272,7 @@ theorem lower (d : I.Coordinates)
   (schedule item test).lower d (length item test) (items item test)
     (start item test) extend (readList item test)
     (small _ eligible matrix names initial) (zero item test) (down item test)
-    (move item test) tail matrix
+    (move item test) (Decode.tail item test hist) matrix
 
 #check lower
 #print axioms lower
