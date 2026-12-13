@@ -138,19 +138,33 @@ private theorem read_rule (e : Fin 10 → M) :
     read_proved]
   rfl
 
+/-- All four checks on the actual header and last address, with the
+same base and digit string in the operational rules. -/
+def Full (d q : M) : Prop :=
+  ∃ B l c, d = pair B (pair l c) ∧ lt (num 1) B ∧ lt c (pow B l) ∧
+    (∃ i, lt i l ∧ S i = l ∧ H.Digit B c i (H.pack 5 [q])) ∧ Checked B c l
+
+theorem proof_iff (ρ : Fin 5 → M) :
+    sat ρ I.Direct.independent.proof ↔ Full (ρ 2) (ρ 0) := by
+  change Meets ρ (LaverReflection.prfTE (slot 2) (slot 4)) ↔ _
+  simp only [LaverReflection.prfTE, tape, three, two, someLt, m_ex, m_and, m_lt, m_all,
+    digit, m_eq, read_rule]
+  constructor
+  · rintro ⟨B,l,c,eq,base,bound,last,rows⟩
+    refine ⟨B,l,c,eq,base,bound,last,?_⟩
+    intro i hi
+    obtain ⟨r,_,d,st⟩ := rows i hi
+    exact ⟨r,d,st⟩
+  · rintro ⟨B,l,c,eq,base,bound,last,rows⟩
+    refine ⟨B,l,c,eq,base,bound,last,?_⟩
+    intro i hi
+    obtain ⟨r,d,st⟩ := rows i hi
+    exact ⟨r,d.1,d,st⟩
+
 theorem read_exact (ρ : Fin 5 → M) (h : sat ρ I.Direct.independent.proof) :
     ∃ B c l, ρ 2 = pair B (pair l c) ∧ Checked B c l ∧ H.Seen B c l 5 [ρ 0] := by
-  change Meets ρ (LaverReflection.prfTE (slot 2) (slot 4)) at h
-  simp only [LaverReflection.prfTE, tape, three, two, someLt, m_ex, m_and, m_lt, m_all] at h
-  obtain ⟨B,l,c,eq,_,_,⟨i,hi,_,last⟩,rows⟩ := h
-  refine ⟨B,c,l,eq,?_,i,hi,?_⟩
-  · intro j hj
-    obtain ⟨r,_,d,st⟩ := rows j hj
-    refine ⟨r,?_,(read_rule _).mp st⟩
-    simp only [digit, someLt, m_ex, m_and, m_lt, m_eq] at d
-    exact d
-  · simp only [digit, someLt, m_ex, m_and, m_lt, m_eq] at last
-    exact last
+  obtain ⟨B,l,c,eq,_,_,⟨i,hi,_,last⟩,rows⟩ := (proof_iff ρ).mp h
+  exact ⟨B,c,l,eq,rows,i,hi,last⟩
 
 theorem read (ρ : Fin 5 → M) (h : sat ρ I.Direct.independent.proof) :
     ∃ B c l, Checked B c l ∧ H.Seen B c l 5 [ρ 0] := by

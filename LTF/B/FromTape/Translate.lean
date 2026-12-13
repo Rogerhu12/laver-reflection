@@ -42,11 +42,11 @@ private theorem advance (R : H.Prior M) (r : M) (st : Step R r)
     (ih _ _ h).2.1 _ _ _ rfl
   refine ⟨?_,?_,?_⟩
   · rintro d t z f rfl
-    rcases st.term with ⟨i,l,rfl,e⟩|rfl|⟨u,g,rfl,hu⟩|⟨u,v,g,l,hu,hv,hk⟩
+    rcases st.term with ⟨i,l,rfl,e,_⟩|⟨rfl,_⟩|⟨u,g,rfl,hu,_⟩|⟨u,v,g,l,hu,hv,hk⟩
     · exact varValue i l e
     · exact zeroValue d
     · exact succValue (tv hu)
-    · rcases hk with rfl|rfl|rfl
+    · rcases hk with ⟨rfl,_⟩|⟨rfl,_⟩|⟨rfl,_⟩
       · exact addValue (tv hu) (tv hv)
       · exact mulValue (tv hu) (tv hv)
       · exact powValue (tv hu) (tv hv)
@@ -54,13 +54,13 @@ private theorem advance (R : H.Prior M) (r : M) (st : Step R r)
     rcases st.matrix with ⟨rfl,_⟩|⟨u,v,g,l,hk⟩
     · exact botMatrix d
     rcases hk with ⟨hu,hv,hk⟩|⟨hu,hv,hk⟩|⟨hu,hv,hk⟩
-    · rcases hk with rfl|rfl
+    · rcases hk with ⟨rfl,_⟩|⟨rfl,_⟩
       · exact eqMatrix (tv hu) (tv hv)
       · exact ltMatrix (tv hu) (tv hv)
     · rcases hk with ⟨rfl,_⟩|⟨rfl,_⟩
       · exact impMatrix (fm hu) (fm hv)
       · exact conjMatrix (fm hu) (fm hv)
-    · rcases hk with rfl|rfl
+    · rcases hk with ⟨rfl,_⟩|⟨rfl,_⟩
       · exact allMatrix (tv hu) (fm hv)
       · exact exMatrix (tv hu) (fm hv)
   · rintro d b f rfl

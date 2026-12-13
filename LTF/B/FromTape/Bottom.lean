@@ -72,9 +72,9 @@ private theorem advance (R : H.Prior M) (r : M) (st : Translate.Step R r)
   · rintro d k f rfl
     obtain ⟨j,p,e,h⟩ := st.block
     obtain ⟨rfl,rfl⟩ := pair_inj e
-    rcases h with ⟨_,hp⟩ | ⟨i,g,_,hg,z,rfl⟩
+    rcases h with ⟨_,hp⟩ | ⟨i,g,_,hg,rfl⟩
     · exact (ih _ _ hp).1 d f rfl
-    · exact step d z ((ih _ _ hg).2 _ _ _ rfl)
+    · exact step d (Translate.Graph.natZ d (S d)) ((ih _ _ hg).2 _ _ _ rfl)
 
 theorem refute (ρ : Fin 5 → M) (h : sat ρ independent.translate) (e : Ends (ρ 1)) :
     Refuted (ρ 0) := by

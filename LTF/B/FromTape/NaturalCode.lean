@@ -29,7 +29,7 @@ theorem original_code : (num (toB original).code : M) = guard := by
   unfold S
   rw [zero_add]
 
-private theorem fromTree {a b : LTF.C.Hilbert.Formula}
+theorem fromTree {a b : LTF.C.Hilbert.Formula}
     (proof : Tree (.imp a b)) :
     Implies (num (toB a).code : M) (num (toB b).code) := by
   refine ⟨Syntax.code _,Syntax.code _,?_⟩

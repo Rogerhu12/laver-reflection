@@ -23,6 +23,8 @@ private theorem m_or (e : Fin n → M) (p q : F) :
     fun h hn => h.resolve_left hn⟩
 private theorem m_ex (e : Fin n → M) (p : T → F) :
     Meets e (someF p) ↔ ∃ x, Meets (ext x e) (p (slot n)) := sat_ex ..
+private theorem m_no (e : Fin n → M) (p : F) :
+    Meets e (no p) ↔ ¬ Meets e p := Iff.rfl
 private theorem m_all (e : Fin n → M) (b : T) (p : T → F) :
     Meets e (everyLt b p) ↔
       ∀ x, lt x (V (ext x e) b) → Meets (ext x e) (p (slot n)) := by
@@ -34,59 +36,29 @@ private theorem m_all (e : Fin n → M) (b : T) (p : T → F) :
 private def references : LaverReflection.Prior := fun k xs =>
   someLt (slot 9) fun j => digit (slot 6) (slot 8) j (tag k xs)
 
-private theorem read_value (e : Fin 11 → M) (st : Meets e (valueRule references (slot 10))) :
-    Step (Seen (V e (slot 6)) (V e (slot 8)) (V e (slot 9))) (V e (slot 10)) := by
+private theorem read_value (e : Fin 11 → M) :
+    Meets e (valueRule references (slot 10)) ↔
+      ∃ h t z f, V e (slot 10) = H.pack 0 [h,t,z,f] ∧ (¬ lt z h) ∧
+        ValRow (Seen (V e (slot 6)) (V e (slot 8)) (V e (slot 9))) h t z f := by
   simp only [valueRule, row₄, LaverReflection.two, three, four, references, someLt, digit, m_ex, m_and,
-    m_or, m_eq, m_lt] at st
-  obtain ⟨h,t,z,f,er,_,ht⟩ := st
-  refine Or.inl ⟨h,t,z,f,er,?_⟩
-  rcases ht with ⟨i,j,et,eh,_⟩|⟨et,_⟩|⟨u,g,et,hg,_⟩|⟨u,v,g,l,hg,hl,hk⟩
-  · exact Or.inl ⟨i,j,et,eh⟩
-  · exact Or.inr (Or.inl et)
-  · exact Or.inr (Or.inr (Or.inl ⟨u,g,et,hg⟩))
-  · refine Or.inr (Or.inr (Or.inr ⟨u,v,g,l,hg,hl,?_⟩))
-    rcases hk with ⟨et,_⟩|⟨et,_⟩|⟨et,_⟩
-    · exact Or.inl et
-    · exact Or.inr (Or.inl et)
-    · exact Or.inr (Or.inr et)
+    m_or, m_no, m_eq, m_lt]
+  rfl
 
-private theorem read_matrix (e : Fin 11 → M) (st : Meets e (matrixRule references (slot 10))) :
-    Step (Seen (V e (slot 6)) (V e (slot 8)) (V e (slot 9))) (V e (slot 10)) := by
-  simp only [matrixRule, row₃, LaverReflection.two, three, four, references, someLt, digit, m_ex, m_and,
-    m_or, m_eq, m_lt] at st
-  obtain ⟨h,p,f,er,hp⟩ := st
-  refine Or.inr (Or.inl ⟨h,p,f,er,?_⟩)
-  rcases hp with ⟨ep,ef⟩|⟨u,v,g,l,hk⟩
-  · exact Or.inl ⟨ep,ef⟩
-  refine Or.inr ⟨u,v,g,l,?_⟩
-  rcases hk with ⟨hg,hl,hk⟩|⟨hg,hl,hk⟩|⟨hg,hl,hk⟩
-  · refine Or.inl ⟨hg,hl,?_⟩
-    rcases hk with ⟨ep,_⟩|⟨ep,_⟩
-    · exact Or.inl ep
-    · exact Or.inr ep
-  · refine Or.inr (Or.inl ⟨hg,hl,?_⟩)
-    rcases hk with ⟨ep,ef⟩|⟨ep,ef⟩
-    · exact Or.inl ⟨ep,ef⟩
-    · exact Or.inr ⟨ep,ef⟩
-  · refine Or.inr (Or.inr ⟨hg,hl,?_⟩)
-    rcases hk with ⟨ep,_⟩|⟨ep,_⟩
-    · exact Or.inl ep
-    · exact Or.inr ep
+private theorem read_matrix (e : Fin 11 → M) :
+    Meets e (matrixRule references (slot 10)) ↔
+      ∃ h p f, V e (slot 10) = H.pack 1 [h,p,f] ∧
+        MatRow (Seen (V e (slot 6)) (V e (slot 8)) (V e (slot 9))) h p f := by
+  simp only [matrixRule, row₃, LaverReflection.two, three, four, references, someLt, digit, m_ex,
+    m_and, m_or, m_eq, m_lt]
+  rfl
 
-private theorem read_rule (e : Fin 11 → M) (st : Meets e (translationRule references (slot 10))) :
-    Step (Seen (V e (slot 6)) (V e (slot 8)) (V e (slot 9))) (V e (slot 10)) := by
-  rw [translationRule, m_or, m_or] at st
-  rcases st with hv | hm | hb
-  · exact read_value _ hv
-  · exact read_matrix _ hm
+private theorem read_rule (e : Fin 11 → M) :
+    Meets e (translationRule references (slot 10)) ↔
+      Step (Seen (V e (slot 6)) (V e (slot 8)) (V e (slot 9))) (V e (slot 10)) := by
+  rw [translationRule, m_or, m_or, read_value, read_matrix]
   simp only [row₃, three, LaverReflection.two, references, someLt, digit, m_ex, m_and, m_or,
-    m_eq, m_lt] at hb
-  obtain ⟨h,b,f,er,k,p,eb,hk⟩ := hb
-  refine Or.inr (Or.inr ⟨h,b,f,er,k,p,eb,?_⟩)
-  rcases hk with hz | ⟨j,g,ej,hg,ef⟩
-  · exact Or.inl hz
-  · let σ := ext g (ext j (ext p (ext k (ext f (ext b (ext h e))))))
-    exact Or.inr ⟨j,g,ej,hg,V σ (natZ (slot 11) (inc (slot 11))),ef⟩
+    m_eq, m_lt]
+  rfl
 
 /-- Preserve the actual row formula and all of its temporary fields.
 The common environment contains the original code of the translation tape. -/
@@ -94,24 +66,36 @@ def Actual (B c l : M) :=
   ∃ σ : Fin 6 → M, ∀ i, lt i l → ∃ r, Digit B c i r ∧
     Meets (ext r (ext i (ext c (ext l (ext B σ))))) (translationRule references (slot 10))
 
+/-- The original trace quantifies the tape. Expose its encoded number
+and the last address, without dropping any range or length constraints. -/
+def Full (u q : M) : Prop :=
+  ∃ d B l c, d = pair B (pair l c) ∧ lt (num 1) B ∧ lt c (pow B l) ∧
+    (∃ i, lt i l ∧ S i = l ∧ Digit B c i (H.pack 2 [num 0,u,q])) ∧ Checked B c l
+
+theorem translate_iff (ρ : Fin 5 → M) :
+    sat ρ I.Direct.independent.translate ↔ Full (ρ 1) (ρ 0) := by
+  change Meets ρ (LaverReflection.translate (slot 3) (slot 4)) ↔ _
+  simp only [LaverReflection.translate, trace, tape, three, LaverReflection.two, someLt, m_ex,
+    m_and, m_lt, m_all, digit, m_eq, read_rule]
+  constructor
+  · rintro ⟨d,B,l,c,eq,base,bound,last,rows⟩
+    refine ⟨d,B,l,c,eq,base,bound,last,?_⟩
+    intro i hi
+    obtain ⟨r,_,v,st⟩ := rows i hi
+    exact ⟨r,v,st⟩
+  · rintro ⟨d,B,l,c,eq,base,bound,last,rows⟩
+    refine ⟨d,B,l,c,eq,base,bound,last,?_⟩
+    intro i hi
+    obtain ⟨r,v,st⟩ := rows i hi
+    exact ⟨r,v.1,v,st⟩
+
 theorem read_actual (e : Fin 5 → M) (h : sat e I.Direct.independent.translate) :
     ∃ B c l, Actual B c l ∧ Checked B c l ∧ Seen B c l 2 [num 0, e 1, e 0] := by
-  change Meets e (LaverReflection.translate (slot 3) (slot 4)) at h
-  simp only [LaverReflection.translate, trace, tape, three, LaverReflection.two, someLt, m_ex, m_and, m_lt, m_all] at h
-  obtain ⟨d,B,l,c,_,_,_,⟨i,hi,_,last⟩,rows⟩ := h
-  refine ⟨B,c,l,⟨ext d e,?_⟩,?_,i,hi,?_⟩
-  · intro j hj
-    obtain ⟨r,_,read,st⟩ := rows j hj
-    refine ⟨r,?_,st⟩
-    simp only [digit, someLt, m_ex, m_and, m_lt, m_eq] at read
-    exact read
-  · intro j hj
-    obtain ⟨r,_,read,st⟩ := rows j hj
-    refine ⟨r,?_,read_rule _ st⟩
-    simp only [digit, someLt, m_ex, m_and, m_lt, m_eq] at read
-    exact read
-  · simp only [digit, someLt, m_ex, m_and, m_lt, m_eq] at last
-    exact last
+  obtain ⟨d,B,l,c,_,_,_,⟨i,hi,_,last⟩,rows⟩ := (translate_iff e).mp h
+  refine ⟨B,c,l,⟨ext d e,?_⟩,rows,i,hi,last⟩
+  intro j hj
+  obtain ⟨r,v,st⟩ := rows j hj
+  exact ⟨r,v,(read_rule _).mpr st⟩
 
 theorem read (e : Fin 5 → M) (h : sat e I.Direct.independent.translate) :
     ∃ B c l, Checked B c l ∧ Seen B c l 2 [num 0, e 1, e 0] := by

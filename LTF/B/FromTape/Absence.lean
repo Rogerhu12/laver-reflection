@@ -77,18 +77,30 @@ private def safeStep : Raw.A :=
     (Raw.A.ite (Raw.A.comp Raw.free (Raw.A.pair X b)) t o q) q)
   mux N.hd t t p (Raw.A.ite p t q o) under
 
-private def FreeAt (B c l x n w : M) := H.Seen B c l 1 [n,x] → w = num 0
-
 private def Allowed (B c l x y n : M) :=
   H.Seen B c l 1 [n,x] ∨ ∃ r, H.Seen B c l 2 [n,x,y,r]
 
 private def SafeAt (B c l x y n w : M) := Allowed B c l x y n → w = num 1
 
-private theorem freeStepOK (ok : Source.Checked B c l)
-    (fd : Fold.Fields n u v) (p : FreeAt B c l x u g) (q : FreeAt B c l x v h)
-    (seen : H.Seen B c l 1 [n,x]) :
+variable {A : M → Prop}
+
+/-- The free-name fold only uses these local inversion rules.
+They apply to checked rows and to high names independently. -/
+structure NoFree (x : M) (A : M → Prop) : Prop where
+  defn : Definable A
+  row : ∀ {n}, A n →
+    (∃ i j, IsAtom n i j ∧ i ≠ x ∧ j ≠ x) ∨
+    (∃ a, n = negS a ∧ A a) ∨
+    (∃ a b, n = impS a b ∧ A a ∧ A b) ∨
+    (∃ i a, n = allS i a ∧ (i = x ∨ A a))
+
+private def AbsentValue (A : M → Prop) (n w : M) := A n → w = num 0
+
+private theorem freeOn (ok : NoFree x A)
+    (fd : Fold.Fields n u v) (p : AbsentValue A u g) (q : AbsentValue A v h)
+    (seen : A n) :
     Runs freeStep (pair x (pair n (pair g h))) (num 0) := by
-  obtain ⟨m,hm,row⟩ := ok.absent seen
+  have row := ok.row seen
   have run := idRun (pair x (pair n (pair g h)))
   have xx := hdRun run
   have nn := hdRun (tlRun run)
@@ -106,14 +118,14 @@ private theorem freeStepOK (ok : Source.Checked B c l)
         (ifNeg xx (hdRun (tlRun (tlRun nn))) hj.symm (litRun 0 _))
   · have eu := fd.1 (num 2) a (num 0) rfl
     subst u
-    have eg := p (Source.earlier hm ha)
+    have eg := p ha
     subst g
     exact mux2 (hdRun nn) (hdRun rr)
   · have eu := fd.1 (num 3) a (pair b (num 0)) rfl
     have ev := fd.2 (num 3) a b (num 0) rfl
     subst u v
-    have eg := p (Source.earlier hm ha)
-    have eh := q (Source.earlier hm hb)
+    have eg := p ha
+    have eh := q hb
     subst g h
     exact mux3 (hdRun nn)
       (ifNeg (hdRun rr) (litRun 1 _) (distinct 0 1 (by decide)) (tlRun rr))
@@ -124,32 +136,71 @@ private theorem freeStepOK (ok : Source.Checked B c l)
         (litRun 1 _) (distinct 0 1 (by decide)) (litRun 0 _)
     · have ev := fd.2 (num 4) i a (num 0) rfl
       subst v
-      have eh := q (Source.earlier hm (ha.resolve_left e.symm))
+      have eh := q (ha.resolve_left e.symm)
       subst h
       exact ifPos (ifNeg xx (hdRun (tlRun nn)) e (litRun 1 _))
         (litRun 1 _) (tlRun rr)
 
-private theorem freeAlg (ok : Source.Checked B c l) (x : M) :
-    Fold.AlgebraP freeStep x (FreeAt B c l x) := by
+private theorem foldFree (ok : NoFree x A) :
+    Fold.AlgebraP freeStep x (AbsentValue A) := by
   intro n u v _ fd g h p q
-  by_cases s : H.Seen B c l 1 [n,x]
-  · exact ⟨num 0,freeStepOK ok fd p q s,fun _ => rfl⟩
+  by_cases s : A n
+  · exact ⟨num 0,freeOn ok fd p q s,fun _ => rfl⟩
   obtain ⟨w,hw⟩ := total freeStep (pair x (pair n (pair g h)))
   exact ⟨w,hw,fun t => (s t).elim⟩
 
-private theorem freeOfSeen (ok : Source.Checked B c l) {a : M}
-    (h : H.Seen B c l 1 [a,x]) : Runs Raw.free (pair x a) (num 0) := by
-  have dp : Definable₂ (FreeAt B c l x) := by
-    have hd := H.digit_def B c
-    unfold Definable₂ FreeAt H.Seen H.pack
-    simp only [List.foldr]
-    unfold pair S
+theorem noFree (ok : NoFree x A) {a : M}
+    (h : A a) : Runs Raw.free (pair x a) (num 0) := by
+  have dp : Definable₂ (AbsentValue A) := by
+    have hd := ok.defn
+    unfold Definable₂ AbsentValue
     definable
   have r := idRun (pair x a)
-  obtain ⟨w,hw,p⟩ := Fold.evaluateP dp (fun _ => rfl) (freeAlg ok x) (hdRun r) (tlRun r)
+  obtain ⟨w,hw,p⟩ := Fold.evaluateP dp (fun _ => rfl) (foldFree ok) (hdRun r) (tlRun r)
   have e := p h
   subst w
   exact hw
+
+private theorem freeOfSeen (ok : Source.Checked B c l) {a : M}
+    (h : H.Seen B c l 1 [a,x]) : Runs Raw.free (pair x a) (num 0) := by
+  refine noFree (x := x) (A := fun n => H.Seen B c l 1 [n,x]) ⟨?_,?_⟩ h
+  · have hd := H.digit_def B c
+    unfold Definable H.Seen H.pack
+    simp only [List.foldr]
+    unfold pair S
+    definable
+  · intro n hn
+    obtain ⟨m,hm,row⟩ := ok.absent hn
+    rcases row with r|⟨p,e,hp⟩|⟨p,q,e,hp,hq⟩|⟨i,p,e,hp⟩
+    · exact .inl r
+    · exact .inr (.inl ⟨p,e,Source.earlier hm hp⟩)
+    · exact .inr (.inr (.inl ⟨p,q,e,Source.earlier hm hp,Source.earlier hm hq⟩))
+    · exact .inr (.inr (.inr ⟨i,p,e,hp.imp id (fun h' => Source.earlier hm h')⟩))
+
+private def Below (x n : M) := lt n x ∧ Syntax.Formed n
+
+/-- A name above a formed formula code is absent in the actual scanner. -/
+theorem high {a : M} (w : Syntax.Formed a) (h : lt a x) : Runs Raw.free (pair x a) (num 0) := by
+  refine noFree (x := x) (A := Below x) ⟨?_,?_⟩ ⟨h,w⟩
+  · have df := Syntax.formed_def (M := M)
+    unfold Definable Below
+    definable
+  · rintro n ⟨hn,wn⟩
+    have row : Syntax.Shape (Below x) n :=
+      Syntax.map (Syntax.unfolded wn) (fun _ lt' form => ⟨lt_trans lt' hn,form⟩)
+    rcases row with ⟨i,j,t⟩|u|v|⟨i,p,e,hp⟩
+    · have ne (a b : M) (ha : lt a b) (hb : lt b x) : a ≠ x := by
+        rintro rfl
+        exact lt_irrefl _ (lt_trans ha hb)
+      refine .inl ⟨i,j,t,?_⟩
+      rcases t with rfl|rfl
+      all_goals
+        constructor
+        · exact ne _ _ (lt_trans (fst_lt_pair _ _) (snd_lt_pair _ _)) hn
+        · exact ne _ _ (lt_trans (fst_lt_pair _ _) (lt_trans (snd_lt_pair _ _) (snd_lt_pair _ _))) hn
+    · exact .inr (.inl u)
+    · exact .inr (.inr (.inl v))
+    · exact .inr (.inr (.inr ⟨i,p,e,.inr hp⟩))
 
 theorem free (ok : Source.Checked B c l) {a x : M} (_ha : WellFormed.Known B c l a)
     (h : H.Seen B c l 1 [a,x]) : Runs Raw.free (pair x a) (num 0) :=
