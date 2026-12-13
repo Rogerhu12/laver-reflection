@@ -39,7 +39,7 @@ theorem iterClosed {P : M → Prop} (dp : Definable P)
 
 theorem iterBack {P : M → Prop} (dp : Definable P)
     (init : ∀ u, Runs a x u → u = d)
-    (down : ∀ z w, Runs f z w → le w z)
+    (down : ∀ z w : M, Runs f z w → le w z)
     (step : ∀ z w, Runs f z w → P w → P z)
     (h : Runs (.iter f a b) x y) (out : P y) : P d := by
   apply Classical.byContradiction
