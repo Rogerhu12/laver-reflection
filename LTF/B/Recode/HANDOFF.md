@@ -28,9 +28,19 @@ The conversion is conditional. No checker or target was changed.
 * `icOfAxioms` further reduces this raw step to `OriginRows`.
   Relative references use the earlier suffix table, and `wfPositive`
   rules out the padding value at an inference premise. The zero-length
-  fold still needs a separating table covering the first successor.
-* The five inputs to `icOfAxioms` remain open. Standard evaluation of either predicate
-  cannot supply them. No unconditional `ic` or reflection claim is made.
+  fold uses a separating table covering the first successor.
+* `numeralRowsPA` constructs both independent numeral rows for the
+  same arbitrary internal index. `applyScheme` appends the rule for this
+  one index and applies MP using the two formations in the implication
+  tape. The independent `exS x (andS a b)` puts two additional negations
+  inside the quantifier compared with `B.pack`.
+* `icOfLinks` therefore needs five remaining inputs. `OriginRows` must
+  replay accepted ordinary axiom origins. `SchemeLink` must give a proof
+  from the independent scheme instance to the source formula at the same
+  index. `LogicalRows` must realize the five logical leaf patterns.
+  `SpecialRows` and `ProgramRows` are the two final translation steps
+  described above. Standard evaluation cannot supply these inputs.
+  No unconditional `ic` or reflection claim is made.
 
 The branch build checks all these modules. The last import is
-`LTF.B.Recode.Zero`. This is a conditional reduction of the requested sequent.
+`LTF.B.Recode.Scheme`. This is a conditional reduction of the requested sequent.
