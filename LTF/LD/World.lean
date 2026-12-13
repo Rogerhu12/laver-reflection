@@ -138,58 +138,55 @@ private theorem orbitSub {m : Nat} (a b c i y z : Term n) (f : Laver.Arith.Sub n
   simp only [orbit,tests,List.foldr,adjacent,below,Form.and,Form.ex,Form.sub,
     readSub,actionSub,Laver.Arith.next,Term.sub,upTerm] <;> rfl
 
-private def dropLabel : Laver.Arith.Sub 16 16 :=
-  fun i => if i.val = 6 then .num 0 else .var i
+private def six {α : Type} (a b c i y z : α) : Fin 6 → α :=
+  Fin.cases a (Fin.cases b (Fin.cases c (Fin.cases i (Fin.cases y (fun _ => z)))))
 
-private def path : Form 16 :=
-  orbit (.var 5) (.var 4) (.var 3) (.var 9) (.var 1) (.var 0)
-
-private theorem pathSub : path.sub dropLabel = path := by
-  rw [path,orbitSub] <;> rfl
+private def travels (a b c i y z : M) : Prop :=
+  sat (six a b c i y z) (orbit (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5))
 
 omit [IsPA M] in
-private theorem pathChange (σ : Fin 9 → M) (x u a b c l y z : M) :
-    sat (ext z (ext y (ext l (ext c (ext b (ext a (ext x σ))))))) path ↔
-    sat (ext z (ext y (ext l (ext c (ext b (ext a (ext u σ))))))) path := by
-  rw [← pathSub,sat_sub,sat_sub]
-  apply Iff.of_eq
-  apply congrArg (fun f => sat f path)
-  funext i
-  refine Fin.cases ?_ (fun i => ?_) i
-  · rfl
-  refine Fin.cases ?_ (fun i => ?_) i
-  · rfl
-  refine Fin.cases ?_ (fun i => ?_) i
-  · rfl
-  refine Fin.cases ?_ (fun i => ?_) i
-  · rfl
-  refine Fin.cases ?_ (fun i => ?_) i
-  · rfl
-  refine Fin.cases ?_ (fun j => ?_) i
-  · rfl
-  refine Fin.cases ?_ (fun k => ?_) j
-  · rfl
-  simp only [dropLabel,show k.succ.succ.succ.succ.succ.succ.succ.val ≠ 6 by omega,
-    if_false,val,ext_succ]
+private theorem atOrbit (ρ : Fin n → M) (a b c i y z : Term n) :
+    sat ρ (orbit a b c i y z) ↔
+      travels (val ρ a) (val ρ b) (val ρ c) (val ρ i) (val ρ y) (val ρ z) := by
+  let f : Laver.Arith.Sub 6 n := six a b c i y z
+  have e : (fun j => val ρ (f j)) =
+      six (val ρ a) (val ρ b) (val ρ c) (val ρ i) (val ρ y) (val ρ z) := by
+    funext j
+    refine Fin.cases ?_ (fun j => ?_) j
+    · rfl
+    refine Fin.cases ?_ (fun j => ?_) j
+    · rfl
+    refine Fin.cases ?_ (fun j => ?_) j
+    · rfl
+    refine Fin.cases ?_ (fun j => ?_) j
+    · rfl
+    refine Fin.cases ?_ (fun _ => ?_) j <;> rfl
+  have h := sat_sub ρ f (orbit (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5))
+  rw [orbitSub,e] at h
+  exact h
+
+omit [IsPA M] in
+private theorem atCell (ρ : Fin n → M) (y p : Term n) :
+    sat ρ (cellBelow y p) ↔ ∃ c v, val ρ y = pair c v ∧
+      (c ≠ num 0 → ∃ t, Gets c (num 6) t ∧ lt t (val ρ p)) := by
+  simp only [cellBelow,sat_ex,sat_and,sat,val_lift,sat_read,val] <;> rfl
 
 private theorem firstCut (σ : Fin 9 → M) (x : M)
     (h : sat (ext x σ) (Signs.below (slot 4) (slot 6) (slot 9) 10)) :
     sat (ext bottom σ) (Signs.below (slot 4) (slot 6) (slot 9) 10) := by
   simp only [Signs.below,LaverReflection.someF,LaverReflection.both,
-    sat_ex,sat_and,Signs.get,sat_read] at h ⊢
+    sat_ex,sat_and,Signs.get,sat_read,atOrbit] at h ⊢
   obtain ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,ho,_⟩ := h
-  refine ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,(pathChange σ x bottom s t p l y z).mp ho,?_⟩
+  refine ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,ho,?_⟩
   exact number_below _ _ _ (num 0) rfl
 
+omit [IsPA M] in
 private theorem otherCut (σ : Fin 9 → M) (x : M)
     (h : sat (ext x σ) (Signs.below (slot 4) (slot 6) (slot 8) 10)) :
     sat (ext bottom σ) (Signs.below (slot 4) (slot 6) (slot 8) 10) := by
   simp only [Signs.below,LaverReflection.someF,LaverReflection.both,
-    sat_ex,sat_and,Signs.get,sat_read] at h ⊢
-  obtain ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,ho,hc⟩ := h
-  refine ⟨s,t,p,l,y,z,hs,ht,hp,hl,hy,(pathChange σ x bottom s t p l y z).mp ho,?_⟩
-  simp only [cellBelow,sat_ex,sat_and,sat,val_lift,sat_read,val] at hc ⊢
-  exact hc
+    sat_ex,sat_and,Signs.get,sat_read,atOrbit,atCell] at h ⊢
+  exact h
 
 omit [IsPA M] in
 private theorem ambientAt (ρ : Fin 8 → M) (z x : M) :
