@@ -26,8 +26,27 @@ private def normalAbs : Rule (conj fixed labels) (sameIn 200 normal) := by
   have t := (Seq.mp.liftTree wellFormed).mp h.first
   exact (both t c).intro.proof
 
+open Relativize (rel)
+private def replaceFormula {a b : Formula} (f : Rule a b) (g : Rule b a)
+    (x : Rule (rel 200 a) (rel 200 b)) (y : Rule (rel 200 b) (rel 200 a)) :
+    Rule (sameIn 200 a) (sameIn 200 b) := by
+  have h : Seq [sameIn 200 a] (sameIn 200 a) := Seq.top
+  have l : Seq [b,sameIn 200 a] a := (Seq.mp.liftTree g).mp Seq.top
+  have r : Seq [rel 200 b,sameIn 200 a] (rel 200 a) := (Seq.mp.liftTree y).mp Seq.top
+  exact (Seq.pair ((Seq.mp.liftTree x).mp (h.first.weak.mp l)).intro
+    ((Seq.mp.liftTree f).mp (h.second.weak.mp r)).intro).intro.proof
+
+private theorem directProof : Alpha.check 112 normal AtomicClause.sat₀ = true := by decide +kernel
+private def direct : Rule normal AtomicClause.sat₀ := Alpha.sound 112 _ _ directProof
+private theorem reverseDirectProof : Alpha.check 112 AtomicClause.sat₀ normal = true := by decide +kernel
+private def reverseDirect : Rule AtomicClause.sat₀ normal := Alpha.sound 112 _ _ reverseDirectProof
+private theorem boundedProof : Alpha.check 216 (rel 200 normal) (rel 200 AtomicClause.sat₀) = true := by decide +kernel
+private def bounded : Rule (rel 200 normal) (rel 200 AtomicClause.sat₀) := Alpha.sound 216 _ _ boundedProof
+private theorem reverseBoundedProof : Alpha.check 216 (rel 200 AtomicClause.sat₀) (rel 200 normal) = true := by decide +kernel
+private def reverseBounded : Rule (rel 200 AtomicClause.sat₀) (rel 200 normal) := Alpha.sound 216 _ _ reverseBoundedProof
+
 private def recover : Rule (sameIn 200 normal) (sameIn 200 AtomicClause.sat₀) :=
-  Alpha.sound 240 _ _ (by decide +kernel)
+  replaceFormula direct reverseDirect bounded reverseBounded
 
 def sat (u : RankInputs) : Rule stage (imp Natural.hypotheses (imp (objects 3)
     (imp (mem 8 200) (sameIn 200 AtomicClause.sat₀)))) := by

@@ -17,8 +17,8 @@ private def graph := OpenB.read (B.EmbeddingFormula.mapsTo (74 : Fin 120) 68 73)
 private def truthWitness := truth.change 3 68
 private def localElement := ((element.change 3 68).change 4 73).change 5 74
 
-private def readGraph : Rule graph (maps 74 68 73) :=
-  Alpha.sound 100 _ _ (by decide +kernel)
+private theorem readGraphProof : Alpha.check 100 graph (maps 74 68 73) = true := by decide +kernel
+private def readGraph : Rule graph (maps 74 68 73) := Alpha.sound 100 _ _ readGraphProof
 def inside74 : Rule stage (imp (mem 68 200) (imp (mem 73 200) (imp elem (mem 74 200)))) := by
   let Γ := [elem,mem 73 200,mem 68 200,stage]
   have h : Seq Γ elem := Seq.top
@@ -39,12 +39,14 @@ private def recover {a b : Formula} (f : Rule a b) (g : Rule b a)
   exact (Seq.pair ((Seq.mp.liftTree x).mp (h.first.weak.mp l)).intro
     ((Seq.mp.liftTree f).mp (h.second.weak.mp r)).intro).intro.proof
 
-private def t1 : Rule truthWitness (Small.truthOn 68) := Alpha.sound 192 _ _ (by decide +kernel)
-private def t2 : Rule (Small.truthOn 68) truthWitness := Alpha.sound 192 _ _ (by decide +kernel)
-private def t3 : Rule (rel 200 truthWitness) (rel 200 (Small.truthOn 68)) :=
-  Alpha.sound 256 _ _ (by decide +kernel)
-private def t4 : Rule (rel 200 (Small.truthOn 68)) (rel 200 truthWitness) :=
-  Alpha.sound 256 _ _ (by decide +kernel)
+private theorem t1Proof : Alpha.check 192 truthWitness (Small.truthOn 68) = true := by decide +kernel
+private def t1 : Rule truthWitness (Small.truthOn 68) := Alpha.sound 192 _ _ t1Proof
+private theorem t2Proof : Alpha.check 192 (Small.truthOn 68) truthWitness = true := by decide +kernel
+private def t2 : Rule (Small.truthOn 68) truthWitness := Alpha.sound 192 _ _ t2Proof
+private theorem t3Proof : Alpha.check 256 (rel 200 truthWitness) (rel 200 (Small.truthOn 68)) = true := by decide +kernel
+private def t3 : Rule (rel 200 truthWitness) (rel 200 (Small.truthOn 68)) := Alpha.sound 256 _ _ t3Proof
+private theorem t4Proof : Alpha.check 256 (rel 200 (Small.truthOn 68)) (rel 200 truthWitness) = true := by decide +kernel
+private def t4 : Rule (rel 200 (Small.truthOn 68)) (rel 200 truthWitness) := Alpha.sound 256 _ _ t4Proof
 
 def truth68 (u : RankInputs) : Rule stage (imp above (imp (mem 68 200)
     (sameIn 200 (Small.truthOn 68)))) := by
@@ -55,10 +57,14 @@ def truth68 (u : RankInputs) : Rule stage (imp above (imp (mem 68 200)
   have z := k.mp (Seq.pair p Seq.top)
   exact ((Seq.mp.liftTree (recover t1 t2 t3 t4)).mp z).intro.intro.intro.proof
 
-private def e1 : Rule localElement elem := Alpha.sound 192 _ _ (by decide +kernel)
-private def e2 : Rule elem localElement := Alpha.sound 192 _ _ (by decide +kernel)
-private def e3 : Rule (rel 200 localElement) (rel 200 elem) := Alpha.sound 256 _ _ (by decide +kernel)
-private def e4 : Rule (rel 200 elem) (rel 200 localElement) := Alpha.sound 256 _ _ (by decide +kernel)
+private theorem e1Proof : Alpha.check 192 localElement elem = true := by decide +kernel
+private def e1 : Rule localElement elem := Alpha.sound 192 _ _ e1Proof
+private theorem e2Proof : Alpha.check 192 elem localElement = true := by decide +kernel
+private def e2 : Rule elem localElement := Alpha.sound 192 _ _ e2Proof
+private theorem e3Proof : Alpha.check 256 (rel 200 localElement) (rel 200 elem) = true := by decide +kernel
+private def e3 : Rule (rel 200 localElement) (rel 200 elem) := Alpha.sound 256 _ _ e3Proof
+private theorem e4Proof : Alpha.check 256 (rel 200 elem) (rel 200 localElement) = true := by decide +kernel
+private def e4 : Rule (rel 200 elem) (rel 200 localElement) := Alpha.sound 256 _ _ e4Proof
 
 private def changed (u : RankInputs) :
     Rule (conj base (TableTest.three 68 73 74)) (sameIn 200 localElement) := by
