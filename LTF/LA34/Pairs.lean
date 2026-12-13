@@ -38,6 +38,7 @@ theorem botWell (ρ : Fin 8 → M) (s : Form 10)
   obtain ⟨y,_,h⟩ := step (bot M) hz
   exact nil y h
 
+omit [IsPA M] in
 theorem noPairs (ρ : Fin 8 → M) (s : Form 10)
     (nil : ∀ y, ¬ sat (ext y (ext (bot M) ρ)) s)
     (botIn : ∀ y z, sat (ext y (ext z ρ)) s → sat (ext (bot M) (ext z ρ)) s)

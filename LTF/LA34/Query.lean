@@ -27,8 +27,13 @@ private theorem readBot (ρ : Fin 8 → M) (z k x y : M)
          (¬ sat (ext z ρ) truthTag → sat (ext t (ext v (ext x (ext k (ext z ρ))))) E.Coded.readAt)) := by
     change sat _ (Form.and (Form.and (.eq (.var 1) G.UnitPA.Data.zero.lift.lift.lift.lift)
       (skip (skip source.range))).lift (reading E.Coded.readAt)) ↔ _
-    simp only [sat_and, sat_lift, I.sat_skip, reading, sat, val_lift]
-    <;> rfl
+    rw [sat_and,sat_lift,sat_and,I.sat_skip,I.sat_skip,reading,sat_and]
+    have tag : sat (ext t (ext v (ext x (ext k (ext z ρ)))))
+        truthTag.lift.lift.lift.lift ↔ sat (ext z ρ) truthTag := by
+      rw [sat_lift,sat_lift,sat_lift,sat_lift]
+    refine and_congr (and_congr ?_ Iff.rfl) ?_
+    · simp only [sat,val_lift] <;> rfl
+    · exact and_congr (imp_congr tag Iff.rfl) (imp_congr (not_congr tag) Iff.rfl)
   obtain ⟨⟨hx,r⟩,yes,no⟩ := (unpack y).mp h
   apply (unpack (bot M)).mpr
   obtain ⟨p,hp,_⟩ := (source.range_spec ..).mp r
