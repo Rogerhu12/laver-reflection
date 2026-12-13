@@ -18,6 +18,9 @@ import LTF.D.EdgeRules
 import LTF.D.ImageColumn
 import LTF.D.RunPower
 import LTF.D.OrbitPowers
+import LTF.D.Threshold
+import LTF.D.SyncRow
+import LTF.D.PathPack
 
 open LTF.D
 
@@ -346,3 +349,16 @@ open LTF.D
 #print axioms Internal.Exact.firstShift
 #check Internal.Exact.poweredBaseProof
 #print axioms Internal.Exact.poweredBaseProof
+
+#check Internal.Exact.thresholdPowerAt
+#print axioms Internal.Exact.thresholdPowerAt
+#check Internal.Exact.thresholdProof
+#print axioms Internal.Exact.thresholdProof
+#check Internal.Exact.Sync.Driver.twoStep
+#print axioms Internal.Exact.Sync.Driver.twoStep
+#check Internal.Exact.Sync.Driver.fixed
+#print axioms Internal.Exact.Sync.Driver.fixed
+#check Internal.PathPack.seed
+#print axioms Internal.PathPack.seed
+#check Internal.PathPack.step
+#print axioms Internal.PathPack.step
