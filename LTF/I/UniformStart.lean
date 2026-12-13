@@ -39,7 +39,7 @@ private theorem vacuous (ρ : Fin 11 → M) (u v : M) :
   intro j l
   change (num 0 : M) = add j (S l) → _
   intro h
-  have pos : lt j (add j (S l)) := lt_of_add_pos
+  have pos : lt j (add j (S l)) := lt_of_add_pos j l
   rw [← h] at pos
   exact (not_lt_zero _ pos).elim
 
