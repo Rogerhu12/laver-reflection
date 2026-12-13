@@ -1,5 +1,6 @@
 import LTF.A.PeriodReduction
 import LTF.H.FromL1
+import Lean
 
 /-! Consumer checks for the fixed period construction. -/
 namespace LTF.A.Period.Audit
@@ -81,3 +82,27 @@ example (o : L1.Fixed.Obligations) (h : LowerInputs)
 #print axioms grouped
 
 end LTF.A.Period.Audit
+
+/-! Root Audit imports a fixed module list. Check the A4 proofs here,
+including private helpers and the grouped H5 application above. -/
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let packages := #[`LTF.A.Period, `LTF.A.PeriodReduction]
+  let mut seen := 0
+  let mut targets := #[`LTF.A.Period.Audit.grouped]
+  for modName in env.allImportedModuleNames, md in env.header.moduleData do
+    unless packages.contains modName do continue
+    seen := seen + 1
+    for decl in md.constNames do
+      targets := targets.push decl
+  if seen != packages.size then throwError "Incomplete A4 imports"
+  let mut used : NameSet := {}
+  for decl in targets do
+    let some info := env.find? decl | throwError "Missing A4 declaration {decl}"
+    if info.isUnsafe then continue
+    for axName in (← collectAxioms decl) do
+      unless #[`propext, `Classical.choice, `Quot.sound].contains axName do
+        throwError "Unexpected axiom {axName} in A4 via {decl}"
+      used := used.insert axName
+  logInfo m!"A4 checked {seen} modules and the H5 application. Axioms {used.toList}"
