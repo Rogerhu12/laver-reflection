@@ -17,7 +17,7 @@ private theorem budgetOfVisit :
 
 /-- The hull input can hold only where there are no old points.
 This is stronger than saying that it forces a visit on an old point. -/
-theorem emptyOfCover (g : Geometry) (cover : R03) :
+theorem emptyOfCover (cover : R03) :
     Proof (r.qualified q) (.neg (.ex source.old)) := by
   apply I.consequence
   intro M _ _ ρ ctx inhabited
@@ -25,11 +25,11 @@ theorem emptyOfCover (g : Geometry) (cover : R03) :
   have live := soundCtx (LW.occupied cover) ρ ctx inhabited
   have fit := soundCtx budgetOfVisit ρ ctx live
   have nil : SatCtx ρ [] := by simp [SatCtx]
-  exact soundCtx (noCover g) ρ ((nil.cons fit).cons trial) (soundCtx cover ρ ctx)
+  exact soundCtx noCover ρ ((nil.cons fit).cons trial) (soundCtx cover ρ ctx)
 
-theorem coverIffEmpty (g : Geometry) :
+theorem coverIffEmpty :
     R03 ↔ Proof (r.qualified q) (.neg (.ex source.old)) := by
-  refine ⟨emptyOfCover g,fun empty => ?_⟩
+  refine ⟨emptyOfCover,fun empty => ?_⟩
   apply I.consequence
   intro M _ _ ρ ctx y old
   have im := (LW.unary 1 (ext y ρ) (Rows.old a) 0).mp old
@@ -39,12 +39,12 @@ theorem coverIffEmpty (g : Geometry) :
 
 /-- Under R03 the representation can always be made with the bottom
 numeral. This proof is independent of the question of order. -/
-theorem representedOfCover (g : Geometry) (cover : R03) : Proof (r.qualified q) a.represented := by
+theorem representedOfCover (cover : R03) : Proof (r.qualified q) a.represented := by
   apply I.consequence
   intro M _ _ ρ ctx
   have hi (x : M) : sat (ext x ρ) a.upper :=
     (LT3.unary 1 (ext x ρ) a.upper 0).mp (LT3.typed 1 (ext x ρ) 0)
-  have no := soundCtx (emptyOfCover g cover) ρ ctx
+  have no := soundCtx (emptyOfCover cover) ρ ctx
   exact LW.representedOf hi (LT3.noSim ρ) ⟨LT3.bottom,fun y =>
     iff_of_false (LT3.empty ρ y) (fun h => no ((sat_ex ..).mpr ⟨y,h⟩))⟩
 
@@ -52,22 +52,22 @@ theorem representedOfCover (g : Geometry) (cover : R03) : Proof (r.qualified q) 
 def reach : Form 8 :=
   .neg (.lt (Laver.Arith.next (.var 4)) (.add (.var 0) (.num 2)))
 
-theorem oldOfReach (g : Geometry) : Proof r.selected (.imp reach (.ex source.old)) := by
+theorem oldOfReach : Proof r.selected (.imp reach (.ex source.old)) := by
   apply I.consequence
   intro M _ _ ρ ctx fit
   have bound : le (add (ρ 0) (num 2)) (S (ρ 4)) := le_of_not_lt fit
-  obtain ⟨p,hp,_⟩ := pathPositive g ρ (soundCtx (selected_trial r) ρ ctx) bound
+  obtain ⟨p,hp,_⟩ := pathPositive ρ (soundCtx (selected_trial r) ρ ctx) bound
   rw [sat_ex]
   refine ⟨LT3.bottom,(source.old_spec ρ LT3.bottom).mpr ⟨p,hp,?_⟩⟩
   exact number_below (ext LT3.bottom (ext p ρ)) (.var 0) (.var 1) (num 0) rfl
 
-theorem noReach (g : Geometry) (cover : R03) : Proof (r.qualified q) (.neg reach) :=
-  .negI (q := .ex source.old) ((((oldOfReach g).more q.law).more reach).mp (.here _ _))
-    ((emptyOfCover g cover).more _)
+theorem noReach (cover : R03) : Proof (r.qualified q) (.neg reach) :=
+  .negI (q := .ex source.old) (((oldOfReach.more q.law).more reach).mp (.here _ _))
+    ((emptyOfCover cover).more _)
 
-theorem budgetFromReach (law : Proof r.selected q.law) (g : Geometry) (cover : R03)
+theorem budgetFromReach (law : Proof r.selected q.law) (cover : R03)
     (bound : Proof r.selected reach) : W02 := by
-  have old := (oldOfReach g).mp bound
+  have old := oldOfReach.mp bound
   have visits := (Proof.intro (LW.occupied cover)).mp law
   exact (Clock.necessary (visits.mp old)).snd
 

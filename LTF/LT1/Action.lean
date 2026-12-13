@@ -1,8 +1,7 @@
 import LTF.LT1.Projection
 
-/-! Adapted from LTF/E/OrbitAction.lean and CheckedAction.lean at 96b2720. The LT1 versions of the
-table and visit proofs form a separate dependency of Geometry. They
-can be replaced together once the E3 modules elaborate directly. -/
+/-! Adapted from LTF/E/OrbitAction.lean and CheckedAction.lean at 96b2720.
+This module is used for the LT1 trial in the H5 context. -/
 
 /-! Strict increase until saturation and transport of fixed cuts. -/
 namespace LTF.LT1.Certified.Table
@@ -183,6 +182,7 @@ open D.Internal (Window)
 open D.Internal.Supply (Fields tableOK)
 open Laver.Arith (Form Term)
 
+omit [IsPA R] in
 theorem table_of_check {n : Nat} (σ : Fin n → R) (f : Fields n)
     (h : sat σ f.checked) : Checked.Spec (val σ f.w.s) (val σ f.w.M) := by
   rw [Fields.checked,sat_and,Fields.common,sat_and] at h

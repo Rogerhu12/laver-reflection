@@ -1,8 +1,7 @@
 import LTF.LT1.Cyclic
 
-/-! Adapted from LTF/E/PeriodModel.lean at 96b2720. The LT1 versions of the
-table and visit proofs form a separate dependency of Geometry. They
-can be replaced together once the E3 modules elaborate directly. -/
+/-! Adapted from LTF/E/PeriodModel.lean at 96b2720.
+This module is used for the LT1 trial in the H5 context. -/
 
 /-! Tail rows implement all the dyadic projections inside one certified
 table. The index r and the ambient size s belong to the same PA model.
@@ -76,6 +75,7 @@ theorem val2_pow (hi : le i s) : val2 s (pow (num 2) i) = i := by
 namespace Table
 variable (T : Table s M)
 
+omit [IsPA R] in
 theorem deterministic (a i j : R) (e : T.star a i = T.star a j) :
     T.star a (S i) = T.star a (S j) := by
   rw [T.step, T.step a j, e]
@@ -182,6 +182,7 @@ theorem tail_zero (h : Tail s q r) (x : R) :
 
 def projectedRow (q a x : R) := T.star q (T.star a x)
 
+omit [IsPA R] in
 theorem projected_def (q a : R) :
     Definable₂ (fun x z => T.projectedRow q a x = z) := by
   have u := T.defrow q
@@ -201,6 +202,7 @@ theorem projected_def (q a : R) :
     · exact fun p => ⟨_,rfl,p⟩
   rwa [← eq]
 
+omit [IsPA R] in
 theorem projected_step (q a i j : R) (e : T.projectedRow q a i = T.projectedRow q a j) :
     T.projectedRow q a (S i) = T.projectedRow q a (S j) := by
   unfold projectedRow at e ⊢

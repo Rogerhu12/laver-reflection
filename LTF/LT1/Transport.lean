@@ -3,9 +3,8 @@ import LTF.E.ActionLaws
 import LTF.E.PAOrbit
 import LTF.E.VisitCode
 
-/-! Adapted from LTF/E/Arrival.lean at 96b2720. The LT1 versions of the
-table and visit proofs form a separate dependency of Geometry. They
-can be replaced together once the E3 modules elaborate directly. -/
+/-! Adapted from LTF/E/Arrival.lean at 96b2720.
+This module is used for the LT1 trial in the H5 context. -/
 
 /-! Transport a short initial segment of the checked path into the gap
 between the second and third entries of the answer column. Only the
@@ -47,6 +46,7 @@ private theorem append {b n : R} {f : R → R} (h : Packed b f n) (ha : lt (f n)
     · refine ⟨_,rfl,num 0,z,hz,?_⟩
       rw [mul_zero,zero_add]
 
+omit [IsPA R] in
 private theorem dpPacked {P : R → R → Prop} (d : Definable₂ P) (b n : R) :
     Definable (fun j => le j n →
       ∃ z, lt z (pow b j) ∧ ∀ i, lt i j → ∃ x, P i x ∧ Expansion b z i x) := by
@@ -78,6 +78,7 @@ variable {u v z : R → R} {a : ActionLaws s M} {q r : R}
 theorem Good.small (h : Good s H u) {i : R} (e : le i H) : lt (u i) s :=
   lt_of_le_of_lt (h.mono i H e (le_refl _)) h.top
 
+omit [IsPA R] in
 private theorem dpGood {P : R → R → Prop} (d : Definable₂ P) (i H y : R) :
     Definable (fun t => le i t → le t H → ∃ x, P t x ∧ le y x) := by
   unfold le
@@ -172,8 +173,7 @@ theorem Edge.congr (e : Edge a H u v) {u' v' : R → R}
 theorem Edge.mapBase (e : Edge a H u v)
     (fix : ∀ i, lt i (v (num 0)) → a.act q i = i)
     (b : lt (a.act q (v H)) s) : Edge a H u (image a q v) :=
-  (e.map b).congr (fun i hi => (fix _ (e.before hi (zero_le _))).symm) (fun _ _ => rfl)
-
+  (e.map b).congr (fun _ hi => (fix _ (e.before hi (zero_le _))).symm) (fun _ _ => rfl)
 
 private theorem certify {b z i x : R} (hb : lt (num 0) b) (hx : lt x b)
     (h : Expansion b z i x) : Digit b z i x := by
@@ -196,7 +196,7 @@ noncomputable def dig (b z i : R) : R :=
   open Classical in if h : lt (num 0) b then (total h z i).choose else num 0
 
 theorem digit {b : R} (hb : lt (num 0) b) (z i : R) : Digit b z i (dig b z i) := by
-  rw [dig,dif_pos hb]; exact (total hb z i).choose_spec
+  rw [dig,dite_eq_left hb]; exact (total hb z i).choose_spec
 
 theorem dig_eq {b z i x : R} (h : Digit b z i x) : dig b z i = x :=
   (digit (lt_of_le_of_lt (zero_le _) h.1) _ _).unique h
@@ -255,6 +255,7 @@ def Advances (s M H : R) (u : R → R) (x y z : R) :=
     (∀ i, lt i (u (num 0)) → Act s M w i i) ∧ Act s M w (u (num 0)) x ∧
     Act s M w (u (num 1)) y ∧ ∃ t, Act s M w y t ∧ le t z
 
+omit [IsPA R] in
 private theorem dpAdvance {P Q U : R → R → Prop}
     (d : Definable₂ P) (e : Definable₂ Q) (f : Definable₂ U) (s M H : R) (u : R → R) :
     Definable (fun j => ∃ x y z, P j x ∧ Q j y ∧ U j z ∧ Advances s M H u x y z) := by
@@ -339,7 +340,6 @@ theorem reach {T : R → R → R} {i j n : R}
       exact ⟨lt_trans sep (step.before (zero_le _) (zero_le _)),extend w sep u hh step⟩
     · rw [h]
       exact ⟨step.sep,step.rows _ hh⟩
-
 
 open Laver.Arith (Term Form)
 open LTF.D.Internal (readF actionF fixesF hitF guardF prefixF witnessesF payload
@@ -484,7 +484,6 @@ private theorem sat_step (ρ : Fin n → R) (h b t u v : Term n)
   exact ⟨fun p => (sat_edge _ _ _ _ _ _ A hb p.1 p.2.1).mp p.2.2,
     fun e => ⟨e.src,e.dst,(sat_edge _ _ _ _ _ _ A hb e.src e.dst).mpr e⟩⟩
 
-
 /-- The term at each occurrence is evaluated in its own environment.
 Keeping the equalities explicit avoids transporting the type of the
 arithmetic operations when crossing a binder. -/
@@ -607,7 +606,6 @@ private theorem fixedPack {b : R} (hs : lt (num 0) b)
   obtain ⟨x,rfl,w⟩ := h i hi
   exact dig_eq (certify hs (bd i hi) w)
 
-
 structure Seen (a : ActionLaws s M) (H B O PO c V w A C X : R) : Prop where
   legal : lt w (pow (num 2) s)
   lower : ∀ i, lt i c → a.act w i = i
@@ -656,7 +654,7 @@ private theorem packPath (t : Trial a H B X len) (ltJ : lt (num 149) J) (jl : le
     have g := (t.base _ (le_trans l (le_trans (.inl ltJ) jl))).dst
     exact recode t.pos w.small (g.map (lt_trans (images t ltJ jl w _ l) b2))
   let f := fun i => if h : le i (num 144) then (e i h).choose else num 0
-  have eq (i : R) (hi : le i (num 144)) : f i = (e i hi).choose := dif_pos hi
+  have eq (i : R) (hi : le i (num 144)) : f i = (e i hi).choose := dite_eq_left hi
   have bd (i : R) (hi : lt i (num 145)) : lt (f i) (pow s (S H)) := by
     rw [show (num 145 : R) = S (num 144) from numeral 144] at hi
     rw [eq i (lt_succ.mp hi)]
@@ -727,7 +725,6 @@ theorem build (t : Trial a H B X len) (ltJ : lt (num 149) J) (jl : le J len) :
     exact (ec _ (le_trans hi (le_of_lt t.tall))).symm
   · intro i hi
     exact (ea _ (le_trans hi (le_of_lt hh))).trans (w.matchAt _ hi)
-
 
 variable {O PO c V w A C Y : R}
 

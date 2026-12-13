@@ -1,35 +1,18 @@
 import LTF.LT1.Timing
 import LTF.LT1.Seen
 import LTF.E.InternalFields
+import LTF.LT1.Action
+import LTF.LT1.Transport
 
-/-! E3 supplies the table from the checked slots and an E.visitF
-at each permitted arrival time. Both interfaces are independent of
-our witnesses, old-row cover and H5 visit predicate. -/
+/-! Specialize the two checked-table lemmas at the slots of the
+current trial. No action, visit, or restriction law is an input. -/
 namespace LTF.LT1
 open Laver.Arith LTF.A.Model
 open LTF.G.UnitPA.Coded (start visit parameters tests)
-open LTF.D.Internal.Supply (hide slots Fields)
-open LTF.E.Coded (visitF)
+open LTF.D.Internal.Supply (hide slots)
 open LTF.E.Coded.PAQuery
 
 set_option maxRecDepth 4096
-
-structure Geometry : Prop where
-  action {R : Type} [Ops R] [IsPA R] (σ : Fin 33 → R) (ok : sat σ slots.checked) :
-    Nonempty (ActionLaws (val σ slots.w.s) (val σ slots.w.M))
-  arrival {R : Type} [Ops R] [IsPA R] {n : Nat} {m : Nat} (σ : Fin n → R) (f : Fields n) (h : sat σ f.checked)
-    (a : ActionLaws (val σ f.w.s) (val σ f.w.M))
-    {J : R} (hj : lt (num 149) J) (jl : le J (S (val σ f.count)))
-    (ρ : Fin m → R) (b H t B O PO c V : Term m)
-    (eb : val ρ b = val σ f.w.s) (eh : val ρ H = val σ f.w.H)
-    (et : val ρ t = val σ f.w.M) (eB : val ρ B = val σ f.B)
-    (eO : Digit (pow (val ρ b) (S (val ρ H))) (val σ f.X) (num 3) (val ρ O))
-    (eP : Digit (pow (val ρ b) (S (val ρ H))) (val σ f.X) (num 4) (val ρ PO))
-    (ec : ∃ L, Digit (pow (val ρ b) (S (val ρ H))) (val σ f.X) (num 2) L ∧
-      Digit (val ρ b) L (num 0) (val ρ c))
-    (eV : Digit (pow (val ρ b) (S (val ρ H))) (val σ f.X) J (val ρ V)) :
-    ∃ w, sat (ext w ρ) (visitF b.lift H.lift t.lift B.lift O.lift PO.lift c.lift V.lift
-      (.var 0))
 
 variable {M : Type} [Ops M] [IsPA M] {n : Nat}
 
@@ -51,7 +34,7 @@ private theorem unpackParameters (d : E.Coded.Data M) (t : M)
 
 /-- Read each of columns 2, 3, 4 and J from the very same trial.
 No total digit function or fresh choice of the path is required. -/
-theorem actualVisit (g : Geometry) (ρ : Fin 8 → M)
+theorem actualVisit (ρ : Fin 8 → M)
     (trial : sat ρ I.Trial.atTriple.lift.lift.lift)
     (lo : lt (num 149) (answer (val ρ start)))
     (hi : le (answer (val ρ start)) (S (ρ 4))) :
@@ -65,14 +48,14 @@ theorem actualVisit (g : Geometry) (ρ : Fin 8 → M)
   obtain ⟨_,O,ho,_⟩ := trial_head σ slots ok (enough 3 (by decide))
   obtain ⟨_,U,hu,_⟩ := trial_head σ slots ok (enough 4 (by decide))
   obtain ⟨_,T,ht,_⟩ := trial_head σ slots ok hi
-  obtain ⟨L⟩ := g.action σ ok
+  let L := (Certified.table_of_check σ slots ok).table.laws
   let d := input σ
   let c := pair (num 0) (pair l (num 0))
   let z := LW.address c (ρ 3) O U d.P
   let τ := LW.atRead ρ (num 0) z
   let η : Fin 24 → M := ext l (ext c (ext T (ext U (ext O (ext d.X
     (ext d.P (ext d.B (ext d.M (ext d.H (ext d.s τ))))))))))
-  obtain ⟨w,hw⟩ := g.arrival σ slots ok L lo hi η (.var 10) (.var 9) (.var 8) (.var 7)
+  obtain ⟨w,hw⟩ := Certified.Arrival.arrival σ slots ok L lo hi η (.var 10) (.var 9) (.var 8) (.var 7)
     (.var 4) (.var 3) (.var 0) (.var 2) rfl rfl rfl rfl ho hu lcut ht
   obtain ⟨A,C,Y,test⟩ := seenTest (ext w η) (.var 11) (.var 10) (.var 9)
     (.var 8) (.var 5) (.var 4) (.var 1) (.var 3) (.var 0) L hw

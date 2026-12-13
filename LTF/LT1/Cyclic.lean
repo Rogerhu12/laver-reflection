@@ -1,9 +1,8 @@
 import LTF.E.ActionLaws
 import LTF.E.PAOrbit
 
-/-! Adapted from LTF/E/PATable.lean at 96b2720. The LT1 versions of the
-table and visit proofs form a separate dependency of Geometry. They
-can be replaced together once the E3 modules elaborate directly. -/
+/-! Adapted from LTF/E/PATable.lean at 96b2720.
+This module is used for the LT1 trial in the H5 context. -/
 
 /-! A cyclic operation recovered from the checked table digits in
 an arbitrary model of PA. The output of each lookup is unique. -/

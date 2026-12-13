@@ -1,79 +1,41 @@
 import LTF.LT1.Join
-import LTF.LT1.Action
-import LTF.LT1.Transport
 
-/-! The T01–T12 projections and the exact H5 consumer.
-
-The incompatibility of W02 with R03 is proved before using T13–T29.
-The selected-context consequence also uses E3's interpretation of
-the actual query. In particular these deductions do not exhibit
-rank stages in a model of the represented context. -/
+/-! H5 obstruction checks. These deductions exhibit no ordered rank
+stages in a model of the represented context. In particular neither
+a W02 proof consuming T09 nor an R03 proof consuming T09 can be fed
+back into the construction. -/
 namespace LTF.LT1
 open Laver.Arith LTF.L1
 open LTF.Endpoint (r q a)
-open LTF.I.Lines (Reading)
-open LTF.G.UnitPA.Coded (start)
 
 set_option maxRecDepth 4096
 
-theorem geometry : Geometry where
-  action σ ok := ⟨(Certified.table_of_check σ D.Internal.Supply.slots ok).table.laws⟩
-  arrival := @Certified.Arrival.arrival
-
-/-- A direct PA test for competing implementations of W02 and R03. -/
 theorem selectedConflict (law : Proof r.selected q.law) (late : W02) (cover : R03) :
     Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
-  selectedConflictAt geometry law late cover
+  (Proof.intro (conflict late cover)).mp law
 
-/-- Even permitting an arbitrary joint choice of labels, R03 makes
-the order input equivalent to exclusion of the selected context.
-The forward direction does not invoke the timing proof. -/
+/-- This tests every common existential choice, even a cut different
+from P. It is independent of the timing bound. -/
+theorem qualifiedCriterion (cover : R03) :
+    LW.OrderData ↔ Proof (r.qualified q) (.neg (.eq (.num 0) (.num 0))) := by
+  constructor
+  · rintro ⟨c,choose,ord⟩
+    have bad := necessary choose LT3.noOrder ord
+    exact (Proof.intro bad).mp (representedOfCover cover)
+  · intro h
+    exact ⟨P,t01,orderIff.mpr (h.more a.represented)⟩
+
 theorem orderCriterion (law : Proof r.selected q.law) (cover : R03) :
     LW.OrderData ↔ Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
-  orderCriterionAt geometry law cover
+  (qualifiedCriterion cover).trans
+    ⟨fun h => (Proof.intro h).mp law,fun h => h.more q.law⟩
 
-theorem ranks (late : W02) (cover : R03) : LT2.Ranks Δ :=
-  ranksAt geometry late cover
-
-theorem construction (late : W02) (cover : R03) : Top.Construction a R :=
-  constructionAt geometry late cover
-
-theorem top (late : W02) (cover : R03) : r.Top q a :=
-  assembled geometry late cover
-
-/-- Alternative with the unpadded orbit bound. It uses neither T09
-nor the assumption of an independent W02 to get the window. -/
-theorem topOfReach (law : Proof r.selected q.law) (bound : Proof r.selected reach) (cover : R03)
-    : r.Top q a :=
-  top (budgetFromReach law geometry cover bound) cover
-
-/-- Check the field where H5 consumes it, with the same trial and
-query throughout. No value of Remaining enters the proof. -/
-theorem atHeight (late : W02) (cover : R03)
-    (dom : q.Domain r.selected) (fwd : q.Forward r.selected) (rev : q.Reverse r.selected)
-    (trim : a.Trim (r.qualified q)) (inc : a.Inclusion (r.qualified q))
-    (inv : a.Invariant (r.qualified q)) :
-    Proof r.selected (r.level.inst Reading.height) :=
-  atHeightWithTables geometry late cover dom fwd rev trim inc inv
-
-example (late : Proof r.selected (Clock.fit start))
-    (cover : Proof (r.qualified q) (Rows.cover a)) :
-    Proof (a.represented :: r.qualified q) (r.level.inst Reading.height) :=
-  top late cover
-
-#check geometry
-#check selectedConflict
-#check orderCriterion
-#check top
-#check topOfReach
-#check atHeight
-#print axioms geometry
-#print axioms selectedConflict
-#print axioms orderCriterion
-#print axioms ranks
-#print axioms construction
-#print axioms top
-#print axioms topOfReach
-#print axioms atHeight
+/-- The shorter orbit-length inequality already precludes R03 at Q.
+This alternative needs no answer-time allowance or qualification
+theorem. The full assembly through T01–T29 is LT1.top. -/
+theorem topOfReach (bound : Proof r.selected reach) (cover : R03) : r.Top q a := by
+  have yes : Proof R reach := (bound.more q.law).more a.represented
+  have no : Proof R (.neg reach) := (noReach cover).more a.represented
+  exact Proof.reductio (q := reach) (yes.more _) (no.more _)
 
 end LTF.LT1
