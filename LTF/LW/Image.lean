@@ -125,8 +125,8 @@ theorem orderedHasComparison (v : I.Levels) (σ : Fin 14 → M)
     ∃ z, sat (ext z (ext (σ 4) (root 6 σ))) v.sim := by
   rw [L1.Top.ordered,L1.Top.member,sat_ex] at h
   obtain ⟨z,hz⟩ := h
-  rw [sat_and,sat_and,binary 7,peel 6] at hz
-  exact ⟨z,hz.2.2⟩
+  rw [sat_and,sat_and] at hz
+  exact ⟨z,(binary 7 (ext z σ) v.sim 0 5).mp hz.2.2⟩
 
 omit [IsPA M] in
 theorem hiddenHasComparison (v : I.Levels) (σ : Fin 8 → M)
