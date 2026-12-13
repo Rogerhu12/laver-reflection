@@ -1,4 +1,4 @@
-import LTF.LA34.Diagram
+import LTF.Endpoint.Fixed
 import LTF.LA34.Universal
 import LTF.LA34.DirectSyntax
 import LTF.LA34.FixedSyntax

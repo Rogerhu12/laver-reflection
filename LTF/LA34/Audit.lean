@@ -1,3 +1,4 @@
+import LTF.LA34.Diagram
 import LTF.LA34.Inputs
 import LTF.Endpoint.Remaining
 

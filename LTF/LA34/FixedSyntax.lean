@@ -190,6 +190,7 @@ private theorem fixedOK (c : Clause) (hc : c ∈ fixedRules) : Gives M c := by
   · exact libraryOK (stepBlock 1 (by decide)).typed _ h
   · exact libraryOK (condBlock embedding sigmaHat).typed _ h
 
+omit [IsPA M] in
 private theorem bindAll (ρ : Fin n → M) (k : Nat) (p : Form (n+k))
     (h : ∀ η : Fin (n+k) → M, (∀ t : Term n, val η (upN k t) = val ρ t) → sat η p) :
     sat ρ (B.Internal.bind false n k p) := by
@@ -205,6 +206,7 @@ private theorem bindAll (ρ : Fin n → M) (k : Nat) (p : Form (n+k))
     intro t
     rw [upN,val_lift,he]
 
+omit [IsPA M] in
 private theorem takeFields (ρ : Fin n → M) (k : Nat) (p : Form (n+k))
     (h : sat ρ (B.Internal.bind true n k p)) :
     ∃ η : Fin (n+k) → M, (∀ t : Term n, val η (upN k t) = val ρ t) ∧ sat η p := by
