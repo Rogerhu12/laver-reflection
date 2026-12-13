@@ -60,7 +60,7 @@ theorem read_pack {i k : Nat} (hi : i < k) (f : Nat → Nat) :
     | zero => rw [pack, read, hd_cons]
     | succ i =>
       rw [pack, read, tl_cons]
-      exact ih (by omega : i < k) (fun j => f (j+1))
+      exact ih (i := i) (f := fun j => f (j+1)) (by omega)
 
 def cell (c : Cell) :=
   cons c.p (pack 6 fun i => if h : i < 6 then c.a ⟨i,h⟩ else 0)

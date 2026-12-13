@@ -31,6 +31,11 @@ that b < top < t implies existence of a least endpoint for the zero-step
 relation x = b, strictly below t. `Internal.restrictImp` narrows a bounded
 universal test to indices below base+1 given base < the original bound.
 
+`Internal.ltPower : Laver.Arith.PA Internal.powerSentence` starts with the
+actual `ltSentence`. For every t it requests the certificate for t+1 and
+extracts the negative zero test at column 2^t of row 1. This uses induction
+for positivity of powers and an explicit existential elimination rule.
+
 The natural-number construction is separate from a PA proof. Internal
 table arithmetic, orbit iteration, construction of a coded synchronous
 ladder and full trial verification from `Laver.Arith.ltSentence` remain open.
@@ -49,4 +54,4 @@ lake env leanchecker --verbose LT LTF
 At `38a8b51` both non-Std contradiction tactics were replaced and the
 path index for the successor column was corrected. The check module
 requests types and dependencies. Compilation, printed dependencies and
-kernel replay for this revision are pending verification.
+kernel replay for the current sources are pending verification.

@@ -1,5 +1,5 @@
 import LTF.D.Codec
-import LTF.D.Order
+import LTF.D.Power
 
 open LTF.D
 
@@ -28,3 +28,6 @@ open LTF.D
 #print axioms Internal.zeroProof
 #check Internal.restrictImp
 #print axioms Internal.restrictImp
+
+#check Internal.ltPower
+#print axioms Internal.ltPower
