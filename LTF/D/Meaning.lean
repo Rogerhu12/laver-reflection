@@ -22,8 +22,7 @@ theorem hit_eval (ρ : Env n) (s M q U T i : Term n)
     (hitF s M q U T i).eval ρ ↔
       act (s.eval ρ) (q.eval ρ) (digit (s.eval ρ) (U.eval ρ) (i.eval ρ)) =
         digit (s.eval ρ) (T.eval ρ) (i.eval ρ) := by
-  simp (disch := first | simpa only [Term.eval_lift] using hs
-    | simpa only [Term.eval_lift] using hm | simpa only [Term.eval_lift] using hq)
+  simp (disch := (simp only [Term.eval_lift] <;> assumption))
     only [hitF, Form.eval_ex, Form.eval_and, read_eval, action_eval, Term.eval_lift, Term.eval]
   change (∃ x y, digit (s.eval ρ) (U.eval ρ) (i.eval ρ) = x ∧
     digit (s.eval ρ) (T.eval ρ) (i.eval ρ) = y ∧ x < s.eval ρ ∧ y < s.eval ρ ∧
@@ -40,8 +39,7 @@ theorem guard_eval (ρ : Env n) (s M q T r : Term n)
     (guardF s M q T r).eval ρ ↔
       act (s.eval ρ) (q.eval ρ) (digit (s.eval ρ) (T.eval ρ) (r.eval ρ)) ≤
         digit (s.eval ρ) (T.eval ρ) (r.eval ρ + 1) := by
-  simp (disch := first | simpa only [Term.eval_lift] using hs
-    | simpa only [Term.eval_lift] using hm | simpa only [Term.eval_lift] using hq)
+  simp (disch := (simp only [Term.eval_lift] <;> assumption))
     only [guardF, Form.eval_ex, Form.eval_and, read_eval, action_eval, Form.eval,
       Term.eval_lift, Laver.Arith.next, Term.eval]
   change (∃ x y z, digit (s.eval ρ) (T.eval ρ) (r.eval ρ) = x ∧
@@ -49,7 +47,7 @@ theorem guard_eval (ρ : Env n) (s M q T r : Term n)
     (x < s.eval ρ ∧ z < s.eval ρ ∧ act (s.eval ρ) (q.eval ρ) x = z) ∧ ¬ y < z) ↔ _
   constructor
   · rintro ⟨x,y,z,rfl,rfl,⟨_,_,rfl⟩,h⟩
-    exact Nat.le_of_not_gt h
+    omega
   · intro h
     exact ⟨_,_,_,rfl,rfl,⟨digit_lt hs _ _,Nat.lt_of_le_of_lt h (digit_lt hs _ _),rfl⟩,
       Nat.not_lt_of_ge h⟩

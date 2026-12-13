@@ -22,8 +22,7 @@ theorem composedUp (σ : Laver.Arith.Sub n m) (τ : Laver.Arith.Sub m l) :
   funext i
   refine Fin.cases ?_ (fun j => ?_) i
   · rfl
-  · rw [show σ.up j.succ = (σ j).lift by simp [Sub.up], upTerm]
-    simp [Sub.up]
+  · rw [show σ.up j.succ = (σ j).lift by simp [Sub.up], upTerm] <;> simp [Sub.up]
 
 theorem composed (p : Form n) (σ : Laver.Arith.Sub n m) (τ : Laver.Arith.Sub m l) :
     (p.sub σ).sub τ = p.sub (fun i => (σ i).sub τ) := by

@@ -1,5 +1,5 @@
 import LTF.D.Codec
-import LTF.D.Emit
+import LTF.D.Inside
 import LTF.D.Meaning
 
 open LTF.D
@@ -62,3 +62,7 @@ open LTF.D
 #print axioms Internal.Supply.packTrial
 #check Internal.Supply.packTriple
 #print axioms Internal.Supply.packTriple
+
+#check Internal.entryStep
+#check Internal.ltInside
+#print axioms Internal.ltInside

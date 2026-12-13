@@ -63,6 +63,9 @@ universal test to indices below base+1 given base < the original bound.
 actual `ltSentence`. For every t it requests the certificate for t+1 and
 extracts the negative zero test at column 2^t of row 1. This uses induction
 for positivity of powers and an explicit existential elimination rule.
+`Internal.ltInside : Laver.Arith.PA Internal.insideSentence` additionally
+extracts a table with tableOK, 2^t < 2^s and a nonzero cell witness below
+2^s at (1,2^t). This gives a single in-range entry at each threshold.
 
 `Internal.sixthProof : Laver.Arith.PA Internal.sixthSentence` specializes
 the bounded family of row witnesses at 5. `Internal.Window.proof` is a PA
