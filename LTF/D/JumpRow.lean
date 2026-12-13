@@ -1,107 +1,104 @@
-import LTF.D.OrbitPowers
+import LTF.D.JumpIndex
 
-/-! A partial jump acts by a different power at every prefix index
-and by the last of these powers on the entire remaining orbit.
-All bounds are on indices of the one finite orbit coded by B. -/
+/-! At stage i a single row has two certified action ranges.
+It carries the prefix through i onto the new column and it
+translates the suffix from i by the current stride. -/
 namespace LTF.D.Internal.Exact
 
 open Laver.Arith
-open Laver.Arith.Term (var num add mul)
-open LTF.D.Internal.Coordinates (actionSub)
-variable {n m : Nat} {Γ : Context n} {K s M B H i j a x y : Term n}
+open Laver.Arith.Term (num var)
+open LTF.D.Internal.Supply (column tableOK)
+open LTF.D.Internal.Path (walk)
+open LTF.D.Internal.Coordinates (transport readAt shiftColumn withWitness)
+open LTF.D.Internal.Step (composition composeRows)
 
-def width (H i : Term n) : Term n := mul (Laver.Arith.next H) (two i)
+variable {n m : Nat} {Γ : Context n} {K H s M B V i a b x : Term n}
 
-theorem widthSub (H i : Term n) (σ : Laver.Arith.Sub n m) :
-    (width H i).sub σ = width (H.sub σ) (i.sub σ) := by rfl
+structure JumpData (Γ : Context n) (K H s M B V : Term n) : Prop where
+  levels : Proof Γ (allLevels n)
+  table : Proof Γ (tableOK s M)
+  col : Proof Γ (column K s B)
+  run : Proof Γ (walk s B s M K)
+  bound : Proof Γ (room K H)
+  sample : Proof Γ (sampled H s B V)
 
-theorem widthZero (H : Term n) : Proof Γ (.eq (width H (num 0)) (Laver.Arith.next H)) :=
-  tr (mulL (Laver.Arith.next H) (.base (.pow0 (num 2)))) (mulOneRight _)
+theorem JumpData.up (d : JumpData Γ K H s M B V) :
+    JumpData (raiseCtx Γ) K.lift H.lift s.lift M.lift B.lift V.lift :=
+  ⟨raiseLevels d.levels, Path.raiseOK d.table, shiftColumn d.col, raiseRun d.run,
+    raiseRoom d.bound, raiseSample d.sample⟩
 
-theorem widthPos (H i : Term n) : Proof Γ (.lt (num 0) (width H i)) :=
-  Block.posMul (Step.positiveSucc H) (powPos i)
+theorem JumpData.more (d : JumpData Γ K H s M B V) (p : Form n) :
+    JumpData (p :: Γ) K H s M B V :=
+  ⟨d.levels.more p, d.table.more p, d.col.more p, d.run.more p, d.bound.more p, d.sample.more p⟩
 
-theorem widthDouble (H i : Term n) :
-    Proof Γ (.eq (width H (Laver.Arith.next i)) (add (width H i) (width H i))) :=
-  tr (mulL (Laver.Arith.next H) (sym (Step.twicePow i)))
-    (mulAdd (Laver.Arith.next H) (two i) (two i))
+def jumpRow (K H s M B V i a : Term n) : Form n :=
+  .and (.lt a (two s)) (.and (shifts K s M B i (stride H i) a) (transport i s M a B V))
 
-def jumpPoint (K s M B H j a : Term n) : Form n :=
-  .all (.all (.imp (runInput K.lift.lift s.lift.lift B.lift.lift j.lift.lift
-    (width H.lift.lift j.lift.lift) j.lift.lift (var 1) (var 0))
-    (actionF s.lift.lift M.lift.lift a.lift.lift (var 1) (var 0))))
+def jumpAt (K H s M B V i : Term n) : Form n :=
+  .ex (jumpRow K.lift H.lift s.lift M.lift B.lift V.lift i.lift (var 0))
 
-def jumpLow (K s M B H i a : Term n) : Form n :=
-  below (Laver.Arith.next i)
-    (jumpPoint K.lift s.lift M.lift B.lift H.lift (var 0) a.lift)
+theorem jumpRowSub (K H s M B V i a : Term n) (σ : Laver.Arith.Sub n m) :
+    (jumpRow K H s M B V i a).sub σ = jumpRow (K.sub σ) (H.sub σ) (s.sub σ)
+      (M.sub σ) (B.sub σ) (V.sub σ) (i.sub σ) (a.sub σ) := by
+  simp only [jumpRow, Form.and, Form.sub, shiftsSub, transportSub,
+    stride, two, Laver.Arith.next, Term.sub]
 
-def jumpRow (K s M B H i a : Term n) : Form n :=
-  .and (.lt a (two s))
-    (.and (shifts K s M B i (width H i) a) (jumpLow K s M B H i a))
+theorem jumpAtSub (K H s M B V i : Term n) (σ : Laver.Arith.Sub n m) :
+    (jumpAt K H s M B V i).sub σ = jumpAt (K.sub σ) (H.sub σ) (s.sub σ)
+      (M.sub σ) (B.sub σ) (V.sub σ) (i.sub σ) := by
+  simp only [jumpAt, Form.ex, Form.sub, jumpRowSub, upTerm, Term.sub] <;> rfl
 
-def hasJump (K s M B H i : Term n) : Form n :=
-  .ex (jumpRow K.lift s.lift M.lift B.lift H.lift i.lift (var 0))
+theorem jumpLift (K H s M B V i : Term n) :
+    (jumpAt K H s M B V i).lift =
+    jumpAt K.lift H.lift s.lift M.lift B.lift V.lift i.lift := by
+  simp only [Form.lift, jumpAtSub, shiftEq]
 
-theorem jumpPointSub (K s M B H j a : Term n) (σ : Laver.Arith.Sub n m) :
-    (jumpPoint K s M B H j a).sub σ =
-      jumpPoint (K.sub σ) (s.sub σ) (M.sub σ) (B.sub σ) (H.sub σ) (j.sub σ) (a.sub σ) := by
-  simp only [jumpPoint, Form.sub, runInputSub, actionSub, widthSub, upTerm, Term.sub] <;> rfl
+theorem raiseJumpRow (h : Proof Γ (jumpRow K H s M B V i a)) :
+    Proof (raiseCtx Γ) (jumpRow K.lift H.lift s.lift M.lift B.lift V.lift i.lift a.lift) :=
+  .pair (shiftLess h.fst) (.pair (raiseShifts h.snd.fst) (raiseTransport h.snd.snd))
 
-theorem jumpLowSub (K s M B H i a : Term n) (σ : Laver.Arith.Sub n m) :
-    (jumpLow K s M B H i a).sub σ =
-      jumpLow (K.sub σ) (s.sub σ) (M.sub σ) (B.sub σ) (H.sub σ) (i.sub σ) (a.sub σ) := by
-  simp only [jumpLow, below, Form.sub, jumpPointSub, upTerm, Term.sub, Laver.Arith.next] <;> rfl
+theorem JumpData.hit (d : JumpData Γ K H s M B V)
+    (l : Proof Γ (.lt i (Laver.Arith.next H))) (r : Proof Γ (readF s B i x))
+    (v : Proof Γ (shifts K s M B i (stride H i) a)) : Proof Γ (hitF s M a B V i) := by
+  let p := joinedRead H.lift s.lift B.lift V.lift i.lift (var 0)
+  apply Proof.exE (p := p) (sampleAt d.sample l)
+  rw [hitLift]
+  have k := Proof.here p (raiseCtx Γ)
+  have h := (shiftLess (ltTrans (roomAt d.bound l) (selfNext K))).more p
+  have u := (shiftRead r).more p
+  exact putHit u k.snd.snd (shiftAt ((raiseShifts v).more p) (irreflexive i.lift) h u k.snd.fst)
 
-theorem jumpRowSub (K s M B H i a : Term n) (σ : Laver.Arith.Sub n m) :
-    (jumpRow K s M B H i a).sub σ =
-      jumpRow (K.sub σ) (s.sub σ) (M.sub σ) (B.sub σ) (H.sub σ) (i.sub σ) (a.sub σ) := by
-  simp only [jumpRow, Form.and, Form.sub, shiftsSub, widthSub, jumpLowSub, two, Term.sub]
+theorem JumpData.start (d : JumpData Γ K H s M B V) :
+    Proof Γ (jumpAt K H s M B V (num 0)) := by
+  let q := stride H (num 0)
+  have h := (allOrbitPowers d.levels d.table d.col d.run).spec q
+  simp only [Form.inst, powerRowSub, Term.sub, unplug] at h
+  let p := shiftRow K.lift s.lift M.lift B.lift (num 0) q.lift (num 0) (var 0)
+  have e := d.up.more p
+  have j := Proof.here p (raiseCtx Γ)
+  have w := e.hit (a := var 0) (i := num 0) (x := num 0) (zeroBound H.lift) e.run.fst j.snd.snd
+  exact withWitness (p := p) h (.pair j.fst (.pair j.snd.snd (extendTransport (Path.noHops _) w)))
 
-theorem hasJumpSub (K s M B H i : Term n) (σ : Laver.Arith.Sub n m) :
-    (hasJump K s M B H i).sub σ =
-      hasJump (K.sub σ) (s.sub σ) (M.sub σ) (B.sub σ) (H.sub σ) (i.sub σ) := by
-  simp only [hasJump, Form.ex, Form.sub, jumpRowSub, Term.sub, upTerm] <;> rfl
-
-theorem hasJumpLift (K s M B H i : Term n) :
-    (hasJump K s M B H i).lift = hasJump K.lift s.lift M.lift B.lift H.lift i.lift := by
-  simp only [Form.lift, hasJumpSub, shiftEq]
-
-theorem raiseJumpRow (h : Proof Γ (jumpRow K s M B H i a)) :
-    Proof (raiseCtx Γ) (jumpRow K.lift s.lift M.lift B.lift H.lift i.lift a.lift) := by
-  have k := shiftProof h
-  simp only [Form.lift, jumpRowSub, shiftEq] at k
-  exact k
-
-theorem jumpLowAt (h : Proof Γ (jumpLow K s M B H i a)) (b : Proof Γ (.lt j (Laver.Arith.next i)))
-    (r : Proof Γ (.lt (add j (width H j)) (Laver.Arith.next K)))
-    (x₀ : Proof Γ (readF s B j x)) (y₀ : Proof Γ (readF s B (add j (width H j)) y)) :
-    Proof Γ (actionF s M a x y) := by
-  have k := specializeBelow h b
-  simp only [Form.inst, jumpPointSub, Term.sub, unplug] at k
-  change Proof Γ (jumpPoint K s M B H j a) at k
-  have l := k.spec x
-  simp only [Form.inst, Form.sub, runInputSub, actionSub, widthSub, Term.sub, upTerm, unplug] at l
-  change Proof Γ (.all (.imp (runInput K.lift s.lift B.lift j.lift
-    (width H.lift j.lift) j.lift x.lift (var 0))
-    (actionF s.lift M.lift a.lift x.lift (var 0)))) at l
-  have v := l.spec y
-  simp only [Form.inst, Form.sub, runInputSub, actionSub, widthSub, Term.sub, unplug] at v
-  exact v.mp (.pair (irreflexive j) (.pair r (.pair x₀ y₀)))
-
-theorem jumpPointOfShift (h : Proof Γ (shifts K s M B i (width H i) a)) :
-    Proof Γ (jumpPoint K s M B H i a) := by
-  let p := runInput K.lift.lift s.lift.lift B.lift.lift i.lift.lift
-    (width H.lift.lift i.lift.lift) i.lift.lift (var 1) (var 0)
-  have w := Proof.here p (raiseCtx (raiseCtx Γ))
-  exact .gen (.gen (.intro (shiftAt ((raiseShifts (raiseShifts h)).more p)
-    w.fst w.snd.fst w.snd.snd.fst w.snd.snd.snd)))
-
-theorem finishJumpRow (ha : Proof Γ (.lt a (two s)))
-    (h : Proof Γ (shifts K s M B i (width H i) a))
-    (l : Proof Γ (below i (jumpPoint K.lift s.lift M.lift B.lift H.lift (var 0) a.lift))) :
-    Proof Γ (jumpRow K s M B H i a) := by
-  refine .pair ha (.pair h (Path.nextBelow i _ l ?_))
-  simp only [Form.inst, jumpPointSub, Term.sub, unplug]
-  exact jumpPointOfShift h
+theorem JumpData.combine (d : JumpData Γ K H s M B V)
+    (h : Proof Γ (.lt i H)) (v : Proof Γ (jumpRow K H s M B V i a))
+    (r : Proof Γ (readF s B (Laver.Arith.next i) x))
+    (u : Proof Γ (shiftRow K s M B (Laver.Arith.next i) (stride H i) x b)) :
+    Proof Γ (jumpAt K H s M B V (Laver.Arith.next i)) := by
+  let p := Form.and (.lt (var 0) (two s.lift))
+    (composition (two s.lift) M.lift a.lift b.lift (var 0))
+  have e := d.up.more p
+  have g := (raiseJumpRow v).more p
+  have j := (raiseShiftRow u).more p
+  have k := Proof.here p (raiseCtx Γ)
+  have w := (shiftRead r).more p
+  have l := (shiftLess h).more p
+  have t : DoubleStep (p :: raiseCtx Γ) K.lift s.lift M.lift B.lift a.lift b.lift
+      (var 0) i.lift (stride H.lift i.lift) (stride H.lift (Laver.Arith.next i.lift)) :=
+    ⟨⟨e.levels, e.table, e.col, g.fst, j.fst, k.snd⟩, g.snd.fst, j.snd.snd,
+      stridePos _ _, strideStep _ _⟩
+  have old := t.rows.keepPrefix w j.snd.fst (ltTrans l (roomBase e.bound)) g.snd.snd
+  have last := e.hit ((bothSucc i.lift H.lift).closed.mp l) w t.result
+  exact withWitness (p := p) (composeRows d.table.snd.snd.snd d.table.snd.fst v.fst u.fst)
+    (.pair k.fst (.pair t.result (extendTransport old last)))
 
 end LTF.D.Internal.Exact

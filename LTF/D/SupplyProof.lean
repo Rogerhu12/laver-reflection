@@ -1,4 +1,4 @@
-import LTF.D.FirstEdge
+import LTF.D.JumpBounds
 import LTF.D.SyncBands
 
 /-! Select a single orbit long enough for all five initial images and
@@ -17,12 +17,12 @@ variable {H K s M B a b c i j x y z U V W T L R P k D A X Y Z len : Term n}
 
 open LTF.D.Internal.Path (height walk)
 
-def stride (k : Term n) := width (height k) (height k)
-def lengthNeeded (k : Term n) := Laver.Arith.next (cost k (stride k))
+def stepSize (k : Term n) := stride (height k) (height k)
+def lengthNeeded (k : Term n) := Laver.Arith.next (cost k (stepSize k))
 
 theorem initialRoom (k : Term n) :
-    Proof Γ (.lt (add (height k) (stride k)) (lengthNeeded k)) := by
-  have v : Proof Γ (.lt (cost k (stride k)) (lengthNeeded k)) := selfNext _
+    Proof Γ (.lt (add (height k) (stepSize k)) (lengthNeeded k)) := by
+  have v : Proof Γ (.lt (cost k (stepSize k)) (lengthNeeded k)) := selfNext _
   exact headLess (headLess (headLess (headLess (headLess v))))
 
 theorem shortOrbit (w : Proof Γ (walk s B s M K)) (h : Proof Γ (.lt H K)) :
@@ -31,33 +31,41 @@ theorem shortOrbit (w : Proof Γ (walk s B s M K)) (h : Proof Γ (.lt H K)) :
   have l := ltTrans (Proof.here p (raiseCtx Γ)) ((shiftLess h).more p)
   exact .pair w.fst (.gen (.intro ((w.snd.fresh.more p).mp l)))
 
+def ready (k s M B L a : Term n) : Form n :=
+  .and (.lt a (two s)) (.and (shifts (lengthNeeded k) s M B (height k) (stepSize k) a)
+    (paired (height k) s M B a B L (first (height k) (stepSize k))))
+
+theorem raiseReady (j : Proof Γ (ready k s M B L a)) :
+    Proof (raiseCtx Γ) (ready k.lift s.lift M.lift B.lift L.lift a.lift) :=
+  .pair (shiftLess j.fst) (.pair (raiseShifts j.snd.fst) (raisePaired j.snd.snd))
+
+theorem sampleTip (h : Proof Γ (sampled H s B L)) :
+    Proof Γ (tip H s B L (landing H H)) := by
+  have l : Proof Γ (.neg (.lt (landing H H) H)) :=
+    .negI (headLess (D := stride H H) (.here _ _)) (noSelf H)
+  let p := joinedRead H.lift s.lift B.lift L.lift H.lift (var 0)
+  refine .pair l ?_
+  apply withWitness (p := p) (sampleAt h (selfNext H))
+  exact .snd (.here _ _)
+
 theorem fromDriver (k : Term n) (d : Driver Γ s M a b P)
     (u : Proof Γ (column (lengthNeeded k) s B))
     (w : Proof Γ (walk s B s M (lengthNeeded k)))
-    (j : Proof Γ (jumpRow (lengthNeeded k) s M B (height k) (height k) a)) :
+    (j : Proof Γ (ready k s M B L a)) :
     Proof Γ (goal k) := by
   have h := initialRoom (Γ := Γ) k
   have low := headLess h
   have v := columnPrefix u (ltTrans low (selfNext _))
-  have c : Course Γ (height k) (lengthNeeded k) s M B a b P (stride k) :=
+  have c : Course Γ (height k) (lengthNeeded k) s M B a b P (stepSize k) :=
     ⟨d, u, v, j.snd.fst⟩
-  have plan : Plan Γ k (lengthNeeded k) s M B a b P (stride k) :=
+  have plan : Plan Γ k (lengthNeeded k) s M B a b P (stepSize k) :=
     ⟨c, shortOrbit w low, selfNext _⟩
-  let p := arrival (height k.lift) s.lift M.lift B.lift a.lift B.lift (var 0)
-    (first (height k.lift) (stride k.lift))
-  apply Proof.exE (p := p) (c.launch h)
-  rw [goalLift]
-  have z := Proof.here p (raiseCtx Γ)
-  have e := plan.under p
-  have firstEdge := initialEdge (L := var 0) e.route.drv.levels e.route.drv.table
-    e.route.col ((raiseRun w).more p) (initialRoom k.lift) ((raiseJumpRow j).more p)
-    z.snd.snd.fst
-  exact e.fromL (L := var 0) (.pair z firstEdge)
+  exact plan.fromL j.snd.snd
 
 theorem chooseDriver (k : Term n) (levels : Proof Γ (allLevels n))
     (f : Proof Γ (tableOK s M)) (u : Proof Γ (column (lengthNeeded k) s B))
     (w : Proof Γ (walk s B s M (lengthNeeded k)))
-    (j : Proof Γ (jumpRow (lengthNeeded k) s M B (height k) (height k) a))
+    (j : Proof Γ (ready k s M B L a))
     (bnd : Proof Γ (.lt b (two s))) (e : Proof Γ (C (two s) M a a b)) :
     Proof Γ (goal k) := by
   let p := Form.and (.lt (var 0) (two s.lift))
@@ -69,30 +77,49 @@ theorem chooseDriver (k : Term n) (levels : Proof Γ (allLevels n))
     ⟨⟨(raiseLevels levels).more p, (Path.raiseOK f).more p,
       (shiftLess bnd).more p, v.snd⟩, (shiftLess j.fst).more p, (Step.raiseEntry e).more p, v.fst⟩
   exact fromDriver k.lift d ((shiftColumn u).more p) ((raiseRun w).more p)
-    ((raiseJumpRow j).more p)
+    ((raiseReady j).more p)
 
 theorem squareJump (k : Term n) (levels : Proof Γ (allLevels n))
     (f : Proof Γ (tableOK s M)) (u : Proof Γ (column (lengthNeeded k) s B))
     (w : Proof Γ (walk s B s M (lengthNeeded k)))
-    (j : Proof Γ (jumpRow (lengthNeeded k) s M B (height k) (height k) a)) :
+    (j : Proof Γ (ready k s M B L a)) :
     Proof Γ (goal k) := by
   let p := Step.datum (two s.lift) M.lift a.lift a.lift (var 0)
   apply Proof.exE (p := p) (Step.findEntry f.snd.snd.snd f.snd.fst j.fst j.fst)
   rw [goalLift]
   have e := Proof.here p (raiseCtx Γ)
   exact chooseDriver (b := var 0) k.lift ((raiseLevels levels).more p) ((Path.raiseOK f).more p)
-    ((shiftColumn u).more p) ((raiseRun w).more p) ((raiseJumpRow j).more p) e.fst e.snd.fst
+    ((shiftColumn u).more p) ((raiseRun w).more p) ((raiseReady j).more p) e.fst e.snd.fst
+
+theorem fromLaunch (k : Term n) (levels : Proof Γ (allLevels n))
+    (f : Proof Γ (tableOK s M)) (u : Proof Γ (column (lengthNeeded k) s B))
+    (w : Proof Γ (walk s B s M (lengthNeeded k)))
+    (v : Proof Γ (launch (lengthNeeded k) (height k) s M B L)) :
+    Proof Γ (goal k) := by
+  let p := jumpRow (lengthNeeded k.lift) (height k.lift) s.lift M.lift
+    B.lift L.lift (height k.lift) (var 0)
+  apply Proof.exE (p := p) v.snd.snd.snd
+  rw [goalLift]
+  have t := Proof.here p (raiseCtx Γ)
+  have z := (raiseSample v.fst).more p
+  have j : Proof (p :: raiseCtx Γ) (ready k.lift s.lift M.lift B.lift L.lift (var 0)) :=
+    .pair t.fst (.pair t.snd.fst (.pair
+      (.pair z.fst (.pair ((shiftColumn v.snd.fst).more p) (.pair t.snd.snd (sampleTip z))))
+      ((raiseEdge v.snd.snd.fst).more p)))
+  exact squareJump k.lift ((raiseLevels levels).more p) ((Path.raiseOK f).more p)
+    ((shiftColumn u).more p) ((raiseRun w).more p) j
 
 theorem fromOrbit (k : Term n) (levels : Proof Γ (allLevels n))
     (f : Proof Γ (tableOK s M)) (w : Proof Γ (walk s B s M (lengthNeeded k))) :
     Proof Γ (goal k) := by
   have u := strictColumn levels f w
-  have h := headLess (initialRoom (Γ := Γ) k)
-  let p := jumpRow (lengthNeeded k.lift) s.lift M.lift B.lift
-    (height k.lift) (height k.lift) (var 0)
-  apply Proof.exE (p := p) (jumpAt levels f u w h (height k))
+  have r : Proof Γ (room (lengthNeeded k) (height k)) := roomFrom (initialRoom k)
+  have h : Proof Γ (jumpInput (lengthNeeded k) (height k) s M B) :=
+    .pair f (.pair u (.pair w r))
+  let p := launch (lengthNeeded k.lift) (height k.lift) s.lift M.lift B.lift (var 0)
+  apply Proof.exE (p := p) (firstJump levels h)
   rw [goalLift]
-  exact squareJump (a := var 0) k.lift ((raiseLevels levels).more p) ((Path.raiseOK f).more p)
+  exact fromLaunch (L := var 0) k.lift ((raiseLevels levels).more p) ((Path.raiseOK f).more p)
     ((shiftColumn u).more p) ((raiseRun w).more p) (Proof.here p _)
 
 theorem fromStage (k : Term n) (levels : Proof Γ (allLevels n))

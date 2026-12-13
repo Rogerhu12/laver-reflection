@@ -18,10 +18,9 @@ import LTF.D.EdgeRules
 import LTF.D.ImageColumn
 import LTF.D.RunPower
 import LTF.D.OrbitPowers
-import LTF.D.Threshold
 import LTF.D.SyncRow
 import LTF.D.PathPack
-import LTF.D.FirstEdge
+import LTF.D.JumpBounds
 import LTF.D.TrialGoal
 import LTF.D.SyncRun
 import LTF.D.SupplyLink
@@ -354,10 +353,8 @@ open LTF.D
 #check Internal.Exact.poweredBaseProof
 #print axioms Internal.Exact.poweredBaseProof
 
-#check Internal.Exact.thresholdPowerAt
-#print axioms Internal.Exact.thresholdPowerAt
-#check Internal.Exact.thresholdProof
-#print axioms Internal.Exact.thresholdProof
+#check Internal.Exact.suffixProof
+#print axioms Internal.Exact.suffixProof
 #check Internal.Exact.Sync.Driver.twoStep
 #print axioms Internal.Exact.Sync.Driver.twoStep
 #check Internal.Exact.Sync.Driver.fixed
@@ -367,10 +364,12 @@ open LTF.D
 #check Internal.PathPack.step
 #print axioms Internal.PathPack.step
 
-#check Internal.Exact.jumpAt
-#print axioms Internal.Exact.jumpAt
-#check Internal.Exact.Sync.initialProof
-#print axioms Internal.Exact.Sync.initialProof
+#check Internal.Exact.JumpData.reach
+#print axioms Internal.Exact.JumpData.reach
+#check Internal.Exact.jumpProof
+#print axioms Internal.Exact.jumpProof
+#check Internal.Exact.roomFrom
+#print axioms Internal.Exact.roomFrom
 #check Internal.Exact.Sync.goalTrack
 #print axioms Internal.Exact.Sync.goalTrack
 #check Internal.Exact.Sync.Course.runTo

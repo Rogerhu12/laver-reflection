@@ -126,15 +126,6 @@ theorem Course.advance (d : Course Γ H K s M B a b P D) (u : Proof Γ (column H
     ((shiftColumn ((shiftColumn u).more p)).more q) (j.more q) ((shiftLess h).more q)
     ((shiftRead k.fst).more q) ((shiftRead k.snd).more q) (Proof.here q _)
 
-theorem Course.launch (d : Course Γ H K s M B a b P D)
-    (bound : Proof Γ (.lt (add H D) K)) : Proof Γ (arrives H s M B a B (add H D)) := by
-  let p := readF s.lift B.lift H.lift (var 0)
-  apply Proof.exE (p := p) (readAt d.col (headLess bound))
-  simp only [Form.lift, arrivesSub, Term.sub, shiftEq]
-  have k := Proof.here p (raiseCtx Γ)
-  exact (d.under p).advance (i := H.lift) (d.under p).base (tipIntro (noSelf _) k k)
-    ((shiftLess bound).more p)
-
 def further (H s M B a U j : Term n) : Form n :=
   .ex (paired H.lift s.lift M.lift B.lift a.lift U.lift (var 0) j.lift)
 

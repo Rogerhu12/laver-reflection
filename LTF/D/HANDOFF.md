@@ -10,11 +10,13 @@ The intended closed theorem is `LTF.D.Internal.Supply.dataProof` in
 
 * Work with the strict row-one orbit B in one table. For arithmetic
   index k the checker uses H = k + 5 + 1 and path length k + 1.
-* [Threshold](Threshold.lean) and [Jump](Jump.lean) build prefix rows
+* [RhoPower](RhoPower.lean) and [JumpInduction](JumpInduction.lean) build prefix rows
   with shifts w(i) = (H + 1) · 2^i. The final row J shifts every orbit
   index at or above H by D = w(H). At prefix i the second application
   reaches i + 2w(i), one index before i + 1 + w(i+1).
-  [FirstEdge](FirstEdge.lean) gives the guard and strict initial gap.
+  [FirstJump](FirstJump.lean) gives the guard and strict initial gap.
+  These modules reuse the D work on ltf/d-next at 495117ca.
+  The sampled column itself becomes L via sampleTip and fromLaunch.
 * Use B,L,U,R,V,T at stages 0 through 5. On J-images the table
   product J * J acts as J. Its composition square P fixes the segment
   below the head of L and carries L to R and U to V.
