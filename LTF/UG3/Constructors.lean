@@ -23,8 +23,7 @@ def binary (k : Nat) := all 50 (all 51 (imp (conj (mem 50 200) (mem 51 200))
   (all 52 (constructorTest (Three.tag k 52 50 51)))))
 def unary := all 51 (imp (mem 51 200) (all 52 (constructorTest Three.notCode)))
 
-def pairs (v : Nat) := all 60 (all 61 (imp (conj (mem 60 v) (mem 61 v))
-  (all 62 (imp (op 62 60 61) (mem 62 v)))))
+def pairs := CodeClosure.pairClosed
 
 def stagePairs : Rule stage (pairs 200) := by
   have u : Seq [] (imp stage (pairs 200)) :=
@@ -42,7 +41,7 @@ def pairRule (u : RankInputs) : Rule stage (imp hypotheses
   have y := (Seq.mp.liftTree u.pairs200).mp h.first.first
   have z : Seq Γ (imp (mem 62 200) (coordinateTest 200 (op 62 60 61) 60 61)) :=
     ((y.inst 62 (by decide)).inst 60 (by decide)).inst 61 (by decide)
-  have v : Seq Γ (test 62 (op 62 60 61)) := Seq.pair (x.spec.spec.mp m).spec
+  have v : Seq Γ (test 62 (op 62 60 61)) := Seq.pair (x.spec.spec.spec.mp m)
     (Seq.intro (TableTest.readable (z.weak.mp Seq.top) m.weak))
   exact (Seq.gen 60 (Seq.gen 61 (Seq.gen 62 v.intro (fresh (by decide)))
     (fresh (by decide))) (fresh (by decide))).intro.intro.proof

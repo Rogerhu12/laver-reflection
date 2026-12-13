@@ -5,9 +5,9 @@ import LTF.UG3.Inheritance
 import LTF.UG3.OrdinalImages
 import LTF.UG3.Layers
 
-/-! Composition at the exact interpolation target. The outstanding
-    tests are object-language formulas under the original binders.
-    This module does not supply Geometry.Inputs.interpolate yet. -/
+/-! Composition at the interpolation target. The two tests under
+    the original binders are supplied by UG3.reflectGraph in
+    Interpolate.lean, using the sample taken here. -/
 namespace LTF.UG3.Interpolation
 open LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.U1 LTF.U1.Geometry
 open Height (i F)

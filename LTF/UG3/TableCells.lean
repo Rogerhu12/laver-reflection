@@ -29,7 +29,7 @@ def establish (u : RankInputs) : Rule stage (imp (objects 3) (imp (atR 8) fixed)
   have p := (Seq.mp.liftTree u.pairs200).mp t
   have a := ((Seq.mp.liftTree TruthBound.maps).mp h).mp (Seq.pair o.first o.second.first)
   have z : Seq Γ accessible := Seq.pair t (Seq.pair p (Seq.pair e (Seq.pair m a)))
-  exact (Seq.pair z (Seq.pair o Seq.top)).intro.intro.intro.intro.proof
+  exact (Seq.pair z (Seq.pair o Seq.top)).intro.intro.intro.proof
 
 private def typed := TruthBound.typed 3 8
 private def shape := conj (mem 37 7) (conj (maps 49 6 3) (Ordered.op 34 37 49))

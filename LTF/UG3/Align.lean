@@ -37,9 +37,9 @@ private theorem atBinder (d : ∀ x y, point vals l x y = true → left x = righ
     simp [replace]
   · by_cases f : k = j
     · subst k
-      by_cases h : i ∈ l <;> simp [point,h,e.symm] at a
+      by_cases h : i ∈ l <;> simp [point,h,Ne.symm e] at a
     · have m : point vals l i j = true := by
-        by_cases h : i ∈ l <;> simpa [point,h,e.symm,f.symm] using a
+        by_cases h : i ∈ l <;> simpa [point,h,Ne.symm e,Ne.symm f] using a
       simp [replace,e,f,d i j m]
 
 private theorem sound (a : aligned v vals p q l = true) (z : Nat)

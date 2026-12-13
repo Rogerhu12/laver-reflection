@@ -31,7 +31,7 @@ theorem agreeAt (p : Formula) (v z : Nat) (a : ∀ j, p.occurs j = true → vals
       intro j hj
       by_cases n : i = j
       · simp [replace,n]
-      · simp [replace,n,a j (by simp [occurs,n.symm,hj])]
+      · simp [replace,n,a j (by simp [occurs,Ne.symm n,hj])]
     simp [realize,hp (z+1) e]
 
 def unbound (v : Nat) : Formula → Prop
@@ -83,7 +83,7 @@ private def localRelabel (h : p.bound ≤ z) (lo : i < z) (v0 : v < z) (i0 : i �
       have t := occursBelow h hj
       by_cases l : i = j
       · simp [replace,l]
-      · simp [replace,l,f,l.symm,(Nat.ne_of_lt t)])
+      · simp [replace,l,f,Ne.symm l,(Nat.ne_of_lt t)])
     simp [realize,byName,e]
   have w : all i (imp (mem i v) (realize v (z+1) id p)) = all i (byName v z f i p i) := by
     have e := agreeAt p v (z+1) (vals := id) (dst := replace f i i) (by
@@ -91,7 +91,7 @@ private def localRelabel (h : p.bound ≤ z) (lo : i < z) (v0 : v < z) (i0 : i �
       have t := occursBelow h hj
       by_cases l : i = j
       · simp [replace,l]
-      · simp [replace,l,f,l.symm,(Nat.ne_of_lt t)])
+      · simp [replace,l,f,Ne.symm l,(Nat.ne_of_lt t)])
     simp [byName,e]
   rw [u,w]
   exact Seq.pair (renameOne Seq.top (Nat.ne_of_lt v0) i0.symm (Nat.ne_of_lt lo) a b (fun j e _ => by omega)).intro

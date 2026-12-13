@@ -88,7 +88,7 @@ def checkLimit : Rule Ranks.outer (imp (mem 106 200) (sameIn 200 candidateLimit)
   exact ((Seq.mp.liftTree s).mp f).intro.intro.proof
 
 private def renameRank : Rule (sameIn 200 (Narrow.rank 106 73)) (sameIn 200 candidateRank) :=
-  Alpha.sound 136 _ _ (by decide +kernel)
+  Alpha.sound 208 _ _ (by decide +kernel)
 
 def checkRank (u : RankInputs) : Rule Ranks.outer (imp (mem 106 200)
     (imp (mem 73 200) (sameIn 200 candidateRank))) := by

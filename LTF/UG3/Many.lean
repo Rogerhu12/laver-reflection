@@ -120,7 +120,7 @@ private def withData (h : p.bound ≤ n) (hn : 34 < n) (ok : FourFree p) :
     have y : Fresh x (resources::stages n) :=
       (lowFresh _ _ (by omega)).cons (by rcases hx with rfl|rfl <;> decide +kernel)
     have z : Fresh x (record n::resources::stages n) :=
-      y.cons (by rcases hx with rfl|rfl <;> simp [record,conj,occurs,e,natural,Statement.inductiveAtZero,change])
+      y.cons (by rcases hx with rfl|rfl <;> simp [record,conj,occurs,e,natural,Statement.inductiveAtZero,Statement.successor,change,iff])
     exact z.cons (by rcases hx with rfl|rfl <;> decide +kernel)
   exact atTuple h ok hn (makeIndices m f.first) a f g.first (t _ (Or.inl rfl)) (t _ (Or.inr rfl))
 
