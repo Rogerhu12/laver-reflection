@@ -38,7 +38,7 @@ private def first : Tree (imp (succAt 1 6) (imp (LevelQuery.function 7)
     exact Seq.witness 37 Seq.top.first
   exact (Seq.gen 36 t.intro (fresh (by decide))).intro.intro.proof
 
-private def hierarchy : Tree (imp domainStage (ex H (graph H))) := by
+def hierarchy : Tree (imp domainStage (ex H (graph H))) := by
   let body := topCore 1 3
   have f : Seq [domainStage] (ex 6 (ex 7 body)) := Seq.top
   have t : Seq [domainStage] (ex 7 (graph 7)) := by

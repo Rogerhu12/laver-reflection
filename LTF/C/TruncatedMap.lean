@@ -74,15 +74,29 @@ def preserves : Tree (imp agrees (imp (total 52 51) (total 53 51))) := by
     exact Seq.witness 37 (Seq.pair (c.second.weak.mp h.first) (Seq.gen 38 v (fresh (by decide))))
   exact (Seq.gen 36 u.intro (fresh (by decide))).intro.intro.proof
 
+/-- Here the rank estimate is independent of the functionality argument. -/
+def fromDefinition : Tree (imp definition (imp (mem 53 31)
+    (imp (total 52 51) (imp rangeOn (conj result (Tuple.maps 53 51 54)))))) := by
+  let Γ := [rangeOn,total 52 51,mem 53 31,definition]
+  have d : Seq Γ definition := Seq.top.weak.weak.weak
+  have a := (Seq.mp.liftTree lookup).mp d
+  have c : Seq Γ clean := by
+    apply Seq.gen 36 _ (fresh (by decide))
+    apply Seq.intro
+    have i : Seq Γ (iff (mem 36 53) (conj (mem 36 52) (keep 36))) := d.inst 36 (by decide)
+    exact (i.first.weak.mp Seq.top).second
+  have r : Seq Γ result := Seq.pair d (Seq.pair Seq.top.weak.weak (Seq.pair c a))
+  have t := ((Seq.mp.liftTree preserves).mp a).mp Seq.top.weak
+  have y := (((Seq.mp.liftTree target).mp c).mp a).mp Seq.top
+  exact (Seq.pair r (Seq.pair (Seq.pair c t) y)).intro.intro.intro.intro.proof
+
 def derive : Tree (imp input output) := by
   have h : Seq [input] input := Seq.top
   have z : Seq [input] output := by
     apply Seq.obtainEx ((Seq.mp.liftTree Truncated.derive).mp h.first) _ (fresh (by decide)) (by decide)
     have r : Seq [result,input] result := Seq.top
-    have a := r.second.second
-    have t := ((Seq.mp.liftTree preserves).mp a.second).mp h.second.first.weak
-    have b := (((Seq.mp.liftTree target).mp a.first).mp a.second).mp h.second.second.weak
-    exact Seq.witness 53 (Seq.pair r (Seq.pair (Seq.pair a.first t) b))
+    have f := ((Seq.mp.liftTree fromDefinition).mp r.first).mp r.second.first
+    exact Seq.witness 53 ((f.mp h.second.first.weak).mp h.second.second.weak)
   exact z.intro.proof
 
 def closedProof : Tree (closed (imp input output)) := Tree.bindAll derive

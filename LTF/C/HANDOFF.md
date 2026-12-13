@@ -6,6 +6,17 @@ There is no embedding scheme leaf in the ZF tree.
 
 ## Current geometric deduction
 
+`InternalCut.checkedFacts : Checked (OpenB.universal InternalCut.facts)`
+adds actual power sets and removes the auxiliary pair-closed bound
+from the cut theorem. At either level V, if X and Y are in V and the
+graph is total and single-valued on X with values there in Y, the
+restriction exists in V, maps X to Y and agrees on every input in X.
+There is no requirement on the graph outside X.
+`RankCover` provides a common set containing both sets as subsets.
+`RankPower` bounds its power set and iterates once more to contain
+the ordered pairs. `Envelope.derive` and `InternalCut.domain`,
+`InternalCut.target` implement this in the two concrete stages.
+
 `FixedMotion.checkedFacts : Checked (OpenB.universal FixedMotion.facts)`
 is closed. It derives membership transfer, strict growth at internal
 indices, the last two strict steps and nested levels on one hierarchy,
@@ -43,8 +54,8 @@ In `readout`, `Direct.enriched` must give `fromB B.sigmaHat.body`
 at a natural index. Remaining work in the object theory includes
 
 1. Extend the atomic transfer to restrictions, hierarchy segments and
-   existential interpolation. Show that the cutoffs and target bounds
-   for the chosen right factors satisfy the truncation hypotheses.
+   existential interpolation. Identify the images of the lower rank
+   stages and hence the bounds for the chosen right factors.
 2. Construct the restricted embeddings and the set of traces. Prove
    `Height.interpolation` for each column and `Distribution.readings`
    for each query, with one common multiplication graph.
@@ -132,3 +143,8 @@ skips full replay. The five additional modules Tuple, MemberTest,
 Nested, Truncated and TruncatedMap passed individual Lean checks.
 FixedCut and FixedMotion passed the same checks including `#print axioms`
 for the concrete deductions, with the three standard dependencies above.
+
+`InternalCut.dataPrf` compiled against the joint B verifier. The
+reported axioms of the endpoint proofs and `InternalCut.checkedFacts`
+are the three standard dependencies listed above. The continuation in
+`InternalCut.finish` is still open with the enlarged set of facts.
