@@ -53,7 +53,7 @@ theorem noHigh (align : Proof (Back.current r) Back.equation) :
   have ck : sat (ext c σ) Back.checked := by
     rw [Back.checked,skip,sat_sub,skip,sat_sub,I.Lines.prf]
     exact hc
-  have equation := soundCtx align _ (inn.cons ck)
+  have equation := soundCtx align (ext c σ) (((raise_iff c).mpr inn).cons ck)
   rw [Back.equation,B.HeadCheck.satGraph] at equation
   obtain ⟨d,hd⟩ := Mask.fromCode equation
   let τ := ext H ρ
