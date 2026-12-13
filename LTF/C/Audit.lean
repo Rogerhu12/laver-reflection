@@ -1,3 +1,4 @@
+import LTF.C.Cut
 import LTF.C.Squares
 import LTF.C.Reduction
 import LTF.C.LocalProduct
@@ -83,4 +84,6 @@ open World
 #print axioms Hilbert.Reduction.combine
 #check Hilbert.Squares.fromAlgebra
 #print axioms Hilbert.Squares.fromAlgebra
+#check Hilbert.Cut.escape
+#print axioms Hilbert.Cut.escape
 end LTF.C

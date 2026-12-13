@@ -47,6 +47,11 @@ Results with implications retain their object-language antecedents.
   power x, multiplication by the generator has the same value as x acting
   on itself. Only the backward recurrence is needed.
 
+* `Cut.escape` derives an edge crossing a transitive cut from a moved
+  comparable point in the cut, fixed points below the first critical
+  point and a sequence reaching outside. The proof uses induction on
+  the internal index and the backward recurrence.
+
 ## Exact downstream test
 
 `OpenB.exact_matrix` unfolds B's embedding at its actual nine bound
@@ -88,5 +93,5 @@ the default glob until B is available. With both packages built run
 cat LTF/C/tests/{AgainstB,OpenB,Direct}.lean.in | lake env lean --stdin
 ```
 
-The joint test passed against B at d8cc8fc. Audited axioms are contained in
+The joint test passed against B at 9141f25. Audited axioms are contained in
 `propext`, `Classical.choice`, `Quot.sound`.

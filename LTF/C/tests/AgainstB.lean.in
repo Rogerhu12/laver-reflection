@@ -1,3 +1,5 @@
+import LTF.C.Cut
+import LTF.C.Squares
 import LTF.C.Reduction
 import LTF.C.LocalProduct
 import LTF.C.RankRule

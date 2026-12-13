@@ -75,6 +75,20 @@ theorem downstream (h : Checked geometry) (a : Checked arithmetic) :
       B.uses (B.generate (assemble h a) k) = [k+2] :=
   B.concrete_numeric (assemble h a)
 
+theorem escapeProof :
+    B.Prf .zf (code Cut.escape) Cut.conclusion.closed.number = true := by
+  rw [← code_toB]
+  exact checked Cut.escape
+
+theorem squareProof :
+    B.Prf .zf (code Squares.fromAlgebra)
+      (toB (imp Reduction.data Squares.formula)).code = true :=
+  checked Squares.fromAlgebra
+
+#check escapeProof
+#print axioms escapeProof
+#check squareProof
+#print axioms squareProof
 #check downstream
 #print axioms downstream
 #check joinPrf
