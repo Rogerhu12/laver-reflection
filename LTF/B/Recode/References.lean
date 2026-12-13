@@ -33,7 +33,8 @@ theorem UniqueAt.tl (ha : UniqueAt a x) : UniqueAt a.tl x := by
     · exact (nonzero r v (f.symm.trans ((ha hs hw).trans z))).elim
   · exact (tlOf (a := a) (p := t) (q := u) (fun _ h => (ha h hw).trans e) hv).symm
 
-theorem UniqueAt.child (ha : UniqueAt a x) : UniqueAt a.child x := ha.tl.hd
+theorem UniqueAt.child (ha : UniqueAt a x) : UniqueAt a.child x :=
+  UniqueAt.hd (a := a.tl) (x := x) (UniqueAt.tl ha)
 
 theorem readReference {p y : M} {i : Raw.A} (tail : Runs Raw.A.id.tl x p)
     (hp : Saved p) (h : Runs (Raw.A.atPos Raw.A.id.tl i).child x y)
@@ -57,6 +58,7 @@ theorem readReference {p y : M} {i : Raw.A} (tail : Runs Raw.A.id.tl x p)
   have e₃ := (pair_inj (ey.symm.trans e₂)).1
   exact e₃.symm ▸ hq
 
+omit [IsPA M] in
 theorem readBinary {k : Nat} {a b : Raw.A} {y : M}
     (h : Runs (.tag k [a,b]) x y) :
     ∃ u v, Runs a x u ∧ Runs b x v ∧ y = A.Model.node k u (pair v (num 0)) := by
@@ -70,8 +72,13 @@ def reasonAt := Raw.A.id.hd.tl.child
 def premiseAt := reasonAt.tl.tl.child
 def refAtRow (i : Raw.A) := (Raw.A.atPos Raw.A.id.tl i).child
 
-theorem uniqueFormula : UniqueAt formulaAt x := uniqueId.hd.child
-theorem uniquePremise : UniqueAt premiseAt x := uniqueId.hd.tl.child.tl.tl.child
+theorem uniqueFormula : UniqueAt formulaAt x :=
+  UniqueAt.child (a := Raw.A.id.hd) (x := x) (UniqueAt.hd uniqueId)
+theorem uniquePremise : UniqueAt premiseAt x := by
+  have hd : UniqueAt Raw.A.id.hd x := UniqueAt.hd uniqueId
+  have why : UniqueAt reasonAt x := UniqueAt.child (a := Raw.A.id.hd.tl) (UniqueAt.tl hd)
+  have t : UniqueAt reasonAt.tl x := UniqueAt.tl why
+  exact UniqueAt.child (a := reasonAt.tl.tl) (UniqueAt.tl t)
 
 def WFPositive (D : Type) [Ops D] :=
   ∀ a : D, Runs Raw.wf a (num 1) → a ≠ num 0

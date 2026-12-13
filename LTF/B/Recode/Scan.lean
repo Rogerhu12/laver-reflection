@@ -27,6 +27,7 @@ def RowStep (D : Type) [Ops D] := ∀ z p : D,
   Runs (good Raw.wf (Raw.ax embedding)) z (num 1) →
   Runs Raw.A.id.tl z p → Saved p → Saved z
 
+omit [IsPA M] in
 theorem backPop (step : RowStep M) (z w : M)
     (h : Runs (pop Raw.wf (Raw.ax embedding)) z w) (hw : Saved w) : Saved z := by
   obtain ⟨u,v,hu,hv,⟨eq,hp⟩ | ⟨_,hi⟩⟩ := runIf h
