@@ -228,14 +228,19 @@ private theorem splitInterior (ρ : Fin 8 → M) (z x : M) :
   simp only [interior,LaverReflection.both,sat_and]
   exact and_congr Iff.rfl (and_congr Iff.rfl (ambientAt ρ z x))
 
+private theorem cutsAt (ρ : Fin 8 → M) (z x : M) :
+    sat (ext x (ext z ρ)) interior ↔
+      cutPred (ρ 3) (ρ 1) x ∧ cutPred (ρ 3) (ρ 1) z ∧ sat (ext x (ext z ρ)) edge :=
+  (splitInterior ρ z x).trans
+    (and_congr (leftAt (ext x (ext z ρ))) (and_congr (rightAt (ext x (ext z ρ))) Iff.rfl))
+
 theorem middle : Rooted interior := by
   constructor
   · intro N _ _ ρ z x h
-    rw [splitInterior] at h ⊢
-    exact ⟨(leftAt _).mpr (keepPath ((leftAt _).mp h.1)),
-      (rightAt _).mpr ((rightAt _).mp h.2.1),common ρ z x h.2.2⟩
+    obtain ⟨hx,hz,edgeX⟩ := (cutsAt ρ z x).mp h
+    exact (cutsAt ρ z bottom).mpr ⟨keepPath hx,hz,common ρ z x edgeX⟩
   · intro N _ _ ρ x h
-    exact empty ρ x ((splitInterior ..).mp h).2.2
+    exact empty ρ x ((cutsAt ρ bottom x).mp h).2.2
 
 end Incidence
 
