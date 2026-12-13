@@ -12,8 +12,7 @@ open LTF.C.Hilbert.Formula
 open EntryCanon (query)
 open LTF.U1.Geometry (restricted)
 open LTF.UG1.Limit (fresh)
-open LTF.UG1.Absolute
-open LTF.UG1.Fixed (Rel useAt)
+open LTF.UG1.Fixed (Rel)
 set_option maxRecDepth 32768
 set_option maxHeartbeats 5600000
 

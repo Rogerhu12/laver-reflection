@@ -1,7 +1,7 @@
 import LTF.UG1.Relativization
 
 /-! Internal structural induction for G06c. Separate those codes which
-admit one larger formula working simultaneously for both structures.
+have a common translation for both structures.
 The minimality test is precisely B.EmbeddingFormula.language. -/
 namespace LTF.UG1.Rel
 open LTF.C LTF.C.Hilbert LTF.U1 LTF.U1.Geometry

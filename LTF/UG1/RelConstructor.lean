@@ -115,14 +115,15 @@ private def carry (k : Kind) : Rule (argument k 60 54 55)
   have v : Seq Γ (literal k 47 57 58) := Seq.top
   have e : Seq Γ (eq 60 61) := Seq.top.weak
   have d : Seq Γ (literal k 47 54 55) := by
-    by_cases h : k = .negative
-    · subst k
+    exact if h : k = .negative then by
+      subst k
       have a : Seq Γ (eq 60 54) := Seq.top.weak.weak.weak
       have b : Seq Γ (eq 61 57) := Seq.top.weak.weak
       have x : Seq Γ (eq 61 54) := eqMove e a rfl
       have y : Seq Γ (eq 57 54) := eqMove b x rfl
       exact eqMove y v (by decide)
-    · have a : Seq Γ (op 60 54 55) := by
+    else by
+      have a : Seq Γ (op 60 54 55) := by
         have x : Seq Γ (argument k 60 54 55) := Seq.top.weak.weak.weak
         simpa [argument,h] using x
       have b : Seq Γ (op 61 57 58) := by
@@ -146,10 +147,11 @@ def respect (k l : Kind) : Rule (shape k 56 54 55) (imp (shape l 56 57 58)
     have x : Seq Δ (detail k 60 54 55) := Seq.top.weak
     have y : Seq Δ (detail l 61 57 58) := Seq.top
     have r := ((Seq.mp.liftTree (compareTags k l)).mp x.second).mp y.second
-    by_cases h : k = l
-    · subst l
+    exact if h : k = l then by
+      subst l
       exact ((((Seq.mp.liftTree (carry k)).mp x.first).mp y.first).mp r.first).mp Seq.top.weak.weak
-    · exact Seq.boom r.second (Seq.mp.liftTree (excluded h))
+    else by
+      exact Seq.boom r.second (Seq.mp.liftTree (excluded h))
   exact d.intro.intro.intro.proof
 
 end Truth

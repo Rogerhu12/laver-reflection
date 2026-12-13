@@ -16,29 +16,15 @@ open U1.Geometry (restricted)
 open OpenB (read)
 open Compare (localStage closedUnder)
 
-private def top := OpenB.topCore 1 3
-
 private def erase : Rule OpenB.domainStage (stage 1 3) := by
-  let Γ := [top, ex 7 top, OpenB.domainStage]
-  have d : Seq Γ top := Seq.top
-  have e : Seq Γ (query 7 1 3) := Alpha.convert d.second.second.first (by decide)
-  have r : Seq Γ (Endpoint.rule 7) := Limit.rename d.second.second.second (by decide +kernel)
-  have u : Seq Γ (Coordinate.total 7 6) := Alpha.convert d.second.first.second (by decide)
-  have a : Seq Γ (iff (mem 36 6) (imp (neg (mem 36 1)) (eq 36 1))) :=
-    d.first.inst 36 (by decide)
-  have x : Seq (mem 36 1::Γ) (mem 36 6) :=
-    a.second.weak.mp (Seq.intro (Seq.boom Seq.top.weak Seq.top))
-  have l : Seq (mem 36 1::Γ) (ex 37 (query 7 36 37)) := by
-    apply Seq.obtainEx (u.spec.weak.mp x) _ (fresh (by decide)) (by decide)
-    exact Seq.witness 37 Seq.top.first
-  have z := Seq.gen 36 l.intro (fresh (by decide))
-  have w : Seq [OpenB.domainStage] (ex 7 (core 1 3 7)) := by
-    have t : Seq [OpenB.domainStage] (ex 6 (ex 7 top)) := Seq.top
-    apply Seq.obtainEx t _ (fresh (by decide)) (by decide)
-    exact Seq.obtainEx Seq.top (Seq.witness 7 (Seq.pair e (Seq.pair z r)))
-      (fresh (by decide)) (by decide)
-  have g : Seq [OpenB.domainStage] (stage 1 3) := Limit.rename w (by decide +kernel)
-  exact g.intro.proof
+  have g := (Seq.mp.liftTree Nested.hierarchy).mp
+    (Seq.top : Seq [OpenB.domainStage] OpenB.domainStage)
+  have w : Seq [OpenB.domainStage] (ex RankRule.H (core 1 3 RankRule.H)) := by
+    apply Seq.obtainEx g _ (fresh (by decide)) (by decide)
+    have h : Seq [Nested.graph RankRule.H, OpenB.domainStage] (Nested.graph RankRule.H) := Seq.top
+    exact Seq.witness RankRule.H (Seq.pair h.second.first (Seq.pair h.second.second h.first))
+  have d : Seq [OpenB.domainStage] (stage 1 3) := Limit.rename w (by decide +kernel)
+  exact d.intro.proof
 
 def endpoints : Rule restricted (conj (stage 27 30) (stage 90 91)) := by
   have h : Seq [restricted] restricted := Seq.top

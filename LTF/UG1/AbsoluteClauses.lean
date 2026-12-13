@@ -1,4 +1,5 @@
 import LTF.UG1.AbsoluteBinary
+import LTF.UG1.RelBound
 
 /-! Combine the five clauses and the domain of the truth graph. -/
 namespace LTF.UG1.Absolute.Truth

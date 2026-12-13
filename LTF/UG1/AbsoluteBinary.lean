@@ -73,9 +73,11 @@ private def verify {i j k : Nat} (a : Seq ctx (domain 54 i)) (b : Seq ctx (domai
 
 private def marked (k : Nat) (h : k ≤ 4) : Seq ctx (known k) := by
   have f := (Seq.mp.liftTree (Local.binaryAbs k h)).mp outer.first.first
-  have t : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := by omega
-  rcases t with rfl|rfl|rfl|rfl|rfl <;>
-    exact ((f.inst 54 (by decide)).inst 55 (by decide)).inst 56 (by decide)
+  have t : Seq ctx (all 54 (all 55 (all 56 (known k)))) :=
+    LTF.UG1.Rel.convert f (by
+      have b : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := by omega
+      rcases b with rfl|rfl|rfl|rfl|rfl <;> decide +kernel)
+  exact t.spec.spec.spec
 
 private def question (p : Formula) := iff (query 86 56 47) p
 private def clause (g p : Formula) := three (imp g (question p))
