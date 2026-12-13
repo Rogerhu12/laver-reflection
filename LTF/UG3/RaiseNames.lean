@@ -48,7 +48,7 @@ private theorem shift (p : Formula) (v z : Nat) (hx : x < z) (hy : y < z)
     obtain ⟨a,b⟩ := hp (vals := replace vals i z) (z+1) (by omega) (by omega) (replace dst i z) k
     simp [realize,allowed,change,(Nat.ne_of_lt hx).symm,(Nat.ne_of_lt hy).symm,a,b,substAt]
 
-private def specializeAt (x y : Nat) (hx : x < 1024) (hy : y < 1024)
+def specializeAt (x y : Nat) (hx : x < 1024) (hy : y < 1024)
     (d : Rule (conj w q) (iff (realize v 1024 vals p) (realize r 1024 dst p)))
     (a : w.allowed x y = true) (b : q.allowed x y = true) :
     Rule (conj (w.change x y) (q.change x y))

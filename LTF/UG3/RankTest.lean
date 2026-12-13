@@ -48,7 +48,7 @@ private def compressed (u : RankInputs) : Rule basis (imp points
   exact a.intro.intro.intro.proof
 
 private def renameStage : Rule (sameIn 200 stage) (sameIn 200 (Narrow.rank 64 68)) :=
-  Alpha.sound 136 _ _ (by decide +kernel)
+  Alpha.sound 208 _ _ (by decide +kernel)
 
 def rankTest (u : RankInputs) : Rule outer (imp (mem 64 200) (imp (mem 68 200)
     (sameIn 200 (Narrow.rank 64 68)))) := by

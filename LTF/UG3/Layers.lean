@@ -17,7 +17,7 @@ private theorem fresh {n : Nat} {Γ : List Formula}
   intro a ha
   simpa using List.all_eq_true.mp h a ha
 
-private def makeSuccessor : Tree (ex 51 (succAt 116 51)) := by
+def makeSuccessor : Tree (ex 51 (succAt 116 51)) := by
   have h : Seq [] (all 60 (all 61 (ex 65 (Junk.add 60 61 65)))) := ⟨Junk.adjoin⟩
   have a : Seq [] (ex 51 (Junk.add 116 116 51)) :=
     Alpha.convert ((h.inst 116 (by decide)).inst 116 (by decide)) (by decide)

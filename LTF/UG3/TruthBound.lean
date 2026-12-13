@@ -20,7 +20,7 @@ private theorem fresh {n : Nat} {Γ : List Formula}
 def stage := ((conj OpenB.low OpenB.domainStage).change 1 201).change 3 200
 def closure := conj (RankCover.result.change 31 200) (RankPower.result.change 31 200)
 
-private def facts : Rule stage closure := by
+def facts : Rule stage closure := by
   let ready := (RankCover.input.change 30 201).change 31 200
   have t : Seq [stage] (imp stage (ex 20 ready)) :=
     ((Seq.mp.liftTree (.generalize 27 (.generalize 30 Square.rankWitness))).inst 201

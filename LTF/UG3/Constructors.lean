@@ -1,3 +1,4 @@
+import LTF.UG3.CodePair
 import LTF.UG3.Labels
 import LTF.UG3.TableTest
 
@@ -26,10 +27,8 @@ def pairs (v : Nat) := all 60 (all 61 (imp (conj (mem 60 v) (mem 61 v))
   (all 62 (imp (op 62 60 61) (mem 62 v)))))
 
 def stagePairs : Rule stage (pairs 200) := by
-  have p : Seq [Square.rankData] (pairs Height.D) :=
-    Alpha.convert ((Seq.mp.liftTree Square.orderedAt).mp Seq.top) (by decide)
   have u : Seq [] (imp stage (pairs 200)) :=
-    ((Seq.mp.liftTree (.generalize 27 (.generalize Height.D p.intro.proof))).inst 201
+    ((Seq.mp.liftTree (.generalize 27 (.generalize Height.D CodeClosure.closedAtLevel))).inst 201
       (by decide)).inst 200 (by decide)
   exact u.proof
 

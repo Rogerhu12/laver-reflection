@@ -86,14 +86,13 @@ end LTF.UG3.Inward.Ranks
 
 namespace LTF.UG3.Inward
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.U1
-open Ranks (outer)
 set_option maxRecDepth 8192
 
-def levelTest (u : RankInputs) : Rule outer (imp (mem 64 200) (imp (mem 68 200)
+def levelTest (u : RankInputs) : Rule Ranks.outer (imp (mem 64 200) (imp (mem 68 200)
     (sameIn 200 (Narrow.level 64 68)))) := by
-  let Γ := [mem 68 200,mem 64 200,outer]
-  have h : Seq Γ outer := Seq.top.weak.weak
-  have m : Seq Γ (imp outer (Endpoint.trans 200)) :=
+  let Γ := [mem 68 200,mem 64 200,Ranks.outer]
+  have h : Seq Γ Ranks.outer := Seq.top.weak.weak
+  have m : Seq Γ (imp Ranks.outer (Endpoint.trans 200)) :=
     ((Seq.mp.liftTree (.generalize 1 (.generalize 3 OpenB.transitiveDomain))).inst 201
       (by decide)).inst 200 (by decide)
   have a := ((Seq.mp.liftTree Ranks.readLimit).mp (m.mp h)).mp Seq.top.weak

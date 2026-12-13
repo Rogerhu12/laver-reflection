@@ -110,8 +110,8 @@ def reassigned (h : p.bound ≤ n) (hi : i < n)
   by_cases e : i = j
   · subst j
     simpa [replace] using a
-  · have r : (all i p).occurs j = true := by simp [occurs,e.symm,hj]
-    have k := q0 j i (occursBelow h hj) hi e.symm
+  · have r : (all i p).occurs j = true := by simp [occurs,Ne.symm e,hj]
+    have k := q0 j i (occursBelow h hj) hi (Ne.symm e)
     have m := invoke (Seq.mp.liftTree (Δ := Γ) sameProof) sameUniform
       hs ht (high (named i)) (high (named j)) (hv j)
     simpa only [replace,if_neg e] using ((m.mp d).mp k).mp (w j r)
