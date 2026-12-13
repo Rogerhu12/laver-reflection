@@ -127,7 +127,8 @@ def actsId : Rule carrierData (all 115 (imp (elt 115) (acts I 115 115))) := by
   have x := (Seq.mp.liftTree aligned).mp b
   have y := Seq.gen 15 (Seq.gen 16 x (fresh (by decide +kernel))) (fresh (by decide +kernel))
   have z : Seq Γ (tests D (iff (cell 115) (CommonRank.query I 115))) :=
-    Alpha.convert y (by decide +kernel)
+    (Seq.mp.liftTree (FastAlpha.convert 256 (tests D (iff (cell 115) positive))
+      (tests D (iff (cell 115) (CommonRank.query I 115))) (by decide +kernel))).mp y
   have t := ((h.second.first.inst 115 (by decide)).first.mp Seq.top).first
   exact (Seq.gen 115 (Seq.pair t z).intro (fresh (by decide +kernel))).intro.proof
 
