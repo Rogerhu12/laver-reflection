@@ -1,11 +1,10 @@
 import Std
 
 /-!
-# A fragment of pure set theory for finite proofs
+# Pure set theory for finite proofs
 
-There are two nonlogical axiom templates, separation and foundation.
-The output is a Hilbert tree in Type. It has no hypotheses, context rules,
-equality shortcuts or semantic inference rules. Variables carry natural
+The output is a Hilbert tree in Type. It has no hypotheses, context rules
+or semantic inference rules. Variables carry natural
 number names, including at binders. A backend can interpret a completed
 tree by supplying the three operations in Tree.fold.
 -/
@@ -79,6 +78,32 @@ def regularAt (z : Nat) := imp (neg (all 7 (neg (mem 7 z)))) (ex 1 (memberMin z)
 
 def regular := all 0 (regularAt 0)
 
+def extensionality :=
+  all 0 (all 1 (imp (all 2 (iff (mem 2 0) (mem 2 1))) (eq 0 1)))
+
+def succAt (x y : Nat) :=
+  all 7 (iff (mem 7 y) (imp (neg (mem 7 x)) (eq 7 x)))
+
+def infinite := ex 6 (conj (ex 4 (conj (all 7 (neg (mem 7 4))) (mem 4 6)))
+  (all 4 (imp (mem 4 6) (ex 5 (conj (succAt 4 5) (mem 5 6))))))
+
+def pairing := all 0 (all 1 (ex 2
+  (all 3 (iff (mem 3 2) (imp (neg (eq 3 0)) (eq 3 1))))))
+
+def unionAx := all 0 (ex 1 (all 2
+  (iff (mem 2 1) (ex 3 (conj (mem 3 0) (mem 2 3))))))
+
+def powerAx := all 0 (ex 1 (all 2
+  (iff (mem 2 1) (all 3 (imp (mem 3 2) (mem 3 0))))))
+
+def functionalAt (p : Formula) :=
+  let t := p.bound + 4
+  ex 1 (conj p (ex t (conj (eq t 1) (all 1 (imp p (eq 1 t))))))
+
+def imageAx (p : Formula) := closed (all p.domain (imp
+  (all 0 (imp (mem 0 p.domain) p.functionalAt))
+  (ex p.subset (all 1 (iff (mem 1 p.subset) (ex 0 (conj (mem 0 p.domain) p)))))))
+
 end Formula
 
 open Formula
@@ -94,6 +119,16 @@ inductive Leaf : Formula → Type
       Leaf (imp (all i p) (p.change i j))
   | distribute (i p q) (side : occurs i p = false) :
       Leaf (imp (all i (imp p q)) (imp p (all i q)))
+  | refl (x) : Leaf (eq x x)
+  | eqChange (x y p) (ok : allowed x y p = true) :
+      Leaf (imp (eq x y) (imp p (p.change x y)))
+  | ext : Leaf extensionality
+  | empty : Leaf (ex 0 (all 7 (neg (mem 7 0))))
+  | pair : Leaf pairing
+  | union : Leaf unionAx
+  | power : Leaf powerAx
+  | infinity : Leaf infinite
+  | replacement (p : Formula) : Leaf p.imageAx
   | foundation : Leaf regular
   | separation (p : Formula) : Leaf p.separate
 
