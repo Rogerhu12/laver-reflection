@@ -1,6 +1,7 @@
 import LTF.D.Codec
 import LTF.D.Stability
 import LTF.D.Extension
+import LTF.D.Preserve
 import LTF.D.Meaning
 
 open LTF.D
@@ -120,3 +121,10 @@ open LTF.D
 
 #check Internal.Projection.extensionProof
 #print axioms Internal.Projection.extensionProof
+
+#check Internal.Block.readAppended
+#print axioms Internal.Block.readAppended
+#check Internal.Block.appendBound
+#print axioms Internal.Block.appendBound
+#check Internal.Block.preserveRead
+#print axioms Internal.Block.proof

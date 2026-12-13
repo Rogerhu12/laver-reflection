@@ -135,6 +135,12 @@ uses LT to choose S > s and a table N with actions defined at every
 index ≤ s, preserving every unsaturated action of row 1 in every
 valid old table of level s.
 
+In `Internal.Block`, `readAppended` gives the new reading y at j in
+z + d^j*y when z < d^j and y < d. `appendBound` gives the strict
+bound d^(j+1). `proof : PA sentence` preserves all readings below
+j for arbitrary y and positive base d. The quotient in the bounded
+digit test is checked against the new code.
+
 The natural-number construction is separate from a PA proof. The
 remaining action laws, orbit iteration, construction of a coded synchronous
 ladder and full trial verification from `Laver.Arith.ltSentence` remain open.
