@@ -109,14 +109,48 @@ private theorem walkAt (σ : Fin n → M) (s h m w c t : Term n) :
     digitAt, linkAt, val_lift, radix, Laver.Arith.next, val, path, S]
   <;> rfl
 
+private def Away (M : Type) [Ops M] (k : Nat) (p : Form (13+k)) :=
+  ∀ ρ σ : Fin (13+k) → M, (∀ i : Fin (13+k), i.val ≠ k+1 → ρ i = σ i) →
+    (sat ρ p ↔ sat σ p)
+
+private theorem hideAway (k : Nat) (p : Form (13+k)) (h : Away M k p) :
+    Away M 0 (hide 13 k p) := by
+  induction k with
+  | zero => exact h
+  | succ k ih =>
+    apply ih (.ex p)
+    intro ρ σ eq
+    rw [sat_ex, sat_ex]
+    refine exists_congr fun x => h _ _ ?_
+    intro i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · intro _
+      rfl
+    · intro ne
+      exact eq j (fun e => ne (congrArg Nat.succ e))
+
+private theorem visitAway [IsPA M] : Away M 0 visit := by
+  unfold visit
+  apply hideAway 15
+  intro ρ σ eq
+  simp (disch := decide) only [consTest, endTest, and_true, parameters, sat_read,
+    digitAt, visitTest, sat_and, sat_ex, sat, fixesAt, linkAt, walkAt,
+    movedPrefix, samePrefix, below, hitAt, val_lift, two, radix, code, D.Internal.consT,
+    Laver.Arith.next, val, eq]
+  <;> rfl
+
 /-- Neither the chosen visit witnesses nor the answer column change. -/
 theorem moveVisit [IsPA M] (σ : Fin 11 → M) (t y b : M)
     (h : sat (ext t (ext y σ)) visit) : sat (ext t (ext b σ)) visit := by
-  suffices sat (ext t (ext y σ)) visit ↔ sat (ext t (ext b σ)) visit from this.mp h
-  simp only [visit, hide, sat_ex, consTest, endTest, and_true, parameters,
-    sat_read, digitAt, visitTest, sat_and, sat, fixesAt, linkAt, walkAt,
-    movedPrefix, samePrefix, below, hitAt, val_lift, two, radix, code, D.Internal.consT,
-    Laver.Arith.next, val]
-  <;> rfl
+  refine (visitAway (ext t (ext y σ)) (ext t (ext b σ)) ?_).mp h
+  intro i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · intro _
+    rfl
+  refine Fin.cases ?_ (fun _ => ?_) j
+  · intro ne
+    exact (ne rfl).elim
+  · intro _
+    rfl
 
 end LTF.LG2
