@@ -22,6 +22,7 @@ def Record (r Z : M) : Prop :=
     Z = pair a (pair b (pair c (pair d (pair x (pair (num 3) (pair (num 4)
       (pair p (pair l (pair (num 1) (pair (num 2) (num 0)))))))))))
 
+omit [IsPA M] in
 theorem recordAt (ρ : Fin 8 → M) (Z : M) :
     sat (ext Z ρ) q.record ↔ Record (ρ 3) Z := by
   change sat (ext Z ρ) record ↔ _
@@ -52,6 +53,7 @@ variable {n : Nat}
 
 private def rawRead : Form 4 := readF (var 0) (var 1) (var 2) (var 3)
 
+omit [IsPA M] in
 private theorem dataAt (σ : Fin n → M) (s t u v : Term n) :
     sat σ (readF s t u v) ↔
     sat (ext (val σ s) (ext (val σ t) (ext (val σ u) (fun _ : Fin 1 => val σ v))))
@@ -65,6 +67,7 @@ private theorem dataAt (σ : Fin n → M) (s t u v : Term n) :
 
 private def rawAction : Form 5 := actionF (var 0) (var 1) (var 2) (var 3) (var 4)
 
+omit [IsPA M] in
 private theorem moveAt (σ : Fin n → M) (s t u v w : Term n) :
     sat σ (actionF s t u v w) ↔
     sat (ext (val σ s) (ext (val σ t) (ext (val σ u) (ext (val σ v)
@@ -76,6 +79,7 @@ private theorem moveAt (σ : Fin n → M) (s t u v w : Term n) :
   apply congrArg (fun η => sat η rawAction)
   repeat' first | apply Joint.Decode.coordinate | rfl | exact Joint.Decode.emptyEq
 
+omit [IsPA M] in
 private theorem rowAt (σ : Fin n → M) (a b c d e f : Term n) :
     sat σ (witnessesF a b c d e f) ↔
     sat (ext (val σ f) (ext (val σ e) (ext (val σ d) (ext (val σ c)
@@ -85,6 +89,44 @@ private theorem rowAt (σ : Fin n → M) (a b c d e f : Term n) :
   apply congrArg (fun η => sat η family)
   repeat' first | apply Joint.Decode.coordinate | rfl | exact Joint.Decode.emptyEq
 
+
+private def edgeFR (s H a u v : M) : Prop :=
+  sat (ext s (ext H (ext a (ext u (fun _ : Fin 1 => v)))))
+    (edgeF (var 0) (var 1) (var 2) (var 3) (var 4))
+
+omit [IsPA M] in
+private theorem edgeFAt (σ : Fin n → M) (s H a u v : Term n) :
+    sat σ (edgeF s H a u v) ↔
+    edgeFR (val σ s) (val σ H) (val σ a) (val σ u) (val σ v) := by
+  simp only [edgeFR,edgeF,tests,List.foldr,column,D.Internal.Supply.edge,adjacent,dataAt,rowAt,
+    below,Laver.Arith.next,sat_and,sat_ex,sat,val_lift,val,ext_zero]
+  <;> rfl
+
+private def walkR (s H a p c t : M) : Prop :=
+  sat (ext s (ext H (ext a (ext p (ext c (fun _ : Fin 1 => t))))))
+    (walk (var 0) (var 1) (var 2) (var 3) (var 4) (var 5))
+
+omit [IsPA M] in
+private theorem walkAt (σ : Fin n → M) (s H a p c t : Term n) :
+    sat σ (walk s H a p c t) ↔
+    walkR (val σ s) (val σ H) (val σ a) (val σ p) (val σ c) (val σ t) := by
+  simp only [walkR,walk,tests,List.foldr,radix,adjacent,dataAt,edgeFAt,
+    below,Laver.Arith.next,sat_and,sat_ex,sat,val_lift,val,ext_zero]
+  <;> rfl
+
+private def visitTestR (s H a b o p c t w d e z : M) : Prop :=
+  sat (ext s (ext H (ext a (ext b (ext o (ext p (ext c (ext t (ext w (ext d (ext e (fun _ : Fin 1 => z))))))))))))
+    (visitTest (var 0) (var 1) (var 2) (var 3) (var 4) (var 5) (var 6) (var 7) (var 8) (var 9) (var 10) (var 11))
+
+omit [IsPA M] in
+private theorem visitTestAt (σ : Fin n → M) (s H a b o p c t w d e z : Term n) :
+    sat σ (visitTest s H a b o p c t w d e z) ↔
+    visitTestR (val σ s) (val σ H) (val σ a) (val σ b) (val σ o) (val σ p) (val σ c) (val σ t) (val σ w) (val σ d) (val σ e) (val σ z) := by
+  simp only [visitTestR,visitTest,tests,List.foldr,D.Internal.two,fixesF,fixBody,edgeFAt,walkAt,
+    movedPrefix,samePrefix,hitF,moveAt,dataAt,
+    below,Laver.Arith.next,sat_and,sat_ex,sat,val_lift,val,ext_zero]
+  <;> rfl
+
 /-- The constant-test visit has no occurrence of the second input. -/
 theorem visitInput (ρ : Fin 9 → M) (k x y t y' : M)
     (h : sat (ext t (ext y (ext x (ext k ρ)))) visit) :
@@ -92,9 +134,7 @@ theorem visitInput (ρ : Fin 9 → M) (k x y t y' : M)
   rw [visit,hidden] at h ⊢
   obtain ⟨η,hη⟩ := h
   refine ⟨η,?_⟩
-  simp only [tests,List.foldr,parameters,visitTest,edgeF,walk,movedPrefix,samePrefix,
-    D.Internal.Supply.edge,column,adjacent,hitF,fixesF,fixBody,below,
-    sat_read,dataAt,rowAt,moveAt,sat_and,sat_ex,sat,val_lift] at hη ⊢
+  simp only [tests,List.foldr,parameters,visitTestAt,sat_read,dataAt,sat_and,sat] at hη ⊢
   exact hη
 
 end

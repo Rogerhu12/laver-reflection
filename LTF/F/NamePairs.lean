@@ -6,29 +6,28 @@ the quantifiers of the internal row witness. -/
 namespace LTF.F.Live.Names
 open Laver.Arith LTF.A.Model
 open LTF.F.Joint.Decode (coordinate emptyEq completeOpen)
-open LTF.Endpoint (edge Raw Signs)
+open LTF.Endpoint (edge)
 open LTF.Endpoint.Signs (interior)
 open LTF.G.UnitPA.Coded (number_below sat_read)
-open LaverReflection (slot)
 
 variable {M : Type} [Ops M] [IsPA M]
 
 private theorem under (ρ : Fin 8 → M) (x y : M)
-    (h : sat (ext x (ext y ρ)) (Signs.below (slot 4) (slot 6) (slot 8) 10)) :
-    sat (ext nilName (ext y ρ)) (Signs.below (slot 4) (slot 6) (slot 9) 10) ∧
-    sat (ext nilName (ext y ρ)) (Signs.below (slot 4) (slot 6) (slot 8) 10) := by
-  simp only [Signs.below,LaverReflection.someF,LaverReflection.both,
-    Signs.get,sat_ex,sat_and,sat_read] at h ⊢
+    (h : sat (ext x (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 8) 10)) :
+    sat (ext nilName (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 9) 10) ∧
+    sat (ext nilName (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 8) 10) := by
+  simp only [LTF.Endpoint.Signs.below,LaverReflection.someF,LaverReflection.both,
+    LTF.Endpoint.Signs.get,sat_ex,sat_and,sat_read] at h ⊢
   obtain ⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,cell⟩ := h
   exact ⟨⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,number_below _ _ _ (num 0) rfl⟩,
     ⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,cell⟩⟩
 
 private theorem interiorAt (ρ : Fin 8 → M) (x y : M) :
     sat (ext x (ext y ρ)) interior ↔
-    sat (ext x (ext y ρ)) (Signs.below (slot 4) (slot 6) (slot 9) 10) ∧
-    sat (ext x (ext y ρ)) (Signs.below (slot 4) (slot 6) (slot 8) 10) ∧
+    sat (ext x (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 9) 10) ∧
+    sat (ext x (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 8) 10) ∧
     sat (ext x (ext y ρ)) edge := by
-  rw [interior,LaverReflection.both,sat_and,LaverReflection.both,sat_and,Signs.binary,sat_sub]
+  rw [interior,LaverReflection.both,sat_and,LaverReflection.both,sat_and,LTF.Endpoint.Signs.binary,sat_sub]
   apply and_congr Iff.rfl
   apply and_congr Iff.rfl
   apply Iff.of_eq
@@ -51,11 +50,11 @@ def Row (s : Form 10) (ρ : Fin 8 → M) (x y z : M) :=
 private theorem doubleAt (s : Form 10) (ρ : Fin 8 → M) (v w r d a b : M)
     (i j k : Fin 14) :
     let σ := ext b (ext a (ext d (ext r (ext v (ext w ρ)))))
-    sat σ (Raw.double s 6 i j k) → Row s ρ (σ i) (σ j) (σ k) := by
+    sat σ (LTF.Endpoint.Raw.double s 6 i j k) → Row s ρ (σ i) (σ j) (σ k) := by
   intro σ h u
-  rw [Raw.double,sat] at h
+  rw [LTF.Endpoint.Raw.double,sat] at h
   have t := h u
-  rw [sat_iff,Raw.two,sat_sub,sat,sat,sat,sat] at t
+  rw [sat_iff,LTF.Endpoint.Raw.two,sat_sub,sat,sat,sat,sat] at t
   let f : Sub 10 15 := Fin.cases (.var 0) (Fin.cases (.var k.succ)
     (fun x => .var (param 7 x)))
   have eq : (fun l => val (ext u σ) (f l)) = ext u (ext (σ k) ρ) := by
@@ -79,12 +78,12 @@ theorem noTriple (ρ : Fin 8 → M) (x y a b d : M)
   exact interiorEmpty ρ x hb
 
 theorem noSim (ρ : Fin 8 → M) (x y : M) :
-    ¬ sat (ext x (ext y ρ)) (Raw.sim interior) := by
+    ¬ sat (ext x (ext y ρ)) (LTF.Endpoint.Raw.sim interior) := by
   intro h
-  rw [Raw.sim,sat_ex] at h
+  rw [LTF.Endpoint.Raw.sim,sat_ex] at h
   obtain ⟨r,hr⟩ := h
   have read := ((sat_and ..).mp hr).2
-  rw [Raw.reads,sat_ex] at read
+  rw [LTF.Endpoint.Raw.reads,sat_ex] at read
   obtain ⟨d,hd⟩ := read
   obtain ⟨a,ha⟩ := (sat_ex ..).mp ((sat_and ..).mp hd).2
   obtain ⟨b,hb⟩ := (sat_ex ..).mp ha
@@ -92,7 +91,7 @@ theorem noSim (ρ : Fin 8 → M) (x y : M) :
   have t := doubleAt interior ρ x y r d a b
   exact noTriple ρ x y a b d (t 4 4 1 hb.1) (t 4 5 0 hb.2.1) (t 1 0 2 hb.2.2)
 
-theorem noInteriorPair : Proof [] (.neg (Raw.sim interior)) := by
+theorem noInteriorPair : Proof [] (.neg (LTF.Endpoint.Raw.sim interior)) := by
   apply completeOpen
   intro N o a σ
   rw [sat]
