@@ -57,7 +57,8 @@ theorem readColumn (r : Proof Γ (link t b)) (h : Proof Γ (column t a b.hi)) :
   have e := residueUnique k.fst.fst ((shiftLess r.fst).more p) k.fst.snd.snd
     ((raiseResidue r.snd.snd).more p)
   rw [productLift]
-  exact changeColumn k.snd e
+  exact changeColumn (t := t.lift) (a := a.lift) (u := var 0) (v := b.lo.lift)
+    (B := b.hi.lift) k.snd e
 
 theorem firstFromLow {u : Term n} (g : Proof Γ (ground t)) (r : Proof Γ (link t a))
     (c : Proof Γ (datum t.d t.M a.lo (num 1) u)) :

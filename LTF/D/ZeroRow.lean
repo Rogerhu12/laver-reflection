@@ -91,7 +91,8 @@ def zeroRowSentence : Form 0 :=
     (below (var 1) (identityAt (var 1) (var 0)))) : Form 2)
 
 theorem zeroRowProof : PA zeroRowSentence := by
-  apply closeProof (n := 2)
-  exact .intro (.intro (zeroRow ((Proof.here _ []).more _) (.here _ _)))
+  let f := valid (var 1 : Term 2) (var 0)
+  let b := Form.lt (num 1 : Term 2) (var 1)
+  exact closeProof (n := 2) (.intro (.intro (zeroRow ((Proof.here f []).more b) (.here b [f]))))
 
 end LTF.D.Internal.Step

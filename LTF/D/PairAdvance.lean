@@ -18,7 +18,8 @@ theorem advanceCells (f : Proof Γ (frame t a)) (r : Proof Γ (link t b))
   let q := cells t.lift.lift a.lift.lift one j
   apply Proof.exE (p := q) (Proof.here p (raiseCtx Γ))
   rw [productLift]
-  exact simultaneous (x := x.lift.lift) (u := j)
+  exact simultaneous (t := t.lift.lift) (a := a.lift.lift) (b := b.lift.lift)
+    (v := v.lift.lift) (x := x.lift.lift) (u := j)
     (.pair ((shiftFrame ((shiftFrame f).more p)).more q)
       (.pair ((shiftLink ((shiftLink r).more p)).more q)
         (.pair ((shiftCells ((shiftCells c).more p)).more q)
