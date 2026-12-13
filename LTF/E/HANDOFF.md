@@ -62,3 +62,7 @@ import and `lake env leanchecker --verbose LT LTF` (56 modules including
 all 38 in E). The additional test at `e258605` passed Lean via standard
 input with the three revisions above. The inspected dependencies are
 subsets of `propext`, `Classical.choice` and `Quot.sound`.
+Fresh kernel replay passed for the repository root `LTF` and for the
+joint test compiled as `Consumers.olean` with the same source. The latter
+imports the trial, the E reader and qualification proofs, the F schedule
+and the G graph and arena modules.
