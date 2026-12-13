@@ -83,7 +83,7 @@ private def localRelabel (h : p.bound ≤ z) (lo : i < z) (v0 : v < z) (i0 : i �
       have t := occursBelow h hj
       by_cases l : i = j
       · simp [replace,l]
-      · simp [replace,l,f,l.symm,t.ne])
+      · simp [replace,l,f,l.symm,(Nat.ne_of_lt t)])
     simp [realize,byName,e]
   have w : all i (imp (mem i v) (realize v (z+1) id p)) = all i (byName v z f i p i) := by
     have e := agreeAt p v (z+1) (vals := id) (dst := replace f i i) (by
@@ -91,29 +91,30 @@ private def localRelabel (h : p.bound ≤ z) (lo : i < z) (v0 : v < z) (i0 : i �
       have t := occursBelow h hj
       by_cases l : i = j
       · simp [replace,l]
-      · simp [replace,l,f,l.symm,t.ne])
+      · simp [replace,l,f,l.symm,(Nat.ne_of_lt t)])
     simp [byName,e]
   rw [u,w]
-  exact Seq.pair (renameOne Seq.top v0.ne i0.symm lo.ne a b (fun j e _ => by omega)).intro
-    (renameOne Seq.top i0.symm v0.ne lo.ne.symm b a (fun j e _ => by omega)).intro
+  exact Seq.pair (renameOne Seq.top (Nat.ne_of_lt v0) i0.symm (Nat.ne_of_lt lo) a b (fun j e _ => by omega)).intro
+    (renameOne Seq.top i0.symm (Nat.ne_of_lt v0) (Nat.ne_of_lt lo).symm b a (fun j e _ => by omega)).intro
 
-def restore (p : Formula) (h : p.bound ≤ z) (v0 : v < z) (u : unbound v p) :
+def restore {z : Nat} (p : Formula) (h : p.bound ≤ z) (v0 : v < z) (u : unbound v p) :
     Seq [] (iff (realize v z id p) (rel v p)) := by
-  induction p generalizing z with
+  cases p with
   | eq | mem => exact Relativize.same _
-  | neg p hp => exact Relativize.reverse (hp h v0 u)
-  | imp p q hp hq =>
+  | neg p => exact Relativize.reverse (restore p h v0 u)
+  | imp p q =>
     simp only [bound] at h
     simp only [unbound] at u
-    have a := hp (z := z) (by omega) v0 u.1
-    have b := hq (z := z) (by omega) v0 u.2
+    have a := restore (z := z) p (by omega) v0 u.1
+    have b := restore (z := z) q (by omega) v0 u.2
     exact Relativize.arrow a b.weak
-  | all i p hp =>
+  | all i p =>
     simp only [bound] at h
     simp only [unbound] at u
-    have b := hp (z := z+1) (by omega) (by omega) u.2
+    have b := restore (z := z+1) p (by omega) (by omega) u.2
     have a := localRelabel (p := p) (i := i) (by omega) (by omega) v0 u.1
     exact link a (Relativize.localTest b.weak (by simp [Fresh]))
+termination_by structural p
 
 theorem changedBound (d : p.bound ≤ y) (x : Nat) : (p.change x y).bound ≤ y+1 := by
   induction p with

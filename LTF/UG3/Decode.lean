@@ -154,11 +154,12 @@ private def allStep (i : Nat) (ih : Decode p) : Decode (all i p) := by
     exact link u (bodyStep ih (by omega) (by omega) vz d m x w)
 
 def decode (p : Formula) : Decode p := by
-  induction p with
+  cases p with
   | eq i j => exact eqStep i j
   | mem i j => exact memStep i j
-  | neg _ ih => exact negStep ih
-  | imp _ _ ih jh => exact impStep ih jh
-  | all i _ ih => exact allStep i ih
+  | neg p => exact negStep (decode p)
+  | imp p q => exact impStep (decode p) (decode q)
+  | all i p => exact allStep i (decode p)
+termination_by structural p
 
 end LTF.UG3.Arity

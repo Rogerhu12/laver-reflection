@@ -183,7 +183,7 @@ private def rows : Rule (assignments 3) (imp (typed 3 47) (pairs 47 7 63)) := by
     have i := a.spec.weak.weak.mp w.second.first
     exact Seq.witness 37 (Seq.witness 49 (Seq.pair w.first (Seq.pair i w.second.second)))
   have k : Seq Γ (ex 37 (ex 38 (cell 34 7 63))) := Alpha.convert d (by decide)
-  exact (Seq.gen 34 k.intro (fresh (by decide))).intro.intro.intro.proof
+  exact (Seq.gen 34 k.intro (fresh (by decide))).intro.intro.proof
 
 private def relationsBound : Rule (assignments 3) (imp (sized 7 63 64) (relations 3)) := by
   let Γ := [typed 3 47,sized 7 63 64,assignments 3]

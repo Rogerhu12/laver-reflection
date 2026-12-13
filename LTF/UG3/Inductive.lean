@@ -1,4 +1,4 @@
-import LTF.UG3.Inward
+import LTF.UG3.EdgeTest
 import LTF.C.Induction
 
 /-! Guard the successor step by the actual natural numbers. For

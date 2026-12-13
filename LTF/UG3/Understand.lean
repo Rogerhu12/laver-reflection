@@ -30,8 +30,8 @@ private def incoming (hs : Valid s) (hk : 80 ≤ k) (hc : 80 ≤ c) (hv : v < 10
   have h : 57 ≠ c := by omega
   have m : Seq (ranging v r s k c::Γ) (all 57 (test v r s k c 57)) := Seq.top
   have z : Seq (all t (test v r s k c t)::Γ) (all t (test v r s k c t)) := Seq.top
-  exact Seq.pair (renameTest m hv hr a b d f g h st.ne.symm kt.ne.symm ct.ne.symm).intro
-    (renameTest z hv hr b a d.symm st.ne.symm kt.ne.symm ct.ne.symm f g h).intro
+  exact Seq.pair (renameTest m hv hr a b d f g h (Nat.ne_of_lt st).symm (Nat.ne_of_lt kt).symm (Nat.ne_of_lt ct).symm).intro
+    (renameTest z hv hr b a d.symm (Nat.ne_of_lt st).symm (Nat.ne_of_lt kt).symm (Nat.ne_of_lt ct).symm f g h).intro
 
 def universal (move : Changes v) (hv : v < 10) (hr : r < 10)
     (hs : Valid s) (hk : 80 ≤ k) (hc : 80 ≤ c)
@@ -49,12 +49,12 @@ def universal (move : Changes v) (hv : v < 10) (hr : r < 10)
   have b : y ≠ v := by omega
   have d : y ≠ r := by omega
   have e : t ≠ v := by omega
-  have f1 : (mem y v).occurs t = false := by simp [occurs,yt.ne.symm,e]
+  have f1 : (mem y v).occurs t = false := by simp [occurs,(Nat.ne_of_lt yt).symm,e]
   have f3 : (switched v k s t).occurs y = false := by
-    simp [switched,conj,occurs,mapFree h yt.ne b,offFree h ky.ne.symm sy.ne.symm yt.ne]
-  have f4 := queryFree j d cy.ne.symm yt.ne
+    simp [switched,conj,occurs,mapFree h (Nat.ne_of_lt yt) b,offFree h (Nat.ne_of_lt ky).symm (Nat.ne_of_lt sy).symm (Nat.ne_of_lt yt)]
+  have f4 := queryFree j d (Nat.ne_of_lt cy).symm (Nat.ne_of_lt yt)
   have f2 : l.occurs y = false := by simp [l,test,occurs,f3,f4]
-  have f5 : u.occurs t = false := by simp [u,occurs,f0,yt.ne.symm,e]
+  have f5 : u.occurs t = false := by simp [u,occurs,f0,(Nat.ne_of_lt yt).symm,e]
   have x : Seq Δ l := Seq.top.weak
   have z : Seq Ω u := Seq.top.weak
   have forward : Seq Δ p := by

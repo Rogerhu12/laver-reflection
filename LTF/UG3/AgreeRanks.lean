@@ -46,26 +46,30 @@ private def layerEntry : Rule rankData (imp (mem 61 27)
     exact Seq.witness 62 (Seq.pair p.second (((Seq.mp.liftTree find).mp h.weak).mp p))
   exact v.intro.intro.proof
 
-private def higher := (rankData.change 27 106).change D 107
+private def higher := ((conj OpenB.low OpenB.domainStage).change 1 106).change 3 107
+private def targetData : Rule (valid 108 106) higher := by
+  let p := valid 108 106
+  let src := conj (OpenB.read (B.EmbeddingFormula.limit (106 : Fin 120)))
+    (OpenB.read (B.EmbeddingFormula.rankStage (106 : Fin 120) 107))
+  have h : Seq [p] p := Seq.top
+  have k : Seq [p] src := Seq.pair h.second.first h.second.second.first
+  exact ((Seq.mp.liftTree (Alpha.sound 80 src higher (by decide +kernel))).mp k).intro.proof
+
 private def ranks := (readyRank.change 27 106).change D 107
 private def entry := conj ranks (query H 70 76)
 
 private def existsEntry : Rule (valid 108 106) (imp (mem 70 106)
     (ex 76 (conj (Narrow.rank 70 76) (ex H entry)))) := by
   let p := valid 108 106
-  let src := conj (OpenB.read (B.EmbeddingFormula.limit (106 : Fin 120)))
-    (OpenB.read (B.EmbeddingFormula.rankStage (106 : Fin 120) 107))
-  have h : Seq [p] p := Seq.top
-  have k : Seq [p] src := Seq.pair h.second.first h.second.second.first
-  have y := (Seq.mp.liftTree (Alpha.sound 96 src higher (by decide))).mp k
+  have y : Seq [p] higher := ⟨targetData⟩
   have s := Tree.generalize 27 (.generalize D (.generalize 61 layerEntry))
   have t : Seq [p] (imp higher (imp (mem 70 106)
       (ex 62 (conj (Narrow.rank 70 62) (ex H (conj ranks (query H 70 62))))))) :=
-    (((Seq.mp.liftTree s).inst 106 (by decide)).inst 107 (by decide)).inst 70 (by decide)
+    (((Seq.mp.liftTree s).inst 106 (by decide +kernel)).inst 107 (by decide +kernel)).inst 70 (by decide +kernel)
   let a := ex 62 (conj (Narrow.rank 70 62) (ex H (conj ranks (query H 70 62))))
   let b := ex 76 (conj (Narrow.rank 70 76) (ex H entry))
   have d : Seq [mem 70 106,p] a := (t.mp y).weak.mp Seq.top
-  exact ((Seq.mp.liftTree (Alpha.sound 2 a b (by decide))).mp d).intro.intro.proof
+  exact ((Seq.mp.liftTree (Alpha.sound 2 a b (by decide +kernel))).mp d).intro.intro.proof
 
 private def upper : Rule ranks (imp (conj (mem 70 106) (query H 70 76))
     (imp (Endpoint.trans 107) (imp (conj (mem 70 107) (mem 73 107))

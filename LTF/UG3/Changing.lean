@@ -100,7 +100,7 @@ def update {t : Nat} (a : Changes v) (hv : v < 10) (hs : Valid s) (hk : 80 ≤ k
   · simp [branch,conj,allowed,mapPermits t v t 57 f,
       offPermits k s t t 57 f,queryHigh t k y t 57 (by decide)]
   · simp [branch,conj,change,mapSub t v t 57 h,offSub k s t t 57 h,
-      queryChange t k y t 57 l,substAt,ts.ne,tk.ne,ty.ne,g]
+      queryChange t k y t 57 l,substAt,(Nat.ne_of_lt ts),(Nat.ne_of_lt tk),(Nat.ne_of_lt ty),g]
 
 def nameValue (a : Changes v) (hv : v < 10) (hk : 80 ≤ k) (kt : k < y)
     (yt : y < t) (u : Seq Γ (mem k 6)) (m : Seq Γ (maps t 6 v)) :
@@ -116,6 +116,6 @@ def nameValue (a : Changes v) (hv : v < 10) (hk : 80 ≤ k) (kt : k < y)
   apply changeExists ((d.mp u).mp m)
   · simp [conj,occurs,ey,ev,queryFree (by decide : 20 ≤ 56) et ek ey]
   · simp [conj,allowed,queryHigh t k y y 56 (by decide)]
-  · simp [conj,change,queryChange t k y y 56 l,substAt,kt.ne,yt.ne.symm,g]
+  · simp [conj,change,queryChange t k y y 56 l,substAt,(Nat.ne_of_lt kt),(Nat.ne_of_lt yt).symm,g]
 
 end LTF.UG3.Arity

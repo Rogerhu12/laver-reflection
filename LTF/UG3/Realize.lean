@@ -101,12 +101,12 @@ def back (d : Seq Γ (iff q (all y (byName v z vals i p y))))
     (v0 : v < z) (ys : z + depth p < y)
     (a : ∀ j, vals j ≠ z) (b : ∀ j, vals j < y) :
     Seq Γ (iff q (realize v z vals (all i p))) := by
-  have m : ∀ j, vals j ≠ y := fun j => (b j).ne
+  have m : ∀ j, vals j ≠ y := fun j => (Nat.ne_of_lt (b j))
   have h : Seq (q::Γ) (all z (byName v z vals i p z)) :=
-    renameOne (d.first.weak.mp Seq.top) (by omega) v0.ne (by omega)
+    renameOne (d.first.weak.mp Seq.top) (by omega) (Nat.ne_of_lt v0) (by omega)
       m a (fun j e f => by omega)
   have u : Seq (realize v z vals (all i p)::Γ) (all y (byName v z vals i p y)) :=
-    renameOne (x := z) Seq.top v0.ne (by omega) (by omega)
+    renameOne (x := z) Seq.top (Nat.ne_of_lt v0) (by omega) (by omega)
       a m (fun j e f => by omega)
   exact Seq.pair h.intro (d.second.weak.mp u).intro
 

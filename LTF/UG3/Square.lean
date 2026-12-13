@@ -67,16 +67,19 @@ private def pairs : Rule RankCover.input (all 32 (all 33
   have w := c.first.mp (t.spec.spec.mp Seq.top)
   exact (Seq.gen 32 (Seq.gen 33 w.intro (fresh (by decide))) (fresh (by decide))).intro.proof
 
-def queryPair : Rule layered (tests D (Height.cell D)) := by
-  have u : Seq [layered] (ex RankRule.H readyRank) :=
-    (Seq.mp.liftTree ranksAt).mp Seq.top
-  have r : Seq [readyRank,layered] (imp readyRank
+def queries : Rule rankData (tests D (Height.cell D)) := by
+  have u : Seq [rankData] (ex RankRule.H readyRank) :=
+    (Seq.mp.liftTree rankWitness).mp Seq.top
+  have r : Seq [readyRank,rankData] (imp readyRank
       (all 32 (all 33 (imp (conj (mem 32 D) (mem 33 D)) (edge D 32 33))))) :=
     ((Seq.mp.liftTree (.generalize 30 (.generalize 31 pairs))).inst 27
       (by decide)).inst D (by decide)
-  have v : Seq [readyRank,layered] (tests D (Height.cell D)) :=
+  have v : Seq [readyRank,rankData] (tests D (Height.cell D)) :=
     Alpha.convert (r.mp Seq.top) (by decide)
   exact (Seq.obtainEx u v (fresh (by decide)) (by decide)).intro.proof
+
+def queryPair : Rule layered (tests D (Height.cell D)) :=
+  LTF.U1.cut fromLayered queries
 
 def orderedSome : Rule layered
     (tests D (ex 123 (conj (mem 123 D) (Lift.ordered 123 15 16)))) := by
@@ -96,8 +99,12 @@ private def located : Rule (Height.cell D) (all 123 (imp (pairAt 123) (mem 123 D
     exact eqMove ((k.weak.mp g.second).mp Seq.top.weak) g.first rfl
   exact (Seq.gen 123 a.intro (fresh (by decide))).intro.proof
 
+def orderedAt : Rule rankData
+    (tests D (all 123 (imp (Lift.ordered 123 15 16) (mem 123 D)))) :=
+  LTF.U1.cut queries (underAll 15 (underAll 16 (underImp (inSquare D) located)))
+
 def orderedMem : Rule layered
     (tests D (all 123 (imp (Lift.ordered 123 15 16) (mem 123 D)))) :=
-  LTF.U1.cut queryPair (underAll 15 (underAll 16 (underImp (inSquare D) located)))
+  LTF.U1.cut fromLayered orderedAt
 
 end LTF.UG3.Square
