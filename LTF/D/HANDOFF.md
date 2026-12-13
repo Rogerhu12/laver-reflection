@@ -1,21 +1,22 @@
-# D2 · Internal actions, edges and iteration
+# D2 · Arithmetic construction of the target columns
 
-Baseline 5ef4d3f passed integration. New declarations are pending
-Lean verification. Check with `lake build LTF.D.Check` and
-`lake env lean LTF/D/Check.lean`, including the axiom reports.
+At 495117c, Actions 49142671337 passed the branch build on Lean
+4.34.1 (599 Lake jobs, including LTF.D.Check). The new PA results
+below through the first jump reported only propext and Quot.sound.
+The workflow does not separately run lake env lean LTF/D/Check.lean.
 
-* `Step.leastPeriodProof` and `Step.compositionProof` treat active
-  rows and composition in PA.
-* `Exact.actSpec`, `actionStrict` and `realizedBelow` track the
-  domain of the unsaturated partial action.
-* `Exact.mapProof`, `transProof`, `imageProof` and `powerProof`
-  target closed PA implications from LT. The auxiliary levels
-  come from `Exact.levelsProof`. The column uses the full radix
-  s. The power construction quantifies the exponent inside PA.
-  `Exact.poweredBaseProof` keeps the actual orbit, final gap and
-  the internally quantified powers of row one in the same table.
+* Internal.Step.leastPeriodProof and compositionProof handle active
+  rows and composition. Internal.Exact.mapProof, transProof,
+  imageProof and powerProof derive the corresponding PA implications
+  under LT. The table levels are derived by levelsProof.
+* Internal.Exact.suffixProof : PA suffixSentence translates the
+  orbit from an arbitrary cut, fixing all smaller digits.
+  Internal.Exact.jumpProof : PA jumpSentence builds the separated
+  first column on any sufficiently long internal orbit.
+* This increment adds adjacency induction and collection of the
+  target columns at radix s^(H+1). Rung j represents column j+1.
+  The index 8+4i therefore selects column 9+4i.
 
-The external ladder is separate. Remaining work includes the
-initial jump, the synchronized chain and its encoding into
-`Coordinates.blocks`. The target `PA Supply.dataSentence` via
-`Coordinates.blockData` is open.
+The external LT_trial is independent. The remaining PA goal is
+Supply.dataSentence via Coordinates.blockData. The collected targets,
+the fixed row and the two bands still need to be assembled.

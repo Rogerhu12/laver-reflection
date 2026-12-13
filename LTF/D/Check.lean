@@ -19,6 +19,7 @@ import LTF.D.ImageColumn
 import LTF.D.RunPower
 import LTF.D.OrbitPowers
 import LTF.D.LadderPair
+import LTF.D.TargetDigits
 
 open LTF.D
 
@@ -368,3 +369,12 @@ open LTF.D
 #print axioms Internal.Exact.sumTransport
 #check Internal.Exact.LadderData.liftPair
 #print axioms Internal.Exact.LadderData.liftPair
+
+#check Internal.Exact.LadderData.adjacent
+#print axioms Internal.Exact.LadderData.adjacent
+#check Internal.Exact.LadderData.span
+#print axioms Internal.Exact.LadderData.span
+#check Internal.Exact.LadderData.moveTarget
+#print axioms Internal.Exact.LadderData.moveTarget
+#check Internal.Exact.collectTargets
+#print axioms Internal.Exact.collectTargets
