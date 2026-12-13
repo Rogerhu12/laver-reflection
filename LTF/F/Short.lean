@@ -173,7 +173,7 @@ theorem total (T : Tests C J)
     refine ⟨u, D.force s g h ?_⟩
     intro r a b c
     simp only [Op.run] at b ⊢
-    rw [a, c, b, Nat.add_succ]
+    rw [a, c, b] <;> omega
   have mul (x y : N) : ∃ w, D.G .mul x y w := by
     refine aux .mul x ?_ y
     intro i j w s g

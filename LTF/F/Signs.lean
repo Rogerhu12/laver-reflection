@@ -16,7 +16,7 @@ def push (x : V) (ρ : Fin n → V) : Fin (n+1) → V := Fin.cases x ρ
 def under (σ : Fin n → Fin m) : Fin (n+1) → Fin (m+1) :=
   Fin.cases 0 (fun i => (σ i).succ)
 
-def sub (σ : Fin n → Fin m) : Raw n → Raw m
+def sub {n m : Nat} (σ : Fin n → Fin m) : Raw n → Raw m
   | .atom r xs => .atom r (xs.map σ)
   | .neg p => .neg (sub σ p)
   | .both p q => .both (sub σ p) (sub σ q)
