@@ -91,6 +91,8 @@ example (choose : Proof R (hide 8 6 P)) (f : Earlier (P :: Top.raised R 6))
 #print axioms noMove
 #print axioms rejectRun
 #print axioms rejectBody
+#print axioms readTrace
+#print axioms zeroLength
 #print axioms t20
 #print axioms t21
 #print axioms t22

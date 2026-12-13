@@ -52,6 +52,49 @@ theorem t20 (history : Proof Δ (Top.name a)) : Proof Δ (hide 14 4 trace) := by
   simp only [hide,sat_ex]
   exact ⟨pair (num 0) (S (ρ 6)),ρ 0,z,bottom,hz⟩
 
+/-- Read both endpoints and all consecutive PA digits, with one
+code throughout and no default value at a missing position. -/
+def actualDigits : Form 18 :=
+  .ex (.and (I.Trial.read (.var 0) (.num 0) (.var 2))
+    (.and (I.Trial.read (.var 0) (.var 11) (.var 10))
+      (.all (.imp (.lt (.var 0) (.var 12)) (.ex (.ex
+        (.and (I.Trial.read (.var 3) (.var 2) (.var 1))
+          (I.Trial.read (.var 3) (Laver.Arith.next (.var 2)) (.var 0)))))))))
+
+theorem readTrace : Proof [trace] actualDigits := by
+  apply I.consequence
+  intro M _ _ σ ctx
+  have h : sat σ trace := ctx _ (.head _)
+  rw [trace,sat_ex] at h
+  obtain ⟨u,hu⟩ := h
+  rw [sat_and,skip,sat_sub,skip,sat_sub,skip,sat_sub,skip,sat_sub] at hu
+  obtain ⟨ds,z⟩ := hu
+  rw [digits,sat_and,sat_read,sat_and,Top.chain,sat] at ds
+  rw [actualDigits,sat_ex]
+  refine ⟨u,?_⟩
+  rw [sat_and,sat_and,sat_read,sat_read]
+  rw [sat_read] at z
+  refine ⟨z,ds.1,?_⟩
+  intro i lt
+  obtain ⟨x,hx⟩ := (sat_ex ..).mp (ds.2.2 i lt)
+  obtain ⟨y,hy⟩ := (sat_ex ..).mp hx
+  rw [sat_and,sat_read,sat_and,sat_read] at hy
+  simp only [sat_ex,sat_and,sat_read]
+  exact ⟨x,y,hy.1,hy.2.1⟩
+
+theorem zeroLength : Proof [trace] (.imp (.eq (.var 10) (.num 0)) (.eq (.var 1) (.var 9))) := by
+  apply I.consequence
+  intro M _ _ σ ctx hz
+  have h := soundCtx readTrace σ ctx
+  rw [actualDigits,sat_ex] at h
+  obtain ⟨u,hu⟩ := h
+  rw [sat_and,sat_read,sat_and,sat_read] at hu
+  have first : Gets u (num 0) (σ 1) := hu.1
+  have last : Gets u (σ 10) (σ 9) := hu.2.1
+  change σ 10 = num 0 at hz
+  rw [hz] at last
+  exact gets_unique first last
+
 /-- The two positive projections below have no joint model, even
 separately. The T10 input allowed by the blueprint already entails
 a graph entry in the same empty membership relation. -/
