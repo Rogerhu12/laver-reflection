@@ -1,3 +1,4 @@
+import LTF.C.HeightFibres
 import LTF.U1.Boundary
 import LTF.U1.Guard
 
@@ -90,7 +91,6 @@ structure Inputs where
   chooseG : Rule ready (ex R (ex segments selected))
   record : Rule ticket Height.record
   cleanStep : Rule ticket Guard.guarded
-  dirtyStep : Rule ticket Guard.dirty
   interpolate : Rule ticket request
   fill : Rule interpolationBody Height.filled
   agree : Rule interpolationBody Height.compatible
@@ -122,15 +122,18 @@ def interpolate (a : Inputs) : Rule ticket Height.interpolation := by
   have k := m.second.second.first
   have l := (Seq.mp.liftTree a.fill).mp h
   have u := (Seq.mp.liftTree a.agree).mp h
+  -- These fibres and the edge in Height.source belong to the same ticket.
+  have f : Seq [interpolationBody] fibres := h.first.first.first.first.second.second.first
+  have g := ((Seq.mp.liftTree HeightFibres.sourceClean).mp f).mp h.second.first
   have t : Seq [interpolationBody] Height.traceData :=
-    Seq.pair m.first (Seq.pair k.first
+    Seq.pair (Seq.pair g m.first) (Seq.pair k.first
       (Seq.pair k.second.first (Seq.pair k.second.second (Seq.pair l u))))
   have d : Rule interpolationBody Height.data := (Seq.pair m.second.first t).intro.proof
   exact cut a.interpolate (underAll 1 (underAll 3
     (underImp Height.source (liftBlock d Height.names))))
 
 def localStep (a : Inputs) : Rule ticket Stage.localData :=
-  both (both a.record (Guard.combine a.cleanStep a.dirtyStep)) (interpolate a)
+  both (both a.record a.cleanStep) (interpolate a)
 
 def familyStep (a : Inputs) : Rule ready (Stage.allColumns Stage.localData) :=
   cut a.family (underAll 41 (underImp (elt 41) (Stage.liftEx R (Stage.liftEx segments

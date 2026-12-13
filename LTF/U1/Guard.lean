@@ -1,7 +1,7 @@
 import LTF.U1.Rules
 
-/-! Separate the two cases of the actual antecedent. Neither the
-counterexample nor the guarded regression changes Height.recognize. -/
+/-! Keep the original unguarded test for the obstruction. The actual
+height step uses only the clean branch, supplied from the source fibre. -/
 namespace LTF.U1.Guard
 open LTF.C LTF.C.Hilbert
 open LTF.C.Hilbert.Formula
@@ -15,12 +15,17 @@ def accept (p : Formula) :=
 def guarded := accept (clean 3)
 def dirty := accept (neg (clean 3))
 
+/-- Historical G23, only for the counterexample and case split. -/
+def unguarded := all 3 (all F (all T (imp (old 3) (imp result (edge R 3 T)))))
+
+example : guarded = Height.recognize := rfl
+
 private theorem fresh {n : Nat} {Γ : List Formula}
     (h : Γ.all (fun r => !r.occurs n) = true) : Fresh n Γ := by
   intro a ha
   simpa using List.all_eq_true.mp h a ha
 
-private def rejoin : Rule (conj guarded dirty) Height.recognize := by
+private def rejoin : Rule (conj guarded dirty) unguarded := by
   let Γ := [result, old 3, conj guarded dirty]
   have d : Seq Γ (conj guarded dirty) := Seq.top.weak.weak
   have x : Seq Γ (old 3) := Seq.top.weak
@@ -37,14 +42,14 @@ private def rejoin : Rule (conj guarded dirty) Height.recognize := by
   exact (Seq.gen 3 b (fresh (by decide))).intro.proof
 
 def combine {p : Formula} (a : Rule p guarded) (b : Rule p dirty) :
-    Rule p Height.recognize := cut (both a b) rejoin
+    Rule p unguarded := cut (both a b) rejoin
 
 /-- The two conditions are individually necessary even with no
 hypothesis about how R or the pool was constructed. -/
 def necessary (p : Formula) :
-    Rule Height.recognize (accept p) := by
-  let Γ := [result,conj p (old 3),Height.recognize]
-  have h : Seq Γ Height.recognize := Seq.top.weak.weak
+    Rule unguarded (accept p) := by
+  let Γ := [result,conj p (old 3),unguarded]
+  have h : Seq Γ unguarded := Seq.top.weak.weak
   have t : Seq Γ (conj p (old 3)) := Seq.top.weak
   have u := (h.spec.spec.spec.mp t.second).mp (Seq.top : Seq Γ result)
   have v := Seq.gen T u.intro.intro (fresh (by decide))
@@ -58,7 +63,7 @@ def useGuard : Rule (conj guarded (conj (clean 3) (conj Height.traceData result)
   let p := conj guarded (conj (clean 3) (conj Height.traceData result))
   have h : Seq [p] p := Seq.top
   have k := h.second.second
-  exact ((h.first.spec.spec.spec.mp (Seq.pair h.second.first k.first.first)).mp k.second).intro.proof
+  exact ((h.first.spec.spec.spec.mp (Seq.pair h.second.first k.first.first.second)).mp k.second).intro.proof
 
 /-- Clean representatives of the same F cannot differ by extra members. -/
 def unique : Rule (conj (clean 47) (old 47)) (imp (conj (clean 48) (old 48)) (eq 47 48)) := by

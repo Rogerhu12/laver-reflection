@@ -81,12 +81,12 @@ def excluded : Rule witness (neg (edge R 74 T)) := by
   exact (Seq.deny d (Seq.mp.liftTree CriticalMove.noSelf)).intro.proof
 
 def realized := conj (Guard.old 3) Guard.result
-def failure := imp Height.recognize (neg realized)
+def failure := imp Guard.unguarded (neg realized)
 
 private def clash : Rule witness failure := by
-  let Γ := [realized,Height.recognize,witness]
+  let Γ := [realized,Guard.unguarded,witness]
   have h : Seq Γ realized := Seq.top
-  have u : Seq Γ Height.recognize := Seq.top.weak
+  have u : Seq Γ Guard.unguarded := Seq.top.weak
   have w : Seq Γ witness := Seq.top.weak.weak
   have t := ((Seq.mp.liftTree unchanged).mp w.second.second).mp h.first
   have r : Seq Γ (all F (all T (imp (Guard.old 74)

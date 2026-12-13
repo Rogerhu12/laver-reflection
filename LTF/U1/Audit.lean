@@ -1,3 +1,4 @@
+import LTF.C.GuardedGeometry
 import LTF.U1.Assembly
 import LTF.U1.Obstruction
 import LTF.I.Assembly
@@ -28,8 +29,13 @@ theorem consume (g : Geometry.Inputs) (p : Arithmetic.OrbitInputs)
     (d : Arithmetic.CodeInputs) : PA (.imp I.reflection ltSentence) :=
   I.upperFromZF (show I.FixedProof from ⟨upper g p d⟩)
 
-example : Checked (Formula.closed (Formula.imp Height.recognize
+example : Checked (Formula.closed (Formula.imp Guard.unguarded
     (Formula.neg (Formula.conj (Guard.old 3) Guard.result)))) := Junk.regression
+
+/-- G23 is now supplied for precisely the ticket used by interpolation. -/
+def recognition : Rule Geometry.ticket Guard.guarded := C2.Geometry.recognize
+example : Rule Geometry.ticket Height.recognize := recognition
+#print axioms recognition
 
 #check Junk.contradictionTree
 #print axioms Junk.regression

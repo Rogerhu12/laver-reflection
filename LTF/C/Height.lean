@@ -58,9 +58,11 @@ the pool at its value on gamma, provided the trace is exact. -/
 def record := all K (all 2 (all T (imp (conj (mem K pool) (edge K gamma 2))
   (imp (conj (clean T) (describes D T K)) (edge H T 2)))))
 
-/-- The right-step graph recognizes a clean relation computing the product
-by the indicated representative and the common segment queries. -/
-def recognize := all 3 (all F (all T (imp (conj (mem F pool) (describes D 3 F))
+/-- Reading a graph on D × D cannot detect non-pairs or entries outside
+the square. Both sides of a right-step edge must be actual traces. -/
+def oldTrace := conj (clean 3) (conj (mem F pool) (describes D 3 F))
+
+def recognize := all 3 (all F (all T (imp oldTrace
   (imp (conj (clean T) (tests D (iff (cell T) lookup))) (edge R 3 T)))))
 
 def presentations := conj record recognize
@@ -73,7 +75,7 @@ def ordinalData := conj (all j (imp (mem j 1) (all 2 (imp (mem 2 j) (mem 2 1))))
   (conj (mem gamma i)
     (all gamma (imp (mem gamma i) (ex 2 (conj (edge K gamma 2) (mem 2 j))))))))
 
-def traceData := conj (conj (mem F pool) (describes D 3 F))
+def traceData := conj oldTrace
   (conj (mem K pool)
   (conj (all 15 (imp (mem 15 D) (mem 15 V)))
   (conj (describes V B K) (conj filled compatible))))
@@ -182,7 +184,7 @@ private def transport (other : Seq [traceData] (tests D (iff (cell B) p)))
   exact chain (vis.spec.spec.mp Seq.top)
     (other.weak.weak.spec.spec.mp Seq.top)
 
-private def traceFacts : Seq [cut.defining,traceData]
+def traceFacts : Seq [cut.defining,traceData]
     (conj (clean T) (conj (describes D T K) (tests D (iff (cell T) lookup)))) := by
   have c : Seq [cut.defining,traceData] (clean T) :=
     (Seq.mp.liftTree proper.intro.proof).mp Seq.top
@@ -217,7 +219,8 @@ private def simultaneous : Seq [cut.defining, data, presentations] target := by
   have s : Seq Δ presentations := Seq.top.weak.weak
   have both := ((Seq.mp.liftTree traceFacts.intro.intro.proof).mp d.second).mp
     (Seq.top : Seq Δ cut.defining)
-  have turn := (s.second.spec.spec.spec.mp d.second.first).mp
+  have old : Seq Δ oldTrace := d.second.first
+  have turn := (s.second.spec.spec.spec.mp old).mp
     (Seq.pair both.first both.second.second)
   have out := (Seq.mp.liftTree lower.intro.proof).mp d.first
   apply Seq.obtainEx out _ (fresh (by decide)) (by decide)
