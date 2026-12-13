@@ -101,7 +101,7 @@ private theorem returns (p : Formula) (i z : Nat) (h : p.bound ≤ z) :
     by_cases g : j = i
     · obtain ⟨u,_,v,w⟩ := vacant p i z h.2
       simp [change,occurs,allowed,g,e,u,v,w,Formula.bound] <;> omega
-    simp [change,occurs,allowed,g,f,a,b,c,d,Formula.bound] <;> omega
+    simp [change,occurs,allowed,g,f,a,b,c,Formula.bound] <;> omega
 
 structure Both (p q : Formula) where
   forward : Rule p q

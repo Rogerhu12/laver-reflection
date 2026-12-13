@@ -62,8 +62,8 @@ private def copyProduct {Γ : List Formula} {x y v : Index} (d : Seq Γ (leftDat
   · have a : x.val ≠ 142 := below x (by decide)
     have b : y.val ≠ 142 := below y (by decide)
     have c : v.val ≠ 142 := below v (by decide)
-    simp [leftData,obs0,obs1,obs2,obs3,obs4,conj,change,a,b,c,changeProduct]
-  · simp [obs0,obs1,obs2,obs3,obs4,conj,allowed,
+    simp [leftData,obs0,obs1,conj,change,a,b,c,changeProduct]
+  · simp [obs1,conj,allowed,
       show (payload 145 139 151 142).allowed 142 143 = true by decide]
 
 private theorem changeSum : (payload 145 139 152 142).change 152 151 =
@@ -75,8 +75,8 @@ private def copySum {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 142 (obs
   · have a : x.val ≠ 152 := below x (by decide)
     have b : y.val ≠ 152 := below y (by decide)
     have c : v.val ≠ 152 := below v (by decide)
-    simp [obs0,obs1,obs2,obs3,obs4,ex,conj,change,a,b,c,changeSum]
-  · simp [obs0,obs1,obs2,obs3,obs4,ex,conj,allowed,
+    simp [obs1,obs2,ex,conj,change,a,b,c,changeSum]
+  · simp [obs2,ex,conj,allowed,
       show (payload 145 139 152 142).allowed 152 151 = true by decide]
 
 private theorem changeRemainder : (payload 145 138 152 142).change 138 139 =
@@ -88,8 +88,8 @@ private def copyRemainder {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 15
   · have a : x.val ≠ 138 := below x (by decide)
     have b : y.val ≠ 138 := below y (by decide)
     have c : v.val ≠ 138 := below v (by decide)
-    simp [obs0,obs1,obs2,obs3,obs4,ex,conj,change,a,b,c,changeRemainder]
-  · simp [obs0,obs1,obs2,obs3,obs4,ex,conj,allowed,
+    simp [obs2,obs3,ex,conj,change,a,b,c,changeRemainder]
+  · simp [obs3,ex,conj,allowed,
       show (payload 145 138 152 142).allowed 138 139 = true by decide]
 
 private theorem changeQuotient : (payload 141 138 152 142).change 141 145 =
@@ -101,8 +101,8 @@ private def copyQuotient {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 138
   · have a : x.val ≠ 141 := below x (by decide)
     have b : y.val ≠ 141 := below y (by decide)
     have c : v.val ≠ 141 := below v (by decide)
-    simp [obs0,obs1,obs2,obs3,obs4,ex,conj,change,a,b,c,changeQuotient]
-  · simp [obs0,obs1,obs2,obs3,obs4,ex,conj,allowed,
+    simp [obs3,obs4,ex,conj,change,a,b,c,changeQuotient]
+  · simp [obs4,ex,conj,allowed,
       show (payload 141 138 152 142).allowed 141 145 = true by decide]
 
 private def turn {x y v : Index} : Rule (leftData x y v) (second x y v) := by
@@ -113,7 +113,7 @@ theorem hidden (x y v : Index) {i : Nat} (hi : 136 ≤ i)
     (a : i ≠ 141) (b : i ≠ 138) (c : i ≠ 152)
     (p : (payload 141 138 152 142).occurs i = false) :
     (second x y v).occurs i = false := by
-  simp [second,ex,rightData,obs0,obs1,obs2,obs3,obs4,conj,occurs,a,b,c,p,
+  simp [second,ex,rightData,obs4,conj,occurs,a,b,c,p,
     Ne.symm (below x hi),Ne.symm (below y hi),Ne.symm (below v hi)]
 
 def mirror (x y v : Index) : Rule (first x y v) (second x y v) :=

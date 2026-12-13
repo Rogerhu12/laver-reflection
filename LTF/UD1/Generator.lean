@@ -51,9 +51,18 @@ def translated : Rule packed (universal 120 branches) := by
   exact withData u (strengthen sizeFacts
     (underUniversal 120 (by decide +kernel) read120 (same branches)))
 
+private theorem leftHeight : Canonical.height (universal 120 branches) ≤ 300 := by decide +kernel
+
+private theorem rightHeight : Canonical.height Witness.generator ≤ 300 := by decide +kernel
+
+private theorem leftBound : (universal 120 branches).bound ≤ 300 := by decide +kernel
+
+private theorem rightBound : Witness.generator.bound ≤ 300 := by decide +kernel
+
+private theorem sameNames : Canonical.norm id 300 (universal 120 branches) = Canonical.norm id 300 Witness.generator := by decide +kernel
+
 def generator : Rule packed Witness.generator :=
-  cut translated (Canonical.convert _ _ (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel))
+  cut translated (Canonical.convert _ _ leftHeight rightHeight leftBound rightBound sameNames)
 
 #print axioms choose
 #print axioms generator

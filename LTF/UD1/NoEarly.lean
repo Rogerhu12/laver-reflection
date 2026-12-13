@@ -61,9 +61,18 @@ def translated : Rule exactCode test := by
     s.second.second.first
   exact (((Seq.mp.liftTree changeGuards).mp u).mp ((Seq.mp.liftTree exclude).mp h)).intro.proof
 
+private theorem leftHeight : Canonical.height test ≤ 300 := by decide +kernel
+
+private theorem rightHeight : Canonical.height Witness.noEarly ≤ 300 := by decide +kernel
+
+private theorem leftBound : test.bound ≤ 300 := by decide +kernel
+
+private theorem rightBound : Witness.noEarly.bound ≤ 300 := by decide +kernel
+
+private theorem sameNames : Canonical.norm id 300 test = Canonical.norm id 300 Witness.noEarly := by decide +kernel
+
 def noEarly : Rule exactCode Witness.noEarly :=
-  cut translated (Canonical.convert _ _ (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel))
+  cut translated (Canonical.convert _ _ leftHeight rightHeight leftBound rightBound sameNames)
 
 #print axioms noEarly
 end LTF.UD1.Exclusion

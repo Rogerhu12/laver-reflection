@@ -130,7 +130,7 @@ private def compareAt {p q : Formula} (sp : Slots p) (sq : Slots q) :
     have h : Seq (item::Γ) item := Seq.top
     have i := (d.first.spec.spec.spec.weak.mp (Seq.pair r.weak h.first)).mp h.second.first
     apply Seq.gen 123 _ (by
-      simp [Fresh,Γ,H,item,single,common,onTable,inside,conj,ex,rowCol,occurs,sp.free,sq.free])
+      simp [Fresh,Γ,H,single,common,onTable,inside,conj,ex,rowCol,occurs,sp.free,sq.free])
     apply Seq.intro
     apply Seq.intro
     exact eqMove ((i.spec.weak.weak.mp Seq.top.weak).mp Seq.top) h.second.second.weak.weak sq.safe

@@ -40,9 +40,18 @@ def translatedCells : Rule packed checkedCells :=
       (underUniversal 121 (by decide +kernel) read121
         (underExistential 122 (by decide +kernel) show122 (withSize 120 121 122)))))
 
+private theorem leftHeight : Canonical.height checkedCells ≤ 300 := by decide +kernel
+
+private theorem rightHeight : Canonical.height Witness.cells ≤ 300 := by decide +kernel
+
+private theorem leftBound : checkedCells.bound ≤ 300 := by decide +kernel
+
+private theorem rightBound : Witness.cells.bound ≤ 300 := by decide +kernel
+
+private theorem sameNames : Canonical.norm id 300 checkedCells = Canonical.norm id 300 Witness.cells := by decide +kernel
+
 def cells : Rule packed Witness.cells :=
-  cut translatedCells (Canonical.convert _ _ (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel))
+  cut translatedCells (Canonical.convert _ _ leftHeight rightHeight leftBound rightBound sameNames)
 
 #print axioms onSquare
 #print axioms translatedCells

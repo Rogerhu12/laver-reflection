@@ -15,7 +15,7 @@ def atPair (d : Seq Γ (all i (all k p))) (j l : Nat)
     (n : k ≠ i) (s : (all k p).allowed i j = true)
     (t : (p.change i j).allowed k l = true) (e : (p.change i j).change k l = q) : Seq Γ q := by
   have a : Seq Γ (all k (p.change i j)) := by
-    simpa only [change,if_neg n] using d.inst j s
+    simpa only [change,ite_eq_right n] using d.inst j s
   exact atName a l t e
 
 def substitute (a : Seq Γ (eq i k)) (d : Seq Γ p)

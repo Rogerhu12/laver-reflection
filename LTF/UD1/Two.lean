@@ -16,7 +16,7 @@ private def unpack (i : Nat) (p q : Formula) : Rule (node i p q) (ex i (conj p q
   let Γ := [all i (neg (conj p q)),node i p q]
   have h : Seq Γ (all i (neg (conj p q))) := Seq.top
   have d : Seq Γ (imp p (neg q)) := Seq.dne h.spec
-  exact (Seq.deny (Seq.gen i d (by simp [Fresh,Γ,node,occurs])) Seq.top.weak).intro.proof
+  exact (Seq.deny (Seq.gen i d (by simp [Fresh,node,occurs])) Seq.top.weak).intro.proof
 
 private def unit (i : Fin 160) := OpenB.read (B.ArithGraph.numeral 1 i)
 def two (i : Fin 160) := OpenB.read (B.ArithGraph.numeral 2 i)

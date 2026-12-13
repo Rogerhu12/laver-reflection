@@ -110,9 +110,18 @@ def transport : Map sizeHyp law viewLaw :=
 
 def translated : Rule packed viewLaw := withData provide (strengthen sizeFacts transport)
 
+private theorem leftHeight : Canonical.height viewLaw ≤ 300 := by decide +kernel
+
+private theorem rightHeight : Canonical.height Witness.distrib ≤ 300 := by decide +kernel
+
+private theorem leftBound : viewLaw.bound ≤ 300 := by decide +kernel
+
+private theorem rightBound : Witness.distrib.bound ≤ 300 := by decide +kernel
+
+private theorem sameNames : Canonical.norm id 300 viewLaw = Canonical.norm id 300 Witness.distrib := by decide +kernel
+
 def distrib : Rule packed Witness.distrib :=
-  cut translated (Canonical.convert _ _ (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel))
+  cut translated (Canonical.convert _ _ leftHeight rightHeight leftBound rightBound sameNames)
 
 #print axioms provide
 #print axioms translated

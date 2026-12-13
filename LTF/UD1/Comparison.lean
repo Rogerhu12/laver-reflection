@@ -145,7 +145,7 @@ private theorem reverseName (p : Formula) (ne : A ≠ B) (s : Slots A B p) :
     have f := s.free
     simp [occurs] at f
     by_cases u : a = A <;> by_cases v : b = A <;>
-      simp [change,allowed,u,v,Ne.symm f.1,Ne.symm f.2,ne,Ne.symm ne]
+      simp [change,allowed,u,v,Ne.symm f.1,Ne.symm f.2]
   | neg a ih =>
     obtain ⟨h,k⟩ := ih ⟨s.free,s.safe⟩
     exact ⟨h,congrArg neg k⟩

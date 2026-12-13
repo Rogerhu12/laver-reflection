@@ -9,7 +9,7 @@ open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Arithmetic
 open CellRead (add mul pow observation exposed)
 open PackingPrefix (address)
-open Append (writtenAt)
+open LTF.UD1.Append (writtenAt)
 open Iteration (N fresh)
 
 def before := conj (mem 128 4)
