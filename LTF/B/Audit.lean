@@ -1,3 +1,4 @@
+import LTF.B.FinalRows
 import LTF.B.Graph
 import LTF.B.Target
 import LTF.B.Equations
@@ -56,6 +57,10 @@ example (c : UpperInput) :
 #check dGraph_total
 #check sigmaAt_eval
 #check target_PA
+#check Last.plusTwo
+#check Last.attach_eq
+#check Last.advance
+#check finalRows_PA
 #check uniform
 #print axioms Raw.verify_iff
 #print axioms Raw.A.computes
@@ -73,6 +78,7 @@ example (c : UpperInput) :
 #print axioms dGraph_total
 #print axioms sigmaAt_eval
 #print axioms target_PA
+#print axioms finalRows_PA
 #print axioms uniform
 #print axioms ArithGraph.translate_subst
 end LTF.B
