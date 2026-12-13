@@ -27,7 +27,9 @@ fixes the calculus, both predicates and the requested theorem. Its open
 theorem is isolated from the proof library. The [term comparison](LTF/Integration/Compare.lean)
 identifies the period formula and states the remaining reflection conversions.
 
-The following are the concrete proof interfaces.
+The [proof map](docs/PROOF_MAP.md) lists the three shared data arguments,
+all 28 proof arguments of the assembly and the eight reflection conversions.
+The [work ledger](docs/WORK_LEDGER.md) identifies the checked inputs.
 
 | Entry point | Current result |
 | --- | --- |
@@ -35,10 +37,10 @@ The following are the concrete proof interfaces.
 | [Translation output](LTF/I/Range.lean) | In the standard numbers, every closed input has an output and every output is a well-formed closed sentence |
 | [Uniform arithmetic truth](LTF/A/TruthEquation.lean) | PA proves the evaluation law for the fixed period formula at every exponent |
 | [Upper direction](LTF/I/Assembly.lean) | A checked pure ZF tape supplies the remaining input for reflection to imply LT on the implementation |
-| [Lower direction](LTF/Integration/Readback.lean) | A trial, a selection rule and explicit history, eligibility and matrix checks imply the implementation's reflection sentence |
+| [Lower direction](LTF/Integration/Readback.lean) | The grouped test recovers histories and names. The remaining inputs to `Decode.finish` include trial supply, stage realizations, semantic line rules and the arithmetic sign |
 | [Proof classification](LTF/B/Classify.lean) | PA classifies the head of any accepted proof into the five cases used by the line interpretation |
 | [Representation](LTF/G/CodedUnit.lean) | The inclusion has a raw row for a qualified true-test query, with the other level conditions shown in `Coded.top` |
-| [Statement agreement](LTF/H/Formation.lean) | A successful independent formation check implies the implementation’s formation test |
+| [Statement agreement](LTF/H/Substitution.lean) | Independent formation and substitution imply their implementation counterparts for the same closed instance |
 | [Line interpretation](LTF/I/Integration.lean) | A separate expansion of the lower argument into PA sequents about one proof tape, records and adjacent levels |
 | [Assembly](LTF/Integration/Assembly.lean) | Closed conditional implications linking the fixed formulas, the ZF tape checks and the trial histories |
 

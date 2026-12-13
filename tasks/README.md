@@ -1,7 +1,8 @@
 # One route to the reflection equivalence
 
 The target is fixed in [the project description](../README.md).
-All packages serve this single goal. The [work ledger](../docs/WORK_LEDGER.md)
+All packages serve this single goal. The [proof map](../docs/PROOF_MAP.md)
+connects each mathematical obligation to its consumer. The [work ledger](../docs/WORK_LEDGER.md)
 records tested revisions separately from outstanding mathematical obligations.
 
 | Task | First branch | Statement |
@@ -54,13 +55,15 @@ distinguishes accepted code from unverified templates.
 
 [A2](next/A.md) now supplies the uniform derivation. [I2](next/I.md) supplies
 standard syntactic correctness. [B2](next/B.md) provides proof classification
-and [H2](next/H.md) supplies the first comparison proof. [G2](next/G.md)
+and [H2](next/H.md) plus [H3](next/H3.md) supply the first two comparison proofs. [G2](next/G.md)
 establishes the raw row for its specialized query. The common record is still
 open. Continue with the following proof obligations.
 
 * [A3 · Substitution and formation for the independent checker](next/A3.md)
 * [B3 · Recode an implementation proof for the independent checker](next/B3.md)
-* [H3 · Preserve the closed instance from the independent checker](next/H3.md)
+* [A4 · Use the independent checker on the period block](next/Period.md)
+* [B4 · Import a proof from the independent checker](next/FromTape.md)
+* [G3 · Use the same two-input record at the adjacent levels](next/CommonRecord.md)
 * [H4 · Read truth in both directions](next/H4.md)
 * [C3 · Arithmetic readout, independent of the geometric input C2](next/Readout.md)
 * [I3 · Satisfaction for the ordinary translation](next/I3.md)

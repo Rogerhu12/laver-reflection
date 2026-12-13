@@ -10,105 +10,100 @@ The mathematical obligations below track what remains to prove.
 
 ## Joint verification on 2026-12-13
 
-[GitHub Actions](https://github.com/Rogerhu12/laver-reflection/actions/runs/49102487785)
-checked [`011bc18`](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb)
-with Lean 4.34.1. **411 / 411 modules** built and passed joint import. The
+[GitHub Actions](https://github.com/Rogerhu12/laver-reflection/actions/runs/49104950810)
+checked [`542bbcb`](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1)
+with Lean 4.34.1. **469 / 469 modules** built and passed joint import. The
 kernel replay log lists every library module in the checked Git tree
 exactly once. A fresh replay of the entry point also passed. The audit
-covered 18,696 safe declarations including 11,436 theorems. Its
+covered 19,907 safe declarations including 12,296 theorems. Its
 axiom set was `propext`, `Classical.choice` and `Quot.sound`.
 
 | Package at the checked revision | Compiled / present | Source lines | Unbuilt |
 | --- | ---: | ---: | ---: |
-| [A](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/A) | 72 / 72 | 9,214 | 0 |
-| [B](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/B) | 67 / 67 | 9,708 | 0 |
-| [C](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/C) | 86 / 86 | 12,225 | 0 |
-| [D](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/D) | 28 / 28 | 3,027 | 0 |
-| [E](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/E) | 38 / 38 | 5,995 | 0 |
-| [F](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/F) | 27 / 27 | 3,523 | 0 |
-| [G](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/G) | 33 / 33 | 3,904 | 0 |
-| [H](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/H) | 7 / 7 | 623 | 0 |
-| [I](https://github.com/Rogerhu12/laver-reflection/tree/011bc18e181df95331c88125e4ef886792e561eb/LTF/I) | 29 / 29 | 3,209 | 0 |
-| Total | **387 / 387** | **51,428** | **0** |
+| [A](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/A) | 72 / 72 | 9,207 | 0 |
+| [B](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/B) | 67 / 67 | 9,708 | 0 |
+| [C](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/C) | 90 / 90 | 12,732 | 0 |
+| [D](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/D) | 74 / 74 | 7,178 | 0 |
+| [E](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/E) | 38 / 38 | 5,995 | 0 |
+| [F](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/F) | 32 / 32 | 3,978 | 0 |
+| [G](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/G) | 33 / 33 | 3,904 | 0 |
+| [H](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/H) | 10 / 10 | 851 | 0 |
+| [I](https://github.com/Rogerhu12/laver-reflection/tree/542bbcbe06d2aa9c52da9894462d143c81fa5ce1/LTF/I) | 29 / 29 | 3,205 | 0 |
+| Total | **445 / 445** | **56,758** | **0** |
 
-The 6 [integration modules](../LTF/Integration) add 2,439 lines. The
+The 6 [integration modules](../LTF/Integration) add 3,316 lines. The
 16 shared `LT` files and the two library roots add 2,381 lines. The joint
-tree contains 56,248 lines. The isolated Challenge and the audit driver
+tree contains 62,455 lines. The isolated Challenge and the audit driver
 are excluded.
 
 ## Results in this revision
 
-* [B2](../LTF/B/Classify.lean) supplies `B.classify` of the exact type
-  `I.Lines.Classify`. It classifies the head of any internal checked
-  proof as a logical axiom, a ZF axiom, a scheme instance, modus ponens
-  or generalization. The sequent has empty context.
-* [C2](../LTF/C/AppliedCut.lean) supplies checked pure ZF deductions
-  for two restrictions and their transfer. `AppliedCut.consume` still
-  takes a deduction of `Direct.segmentGoal` in the displayed context
-  and a checked arithmetic readout.
-* [G2](../LTF/G/CodedUnit.lean) derives `Unit` in the qualified context
-  of the specialized true-test query. It also supplies `Domain`,
-  `Decision` and `Reverse` for that query. The call to `topOfRecord`
-  exposes the remaining obligations in `Coded.top`.
-* [H2](../LTF/H/Formation.lean) proves `Formation independent implementation`.
-  The [audit](../Audit.lean) applies it as the first argument of
-  `Direct.target_iff` and checks the type of `B.classify`.
-* The [previous batch](https://github.com/Rogerhu12/laver-reflection/actions/runs/49101253236)
-  includes [A2](../LTF/A/InstanceTotal.lean), which proves existence,
-  closure and uniqueness of instances in PA. [I2](../LTF/I/Range.lean)
-  verifies totality and closure of the ordinary translation in the
-  standard numbers.
+* [H3](../LTF/H/Substitution.lean) gives the exact same closed instance
+  to the implementation after an independent substitution succeeds.
+  The [audit](../Audit.lean) applies both H proofs to `Direct.target_iff`.
+* [D](../LTF/D/Extension.lean) uses LT to extend all
+  first-row actions at an old level to one common higher table.
+  The [midpoint criterion](../LTF/D/HalfTable.lean) and [last step](../LTF/D/LastStep.lean)
+  are PA theorems. [EdgeSupply](../LTF/D/EdgeSupply.lean) reduces the
+  remaining data to an explicit sentence about edges.
+* [F](../LTF/Integration/Readback.lean) now proves the grouped histories,
+  name bounds and local matrix checks. The corrected `collectAt` supports
+  the stage argument. The audit plugs [B.classify](../LTF/B/Classify.lean)
+  into `Decode.finish` and `I.assembleAll`.
+* [C](../LTF/C/Witness.lean) verifies the transfer of quantified witnesses
+  for internal matrix codes. [RankCut](../LTF/C/RankCut.lean) derives
+  a hierarchy of restrictions. Both use the actual pure ZF verifier.
+* The library now uses the default heartbeat limit throughout. A separate
+  [check on the earlier 371 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49102703865)
+  removed the 26 earlier overrides before this combined test.
 
 ## Open mathematical units
 
-* **Reflection implies LT.** The [truth equation](../LTF/A/TruthEquation.lean)
-  and [generator](../LTF/Integration/Generate.lean) leave a fixed ZF proof
-  tape `B.UpperInput`. Its [geometric part](../tasks/next/C.md) still
-  needs the segment deduction, including the common multiplication and
-  critical sequence. Its [arithmetic readout](../tasks/next/Readout.md)
-  needs the actual translation graphs.
-* **LT implies reflection.** [D2](../tasks/next/D.md) needs an internal
-  proof of `dataSentence` for every length. The [readback](../LTF/Integration/Readback.lean)
-  requires trial extension, histories, eligibility and the root and step
-  proofs. In the [expanded argument](../LTF/I/Integration.lean), proof
-  classification leaves the semantic cases for axioms and inference
-  rules, the active scheme index and descent, and arithmetic readback.
-  [E2](../tasks/next/E.md) and [G2](../tasks/next/G.md) must use a common
-  record. `Make`, `Time` and `Forward` for G's specific query remain open
-  along with trimming, well-foundedness, inclusion, invariance and the
-  top-level instance. Each term must use the same trial and levels.
-* **Translation.** [I3](../tasks/next/I3.md) needs the semantic correctness
-  of ordinary translation. Its use on arbitrary internal codes remains open.
-* **Statement agreement.** The LT formulas agree by reduction. Seven of
-  the eight comparison proofs for [reflection](../LTF/Integration/Compare.lean)
-  remain open. These are [substitution from the independent checker](../tasks/next/H3.md),
-  [formation and substitution in the opposite direction](../tasks/next/A3.md),
-  [proof recoding from the implementation](../tasks/next/B3.md), the
-  converse proof recoding and [both truth comparisons](../tasks/next/H4.md).
-  In particular, the [implementation](../LTF/I/Upper.lean) singles out
-  a packed instance for the period formula. Its
-  [semantic substitution law](../LTF/B/Translate.lean) alone does not
-  provide an internal recoding of either proof tape.
+See the [proof map](PROOF_MAP.md) for the argument order, the two directions
+and the correspondence between the general and grouped formulations.
 
-## Checks outside this revision
+* **Reflection implies LT.** [C2](../tasks/next/C.md) needs the segment
+  deduction used by [AppliedCut.consume](../LTF/C/AppliedCut.lean), including
+  closure of the product and critical-sequence calculations.
+  [C3](../tasks/next/Readout.md) needs a checked arithmetic readout in the
+  actual translation. The [generator](../LTF/I/Scan.lean) and the
+  [truth equation](../LTF/A/TruthEquation.lean) consume the resulting
+  `B.UpperInput`.
+* **Trial supply.** [D2](../tasks/next/D.md) must supply
+  `PA Supply.dataSentence` for arbitrary internal lengths. The
+  [separate test](https://github.com/Rogerhu12/laver-reflection/actions/runs/49101857413)
+  found five substitution mismatches in `Allocate`. That file, its
+  downstream `RecoverBlocks` and the proposed change to the D test
+  driver are outside this batch.
+* **Finite conditions and proof lines.** [F2](../tasks/next/F.md) needs
+  the live stage sequent and compatible results for successful and
+  unsuccessful selections. `Decode.finish` also needs the semantic
+  line cases, descent for the active scheme instance and a proof
+  of the sign of the translated matrix in the selected realization.
+  [I3](../tasks/next/I3.md) concerns the ordinary translation. Its
+  internal correctness also remains open.
+* **Records and adjacent levels.** [E2](../tasks/next/E.md) and
+  [G3](../tasks/next/CommonRecord.md) require the same query and the
+  same record. The specialized [unit-row proof](../LTF/G/CodedUnit.lean)
+  does not give all the premises of `Reading.topOfRecord`. Trimming,
+  well-foundedness, inclusion, invariance and the high-level instance
+  must hold for the chosen levels.
+* **Independent target.** The period formula agrees by reduction. Six
+  inputs of [target_iff](../LTF/Integration/Compare.lean) remain open
+  in this revision. They are [reverse formation and substitution](../tasks/next/A3.md),
+  [both truth readings](../tasks/next/H4.md) and the proof conversions
+  [into](../tasks/next/FromTape.md) and [out of](../tasks/next/B3.md)
+  the implementation. A [fixed-instance assembly](../tasks/next/Period.md)
+  could narrow the second conversion to the generated period instances.
 
-The [independent statement](../src/Challenge/LaverReflectionChallenge.lean)
-has 612 lines and imports only Init. Its single open theorem is outside
-the proof library. The [comparator test](https://github.com/Rogerhu12/laver-reflection/actions/runs/49097621969)
-rejected a weakened implication and an altered RFN definition and accepted
-a matching control case. The real solution comparison is skipped until a
-solution exists.
+## Independent testing and earlier results
 
-The [F adapter](../LTF/Integration/Readback.lean) retains the verified
-[earlier implementation](https://github.com/Rogerhu12/laver-reflection/blob/3501b1335dc94bf39bf8cd2cf043aab2e048fae3/LTF/F/Joint.lean.in).
-The later optional template at `59b0846` left an unresolved definability
-goal in `collectAt`. Its proposed `Decode.finish` is outside this batch.
-The revised
-[D trial](https://github.com/Rogerhu12/laver-reflection/actions/runs/49101857413)
-and [F readback](https://github.com/Rogerhu12/laver-reflection/actions/runs/49102080319)
-checks are separate from this revision.
+The [Challenge](../src/Challenge/LaverReflectionChallenge.lean) is isolated
+from the proof library. The [comparator controls](https://github.com/Rogerhu12/laver-reflection/actions/runs/49097621969)
+accepted a matching control and rejected a weakened implication and a changed
+RFN definition. Real solution comparison is skipped until a solution exists.
 
-Earlier joint checks cover [336 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49094877718)
-and [351 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49097621438).
-The [initial cache check](https://github.com/Rogerhu12/laver-reflection/actions/runs/49091329143)
-restored 119 files and rebuilt only the LTF root.
+Earlier default-branch runs checked [351 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49097621438),
+[371 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49101253236)
+and [411 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49104487915).
+The last run restored 2,597 files from its predecessor.
