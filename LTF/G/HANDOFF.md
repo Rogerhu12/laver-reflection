@@ -1,6 +1,9 @@
 # G · Adjacent levels
 
-The record-level entry point is `LTF.G.Arena.representReadable` in `Predicates.lean`.
+The entry point is `LTF.G.Arena.representLevel` in `Derive.lean`.
+`Arena.Language` supplies slots for pure predicates and four instances of
+raw inclusion elementarity. `Arena.level` derives the required row and
+bisimulation operations. No quotient closure assumption is needed.
 `Arena` requires F's shift, cut laws and E/F's eligible record outputs with
 their two read cases. `Arena.tests` derives all three names from readability of pure predicates.
 `Arena.unit` and `Arena.slice` derive the inputs for `LTF.G.represent`.
@@ -20,7 +23,7 @@ This model interface does not discharge F's arithmetic `Triple.Rules`.
 
 The shared ledger verifies the three original modules at 55ac2a930d6d.
 The new files and the corrected binder case are awaiting verification.
-Use a clean `lake build`, then `lake env leanchecker --verbose LT LTF`.
+Use `lake build`, `lake env lean LTF/G/Check.lean` and `lake env leanchecker --verbose LT LTF`.
 Each module includes type or dependency queries.
 
 - `TwoLevels.inclusion` and `subrow` use F's shift on auxiliary formulas, a fixed first cut and E's raw comprehension. `Raw.rows` specializes inclusion to finite row operations.
