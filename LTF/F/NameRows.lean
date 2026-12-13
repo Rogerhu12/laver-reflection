@@ -30,6 +30,7 @@ theorem recordAt (ρ : Fin 8 → M) (Z : M) :
     E.Coded.Data.equations,sat_and,Record]
   <;> rfl
 
+omit [IsPA M] in
 theorem readRecord (ρ : Fin 8 → M) (Z k x y t : M)
     (h : sat (ext t (ext y (ext x (ext k (ext Z ρ))))) readAt) :
     sat (ext Z ρ) q.record := by
@@ -127,6 +128,41 @@ private theorem visitTestAt (σ : Fin n → M) (s H a b o p c t w d e z : Term n
     below,Laver.Arith.next,sat_and,sat_ex,sat,val_lift,val,ext_zero]
   <;> rfl
 
+private def visitCore : Form 28 :=
+  tests [
+    parameters (var 23) (var 14) (var 13) (var 12) (var 11) (var 10) (var 9),
+    .eq (var 19) (G.UnitPA.Coded.code (var 5) (var 23) (var 8) (var 7) (var 10)),
+    Trial.read (var 5) (Term.num 1) (var 4),
+    readF (radix (var 14) (var 13)) (var 9) (var 15) (var 6),
+    visitTest (var 14) (var 13) (var 12) (var 11) (var 8) (var 7)
+      (var 4) (var 6) (var 3) (var 2) (var 1) (var 0)]
+
+omit [IsPA M] in
+private theorem sameCore (σ τ : Fin 28 → M)
+    (e0 : σ 0 = τ 0)
+    (e1 : σ 1 = τ 1)
+    (e2 : σ 2 = τ 2)
+    (e3 : σ 3 = τ 3)
+    (e4 : σ 4 = τ 4)
+    (e5 : σ 5 = τ 5)
+    (e6 : σ 6 = τ 6)
+    (e7 : σ 7 = τ 7)
+    (e8 : σ 8 = τ 8)
+    (e9 : σ 9 = τ 9)
+    (e10 : σ 10 = τ 10)
+    (e11 : σ 11 = τ 11)
+    (e12 : σ 12 = τ 12)
+    (e13 : σ 13 = τ 13)
+    (e14 : σ 14 = τ 14)
+    (e15 : σ 15 = τ 15)
+    (e19 : σ 19 = τ 19)
+    (e23 : σ 23 = τ 23)
+    (h : sat σ visitCore) : sat τ visitCore := by
+  simp only [visitCore,tests,List.foldr,parameters,visitTestAt,sat_read,dataAt,
+    sat_and,sat,radix,G.UnitPA.Coded.code,D.Internal.consT,Laver.Arith.next,val] at h ⊢
+  rw [e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e19,e23] at h
+  exact h
+
 /-- The constant-test visit has no occurrence of the second input. -/
 theorem visitInput (ρ : Fin 9 → M) (k x y t y' : M)
     (h : sat (ext t (ext y (ext x (ext k ρ)))) visit) :
@@ -134,8 +170,7 @@ theorem visitInput (ρ : Fin 9 → M) (k x y t y' : M)
   rw [visit,hidden] at h ⊢
   obtain ⟨η,hη⟩ := h
   refine ⟨η,?_⟩
-  simp only [tests,List.foldr,parameters,visitTestAt,sat_read,dataAt,sat_and,sat] at hη ⊢
-  exact hη
+  exact sameCore _ _ rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl hη
 
 end
 
