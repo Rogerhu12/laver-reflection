@@ -2,10 +2,11 @@ import LTF.H6.Critical
 import LTF.H6.Shift
 import LTF.H6.Fixed
 import LTF.H6.Rules
+import LTF.H6.AgreementAtoms
 
-/-! A regression with one existential tuple. No transfer claim for
-the shift on ordinals. The statement retains all the original nested
-binders of the critical sequence and uses the PA trial context. -/
+/-! One tuple for the order, the map, the critical sequence, and
+the transported assignments at every width. The latter compare
+both original atomic values on the two assignments. -/
 namespace LTF.H6.Joint
 open Laver.Arith LTF.A.Model
 open LTF.L1
@@ -22,7 +23,8 @@ theorem runSeed {Γ : Context 14} (p : Proof Γ Batch.seed) :
   rw [d.left,Batch.norm]
 
 def fields : Form 14 :=
-  .and Batch.fields (.and (Top.functionGraph a) (hide 14 4 (Top.run a)))
+  .and Batch.fields (.and (Top.functionGraph a)
+    (.and (hide 14 4 (Top.run a)) Atomic.assignments))
 
 theorem project {Γ : Context 14} (s : Proof Γ Shift.tuple) : Proof Γ fields := by
   have d : Proof Γ Batch.seed := s.fst
@@ -34,7 +36,8 @@ theorem project {Γ : Context 14} (s : Proof Γ Shift.tuple) : Proof Γ fields :
     intro p hp
     rw [List.mem_singleton.mp hp]
     exact soundCtx d σ c
-  exact .pair first (.pair (Shift.functionGraph d e) (Run.criticalPA (runSeed d) e))
+  exact .pair first (.pair (Shift.functionGraph d e)
+    (.pair (Run.criticalPA (runSeed d) e) (Atomic.assignmentPA s)))
 
 theorem joint : Proof [] (hide 8 6 fields) :=
   Top.mapHidden 6 Shift.choose (project (.here _ _))
