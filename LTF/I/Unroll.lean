@@ -73,9 +73,12 @@ private theorem heads (c : Clause) (hc : c ∈ program) (γ : Fin c.arity → M)
     · exact low (i := 4) (by decide) _ _
     · exact low (i := 4) (by decide) _ _
     · exact low (i := 4) (by decide) _ _
-    · exact zeroHeads (γ 0) (γ 2) (γ 3)
-    · exact nextHeads (γ 5) (γ 0) (γ 2) (γ 3)
-    · exact startHeads (γ 5) (γ 0) (γ 3)
+    · change Fin 10 → M at γ
+      exact zeroHeads (γ 0) (γ 2) (γ 3)
+    · change Fin 10 → M at γ
+      exact nextHeads (γ 5) (γ 0) (γ 2) (γ 3)
+    · change Fin 10 → M at γ
+      exact startHeads (γ 5) (γ 0) (γ 3)
 
 theorem answerBlock {t c p : M} (h : Derived program (result (pair t c) p)) :
     Derived program (blockRow t c (num 0) p) := by

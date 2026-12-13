@@ -22,17 +22,26 @@ private theorem answerAt (R : Reading M) (e : Fin 10 → M) (t p : T) :
     Good (inv R) (val e (nodeT 6 [t,p])) ↔ (R.closed (val e p) ↔ TrueBlock (val e t)) :=
   answer_iff (inv R) (val e t) (val e p)
 
+private theorem stableBinary (R : Reading M) (tag : Nat) (g : B.ArithGraph.Ternary)
+    (h : ∀ {a b d j p q}, Val R a d (S (S j)) (high j) p →
+      Val R b d (S (S j)) (high (S j)) q → ∀ z, Val R (node tag a b) d j z (opAt g j z p q)) :
+    Stable (Good (inv R)) (binary tag g) := by
+  simp only [Stable,binary,two,termAt]
+  exact fun e l r => h (j := e 3) l r (e 4)
+
 private theorem stableTerms (L : Laws R) (c : Clause) (hc : c ∈ terms) :
     Stable (Good (inv R)) c := by
   simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl
-  all_goals simp only [Stable,fact,one,binary,two,termAt]
-  · exact fun e _ _ => varRule L (e 0) (e 1) (e 2) (e 3)
-  · exact fun e _ _ => zeroRule L (e 6) (e 2) (e 3)
-  · exact fun e l _ => succRule (j := e 2) L l (e 3)
-  · exact fun e l r => plusRule (j := e 3) L l r (e 4)
-  · exact fun e l r => timesRule (j := e 3) L l r (e 4)
-  · exact fun e l r => powerRule (j := e 3) L l r (e 4)
+  · simp only [fact,Stable,termAt]
+    exact fun e _ _ => varRule L (e 0) (e 1) (e 2) (e 3)
+  · simp only [fact,Stable,termAt]
+    exact fun e _ _ => zeroRule L (e 6) (e 2) (e 3)
+  · simp only [one,Stable,termAt]
+    exact fun e l _ => succRule (j := e 2) L l (e 3)
+  · exact stableBinary R 3 B.ArithGraph.addition (plusRule L)
+  · exact stableBinary R 4 B.ArithGraph.multiplication (timesRule L)
+  · exact stableBinary R 5 B.ArithGraph.exponentiation (powerRule L)
 
 private theorem stableFormulas (L : Laws R) (c : Clause) (hc : c ∈ formulas) :
     Stable (Good (inv R)) c := by

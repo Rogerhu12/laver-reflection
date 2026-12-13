@@ -88,7 +88,7 @@ theorem twoSat {t u : A.Tm d} {P Q : B.Fm}
       C.keep (C.keep hs hd x) (j := j+1) (by omega) y
     rw [C.andSat,C.andSat,hp η _ h (by omega) (by omega) (by omega),
       hq η _ h (by omega) (by omega) (by omega)]
-    simp [puts,setAt,show j+3 ≠ j+1+3 by omega]
+    simp [puts,setAt]
   rw [twoFm, C.exSat]
   simp only [C.exSat]
   change (∃ x y, Holds C.mem (puts s j x y) (both P (both Q R))) ↔ _
@@ -114,9 +114,9 @@ theorem operation {op : B.ArithGraph.Ternary} {f : Nat → Nat → Nat}
   intro η s hs hd hz hj
   rw [twoSat hp hq R η s hs hd,ev]
   have hx : puts s j (C.ν (t.eval η)) (C.ν (u.eval η)) (j+3) = C.ν (t.eval η) := by
-    simp [puts,setAt,show j+3 ≠ j+1+3 by omega]
+    simp [puts,setAt]
   have hy : puts s j (C.ν (t.eval η)) (C.ν (u.eval η)) (j+1+3) = C.ν (u.eval η) :=
-    if_pos rfl
+    ite_eq_left rfl
   unfold R
   rw [C.opSat hf _ j z _ _ hz hx hy]
   simp [puts,setAt,show z ≠ j+1+3 by omega,show z ≠ j+3 by omega]

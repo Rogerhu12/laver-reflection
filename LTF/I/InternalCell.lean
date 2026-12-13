@@ -49,6 +49,7 @@ theorem Cell.truth {P : Prop} (h : Cell c a P) : Holds c a ↔ P := by
     obtain ⟨hc,ha,f⟩ := v (S L) (lt_succ_self L)
     exact ⟨S L,hc,ha,fun s _ u _ cl => ⟨(f s u cl).1,(f s u cl).2.mpr hp⟩⟩
 
+omit [IsPA M] in
 theorem Cell.changeTruth {P Q : Prop} (h : Cell c a P) (e : P ↔ Q) : Cell c a Q :=
   (propext e) ▸ h
 

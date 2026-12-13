@@ -39,7 +39,7 @@ theorem keep (h : C.Align a s) {j : Nat} (hj : d ≤ j) (x : U) :
     C.Align a (setAt s (j+3) x) := by
   intro i l e
   have ne : l+3 ≠ j+3 := by omega
-  exact (if_neg ne).trans (h i l e)
+  exact (ite_eq_right ne).trans (h i l e)
 
 theorem push (h : C.Align a s) (x : Nat) :
     C.Align (d := d+1) (Fin.cases x a) (setAt s (d+3) (C.ν x)) := by
@@ -49,11 +49,11 @@ theorem push (h : C.Align a s) (x : Nat) :
     change d+1 = l+(0+1) at hl
     have : l = d := by omega
     subst l
-    exact if_pos rfl
+    exact ite_eq_left rfl
   · intro l hl
     change d+1 = l+(j.val+1+1) at hl
     have ne : l+3 ≠ d+3 := by omega
-    exact (if_neg ne).trans (h j l (by omega))
+    exact (ite_eq_right ne).trans (h j l (by omega))
 
 -- The following constructors mirror Program.exF, andF and localize.
 def both (p q : B.Fm) := B.Fm.neg (.imp p (.neg q))
@@ -72,8 +72,8 @@ theorem exSat (s : Nat → U) (i : Nat) (p : B.Fm) :
 theorem bindSat (s : Nat → U) {i x : Nat} (ne : x ≠ i) (p : B.Fm) :
     Holds C.mem s (bindName i x p) ↔ Holds C.mem (setAt s i (s x)) p := by
   simp only [bindName, exSat, andSat, Holds]
-  have same (v : U) : setAt s i v x = s x := if_neg ne
-  have here (v : U) : setAt s i v i = v := if_pos rfl
+  have same (v : U) : setAt s i v x = s x := ite_eq_right ne
+  have here (v : U) : setAt s i v i = v := ite_eq_left rfl
   simp only [same, here, exists_eq_left]
 
 theorem numberSat (s : Nat → U) (d : Nat) :
@@ -88,8 +88,8 @@ theorem opSat {op : B.ArithGraph.Ternary} {f : Nat → Nat → Nat}
       s z = C.ν (f a b) := by
   rw [C.bindSat s (x := j+3) (i := 0) (by omega),
     C.bindSat _ (x := j+1+3) (i := 1) (by omega), C.bindSat _ (x := z) (i := 2) (by omega)]
-  simp only [setAt, if_neg (show j+1+3 ≠ 0 by omega), if_neg (show z ≠ 0 by omega),
-    if_neg (show z ≠ 1 by omega)]
+  simp only [setAt, ite_eq_right (show j+1+3 ≠ 0 by omega), ite_eq_right (show z ≠ 0 by omega),
+    ite_eq_right (show z ≠ 1 by omega)]
   exact hf _ a b ha hb
 
 end Copy

@@ -20,8 +20,8 @@ theorem atom (tag : Nat) (mk : A.Tm d → A.Tm d → A.Bd d)
   intro η s hs
   rw [twoSat hp hq r η s hs (Nat.le_refl d)]
   apply ok
-  · simp [puts,setAt,show d+3 ≠ d+1+3 by omega]
-  · exact if_pos rfl
+  · simp [puts,setAt]
+  · exact ite_eq_left rfl
 
 theorem equality (l : C.Value a d (d+2) (d+3) p) (r : C.Value b d (d+2) (d+1+3) q) :
     C.Matrix (raw 6 a b) d (twoCode d p q (B.Fm.eq (d+3) (d+1+3)).code) := by
@@ -66,8 +66,8 @@ def guardFm (d : Nat) := both (number (d+3)) (.mem (d+3) (d+1+3))
 theorem guardSat (C : Copy U) (s : Nat → U) (d v : Nat) (x : U) :
     Holds C.mem (puts s d x (C.ν v)) (guardFm d) ↔ ∃ n, x = C.ν n ∧ n < v := by
   have hx : puts s d x (C.ν v) (d+3) = x := by
-    simp [puts,setAt,show d+3 ≠ d+1+3 by omega]
-  have hy : puts s d x (C.ν v) (d+1+3) = C.ν v := if_pos rfl
+    simp [puts,setAt]
+  have hy : puts s d x (C.ν v) (d+1+3) = C.ν v := ite_eq_left rfl
   rw [guardFm,C.andSat,C.numberSat,Holds,hx,hy]
   constructor
   · rintro ⟨⟨n,rfl⟩,h⟩
@@ -84,7 +84,7 @@ theorem guardAt (C : Copy U) (s : Nat → U) (d v : Nat) (x : U) :
     funext i
     by_cases h : i = d+3
     · subst i
-      simp [extendBound,puts,setAt,show d+3 ≠ d+1+3 by omega]
+      simp [extendBound,puts,setAt]
     · simp [extendBound,puts,setAt,h]
   rw [e,C.guardSat]
 
@@ -159,7 +159,7 @@ theorem nextBlock (h : C.Block k a (d+1) p) :
     subst x
     exact ⟨n,(hp _ _ (C.push hs n)).mp hb⟩
   · rintro ⟨n,hn⟩
-    refine ⟨C.ν n,(C.andSat ..).mpr ⟨(C.numberSat ..).mpr ⟨n,if_pos rfl⟩,?_⟩⟩
+    refine ⟨C.ν n,(C.andSat ..).mpr ⟨(C.numberSat ..).mpr ⟨n,ite_eq_left rfl⟩,?_⟩⟩
     exact (hp _ _ (C.push hs n)).mpr hn
 
 theorem answer (h : C.Block k a 0 p) : C.Answer (A.Code.cons k a) p := by
