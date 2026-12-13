@@ -1,8 +1,8 @@
 # G · Adjacent levels
 
-The record-level entry point is `LTF.G.Arena.representation` in `Arena.lean`.
+The record-level entry point is `LTF.G.Arena.representReadable` in `Predicates.lean`.
 `Arena` requires F's shift, cut laws and E/F's eligible record outputs with
-their two read cases. `Arena.Tests` supplies names for three auxiliary tests.
+their two read cases. `Arena.tests` derives all three names from readability of pure predicates.
 `Arena.unit` and `Arena.slice` derive the inputs for `LTF.G.represent`.
 It returns a raw label t, a proof of W, the exact raw row, the range in the
 quotient, transitivity and the biconditional at every equivalent code.
@@ -11,6 +11,12 @@ representatives and uniqueness. `Initial.good_iff`, `sim_up`, `sim_down`
 derive both transfer laws from initiality and bounded cuts on old rows.
 `RecordOps` needs an unfiltered lower segment and three cuts, with no
 assumption on the existence of a set model.
+
+For F's `Omega.Bottom.exactRow` use `Arena.bottomRow` with M the subtype
+of members of omega, U the quotient and mem projected along Subtype.val.
+`Bottom.inside` uses an induction instance for membership in omega.
+`Bottom.zeroRow`, `successor` and `strictOrder` supply the row descriptions.
+This model interface does not discharge F's arithmetic `Triple.Rules`.
 
 The shared ledger verifies the three original modules at 55ac2a930d6d.
 The new files and the corrected binder case are awaiting verification.
