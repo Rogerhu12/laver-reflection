@@ -80,7 +80,7 @@ def low : Rule (dataAt 90 91) (imp (mem 27 90) (ex 30 inner)) := by
   have e := Alpha.sound 96 (found 27 91) (ex 30 inner) (by decide +kernel)
   exact ((Seq.mp.liftTree e).mp ((v.mp Seq.top.weak).mp Seq.top)).intro.intro.proof
 
-private def upperIndex : Rule seed (mem 90 82) := by
+def upperIndex : Rule seed (mem 90 82) := by
   have h : Seq [seed] seed := Seq.top
   have t : Seq [seed] chain := h.second.second.second.first
   have a : Seq [seed] last := h.second.second.second.second
