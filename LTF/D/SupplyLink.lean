@@ -1,4 +1,5 @@
 import LTF.D.SupplyProof
+import LTF.D.Consumer
 import LTF.Integration.Readback
 import LTF.I.Integration
 

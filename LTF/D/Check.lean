@@ -18,11 +18,10 @@ import LTF.D.EdgeRules
 import LTF.D.ImageColumn
 import LTF.D.RunPower
 import LTF.D.OrbitPowers
-import LTF.D.SyncRow
-import LTF.D.PathPack
-import LTF.D.JumpBounds
-import LTF.D.TrialGoal
-import LTF.D.SyncRun
+import LTF.D.LadderPair
+import LTF.D.TargetDigits
+import LTF.D.BlockIntro
+import LTF.D.InternalTrial
 import LTF.D.SupplyLink
 
 open LTF.D
@@ -355,30 +354,59 @@ open LTF.D
 
 #check Internal.Exact.suffixProof
 #print axioms Internal.Exact.suffixProof
-#check Internal.Exact.Sync.Driver.twoStep
-#print axioms Internal.Exact.Sync.Driver.twoStep
-#check Internal.Exact.Sync.Driver.fixed
-#print axioms Internal.Exact.Sync.Driver.fixed
-#check Internal.PathPack.seed
-#print axioms Internal.PathPack.seed
-#check Internal.PathPack.step
-#print axioms Internal.PathPack.step
-
+#check Internal.Exact.Precompose.keepPrefix
+#print axioms Internal.Exact.Precompose.keepPrefix
+#check Internal.Exact.DoubleStep.result
+#print axioms Internal.Exact.DoubleStep.result
 #check Internal.Exact.JumpData.reach
 #print axioms Internal.Exact.JumpData.reach
+#check Internal.Exact.JumpData.edge
+#print axioms Internal.Exact.JumpData.edge
 #check Internal.Exact.jumpProof
 #print axioms Internal.Exact.jumpProof
 #check Internal.Exact.roomFrom
 #print axioms Internal.Exact.roomFrom
-#check Internal.Exact.Sync.goalTrack
-#print axioms Internal.Exact.Sync.goalTrack
-#check Internal.Exact.Sync.Course.runTo
-#print axioms Internal.Exact.Sync.Course.runTo
-#check Internal.Exact.Sync.finishRun
-#print axioms Internal.Exact.Sync.finishRun
+#check Internal.Exact.getRung
+#print axioms Internal.Exact.getRung
+#check Internal.Exact.sumTransport
+#print axioms Internal.Exact.sumTransport
+#check Internal.Exact.LadderData.liftPair
+#print axioms Internal.Exact.LadderData.liftPair
 
-#check Internal.Exact.Sync.blockProof
-#print axioms Internal.Exact.Sync.blockProof
+#check Internal.Exact.LadderData.adjacent
+#print axioms Internal.Exact.LadderData.adjacent
+#check Internal.Exact.LadderData.span
+#print axioms Internal.Exact.LadderData.span
+#check Internal.Exact.LadderData.moveTarget
+#print axioms Internal.Exact.LadderData.moveTarget
+#check Internal.Exact.collectTargets
+#print axioms Internal.Exact.collectTargets
+
+#check Internal.Exact.LadderData.track
+#print axioms Internal.Exact.LadderData.track
+#check Internal.Exact.LadderData.chooseP
+#print axioms Internal.Exact.LadderData.chooseP
+#check Internal.Exact.LadderData.verify
+#print axioms Internal.Exact.LadderData.verify
+#check Internal.Exact.putBlocks
+#print axioms Internal.Exact.putBlocks
+#check Internal.Exact.LadderData.fromBands
+#print axioms Internal.Exact.LadderData.fromBands
+
+#check Internal.Exact.fromOrbit
+#print axioms Internal.Exact.fromOrbit
+#check Internal.Exact.fromLength
+#print axioms Internal.Exact.fromLength
+#check Internal.Exact.blocksProof
+#print axioms Internal.Exact.blocksProof
+
+#check (LTF.D.coordinates : Laver.Arith.PA Internal.Supply.dataSentence)
+#print axioms LTF.D.coordinates
+#check (LTF.D.supply : Laver.Arith.PA Internal.Supply.supply)
+#print axioms LTF.D.supply
+#check (LTF.D.supplyTriple : Laver.Arith.PA Internal.Supply.supply5)
+#print axioms LTF.D.supplyTriple
+
 #check Internal.Supply.dataProof
 #print axioms Internal.Supply.dataProof
 #check Internal.Supply.trialProof
@@ -387,3 +415,9 @@ open LTF.D
 #print axioms Internal.Supply.windowProof
 #check Internal.Supply.tripleProof
 #print axioms Internal.Supply.tripleProof
+#check Internal.Supply.jointSupply
+#print axioms Internal.Supply.jointSupply
+#check LTF.D.planLower
+#print axioms LTF.D.planLower
+#check LTF.D.groupedLower
+#print axioms LTF.D.groupedLower
