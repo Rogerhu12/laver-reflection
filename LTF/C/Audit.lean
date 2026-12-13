@@ -1,3 +1,4 @@
+import LTF.C.StrictTail
 import LTF.C.Growth
 import LTF.C.Endpoint
 import LTF.C.ChainTail
@@ -125,4 +126,7 @@ open World
 #print axioms Hilbert.Growth.derive
 #check Hilbert.Motion.members
 #print axioms Hilbert.Motion.members
+#check Hilbert.StrictTail.derive
+#check Hilbert.StrictTail.closedProof
+#print axioms Hilbert.StrictTail.closedProof
 end LTF.C

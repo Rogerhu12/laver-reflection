@@ -49,7 +49,9 @@ The antecedents of implications are part of the object-language formulas.
 * `OpenB.tailPrf` obtains the last two steps and three domain bounds.
   `NatTrans.derive`, `Predecessor.derive` and `Growth.derive` work at
   internal indices. `Motion.growPrf` uses local membership-atom tests
-  for strict movement. `Cut.escape` finds a step crossing a transitive cut.
+  for strict movement. `StrictTail.closedProof` gives the two strict
+  inequalities on one triple of witnesses under these local tests.
+  `Cut.escape` finds a step crossing a transitive cut.
 * `Restriction.graphAgreement` and `traceAgreement` use separation.
   `Reflection.transfer` reflects a witness from the displayed truth
   clauses. `Height.fromInterpolation` separates the image trace and
@@ -83,7 +85,7 @@ checkout with B at ba696f7, build both packages and run
 } | lake env lean --stdin
 ```
 
-The full joint test passed. `Direct.lastRows` checks B's PA theorems
+The full joint test passed on afecc1a. `Direct.lastRows` checks B's PA theorems
 `target_PA` and `finalRows_PA` with the same two pending ZF tapes.
 The reported axiom dependencies are contained in `propext`,
 `Classical.choice` and `Quot.sound`.
