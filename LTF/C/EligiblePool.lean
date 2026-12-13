@@ -77,7 +77,7 @@ private def create (v : Formula) (z : v.occurs 0 = false) (s : v.occurs 29 = fal
   have a : (test v 0).allowed 0 110 = true := by
     simp [test,ex,conj,allowed,safeAway z] <;> decide
   have e : (test v 0).change 0 110 = test v 110 := by
-    simp [test,ex,conj,change,unchanged z] <;> rfl
+    simp [test,ex,conj,change,unchanged z] <;> decide
   exact Tree.mp (Stage.liftEx 29 (renameInput g a e)) (separate _ big f)
 
 private theorem clearZero : (valid 108 106).occurs 0 = false := by decide +kernel
