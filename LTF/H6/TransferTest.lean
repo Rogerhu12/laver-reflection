@@ -22,7 +22,9 @@ variable {M : Type} [Ops M] {h m : M}
 theorem labels (σ : Fin 14 → M) (d : sat σ (Top.domain a)) : AllIn 6 σ := by
   simp only [Top.domain,a,sat_and,atUn 6,Adjacent.high] at d
   intro i hi
-  have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by omega
+  obtain ⟨n,_⟩ := i
+  change n < 6 at hi
+  have cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 := by omega
   rcases cases with rfl|rfl|rfl|rfl|rfl|rfl
   · exact d.2.2.2.2.2
   · exact d.2.2.2.2.1

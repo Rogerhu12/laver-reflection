@@ -76,7 +76,7 @@ variable [IsPA M]
 theorem evidenceAt (σ : Fin 12 → M) :
     sat σ (evidence (slot 6) (slot 9) (slot 10) (worldAt (N 0)) 12) ↔
       Realizes (σ 5) (σ 2) (σ 1) := by
-  simp only [evidence,binds,assignment,worldAt,Diagonal.world,value,get,
+  simp only [evidence,binds,assignment,worldAt,Diagonal.world,value,Endpoint.Signs.get,
     each,arr,eitherF,no,eqn,both,someF,sat_ex,sat_and,sat,sat_read,sat_suffix,
     Read.positive,Choice.sat_positive,Names.Code.sat_dom]
   <;> rfl
@@ -113,7 +113,7 @@ theorem numberBodyAt (σ : Fin 10 → M) :
         (both (assignment (worldAt (N 0)) a)
           (Read.positive (N (B.ArithGraph.natural (m := 1) 0).body.code) a))) 10) ↔
       Number (σ 1) := by
-  simp only [assignment,worldAt,Diagonal.world,value,get,each,arr,eitherF,no,eqn,
+  simp only [assignment,worldAt,Diagonal.world,value,Endpoint.Signs.get,each,arr,eitherF,no,eqn,
     both,someF,sat_ex,sat_and,sat,sat_read,Read.positive,Choice.sat_positive,Names.Code.sat_dom]
   <;> rfl
 

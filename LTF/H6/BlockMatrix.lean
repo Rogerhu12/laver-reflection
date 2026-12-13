@@ -19,7 +19,7 @@ variable {M : Type} [Ops M] [IsPA M]
 private theorem finalEvidenceAt (σ : Fin 11 → M) :
     sat σ (evidence (slot 5) (slot 8) (slot 9) (worldAt (N 0)) 11) ↔
       Realizes (σ 5) (σ 2) (σ 1) := by
-  simp only [evidence,binds,assignment,worldAt,Diagonal.world,value,get,
+  simp only [evidence,binds,assignment,worldAt,Diagonal.world,value,Endpoint.Signs.get,
     each,arr,eitherF,no,eqn,both,someF,sat_ex,sat_and,sat,sat_read,sat_suffix,
     Read.positive,Choice.sat_positive,Names.Code.sat_dom]
   <;> rfl

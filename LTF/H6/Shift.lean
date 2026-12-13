@@ -1,5 +1,6 @@
 import LTF.H6.Batch
 import LTF.H6.Maps
+import LTF.H6.FiniteGraph
 
 /-! T12 in the same typed universe and on the same tuple as T01–T09.
 We construct a set of pairs even for the infinite source. -/

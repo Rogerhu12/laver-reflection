@@ -87,7 +87,9 @@ theorem readSeed (σ : Fin 14 → M) (u : sat σ seed) :
   have d := u.1
   simp only [L1.Top.domain,a,sat_and,atUn 6,Adjacent.high] at d
   intro i hi
-  have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 := by omega
+  obtain ⟨n,_⟩ := i
+  change n < 6 at hi
+  have cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 := by omega
   rcases cases with rfl|rfl|rfl|rfl|rfl|rfl
   · exact d.2.2.2.2.2
   · exact d.2.2.2.2.1
@@ -140,8 +142,10 @@ theorem read (σ : Fin 18 → M) (u : sat σ selector) : Data σ := by
     exact (value eq (zero_lt_succ (σ 10))).property
   refine ⟨?_,ek,el,eD,u.2.2.2.1,ez,ea⟩
   intro i hi
-  have cases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨
-      i = 6 ∨ i = 7 ∨ i = 8 ∨ i = 9 := by omega
+  obtain ⟨n,_⟩ := i
+  change n < 10 at hi
+  have cases : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨
+      n = 6 ∨ n = 7 ∨ n = 8 ∨ n = 9 := by omega
   rcases cases with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
   · exact da
   · exact dz
