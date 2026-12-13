@@ -27,7 +27,9 @@ theorem fixedCode : (guard : M) = fixed (num 0) := by
   rw [numeral 3,numeral 2,numeral 1] <;> rfl
 
 theorem strongCode : (core : M) = strong (num 0) := by
-  have h : (B.ArithGraph.natural (m := 1) 0).body = X.natFm 0 := by decide
+  have h : (B.ArithGraph.natural (m := 1) 0).body = X.natFm 0 := by
+    change (X.natFm 0).subCA 0 0 = X.natFm 0
+    rw [Fm.subCA_eq_sub (Fm.safe_self 0 _),Fm.sub_self]
   unfold core strong
   rw [h,← ZFAx.structural_num,numeral 6,numeral 5,numeral 4,numeral 3,numeral 2,numeral 1,numeral 0] <;> rfl
 

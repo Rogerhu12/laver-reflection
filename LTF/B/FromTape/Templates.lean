@@ -151,12 +151,20 @@ end Kit
 theorem add : Built (addZ (M := M)) := by
   intro k x u y v z w h e f
   unfold addZ
-  exact k.iter (fun _ _ a => k.eqn h a) (fun _ _ _ _ => k.successor) e f
+  refine k.iter ?_ ?_ e f
+  · intro _ _ a
+    exact k.eqn h a
+  · intro _ _ _ _ a b
+    exact k.successor a b
 
 theorem mul : Built (mulZ (M := M)) := by
   intro k x u y v z w h e f
   unfold mulZ
-  exact k.iter (fun _ _ => k.empty) (fun _ _ _ _ a b => add k a h b) e f
+  refine k.iter ?_ ?_ e f
+  · intro _ _ a
+    exact k.empty a
+  · intro _ _ _ _ a b
+    exact add k a h b
 
 theorem pow : Built (powZ (M := M)) := by
   intro k x u y v z w h e f

@@ -195,7 +195,7 @@ theorem Result.frozen (u : Fm) (h : ∀ n, u.free n = true → num n ≠ x) :
     by_cases e : n = i
     · subst n
       exact hi
-    · exact h n (by simp [Fm.free,e])
+    · exact h n (by simp [Fm.free,e,hn])
 
 theorem Result.localize (moved : Source.Change x t i j) (h : num 0 ≠ x) :
     Result x t (localized i) (localized j) := by

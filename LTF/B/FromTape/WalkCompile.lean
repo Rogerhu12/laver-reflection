@@ -137,9 +137,11 @@ private theorem matrixStep {R : H.Prior M}
     obtain ⟨q,s,x⟩ := read (tv hk) (secondRoom d)
     rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
     · exact ⟨_,Translate.equal_row t s,
-        Scope.atom (.inl rfl) w.1.atTerm.1 x.1.atTerm.1,atomRule (.inl rfl) w.1 x.1⟩
+        Scope.atom (R := Source.equal) (.inl rfl) w.1.atTerm.1 x.1.atTerm.1,
+        atomWith (T := NaturalValues) (R := Source.equal) (.inl rfl) w.1.atTerm x.1.atTerm⟩
     · exact ⟨_,Translate.member_row t s,
-        Scope.atom (.inr rfl) w.1.atTerm.1 x.1.atTerm.1,atomRule (.inr rfl) w.1 x.1⟩
+        Scope.atom (R := Source.member) (.inr rfl) w.1.atTerm.1 x.1.atTerm.1,
+        atomWith (T := NaturalValues) (R := Source.member) (.inr rfl) w.1.atTerm x.1.atTerm⟩
   · rcases h with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
     · exact joinImp (fm hg) (fm hk)
     · exact joinAnd (fm hg) (fm hk)

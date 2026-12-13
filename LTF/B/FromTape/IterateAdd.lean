@@ -1,5 +1,6 @@
 import LTF.B.FromTape.IterateSteps
 import LTF.B.FromTape.WitnessAlpha
+import LTF.B.FromTape.WitnessLevel
 
 /-! Read the unmodified addZ term and attach the derived universal
 step inside its three existential binders. Its domain, graph and

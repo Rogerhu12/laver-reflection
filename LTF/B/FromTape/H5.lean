@@ -1,4 +1,4 @@
-import LTF.B.FromTape.Import
+import LTF.B.FromTape.Recognized
 import LTF.U1.Link
 
 /-! Fill the forward conversion using the same data already required
