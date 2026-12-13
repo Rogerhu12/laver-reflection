@@ -1,0 +1,52 @@
+# D · Finite trials
+
+Use Lean 4.34.1 and the repository's LT modules. All declarations below are in
+`LTF.D`. No dependencies on other work packages.
+
+## Natural-number theorems
+
+* `ladder_pair` takes `6 ≤ H` and a `Laver.Columns.Ladder s H len B P C`.
+  Its result is `PairAt s (B H) P (mainPath C 0) (firstCell C) (secondCell C)`.
+  The marks use columns 1 and 5, the six-coordinate arrays use 2 and 6.
+  Both qualification rows target 9 at index 5. Fixation is strictly below
+  the mark. In particular the mark itself moves. See `PairAt.range`,
+  `EligibleBy.range` and `Trial.moveRange` for the nonsaturation bounds.
+* `e_lt_iff` identifies the minimum test with a short walk, for t ≤ s.
+  `e_zero` proves `e s H B 0 = B (H-1)` from `Good s H B`.
+* `LT_trial_at` uses `Laver.Columns.LT_synchronous`. Given `Laver.LT`,
+  `1 ≤ len`, `6 ≤ H` and `len ≤ H` it returns a level, P and a ladder array
+  giving the trial with orbit row 1 and `Admits s H 1 (mainPath C) 0`.
+  `LT_trial` chooses H = max 6 len.
+* `Code.LT_code` has the same four inputs as `LT_trial_at` and returns
+  `∃ z, Code.Valid H len z`. The five fields are s, P, path, c, d. A path
+  stores len+1 columns of H+1 coordinates, and a cell stores its mark and
+  six coordinates. Lists use zero and 2^head (2 tail + 1). The reconstructed
+  path repeats the last coordinate after H. Only the indicated prefixes
+  matter. Validity checks the decoded data without requiring canonical padding.
+
+## Syntactic derivations
+
+`Internal.zeroProof : Laver.Arith.PA Internal.zeroSentence` proves universally
+that b < top < t implies existence of a least endpoint for the zero-step
+relation x = b, strictly below t. `Internal.restrictImp` narrows a bounded
+universal test to indices below base+1 given base < the original bound.
+
+The natural-number construction is separate from a PA proof. Internal
+table arithmetic, orbit iteration, construction of a coded synchronous
+ladder and full trial verification from `Laver.Arith.ltSentence` remain open.
+
+## Checks
+
+Run in a clean checkout:
+
+```sh
+lake build LTF.D.Check
+lake env lean LTF/D/Check.lean
+lake build
+lake env leanchecker --verbose LT LTF
+```
+
+At `38a8b51` both non-Std contradiction tactics were replaced and the
+path index for the successor column was corrected. The check module
+requests types and dependencies. Compilation, printed dependencies and
+kernel replay for this revision are pending verification.
