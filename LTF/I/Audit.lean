@@ -1,6 +1,7 @@
 import LTF.I.Integration
 import LTF.I.PeriodPA
 import LTF.I.Range
+import LTF.I.References
 
 /-! Reproduce the types and trust boundary of the package. -/
 namespace LTF.I
@@ -35,4 +36,28 @@ namespace LTF.I
 #print axioms Instruction.schemeAt_line
 #print axioms Tables.columnPA
 #print axioms Tables.periodPA
+
+-- I4. The full MP suffix claim is distinguished from the component rule.
+#check References.directMP
+#print axioms References.directMP
+#check References.genReferences
+#print axioms References.genReferences
+#check References.genPrior
+#print axioms References.genPrior
+#check References.decomposedPA
+#print axioms References.decomposedPA
+#check References.mpSuffixPrior
+#print axioms References.mpSuffixPrior
+#check References.sequent_iff_carry
+#print axioms References.sequent_iff_carry
+#check References.mpPrior
+#print axioms References.mpPrior
+#check References.segmentMP
+#print axioms References.segmentMP
+#check References.applySegment
+#print axioms References.applySegment
+#check References.generalizeSegment
+#print axioms References.generalizeSegment
+#check References.interpret
+#print axioms References.interpret
 end LTF.I

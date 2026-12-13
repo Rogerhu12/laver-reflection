@@ -47,7 +47,7 @@ private theorem plain (ρ : Fin 6 → M) (t : M) (truth : Form 7)
   exact (sat_skip ρ t q truth).mpr ((satSegment ρ t truth).mp h (Segment.suffix d) q
     ((Lines.prf (ext q (ext t ρ)) (.var 1) (.var 0)).mp hc))
 
-private theorem onPrior (r : Lines.Reading) (ctx : SatCtx (ext t ρ) (segmentContext r))
+theorem onPrior (r : Lines.Reading) (ctx : SatCtx (ext t ρ) (segmentContext r))
     {u f : M} (ltu : lt u t) (hu : Segment (ρ 3) u) (hc : Checked u f) :
     sat (ext f ρ) r.truth := by
   by_cases suf : sat (ext u ρ) Lines.suffix

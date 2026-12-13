@@ -69,6 +69,7 @@ def Good (u : M) := Runs (good Raw.wf (Raw.ax embedding)) u (num 1)
 
 def Clean (d : M) := ∀ i u, Drops d i u → u ≠ num 0 → Good u
 
+omit [IsPA M] in
 private theorem popStep {u v : M} (h : Runs (pop Raw.wf (Raw.ax embedding)) u v) :
     v = u ∨ Good u ∧ ∃ l, u = pair l v := by
   obtain ⟨r,t,hr,ht,⟨e,hv⟩|⟨_,hv⟩⟩ := runIf h

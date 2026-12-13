@@ -123,6 +123,7 @@ def reading (T : Option (Form 7)) (ρ : Fin 6 → M) (q : M) : Prop :=
   | none => True
   | some truth => sat (ext q ρ) truth
 
+omit [IsPA M] in
 theorem satAvailable (k : Nat) (σ : Fin (6+k) → M) (T : Option (Form 7))
     (t u a : Term (6+k)) :
     sat σ (availableAt k T t u a) ↔
