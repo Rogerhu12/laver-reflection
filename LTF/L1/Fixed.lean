@@ -62,7 +62,7 @@ private theorem readsAt (s : Form 10) (k : Nat) (σ : Fin (8+k) → M)
     sat σ (Endpoint.Raw.reads s k z x y) ↔
       readPred s (Rows.env k σ) (σ z) (σ x) (σ y) := by
   simp only [Endpoint.Raw.reads, twoEq, sat_ex, sat_and, Rows.atRel (k+1),
-    pairAt, Rows.pop k, Rows.pop (k+1), Rows.pop (k+2)]
+    pairAt s (k+3), Rows.pop k, Rows.pop (k+1), Rows.pop (k+2)]
   <;> rfl
 end
 
@@ -73,7 +73,8 @@ private theorem matchRaw (b : I.Levels) (Γ : Context 8)
   apply I.consequence
   intro M ops pa ρ _
   simp only [Rows.matchEdge, defn, Endpoint.Raw.sim, Endpoint.Raw.bis, twoEq,
-    sat, sat_ex, sat_and, readsAt, Rows.atUn 1, Rows.atUn 2,
+    sat, sat_ex, sat_and, readsAt b.edge 3, readsAt b.edge 5, readsAt b.edge 7,
+    Rows.atUn 1, Rows.atUn 2,
     Rows.atRel 2, Rows.atRel 3, Rows.atRel 4, Rows.atRel 6, Rows.atRel 7,
     Rows.pop 0, Rows.pop 1, Rows.pop 2, Rows.pop 3,
     Rows.pop 4, Rows.pop 5, Rows.pop 6]
@@ -140,12 +141,12 @@ structure Obligations : Prop where
   compose : Proof (r.qualified q) (Rows.compose a)
   construct : Top.Construction a (a.represented :: r.qualified q)
   decode : Proof r.selected (.imp (.and Clock.visit (D.Internal.Supply.hide 8 6 (Top.body a)))
-    (r.level.inst Reading.height))
+    (r.level.inst I.Lines.Reading.height))
   directCode : Proof (Back.direct :: Back.current r) Back.equation
   fixedCode : Back.HornCases r
   transfer : Back.Steps r
 
-def leaves (o : Obligations) : L1.Leaves r q a where
+theorem leaves (o : Obligations) : L1.Leaves r q a := {
   zfCases := o.zfCases
   baseTime := o.baseTime
   lateTime := o.lateTime
@@ -169,6 +170,7 @@ def leaves (o : Obligations) : L1.Leaves r q a where
   fixedCode := o.fixedCode
   transfer := o.transfer
   outer := exterior
+}
 
 theorem available (o : Obligations) : Proof r.selected Endpoint.available :=
   L1.visit (leaves o)
