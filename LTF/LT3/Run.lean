@@ -100,13 +100,13 @@ separately. The T10 input allowed by the blueprint already entails
 a graph entry in the same empty membership relation. -/
 private theorem fromSource (rank : Proof Δ (Top.sourceRank a)) (p : Form 18) :
     Proof (omegaCtx Δ) p := by
-  have deny : Proof Δ (.neg (Top.sourceRank a)) :=
-    noSource.weak (by intro b hb; simp at hb)
-  have pos : Proof (omegaCtx Δ) (Top.sourceRank a).lift.lift.lift.lift :=
-    (wk (wk (wk (wk rank)))).more trace
-  have neg : Proof (omegaCtx Δ) (.neg (Top.sourceRank a).lift.lift.lift.lift) :=
-    (wk (wk (wk (wk deny)))).more trace
-  exact .reductio (q := (Top.sourceRank a).lift.lift.lift.lift) (pos.more _) (neg.more _)
+  have bad : Proof Δ (.neg (.eq (.num 0) (.num 0))) := by
+    apply I.consequence
+    intro M _ _ ρ ctx
+    exact (sound noSource ρ (soundCtx rank ρ ctx)).elim
+  have deny : Proof (omegaCtx Δ) (.neg (.eq (.num 0) (.num 0))) :=
+    (wk (wk (wk (wk bad)))).more trace
+  exact .reductio (q := .eq (.num 0) (.num 0)) (.refl _) (deny.more _)
 
 theorem t25 (rank : Proof Δ (Top.sourceRank a)) :
     Proof (omegaCtx Δ) (Top.initialEntry a) := fromSource rank _
