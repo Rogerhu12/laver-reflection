@@ -49,6 +49,7 @@ theorem worlds (hn : 5 ≤ n) (h : FrameAt n f g) (p : Form 10) :
   · intro m s t a b e l r
     exact twoAt (ext e) (Raw.sim p) l r
   · intro m s t a b e l r
+    dsimp only [quotient]
     apply ex (by omega)
     have j := high (n := m+1) m (by omega) (by omega)
     have w := (ext e).more
