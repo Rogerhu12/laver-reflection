@@ -1,3 +1,4 @@
+import LTF.UD1.Canonical
 import LTF.UD1.StepCell
 
 namespace LTF.UD1.StepValue
@@ -51,7 +52,8 @@ def translated : Rule packed (universal 120 branches) := by
     (underUniversal 120 (by decide +kernel) read120 (same branches)))
 
 def generator : Rule packed Witness.generator :=
-  cut translated (Alpha.sound 300 _ _ (by decide +kernel))
+  cut translated (Canonical.convert _ _ (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel))
 
 #print axioms choose
 #print axioms generator

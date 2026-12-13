@@ -1,3 +1,4 @@
+import LTF.UD1.Canonical
 import LTF.UD1.ReverseView
 
 namespace LTF.UD1.Exclusion
@@ -61,7 +62,8 @@ def translated : Rule exactCode test := by
   exact (((Seq.mp.liftTree changeGuards).mp u).mp ((Seq.mp.liftTree exclude).mp h)).intro.proof
 
 def noEarly : Rule exactCode Witness.noEarly :=
-  cut translated (Alpha.sound 300 _ _ (by decide +kernel))
+  cut translated (Canonical.convert _ _ (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel))
 
 #print axioms noEarly
 end LTF.UD1.Exclusion
