@@ -2,7 +2,7 @@ name: Lean
 
 on:
   push:
-    branches: [main, 'ltf/**']
+    branches: [main, 'ltf/**', 'integration/**']
     paths:
       - '**/*.lean'
       - 'lean-toolchain'
@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   check:
-    name: ${{ github.event_name == 'push' && github.ref != 'refs/heads/main' && 'Branch build' || 'Integration' }}
+    name: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/ltf/') && 'Branch build' || 'Integration' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -55,7 +55,7 @@ jobs:
         if: hashFiles('src/Challenge/LaverReflectionChallenge.lean') != ''
         run: lake env lean src/Challenge/LaverReflectionChallenge.lean
       - name: Import every submitted module together
-        if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')
         run: |
           set -euo pipefail
           {
@@ -64,7 +64,7 @@ jobs:
           } > "$RUNNER_TEMP/Joint.lean"
           lake env lean "$RUNNER_TEMP/Joint.lean"
       - name: Inspect types and axiom dependencies
-        if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')
         run: |
           set -euo pipefail
           lake env lean Audit.lean | tee "$RUNNER_TEMP/lt-audit.log"
@@ -72,13 +72,13 @@ jobs:
             exit 1
           fi
       - name: Replay all project modules
-        if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')
         run: lake env leanchecker --verbose LT LTF
       - name: Replay the entry point from scratch
-        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/integration/') || github.event_name == 'workflow_dispatch'
         run: lake env leanchecker --fresh LTF
       - name: Compare the final solution with the independent statement
-        if: (github.event_name != 'push' || github.ref == 'refs/heads/main') && hashFiles('src/Solution/LaverReflectionSolution.lean') != ''
+        if: (github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')) && hashFiles('src/Solution/LaverReflectionSolution.lean') != ''
         run: |
           set -euo pipefail
           test -s src/Challenge/comparator.json

@@ -1,3 +1,7 @@
+import LTF.F.Fair
+import LTF.F.Sweep
+import LTF.F.Finite
+import LTF.F.Block
 import LTF.F.Group
 import LTF.F.Packet
 import LTF.F.Stages
@@ -71,6 +75,15 @@ example : ∃ j, 5 ≤ j ∧ ∃ r, run j r ∧ Hit body 1 [4,7] r := by
     (fun x => ⟨x+1, fun _ hk _ hr => Nat.le_trans hk hr⟩) body 1 [4,7] ?_ 5
   exact ⟨3,2, Nat.lt_succ_self 2, rfl⟩
 
+#check Internal.Fair.serve
+#check Internal.Sweep.allStages
+#print axioms Internal.Sweep.allStages
+#print axioms Internal.Finite.reflection
+#check Internal.Finite.uniform
+#print axioms Internal.Finite.uniform
+#check Internal.Chase.terminal
+#check Internal.Block.transfer
+#print axioms Internal.Block.transfer
 #check Internal.Group.test
 #print axioms Internal.Group.masks
 #check Internal.Packet.close
