@@ -49,9 +49,29 @@ def objectPair (a b p : M) :=
 
 /-- Shift every ordinal block after the first two. This is a function
 on names, with no elementarity assertion. -/
-def target (x y : M) :=
+def bare (x y : M) :=
   (∃ i k, x = ord (S (S i)) k ∧ y = ord (S (S (S i))) k) ∨
   (¬ (∃ i k, x = ord (S (S i)) k)) ∧ x = y
+
+/-- Both projections of the certified image are onto the indicated rows. -/
+def sends (c s t : M) :=
+  (∀ x, bit s x → ∃ y, bit t y ∧ mark c x y) ∧
+  (∀ y, bit t y → ∃ x, bit s x ∧ mark c x y)
+
+def action (c x y : M) :=
+  ((∃ i k, x = ord i k) ∧ bare x y) ∨
+  (∃ j, x = boundary j ∧ y = boundary (S j)) ∨
+  (∃ j, x = graph j ∧ y = graph (S j)) ∨
+  ∃ s t, x = bag s ∧ y = bag t ∧ normal s ∧ normal t ∧ sends c s t
+
+def GoodLift (c : M) :=
+  ∀ x y, mark c x y → (∃ h, domain x h) ∧
+    (∀ j, domain x j ↔ domain y (S j)) ∧ action c x y
+
+/-- One internal certificate for all the subnames needed to move x.
+The untyped fallback is disjoint from every row of every certificate. -/
+def target (x y : M) :=
+  (∃ c, GoodLift c ∧ mark c x y) ∨ (¬ ∃ h, domain x h) ∧ x = y
 
 def entry (p j : M) :=
   domain p (S j) ∧ ∃ u v, domain u j ∧ target u v ∧ objectPair u v p
@@ -113,11 +133,41 @@ def objectF (a b p : Term n) : Form n :=
 
 def twice (i : Term n) := Laver.Arith.next (Laver.Arith.next i)
 
-def targetF (x y : Term n) : Form n :=
+def bareF (x y : Term n) : Form n :=
   alt (.ex (.ex (.and (.eq x.lift.lift (ordT (twice (.var 1)) (.var 0)))
     (.eq y.lift.lift (ordT (Laver.Arith.next (twice (.var 1))) (.var 0))))))
     (.and (.neg (.ex (.ex (.eq x.lift.lift (ordT (twice (.var 1)) (.var 0))))))
       (.eq x y))
+
+def markF (c x y : Term n) : Form n := digit c (pack x y)
+
+def sendsF (c s t : Term n) : Form n :=
+  .and (.all (.imp (digit s.lift (.var 0))
+    (.ex (.and (digit t.lift.lift (.var 0)) (markF c.lift.lift (.var 1) (.var 0))))))
+    (.all (.imp (digit t.lift (.var 0))
+      (.ex (.and (digit s.lift.lift (.var 0)) (markF c.lift.lift (.var 0) (.var 1))))))
+
+def actionF (c x y : Term n) : Form n :=
+  alt (.and (.ex (.ex (.eq x.lift.lift (ordT (.var 1) (.var 0))))) (bareF x y))
+    (alt (.ex (.and (.eq x.lift (boundT (.var 0)))
+        (.eq y.lift (boundT (Laver.Arith.next (.var 0))))))
+      (alt (.ex (.and (.eq x.lift (graphT (.var 0)))
+          (.eq y.lift (graphT (Laver.Arith.next (.var 0))))))
+        (.ex (.ex (.and (.eq x.lift.lift (bagT (.var 1)))
+          (.and (.eq y.lift.lift (bagT (.var 0)))
+            (.and (normalF (.var 1)) (.and (normalF (.var 0))
+              (sendsF c.lift.lift (.var 1) (.var 0))))))))))
+
+def liftF (c : Term n) : Form n :=
+  .all (.all (.imp (markF c.lift.lift (.var 1) (.var 0))
+    (.and (.ex (domF (.var 2) (.var 0)))
+      (.and (.all (.iff (domF (.var 2) (.var 0))
+        (domF (.var 1) (Laver.Arith.next (.var 0)))))
+        (actionF c.lift.lift (.var 1) (.var 0))))))
+
+def targetF (x y : Term n) : Form n :=
+  alt (.ex (.and (liftF (.var 0)) (markF (.var 0) x.lift y.lift)))
+    (.and (.neg (.ex (domF x.lift (.var 0)))) (.eq x y))
 
 def entryF (p j : Term n) : Form n :=
   .and (domF p (Laver.Arith.next j))
@@ -170,10 +220,36 @@ theorem sat_object (a b p : Term n) :
   simp only [objectF,sat_ex,sat_and,sat_finite,val_lift]
   <;> rfl
 
+theorem sat_bare (x y : Term n) :
+    sat ρ (bareF x y) ↔ bare (val ρ x) (val ρ y) := by
+  simp only [bareF,sat_alt,sat_ex,sat_and,sat,ordT,twice,G.UnitPA.pack,
+    Laver.Arith.next,val,val_lift]
+  <;> rfl
+
+theorem sat_markF (c x y : Term n) :
+    sat ρ (markF c x y) ↔ mark (val ρ c) (val ρ x) (val ρ y) := by
+  rw [markF,sat_digit]
+  <;> rfl
+
+theorem sat_sendsF (c s t : Term n) :
+    sat ρ (sendsF c s t) ↔ sends (val ρ c) (val ρ s) (val ρ t) := by
+  simp only [sendsF,sat_and,sat_ex,sat_markF,sat_digit,sat,val_lift,val]
+  <;> rfl
+
+theorem sat_actionF (c x y : Term n) :
+    sat ρ (actionF c x y) ↔ action (val ρ c) (val ρ x) (val ρ y) := by
+  simp only [actionF,sat_alt,sat_ex,sat_and,sat_normal,sat_bare,sat_sendsF,sat,
+    boundT,graphT,bagT,ordT,G.UnitPA.pack,Laver.Arith.next,val_lift,val]
+  <;> rfl
+
+theorem sat_liftF (c : Term n) : sat ρ (liftF c) ↔ GoodLift (val ρ c) := by
+  simp only [liftF,sat_markF,sat_and,sat_ex,sat_iff,sat_dom,sat_actionF,sat,
+    Laver.Arith.next,val_lift,val]
+  <;> rfl
+
 theorem sat_target (x y : Term n) :
     sat ρ (targetF x y) ↔ target (val ρ x) (val ρ y) := by
-  simp only [targetF,sat_alt,sat_ex,sat_and,sat,ordT,twice,G.UnitPA.pack,
-    Laver.Arith.next,val,val_lift]
+  simp only [targetF,sat_alt,sat_ex,sat_and,sat_dom,sat_markF,sat_liftF,sat,val_lift,val]
   <;> rfl
 
 theorem sat_entry (p j : Term n) :

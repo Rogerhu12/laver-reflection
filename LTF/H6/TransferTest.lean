@@ -2,14 +2,9 @@ import LTF.H6.Trace
 import LTF.H6.Transport
 import LTF.H6.GraphOrder
 
-/-!
-# Test the particular graph against the original transfer requirement
-
-The test instantiates the width binder with two and decodes all three
-of the alleged witnesses. A genuine replacement graph must respect
-the singleton instance proved below. The negative result for the
-ordinal-only shift is never used to discharge a construction.
--/
+/-! Read the original width and the three tables. Atomic transfer
+for the lifted graph is proved in GraphOrder, independently of the
+existence of these tables. -/
 namespace LTF.H6.Atomic
 open Laver.Arith LTF.A.Model
 open LTF.H6.Names (ord mem domain graph boundary)
@@ -102,51 +97,17 @@ theorem graphSingle {e : Obj h} (eg : e.val = graph m) : Single rel e := by
   rw [eg] at p q
   exact Subtype.ext (Names.target_unique (Names.graph_eq.mp p).2 (Names.graph_eq.mp q).2)
 
-theorem obstructs {e V W F A B' : Obj h} (eg : e.val = graph (S m))
-    (ev : V.val = boundary (S m)) :
-    ¬ Tables rel e (Omega.numeral h (num 2)) V W F A B' := by
-  intro d
-  obtain ⟨x,y,z,dx,dy,hx,hy,xy,bad⟩ := Names.singleton_failure m
-  have seen (i : M) (di : domain i (S m)) : mem i V.val :=
-    by rw [ev,Names.mem_bound]; exact di
-  let X : Obj h := ⟨x,Names.initial V.property (seen _ dx)⟩
-  let Y : Obj h := ⟨y,Names.initial V.property (seen _ dy)⟩
-  have dz : domain z h := by
-    have de : domain (graph (S m)) h := by rw [← eg]; exact e.property
-    obtain ⟨p,hp,u,v,_,hv,hw⟩ := hx
-    have dp := Names.initial de hp
-    have dv := Names.initial dp ((hw v).mpr (.inr rfl))
-    exact Names.initial dv ((hv z).mpr (.inr rfl))
-  let Z : Obj h := ⟨z,dz⟩
-  have ex : B.ArithGraph.Entry rel e X Z := by
-    apply FiniteGraph.read.mpr
-    rw [eg]
-    exact hx
-  have ey : B.ArithGraph.Entry rel e Y Y := by
-    apply FiniteGraph.read.mpr
-    rw [eg]
-    exact hy
-  have g := binary (x := X) (y := Y) (u := Z) (v := Y) d (graphSingle eg) (seen _ dx) (seen _ dy) ex ey
-  exact bad (g.2.mp xy)
-
-theorem refute (σ : Fin 14 → M) (d : sat σ (Top.domain a))
-    (eg : σ 0 = graph (S (σ 6))) (ev : σ 2 = boundary (S (σ 6))) :
-    ¬ sat σ (Top.transfer a) := by
-  intro t
-  obtain ⟨_,_,_,_,_,_,ge,ve,_,p⟩ := atWidth (num 2) σ d t
-  exact obstructs (ge.trans eg) (ve.trans ev) p
-
-def tested : Form 14 :=
-  .and (Top.domain a) (.and
-    (.eq (.var 0) (Names.Code.graphT (Laver.Arith.next (.var 6))))
-    (.eq (.var 2) (Names.Code.boundT (Laver.Arith.next (.var 6)))))
-
-theorem refutePA : Proof [] (.imp tested (.neg (Top.transfer a))) := by
-  apply I.consequence
-  intro N _ _ σ _
-  rw [sat,tested,sat_and,sat_and]
-  exact fun h => refute σ h.1 h.2.1 h.2.2
+theorem pairTransfer {e x y u v : Obj h} (eg : e.val = graph m)
+    (p : B.ArithGraph.Entry rel e x u) (q : B.ArithGraph.Entry rel e y v) :
+    (x = y ↔ u = v) ∧ (rel x y ↔ rel u v) := by
+  have a1 := FiniteGraph.read.mp p
+  have a2 := FiniteGraph.read.mp q
+  rw [eg] at a1 a2
+  have d := Names.graph_equality a1 a2
+  exact ⟨⟨fun b => Subtype.ext (d.mp (congrArg Subtype.val b)),
+    fun b => Subtype.ext (d.mpr (congrArg Subtype.val b))⟩,
+    Names.graph_mem a1 a2⟩
 
 #print axioms atWidth
-#print axioms refutePA
+#print axioms pairTransfer
 end LTF.H6.Atomic

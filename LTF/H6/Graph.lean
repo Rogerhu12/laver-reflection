@@ -1,4 +1,4 @@
-import LTF.H6.Domain
+import LTF.H6.Lift
 import LTF.G.Rows
 
 /-! Set-coded graphs on entire initial segments. The action is defined
@@ -7,35 +7,6 @@ The graph laws below do not assert transfer of arbitrary formulas. -/
 namespace LTF.H6.Names
 open Laver.Arith LTF.A.Model
 variable {M : Type} [Ops M] [IsPA M] {i k j l h x y z p : M}
-
-theorem target_unique (a : target x y) (b : target x z) : y = z := by
-  rcases a with ⟨i,k,e,rfl⟩|⟨no,rfl⟩ <;>
-    rcases b with ⟨j,l,f,rfl⟩|⟨bad,rfl⟩
-  · obtain ⟨q,rfl⟩ := ord_inj (e.symm.trans f)
-    rw [q]
-  · exact (bad ⟨_,_,e⟩).elim
-  · exact (no ⟨_,_,f⟩).elim
-  · rfl
-
-theorem target_total (x : M) : ∃ y, target x y := by
-  by_cases d : ∃ i k, x = ord (S (S i)) k
-  · obtain ⟨i,k,e⟩ := d
-    exact ⟨_,.inl ⟨i,k,e,rfl⟩⟩
-  · exact ⟨x,.inr ⟨d,rfl⟩⟩
-
-theorem target_domain (dx : domain x j) (e : target x y) : domain y (S j) := by
-  rcases e with ⟨i,k,rfl,rfl⟩|⟨_,rfl⟩
-  · exact ord_dom (succ_lt_succ (ord_iff.mp dx))
-  · exact inc dx
-
-theorem shift (i k : M) : target (ord (S (S i)) k) (ord (S (S (S i))) k) :=
-  .inl ⟨i,k,rfl,rfl⟩
-
-theorem fixes (m : mem x (ord (S (S (num 0))) (num 0))) : target x x := by
-  refine .inr ⟨?_,rfl⟩
-  rintro ⟨i,k,rfl⟩
-  have a := (comparable.mp m).resolve_right (fun d => not_lt_zero _ d.2)
-  exact not_lt_of_le (add_le_add_right (add_le_add_right (zero_le i) (num 1)) (num 1)) a
 
 theorem codedOP (dx : domain x h) (dy : domain y h) :
     ∃ p, domain p h ∧ objectPair x y p := by
