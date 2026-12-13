@@ -1,4 +1,4 @@
-import LTF.LI.Inclusion
+import LTF.LI.Input
 import LTF.D.Mark
 
 /-! Changing a visit's marker and last coordinate preserves the very
@@ -40,15 +40,17 @@ private theorem testSub (s H T B O P c R w A C X : Term n) (f : Laver.Arith.Sub 
     Laver.Arith.next, Term.sub, upTerm] <;> rfl
 
 private def tailTest : Form 28 :=
-  tests [D.Internal.readF (radix (.var 14) (.var 13)) (.var 9) (.var 15) (.var 6),
+  .and (parameters (.var 23) (.var 14) (.var 13) (.var 12) (.var 11) (.var 10) (.var 9))
+    (tests [D.Internal.readF (radix (.var 14) (.var 13)) (.var 9) (.var 15) (.var 6),
     visitTest (.var 14) (.var 13) (.var 12) (.var 11) (.var 8) (.var 7)
-      (.var 4) (.var 6) (.var 3) (.var 2) (.var 1) (.var 0)]
+      (.var 4) (.var 6) (.var 3) (.var 2) (.var 1) (.var 0)])
 
 private def clear : Laver.Arith.Sub 28 28 :=
   fun i => if i.val = 5 ∨ i.val = 19 then .num 0 else .var i
 
 private theorem support : tailTest.sub clear = tailTest := by
-  simp only [tailTest,tests,List.foldr,Form.and,Form.sub,testSub,readSub,radix,Term.sub] <;> rfl
+  simp only [tailTest,tests,List.foldr,Form.and,Form.sub,testSub,readSub,radix,Term.sub,
+    parameters,I.Trial.read,A.Outer.tri_sub] <;> rfl
 
 variable {M : Type} [Ops M]
 
@@ -89,40 +91,37 @@ private theorem testCons (σ : Fin n → M) (b : Form n) (bs : List (Form n)) :
     sat σ (tests (b :: bs)) ↔ sat σ b ∧ sat σ (tests bs) :=
   sat_and σ b (tests bs)
 
-private theorem readRecord (ρ : Fin 8 → M) (z k x y t : M)
-    (h : sat (ext t (ext y (ext x (ext k (ext z ρ))))) E.Coded.readAt) :
-    sat (ext z ρ) q.record := by
-  change sat _ E.Coded.record
-  rw [E.Coded.record, sat_sub, sat_sub, sat_sub, E.Coded.onTriple, sat_sub,
-    sat_sub, sat_sub]
-  simp only [E.Coded.readAt, E.Coded.usingZ, E.Coded.lookup,
-    E.Coded.rawRecord, hide, sat_ex, E.Coded.Data.equations, sat_and] at h ⊢
-  obtain ⟨s,H,N,B,P,X,L,R,trial,desc,_⟩ := h
-  exact ⟨s,H,N,B,P,X,L,R,trial,desc⟩
+private def frame (ρ : Fin 8 → M) (time s H N B P X U V T c w A F S D Z : M) : Fin 28 → M :=
+    ext S (ext F (ext A (ext w (ext c (ext D (ext T (ext V (ext U (ext X
+      (ext P (ext B (ext N (ext H (ext s
+        (ext time (input ρ Z (num 0)))))))))))))))))
 
-def input (ρ : Fin 8 → M) (z y : M) :=
-  ext y (ext (val ρ G.UnitPA.Data.zero) (ext (val ρ source.start) (ext z ρ)))
-
-def activeAt (ρ : Fin 8 → M) (z : M) :=
-  let σ := input ρ z (num 0)
-  sat (ext (val σ source.query.answer) σ) source.visit
-
-theorem atInput (ρ : Fin 8 → M) (z y : M) (no : ¬ sat (ext z ρ) q.record) :
-    sat (ext (val (input ρ z y) source.query.answer) (input ρ z y)) source.visit ↔
-      (sat (ext z ρ) truthTag ∧
-        sat (ext (val (input ρ z (num 0)) source.query.answer) (input ρ z (num 0))) visit) := by
-  let k := val ρ source.start
-  let x := val ρ G.UnitPA.Data.zero
-  let t := val (input ρ z (num 0)) source.query.answer
-  change sat (ext t (ext y (ext x (ext k (ext z ρ))))) (reading E.Coded.readAt) ↔ _
-  simp only [reading,sat_and,sat,sat_lift]
-  have same := LT3.visitChange (ext x (ext k (ext z ρ))) t y (num 0)
-  constructor
-  · intro h
-    have tag : sat (ext z ρ) truthTag := Classical.byContradiction fun neg =>
-      no (readRecord ρ z k x y t (h.2 neg))
-    exact ⟨tag,same.mp (h.1 tag)⟩
-  · exact fun h => ⟨fun _ => same.mpr h.2,fun neg => (neg h.1).elim⟩
+private theorem replay (ρ : Fin 8 → M) (time s H N B P X U V T c w A F S C z D Z : M) :
+    sat (frame ρ time s H N B P X U V T c w A F S C z) tailTest ↔
+      sat (frame ρ time s H N B P X U V T c w A F S D Z) tailTest := by
+  apply agreeTail
+  unfold frame input
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inl rfl) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inr rfl)) ?_
+  refine step (.inr (.inl rfl)) ?_
+  exact fun _ _ => rfl
 
 /-- The only field required of the replacement cell is the original
 fixed coordinate at index 1. -/
@@ -136,47 +135,21 @@ theorem replaceCell [IsPA M] (ρ : Fin 8 → M) (z : M) (no : ¬ sat (ext z ρ) 
   let payload := pair (ρ 3) (pair U (pair V P))
   let b := pair (num 0) payload
   let time := val (input ρ z (num 0)) source.query.answer
-  let σ (D Z : M) : Fin 28 → M :=
-    ext S (ext F (ext A (ext w (ext c (ext D (ext T (ext V (ext U (ext X
-      (ext P (ext B (ext N (ext H (ext s
-        (ext time (input ρ Z (num 0)))))))))))))))))
+  let σ := frame ρ time s H N B P X U V T c w A F S
   have old : sat (σ C z) tailTest := by
-    simp only [tailTest,testCons]
-    exact ⟨hr,ht,he⟩
+    simp only [tailTest,sat_and,testCons]
+    exact ⟨par,hr,ht,he⟩
   refine ⟨c,b,?_⟩
   intro D digit fresh
   apply (atInput ρ (pair D b) (num 0) fresh).mpr
   constructor
   · simp only [truthTag,sat_ex]
     exact ⟨D,payload,Eq.refl _⟩
-  · have eq : agree 0 (σ C z) (σ D (pair D b)) := by
-      dsimp only [σ,input]
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inl rfl) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inr rfl)) ?_
-      refine step (.inr (.inl rfl)) ?_
-      exact fun _ _ => rfl
-    have repl := (agreeTail eq).mp old
-    simp only [tailTest,testCons] at repl
+  · have repl := (replay ρ time s H N B P X U V T c w A F S C z D (pair D b)).mp old
+    simp only [tailTest,sat_and,testCons] at repl
+    have clockEq : val (input ρ (pair D b) (num 0)) source.query.answer = time := rfl
+    rw [clockEq]
     simp only [visit,hide,sat_ex,testCons,sat_read]
-    refine ⟨s,H,N,B,P,X,U,V,T,D,c,w,A,F,S,?_,Eq.refl _,digit,repl⟩
-    simp only [parameters,testCons,sat_read] at par ⊢
-    exact par
+    exact ⟨s,H,N,B,P,X,U,V,T,D,c,w,A,F,S,repl.1,Eq.refl _,digit,repl.2⟩
 
 end LTF.LI

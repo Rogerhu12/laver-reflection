@@ -1,4 +1,5 @@
 import LTF.LI.Shape
+import LTF.LI.Visit
 
 /-! Old labels are closed under intersections with arbitrary rows.
 For two distinct thresholds, the smaller one can be represented below

@@ -1,4 +1,4 @@
-import LTF.LI.Visit
+import LTF.LI.Input
 
 /-! Classification of the raw edge. For a fixed trial an inhabited
 row is either a numerical initial segment or a strict cell threshold.
