@@ -9,19 +9,25 @@ open LTF.U1 LTF.U1.Arithmetic
 
 def add (x y z : Fin 165) := OpenB.read (B.ArithGraph.addition x y z)
 
+
+private def exactAt {Γ : List Formula} {p q : Formula} (d : Seq Γ p) (e : p = q) :
+    Seq Γ q := by
+  rw [← e]
+  exact d
+
 def derive : Rule (conj (mem 151 142) (add 138 142 152)) (mem 151 152) := by
   let p := conj (mem 151 142) (add 138 142 152)
   have h : Seq [p] p := Seq.top
   have a : Seq [p] (imp (add 138 142 152) (AddRight.resultAt 138 142 152)) :=
-    (((Seq.mp.liftTree (Tree.generalize 162 (Tree.generalize 140 (Tree.generalize 150
-      AddRight.derive)))).inst 138 (by decide)).inst 142 (by decide)).inst 152 (by decide)
+    exactAt ((((Seq.mp.liftTree (Tree.generalize 162 (Tree.generalize 140 (Tree.generalize 150
+      AddRight.derive)))).inst 138 (by decide +kernel)).inst 142 (by decide )).inst 152 (by decide +kernel)) (by decide +kernel)
   have r := a.mp h.second
   have f : Seq [p] (imp (Statement.inductiveAtZero.change 0 152) (transitive 152)) :=
-    (Seq.mp.liftTree (Tree.generalize 0 NatTrans.derive)).inst 152 (by decide)
+    (Seq.mp.liftTree (Tree.generalize 0 NatTrans.derive)).inst 152 (by decide +kernel)
   have s : Seq [p] (imp (mem 142 152) (all 2 (imp (mem 2 142) (mem 2 152)))) :=
-    (f.mp r.first).inst 142 (by decide)
+    (f.mp r.first).inst 142 (by decide +kernel)
   have u : Seq [mem 142 152,p] (imp (mem 151 142) (mem 151 152)) :=
-    (s.weak.mp Seq.top).inst 151 (by decide)
+    (s.weak.mp Seq.top).inst 151 (by decide +kernel)
   have n : Seq [neg (mem 151 152),p] (neg (mem 142 152)) :=
     Seq.deny ((u.mp h.first.weak).intro.weak.weak.mp Seq.top) Seq.top.weak
   have e := r.second.first.weak.mp n
@@ -33,7 +39,7 @@ def distinct : Rule (mem 151 152) (neg (eq 151 152)) := by
   have h : Seq Γ (mem 151 152) := Seq.top.weak
   have e : Seq Γ (eq 151 152) := Seq.top
   have n : Seq Γ (neg (mem 152 152)) :=
-    (Seq.mp.liftTree (Tree.generalize 20 CriticalMove.noSelf)).inst 152 (by decide)
+    (Seq.mp.liftTree (Tree.generalize 20 CriticalMove.noSelf)).inst 152 (by decide +kernel)
   exact (Seq.deny (eqMove e h rfl) n).intro.proof
 
 def absurd (p : Formula) : Rule (conj (mem 151 152) (eq 151 152)) p := by

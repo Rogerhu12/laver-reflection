@@ -1,3 +1,4 @@
+import LTF.UD1.Inst
 import LTF.UD1.AddOrder
 
 /-! Simultaneous comparison of two addition histories. The right
@@ -172,12 +173,12 @@ private def shifted := OpenB.read (B.ArithGraph.addition (158 : Fin 165) 140 150
 
 private def shiftX : Rule shifted (history 158 150) := by
   have d : Seq [] (imp shifted (history 158 150)) :=
-    (Seq.mp.liftTree (Tree.generalize 162 AddOrder.extract)).inst 158 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 162 AddOrder.extract)) 158 (by decide) (by decide +kernel)
   exact d.proof
 
 private def shiftZ : Rule secondGraph (history 158 149) := by
   have d : Seq [] (imp secondGraph (history 158 149)) :=
-    (Seq.mp.liftTree (Tree.generalize 150 shiftX)).inst 149 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 150 shiftX)) 149 (by decide) (by decide +kernel)
   exact d.proof
 
 def derive : Rule (conj AddOrder.graph secondGraph) (compareAt 150 149) := by

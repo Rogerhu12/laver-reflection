@@ -1,3 +1,4 @@
+import LTF.UD1.Inst
 import LTF.UD1.AddOrder
 
 /-! Compare all earlier values with the endpoint of one multiplication
@@ -138,13 +139,13 @@ private def nextIndex : Seq localData (all 163 (imp (slot 4 163) (link 163))) :=
 private def inputValue : Seq (point 4::localData) (link 162) := by
   have p : Seq (point 4::localData) (point 4) := Seq.top
   have b : Seq (point 4::localData) (slot 4 162) := align p.first (by decide)
-  have u : Seq localData (imp (slot 4 162) (link 162)) := nextIndex.inst 162 (by decide)
+  have u : Seq localData (imp (slot 4 162) (link 162)) := Inst.atName nextIndex 162 (by decide) (by decide +kernel)
   exact u.weak.mp b
 
 private def transition : Seq (point 4::localData) AddOrder.graph := by
   have a : Seq localData (slot 5 150) := Seq.top
   have j : Seq (point 4::localData) (imp (q 150) (plusAt 162 150)) :=
-    inputValue.inst 150 (by decide)
+    Inst.atName inputValue 150 (by decide) (by decide +kernel)
   exact j.mp (align a.weak (by decide))
 
 private def atStep := all 4 (imp (mem 4 141) (all 5 (imp (succAt 4 5)

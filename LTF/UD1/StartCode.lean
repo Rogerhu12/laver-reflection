@@ -1,3 +1,4 @@
+import LTF.UD1.Inst
 import LTF.UD1.PackingPrefix
 
 /-! The empty prefix has code zero. For the bound, extract the value
@@ -136,14 +137,14 @@ private def result := conj (nat 142)
 private def hasPower : Rule incoming (ex 136 power) := by
   have h : Seq [incoming] incoming := Seq.top
   have p : Seq [incoming] (imp (conj (nat 134) (nat 139)) (ex 142 result)) :=
-    (h.second.first.inst 134 (by decide)).inst 139 (by decide)
+    Inst.atPair h.second.first 134 139 (by decide) (by decide) (by decide) (by decide +kernel)
   have e := p.mp ((Seq.mp.liftTree naturalArgs).mp h)
   have d : Seq [incoming] (ex 136 power) := by
     apply Seq.obtainEx e _ (fresh (by decide)) (by decide)
     have t : Seq [result,incoming] result := Seq.top
     apply Seq.deny t.second.first.weak
     have n : Seq [all 136 (neg power),result,incoming] (all 136 (neg power)) := Seq.top
-    exact n.inst 142 (by decide)
+    exact Inst.atName n 142 (by decide) (by decide +kernel)
   exact d.intro.proof
 
 private def chosen := conj (vacuous 4) (conj incoming (conj power (vacuous 2)))

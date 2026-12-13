@@ -19,8 +19,8 @@ def test := all 121 (imp (nt 121) (imp under (imp above (neg proposed))))
 def positive : Rule above (pos 121) := by
   let p := conj (vacuous 3) (conj (eq 121 4) (mem 3 4))
   have d : Seq [above] (pos 121) := by
-    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ := [p,ex 4 p,above]
     have v : Seq Γ p := Seq.top
     have a : Seq Γ (mem 3 121) := by
@@ -29,14 +29,14 @@ def positive : Rule above (pos 121) := by
       exact Seq.raa v.second.second.weak n
     apply Seq.deny (Seq.pair v.first a).weak
     let k := all 157 (neg (conj (vacuous 157) (mem 157 121)))
-    exact (Seq.top : Seq (k::Γ) k).inst 3 (by decide)
+    exact (Seq.top : Seq (k::Γ) k).inst 3 (by decide +kernel)
   exact d.intro.proof
 
 def bounded : Map inputs under (mem 121 72) := by
   let p := conj (eq 121 3) (conj (Powers.expression 0 4) (mem 3 4))
   have d : Seq [under,inputs] (mem 121 72) := by
-    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ := [p,ex 4 p,under,inputs]
     have h : Seq Γ inputs := Seq.top.weak.weak.weak
     have v : Seq Γ p := Seq.top
@@ -49,7 +49,7 @@ def bounded : Map inputs under (mem 121 72) := by
   exact d.intro.intro.proof
 
 def changeGuards : Map inputs firstZero test :=
-  thenMap (View.bind 121 (by decide)
+  thenMap (View.bind 121 (by decide +kernel)
     (arr bounded (arr (liftRule positive) (same (neg proposed)))))
     (liftRule (introGuard 121 _ _))
 

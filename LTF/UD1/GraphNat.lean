@@ -45,7 +45,7 @@ private theorem substituted (x : Nat) (h : 8 ≤ x) :
   simp [X.natFm,X.natAt,X.base,X.step,X.member,X.eval,emptyAt,B.succAt,
     ZFHelpers.iffF,ZFHelpers.andF,ZFHelpers.orF,moveImp,moveNeg,
     under x 3 (by omega) (by decide),under x 4 (by omega) (by decide),
-    under x 5 (by omega) (by decide),under x 7 (by omega) (by decide)] <;> rfl
+    under x 5 (by omega) (by decide),under x 7 (by omega) (by decide)] <;> simp [Fm.rename,envAt,Fm.setAt]
 
 end
 

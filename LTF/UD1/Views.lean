@@ -12,6 +12,8 @@ abbrev Map (h p q : Formula) := Rule h (imp p q)
 
 variable {h a b c d : Formula}
 
+def recast {Γ : List Formula} (s : Seq Γ a) (p : a = b) : Seq Γ b := p ▸ s
+
 def same (a : Formula) : Map h a a :=
   (Seq.self (Γ := [h]) a).intro.proof
 

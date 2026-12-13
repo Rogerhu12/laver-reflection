@@ -50,8 +50,8 @@ def fill : Rule dataIn (imp source (locals (five entry))) := by
 def localBlock (p : Formula) := ex 123 (ex 124 (ex 125 (ex 126 p)))
 
 def liftFill : Map dataIn (localBlock source) (localBlock (locals (five entry))) :=
-  someAt 123 (by decide) (someAt 124 (by decide)
-    (someAt 125 (by decide) (someAt 126 (by decide) fill)))
+  someAt 123 (by decide +kernel) (someAt 124 (by decide +kernel)
+    (someAt 125 (by decide +kernel) (someAt 126 (by decide +kernel) fill)))
 
 def toIndices {a b c d : Formula} (i j k l : Nat) (f : a.occurs l = false)
     (g : a.occurs k = false) (u : a.occurs j = false)
@@ -90,9 +90,9 @@ def provide : Rule packed law := by
   have d := ((Seq.mp.liftTree liftFill).mp (Seq.pair h.second.second.second v)).mp
     (t.spec.spec.spec.mp v)
   have e := (Seq.mp.liftTree regroup).mp d
-  have u := Seq.gen 122 e.intro (fresh (by decide))
-  have w := Seq.gen 121 u.intro (fresh (by decide))
-  exact (Seq.gen 120 w.intro (fresh (by decide))).intro.proof
+  have u := Seq.gen 122 e.intro (fresh (by decide +kernel))
+  have w := Seq.gen 121 u.intro (fresh (by decide +kernel))
+  exact (Seq.gen 120 w.intro (fresh (by decide +kernel))).intro.proof
 
 def viewLaw := universal 120 (universal 121 (universal 122
   (existential 123 (existential 124 (existential 125 (existential 126 (five actual)))))))
@@ -102,10 +102,10 @@ def replaceFive : Map sizeHyp (five entry) (five actual) :=
     (pair (withSize 120 122 125) (pair (withSize 120 123 126) (withSize 124 125 126))))
 
 def transport : Map sizeHyp law viewLaw :=
-  underUniversal 120 (by decide) read120 (underUniversal 121 (by decide) read121
-    (underUniversal 122 (by decide) read122 (underExistential 123 (by decide) show123
-      (underExistential 124 (by decide) show124 (underExistential 125 (by decide) show125
-        (underExistential 126 (by decide) show126 replaceFive))))))
+  underUniversal 120 (by decide +kernel) read120 (underUniversal 121 (by decide +kernel) read121
+    (underUniversal 122 (by decide +kernel) read122 (underExistential 123 (by decide +kernel) show123
+      (underExistential 124 (by decide +kernel) show124 (underExistential 125 (by decide +kernel) show125
+        (underExistential 126 (by decide +kernel) show126 replaceFive))))))
 
 def translated : Rule packed viewLaw := withData provide (strengthen sizeFacts transport)
 

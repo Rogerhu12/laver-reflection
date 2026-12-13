@@ -11,6 +11,12 @@ open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Arithmetic
 open Iteration (N fresh give)
 
+
+private def exactAt {Γ : List Formula} {p q : Formula} (d : Seq Γ p) (e : p = q) :
+    Seq Γ q := by
+  rw [← e]
+  exact d
+
 private def weightIn := conj mulLaw (conj (nat 136) (N 122))
 private def limitIn := conj mulLaw (conj (nat 136) (nat 134))
 private def valueIn := conj addLaw (conj (N 2) (nat 138))
@@ -20,11 +26,11 @@ private def makeWeight : Rule weightIn (ex 138 weight) := by
   have g := (Seq.mp.liftTree (Address.existence B.ArithGraph.multiplication)).mp h.first
   let w := conj (nat 142) (mul 136 122 142)
   have t : Seq [weightIn] (imp (conj (nat 136) (nat 122)) (ex 142 w)) :=
-    (g.inst 136 (by decide)).inst 122 (by decide)
-  have n : Seq [weightIn] (nat 122) := Alpha.convert h.second.second (by decide)
+    exactAt ((g.inst 136 (by decide +kernel)).inst 122 (by decide +kernel)) (by decide +kernel)
+  have n : Seq [weightIn] (nat 122) := Alpha.convert h.second.second (by decide +kernel)
   have d : Seq [weightIn] (ex 138 weight) := by
-    apply Seq.obtainEx (t.mp (Seq.pair h.second.first n)) _ (fresh (by decide)) (by decide)
-    exact give 142 (Seq.top : Seq [w,weightIn] w) (by decide) rfl
+    apply Seq.obtainEx (t.mp (Seq.pair h.second.first n)) _ (fresh (by decide +kernel)) (by decide +kernel)
+    exact give 142 (Seq.top : Seq [w,weightIn] w) (by decide +kernel) (by decide +kernel)
   exact d.intro.proof
 
 private def makeLimit : Rule limitIn (ex 133 limit) := by
@@ -32,10 +38,10 @@ private def makeLimit : Rule limitIn (ex 133 limit) := by
   have g := (Seq.mp.liftTree (Address.existence B.ArithGraph.multiplication)).mp h.first
   let w := conj (nat 142) (mul 136 134 142)
   have t : Seq [limitIn] (imp (conj (nat 136) (nat 134)) (ex 142 w)) :=
-    (g.inst 136 (by decide)).inst 134 (by decide)
+    exactAt ((g.inst 136 (by decide +kernel)).inst 134 (by decide +kernel)) (by decide +kernel)
   have d : Seq [limitIn] (ex 133 limit) := by
-    apply Seq.obtainEx (t.mp h.second) _ (fresh (by decide)) (by decide)
-    exact give 142 (Seq.top : Seq [w,limitIn] w) (by decide) rfl
+    apply Seq.obtainEx (t.mp h.second) _ (fresh (by decide +kernel)) (by decide +kernel)
+    exact give 142 (Seq.top : Seq [w,limitIn] w) (by decide +kernel) (by decide +kernel)
   exact d.intro.proof
 
 private def makeValue : Rule valueIn (ex 137 value) := by
@@ -43,11 +49,11 @@ private def makeValue : Rule valueIn (ex 137 value) := by
   have g := (Seq.mp.liftTree (Address.existence B.ArithGraph.addition)).mp h.first
   let w := conj (nat 142) (add 2 138 142)
   have t : Seq [valueIn] (imp (conj (nat 2) (nat 138)) (ex 142 w)) :=
-    (g.inst 2 (by decide)).inst 138 (by decide)
-  have n : Seq [valueIn] (nat 2) := Alpha.convert h.second.first (by decide)
+    exactAt ((g.inst 2 (by decide +kernel)).inst 138 (by decide +kernel)) (by decide +kernel)
+  have n : Seq [valueIn] (nat 2) := Alpha.convert h.second.first (by decide +kernel)
   have d : Seq [valueIn] (ex 137 value) := by
-    apply Seq.obtainEx (t.mp (Seq.pair n h.second.second)) _ (fresh (by decide)) (by decide)
-    exact give 142 (Seq.top : Seq [w,valueIn] w) (by decide) rfl
+    apply Seq.obtainEx (t.mp (Seq.pair n h.second.second)) _ (fresh (by decide +kernel)) (by decide +kernel)
+    exact give 142 (Seq.top : Seq [w,valueIn] w) (by decide +kernel) (by decide +kernel)
   exact d.intro.proof
 
 def digitInput := conj addLaw (conj mulLaw (conj (succAt 4 5) (conj (N 2)
@@ -67,12 +73,12 @@ def write : Rule digitInput (ex 137 chosen) := by
   have r := (Seq.mp.liftTree makeWeight).mp (Seq.pair m (Seq.pair n x.first))
   have t := (Seq.mp.liftTree makeLimit).mp (Seq.pair m (Seq.pair n b))
   have d : Seq [digitInput] (ex 137 chosen) := by
-    apply Seq.obtainEx r _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx r _ (fresh (by decide +kernel)) (by decide +kernel)
     have w : Seq [weight,digitInput] weight := Seq.top
     have e := (Seq.mp.liftTree makeValue).mp
       (Seq.pair h.first.weak (Seq.pair p.first.weak w.first))
-    apply Seq.obtainEx e _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx t.weak.weak _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx e _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx t.weak.weak _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ := [limit,value,weight,digitInput]
     have v : Seq Γ value := Seq.top.weak
     have a : Seq Γ entries := Seq.pair h.first.weak.weak.weak
@@ -86,7 +92,7 @@ def write : Rule digitInput (ex 137 chosen) := by
 def allowedDigit : Rule (conj (succAt 70 134) (mem 122 70)) (mem 122 134) := by
   let H := conj (succAt 70 134) (mem 122 70)
   have h : Seq [H] H := Seq.top
-  have s : Seq [H] (iff (mem 122 134) (le 122 70)) := h.first.inst 122 (by decide)
+  have s : Seq [H] (iff (mem 122 134) (le 122 70)) := h.first.inst 122 (by decide +kernel)
   exact (s.second.mp (Seq.intro (Seq.boom h.second.weak Seq.top))).intro.proof
 
 #print axioms write

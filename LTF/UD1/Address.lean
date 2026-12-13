@@ -1,3 +1,4 @@
+import LTF.UD1.Inst
 import LTF.UD1.PackingPrefix
 import LTF.UD1.Bounds
 
@@ -48,13 +49,13 @@ def size : Rule side (ex 135 area) := by
   have g := (Seq.mp.liftTree (existence B.ArithGraph.multiplication)).mp h.second
   let w := conj (nat 142) (read (B.ArithGraph.multiplication (70 : Fin 160) 70 142))
   have u : Seq [side] (imp (conj (nat 70) (nat 70)) (ex 142 w)) :=
-    (g.inst 70 (by decide)).inst 70 (by decide)
+    Inst.atPair g 70 70 (by decide) (by decide) (by decide) (by decide +kernel)
   have d : Seq [side] (ex 135 area) := by
     apply Seq.obtainEx (u.mp (Seq.pair h.first h.first)) _ (fresh (by decide)) (by decide)
     have t : Seq [w,side] w := Seq.top
     apply Seq.deny t.weak
     have n : Seq [all 135 (neg area),w,side] (all 135 (neg area)) := Seq.top
-    exact n.inst 142 (by decide)
+    exact Inst.atName n 142 (by decide) (by decide +kernel)
   exact d.intro.proof
 
 private def offset := conj (nat 127) (read (B.ArithGraph.multiplication (70 : Fin 160) 120 127))
@@ -66,13 +67,13 @@ private def multiply : Rule (conj side (nat 120)) (ex 127 offset) := by
   have g := (Seq.mp.liftTree (existence B.ArithGraph.multiplication)).mp h.first.second
   let w := conj (nat 142) (read (B.ArithGraph.multiplication (70 : Fin 160) 120 142))
   have u : Seq [H] (imp (conj (nat 70) (nat 120)) (ex 142 w)) :=
-    (g.inst 70 (by decide)).inst 120 (by decide)
+    Inst.atPair g 70 120 (by decide) (by decide) (by decide) (by decide +kernel)
   have d : Seq [H] (ex 127 offset) := by
     apply Seq.obtainEx (u.mp (Seq.pair h.first.first h.second)) _ (fresh (by decide)) (by decide)
     have t : Seq [w,H] w := Seq.top
     apply Seq.deny t.weak
     have n : Seq [all 127 (neg offset),w,H] (all 127 (neg offset)) := Seq.top
-    exact n.inst 142 (by decide)
+    exact Inst.atName n 142 (by decide) (by decide +kernel)
   exact d.intro.proof
 
 private def add : Rule (conj addLaw (conj (nat 121) (nat 127))) (ex 128 position) := by
@@ -81,13 +82,13 @@ private def add : Rule (conj addLaw (conj (nat 121) (nat 127))) (ex 128 position
   have g := (Seq.mp.liftTree (existence B.ArithGraph.addition)).mp h.first
   let w := conj (nat 142) (read (B.ArithGraph.addition (121 : Fin 160) 127 142))
   have u : Seq [H] (imp (conj (nat 121) (nat 127)) (ex 142 w)) :=
-    (g.inst 121 (by decide)).inst 127 (by decide)
+    Inst.atPair g 121 127 (by decide) (by decide) (by decide) (by decide +kernel)
   have d : Seq [H] (ex 128 position) := by
     apply Seq.obtainEx (u.mp h.second) _ (fresh (by decide)) (by decide)
     have t : Seq [w,H] w := Seq.top
     apply Seq.deny t.second.weak
     have n : Seq [all 128 (neg position),w,H] (all 128 (neg position)) := Seq.top
-    exact n.inst 142 (by decide)
+    exact Inst.atName n 142 (by decide) (by decide +kernel)
   exact d.intro.proof
 
 def addresses := all 120 (all 121 (imp rowCol (ex 128 address)))

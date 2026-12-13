@@ -26,14 +26,14 @@ def back : Map sizeHyp (evalAt 1 144) (eq 70 144) := by
   have e := ((Seq.mp.liftTree sizeBack).mp h).mp Seq.top
   have a : Seq Γ (imp (eq 144 50) (eq 70 50)) :=
     (Seq.ax (.eqChange 144 70 (eq 144 50) rfl)).mp e
-  have u : Seq Γ (imp (eq 144 144) (eq 70 144)) := (Seq.gen 50 a (fresh (by decide))).inst 144 (by decide)
+  have u : Seq Γ (imp (eq 144 144) (eq 70 144)) := (Seq.gen 50 a (fresh (by decide +kernel))).inst 144 (by decide +kernel)
   exact (u.mp (Seq.ax (.refl 144))).intro.intro.proof
 
 def backSize : Sub setup sizeTerm (eq 70) := by
   have u : Sub sizeHyp sizeTerm (eq 70) :=
     substitute (p:=sizeTerm) (q:=eq 70)
       (by unfold sizeTerm; rw [change_same]; exact back)
-      (by decide) (by unfold sizeTerm; rw [change_same]; decide)
+      (by decide +kernel) (by unfold sizeTerm; rw [change_same]; decide +kernel)
       (by intro i; unfold sizeTerm; rw [change_same]) (fun _ => rfl)
   exact fun i l v => strengthen project (u i l v)
 
@@ -41,7 +41,7 @@ def rowAt : Map setup (lit 1 144) (eq 120 144) := by
   let Γ := [lit 1 144,setup]
   have h : Seq Γ setup := Seq.top.weak
   have r : Seq Γ (imp oneAtRow (imp (lit 1 144) (eq 120 144))) :=
-    ((Seq.mp.liftTree AddOne.oneUnique).inst 120 (by decide)).inst 144 (by decide)
+    ((Seq.mp.liftTree AddOne.oneUnique).inst 120 (by decide +kernel)).inst 144 (by decide +kernel)
   exact ((r.mp h.second.first).mp Seq.top).intro.intro.proof
 
 def outAt : Map setup (lit 0 144) (eq 122 144) := by
@@ -49,7 +49,7 @@ def outAt : Map setup (lit 0 144) (eq 122 144) := by
   have h : Seq Γ setup := Seq.top.weak
   have t := Tree.generalize 8 (Tree.generalize 4 emptyUnique)
   have r : Seq Γ (imp zeroAtOutput (imp (lit 0 144) (eq 122 144))) :=
-    ((Seq.mp.liftTree t).inst 122 (by decide)).inst 144 (by decide)
+    ((Seq.mp.liftTree t).inst 122 (by decide +kernel)).inst 144 (by decide +kernel)
   exact ((r.mp h.second.second).mp Seq.top).intro.intro.proof
 
 def oneView (i : Nat) := (lit 1 144).change 144 i
@@ -58,17 +58,17 @@ def zeroView (i : Nat) := (lit 0 144).change 144 i
 def backRow : Sub setup oneView (eq 120) :=
   substitute (p:=oneView) (q:=eq 120)
     (by unfold oneView; rw [change_same]; exact rowAt)
-    (by decide) (by unfold oneView; rw [change_same]; decide)
+    (by decide +kernel) (by unfold oneView; rw [change_same]; decide +kernel)
     (by intro i; unfold oneView; rw [change_same]) (fun _ => rfl)
 
 def backOut : Sub setup zeroView (eq 122) :=
   substitute (p:=zeroView) (q:=eq 122)
     (by unfold zeroView; rw [change_same]; exact outAt)
-    (by decide) (by unfold zeroView; rw [change_same]; decide)
+    (by decide +kernel) (by unfold zeroView; rw [change_same]; decide +kernel)
     (by intro i; unfold zeroView; rw [change_same]) (fun _ => rfl)
 
 def toDigit : Map setup proposed digit :=
-  applyCell (clear (by decide)) backSize backRow (reflSub (eq 121)) backOut
+  applyCell (clear (by decide +kernel)) backSize backRow (reflSub (eq 121)) backOut
 
 def firstZero := all 121 (imp (mem 121 72) (imp (pos 121) (neg proposed)))
 def premise := conj sizeHyp (GuardBounds.guarded (neg digit))
@@ -77,18 +77,18 @@ def refute : Rule premise firstZero := by
   let Γ := [pos 121,mem 121 72,premise]
   have h : Seq Γ premise := Seq.top.weak.weak
   have i : Seq Γ (ex 120 oneAtRow) := Alpha.convert
-    (Seq.mp.liftTree AddOne.oneExists) (by decide)
-  have v : Seq Γ (ex 122 zeroAtOutput) := Alpha.convert (Seq.ax .empty) (by decide)
+    (Seq.mp.liftTree AddOne.oneExists) (by decide +kernel)
+  have v : Seq Γ (ex 122 zeroAtOutput) := Alpha.convert (Seq.ax .empty) (by decide +kernel)
   have r : Seq Γ (neg proposed) := by
-    apply Seq.obtainEx i _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx v.weak _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx i _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx v.weak _ (fresh (by decide +kernel)) (by decide +kernel)
     let Δ := zeroAtOutput::oneAtRow::Γ
     have u : Seq Δ setup := Seq.pair h.first.weak.weak (Seq.pair Seq.top.weak Seq.top)
     have a : Seq Δ (mem 121 72) := Seq.top.weak.weak.weak
     have b : Seq Δ (pos 121) := Seq.top.weak.weak
     have n := ((((h.second.weak.weak.spec.mp u.second.first).spec.mp u.second.second).spec.mp a).mp b)
     exact Seq.deny (((Seq.mp.liftTree toDigit).mp u).weak.mp Seq.top) n.weak
-  exact (Seq.gen 121 r.intro.intro (fresh (by decide))).intro.proof
+  exact (Seq.gen 121 r.intro.intro (fresh (by decide +kernel))).intro.proof
 
 def exclude : Rule exactCode firstZero :=
   cut (both (cut project sizeFacts) GuardBounds.reverseLookup) refute

@@ -46,6 +46,10 @@ private def under {i j : Nat} {a b p q : Formula}
   have t : Seq [r] (imp b q) := e ▸ w.inst j s
   exact (Seq.gen j t (by simp [Fresh,r,f])).intro.proof
 
+private def recast {p q v w : Formula} (a : Rule p q) (h : p = v) (t : q = w) : Rule v w := by
+  rw [← h, ← t]
+  exact a
+
 private def liftAddCore : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 160) 141 142))
     (OpenB.read (B.ArithGraph.addition (140 : Fin 165) 141 142)) := by
@@ -102,7 +106,7 @@ private def liftMulCore : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact liftMulCoreInner
+    exact recast liftMulCoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def liftPowCoreInnerInner : Rule
@@ -148,7 +152,7 @@ private def liftPowCoreInner : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact liftPowCoreInnerInner
+    exact recast liftPowCoreInnerInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def liftPowCore : Rule
@@ -181,7 +185,7 @@ private def liftPowCore : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact liftPowCoreInner
+    exact recast liftPowCoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def liftAdd : Tree (all 140 (all 141 (all 142 (imp
@@ -271,7 +275,7 @@ private def lowerMulCore : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact lowerMulCoreInner
+    exact recast lowerMulCoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def lowerMul : Tree (all 140 (all 141 (all 142 (imp

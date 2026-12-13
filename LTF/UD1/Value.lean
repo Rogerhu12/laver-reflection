@@ -39,12 +39,12 @@ def readSize : Rule (evalAt 1 144) (pow2 1 144) := by
   have h : Seq Γ t := Seq.top
   have m : Seq Γ (imp (eq 1 50) (eq 149 50)) :=
     (Seq.ax (.eqChange 1 149 (eq 1 50) rfl)).mp h.second.first
-  have v : Seq Γ (imp (eq 1 1) (eq 149 1)) := (Seq.gen 50 m (fresh (by decide))).inst 1 (by decide)
+  have v : Seq Γ (imp (eq 1 1) (eq 149 1)) := (Seq.gen 50 m (fresh (by decide +kernel))).inst 1 (by decide +kernel)
   have e := v.mp (Seq.ax (.refl 1))
-  have a : Seq Γ (rawPow 1 144) := eqMove e h.second.second (by decide)
+  have a : Seq Γ (rawPow 1 144) := recast (eqMove e h.second.second (by decide +kernel)) (by decide +kernel)
   have r : Seq [evalAt 1 144] (pow2 1 144) := by
-    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 158 (Seq.pair h.first ((Seq.mp.liftTree contract).mp a))
   exact r.intro.proof
 
@@ -54,13 +54,13 @@ def sizeForward : Map sizeHyp (eq 70 144) (evalAt 1 144) := by
   let Γ := [t,eq 70 144,sizeHyp]
   have h : Seq [eq 70 144,sizeHyp] sizeHyp := Seq.top.weak
   have d : Seq [eq 70 144,sizeHyp] (evalAt 1 144) := by
-    apply Seq.obtainEx h.second.first _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx h.second.first _ (fresh (by decide +kernel)) (by decide +kernel)
     have a : Seq Γ t := Seq.top
     have e : Seq Γ (eq 70 144) := Seq.top.weak
-    have b : Seq Γ (rawPow 1 144) := eqMove e ((Seq.mp.liftTree enlarge).mp a.second) (by decide)
+    have b : Seq Γ (rawPow 1 144) := recast (eqMove e ((Seq.mp.liftTree enlarge).mp a.second) (by decide +kernel)) (by decide +kernel)
     apply Seq.witness 158
     apply Seq.deny (Seq.pair a.first (Seq.pair (Seq.ax (.refl 1)) b)).weak
-    exact (Seq.top : Seq (all 149 (neg r)::Γ) (all 149 (neg r))).inst 1 (by decide)
+    exact recast ((Seq.top : Seq (all 149 (neg r)::Γ) (all 149 (neg r))).inst 1 (by decide +kernel)) (by decide +kernel)
   exact d.intro.intro.proof
 
 def sizeBack : Map sizeHyp (evalAt 1 144) (eq 144 70) := by
@@ -93,12 +93,12 @@ def substitute {h : Formula} {p q : TermView}
 def sizeSub : Sub sizeHyp (eq 70) sizeTerm :=
   substitute (p:=eq 70) (q:=sizeTerm)
     (by unfold sizeTerm; rw [change_same]; exact sizeForward)
-    (by decide) (by unfold sizeTerm; rw [change_same]; decide)
+    (by decide +kernel) (by unfold sizeTerm; rw [change_same]; decide +kernel)
     (fun _ => rfl) (by intro i; unfold sizeTerm; rw [change_same])
 
 def withSize (a b x : Nat) :
     Map sizeHyp (entry a b x) (cell sizeTerm (eq a) (eq b) (eq x)) :=
-  applyCell (clear (by decide)) sizeSub (reflSub _) (reflSub _) (reflSub _)
+  applyCell (clear (by decide +kernel)) sizeSub (reflSub _) (reflSub _) (reflSub _)
 
 #print axioms sizeForward
 #print axioms sizeBack

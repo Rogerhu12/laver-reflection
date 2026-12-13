@@ -23,21 +23,21 @@ def onSquare : Rule packed allCells := by
   let Γ := [mem 121 70,mem 120 70,packed]
   have r : Seq Γ rowCol := Seq.pair Seq.top.weak Seq.top
   have e : Seq Γ (someIndex 122 digit) := by
-    apply Seq.obtainEx (d.spec.spec.weak.weak.mp r) _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx (d.spec.spec.weak.weak.mp r) _ (fresh (by decide +kernel)) (by decide +kernel)
     let t := conj (mem 122 70) (conj Digits.product digit)
     have a : Seq (t::Γ) t := Seq.top
     exact Seq.witness 122 (Seq.pair a.first a.second.second)
-  have u := Seq.gen 121 e.intro (fresh (by decide))
-  exact (Seq.gen 120 u.intro (fresh (by decide))).intro.proof
+  have u := Seq.gen 121 e.intro (fresh (by decide +kernel))
+  exact (Seq.gen 120 u.intro (fresh (by decide +kernel))).intro.proof
 
 def actual (a b x : Nat) := cell sizeTerm (eq a) (eq b) (eq x)
 def checkedCells := universal 120 (universal 121 (existential 122 (actual 120 121 122)))
 
 def translatedCells : Rule packed checkedCells :=
   withData onSquare (strengthen sizeFacts
-    (underUniversal 120 (by decide) read120
-      (underUniversal 121 (by decide) read121
-        (underExistential 122 (by decide) show122 (withSize 120 121 122)))))
+    (underUniversal 120 (by decide +kernel) read120
+      (underUniversal 121 (by decide +kernel) read121
+        (underExistential 122 (by decide +kernel) show122 (withSize 120 121 122)))))
 
 def cells : Rule packed Witness.cells :=
   cut translatedCells (Alpha.sound 300 _ _ (by decide +kernel))

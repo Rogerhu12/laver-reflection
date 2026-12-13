@@ -14,6 +14,12 @@ private theorem fresh {i : Nat} {Γ : List Formula}
   intro p hp
   simpa using List.all_eq_true.mp h p hp
 
+
+private def exactAt {Γ : List Formula} {p q : Formula} (d : Seq Γ p) (e : p = q) :
+    Seq Γ q := by
+  rw [← e]
+  exact d
+
 def smallPower (z : Fin 7) := OpenB.read (B.ArithGraph.exponentiation (5 : Fin 7) 6 z)
 def expression (s : Nat) (z : Fin 7) :=
   ex 5 (ex 6 (conj (two 5) (conj (eq s 6) (smallPower z))))
@@ -26,12 +32,12 @@ private def readSize (a : Rule (smallPower 3) (power 5 6 3)) :
     have n : Seq [neg (eq 6 1),u] (neg (eq 6 1)) := Seq.top
     exact Seq.raa (Seq.ax (.refl 6)) (eqMove h.second.first.weak n rfl)
   have p : Seq [u] (power 5 1 3) :=
-    eqMove f ((Seq.mp.liftTree a).mp h.second.second) (by decide)
+    exactAt (eqMove f ((Seq.mp.liftTree a).mp h.second.second) (by decide +kernel)) (by decide +kernel)
   have d : Seq [u] (pow2 1 3) := by
     apply Seq.deny (Seq.pair h.first p).weak
     let t := all 158 (neg (conj (two 158) (power 158 1 3)))
-    exact (Seq.top : Seq [t,u] t).inst 5 (by decide)
-  exact forgetOne 5 (by decide) (forgetOne 6 (by decide) d.intro.proof)
+    exact exactAt ((Seq.top : Seq [t,u] t).inst 5 (by decide +kernel)) (by decide +kernel)
+  exact forgetOne 5 (by decide +kernel) (forgetOne 6 (by decide +kernel) d.intro.proof)
 
 private def readThreshold (a : Rule (smallPower 4) (power 5 6 4)) :
     Rule (expression 0 4) (pow2 0 4) := by
@@ -41,12 +47,12 @@ private def readThreshold (a : Rule (smallPower 4) (power 5 6 4)) :
     have n : Seq [neg (eq 6 0),u] (neg (eq 6 0)) := Seq.top
     exact Seq.raa (Seq.ax (.refl 6)) (eqMove h.second.first.weak n rfl)
   have p : Seq [u] (power 5 0 4) :=
-    eqMove f ((Seq.mp.liftTree a).mp h.second.second) (by decide)
+    exactAt (eqMove f ((Seq.mp.liftTree a).mp h.second.second) (by decide +kernel)) (by decide +kernel)
   have d : Seq [u] (pow2 0 4) := by
     apply Seq.deny (Seq.pair h.first p).weak
     let t := all 158 (neg (conj (two 158) (power 158 0 4)))
-    exact (Seq.top : Seq [t,u] t).inst 5 (by decide)
-  exact forgetOne 5 (by decide) (forgetOne 6 (by decide) d.intro.proof)
+    exact exactAt ((Seq.top : Seq [t,u] t).inst 5 (by decide +kernel)) (by decide +kernel)
+  exact forgetOne 5 (by decide +kernel) (forgetOne 6 (by decide +kernel) d.intro.proof)
 
 /-- Compare any result of the level expression in the translated atom. -/
 def sizeFromLaw (a : Rule (smallPower 3) (power 5 6 3)) :
@@ -54,7 +60,7 @@ def sizeFromLaw (a : Rule (smallPower 3) (power 5 6 3)) :
   let Γ := [expression 1 3,pow2 1 70,powLaw]
   have h : Seq Γ powLaw := Seq.top.weak.weak
   have t : Seq Γ (imp (pow2 1 3) (imp (pow2 1 70) (eq 3 70))) :=
-    ((Seq.mp.liftTree atLevel).mp h).inst 3 (by decide)
+    exactAt (((Seq.mp.liftTree atLevel).mp h).inst 3 (by decide +kernel)) (by decide +kernel)
   have v := (t.mp ((Seq.mp.liftTree (readSize a)).mp (Seq.top : Seq Γ (expression 1 3)))).mp
     (Seq.top.weak : Seq Γ (pow2 1 70))
   exact v.intro.intro.intro.proof
@@ -64,7 +70,7 @@ def thresholdFromLaw (a : Rule (smallPower 4) (power 5 6 4)) :
   let Γ := [expression 0 4,pow2 0 72,powLaw]
   have h : Seq Γ powLaw := Seq.top.weak.weak
   have t : Seq Γ (imp (pow2 0 4) (imp (pow2 0 72) (eq 4 72))) :=
-    ((Seq.mp.liftTree atInput).mp h).inst 4 (by decide)
+    exactAt (((Seq.mp.liftTree atInput).mp h).inst 4 (by decide +kernel)) (by decide +kernel)
   have v := (t.mp ((Seq.mp.liftTree (readThreshold a)).mp (Seq.top : Seq Γ (expression 0 4)))).mp
     (Seq.top.weak : Seq Γ (pow2 0 72))
   exact v.intro.intro.intro.proof
@@ -83,8 +89,8 @@ private def reject (p : Tree powLaw) (a : Rule (smallPower 3) (power 5 6 3))
   let Γ := [ex 3 (ex 4 proposed),data]
   have h : Seq Γ data := Seq.top.weak
   have d : Seq Γ (mem 70 72) := by
-    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
     let Δ := proposed::ex 4 proposed::Γ
     have w : Seq Δ proposed := Seq.top
     have x := ((Seq.mp.liftTree (valueSize p a)).mp h.first.weak.weak).mp w.first
