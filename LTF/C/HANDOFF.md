@@ -117,14 +117,23 @@ cat LTF/C/tests/{AgainstB,OpenB,Direct}.lean.in | lake env lean --stdin
 The joint test passed against B at 9141f25. Audited axioms are contained in
 `propext`, `Classical.choice`, `Quot.sound`.
 
-The two latest component proofs in `RankBridge` and `SuccTrans` passed
+The component proofs in `RankBridge` and `SuccTrans` passed
 individual Lean checks. Their final assembly in `Endpoint`, the new
-audit lines and the following test are pending a complete build.
+audit lines and the following tests are pending a complete build.
 The test uses the two actual rank stage subformulas and ignores the
 unused function clause. The command is for a joint checkout with B.
 
 ```sh
 { echo 'import LTF.C.Endpoint'
-  cat LTF/C/tests/{AgainstB,OpenB,Rank}.lean.in
+  cat LTF/C/tests/{AgainstB,OpenB,Direct,Rank,Growth}.lean.in
 } | lake env lean --stdin
 ```
+
+`tests/Growth.lean.in` is unverified source. It uses separation-based
+induction for transitivity of the natural index, then retrieves the
+predecessor of any given sequence entry. The intended invariant is
+that each sequence value moves up whenever its image is below the
+domain height. `CriticalMove.members` remains an object-language
+premise of this invariant. `Direct.withStages` still requires both
+`Checked prepared` and `Checked readout`. Keep the three-fragment
+`Direct.assemble` interface for downstream users.
