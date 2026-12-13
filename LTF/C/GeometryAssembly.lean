@@ -1,3 +1,4 @@
+import LTF.C.CarrierEnds
 import LTF.C.GeometryTable
 import LTF.C.GeometryCarrier
 import LTF.C.GeometryCuts
@@ -27,8 +28,6 @@ structure Remaining where
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
   exitCut : Rule restricted (escapes 53)
-  unit : Rule carrierData (elt I)
-  generator : Rule carrierData (elt g)
   closure : Rule products onCarrier
   units : Rule ready Stage.units
   readings : Rule ready Distribution.readings
@@ -76,14 +75,14 @@ end
 def graphStep (a : Remaining) : Rule ready LocalProduct.graphs := by
   have h : Seq [ready] ready := Seq.top
   have c := h.first.first
-  have ends := Seq.pair ((Seq.mp.liftTree a.unit).mp c) ((Seq.mp.liftTree a.generator).mp c)
+  have ends := Seq.pair ((Seq.mp.liftTree unit).mp c) ((Seq.mp.liftTree generator).mp c)
   have m := (Seq.mp.liftTree total).mp h
   have u := (Seq.mp.liftTree a.units).mp h
   have r := (Seq.mp.liftTree a.readings).mp h
   have b := (Seq.mp.liftTree cover).mp c
   exact (Seq.pair ends (Seq.pair m (Seq.pair u (Seq.pair r b)))).intro.proof
 
-def orbitStep (a : Remaining) : Rule powers
+def orbitStep : Rule powers
     (conj Stage.links (conj Stage.leftData Right.powers)) := by
   have h : Seq [powers] powers := Seq.top
   have l := h.first
@@ -105,7 +104,7 @@ def orbitStep (a : Remaining) : Rule powers
   have b := l.second.second.second
   have graph : Seq [powers] Orbit.graphLaws := Seq.pair b.first
     (Seq.pair ((Seq.mp.liftTree bounded).mp l) (Seq.pair b.second.first
-      (Seq.pair b.second.second ((Seq.mp.liftTree (realized a.generator)).mp l))))
+      (Seq.pair b.second.second ((Seq.mp.liftTree (realized generator)).mp l))))
   exact (Seq.pair link (Seq.pair (Seq.pair ((Seq.mp.liftTree boundTrans).mp l) graph)
     p.second.first)).intro.proof
 
@@ -113,7 +112,7 @@ def criticalStep (a : Remaining) : Rule system Stage.criticalData := by
   have h : Seq [system] system := Seq.top
   have p := h.first
   have c : Seq [system] carrierData := p.first.first.first.first.first.first
-  have d : Rule system Diagonal.localLaws := parallelRules (action a.generator)
+  have d : Rule system Diagonal.localLaws := parallelRules (action generator)
     (parallelRules restrictDiagonal (parallelRules common a.transport))
   exact (Seq.pair ((Seq.mp.liftTree diagonalFree).mp c)
     (Seq.pair ((Seq.mp.liftTree start).mp p)
@@ -128,7 +127,7 @@ def setup (a : Remaining) : Rule system LocalProduct.setup := by
   have n : Seq [system] Statement.inductiveAtZero :=
     r.first.first.first.first.first.first.first.first.first
   have m := Seq.pair ((Seq.mp.liftTree (graphStep a)).mp r)
-    ((Seq.mp.liftTree (orbitStep a)).mp h.first)
+    ((Seq.mp.liftTree orbitStep).mp h.first)
   have l := (Seq.mp.liftTree (localStep a.interpolate a.agree)).mp t
   have u := (Seq.mp.liftTree (familyStep a.interpolate a.agree)).mp r
   exact (Seq.pair n (Seq.pair m (Seq.pair l
@@ -145,7 +144,7 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have k := bindStep [Diagonal.cuts] (by decide) cutRows endStep
   have j := bindStep [Right.U,Right.P] (by decide) a.right k
   have i := bindStep [Right.L,Orbit.Q,X] (by decide) a.left j
-  have h := bindStep [R,segments] (by decide) (chooseG a.generator) i
+  have h := bindStep [R,segments] (by decide) (chooseG generator) i
   have m : Rule products ready := retain (parallelRules a.closure single)
   have f := bindStep [Stage.table] (by decide) table (compose m h)
   have e := bindStep [Stage.carrier,H,A,I,g] (by decide) carrier f
