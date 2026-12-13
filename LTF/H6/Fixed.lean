@@ -112,47 +112,8 @@ theorem sameHeight : Proof [] (.eq (Laver.Arith.next stage) I.Lines.Reading.heig
   change S (add (ρ 0) (num 2)) = add (ρ 0) (num 3)
   rw [A.Model.numeral 2,A.Model.add_succ]
 
-/-- The old H5 level and count do not enter this call. Keep the
-outstanding line proofs explicit at exactly their arithmetic contexts. -/
-theorem consume
-    (d : I.Coordinates)
-    (cover : Proof I.Schedule.bad (.all (.ex r.plan.schedule.batch.cover)))
-    (beginning : Proof (semanticCtx truth) (Block.beginBlock block))
-    (one : Proof (semanticCtx truth) (Block.openBinder block))
-    (endAt : Proof (semanticCtx truth) (Block.matrix block))
-    (logic : Proof (Time.context r) (.imp (I.Lines.table truth).logic (I.Lines.valid truth)))
-    (zf : Proof (Time.context r) (.imp (I.Lines.table truth).zf (I.Lines.valid truth)))
-    (high : Proof (Time.selected r) (r.level.inst I.Lines.Reading.height))
-    (mp : Proof (Time.context r) (.imp (I.Lines.table truth).mp (I.Lines.valid truth)))
-    (gen : Proof (Time.context r) (.imp (I.Lines.table truth).gen (I.Lines.valid truth))) :
-    PA (.imp ltSentence I.reflection) :=
-  Time.lower candidate extra block truth level d cover beginning one endAt
-    logic zf high backAt baseAt mp gen
-
-open LTF.I.Direct (Recode independent implementation)
-
-/-- Consumer type test using the independent formulas. -/
-example (c : B.UpperInput) (hc : Recode independent implementation)
-    (ic : Recode implementation independent)
-    (d : I.Coordinates)
-    (cover : Proof I.Schedule.bad (.all (.ex r.plan.schedule.batch.cover)))
-    (beginning : Proof (semanticCtx truth) (Block.beginBlock block))
-    (one : Proof (semanticCtx truth) (Block.openBinder block))
-    (endAt : Proof (semanticCtx truth) (Block.matrix block))
-    (logic : Proof (Time.context r) (.imp (I.Lines.table truth).logic (I.Lines.valid truth)))
-    (zf : Proof (Time.context r) (.imp (I.Lines.table truth).zf (I.Lines.valid truth)))
-    (high : Proof (Time.selected r) (r.level.inst I.Lines.Reading.height))
-    (mp : Proof (Time.context r) (.imp (I.Lines.table truth).mp (I.Lines.valid truth)))
-    (gen : Proof (Time.context r) (.imp (I.Lines.table truth).gen (I.Lines.valid truth))) :
-    PA (.iff LaverReflection.LT LaverReflection.RFN) := by
-  have h : I.target := .pair (consume d cover beginning one endAt logic zf high mp gen)
-    (I.upperFromZF ⟨c⟩)
-  exact (I.Direct.target_iff H.formation H.substitution hc H.readTruth
-    A.Direct.formation A.Direct.substitution ic H.readTruthRev).mp h
-
 #print axioms ready
 #print axioms equality
 #print axioms strictAtTop
 #print axioms backAt
-#print axioms consume
 end LTF.H6

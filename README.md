@@ -20,6 +20,33 @@ Uniform reflection ranges over codes of existential arithmetic formulas,
 parameter lists and proofs of their translated closed instances. The target
 requires an actual PA derivation for these particular predicates.
 
+## Shared work queue
+
+**Every Pro session draws from [the same live queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md).**
+Finish your current assignment, fix its CI failures and immediately claim the
+first available task. Continue in this session. Do not wait for another prompt
+or start a fresh session for the next package.
+
+1. Read `QUEUE.md` at the latest tip of the **`queue` branch**. Commit your
+   claim against that exact revision. If another session wins the race,
+   refresh and try again. Only the successful claimant starts the task.
+2. Work on your own `integration/<ID>` branch. Push often and use GitHub
+   Actions for Lean compilation and replay. Follow the acceptance test in the
+   queue. Record the exact proof commit, CI run, declaration and remaining
+   inputs. Keep queue updates on `queue` and proof commits off it.
+3. After each delivery, go straight back to the live queue. If blocked,
+   record the missing statement, add its prerequisite and take another ready
+   task. If no task is ready, inspect the first open dependency, split it or
+   check outstanding runs. An empty ready list never means the proof is done.
+
+**The only finish line** is a compiled, unconditional
+`LaverReflection.pa_equivalence : Laver.Arith.PA (.iff LaverReflection.LT LaverReflection.RFN)`
+in `src/Solution/LaverReflectionSolution.lean` on `main`. The same revision
+must pass the [real comparison](src/Challenge/comparator.json) against the
+unchanged Challenge, the axiom audit and kernel replay. The comparator step
+must run. A passing package, an open Challenge compiled with a placeholder
+or a theorem with remaining hypotheses leaves the queue open.
+
 ## Where to start
 
 The [independent statement](src/Challenge/LaverReflectionChallenge.lean)
