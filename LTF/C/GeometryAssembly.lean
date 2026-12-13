@@ -1,3 +1,5 @@
+import LTF.C.LimitIndex
+import LTF.C.FirstDiagonal
 import LTF.C.OverlapImages
 import LTF.C.TableClosure
 import LTF.C.Absorption
@@ -29,13 +31,13 @@ open Height (D segments)
 set_option maxRecDepth 8192
 
 structure Remaining where
-  limit : Rule seed limits
+  limitTests : Rule seed LimitMotion.tests
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
   readings : Rule ready Distribution.readings
   interpolate : Rule Before.input Before.needed
   transferCuts : Rule carrierData Overlap.laws
-  transport : Rule system Diagonal.transport
+  diagonalTests : Rule seed FirstDiagonal.tests
 
 section
 variable {p q r : Formula}
@@ -113,7 +115,7 @@ def criticalStep (a : Remaining) : Rule system Stage.criticalData := by
   have p := h.first
   have c : Seq [system] carrierData := p.first.first.first.first.first.first
   have d : Rule system Diagonal.localLaws := parallelRules (action generator)
-    (parallelRules restrictDiagonal (parallelRules common a.transport))
+    (parallelRules restrictDiagonal (parallelRules common (FirstDiagonal.derive a.diagonalTests)))
   exact (Seq.pair ((Seq.mp.liftTree diagonalFree).mp c)
     (Seq.pair ((Seq.mp.liftTree start).mp p)
     (Seq.pair ((Seq.mp.liftTree below).mp p)
@@ -153,7 +155,7 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have l : Rule restricted frame :=
     retain (parallelRules a.includeLevels (parallelRules a.restrictMap Escape.build))
   have b := bindStep [92,53] (by decide) maps (compose l d)
-  exact compose (retain a.limit) (bindStep [30,91] (by decide) levelsAt b)
+  exact compose (retain (LimitIndex.build a.limitTests)) (bindStep [30,91] (by decide) levelsAt b)
 
 
 def segmentTree (a : Remaining) : Tree Direct.segmentInput := by
