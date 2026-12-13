@@ -33,7 +33,7 @@ theorem rooted (ρ : Fin 8 → M) (x y : M) :
       sat (ext rootName (ext y ρ)) Signs.interior := by
   simp only [Signs.interior,both,sat_and]
   rintro ⟨hx,hy,h⟩
-  exact ⟨lowerRoot ρ x y 9 (.inl rfl) hx,lowerRoot ρ x y 8 (.inr rfl) hy,
+  exact ⟨leftRoot ρ x y hx,rightRoot ρ x y hy,
     (edgeAt ρ rootName y).mpr (rootEdge ρ x y ((edgeAt ρ x y).mp h))⟩
 
 theorem emptyRoot (ρ : Fin 8 → M) (x : M) :

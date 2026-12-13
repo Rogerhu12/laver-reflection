@@ -15,6 +15,7 @@ variable {M : Type} [Ops M]
 
 variable [IsPA M]
 
+omit [IsPA M] in
 private theorem replaceVisit (ρ : Fin 8 → M) (z k a x t y : M)
     (neg : ¬sat (ext z ρ) q.record)
     (h : sat (ext t (ext x (ext a (ext k (ext z ρ))))) source.visit) :
