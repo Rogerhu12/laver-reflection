@@ -1,4 +1,5 @@
 import LTF.A.Period
+import LTF.I.Consequence
 
 /-! Relate the packet check to the uniform period writer and to the
 implementation-to-independent conversion. All variables are PA slots. -/
@@ -116,5 +117,75 @@ theorem tapeOfRecode (c : B.UpperInput) (ic : Recode implementation independent)
   apply Proof.intro
   exact ((((specializeRecode ic).closed.mp (.here _ _)).more _).mp (.here _ _)).mp
     ((hv.more _).more _)
+
+/-! Split H5's general conversion at recognition of the arithmetic
+instance u. This test is independent of the presentation by b,a. -/
+
+/-- The non-period obligation in slots (q,u,d,a,b). -/
+def Ordinary : Prop :=
+  Proof [] (.imp implementation.shape.lift.lift (.imp implementation.inst
+    (.imp (.neg (I.Translation.recognized (.var 1)))
+      (.imp (bin I.Translate.ordinary (.var 1) (.var 0))
+        (.imp implementation.proof (output newRow))))))
+
+-- With k opened in front of (q,u,d,a,b), select (u,k).
+private def fromRecognized : Args 2 6 := Outer.two (.var 2) (.var 0)
+
+-- Both independent predicates ignore the two outer slots a,b. Check
+-- this on their actual syntax, including the two new witness binders.
+set_option maxRecDepth 8192 in
+private theorem sameOutput :
+    output (compose fromRecognized.up.up writerRow) =
+      output (compose (Laver.Arith.Sub.shift 5).up.up newRow) := by
+  rfl
+
+theorem onRecognized (h : Uniform) :
+    Proof [] (.imp (I.Translation.recognized (.var 1)) (output newRow)) := by
+  have w : Proof [] writer := Proof.fresh (Proof.fresh h)
+  have atU := Outer.proof_sub w fromRecognized
+  rw [writer, Form.sub, Outer.instance_sub, output_sub, sameOutput, ← output_sub] at atU
+  apply Proof.intro
+  refine Proof.exE (.here _ _) ?_
+  exact atU.closed.mp (.here _ _)
+
+private theorem translation_eq :
+    implementation.translate =
+      I.Translation.select I.Translate.ordinary (.var 1) (.var 0) := by
+  change bin (I.translation I.Translate.ordinary) (.var 1) (.var 0) = _
+  rw [bin, I.translation, I.Translation.sub_select]
+  rfl
+
+open Model in
+theorem ordinaryOfRecode (ic : Recode implementation independent) : Ordinary := by
+  apply I.consequence
+  intro M _ _ ρ _ shape inst nr tr pf
+  have t : sat ρ implementation.translate := by
+    rw [translation_eq, I.Translation.select]
+    intro _
+    exact (sat_and ..).mpr ⟨nr,tr⟩
+  exact sound ic ρ shape inst t pf
+
+open Model in
+theorem recodeOfUniform (h : Uniform) (ordinary : Ordinary) :
+    Recode implementation independent := by
+  apply I.consequence
+  intro M _ _ ρ _ shape inst tr pf
+  rw [translation_eq, I.Translation.select] at tr
+  by_cases hs : sat ρ (I.Translation.special (.var 1) (.var 0))
+  · rw [I.Translation.special, sat_ex] at hs
+    obtain ⟨k,hk⟩ := hs
+    apply sound (onRecognized h) ρ
+    rw [I.Translation.recognized, sat_ex]
+    exact ⟨k,((sat_and ..).mp hk).1⟩
+  · have rest : sat ρ (.and (.neg (I.Translation.recognized (.var 1)))
+        (bin I.Translate.ordinary (.var 1) (.var 0))) := tr hs
+    obtain ⟨nr,o⟩ := (sat_and ..).mp rest
+    exact sound ordinary ρ shape inst nr o pf
+
+/-- Precisely the extra obligation if H5 retains its full ic field. -/
+theorem recode_iff (c : B.UpperInput) :
+    Recode implementation independent ↔ Tape c ∧ Ordinary :=
+  ⟨fun ic => ⟨tapeOfRecode c ic, ordinaryOfRecode ic⟩,
+    fun p => recodeOfUniform (uniformOfTape c p.1) p.2⟩
 
 end LTF.A.Period

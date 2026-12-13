@@ -49,4 +49,17 @@ example (c : B.UpperInput) (ic : Recode implementation independent) :
 #print axioms tape_iff_uniform
 #print axioms tapeOfRecode
 
+example (c : B.UpperInput) :
+    Recode implementation independent ↔ Tape c ∧ Ordinary :=
+  recode_iff c
+
+example (c : B.UpperInput) (hc : Recode independent implementation)
+    (t : Tape c) (rest : Ordinary) :
+    PA (.iff I.reflection LaverReflection.RFN) :=
+  I.Direct.compare H.formation H.substitution hc H.readTruth
+    Direct.formation Direct.substitution ((recode_iff c).mpr ⟨t,rest⟩) H.readTruthRev
+
+#print axioms onRecognized
+#print axioms recode_iff
+
 end LTF.A.Period.Audit
