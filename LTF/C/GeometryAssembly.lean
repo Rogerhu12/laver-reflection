@@ -1,3 +1,4 @@
+import LTF.C.GeometryAction
 import LTF.C.GeometryPrefix
 import LTF.C.GeometryOrbit
 import LTF.C.MapIdentity
@@ -35,9 +36,6 @@ structure Remaining where
   right : Rule leftGraphs (Height.block [Right.U,Right.P] powers)
   start : Rule powers Right.start
   cutRows : Rule powers (ex Diagonal.cuts system)
-  action : Rule system Diagonal.action
-  restrictDiagonal : Rule system Diagonal.restricts
-  common : Rule system Diagonal.common
   transport : Rule system Diagonal.transport
 
 section
@@ -115,8 +113,8 @@ def criticalStep (a : Remaining) : Rule system Stage.criticalData := by
   have h : Seq [system] system := Seq.top
   have p := h.first
   have c : Seq [system] carrierData := p.first.first.first.first.first.first
-  have d : Rule system Diagonal.localLaws := parallelRules a.action
-    (parallelRules a.restrictDiagonal (parallelRules a.common a.transport))
+  have d : Rule system Diagonal.localLaws := parallelRules (action a.generator)
+    (parallelRules restrictDiagonal (parallelRules common a.transport))
   exact (Seq.pair ((Seq.mp.liftTree diagonalFree).mp c)
     (Seq.pair ((Seq.mp.liftTree a.start).mp p)
     (Seq.pair ((Seq.mp.liftTree below).mp p)
