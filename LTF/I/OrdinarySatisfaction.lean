@@ -220,6 +220,41 @@ theorem instantiated {b a q : Nat} (hf : A.formSigma1 b (A.Code.length a) = true
   cases e
   exact (hq s).trans (tr_inst hf)
 
+/-- Nonvacuous semantic range of ordinary on a closed typed input.
+The universal quantifier includes every other derivation of an output. -/
+theorem closedBlock (p : A.Block 0) :
+    (∃ q, A.Outer.denotes Translate.ordinary p.code q) ∧
+    ∀ q, A.Outer.denotes Translate.ordinary p.code q →
+      ∃ P : B.Fm, B.Fm.decode q = some P ∧ (∀ i, P.free i = false) ∧
+        ∀ s, Holds C.mem s P ↔ p.toFm.eval Laver.Arith.empty := by
+  refine ⟨(I.ordinary_check (A.formSigma1_code p)).1, ?_⟩
+  intro q h
+  obtain ⟨P,hp,closed,eq⟩ := C.ordinary h
+  have he : A.Env.code (n := 0) Laver.Arith.empty = 0 :=
+    (A.Code.length_eq_zero _).mp (A.Env.length_code Laver.Arith.empty)
+  have ev := A.trSigma1_code p Laver.Arith.empty
+  rw [he] at ev
+  exact ⟨P,hp,closed,fun s => (eq s).trans ev⟩
+
+/-- The input to the graph is exactly the numerical substitution code.
+The right side evaluates the original block at its original parameters. -/
+theorem withParameters {n : Nat} (p : A.Block n) (ρ : A.Env n) :
+    (∃ q, A.Outer.denotes Translate.ordinary (A.substCode p.code ρ.code) q) ∧
+    ∀ q, A.Outer.denotes Translate.ordinary (A.substCode p.code ρ.code) q →
+      ∃ P : B.Fm, B.Fm.decode q = some P ∧ (∀ i, P.free i = false) ∧
+        ∀ s, Holds C.mem s P ↔ p.toFm.eval ρ := by
+  rw [A.substCode_code]
+  obtain ⟨existsQ,allQ⟩ := C.closedBlock (p.close ρ)
+  refine ⟨existsQ,?_⟩
+  intro q h
+  obtain ⟨P,hp,closed,eq⟩ := allQ q h
+  have ev := (A.trSigma1_closed p ρ Laver.Arith.empty).symm.trans (A.trSigma1_code p ρ)
+  exact ⟨P,hp,closed,fun s => (eq s).trans ev⟩
+
+#check closedBlock
+#print axioms closedBlock
+#check withParameters
+#print axioms withParameters
 #check ordinary
 #print axioms ordinary
 #check instantiated
