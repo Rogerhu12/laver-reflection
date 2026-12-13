@@ -29,7 +29,7 @@ private def separateCarrier : Tree (ex Stage.carrier lawAtPower) := by
   let s := all p.domain (ex p.subset p.defining)
   have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
   have t : Seq [] separated := h.inst 60 (by decide +kernel)
-  exact Tree.mp (Alpha.sound 4 separated (ex Stage.carrier lawAtPower) (by decide +kernel)) t.proof
+  exact Tree.mp (FastAlpha.convert 256 separated (ex Stage.carrier lawAtPower) (by decide +kernel)) t.proof
 
 private def traceLaw : Rule rankData (imp power (imp lawAtPower traces)) := by
   let Γ := [lawAtPower,power,rankData]

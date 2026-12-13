@@ -90,7 +90,7 @@ private def newMotion := initialRule qSeed qPrefix 86
 private def oldClosed := DirectRules.quantify (30 :: oldNames) oldMotion
 private def newClosed := DirectRules.quantify (0 :: CopySeed.names) newMotion
 
-private theorem initialNames : Alpha.check 220 oldClosed newClosed = true := by decide +kernel
+private theorem initialNames : FastAlpha.agrees 256 oldClosed newClosed := by decide +kernel
 
 private def oldInitial : Tree oldMotion := by
   have a := Seq.gen 26 firstValue.intro (motionFresh (by decide +kernel))
@@ -100,7 +100,7 @@ private def oldInitial : Tree oldMotion := by
 
 private def newInitial : Tree newMotion := by
   have x : Tree oldClosed := generalizePoints oldInitial (30 :: oldNames)
-  have y : Tree newClosed := Tree.mp (Alpha.sound 220 oldClosed newClosed initialNames) x
+  have y : Tree newClosed := Tree.mp (FastAlpha.convert 256 oldClosed newClosed initialNames) x
   exact openPoints (p:=newMotion) (0 :: CopySeed.names) y
 
 def entryRule {Γ : List Formula} : Seq Γ (all 20 (all 21 (all 22

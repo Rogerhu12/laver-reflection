@@ -72,13 +72,13 @@ def openPoints {p : Formula} :
   | [], d => d
   | i :: vs, d => openPoints vs (Tree.specSelf (x:=i) (p:=DirectRules.quantify vs p) d)
 
-private theorem pointNames : Alpha.check 220 oldAll newAll = true := by decide +kernel
+private theorem pointNames : FastAlpha.agrees 256 oldAll newAll := by decide +kernel
 
 private def renamedPoints : Tree newRule := by
   have q : Seq [oldSeed] PointCut.input := ⟨pointInput⟩
   have d : Tree oldRule := ((Seq.mp.liftTree rawLink).mp q).intro.proof
   have x : Tree oldAll := generalizePoints d (30 :: oldNames)
-  have y : Tree newAll := Tree.mp (Alpha.sound 220 oldAll newAll pointNames) x
+  have y : Tree newAll := Tree.mp (FastAlpha.convert 256 oldAll newAll pointNames) x
   exact openPoints (p:=newRule) (0 :: CopySeed.names) y
 
 def queryPrefix : Rule prefixU qPrefix := by

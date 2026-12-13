@@ -54,7 +54,8 @@ private theorem changed (p : Formula) (i z n : Nat) (ρ : Nat → Nat) (h : p.bo
         · subst t
           simp [upd,f,Ne.symm e]
         · simp [upd,d]
-      simp only [change,if_neg e,norm,ih (n+1) (upd ρ k n) h.2,u]
+      have t : (if k = i then p else p.change i z) = p.change i z := by simp [e]
+      simp only [change,t,norm,ih (n+1) (upd ρ k n) h.2,u]
 
 private theorem valid (p : Formula) (i n : Nat) (b : p.bound ≤ n) :
     p.allowed n i = true ∧ p.change n i = p ∧ p.allowed i n = true ∧
@@ -82,7 +83,7 @@ private theorem valid (p : Formula) (i n : Nat) (b : p.bound ≤ n) :
     obtain ⟨a,c,d,e,f,g⟩ := ih b.2
     by_cases t : x = i
     · subst x
-      simp [allowed,change,Formula.bound,maxle,xn,nf,a,c,d,e,f,g,bne] <;> omega
+      simp [allowed,change,Formula.bound,maxle,xn,nf,a,c,d,bne] <;> omega
     · simp [allowed,change,Formula.bound,maxle,xn,t,nf,a,c,d,e,f,g,bne] <;> omega
 
 private def depth : Formula → Nat
@@ -169,5 +170,16 @@ def sound (n : Nat) (p q : Formula) (hp : p.bound ≤ n) (hq : q.bound ≤ n)
     Seq.mp.liftTree (derive (depth q) n q hq (Nat.le_refl _))
   rw [e] at a
   exact (b.second.mp (a.first.mp Seq.top)).intro.proof
-#print axioms sound
+
+def agrees (n : Nat) (p q : Formula) : Prop :=
+  p.bound ≤ n ∧ q.bound ≤ n ∧ norm n id p = norm n id q
+
+instance (n : Nat) (p q : Formula) : Decidable (agrees n p q) := by
+  unfold agrees
+  infer_instance
+
+def convert (n : Nat) (p q : Formula) (e : agrees n p q) : Tree (imp p q) :=
+  sound n p q e.1 e.2.1 e.2.2
+
+#print axioms convert
 end LTF.C.Hilbert.FastAlpha
