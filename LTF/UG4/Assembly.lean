@@ -55,6 +55,26 @@ open Descent (edge I R H A X)
 open Stage (g elt mul)
 open Height (D segments)
 
+/-- The critical-point step uses just the G11 carrier proof from
+outside UG4. In particular, it has no old-trace premise. -/
+def critical (gen : Rule carrierData (elt g)) : Rule system Stage.criticalData := by
+  have h : Seq [system] system := Seq.top
+  have p := h.first
+  have c : Seq [system] carrierData := p.first.first.first.first.first.first
+  have d : Rule system Diagonal.localLaws := both (action gen)
+    (both LTF.UG4.restrictDiagonal (both LTF.UG4.common LTF.UG4.transport))
+  exact (Seq.pair ((Seq.mp.liftTree LTF.UG4.diagonalFree).mp c)
+    (Seq.pair ((Seq.mp.liftTree LTF.UG4.start).mp p)
+    (Seq.pair ((Seq.mp.liftTree LTF.UG4.below).mp p)
+    (Seq.pair ((Seq.mp.liftTree LTF.UG4.points).mp p)
+    (Seq.pair ((Seq.mp.liftTree d).mp h) ((Seq.mp.liftTree LTF.UG4.endpoints).mp p)))))).intro.proof
+
+/-- Introduce the actual cut table and push the whole calculation
+through its existential binder. -/
+def fromPowers (gen : Rule carrierData (elt g)) :
+    Rule powers (ex Diagonal.cuts Stage.criticalData) :=
+  cut Cuts.cutRows (Stage.liftEx Diagonal.cuts (critical gen))
+
 /-- The geometry supplied by the other three groups (G01 through G32). -/
 structure Earlier where
   copy : Copy

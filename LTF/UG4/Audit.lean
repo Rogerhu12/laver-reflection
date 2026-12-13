@@ -1,5 +1,27 @@
 import LTF.UG4.Assembly
 import LTF.U1.Audit
+import Lean
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let mut modules : Nat := 0
+  let mut checked : Nat := 0
+  let mut used : NameSet := {}
+  for modName in env.allImportedModuleNames, md in env.header.moduleData do
+    unless (`LTF.UG4).isPrefixOf modName do continue
+    modules := modules + 1
+    for decl in md.constNames do
+      let some info := env.find? decl | throwError "Missing declaration {decl} in {modName}"
+      if info.isUnsafe then continue
+      checked := checked + 1
+      for axName in (← collectAxioms decl) do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains axName do
+          throwError "Unexpected axiom {axName} in {modName} via {decl}"
+        used := used.insert axName
+  if checked == 0 then throwError "No UG4 declarations were checked"
+  logInfo m!"UG4 checked {modules} imports and {checked} safe declarations. Axioms {used.toList}"
+
 
 namespace LTF.UG4.Audit
 open LTF.U1 LTF.U1.Geometry
@@ -52,11 +74,16 @@ example : Rule system Diagonal.transport := (geometry a).transport
 example : (geometry a).transport = LTF.UG4.transport := rfl
 
 example : Rule system Stage.criticalData := Geometry.criticalStep (geometry a)
+example : Geometry.criticalStep (geometry a) = critical a.generator := rfl
+example : Rule powers (ex Diagonal.cuts Stage.criticalData) := fromPowers a.generator
 example : UG4.upper a p d = U1.upper (geometry a) p d := rfl
 
 theorem checked : B.check .zf (UG4.upper a p d).tape
     (B.X.upper B.embedding B.sigmaHat) = true :=
   (UG4.upper a p d).correct
+
+theorem pureTape : B.uses (UG4.upper a p d).tape = [] :=
+  B.pure_uses (B.check_iff.mp (checked a p d)).1
 
 theorem consume (a : Earlier) (p : Arithmetic.OrbitInputs) (d : Arithmetic.CodeInputs) : Laver.Arith.PA (.imp LTF.I.reflection Laver.Arith.ltSentence) :=
   LTF.I.upperFromZF (show LTF.I.FixedProof from ⟨UG4.upper a p d⟩)
@@ -71,10 +98,14 @@ theorem consume (a : Earlier) (p : Arithmetic.OrbitInputs) (d : Arithmetic.CodeI
 #print axioms LTF.UG4.restrictDiagonal
 #print axioms LTF.UG4.common
 #print axioms LTF.UG4.transport
+#check critical
+#check fromPowers
+#print axioms fromPowers
 #check geometry
 #check UG4.upper
 #print axioms geometry
 #print axioms checked
+#print axioms pureTape
 #print axioms consume
 
 end LTF.UG4.Audit
