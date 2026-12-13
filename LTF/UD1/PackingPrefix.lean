@@ -46,6 +46,31 @@ def update := conj ((sizedAt 5).change 2 137) (conj preserved appended)
 def extendCode := all 4 (imp (inductiveAtZero.change 0 4)
   (all 5 (imp (succAt 4 5) (all 2 (imp (dataAt 4) (ex 137 update))))))
 
+private theorem unchanged (p : Formula) (i j : Nat)
+    (h : p.occurs i = false) : p.change i j = p := by
+  induction p with
+  | eq a b | mem a b =>
+    simp [occurs] at h
+    simp [change, Ne.symm h.1, Ne.symm h.2]
+  | neg a ih => simp [change, ih h]
+  | imp a b ih jh =>
+    simp [occurs] at h
+    simp [change, ih h.1, jh h.2]
+  | all a b ih =>
+    by_cases e : i = a
+    · simp [change,e]
+    have v : b.occurs i = false := by simpa [occurs,e] using h
+    simp [change, Ne.symm e, ih v]
+
+private theorem stateChange (n : Nat) : (state 0).change 0 n = state n := by
+  have a := unchanged power 0 n (by decide)
+  have b := unchanged address 0 n (by decide)
+  have c := unchanged found 0 n (by decide)
+  have d := unchanged (inductiveAtZero.change 0 2) 0 n (by decide)
+  have e := unchanged (succAt 70 134) 0 n (by decide)
+  have f := unchanged rowCol 0 n (by decide)
+  simp [state,dataAt,sizedAt,limitAt,written,cellsAt,ex,conj,change,a,b,c,d,e,f]
+
 private def emptyRows : Rule (vacuous 4) (written 4) := by
   have h : Seq [vacuous 4] (vacuous 4) := Seq.top
   have n : Seq [vacuous 4] (neg (mem 128 4)) := h.inst 128 (by decide)
@@ -60,6 +85,7 @@ private def emptyRows : Rule (vacuous 4) (written 4) := by
   exact v.intro.proof
 
 def initial : Rule startCode (Induction.base (state 0)) := by
+  simp only [Induction.base,stateChange]
   let Γ := [vacuous 4,startCode]
   have h : Seq Γ startCode := Seq.top.weak
   have v : Seq Γ (vacuous 4) := Seq.top
@@ -103,6 +129,7 @@ private def nextState : Rule localInput (state 5) := by
   exact v.intro.proof
 
 def step : Rule extendCode (Induction.onNaturals (state 0)) := by
+  simp only [Induction.onNaturals,stateChange]
   let N := inductiveAtZero.change 0 4
   let Γ := [succAt 4 5,state 4,N,extendCode]
   have h : Seq Γ extendCode := Seq.top.weak.weak.weak
@@ -138,6 +165,38 @@ def completeSquare : Rule (conj extent (written 135)) Digits.sparse := by
     exact (k.weak.mp p.first).mp p.second
   exact (Seq.gen 120 (Seq.gen 121 d.intro (fresh (by decide))) (fresh (by decide))).intro.proof
 
+private def tailBody : Formula → Formula
+  | all _ (imp _ q) => q
+  | q => q
+
+private def inner := tailBody (OpenB.read (B.ArithGraph.steps
+    (fun w a b => B.ArithGraph.multiplication a w b) (134 : Fin 161) 139 160))
+private def initGraph := OpenB.read (B.ArithGraph.starts
+    (fun _ a => B.ArithGraph.numeral 1 a) (134 : Fin 161) 160)
+private def pairs (y : Fin 161) := OpenB.read (B.ArithGraph.pairsOnly (160 : Fin 161) y)
+private def single (y : Fin 161) := OpenB.read (B.ArithGraph.totalSingle (160 : Fin 161) y)
+private def ending (y : Fin 161) := OpenB.read (B.ArithGraph.entry (160 : Fin 161) y 136)
+private def view (y : Fin 160) := conj (nat 134) (conj (nat y) (ex 160
+  (conj (pairs y.castSucc) (conj (single y.castSucc) (conj initGraph
+    (conj (all 161 (imp (mem 161 y.val) inner)) (ending y.castSucc)))))))
+
+private theorem partsChanged : (pairs 139).change 139 135 = pairs 135 := by rfl
+private theorem singleChanged : (single 139).change 139 135 = single 135 := by rfl
+private theorem endingChanged : (ending 139).change 139 135 = ending 135 := by rfl
+set_option maxRecDepth 4096 in
+private theorem powerChanged : power.change 139 135 =
+    OpenB.read (B.ArithGraph.exponentiation (134 : Fin 160) 135 136) := by
+  change (view 139).change 139 135 = view 135
+  have v : view 139 = conj (nat 134) (conj (nat 139) (ex 160
+      (conj (pairs 139) (conj (single 139) (conj initGraph
+        (conj (all 161 (imp (mem 161 139) inner)) (ending 139))))))) := rfl
+  rw [v]
+  have a := unchanged inner 139 135 (by decide)
+  have b := unchanged initGraph 139 135 (by decide)
+  have c := unchanged (nat 134) 139 135 (by decide)
+  have d : (nat 139).change 139 135 = nat 135 := by rfl
+  simp [conj,ex,change,partsChanged,singleChanged,endingChanged,a,b,c,d] <;> rfl
+
 private def cap := conj (eq 139 135)
   (conj (succAt 70 134) (conj power (mem 2 136)))
 
@@ -151,7 +210,9 @@ def inRange : Rule (conj square (limitAt 135)) small := by
     let Γ := [cap,ex 136 cap,ex 139 (ex 136 cap),H]
     have c : Seq Γ cap := Seq.top
     have e : Seq Γ (OpenB.read (B.ArithGraph.exponentiation (134 : Fin 160) 135 136)) :=
-      eqMove c.first c.second.second.first (by decide)
+      by
+        rw [← powerChanged]
+        exact eqMove c.first c.second.second.first (by decide)
     exact Seq.witness 134 (Seq.witness 135 (Seq.witness 136 (Seq.pair c.second.first
       (Seq.pair h.first.weak.weak.weak (Seq.pair e c.second.second.second)))))
   exact d.intro.proof
@@ -174,7 +235,10 @@ obligations, with exactly the product and power graphs from small. -/
 def collect : Rule assembled (ex 2 Digits.initialCode) := by
   have h : Seq [assembled] assembled := Seq.top
   have r : Seq [assembled] (imp (inductiveAtZero.change 0 135) (state 135)) :=
-    h.second.second.inst 135 (by decide)
+    by
+      have t := h.second.second.inst 135 (by decide)
+      simp only [change,stateChange] at t
+      exact t
   have d : Seq [assembled] (ex 2 Digits.initialCode) := by
     apply Seq.obtainEx h.second.first _ (fresh (by decide)) (by decide)
     have f : Seq [finishAt,assembled] finishAt := Seq.top

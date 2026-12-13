@@ -150,12 +150,25 @@ private def chooseW : Seq withZ (ex 126 body) := by
     (Seq.pair e.first (Seq.pair x.second.weak (Seq.pair y.second.weak
     (Seq.pair z.second.weak (Seq.pair e.second (q.weak.mp e.second)))))))))
 
+/-- Rename the output before specializing the second input to slot 122. -/
+private def moveOutput : Rule (ex 122 (cell 120 121 122)) (ex 125 (cell 120 121 125)) := by
+  let p := ex 122 (cell 120 121 122)
+  have h : Seq [p] p := Seq.top
+  have r : Seq [p] (ex 125 (cell 120 121 125)) := by
+    apply Seq.obtainEx h _ (fresh (by decide)) (by decide)
+    let Γ := [cell 120 121 122,p]
+    have e : Seq Γ (cell 120 121 122) := Seq.top
+    apply Seq.deny e.weak
+    let u := all 125 (neg (cell 120 121 125))
+    exact (Seq.top : Seq (u::Γ) u).inst 122 (by decide)
+  exact r.intro.proof
+
 private def chooseZ : Seq withY (ex 125 (ex 126 body)) := by
   have h : Seq withY chooseData := Seq.top.weak.weak.weak
   have a : Seq withY inside := Seq.top.weak.weak
   have k : Seq withY (imp (conj (mem 120 70) (mem 122 70)) (ex 125 cZ)) := by
     have r : Seq withY (all 121 (imp rowCol (ex 125 (cell 120 121 125)))) :=
-      Alpha.convert h.first.spec (by decide)
+      (Seq.mp.liftTree (underAll 121 (underImp rowCol moveOutput))).mp h.first.spec
     exact r.inst 122 (by decide)
   exact Seq.obtainEx (k.mp (Seq.pair a.first.first a.second)) (Seq.witness 125 chooseW)
     (fresh (by decide)) (by decide)
