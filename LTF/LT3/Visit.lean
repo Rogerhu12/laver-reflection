@@ -54,6 +54,7 @@ theorem visitChange {M : Type} [Ops M] (σ : Fin 11 → M) (t y v : M) :
   · rfl
   refine Fin.cases ?_ (fun k => ?_) j
   · rfl
-  simp only [clearInput, show k.succ.succ.val ≠ 1 by omega, if_false, val, ext_succ]
+  unfold clearInput
+  split <;> rfl
 
 end LTF.LT3
