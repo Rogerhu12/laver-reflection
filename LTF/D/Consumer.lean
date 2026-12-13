@@ -9,6 +9,7 @@ open Laver.Arith
 example : LTF.I.Coordinates := coordinates
 example : PA LTF.I.datum.supply := Internal.Supply.packTriple.mp coordinates
 example : PA LTF.I.datum.supply := LTF.I.trials coordinates
+example : PA LTF.I.datum.supply := LTF.I.Trial.toTriple LTF.I.datum rfl coordinates
 
 #check (coordinates : LTF.I.Coordinates)
 #check (LTF.I.trials coordinates : PA LTF.I.datum.supply)

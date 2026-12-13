@@ -1,22 +1,29 @@
-# D2 · Arithmetic construction of the target columns
+# D2 · Internal supply of trial coordinates
 
-At 495117c, Actions 49142671337 passed the branch build on Lean
-4.34.1 (599 Lake jobs, including LTF.D.Check). The new PA results
-below through the first jump reported only propext and Quot.sound.
-The workflow does not separately run lake env lean LTF/D/Check.lean.
+Import `LTF.D.InternalTrial`. All four theorems have no premises.
+The types below use `Laver.Arith.PA` and `LTF.D.Internal.Supply`.
 
-* Internal.Step.leastPeriodProof and compositionProof handle active
-  rows and composition. Internal.Exact.mapProof, transProof,
-  imageProof and powerProof derive the corresponding PA implications
-  under LT. The table levels are derived by levelsProof.
-* Internal.Exact.suffixProof : PA suffixSentence translates the
-  orbit from an arbitrary cut, fixing all smaller digits.
-  Internal.Exact.jumpProof : PA jumpSentence builds the separated
-  first column on any sufficiently long internal orbit.
-* This increment adds adjacency induction and collection of the
-  target columns at radix s^(H+1). Rung j represents column j+1.
-  The index 8+4i therefore selects column 9+4i.
+| Theorem | Type |
+| --- | --- |
+| `LTF.D.coordinates` | `PA Supply.dataSentence` |
+| `LTF.D.supply` | `PA Supply.supply` |
+| `LTF.D.supplyWindow` | `PA Supply.supply3` with one unused slot |
+| `LTF.D.supplyTriple` | `PA Supply.supply5` for the three-input consumer |
 
-The external LT_trial is independent. The remaining PA goal is
-Supply.dataSentence via Coordinates.blockData. The collected targets,
-the fixed row and the two bands still need to be assembled.
+The closed implication binds LT and the length inside arithmetic.
+For length k+1, H=k+6. The first jump samples B at i+(H+1)2^i.
+P fixes the interval below B_(H+1) and carries C_j to C_(j+4)
+for positive j in range. The two bands use C₁,C₂ and C₅,C₆.
+The target block stores C_(9+4i) through i=k+1. The last two
+base readings supply the admission-of-zero test. The final steps
+are `Internal.Exact.blocksProof` and `Internal.Coordinates.blockData`.
+
+Actions [49148311401](https://github.com/Rogerhu12/laver-reflection/actions/runs/49148311401)
+passed at ada1cf0b80 on Lean 4.34.1 with 611 Lake jobs, including
+Check and Consumer. The reports for coordinates, supply and
+supplyTriple contain only propext and Quot.sound. The separate
+external LT_trial also uses Classical.choice. Consumer checks
+LTF.I.Coordinates and PA LTF.I.datum.supply. This revision adds
+the supplyWindow projection and the direct Trial.toTriple test.
+The branch workflow builds Check as a module. It does not run
+standalone `lake env lean LTF/D/Check.lean` or integration replay.

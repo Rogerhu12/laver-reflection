@@ -84,6 +84,10 @@ theorem coordinates : PA Internal.Supply.dataSentence :=
 theorem supply : PA Internal.Supply.supply :=
   Internal.Supply.packTrial.mp coordinates
 
+/-- The single unused slot outside the realization and length binders. -/
+theorem supplyWindow : PA Internal.Supply.supply3 :=
+  Internal.Supply.packWindow.mp coordinates
+
 /-- The additional slots are inert for the trial checker. -/
 theorem supplyTriple : PA Internal.Supply.supply5 :=
   Internal.Supply.packTriple.mp coordinates

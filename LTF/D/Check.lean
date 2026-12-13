@@ -403,5 +403,7 @@ open LTF.D
 #print axioms LTF.D.coordinates
 #check (LTF.D.supply : Laver.Arith.PA Internal.Supply.supply)
 #print axioms LTF.D.supply
+#check (LTF.D.supplyWindow : Laver.Arith.PA Internal.Supply.supply3)
+#print axioms LTF.D.supplyWindow
 #check (LTF.D.supplyTriple : Laver.Arith.PA Internal.Supply.supply5)
 #print axioms LTF.D.supplyTriple
