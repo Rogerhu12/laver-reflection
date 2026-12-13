@@ -9,3 +9,12 @@ globs = ["LT.*"]
 [[lean_lib]]
 name = "LTF"
 globs = ["LTF.*"]
+
+# Isolated targets. Neither enters the default proof build.
+[[lean_lib]]
+name = "LaverReflectionChallenge"
+srcDir = "src/Challenge"
+
+[[lean_lib]]
+name = "LaverReflectionSolution"
+srcDir = "src/Solution"

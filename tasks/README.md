@@ -1,40 +1,53 @@
 # One route to the reflection equivalence
 
-All packages work toward the same PA derivation. The only set theory in
-the target is the pure rank-embedding scheme. Choice, forcing, comparisons
-with other theories and quantitative growth bounds are outside this scope.
+The target is fixed in [the project description](../README.md).
+All packages serve this single goal. The [work ledger](../docs/WORK_LEDGER.md)
+records tested revisions separately from outstanding mathematical obligations.
 
-| Package | Branch | Deliverable |
+| Task | Branch | Current statement |
 | --- | --- | --- |
-| A | `ltf/a` | Instantiate the PA syntax and uniform reflection sentence. Assemble the two internal derivations. |
-| B | `ltf/b` | Check coded pure set proofs, translate arithmetic, and generate the proof of each numeral instance from C's fixed derivation. |
-| C | `ltf/c` | Derive in ZF the fixed implication from a critical sequence witnessing E(k+2) to the finite table witness for k. |
-| D | `ltf/d` | From LT, construct a finite trial of any required positive length admitting zero, including both eligible cells. |
-| E | `ltf/e` | Formalize the finite command rules, two-input records, comprehension and restriction graphs. |
-| F | `ltf/f` | From arbitrarily long counterexamples, construct the auxiliary structure and recover arithmetic witnesses uniformly in the codes. |
-| G | `ltf/g` | Interpret pure ZF and each required embedding instance in adjacent levels of the auxiliary structure. |
+| [A](A.md) | `ltf/a` | Truth for the fixed period formula |
+| [B](B.md) | `ltf/b` | The arithmetic verification predicate |
+| [C](C.md) | `ltf/c` | The fixed proof consumed by B |
+| [D](D.md) | `ltf/d` | Supply of trials |
+| [E](E.md) | `ltf/e` | Qualification of a two-input record |
+| [F](F.md) | `ltf/f` | Recover the arithmetic witness |
+| [G](G.md) | `ltf/g` | Represent one level in the next |
+| [H](H.md) | `ltf/h` | Independent statement of the endpoint |
+| [I](I.md) | `ltf/i` | Assemble the reflection equivalence |
 
 ## Interfaces
 
-- Import the relevant `LT` modules. Use `Laver.Arith.Form 0` for closed arithmetic sentences and `Laver.Arith.PA` for the outer derivation. The target uses `Laver.Arith.ltSentence`. Keep all additional hypotheses visible.
-- Use natural-number codes. The empty list is 0 and a pair of a head $a$ and tail $b$ has code $2^a(2b+1)$. Finite syntax trees pair a constructor tag with a list of children. Record variable order, translations and validity checks explicitly.
-- In the upper direction C supplies a fixed derivation to B. A consumes a single PA proof quantifying over all $k$, including nonstandard inputs.
-- In the reverse direction D supplies trials. E, F and G supply soundness and witness recovery. A translated existential instance can take an unused universal variable instantiated at zero. The parameters of the original formula still range over all coded assignments.
-- Keep the trial's two cells strictly above the base column. A spare initial edge is needed even when the input is zero.
+* The outer proof is `Laver.Arith.PA` on a closed `Laver.Arith.Form 0`.
+  The shared period sentence is `Laver.Arith.ltSentence`.
+  A's `Outer.RFN` binds formula code, assignment and proof separately.
+* Sequence codes use zero for nil and $2^a(2b+1)$ for a head $a$ and tail $b$.
+  The two predicate slots of `Outer.Backend` are translation (arithmetic
+  sentence, set sentence) and verification (proof, conclusion).
+* C provides the fixed proof to B. A needs a single PA derivation for
+  all $k$, including nonstandard inputs, and the truth equation for the
+  fixed formula.
+* D provides trials admitting zero. E, F and G handle arbitrary formula
+  codes, assignments and proofs. Only the added unused variable takes
+  the value zero. Both eligible cells stay strictly above the base column.
+* H specifies the closed target independently. I assembles named leaves
+  over the actual language. Passing a conditional assembly does not close
+  the main equivalence.
 
-## Submitting a package
+## Working conventions
 
-Start from `main`, use the assigned branch, and keep files under `LTF/<letter>/`
-with namespace `LTF.<letter>`. Lake discovers submodules automatically.
-Keep a short `HANDOFF.md` with the exact theorem names, dependencies, test
-results and remaining proof obligations. Keep examples and checks reproducible.
+Use the assigned branch, with files under `LTF/<letter>/` and namespace
+`LTF.<letter>`. H owns `src/Challenge/` separately. Check upstream
+interfaces at their named revisions. A necessary change to a shared
+definition should be proposed with the affected consumers and their tests.
+Keep the default branch free of work in progress.
 
-Use `lake build`, `#check`, `#print axioms` and kernel replay. A conditional
-result should name its assumptions and identify their owners. A theorem is
-complete only when its full type matches the target and its dependencies
-are discharged. Accepted axioms are `propext`, `Classical.choice` and
-`Quot.sound`. Do not commit proof holes, extra axioms or generated binaries.
+Use Lake to compile changed targets locally, then inspect types and axioms.
+Report exact claims and unproved inputs in the package handoff. A statement
+template belongs in the isolated Challenge. The proof library must build
+without placeholders or additional axioms. The permitted axioms are
+`propext`, `Classical.choice`, and `Quot.sound`.
 
-This repository is public. Publish original formalization work only.
-Keep source manuscripts, private links, conversations, credentials and
-machine-specific logs out of the repository.
+Publish original formalization work only. Keep source manuscripts,
+private links, conversations, credentials and machine-specific logs out
+of this public repository.
