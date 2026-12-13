@@ -1,3 +1,4 @@
+import LTF.C.GeometryCarrier
 import LTF.C.GeometryCuts
 import LTF.C.GeometryStart
 import LTF.C.GeometryLevels
@@ -25,7 +26,6 @@ structure Remaining where
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
   exitCut : Rule restricted (escapes 53)
-  carrier : Rule poolData (Height.block [Stage.carrier,H,A,I,g] carrierData)
   unit : Rule carrierData (elt I)
   generator : Rule carrierData (elt g)
   table : Rule carrierData (ex Stage.table products)
@@ -148,7 +148,7 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have h := bindStep [R,segments] (by decide) (chooseG a.generator) i
   have m : Rule products ready := retain (parallelRules a.closure single)
   have f := bindStep [Stage.table] (by decide) a.table (compose m h)
-  have e := bindStep [Stage.carrier,H,A,I,g] (by decide) a.carrier f
+  have e := bindStep [Stage.carrier,H,A,I,g] (by decide) carrier f
   have d := bindStep [Height.pool] (by decide) Pool.derive e
   have l : Rule restricted frame :=
     retain (parallelRules a.includeLevels (parallelRules a.restrictMap a.exitCut))
