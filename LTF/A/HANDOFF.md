@@ -1,37 +1,22 @@
-# A · Arithmetization and outer PA
+# A · Uniform truth
 
-All names below are in `LTF.A`. The proof target uses `Laver.Arith.PA`.
-`Outer.proof_sub` proves admissibility of simultaneous substitution for
-the shared calculus, including induction, open hypotheses and eigenvariables.
+Import `LTF.A.TruthEquation`. The closed proof is
+`LTF.A.Outer.truthEquation : Laver.Arith.PA LTF.A.Outer.TruthEquation`.
+There are no premises. The exponent is bound inside the original sentence.
+The statement matches `LTF.I.SymbolicTruth` in I at `7535413`.
 
-The internal grammar uses scope slots, innermost first. `Code.cons a b` is
-`2^a * (2*b+1)`, with 0 for nil. `Tm.code` and `Bd.code` pair a tag with two
-fields, padding unused fields by zero. `Block.code` pairs the number of
-leading existentials with the matrix. `Block.read_iff`, `formG_spec`,
-`getG_spec` and `substCode_code` concern standard numbers. The bounded
-predicates are syntax trees. These results do not imply uniform PA truth.
+* `Model.holds_iff` treats each fixed bounded syntax tree at every assignment
+  in every model of the shared PA schemas. `Model.has_table` constructs the
+  two bitsets by definable induction. `Cutoff.collect` handles whole internal
+  binder intervals, including nonstandard ones.
+* `Model.sat_bdTruth` interprets the existing compiled graph. The Henkin
+  argument in `Model.completeness` yields actual shared PA proofs
+  `Outer.dropTwo` and `Outer.matrixLaw`. The PA block argument gives the
+  stated closed equation.
+* `Outer.upper_of_generated B` now needs only `PA (Outer.Generated B)`.
+  The binary translation and proof-checker slots and the three quantified
+  inputs to `Outer.RFN B` are unchanged. Generation, trial supply and witness
+  recovery remain separate obligations. The main equivalence is open.
 
-Build with `lake build LTF.A.Outer LTF.A.Block LTF.A.Form LTF.A.Drop`.
-These targets passed locally with Lean 4.34.1. Integration in progress.
-
-`Outer.RFN B` binds b, a, d separately. `Outer.rfn_spec` gives its exact
-standard semantics. `B.translate` and `B.prfTE` take two arguments, in slot
-order (closed arithmetic code, translated code) and (proof, conclusion).
-`Outer.shape_sigma` is an unconditional derivation for a symbolic singleton.
-`Outer.upper` requires `PA (Outer.Generated B)` from B/C and
-`PA Outer.TruthEquation` (open). The latter is stronger than both
-`Outer.equation_standard` and `sigmaTruthGround`. All four files
-Apply, Length, Reflection and TruthPA build in Lean 4.34.1.
-
-## Uniform truth
-
-`Outer.truth_of_matrix` reduces the closed equation to PA proofs of
-`Outer.DropTwo` and `Outer.MatrixEquation`. Both are still open in this batch.
-`Model.completeness` converts validity in every model of the shared schemas
-to an actual PA derivation. `Model.square` and `Model.tb_unique_cross` work
-also at nonstandard cutoffs. The local builds of Internal, Henkin and
-TermUnique passed. The axiom checks for these results are contained in
-`propext`, `Classical.choice` and `Quot.sound`.
-
-`Outer.internal` takes graph generation, truth, trial supply and witness
-recovery as implications in PA. This gives no unconditional equivalence.
+`lake build LTF.A.TruthEquation` passed on Lean 4.34.1. The axiom check for
+the closed derivation reports `propext`, `Classical.choice`, `Quot.sound`.
