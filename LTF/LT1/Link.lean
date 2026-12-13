@@ -1,5 +1,6 @@
 import LTF.LT1.Join
-import LTF.E.QualificationPA
+import LTF.LT1.Action
+import LTF.LT1.Transport
 
 /-! The T01–T12 projections and the exact H5 consumer.
 
@@ -11,31 +12,25 @@ namespace LTF.LT1
 open Laver.Arith LTF.L1
 open LTF.Endpoint (r q a)
 open LTF.I.Lines (Reading)
-open LTF.G.UnitPA.Coded (start selected_trial)
-open LTF.E.Coded.PAQuery (domainOfTrial forwardOfTrial reverseOfTrial)
-open LTF.D.Internal.Supply (hide)
+open LTF.G.UnitPA.Coded (start)
 
 set_option maxRecDepth 4096
 
 theorem geometry : Geometry where
-  action σ ok := ⟨(E.Coded.PAQuery.table_of_check σ D.Internal.Supply.slots ok).table.laws⟩
-  arrival := E.Coded.PAQuery.Arrival.arrival
-
-theorem restrictionLaw : Proof r.selected q.law :=
-  q.qualify (E.Coded.make r) (E.Coded.time _) (domainOfTrial (selected_trial r))
-    (E.Coded.decision _) (forwardOfTrial (selected_trial r)) (reverseOfTrial (selected_trial r))
+  action σ ok := ⟨(Certified.table_of_check σ D.Internal.Supply.slots ok).table.laws⟩
+  arrival := @Certified.Arrival.arrival
 
 /-- A direct PA test for competing implementations of W02 and R03. -/
-theorem selectedConflict (late : W02) (cover : R03) :
+theorem selectedConflict (law : Proof r.selected q.law) (late : W02) (cover : R03) :
     Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
-  selectedConflictAt geometry restrictionLaw late cover
+  selectedConflictAt geometry law late cover
 
 /-- Even permitting an arbitrary joint choice of labels, R03 makes
 the order input equivalent to exclusion of the selected context.
 The forward direction does not invoke the timing proof. -/
-theorem orderCriterion (cover : R03) :
+theorem orderCriterion (law : Proof r.selected q.law) (cover : R03) :
     LW.OrderData ↔ Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
-  orderCriterionAt geometry restrictionLaw cover
+  orderCriterionAt geometry law cover
 
 theorem ranks (late : W02) (cover : R03) : LT2.Ranks Δ :=
   ranksAt geometry late cover
@@ -48,20 +43,23 @@ theorem top (late : W02) (cover : R03) : r.Top q a :=
 
 /-- Alternative with the unpadded orbit bound. It uses neither T09
 nor the assumption of an independent W02 to get the window. -/
-theorem topOfReach (bound : Proof r.selected reach) (cover : R03)
+theorem topOfReach (law : Proof r.selected q.law) (bound : Proof r.selected reach) (cover : R03)
     : r.Top q a :=
-  top (budgetFromReach restrictionLaw geometry cover bound) cover
+  top (budgetFromReach law geometry cover bound) cover
 
 /-- Check the field where H5 consumes it, with the same trial and
 query throughout. No value of Remaining enters the proof. -/
 theorem atHeight (late : W02) (cover : R03)
+    (dom : q.Domain r.selected) (fwd : q.Forward r.selected) (rev : q.Reverse r.selected)
     (trim : a.Trim (r.qualified q)) (inc : a.Inclusion (r.qualified q))
     (inv : a.Invariant (r.qualified q)) :
     Proof r.selected (r.level.inst Reading.height) :=
-  r.topOfRecord q a (E.Coded.make r) (E.Coded.time _) (domainOfTrial (selected_trial r))
-    (E.Coded.decision _) (forwardOfTrial (selected_trial r)) (reverseOfTrial (selected_trial r))
-    (Endpoint.unitRow (domainOfTrial (selected_trial r)) (window late))
-    trim Endpoint.upward inc inv (top late cover)
+  atHeightWithTables geometry late cover dom fwd rev trim inc inv
+
+example (late : Proof r.selected (Clock.fit start))
+    (cover : Proof (r.qualified q) (Rows.cover a)) :
+    Proof (a.represented :: r.qualified q) (r.level.inst Reading.height) :=
+  top late cover
 
 #check geometry
 #check selectedConflict
