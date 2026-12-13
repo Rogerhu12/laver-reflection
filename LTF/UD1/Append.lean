@@ -30,6 +30,7 @@ private def introduce {Γ : List Formula} {a b : Formula} (i : Nat)
   Seq.deny k.weak (Seq.top.spec.mp h.weak)
 
 def write : Rule full digit := by
+  rw [Comparison.digitShape]
   have h : Seq [full] full := Seq.top
   have v := h.second.second
   have r := introduce 161 v.second.first v.second.second
@@ -42,12 +43,16 @@ private def writeNew : Rule atNew newTest := by
 def accept : Rule writtenAt newTest :=
   forgetOne 160 (by decide) (forgetOne 161 (by decide) writeNew)
 
-def last : Rule lastWitness newTest := by
-  have t : Seq [] (all 161 (imp atNew newTest)) := ⟨Tree.generalize 161 writeNew⟩
-  have k : Rule (atNew.change 161 2) newTest := (t.inst 2 (by decide)).proof
-  have h : Seq [conj (vacuous 160) (atNew.change 161 2)] (conj (vacuous 160) (atNew.change 161 2)) :=
-    Seq.top
-  exact forgetOne 160 (by decide) ((Seq.mp.liftTree k).mp h.second).intro.proof
+private def pin : Rule (conj (vacuous 160) (atNew.change 161 2)) (ex 161 atNew) := by
+  let H := conj (vacuous 160) (atNew.change 161 2)
+  have h : Seq [H] H := Seq.top
+  have d : Seq [H] (ex 161 atNew) := by
+    apply Seq.deny h.second.weak
+    have k : Seq [all 161 (neg atNew),H] (all 161 (neg atNew)) := Seq.top
+    exact k.inst 2 (by decide)
+  exact d.intro.proof
+
+def last : Rule lastWitness newTest := cut (Stage.liftEx 160 pin) accept
 
 def oldPoint := all 122 (imp (mem 122 70) (all 160 (all 161
   (imp (facts 122 160 161) writtenAt))))

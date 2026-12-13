@@ -176,26 +176,28 @@ private def initGraph := OpenB.read (B.ArithGraph.starts
 private def pairs (y : Fin 161) := OpenB.read (B.ArithGraph.pairsOnly (160 : Fin 161) y)
 private def single (y : Fin 161) := OpenB.read (B.ArithGraph.totalSingle (160 : Fin 161) y)
 private def ending (y : Fin 161) := OpenB.read (B.ArithGraph.entry (160 : Fin 161) y 136)
-private def view (y : Fin 160) := conj (nat 134) (conj (nat y) (ex 160
-  (conj (pairs y.castSucc) (conj (single y.castSucc) (conj initGraph
-    (conj (all 161 (imp (mem 161 y.val) inner)) (ending y.castSucc)))))))
-
 private theorem partsChanged : (pairs 139).change 139 135 = pairs 135 := by rfl
 private theorem singleChanged : (single 139).change 139 135 = single 135 := by rfl
 private theorem endingChanged : (ending 139).change 139 135 = ending 135 := by rfl
+private theorem naturalChanged : (nat 139).change 139 135 = nat 135 := by decide
+private theorem insideChanged : inner.change 139 135 = inner :=
+  unchanged inner 139 135 (by decide)
+private theorem initChanged : initGraph.change 139 135 = initGraph :=
+  unchanged initGraph 139 135 (by decide)
+private theorem baseChanged : (nat 134).change 139 135 = nat 134 :=
+  unchanged (nat 134) 139 135 (by decide)
+
 set_option maxRecDepth 4096 in
 private theorem powerChanged : power.change 139 135 =
     OpenB.read (B.ArithGraph.exponentiation (134 : Fin 160) 135 136) := by
-  change (view 139).change 139 135 = view 135
-  have v : view 139 = conj (nat 134) (conj (nat 139) (ex 160
+  change (conj (nat 134) (conj (nat 139) (ex 160
       (conj (pairs 139) (conj (single 139) (conj initGraph
-        (conj (all 161 (imp (mem 161 139) inner)) (ending 139))))))) := rfl
-  rw [v]
-  have a := unchanged inner 139 135 (by decide)
-  have b := unchanged initGraph 139 135 (by decide)
-  have c := unchanged (nat 134) 139 135 (by decide)
-  have d : (nat 139).change 139 135 = nat 135 := by rfl
-  simp [conj,ex,change,partsChanged,singleChanged,endingChanged,a,b,c,d] <;> rfl
+        (conj (all 161 (imp (mem 161 139) inner)) (ending 139)))))))).change 139 135 =
+    conj (nat 134) (conj (nat 135) (ex 160
+      (conj (pairs 135) (conj (single 135) (conj initGraph
+        (conj (all 161 (imp (mem 161 135) inner)) (ending 135)))))))
+  simp [conj,ex,change,partsChanged,singleChanged,endingChanged,
+    naturalChanged,insideChanged,initChanged,baseChanged]
 
 private def cap := conj (eq 139 135)
   (conj (succAt 70 134) (conj power (mem 2 136)))
