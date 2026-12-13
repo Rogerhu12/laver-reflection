@@ -1,8 +1,21 @@
-import LTF.Endpoint.Remaining
-import LTF.L1.Assembly
+import LTF.L1.Fixed
+import LTF.H.OldRows
 
-/-! Specialization of the six L1 deductions to H5. The fixed reading,
-record and levels are imported once. No new target is defined here. -/
+/-!
+H5 consumes [L1](../L1/Assembly.lean) at the fixed r, q and a.
+
+* The record predates the query and is shared by both arguments.
+  The timing hypothesis includes the domain of the zero cells.
+* The six PA deductions go to topOfRecord and readMatrix. They use
+  the linked test for the same three block sequents and the same plan.
+* The implementation lower implication can be used without proof
+  conversions or the upper proof. The independent conclusion still
+  requires both proof conversions and the checked pure ZF input.
+* OldRows.reflectUpper derives one half of inclusion from the image
+  row and intersections. OldRows.low supplies R02 subject to retain.
+  This local predecessor condition remains open. It is never inferred
+  from a clock bound or from closure of the upper well-founded part.
+-/
 namespace LTF.Endpoint.FromL1
 open Laver.Arith
 open LTF.F.Internal
@@ -13,21 +26,17 @@ set_option maxRecDepth 4096
 
 abbrev Leaves := L1.Leaves r q a
 
-example : L1.Clock.visit = available := rfl
-example : q.len = E.Coded.length := rfl
-example : r = F.Joint.Decode.reading candidate (F.Joint.Decode.linked extra block)
-    Signs.truth Signs.level := rfl
-
-/-- The record for the fixed copy is supplied by H5 at L1's exact
-window. Both zero cells are tested at one and the same time. -/
-theorem row : q.Domain r.selected → Proof r.selected L1.Clock.visit →
-    a.Unit (r.qualified q) := unitRow
-
-theorem window (p : Leaves) : Proof r.selected available := L1.visit p
+/-- R02 at the inclusion consumer. The upper test is furnished by L1.
+The image row uses the actual domain and window from H5. -/
+theorem inclusion (domain : q.Domain r.selected) (window : Proof r.selected available)
+    (hull : Proof (r.qualified q) (L1.Rows.cover a))
+    (cut : Proof (r.qualified q) (L1.Rows.cut a))
+    (keep : Proof (r.qualified q) OldRows.retain) : a.Inclusion (r.qualified q) :=
+  L1.Rows.inc a L1.Fixed.upper (OldRows.low domain window cut keep) hull cut
 
 theorem atHeight (p : Leaves) : Proof r.selected (r.level.inst I.Lines.Reading.height) :=
   r.topOfRecord q a (E.Coded.make r) (E.Coded.time _) p.domain (E.Coded.decision _)
-    p.forward p.reverse (row p.domain (window p)) p.trim
+    p.forward p.reverse (unitRow p.domain (L1.visit p)) p.trim
     (L1.wf p) (L1.inc p) (L1.inv p) (L1.top p)
 
 /-- The zero clause is part of the fixed level. -/
@@ -62,32 +71,12 @@ theorem lower (p : Leaves) (h : LowerInputs) : PA (.imp ltSentence I.reflection)
     (tail candidate (groups test) (groupHistories candidate test))
     (matrix p h) (groupNames candidate test) (initial candidate (groups test))
 
-/-- Supply exactly the fields of the existing endpoint. H5 already
-proves upward internally, so there is no extra well-foundedness field. -/
-def remaining (p : Leaves) (h : LowerInputs) (c : B.UpperInput)
+/-- Use the specialization furnished by L1. No second copy of the
+fields from E or of the six deductions is required. -/
+def remaining (o : L1.Fixed.Obligations) (h : LowerInputs) (c : B.UpperInput)
     (hc : Recode independent implementation) (ic : Recode implementation independent) :
-    Remaining where
-  c := c
-  d := h.d
-  cover := h.cover
-  beginning := h.beginning
-  one := h.one
-  endAt := h.endAt
-  logic := h.logic
-  zf := L1.zf p
-  domain := p.domain
-  forward := p.forward
-  reverse := p.reverse
-  window := window p
-  trim := p.trim
-  inc := L1.inc p
-  inv := L1.inv p
-  top := L1.top p
-  down := L1.down p
-  mp := h.mp
-  gen := h.gen
-  hc := hc
-  ic := ic
+    Remaining :=
+  L1.Fixed.fill o c h.d h.cover h.beginning h.one h.endAt h.logic h.mp h.gen hc ic
 
 section Tests
 example : Leaves → Proof r.context (.imp (I.Lines.table r.truth).zf (I.Lines.valid r.truth)) :=
@@ -110,15 +99,24 @@ example (p : Leaves) (h : LowerInputs) : r.plan.Matrix :=
   L1.grouped candidate extra block Signs.truth Signs.level a p h.logic atBase h.mp h.gen
     h.beginning h.one h.endAt
 
-example (p : Leaves) (h : LowerInputs) (c : B.UpperInput)
+example (o : L1.Fixed.Obligations) (h : LowerInputs) :
+    PA (.imp ltSentence I.reflection) :=
+  lower (L1.Fixed.leaves o) h
+
+example (o : L1.Fixed.Obligations) (h : LowerInputs) (c : B.UpperInput)
     (hc : Recode independent implementation) (ic : Recode implementation independent) :
     PA (.iff LaverReflection.LT LaverReflection.RFN) :=
-  endpoint (remaining p h c hc ic)
+  endpoint (remaining o h c hc ic)
 
 #check (lower : Leaves → LowerInputs → PA (.imp ltSentence I.reflection))
 #check (endpoint : Remaining → Laver.Arith.PA (.iff LaverReflection.LT LaverReflection.RFN))
-#print axioms row
-#print axioms window
+#print axioms L1.zf
+#print axioms L1.top
+#print axioms L1.down
+#print axioms L1.wf
+#print axioms L1.inc
+#print axioms L1.inv
+#print axioms inclusion
 #print axioms atHeight
 #print axioms atBase
 #print axioms matrix

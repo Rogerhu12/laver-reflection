@@ -37,6 +37,17 @@ theorem coverIffEmpty :
   simp only [Rows.old,sat_ex,LW.binary 2,LW.peel 1,LW.peel 0] at im
   exact (soundCtx empty ρ ctx ((sat_ex ..).mpr ⟨y,(LW.imageAt ρ y).mp im⟩)).elim
 
+/-- Under R03 the representation can always be made with the bottom
+numeral. This proof is independent of the question of order. -/
+theorem representedOfCover (cover : R03) : Proof (r.qualified q) a.represented := by
+  apply I.consequence
+  intro M _ _ ρ ctx
+  have hi (x : M) : sat (ext x ρ) a.upper :=
+    (LT3.unary 1 (ext x ρ) a.upper 0).mp (LT3.typed 1 (ext x ρ) 0)
+  have no := soundCtx (emptyOfCover cover) ρ ctx
+  exact LW.representedOf hi (LT3.noSim ρ) ⟨LT3.bottom,fun y =>
+    iff_of_false (LT3.empty ρ y) (fun h => no ((sat_ex ..).mpr ⟨y,h⟩))⟩
+
 /-- m+2 fits in the trial. No extra time for an answer is included. -/
 def reach : Form 8 :=
   .neg (.lt (Laver.Arith.next (.var 4)) (.add (.var 0) (.num 2)))

@@ -28,6 +28,18 @@ theorem selectedConflict (late : W02) (cover : R03) :
     Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
   (Proof.intro (conflict late cover)).mp restrictionLaw
 
+/-- Even permitting an arbitrary joint choice of labels, R03 makes
+the order input equivalent to exclusion of the selected context.
+The forward direction does not invoke the timing proof. -/
+theorem orderCriterion (cover : R03) :
+    LW.OrderData ↔ Proof r.selected (.neg (.eq (.num 0) (.num 0))) := by
+  constructor
+  · rintro ⟨c,choose,ord⟩
+    have bad := necessary choose LT3.noOrder ord
+    exact (Proof.intro ((Proof.intro bad).mp (representedOfCover cover))).mp restrictionLaw
+  · intro h
+    exact ⟨P,t01,orderIff.mpr ((h.more q.law).more a.represented)⟩
+
 theorem window (late : W02) : Proof r.selected Endpoint.available :=
   Clock.permitted LW.baseTime late LW.cells
 
@@ -90,6 +102,9 @@ end
 #check (Endpoint.Remaining.top : Endpoint.Remaining → r.Top q a)
 #check necessary
 #check orderIff
+#check orderCriterion
+#print axioms orderCriterion
+#print axioms representedOfCover
 #check coverIffEmpty
 #check noReach
 #check topOfReach

@@ -103,7 +103,7 @@ example (choose : Proof R (hide 8 6 P)) (f : Earlier (P :: Top.raised R 6))
 #print axioms noMove
 #print axioms rejectRun
 #print axioms rejectBody
-#print axioms readTrace
+#print axioms traceAt
 #print axioms zeroLength
 #print axioms runIff
 #print axioms t20
