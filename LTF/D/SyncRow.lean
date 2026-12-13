@@ -7,14 +7,14 @@ under composition gives the same two-step row at every stage. -/
 namespace LTF.D.Internal.Exact.Sync
 
 open Laver.Arith
-open Laver.Arith.Term (num var add mul)
-open LTF.D.Internal.Supply (edge column tableOK radix)
-open LTF.D.Internal.Coordinates (transport transportAt shiftColumn readAt withWitness reindex)
+open Laver.Arith.Term (num var)
+open LTF.D.Internal.Supply (tableOK)
+open LTF.D.Internal.Coordinates (transport transportAt)
 open LTF.D.Internal.Block (readSub readLift)
 open LTF.D.Internal.Step (C composition)
 
-variable {n m : Nat} {Γ : Context n}
-variable {H K s M B a b c i j x y z U V W T L R P k : Term n}
+variable {n : Nat} {Γ : Context n}
+variable {H s M B a b i x y U V W T L P : Term n}
 
 theorem hitRead (h : Proof Γ (hitF s M a U V i))
     (l : Proof Γ (readF s U i x)) (r : Proof Γ (actionF s M a x y)) :
@@ -104,9 +104,11 @@ theorem Driver.twoStep (d : Driver Γ s M a b P)
     (u : Proof Γ (transport H s M a T U)) (v : Proof Γ (transport H s M a U V))
     (w : Proof Γ (transport H s M a V W)) : Proof Γ (transport H s M P U W) := by
   have l : Proof Γ (transport H s M b U V) :=
-    transferHits d.levels d.table d.jump d.jump d.cell u u v
+    transferHits (t := Laver.Arith.next H) (U := T) (V := U) (U' := U) (V' := V)
+      d.levels d.table d.jump d.jump d.cell u u v
   have r : Proof Γ (transport H s M b V W) :=
-    transferHits d.levels d.table d.jump d.jump d.cell v v w
+    transferHits (t := Laver.Arith.next H) (U := U) (V := V) (U' := V) (V' := W)
+      d.levels d.table d.jump d.jump d.cell v v w
   let p := Form.lt (var 0) (Laver.Arith.next H.lift)
   have z := Proof.here p (raiseCtx Γ)
   exact .gen (.intro (doubleHit (d.toDoubleRow.under p)

@@ -7,13 +7,11 @@ namespace LTF.D.Internal.Exact.Sync
 
 open Laver.Arith
 open Laver.Arith.Term (num var add mul)
-open LTF.D.Internal.Supply (edge column tableOK radix)
-open LTF.D.Internal.Coordinates (transport transportAt shiftColumn readAt withWitness reindex)
-open LTF.D.Internal.Block (readSub readLift)
-open LTF.D.Internal.Step (C composition)
+open LTF.D.Internal.Supply (edge)
+open LTF.D.Internal.Coordinates (withWitness)
 
 variable {n m : Nat} {Γ : Context n}
-variable {H K s M B a b c i j x y z U V W T L R P k D A X Y Z len : Term n}
+variable {H K s M B a b i j U V W T P D A X len : Term n}
 
 def pos (A D i : Term n) := add A (mul (add D D) i)
 
@@ -125,7 +123,7 @@ theorem Course.runTo (d : Course Γ H K s M B a b P D)
   have seed := PathPack.seed d.drv.table.fst h.fst.fst h.fst.snd.fst e P
   have start : Proof Γ (run H s M B a P T A (num 0)) :=
     save (W := W) (U := T) (.pair h (.pair e seed))
-  have all : Proof Γ (.all p) := by
+  have family : Proof Γ (.all p) := by
     refine .mp (.mp (.base (.induction p)) ?_) (.gen (.intro ?_))
     · simp only [p, Form.inst, Form.sub, runSub, pos, Term.sub, unplug]
       exact .intro ((changeIndex start (sym (posZero A D))).more _)
@@ -137,7 +135,7 @@ theorem Course.runTo (d : Course Γ H K s M B a b P D)
       have v := ((d.up.more p).more r).continueRun current bound
       simp only [p, Form.sub, runSub, pos, Term.sub, skeep]
       exact .intro (changeIndex v (sym eq))
-  have u := all.spec len
+  have u := family.spec len
   simp only [p, Form.inst, Form.sub, runSub, pos, Term.sub, unplug] at u
   exact u.mp g
 

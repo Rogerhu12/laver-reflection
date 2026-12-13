@@ -6,14 +6,13 @@ new orbit address. The column at that address stays in the same table. -/
 namespace LTF.D.Internal.Exact.Sync
 
 open Laver.Arith
-open Laver.Arith.Term (num var add mul)
-open LTF.D.Internal.Supply (edge column tableOK radix)
-open LTF.D.Internal.Coordinates (transport transportAt shiftColumn readAt withWitness reindex)
-open LTF.D.Internal.Block (readSub readLift)
-open LTF.D.Internal.Step (C composition)
+open Laver.Arith.Term (var add)
+open LTF.D.Internal.Supply (edge column radix)
+open LTF.D.Internal.Coordinates (transport shiftColumn readAt withWitness)
+open LTF.D.Internal.Block (readSub)
 
 variable {n m : Nat} {Γ : Context n}
-variable {H K s M B a b c i j x y z U V W T L R P k D A X Y Z len : Term n}
+variable {H K s M B a b i j x y U W P D : Term n}
 
 theorem headLess (h : Proof Γ (.lt (add i D) K)) : Proof Γ (.lt i K) :=
   Step.tailLess (leftLt (addSwap D i) h)
@@ -101,7 +100,7 @@ theorem Course.land (d : Course Γ H K s M B a b P D) (u : Proof Γ (column H s 
   have w := hitRead (hitAt g.snd.snd (selfNext H.lift))
     ((shiftRead t).more p) ((raiseAction z).more p)
   have l : Proof Γ (.neg (.lt (add i D) H)) :=
-    .negI (headLess (.here _ _)) (low.more _)
+    .negI (headLess (i := i) (D := D) (K := H) (.here _ _)) (low.more _)
   have j := shiftProof l
   simp only [Form.lift, Form.sub, Term.sub, shiftEq] at j
   exact withWitness (p := p) e (.pair g.fst (.pair g.snd.fst (.pair g.snd.snd

@@ -8,9 +8,9 @@ column T and the row P used on the two bands. -/
 namespace LTF.D.Internal.Exact.Sync
 
 open Laver.Arith
-open Laver.Arith.Term (var num)
+open Laver.Arith.Term (var)
 open LTF.D.Internal.Supply (tableOK column edge)
-open LTF.D.Internal.Coordinates (blockTest track strip fixedBefore transport edgeSub)
+open LTF.D.Internal.Coordinates (blockTest track strip fixedBefore edgeSub)
 open LTF.D.Internal.Path (height)
 
 variable {n m : Nat} {Γ : Context n} {s M B T P W L U R V : Term n}

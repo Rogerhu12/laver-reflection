@@ -3,8 +3,16 @@
 The intended closed theorem is `LTF.D.Internal.Supply.dataProof` in
 [SupplyProof.lean](SupplyProof.lean). Its type is the original
 `PA Supply.dataSentence`. [SupplyLink.lean](SupplyLink.lean) instantiates
-`I.Coordinates`, `I.trials`, `Decode.useLength`, `Decode.finish` and
-`I.assembleAll`. The other lower-direction inputs remain separate.
+`I.Coordinates`, `I.trials`, `I.Plan.lower`, `Decode.useLength`,
+`Decode.finish` and `I.assembleAll`. The other inputs remain separate.
+
+In `integration/H5` at `43971326`, `Remaining.d` has exactly the type of
+`LTF.D.coordinateSupply`. Import `LTF.D.SupplyLink` and use
+`LTF.D.groupedLower candidate test h.cover matrix` after the existing
+`readMatrix` call. This supplies the coordinates, merges the given cover
+and uses the same grouped test for the remaining plan arguments. The
+`reading` example checks the two argument types with arbitrary signs.
+This branch leaves the endpoint files to H5.
 
 ## Construction
 

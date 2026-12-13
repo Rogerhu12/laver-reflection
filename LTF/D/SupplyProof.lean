@@ -6,14 +6,13 @@ two further images per path step. All choices are made inside PA. -/
 namespace LTF.D.Internal.Exact.Sync
 
 open Laver.Arith
-open Laver.Arith.Term (num var add mul)
-open LTF.D.Internal.Supply (edge column tableOK radix)
-open LTF.D.Internal.Coordinates (transport transportAt shiftColumn readAt withWitness reindex)
-open LTF.D.Internal.Block (readSub readLift)
+open Laver.Arith.Term (var add)
+open LTF.D.Internal.Supply (column tableOK)
+open LTF.D.Internal.Coordinates (shiftColumn withWitness)
 open LTF.D.Internal.Step (C composition)
 
-variable {n m : Nat} {Γ : Context n}
-variable {H K s M B a b c i j x y z U V W T L R P k D A X Y Z len : Term n}
+variable {n : Nat} {Γ : Context n}
+variable {H K s M B a b L P k : Term n}
 
 open LTF.D.Internal.Path (height walk)
 
@@ -42,7 +41,7 @@ theorem raiseReady (j : Proof Γ (ready k s M B L a)) :
 theorem sampleTip (h : Proof Γ (sampled H s B L)) :
     Proof Γ (tip H s B L (landing H H)) := by
   have l : Proof Γ (.neg (.lt (landing H H) H)) :=
-    .negI (headLess (D := stride H H) (.here _ _)) (noSelf H)
+    .negI (headLess (i := H) (D := stride H H) (K := H) (.here _ _)) (noSelf H)
   let p := joinedRead H.lift s.lift B.lift L.lift H.lift (var 0)
   refine .pair l ?_
   apply withWitness (p := p) (sampleAt h (selfNext H))

@@ -6,14 +6,10 @@ is the first column of the path. All five are genuine images. -/
 namespace LTF.D.Internal.Exact.Sync
 
 open Laver.Arith
-open Laver.Arith.Term (num var add mul)
-open LTF.D.Internal.Supply (edge column tableOK radix)
-open LTF.D.Internal.Coordinates (transport transportAt shiftColumn readAt withWitness reindex)
-open LTF.D.Internal.Block (readSub readLift)
-open LTF.D.Internal.Step (C composition)
+open Laver.Arith.Term (var add)
 
-variable {n m : Nat} {Γ : Context n}
-variable {H K s M B a b c i j x y z U V W T L R P k D A X Y Z len : Term n}
+variable {n : Nat} {Γ : Context n}
+variable {K s M B a b U V T L R P k D : Term n}
 
 open LTF.D.Internal.Path (height walk)
 
@@ -60,7 +56,7 @@ theorem Plan.deliver (d : Plan Γ k K s M B a b P D)
   have fx := g.fixed d.orbit.fst l.fst.snd.snd.fst
   have lr := g.twoStep l.fst.snd.snd.fst u.fst.snd.snd.fst r.fst.snd.snd.fst
   have uv := g.twoStep u.fst.snd.snd.fst r.fst.snd.snd.fst v.fst.snd.snd.fst
-  have path := finishRun (d.route.runTo t bt d.room)
+  have path := finishRun (d.route.runTo (len := Laver.Arith.next k) t bt d.room)
   let p := PathPack.ends (Laver.Arith.next k.lift) (height k.lift) s.lift M.lift B.lift
     P.lift T.lift (var 0)
   have x := shiftProof left
