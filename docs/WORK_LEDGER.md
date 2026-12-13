@@ -8,71 +8,24 @@ formulas. Choice, Wholeness, forcing, other large-cardinal comparisons and
 growth bounds are outside this project. Module counts track compilation.
 The mathematical obligations below track what remains to prove.
 
-## Joint verification on 2026-12-13
+## Verified revisions
 
-[GitHub Actions](https://github.com/Rogerhu12/laver-reflection/actions/runs/49108932794)
-checked [`3027436`](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836)
-with Lean 4.34.1. **506 / 506 modules** built and passed joint import. The
-kernel replay log lists every library module in the checked Git tree
-exactly once. A fresh replay of the entry point also passed. The audit
-covered 20,678 safe declarations including 12,896 theorems. Its
-axiom set was `propext`, `Classical.choice` and `Quot.sound`.
+Open the [Lean workflow](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml)
+and select the successful **Integration** run for the commit of interest.
+The job summary gives its full checkout SHA, module and line counts by package,
+and gate outcomes. Download `lean-audit-<sha>-<attempt>` from that run for the
+module inventory, audited names, replay log, check results and Markdown ledger.
+A branch build alone has no acceptance ledger. A skipped solution comparator
+means that the solution file is absent. The [independent statement tests](https://github.com/Rogerhu12/laver-reflection/actions/workflows/statement.yml)
+have their own runs.
 
-| Package at the checked revision | Compiled / present | Source lines | Unbuilt |
-| --- | ---: | ---: | ---: |
-| [A](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/A) | 79 / 79 | 10,008 | 0 |
-| [B](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/B) | 67 / 67 | 9,708 | 0 |
-| [C](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/C) | 90 / 90 | 12,732 | 0 |
-| [D](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/D) | 74 / 74 | 7,178 | 0 |
-| [E](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/E) | 56 / 56 | 7,761 | 0 |
-| [F](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/F) | 32 / 32 | 3,978 | 0 |
-| [G](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/G) | 33 / 33 | 3,904 | 0 |
-| [H](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/H) | 22 / 22 | 1,975 | 0 |
-| [I](https://github.com/Rogerhu12/laver-reflection/tree/30274364ea9a66dba2fd224adfc2d15904c9e836/LTF/I) | 29 / 29 | 3,205 | 0 |
-| Total | **482 / 482** | **60,449** | **0** |
-
-The 6 [integration modules](../LTF/Integration) add 3,316 lines. The
-16 shared `LT` files and the two library roots add 2,381 lines. The joint
-tree contains 66,146 lines. The isolated Challenge and the audit driver
-are excluded.
-
-This check built the project on a new branch without a prior build cache.
-
-## Results in this revision
-
-* [H4](../LTF/H/ReadTruth.lean) proves the correspondence of the two
-  truth predicates for the original well-formed block and assignment.
-  The [first direction](../LTF/H/WriteTruth.lean) writes the independent
-  trace. The reverse direction recovers the evaluation from the trace.
-  The [audit](../Audit.lean) applies both sequents along with formation
-  and substitution. The two `Recode` arguments are still required.
-
-## Earlier inputs retained in the joint check
-
-* [A3](../LTF/A/DirectBridge.lean) supplies formation and substitution
-  from the implementation to the independent syntax. The same closed
-  instance is used in both. The [audit](../Audit.lean) applies the
-  [other direction](../LTF/H/Substitution.lean) to
-  `A.Direct.target_iff_of_remaining`.
-* [E2](../LTF/E/Make.lean) fixes a restriction record. Its `make`,
-  `time` and `decision` are PA sequents. The comparison in `standard`
-  uses the standard numbers. See [E3](../tasks/next/E3.md) for its
-  remaining PA sequents.
-* Separate checks for [A3](https://github.com/Rogerhu12/laver-reflection/actions/runs/49105761779)
-  and [E2](https://github.com/Rogerhu12/laver-reflection/actions/runs/49105971895)
-  also passed. The library uses the default heartbeat limit throughout.
-* [D](../LTF/D/Extension.lean) uses LT to extend all
-  first-row actions at an old level to one common higher table.
-  The [midpoint criterion](../LTF/D/HalfTable.lean) and [last step](../LTF/D/LastStep.lean)
-  are PA theorems. [EdgeSupply](../LTF/D/EdgeSupply.lean) reduces the
-  remaining data to an explicit sentence about edges.
-* [F](../LTF/Integration/Readback.lean) now proves the grouped histories,
-  name bounds and local matrix checks. The corrected `collectAt` supports
-  the stage argument. The audit plugs [B.classify](../LTF/B/Classify.lean)
-  into `Decode.finish` and `I.assembleAll`.
-* [C](../LTF/C/Witness.lean) verifies the transfer of quantified witnesses
-  for internal matrix codes. [RankCut](../LTF/C/RankCut.lean) derives
-  a hierarchy of restrictions. Both use the actual pure ZF verifier.
+The [inventory script](../ci/audit.py) counts tracked `LT.lean`, `LTF.lean`
+and all Lean sources below both trees, including package audits. Each physical
+source line counts once, including the last line without a newline. The root
+audit driver and isolated Challenge are outside that count. The [driver](../Audit.lean)
+checks the three-axiom allowlist for all safe declarations against the actual
+imports. The workflow reconciles the exact module lists after joint import,
+declaration audit and kernel replay and requires the fresh entry-point replay.
 
 ## Open mathematical units
 
@@ -87,11 +40,8 @@ and the correspondence between the general and grouped formulations.
   [truth equation](../LTF/A/TruthEquation.lean) consume the resulting
   `B.UpperInput`.
 * **Trial supply.** [D2](../tasks/next/D.md) must supply
-  `PA Supply.dataSentence` for arbitrary internal lengths. The
-  [separate test](https://github.com/Rogerhu12/laver-reflection/actions/runs/49101857413)
-  found five substitution mismatches in `Allocate`. That file, its
-  downstream `RecoverBlocks` and the proposed change to the D test
-  driver are outside this batch.
+  `PA Supply.dataSentence` for arbitrary internal lengths. See [RecoverBlocks](../LTF/D/RecoverBlocks.lean) for the
+  block reduction used by the supply argument.
 * **Finite conditions and proof lines.** [F2](../tasks/next/F.md) needs
   the live stage sequent and compatible results for successful and
   unsuccessful selections. `Decode.finish` also needs the semantic
@@ -112,16 +62,3 @@ and the correspondence between the general and grouped formulations.
   last conversion to the generated period instances.
   [H5](../tasks/next/H5.md) asks for a checked application of the
   grouped lower argument and the record sequents to this target.
-
-## Independent testing and earlier results
-
-The [Challenge](../src/Challenge/LaverReflectionChallenge.lean) is isolated
-from the proof library. The [comparator controls](https://github.com/Rogerhu12/laver-reflection/actions/runs/49097621969)
-accepted a matching control and rejected a weakened implication and a changed
-RFN definition. Real solution comparison is skipped until a solution exists.
-
-Earlier default-branch runs checked [351 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49097621438),
-[371 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49101253236),
-[411 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49104487915),
-[469 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49107276108)
-and [494 modules](https://github.com/Rogerhu12/laver-reflection/actions/runs/49108511084).
