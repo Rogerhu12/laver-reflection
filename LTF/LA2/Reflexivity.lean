@@ -15,44 +15,39 @@ set_option maxRecDepth 4096
 
 variable {M : Type} [Ops M] [IsPA M] {n : Nat}
 
-theorem refute (σ : Fin 7 → M) {i : M} (hc : σ 0 = diag i) :
-    ¬ sat σ Signs.truth := by
-  let f := frameAt (slot 4) (slot 3) (N 0) (N 0)
+/-- Expose the valuation quantifier without reducing the graph of the
+specific interior. All conversions here are uniform in the world. -/
+private theorem useHolds (σ : Fin 7 → M) (w : World)
+    (h : sat σ (holds w (slot 6) 7)) (u : M)
+    (a : sat (ext u σ) (assignment w (slot 7) 8)) :
+    sat (ext u σ) (positive w (slot 6) (slot 7) 8) := by
+  simp only [holds,LaverReflection.each,LaverReflection.arr,sat] at h
+  exact h u a
+
+private theorem blockRoot (σ : Fin 7 → M) (w : World) (i : M)
+    (hc : σ 0 = diag i)
+    (admitZero : ∀ u, Zeros u → sat (ext u σ) (assignment w (slot 7) 8))
+    (reject : ∀ ρ : Fin 13 → M, Gets (ρ 0) i (num 0) → ρ 1 = diag i →
+      mark (ρ 2) (ρ 1) (ρ 0) →
+      sat ρ (atomic w (slot 10) (slot 11) (slot 12) 13) → False) :
+    ¬ sat σ (holds w (slot 6) 7) := by
   intro h
   obtain ⟨u,hi,hu⟩ := zeroList i
-  obtain ⟨ρ,he,eq,hit,rule⟩ := rootRule σ (quotient f interior) u (h u (admissible σ f hu))
-  exact atomicZero ρ f i (he.symm ▸ hi) (eq.trans hc) hit rule
+  obtain ⟨ρ,he,eq,hit,rule⟩ := rootRule σ w u (useHolds σ w h u (admitZero u hu))
+  exact reject ρ (he.symm ▸ hi) (eq.trans hc) hit rule
+
+private theorem blocked (σ : Fin 7 → M) (f : Frame) (i : M) (hc : σ 0 = diag i) :
+    ¬ sat σ (holds (quotient f interior) (slot 6) 7) :=
+  blockRoot σ (quotient f interior) i hc (fun _ a => admissible σ f a)
+    (fun ρ => atomicZero ρ f i)
+
+theorem refute (σ : Fin 7 → M) {i : M} (hc : σ 0 = diag i) :
+    ¬ sat σ Signs.truth :=
+  blocked σ (frameAt (slot 4) (slot 3) (N 0) (N 0)) i hc
 
 theorem codeEq : (num (B.Fm.eq 0 0).code : M) = diag (num 0) := by
   simp only [B.Fm.code,B.node,B.encList,id_eq,numCons]
   rfl
 
-def diagonal : Form 7 :=
-  (F.Internal.skip Signs.truth).inst
-    (B.Internal.nodeT 0 [.var 0,.var 0])
-
-theorem rejectsAll : Proof [] (.neg diagonal) := by
-  apply I.consequence
-  intro N o a ρ _
-  rw [sat,diagonal,sat_inst]
-  let σ := fun j : Fin 6 => ρ j.succ
-  have e : ρ = ext (ρ 0) σ := by
-    funext i
-    refine Fin.cases ?_ (fun _ => ?_) i <;> rfl
-  intro h
-  have hs : sat (ext (diag (ρ 0)) (ext (ρ 0) σ)) (F.Internal.skip Signs.truth) := by
-    rw [← e]
-    exact h
-  exact refute _ (i := ρ 0) rfl ((I.sat_skip σ _ _ Signs.truth).mp hs)
-
-/-- The conclusion code is fixed here. No restriction at all is placed
-on z, the trial, the index, the tape, the parameters or the block. -/
-theorem rejectsRefl : Proof [] (.neg (Signs.truth.inst (.num (B.Fm.eq 0 0).code))) := by
-  apply I.consequence
-  intro N o a ρ _
-  rw [sat,sat_inst]
-  exact refute _ codeEq
-
-#print axioms rejectsAll
-#print axioms rejectsRefl
+#print axioms refute
 end LTF.LA2
