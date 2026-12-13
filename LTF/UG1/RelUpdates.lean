@@ -89,7 +89,8 @@ private def each : Rule source (imp extended (imp (mem 36 100) (inSet 36))) := b
     exact convert v (by decide)
   have b : Seq (neg (eq 36 54)::Γ) (inSet 36) := by
     apply Seq.obtainEx y.weak _ (clearSlots (by decide)) (by decide)
-    have q := a.first.weak.weak.mp Seq.top
+    have q : Seq (query 104 36 45::neg (eq 36 54)::Γ) (query 74 36 45) :=
+      a.first.weak.weak.mp Seq.top
     exact Seq.witness 45 (Seq.pair (f.weak.weak.mp (Seq.pair Seq.top.weak q))
       (r.weak.weak.mp Seq.top))
   have d := ((Seq.mp.liftTree selected).mp h).mp e
