@@ -131,11 +131,31 @@ theorem ambientEdge (σ : Fin 10 → M) :
   · rfl
   refine Fin.cases ?_ (fun _ => ?_) j <;> rfl
 
+private theorem noOneInFrame (σ : Fin 10 → M) (e : σ 1 = num 1) :
+    ¬ sat σ (Signs.binary Signs.ambient edge (slot 9) (slot 8) 10) := by
+  rw [ambientEdge,e]
+  exact noEdgeOne (fun i : Fin 8 => val σ (slot (7 - i.val) 10)) (σ 0)
+
+private theorem interiorEq :
+    Signs.interior =
+      .and (Signs.below (slot 4) (slot 6) (slot 9) 10)
+        (.and (Signs.below (slot 4) (slot 6) (slot 8) 10)
+          (Signs.binary Signs.ambient edge (slot 9) (slot 8) 10)) := by
+  unfold Signs.ambient
+  rfl
+
+omit [IsPA M] in
+theorem interiorParts (σ : Fin 10 → M) :
+    sat σ Signs.interior ↔
+      sat σ (Signs.below (slot 4) (slot 6) (slot 9) 10) ∧
+      sat σ (Signs.below (slot 4) (slot 6) (slot 8) 10) ∧
+      sat σ (Signs.binary Signs.ambient edge (slot 9) (slot 8) 10) := by
+  rw [interiorEq,sat_and,sat_and]
+
 theorem noInOne (ρ : Fin 8 → M) (x : M) :
     ¬ sat (ext x (ext (num 1) ρ)) Signs.interior := by
   intro h
-  simp only [Signs.interior,LaverReflection.both,sat_and] at h
-  exact noEdgeOne _ x ((ambientEdge _).mp h.2.2)
+  exact noOneInFrame (ext x (ext (num 1) ρ)) rfl ((interiorParts _).mp h).2.2
 
 theorem oneWell (ρ : Fin 8 → M) :
     sat (ext (num 1) ρ) (Raw.well Signs.interior) :=
