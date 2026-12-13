@@ -138,7 +138,7 @@ theorem builtMP : Modus (Built (M := M)) := by
   have wf : Seen B c n (well b h) := ⟨k,lt_trans hk hw,dk⟩
   have last : Ready (fun x => Seen B c n x ∨ Seen C d l x) (line b) :=
     readyMP (a := a) (h := h) (.inr ⟨j,hj,dj⟩) (.inl ⟨i,hi,di⟩) (.inl wf)
-  obtain ⟨K,t,big,bound,out,valid,keep⟩ := joinRows readyMono rows rows' last
+  obtain ⟨K,t,big,bound,out,valid,keep⟩ := joinRows (R := Ready) readyMono rows rows' last
   exact ⟨K,S (add n l),t,big,bound,⟨add n l,lt_succ_self _,rfl,out⟩,valid,h,hm,keep _ (.inl wf)⟩
 
 def universal (x a : M) := A.Model.node 4 x (pair a (num 0))
@@ -201,7 +201,7 @@ theorem appendRow {B c n z : M} (rows : ValidRows Ready B c n)
   have empty : ValidRows Ready B (num 0) (num 0) :=
     fun j hj => False.elim (not_lt_zero j hj)
   obtain ⟨K,t,big,bound,out,valid,keep⟩ :=
-    joinRows readyMono rows empty (readyMono (fun _ hy => Or.inl hy) step)
+    joinRows (R := Ready) readyMono rows empty (readyMono (fun _ hy => Or.inl hy) step)
   rw [add_zero] at bound out valid keep
   exact ⟨K,t,big,bound,out,valid,fun y hy => keep y (.inl hy)⟩
 

@@ -67,9 +67,9 @@ theorem joinRows {C d l z : M}
   have empty : ValidRows R K (num 0) (num 0) :=
     fun i hi => False.elim (not_lt_zero i hi)
   have bound : lt (num 0) (pow K (num 0)) := by rw [pow_zero]; exact zero_lt_one
-  obtain ⟨s,hs,firstRows,sa⟩ := attachRows mono bound kb empty a
+  obtain ⟨s,hs,firstRows,sa⟩ := attachRows (R := R) mono bound kb empty a
   rw [zero_add] at hs firstRows sa
-  obtain ⟨t,ht,ab,sb⟩ := attachRows mono hs kc firstRows b
+  obtain ⟨t,ht,ab,sb⟩ := attachRows (R := R) mono hs kc firstRows b
   obtain ⟨hu,last⟩ := snoc ht kz
   have transfer (x : M) (hx : Seen B c n x ∨ Seen C d l x) :
       Seen K (add (mul (pow K (add n l)) z) t) (add n l) x := by

@@ -32,4 +32,5 @@ The conversion is conditional. No checker or target was changed.
 * The five inputs to `icOfAxioms` remain open. Standard evaluation of either predicate
   cannot supply them. No unconditional `ic` or reflection claim is made.
 
-The new modules await Lean and Actions verification.
+The branch build checks all these modules. The last import is
+`LTF.B.Recode.Zero`. This is a conditional reduction of the requested sequent.
