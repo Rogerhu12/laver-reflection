@@ -49,7 +49,7 @@ def downward : Tree (Induction.result (lower 0)) := by
     Seq.deny (l.spec.weak.weak.mp Seq.top) Seq.top.weak
   have e := (a.first.mp (Seq.top : Seq Γ (mem 154 5))).weak.mp n
   have u : Seq (neg (natural 154)::Γ) (natural 154) :=
-    eqMove (reverse e) h.weak (by decide)
+    eqMove (x:=4) (y:=154) (reverse e) h.weak (by decide)
   have d := Seq.gen 154 (Seq.raa u Seq.top).intro (fresh (by decide))
   have t : Tree (Induction.onNaturals (lower 0)) :=
     Tree.generalize 4 (Seq.gen 5 d.intro (fresh (by decide))).intro.intro.proof
@@ -102,9 +102,141 @@ private def earlier (i : Nat) := all 113 (imp (mem 113 i) (good 113))
 private def below (i : Fin 160) := conj (good i) (earlier i)
 private def progressive := all 111 (imp (earlier 111) (good 111))
 
-private def start : Rule progressive (Induction.base (below 0)) := by
-  have k : Seq [progressive] (imp (earlier 4) (good 4)) :=
-    (Seq.top : Seq [progressive] progressive).inst 4 (by decide)
+/-- Substitution does not traverse the multiplication test in the
+kernel when neither argument of that test is being changed. -/
+private theorem idle {x : Nat} (y : Nat) (p : Formula) (h : p.occurs x = false) :
+    p.change x y = p := by
+  induction p with
+  | eq i j | mem i j =>
+    simp [occurs] at h
+    simp [change,Ne.symm h.1,Ne.symm h.2]
+  | neg p ih => exact congrArg neg (ih h)
+  | imp a b ha hb =>
+    simp only [occurs,Bool.or_eq_false_iff] at h
+    simp only [change,ha h.1,hb h.2]
+  | all i p ih =>
+    by_cases e : i = x
+    · simp [change,e]
+    · have w : p.occurs x = false := by simpa [occurs,Ne.symm e] using h
+      simp [change,e,ih w]
+
+private def inner := all 162 (imp (succAt 161 162)
+  (all 163 (imp (OpenB.read (B.ArithGraph.entry (160 : Fin 164) 161 163))
+    (all 164 (imp (OpenB.read (B.ArithGraph.entry (160 : Fin 165) 162 164))
+      (OpenB.read (B.ArithGraph.multiplication (163 : Fin 165) 158 164)))))))
+
+private def frame (i : Fin 160) (z : Fin 161) (t : Formula) :=
+  conj (nat i) (ex 158 (conj (OpenB.read (B.ArithGraph.numeral 2 (158 : Fin 160)))
+    (conj (nat 158) (conj (nat i) (ex 160
+      (conj (OpenB.read (B.ArithGraph.pairsOnly (160 : Fin 161) i.castSucc))
+        (conj (OpenB.read (B.ArithGraph.totalSingle (160 : Fin 161) i.castSucc))
+          (conj (OpenB.read (B.ArithGraph.starts
+            (fun _ a => B.ArithGraph.numeral 1 a) (158 : Fin 161) 160))
+            (conj (all 161 (imp (mem 161 i.val) t))
+              (OpenB.read (B.ArithGraph.entry (160 : Fin 161) i.castSucc z)))))))))))
+
+private theorem g111to4 : (good 111).change 111 4 = good 4 := by
+  have e (t : Formula) :
+      (all 110 (imp (image 110 111) (ex 156 (frame 156 111 t)))).change 111 4 =
+        all 110 (imp (image 110 4) (ex 156 (frame 156 4 (t.change 111 4)))) := rfl
+  have u := e inner
+  rw [idle 4 inner (x:=111) (by decide)] at u
+  exact u
+
+private theorem e111to4 : (earlier 111).change 111 4 = earlier 4 := by
+  have e (t : Formula) : (all 113 (imp (mem 113 111) t)).change 111 4 =
+      all 113 (imp (mem 113 4) (t.change 111 4)) := rfl
+  have u := e (good 113)
+  rw [idle 4 (good 113) (x:=111) (by decide)] at u
+  exact u
+
+private theorem g111to5 : (good 111).change 111 5 = good 5 := by
+  have e (t : Formula) :
+      (all 110 (imp (image 110 111) (ex 156 (frame 156 111 t)))).change 111 5 =
+        all 110 (imp (image 110 5) (ex 156 (frame 156 5 (t.change 111 5)))) := rfl
+  have u := e inner
+  rw [idle 5 inner (x:=111) (by decide)] at u
+  exact u
+
+private theorem e111to5 : (earlier 111).change 111 5 = earlier 5 := by
+  have e (t : Formula) : (all 113 (imp (mem 113 111) t)).change 111 5 =
+      all 113 (imp (mem 113 5) (t.change 111 5)) := rfl
+  have u := e (good 113)
+  rw [idle 5 (good 113) (x:=111) (by decide)] at u
+  exact u
+
+private theorem g4to113 : (good 4).change 4 113 = good 113 := by
+  have e (t : Formula) :
+      (all 110 (imp (image 110 4) (ex 156 (frame 156 4 t)))).change 4 113 =
+        all 110 (imp (image 110 113) (ex 156 (frame 156 113 (t.change 4 113)))) := rfl
+  have u := e inner
+  rw [idle 113 inner (x:=4) (by decide)] at u
+  exact u
+
+private theorem g0to4 : (good 0).change 0 4 = good 4 := by
+  have e (t : Formula) :
+      (all 110 (imp (image 110 0) (ex 156 (frame 156 0 t)))).change 0 4 =
+        all 110 (imp (image 110 4) (ex 156 (frame 156 4 (t.change 0 4)))) := rfl
+  have u := e inner
+  rw [idle 4 inner (x:=0) (by decide)] at u
+  exact u
+
+private theorem e0to4 : (earlier 0).change 0 4 = earlier 4 := by
+  have e (t : Formula) : (all 113 (imp (mem 113 0) t)).change 0 4 =
+      all 113 (imp (mem 113 4) (t.change 0 4)) := rfl
+  have u := e (good 113)
+  rw [idle 4 (good 113) (x:=0) (by decide)] at u
+  exact u
+
+private theorem below4 : (below 0).change 0 4 = below 4 := by
+  change conj ((good 0).change 0 4) ((earlier 0).change 0 4) = conj (good 4) (earlier 4)
+  rw [g0to4,e0to4]
+
+private theorem g0to5 : (good 0).change 0 5 = good 5 := by
+  have e (t : Formula) :
+      (all 110 (imp (image 110 0) (ex 156 (frame 156 0 t)))).change 0 5 =
+        all 110 (imp (image 110 5) (ex 156 (frame 156 5 (t.change 0 5)))) := rfl
+  have u := e inner
+  rw [idle 5 inner (x:=0) (by decide)] at u
+  exact u
+
+private theorem e0to5 : (earlier 0).change 0 5 = earlier 5 := by
+  have e (t : Formula) : (all 113 (imp (mem 113 0) t)).change 0 5 =
+      all 113 (imp (mem 113 5) (t.change 0 5)) := rfl
+  have u := e (good 113)
+  rw [idle 5 (good 113) (x:=0) (by decide)] at u
+  exact u
+
+private theorem below5 : (below 0).change 0 5 = below 5 := by
+  change conj ((good 0).change 0 5) ((earlier 0).change 0 5) = conj (good 5) (earlier 5)
+  rw [g0to5,e0to5]
+
+private theorem g0to111 : (good 0).change 0 111 = good 111 := by
+  have e (t : Formula) :
+      (all 110 (imp (image 110 0) (ex 156 (frame 156 0 t)))).change 0 111 =
+        all 110 (imp (image 110 111) (ex 156 (frame 156 111 (t.change 0 111)))) := rfl
+  have u := e inner
+  rw [idle 111 inner (x:=0) (by decide)] at u
+  exact u
+
+private theorem e0to111 : (earlier 0).change 0 111 = earlier 111 := by
+  have e (t : Formula) : (all 113 (imp (mem 113 0) t)).change 0 111 =
+      all 113 (imp (mem 113 111) (t.change 0 111)) := rfl
+  have u := e (good 113)
+  rw [idle 111 (good 113) (x:=0) (by decide)] at u
+  exact u
+
+private theorem below111 : (below 0).change 0 111 = below 111 := by
+  change conj ((good 0).change 0 111) ((earlier 0).change 0 111) = conj (good 111) (earlier 111)
+  rw [g0to111,e0to111]
+
+private def inductionBase : Rule progressive (Induction.base (below 0)) := by
+  change Rule progressive (all 4 (imp (vacuous 4) ((below 0).change 0 4)))
+  rw [below4]
+  have k : Seq [progressive] (imp (earlier 4) (good 4)) := by
+    have u := (Seq.top : Seq [progressive] progressive).inst 4 (by decide)
+    rw [Formula.change,e111to4,g111to4] at u
+    exact u
   have b : Seq [vacuous 4,progressive] (earlier 4) := by
     have t : Seq [vacuous 4,progressive] (neg (mem 113 4)) :=
       (Seq.top : Seq [vacuous 4,progressive] (vacuous 4)).inst 113 (by decide)
@@ -114,6 +246,9 @@ private def start : Rule progressive (Induction.base (below 0)) := by
   exact (Seq.gen 4 v.intro (fresh (by decide))).intro.proof
 
 private def extend : Rule progressive (Induction.step (below 0)) := by
+  change Rule progressive (all 4 (imp ((below 0).change 0 4)
+    (all 5 (imp (succAt 4 5) ((below 0).change 0 5)))))
+  rw [below4,below5]
   let Γ := [mem 113 5,succAt 4 5,below 4,progressive]
   have s : Seq Γ (succAt 4 5) := Seq.top.weak
   have h : Seq Γ (below 4) := Seq.top.weak.weak
@@ -121,11 +256,13 @@ private def extend : Rule progressive (Induction.step (below 0)) := by
   have n : Seq (neg (good 113)::Γ) (neg (mem 113 4)) :=
     Seq.deny (h.second.spec.weak.weak.mp Seq.top) Seq.top.weak
   have e := (a.first.mp (Seq.top : Seq Γ (mem 113 5))).weak.mp n
-  have u : Seq (neg (good 113)::Γ) (good 113) :=
-    eqMove (reverse e) h.first.weak (by decide)
+  have u := eqMove (x:=4) (y:=113) (reverse e) h.first.weak (by decide)
+  rw [g4to113] at u
   have d := Seq.gen 113 (Seq.raa u Seq.top).intro (fresh (by decide))
-  have k : Seq [progressive] (imp (earlier 5) (good 5)) :=
-    (Seq.top : Seq [progressive] progressive).inst 5 (by decide)
+  have k : Seq [progressive] (imp (earlier 5) (good 5)) := by
+    have w := (Seq.top : Seq [progressive] progressive).inst 5 (by decide)
+    rw [Formula.change,e111to5,g111to5] at w
+    exact w
   have v := Seq.pair (k.weak.weak.mp d) d
   have w := Seq.gen 5 v.intro (fresh (by decide))
   exact (Seq.gen 4 w.intro (fresh (by decide))).intro.proof
@@ -133,14 +270,16 @@ private def extend : Rule progressive (Induction.step (below 0)) := by
 private def inductionTree : Rule progressive (Induction.result (below 0)) := by
   have h : Seq [progressive] progressive := Seq.top
   let p := Induction.unrestricted (below 0) ⟨by decide,by decide,by decide,by decide⟩
-  have b := (Seq.mp.liftTree start).mp h
+  have b := (Seq.mp.liftTree inductionBase).mp h
   have k := (Seq.mp.liftTree extend).mp h
   exact (((Seq.mp.liftTree p).mp b).mp k).intro.proof
 
 private def finish : Rule progressive classified := by
   have h : Seq [progressive] progressive := Seq.top
-  have u : Seq [progressive] (imp (natural 111) (below 111)) :=
-    ((Seq.mp.liftTree inductionTree).mp h).inst 111 (by decide)
+  have u : Seq [progressive] (imp (natural 111) (below 111)) := by
+    have w := ((Seq.mp.liftTree inductionTree).mp h).inst 111 (by decide)
+    rw [Formula.change,below111] at w
+    exact w
   have a : Seq [image 110 111,progressive] (image 110 111) := Seq.top
   have n : Seq [image 110 111,progressive] (natural 111) :=
     Alpha.convert a.second.first (by decide)

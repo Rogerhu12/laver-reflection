@@ -85,7 +85,9 @@ private def baseBound : Seq baseCtx (boundedAt 4 90) := by
 
 private def base : Rule input (Induction.base (test 0)) := by
   have h : Seq baseCtx input := Seq.top.weak.weak.weak
-  have n : Seq baseCtx (natural 90) := eqMove baseValue h.second.first (by decide)
+  have n : Seq baseCtx (natural 90) := by
+    have r := eqMove baseValue h.second.first (by decide)
+    exact r
   have z : Seq baseCtx (vacuous 4) := Seq.top.weak.weak
   have b : Seq baseCtx (doneAt 4 90) := by
     apply Seq.intro

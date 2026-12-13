@@ -7,7 +7,7 @@ keeping its output below the *same* least unit index throughout. -/
 namespace LTF.UP1.Traversal
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.C.Hilbert.Readout
 open LTF.U1 LTF.U1.Arithmetic
-open Append (natural)
+open LTF.UP1.Append (natural)
 open Orbit (Q)
 open Descent (edge I)
 open Stage (mul g)

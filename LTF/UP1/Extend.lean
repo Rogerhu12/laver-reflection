@@ -204,10 +204,10 @@ def initial (p : Formula) : Rule (conj (agreement 60 65) (starts p 60)) (starts 
   have u : Seq [ex 162 a,f] (starts p 65) :=
     Seq.obtainEx Seq.top z
       (by simp [Fresh,f,conj,starts,ex,occurs,show (agreement 60 65).occurs 162 = false by decide])
-      (by simp [starts,ex,occurs])
+      (by simp [ex,occurs])
   exact (Seq.obtainEx h.second u
     (by simp [Fresh,f,conj,starts,ex,occurs,show (agreement 60 65).occurs 161 = false by decide])
-    (by simp [starts,ex,occurs])).intro.proof
+    (by simp [ex,occurs])).intro.proof
 
 def input (p r : Formula) := conj (natural 156) (conj (succAt 156 155) (conj (natural 111)
   (conj (link r) (ex 60 (state p r 60 156 113)))))
@@ -306,8 +306,8 @@ private def beginAt {p r : Formula} (h : Clear p r) : Rule (facts p) (starts p 6
     have v : (vacuous 156).occurs 161 = false := by decide
     have m : (query 65 156 111).occurs 161 = false := by decide
     simp [Fresh,facts,atBase,conj,occurs,v,m,h.p161]
-  have u := Seq.obtainEx d w j (by simp [starts,ex,occurs])
-  exact (Seq.obtainEx e u k (by simp [starts,ex,occurs])).intro.proof
+  have u := Seq.obtainEx d w j (by simp [ex,occurs])
+  exact (Seq.obtainEx e u k (by simp [ex,occurs])).intro.proof
 
 private def noSteps (r : Formula) : Rule (vacuous 156) (steps r 65 156) := by
   have h : Seq [vacuous 156] (neg (mem 161 156)) :=

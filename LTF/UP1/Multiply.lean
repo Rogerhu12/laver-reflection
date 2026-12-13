@@ -10,7 +10,7 @@ addition theorem and the addition graph given in the hypothesis.
 namespace LTF.UP1
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Arithmetic
-open Append (natural state)
+open LTF.UP1.Append (natural state)
 open OpenB (read)
 
 namespace Multiply
@@ -52,12 +52,100 @@ private def zero : Rule (conj (vacuous 120) (natural 120)) (run 120 120) := by
     ((Seq.mp.liftTree t).inst 120 (by decide)).inst 120 (by decide)
   exact (k.mp (Seq.pair h.first (Seq.pair h.second b))).intro.proof
 
-private def firstLink : Rule (conj (vacuous 120) (natural 123)) (fromTo 120 123) := by
+private def oldBody (x z : Fin 161) :=
+  conj (read (B.ArithGraph.pairsOnly (160 : Fin 161) 123))
+    (conj (read (B.ArithGraph.totalSingle (160 : Fin 161) 123))
+      (conj (read (B.ArithGraph.starts B.ArithGraph.eq x 160))
+        (conj (read (B.ArithGraph.steps (fun _ a b => B.ArithGraph.successor a b) x 123 160))
+          (read (B.ArithGraph.entry (160 : Fin 161) 123 z)))))
+
+private def newBody (f x z : Fin 171) :=
+  conj (read (B.ArithGraph.pairsOnly f 123))
+    (conj (read (B.ArithGraph.totalSingle f 123))
+      (conj (read (B.ArithGraph.starts B.ArithGraph.eq x f))
+        (conj (read (B.ArithGraph.steps (fun _ a b => B.ArithGraph.successor a b) x 123 f))
+          (read (B.ArithGraph.entry f 123 z)))))
+
+private def newPairs : Rule (read (B.ArithGraph.pairsOnly (160 : Fin 161) 123))
+    (read (B.ArithGraph.pairsOnly (160 : Fin 171) 123)) :=
+  Alpha.sound 112 _ _ (by decide +kernel)
+
+private def newSingle : Rule (read (B.ArithGraph.totalSingle (160 : Fin 161) 123))
+    (read (B.ArithGraph.totalSingle (160 : Fin 171) 123)) :=
+  Alpha.sound 112 _ _ (by decide +kernel)
+
+private def newSteps : Rule
+    (read (B.ArithGraph.steps (fun _ a b => B.ArithGraph.successor a b) (120 : Fin 161) 123 160))
+    (read (B.ArithGraph.steps (fun _ a b => B.ArithGraph.successor a b) (120 : Fin 171) 123 160)) :=
+  Alpha.sound 112 _ _ (by decide +kernel)
+
+private def bodyZero : Rule (oldBody 120 123) (newBody 160 120 123) := by
+  let a := oldBody 120 123
+  have h : Seq [a] a := Seq.top
+  have b := (Seq.mp.liftTree newPairs).mp h.first
+  have c := (Seq.mp.liftTree newSingle).mp h.second.first
+  have d : Seq [a] (read (B.ArithGraph.starts B.ArithGraph.eq (120 : Fin 171) 160)) :=
+    convert h.second.second.first (by decide +kernel)
+  have t := (Seq.mp.liftTree newSteps).mp h.second.second.second.first
+  have e : Seq [a] (read (B.ArithGraph.entry (160 : Fin 171) 123 123)) :=
+    convert h.second.second.second.second (by decide +kernel)
+  exact (Seq.pair b (Seq.pair c (Seq.pair d (Seq.pair t e)))).intro.proof
+
+private def renZero : Rule (ex 160 (newBody 160 120 123)) (ex 170 (newBody 170 120 123)) := by
+  let a := all 170 (neg (newBody 170 120 123))
+  let Γ := [a,ex 160 (newBody 160 120 123)]
+  have h : Seq Γ a := Seq.top
+  have u : Seq Γ (neg (newBody 160 120 123)) := h.inst 160 (by decide)
+  exact (Seq.deny (Seq.gen 160 u (fresh (by decide))) Seq.top.weak).intro.proof
+
+private def adaptZero : Rule (read (B.ArithGraph.addition (120 : Fin 160) 123 123)) addZero := by
+  let a := read (B.ArithGraph.addition (120 : Fin 160) 123 123)
+  have h : Seq [a] a := Seq.top
+  have b := (Seq.mp.liftTree (cut (Stage.liftEx 160 bodyZero) renZero)).mp h.second.second
+  exact (Seq.pair h.first (Seq.pair h.second.first b)).intro.proof
+
+private def bodyTwice : Rule (oldBody 123 111) (newBody 160 123 111) := by
+  let a := oldBody 123 111
+  have h : Seq [a] a := Seq.top
+  have b := (Seq.mp.liftTree newPairs).mp h.first
+  have c := (Seq.mp.liftTree newSingle).mp h.second.first
+  have d : Seq [a] (read (B.ArithGraph.starts B.ArithGraph.eq (123 : Fin 171) 160)) :=
+    convert h.second.second.first (by decide +kernel)
+  have t := (Seq.mp.liftTree newSteps).mp h.second.second.second.first
+  have e : Seq [a] (read (B.ArithGraph.entry (160 : Fin 171) 123 111)) :=
+    convert h.second.second.second.second (by decide +kernel)
+  exact (Seq.pair b (Seq.pair c (Seq.pair d (Seq.pair t e)))).intro.proof
+
+private def renTwice : Rule (ex 160 (newBody 160 123 111)) (ex 170 (newBody 170 123 111)) := by
+  let a := all 170 (neg (newBody 170 123 111))
+  let Γ := [a,ex 160 (newBody 160 123 111)]
+  have h : Seq Γ a := Seq.top
+  have u : Seq Γ (neg (newBody 160 123 111)) := h.inst 160 (by decide)
+  exact (Seq.deny (Seq.gen 160 u (fresh (by decide))) Seq.top.weak).intro.proof
+
+private def adaptTwice : Rule (read (B.ArithGraph.addition (123 : Fin 160) 123 111)) addTwice := by
+  let a := read (B.ArithGraph.addition (123 : Fin 160) 123 111)
+  have h : Seq [a] a := Seq.top
+  have b := (Seq.mp.liftTree (cut (Stage.liftEx 160 bodyTwice) renTwice)).mp h.second.second
+  exact (Seq.pair h.first (Seq.pair h.second.first b)).intro.proof
+
+private def zeroAt120 : Tree (all 113 (imp (conj (vacuous 120) (natural 113))
+    (read (B.ArithGraph.addition (120 : Fin 160) 113 113)))) := by
   let t := Tree.generalize 156 (Tree.generalize 113 Add.zeroLeft)
+  have h : Seq [] (all 113 (imp (conj (vacuous 120) (natural 113))
+      (read (B.ArithGraph.addition (120 : Fin 160) 113 113)))) :=
+    (Seq.mp.liftTree t).inst 120 (by decide)
+  exact h.proof
+
+private def zeroAt123 : Rule (conj (vacuous 120) (natural 123)) addZero := by
+  have h : Seq [] (imp (conj (vacuous 120) (natural 123))
+      (read (B.ArithGraph.addition (120 : Fin 160) 123 123))) :=
+    (Seq.mp.liftTree zeroAt120).inst 123 (by decide)
+  exact cut h.proof adaptZero
+
+private def firstLink : Rule (conj (vacuous 120) (natural 123)) (fromTo 120 123) := by
   let a := conj (vacuous 120) (natural 123)
-  have d : Seq [a] (imp a (read (B.ArithGraph.addition (120 : Fin 160) 123 123))) :=
-    ((Seq.mp.liftTree t).inst 120 (by decide)).inst 123 (by decide)
-  have k : Seq [a] addZero := convert (d.mp Seq.top) (by decide)
+  have k : Seq [a] addZero := (Seq.mp.liftTree zeroAt123).mp Seq.top
   let Γ := [neg r,eq 164 123,eq 163 120,a]
   have x : Seq Γ (eq 163 120) := Seq.top.weak.weak
   have y : Seq Γ (eq 164 123) := Seq.top.weak
@@ -71,7 +159,7 @@ private def firstLink : Rule (conj (vacuous 120) (natural 123)) (fromTo 120 123)
 
 private def secondLink : Rule (twice 123 111) (fromTo 123 111) := by
   let a := twice 123 111
-  have k : Seq [a] addTwice := convert (Seq.top : Seq [a] a) (by decide)
+  have k : Seq [a] addTwice := (Seq.mp.liftTree adaptTwice).mp Seq.top
   let Γ := [neg r,eq 164 111,eq 163 123,a]
   have x : Seq Γ (eq 163 123) := Seq.top.weak.weak
   have y : Seq Γ (eq 164 111) := Seq.top.weak
@@ -155,6 +243,40 @@ def flatten {x y z : Formula} (i : Nat) :
   have h : Seq [conj (conj x y) z] (conj (conj x y) z) := Seq.top
   exact Stage.liftEx i (Seq.pair h.first.first (Seq.pair h.first.second h.second)).intro.proof
 
+private def transitions (f : Fin 166) := read
+  (B.ArithGraph.steps (fun w a b => B.ArithGraph.addition a w b) 123 158 f)
+
+private def cells (f : Fin 166) := conj (read (B.ArithGraph.pairsOnly f 158))
+  (conj (read (B.ArithGraph.totalSingle f 158)) (conj
+    (read (B.ArithGraph.starts (fun _ a => B.ArithGraph.numeral 0 a) 123 f))
+    (conj (transitions f) (read (B.ArithGraph.entry f 158 111)))))
+
+private def putTransitions : Rule (Append.steps r 65 158) (transitions 65) :=
+  Alpha.sound 112 _ _ (by decide +kernel)
+
+private def putCells : Rule (state p r 65 158 111) (cells 65) := by
+  let a := state p r 65 158 111
+  have h : Seq [a] a := Seq.top
+  have t := (Seq.mp.liftTree putTransitions).mp h.second.second.first
+  have d : Seq [a] (cells 65) := Seq.pair (convert h.first.first (by decide +kernel))
+    (Seq.pair (convert h.first.second (by decide +kernel))
+      (Seq.pair (convert h.second.first (by decide +kernel))
+        (Seq.pair t (convert h.second.second.second (by decide +kernel)))))
+  exact d.intro.proof
+
+private theorem cellNames : (neg (cells 165)).change 165 65 = neg (cells 65) := by
+  decide +kernel
+
+private def toGraph : Rule (run 158 111) (ex 165 (cells 165)) := by
+  let a := all 165 (neg (cells 165))
+  let Γ := [a,ex 65 (cells 65)]
+  have h : Seq Γ a := Seq.top
+  have u := h.inst 65 (by decide)
+  rw [cellNames] at u
+  have v : Rule (ex 65 (cells 65)) (ex 165 (cells 165)) :=
+    (Seq.deny (Seq.gen 65 u (fresh (by decide))) Seq.top.weak).intro.proof
+  exact cut (Stage.liftEx 65 putCells) v
+
 private def args := conj (natural 123) (conj (natural 111) (twice 123 111))
 
 private def construct : Rule (conj digits args) (product 123) := by
@@ -169,9 +291,12 @@ private def construct : Rule (conj digits args) (product 123) := by
   have b := (Seq.mp.liftTree keepFirst).mp w
   have c := (Seq.mp.liftTree secondStep).mp (Seq.pair n.second.first
     (Seq.pair h.first.second.second (Seq.pair h.second.second.first (Seq.pair y b))))
-  have d := (Seq.mp.liftTree (flatten 65)).mp c
-  have o : Seq [a] (product 123) :=
-    convert (Seq.pair h.second.first (Seq.pair n.second.second d)) (by decide)
+  have d := (Seq.mp.liftTree toGraph).mp c
+  have t : Seq [a] (read (B.ArithGraph.natural (123 : Fin 165))) :=
+    convert h.second.first (by decide)
+  have u : Seq [a] (read (B.ArithGraph.natural (158 : Fin 165))) :=
+    convert n.second.second (by decide)
+  have o : Seq [a] (product 123) := Seq.pair t (Seq.pair u d)
   exact o.intro.proof
 
 private def numeral : Rule (conj two args) (product 123) := by
@@ -183,10 +308,16 @@ private def numeral : Rule (conj two args) (product 123) := by
     exact (Seq.mp.liftTree construct).mp (Seq.pair Seq.top h.second.weak.weak)
   exact d.intro.proof
 
+private theorem operand : (imp (conj two args) (product 123)).change 123 113 =
+    imp (conj two (conj (natural 113) (conj (natural 111) (twice 113 111)))) (product 113) := by
+  decide +kernel
+
 def byTwo : Rule (conj two (conj (natural 113) (conj (natural 111) (twice 113 111))))
     (product 113) := by
-  have u : Seq [] (imp (conj two (conj (natural 113) (conj (natural 111) (twice 113 111))))
-      (product 113)) := (Seq.mp.liftTree (Tree.generalize 123 numeral)).inst 113 (by decide)
+  have t : Seq [] (all 123 (imp (conj two args) (product 123))) :=
+    Seq.mp.liftTree (Tree.generalize 123 numeral)
+  have u := t.inst 113 (by decide)
+  rw [operand] at u
   exact u.proof
 
 end Multiply

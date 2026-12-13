@@ -5,7 +5,7 @@ the same finite recursion yields the graph of zero plus any natural. -/
 namespace LTF.UP1.Add
 open LTF LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Arithmetic
-open Append (natural state)
+open LTF.UP1.Append (natural state)
 open OpenB (read)
 
 private theorem clearSlots {i : Nat} {Γ : List Formula}

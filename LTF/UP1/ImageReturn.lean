@@ -56,21 +56,21 @@ private def choose : Rule indices (imp actual (ex 1 positive)) := by
   have i : Seq Γ indices := Seq.top.weak
   have k : Seq Γ (imp (inductiveAtZero.change 0 14) (ex 5 (succAt 14 5))) :=
     (Seq.mp.liftTree (Tree.generalize 0 Orbit.successorExists)).inst 14 (by decide)
-  have u : Seq Γ (ex 1 minimal) := by
-    apply Seq.obtainEx (k.mp a.first) _ (fresh (by decide)) (by decide)
-    exact ((Seq.mp.liftTree earliest).mp a.weak).mp Seq.top
   have r : Seq Γ (iff (inductiveAtZero.change 0 1) (ex 3 (edge 112 1 3))) :=
     i.inst 1 (by decide)
   have d : Seq Γ (ex 1 positive) := by
+    apply Seq.obtainEx (k.mp a.first) _ (fresh (by decide)) (by decide)
+    have u : Seq (succAt 14 5::Γ) (ex 1 minimal) :=
+      ((Seq.mp.liftTree earliest).mp a.weak).mp Seq.top
     apply Seq.obtainEx u _ (fresh (by decide)) (by decide)
-    let Δ := minimal::Γ
+    let Δ := minimal::succAt 14 5::Γ
     have w : Seq Δ minimal := Seq.top
     have t : Seq Δ (ex 3 (edge 112 1 3)) := by
       apply Seq.deny w.first.second.weak
       let n := all 3 (neg (edge 112 1 3))
       have b : Seq (n::Δ) n := Seq.top
       exact b.inst I (by decide)
-    exact Seq.witness 1 (Seq.pair (r.second.weak.mp t) (Seq.pair w.first.second w.second))
+    exact Seq.witness 1 (Seq.pair (r.second.weak.weak.mp t) (Seq.pair w.first.second w.second))
   exact d.intro.intro.proof
 
 private def old := conj (inductiveAtZero.change 0 14) (edge Q 14 I)

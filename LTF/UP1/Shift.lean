@@ -148,15 +148,17 @@ private def advanced : Seq (slot::ctx) transition := by
     (((t.mp s).inst 40 (by decide)).mp a.first).inst 90 (by decide)
   exact Seq.pair n (Seq.pair s (Seq.pair (e.mp a.first) (u.mp y)))
 
-private def prepared : Seq ctx transition := by
+private def prepared : Seq ctx (conj (point 5 90) moved) := by
   have h : Seq ctx input := Seq.top.weak.weak.weak.weak.weak
   have a : Seq ctx (imp (le 4 123) (ex 40 slot)) :=
     h.second.second.second.first.second.inst 4 (by decide)
   have x := a.mp (Seq.intro (Seq.boom earlier.weak Seq.top))
-  exact Seq.obtainEx x advanced (fresh (by decide)) (by decide)
+  have u := (Seq.mp.liftTree runStep).mp advanced
+  have v := (Seq.mp.liftTree move).mp advanced
+  exact Seq.obtainEx x (Seq.pair u v) (fresh (by decide)) (by decide)
 
 private def step : Rule input (Induction.onNaturals (test 0)) := by
-  have r := (Seq.mp.liftTree runStep).mp prepared
+  have r := prepared.first
   have d : Seq [input] (Induction.onNaturals (test 0)) := by
     change Seq [input] (all 4 (imp (natural 4) (imp (test 4)
       (all 5 (imp (succAt 4 5) (test 5))))))
@@ -180,7 +182,7 @@ private def finish : Rule input (imp (natural 125) (imp (succAt 125 123)
   have v : Seq Γ (imp (natural 125) (test 125)) :=
     (((Seq.mp.liftTree i).mp b).mp k).inst 125 (by decide)
   have j := Tree.generalize 4 (Tree.generalize 5 (Tree.generalize 90
-    ((Seq.mp.liftTree move).mp prepared).proof))
+    prepared.second.proof))
   have w : Seq Γ (imp input (imp (natural 125) (imp (test 125) (imp (succAt 125 123)
       (imp (le 123 123) (imp (query 60 123 124)
         (conj (iteration 122 125 124) (mem 121 124)))))))) :=

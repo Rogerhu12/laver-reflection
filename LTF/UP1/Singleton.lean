@@ -5,7 +5,7 @@ Its graph is the singleton of a Kuratowski pair. -/
 namespace LTF.UP1.Singleton
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Arithmetic
-open Append (natural graph named total single)
+open LTF.UP1.Append (natural graph named total single)
 open Ordered (op)
 open EntryCanon (query)
 

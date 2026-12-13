@@ -6,7 +6,7 @@ graph. All variables, including the induction indices, are ZF slots. -/
 namespace LTF.UP1
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.C.Hilbert.Readout
 open LTF.U1 LTF.U1.Arithmetic
-open Append (natural)
+open LTF.UP1.Append (natural)
 open Descent (I edge)
 open Orbit (Q)
 

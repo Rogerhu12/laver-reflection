@@ -7,7 +7,7 @@ namespace LTF.UP1.Live
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.C.Hilbert.Readout
 open LTF.U1 LTF.U1.Arithmetic
-open Append (natural)
+open LTF.UP1.Append (natural)
 open Descent (I edge)
 open Stage (g)
 open Orbit (Q)
