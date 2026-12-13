@@ -38,7 +38,7 @@ private theorem changed (p : Formula) (σ : Nat → Nat) (i z k : Nat) (h : p.bo
       have w : z ≠ j := by omega
       funext x
       by_cases t : x = i <;> by_cases r : x = j <;> simp [set,w,t,r] <;> grind
-    simp only [change,if_neg e,norm,ih _ _ b,u]
+    simp only [change,ite_eq_right e,norm,ih _ _ b,u]
 
 def height : Formula → Nat
   | eq _ _ | mem _ _ => 1
@@ -85,7 +85,7 @@ private theorem returns (p : Formula) (i z : Nat) (h : p.bound ≤ z) :
     have a : x ≠ z := by omega
     have b : y ≠ z := by omega
     by_cases f : x = i <;> by_cases g : y = i <;>
-      simp [change,occurs,allowed,Formula.bound,f,g,e,a,b,beq_iff_eq] <;> omega
+      simp [change,occurs,allowed,Formula.bound,f,g,e,a,b] <;> omega
   | neg p ih =>
     obtain ⟨a,b,c,d⟩ := ih h
     exact ⟨a,b,congrArg neg c,d⟩
@@ -93,7 +93,7 @@ private theorem returns (p : Formula) (i z : Nat) (h : p.bound ≤ z) :
     simp only [Formula.bound,maxIff] at h
     obtain ⟨a,b,c,d⟩ := ih h.1
     obtain ⟨u,v,w,x⟩ := jh h.2
-    simp [change,occurs,allowed,b,c,a,u,v,w,Formula.bound,d,x]
+    simp [change,occurs,allowed,b,c,a,u,v,w,Formula.bound,maxIff,d,x]
   | all j p ih =>
     simp only [Formula.bound,maxIff] at h
     have f : j ≠ z := by omega

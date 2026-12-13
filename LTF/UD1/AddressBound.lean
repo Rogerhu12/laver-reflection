@@ -1,3 +1,4 @@
+import LTF.UD1.Views
 import LTF.UD1.Address
 import LTF.UD1.BlockUnique
 import LTF.UD1.MulGap
@@ -61,7 +62,7 @@ def belowArea : Rule addLaw areaBound := by
   have s : Seq Γ square := Seq.top.weak.weak
   have l : Seq Γ addLaw := Seq.top.weak.weak.weak
   have p : Seq Γ (imp (plus 121 127 128) (AddBlocks.add 121 127 128)) :=
-    (((Seq.mp.liftTree Scale.liftAdd).inst 121 (by decide +kernel)).inst 127 (by decide +kernel)).inst 128 (by decide +kernel)
+    View.recast ((((Seq.mp.liftTree Scale.liftAdd).inst 121 (by decide +kernel)).inst 127 (by decide +kernel)).inst 128 (by decide +kernel)) (by decide +kernel)
   have h : Seq Γ (mem 128 135) := by
     apply Seq.obtainEx z _ (fresh (by decide +kernel)) (by decide +kernel)
     let Δ := raw 70 120 121 128::Γ
@@ -92,7 +93,7 @@ private def firstView : Rule (entry 140 130 131 132) (BlockView.first 130 131 13
     let Δ := raw 140 130 131 132::Γ
     have r : Seq Δ (raw 140 130 131 132) := Seq.top
     have z : Seq Δ (imp (plus 131 127 132) (AddBlocks.add 131 127 132)) :=
-      (((Seq.mp.liftTree Scale.liftAdd).inst 131 (by decide +kernel)).inst 127 (by decide +kernel)).inst 132 (by decide +kernel)
+      View.recast ((((Seq.mp.liftTree Scale.liftAdd).inst 131 (by decide +kernel)).inst 127 (by decide +kernel)).inst 132 (by decide +kernel)) (by decide +kernel)
     have p : Seq Δ (BlockView.observation 130 131 132 127 130 131 132) :=
       Seq.pair (Seq.ax (.refl 130)) (Seq.pair (Seq.ax (.refl 131)) (Seq.pair (Seq.ax (.refl 132))
         (Seq.pair h.first.weak (Seq.pair r.first (z.mp r.second)))))
@@ -113,7 +114,7 @@ private def otherView : Rule (entry 140 133 134 132) (BlockView.first 133 134 13
     let Δ := raw 140 133 134 132::Γ
     have r : Seq Δ (raw 140 133 134 132) := Seq.top
     have z : Seq Δ (imp (plus 134 127 132) (AddBlocks.add 134 127 132)) :=
-      (((Seq.mp.liftTree Scale.liftAdd).inst 134 (by decide +kernel)).inst 127 (by decide +kernel)).inst 132 (by decide +kernel)
+      View.recast ((((Seq.mp.liftTree Scale.liftAdd).inst 134 (by decide +kernel)).inst 127 (by decide +kernel)).inst 132 (by decide +kernel)) (by decide +kernel)
     have p : Seq Δ (BlockView.observation 133 134 132 127 133 134 132) :=
       Seq.pair (Seq.ax (.refl 133)) (Seq.pair (Seq.ax (.refl 134)) (Seq.pair (Seq.ax (.refl 132))
         (Seq.pair h.first.weak (Seq.pair r.first (z.mp r.second)))))
