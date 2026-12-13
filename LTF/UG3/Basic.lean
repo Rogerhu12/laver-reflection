@@ -11,7 +11,6 @@ open Descent (edge H A R)
 open Height (T K D F pool describes clean)
 open Stage (elt g mul)
 open Orbit (Q)
-open Readout (LeftGraph)
 
 private theorem fresh {i : Nat} {Γ : List Formula}
     (h : Γ.all (fun p => !p.occurs i) = true) : Fresh i Γ := by
@@ -104,7 +103,7 @@ private def levelsOf : Rule carrierData (conj axes (ex 100 omegaAt)) := by
   have k := l.second.first
   have a : Seq [carrierData] (transitive 27) := Alpha.convert k.first.first.first (by decide)
   have b : Seq [carrierData] (transitive 90) := Alpha.convert k.second.second.first.first (by decide)
-  have t : Seq [carrierData] (mem 27 90) := l.first.second.second.second.second.second.second.second.first
+  have t : Seq [carrierData] (mem 27 90) := l.first.second.second.second.second.second.second.second.second.first
   have w : Seq [carrierData] (ex 100 omegaAt) := Alpha.convert k.second.first (by decide +kernel)
   have z : Seq [carrierData] axes := Seq.pair a (Seq.pair b (Seq.pair t h.second.second.second.first))
   exact (Seq.pair z w).intro.proof

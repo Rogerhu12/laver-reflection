@@ -6,7 +6,7 @@ open LTF.C.Hilbert.Formula
 open Descent (edge A H)
 open Stage (elt g)
 open Orbit (Q)
-open Readout (LeftGraph)
+open LTF.C.Hilbert.Readout
 
 private theorem fresh {i : Nat} {Γ : List Formula}
     (h : Γ.all (fun p => !p.occurs i) = true) : Fresh i Γ := by

@@ -65,12 +65,17 @@ private def forward : Seq ctx (next 60 62) := by
   have f : Seq args filtered := Seq.top.weak.weak.weak
   have c : Seq args (stable 61) :=
     (Seq.mp.liftTree closure).mp Seq.top.weak.weak.weak.weak
-  have a : Seq args (iff (edge 62 4 13) (good 4 13)) :=
-    (f.inst 4 (by decide)).inst 13 (by decide)
+  -- Project before substituting 13, which is bound inside predLaw.
+  have r : Seq args (all 111 (imp (edge 62 4 111) (edge 61 4 111))) := by
+    have d : Seq args (all 111 (iff (edge 62 4 111) (good 4 111))) :=
+      f.inst 4 (by decide)
+    have t : Seq (edge 62 4 111::args) (edge 61 4 111) := (d.spec.first.weak.mp Seq.top).first
+    exact Seq.gen 111 t.intro (fresh (by decide))
+  have a : Seq args (imp (edge 62 4 13) (edge 61 4 13)) := r.inst 13 (by decide)
   have b : Seq args (iff (edge 62 5 15) (good 5 15)) :=
     (f.inst 5 (by decide)).inst 15 (by decide)
   have s : Seq args (succAt 4 5) := Seq.top.weak.weak
-  have x := (a.first.mp Seq.top.weak).first
+  have x := a.mp Seq.top.weak
   have y := ((c.second.spec.spec.mp s).spec.spec.mp x).mp Seq.top
   have n : Seq args (imp (vacuous 5) (eq 15 g)) :=
     Seq.intro (Seq.boom Seq.top ((Seq.mp.liftTree apart).mp s).weak)
