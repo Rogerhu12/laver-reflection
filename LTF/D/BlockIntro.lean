@@ -52,7 +52,7 @@ theorem LadderData.fromTargets (d : LadderData Γ K (height k) s M B J)
     (t : Proof Γ (targets (Laver.Arith.next k) (height k) s B X)) :
     Proof Γ (demand k) := by
   let a := targetRead (height k.lift) s.lift B.lift X.lift (num 0) (var 0)
-  apply Proof.exE (p := a) (targetAt t (zeroBound (Laver.Arith.next k)))
+  apply Proof.exE (p := a) (targetAt (i := num 0) t (zeroBound (Laver.Arith.next k)))
   rw [demandLift]
   exact putBlocks ((d.up.more a).verify (k := k.lift) ((raiseCovered r).more a)
     (b.under a) ((raiseFourRow p).more a) ((raiseTargets t).more a) (Proof.here a _))

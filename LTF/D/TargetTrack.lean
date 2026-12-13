@@ -25,8 +25,11 @@ theorem LadderData.usable (d : LadderData Γ K H s M B J)
   let p := targetRead H.lift.lift s.lift.lift B.lift.lift X.lift.lift (var 1) (var 0)
   have a := Proof.here p (raiseCtx (b :: raiseCtx Γ))
   have v := ((d.up.more b).up.more p).access (i := var 1) ((raiseCovered h).more p) a.snd.fst
-  exact .gen (.intro (withWitness (p := p) (targetAt ((raiseTargets t).more b) l)
-    (.pair a.snd.snd v)))
+  have g := targetAt (i := var 0) ((raiseTargets t).more b) l
+  apply Proof.gen
+  apply Proof.intro
+  apply withWitness (p := p) g
+  exact .pair a.snd.snd v
 
 theorem LadderData.chain (d : LadderData Γ K H s M B J)
     (p : Proof Γ (strideFour K H s M B P))
@@ -46,10 +49,13 @@ theorem LadderData.chain (d : LadderData Γ K H s M B J)
   have w := (raiseFour ((raiseFour p).more b)).more u
   have z := (e.up.more v).moveTarget (i := var 2) ((raiseFour w).more v)
     ((raiseCovered ((raiseCovered h).more u)).more v) a.snd.fst c.snd.fst
+  have first := targetAt (i := var 0) y (ltTrans l (selfNext len.lift))
+  have last := targetAt (i := Laver.Arith.next (var 1)) ((raiseTargets y).more u)
+    ((shiftLess j).more u)
   apply Proof.gen
   apply Proof.intro
-  apply withWitness (p := u) (targetAt y (ltTrans l (selfNext len.lift)))
-  apply withWitness (p := v) (targetAt ((raiseTargets y).more u) ((shiftLess j).more u))
+  apply withWitness (p := u) first
+  apply withWitness (p := v) last
   exact .pair a.snd.snd (.pair c.snd.snd z)
 
 theorem LadderData.orbit (d : LadderData Γ K H s M B J) : Proof Γ (Supply.orbit H s M B) := by
