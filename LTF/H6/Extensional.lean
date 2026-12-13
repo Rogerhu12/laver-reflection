@@ -1,4 +1,4 @@
-import LTF.H6.Domain
+import LTF.H6.Graph
 import LTF.G.Rows
 
 namespace LTF.H6.Names
@@ -77,22 +77,34 @@ theorem bag_ext (u : normal s) (v : normal t)
   · exact d
   · exact (u.2 t d (fun z => (q z).symm)).elim
 
+theorem graph_not_ord (j i k : M) : ¬ (∀ z, mem z (graph j) ↔ mem z (ord i k)) := by
+  intro eq
+  obtain ⟨u,e⟩ := graph_inhabited j
+  exact graph_misses_zero j ((eq _).mpr (ordinalHasZero ((eq u).mp e)))
+
 theorem extensional (dx : domain x h) (dy : domain y h)
     (p : ∀ z, mem z x ↔ mem z y) : x = y := by
-  rcases inspect dx with ⟨i,k,rfl,_⟩|⟨i,rfl,_⟩|⟨s,rfl,u,_⟩ <;>
-    rcases inspect dy with ⟨j,l,rfl,_⟩|⟨j,rfl,_⟩|⟨t,rfl,v,_⟩
+  rcases inspect dx with ⟨i,k,rfl,_⟩|⟨i,rfl,_⟩|⟨s,rfl,u,_⟩|⟨m,rfl,_⟩ <;>
+    rcases inspect dy with ⟨j,l,rfl,_⟩|⟨j,rfl,_⟩|⟨t,rfl,v,_⟩|⟨n,rfl,_⟩
   · rcases lex i k j l with d|d|d
     · exact d
     · exact (irrefl_ord _ _ ((p _).mpr d)).elim
     · exact (irrefl_ord _ _ ((p _).mp d)).elim
   · exact (notOrdinal j i k (fun z => (p z).symm)).elim
   · exact (v.1 ⟨i,k,fun z => mem_bag.symm.trans (((p z).symm).trans mem_ord)⟩).elim
+  · exact (graph_not_ord n i k (fun z => (p z).symm)).elim
   · exact (notOrdinal i j l p).elim
   · exact congrArg boundary (boundary_ext p)
   · exact (notBag i t p).elim
+  · exact (graph_not_bound n i (fun z => (p z).symm)).elim
   · exact (u.1 ⟨j,l,fun z => mem_bag.symm.trans ((p z).trans mem_ord)⟩).elim
   · exact (notBag j s (fun z => (p z).symm)).elim
   · exact congrArg bag (bag_ext u v p)
+  · exact (graph_not_bag n s (fun z => (p z).symm)).elim
+  · exact (graph_not_ord m j l p).elim
+  · exact (graph_not_bound m j p).elim
+  · exact (graph_not_bag m t p).elim
+  · exact congrArg graph (graph_ext p)
 
 theorem orderedPair (dx : domain x h) (dy : domain y h) :
     ∃ p, domain p h ∧ G.OP mem x y p := by

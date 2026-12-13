@@ -21,6 +21,7 @@ variable {M : Type} [Ops M] {n : Nat}
 def ord (i k : M) := pair (mul (num 2) i) k
 def boundary (j : M) := pair (S (mul (num 2) j)) (num 0)
 def bag (s : M) := pair (S (mul (num 2) s)) (num 1)
+def graph (j : M) := pair (S (mul (num 2) j)) (num 2)
 def before (i k j l : M) := lt i j ∨ i = j ∧ lt k l
 def predOf (x j l : M) := ∃ i k, x = ord i k ∧ before i k j l
 
@@ -32,14 +33,34 @@ def normal (s : M) :=
 def rule (h c y : M) :=
   (∃ i k, y = ord i k ∧ lt i (S (S h))) ∨
   (∃ j, y = boundary j ∧ lt j h) ∨
-  (∃ s, y = bag s ∧ normal s ∧ ∀ x, bit s x → bit c x)
+  (∃ s, y = bag s ∧ normal s ∧ ∀ x, bit s x → bit c x) ∨
+  (∃ j, y = graph j ∧ lt (S j) h)
 
 def domain (x h : M) := ∃ c, bit c x ∧ ∀ y, bit c y → rule h c y
+
+/-- The inner sets of an ordered pair always have a finite presentation.
+Their exact row can be checked without recursing into graph incidence. -/
+def finiteRow (a b z : M) :=
+  (∃ k, z = ord (num 0) k ∧ ∀ x, predOf x (num 0) k ↔ x = a ∨ x = b) ∨
+  (∃ s, z = bag s ∧ ∀ x, bit s x ↔ x = a ∨ x = b)
+
+def objectPair (a b p : M) :=
+  ∃ u v, finiteRow a a u ∧ finiteRow a b v ∧ finiteRow u v p
+
+/-- Shift every ordinal block after the first two. This is a function
+on names, with no elementarity assertion. -/
+def target (x y : M) :=
+  (∃ i k, x = ord (S (S i)) k ∧ y = ord (S (S (S i))) k) ∨
+  (¬ (∃ i k, x = ord (S (S i)) k)) ∧ x = y
+
+def entry (p j : M) :=
+  domain p (S j) ∧ ∃ u v, domain u j ∧ target u v ∧ objectPair u v p
 
 def mem (x y : M) :=
   (∃ i k, y = ord i k ∧ predOf x i k) ∨
   (∃ j, y = boundary j ∧ domain x j) ∨
-  (∃ s, y = bag s ∧ bit s x)
+  (∃ s, y = bag s ∧ bit s x) ∨
+  (∃ j, y = graph j ∧ entry x j)
 
 namespace Code
 open G.UnitPA (pack)
@@ -48,6 +69,7 @@ def ordT (i k : Term n) := pack (.mul (.num 2) i) k
 def boundT (j : Term n) := pack (Laver.Arith.next (.mul (.num 2) j)) (.num 0)
 def bagT (s : Term n) := pack (Laver.Arith.next (.mul (.num 2) s)) (.num 1)
 
+def graphT (s : Term n) := pack (Laver.Arith.next (.mul (.num 2) s)) (.num 2)
 def digit (s i : Term n) : Form n :=
   .ex (.and (.lt (.var 0) (Laver.Arith.next s.lift))
     (.ex (.and (.lt (.var 0) (.pow (.num 2) i.lift.lift))
@@ -68,18 +90,46 @@ def ruleF (h c y : Term n) : Form n :=
   alt (.ex (.ex (.and (.eq y.lift.lift (ordT (.var 1) (.var 0)))
     (.lt (.var 1) (Laver.Arith.next (Laver.Arith.next h.lift.lift))))))
   (alt (.ex (.and (.eq y.lift (boundT (.var 0))) (.lt (.var 0) h.lift)))
-    (.ex (.and (.eq y.lift (bagT (.var 0))) (.and (normalF (.var 0))
-      (.all (.imp (digit (.var 1) (.var 0)) (digit c.lift.lift (.var 0))))))))
+    (alt (.ex (.and (.eq y.lift (bagT (.var 0))) (.and (normalF (.var 0))
+      (.all (.imp (digit (.var 1) (.var 0)) (digit c.lift.lift (.var 0)))))))
+      (.ex (.and (.eq y.lift (graphT (.var 0)))
+        (.lt (Laver.Arith.next (.var 0)) h.lift)))))
 
 def domF (x h : Term n) : Form n :=
   .ex (.and (digit (.var 0) x.lift)
     (.all (.imp (digit (.var 1) (.var 0)) (ruleF h.lift.lift (.var 1) (.var 0)))))
 
+def finiteF (a b z : Term n) : Form n :=
+  alt (.ex (.and (.eq z.lift (ordT (.num 0) (.var 0)))
+    (.all (.iff (predF (.var 0) (.num 0) (.var 1))
+      (alt (.eq (.var 0) a.lift.lift) (.eq (.var 0) b.lift.lift))))))
+    (.ex (.and (.eq z.lift (bagT (.var 0)))
+      (.all (.iff (digit (.var 1) (.var 0))
+        (alt (.eq (.var 0) a.lift.lift) (.eq (.var 0) b.lift.lift))))))
+
+def objectF (a b p : Term n) : Form n :=
+  .ex (.ex (.and (finiteF a.lift.lift a.lift.lift (.var 1))
+    (.and (finiteF a.lift.lift b.lift.lift (.var 0)) (finiteF (.var 1) (.var 0) p.lift.lift))))
+
+def twice (i : Term n) := Laver.Arith.next (Laver.Arith.next i)
+
+def targetF (x y : Term n) : Form n :=
+  alt (.ex (.ex (.and (.eq x.lift.lift (ordT (twice (.var 1)) (.var 0)))
+    (.eq y.lift.lift (ordT (Laver.Arith.next (twice (.var 1))) (.var 0))))))
+    (.and (.neg (.ex (.ex (.eq x.lift.lift (ordT (twice (.var 1)) (.var 0))))))
+      (.eq x y))
+
+def entryF (p j : Term n) : Form n :=
+  .and (domF p (Laver.Arith.next j))
+    (.ex (.ex (.and (domF (.var 1) j.lift.lift)
+      (.and (targetF (.var 1) (.var 0)) (objectF (.var 1) (.var 0) p.lift.lift)))))
+
 def memF (x y : Term n) : Form n :=
   alt (.ex (.ex (.and (.eq y.lift.lift (ordT (.var 1) (.var 0)))
     (predF x.lift.lift (.var 1) (.var 0)))))
   (alt (.ex (.and (.eq y.lift (boundT (.var 0))) (domF x.lift (.var 0))))
-    (.ex (.and (.eq y.lift (bagT (.var 0))) (digit (.var 0) x.lift))))
+    (alt (.ex (.and (.eq y.lift (bagT (.var 0))) (digit (.var 0) x.lift)))
+      (.ex (.and (.eq y.lift (graphT (.var 0))) (entryF x.lift (.var 0))))))
 
 variable (ρ : Fin n → M)
 
@@ -102,16 +152,38 @@ theorem sat_normal (s : Term n) : sat ρ (normalF s) ↔ normal (val ρ s) := by
 theorem sat_rule (h c y : Term n) :
     sat ρ (ruleF h c y) ↔ rule (val ρ h) (val ρ c) (val ρ y) := by
   simp only [ruleF,sat_alt,sat_ex,sat_and,sat_normal,sat_digit,sat,ordT,boundT,
-    bagT,G.UnitPA.pack,Laver.Arith.next,val,val_lift]
+    bagT,graphT,G.UnitPA.pack,Laver.Arith.next,val,val_lift]
   <;> rfl
 
 theorem sat_dom (x h : Term n) : sat ρ (domF x h) ↔ domain (val ρ x) (val ρ h) := by
   simp only [domF,sat_ex,sat_and,sat_digit,sat_rule,sat,val,val_lift]
   <;> rfl
 
+theorem sat_finite (a b z : Term n) :
+    sat ρ (finiteF a b z) ↔ finiteRow (val ρ a) (val ρ b) (val ρ z) := by
+  simp only [finiteF,sat_ex,sat_alt,sat_and,sat_iff,sat_pred,sat_digit,sat,ordT,
+    bagT,G.UnitPA.pack,Laver.Arith.next,val,val_lift]
+  <;> rfl
+
+theorem sat_object (a b p : Term n) :
+    sat ρ (objectF a b p) ↔ objectPair (val ρ a) (val ρ b) (val ρ p) := by
+  simp only [objectF,sat_ex,sat_and,sat_finite,val_lift]
+  <;> rfl
+
+theorem sat_target (x y : Term n) :
+    sat ρ (targetF x y) ↔ target (val ρ x) (val ρ y) := by
+  simp only [targetF,sat_alt,sat_ex,sat_and,sat,ordT,twice,G.UnitPA.pack,
+    Laver.Arith.next,val,val_lift]
+  <;> rfl
+
+theorem sat_entry (p j : Term n) :
+    sat ρ (entryF p j) ↔ entry (val ρ p) (val ρ j) := by
+  simp only [entryF,sat_ex,sat_and,sat_dom,sat_target,sat_object,Laver.Arith.next,val,val_lift]
+  <;> rfl
+
 theorem sat_mem (x y : Term n) : sat ρ (memF x y) ↔ mem (val ρ x) (val ρ y) := by
-  simp only [memF,sat_alt,sat_ex,sat_and,sat_pred,sat_dom,sat_digit,sat,
-    ordT,boundT,bagT,G.UnitPA.pack,Laver.Arith.next,val,val_lift]
+  simp only [memF,sat_entry,sat_alt,sat_ex,sat_and,sat_pred,sat_dom,sat_digit,sat,
+    ordT,boundT,bagT,graphT,G.UnitPA.pack,Laver.Arith.next,val,val_lift]
   <;> rfl
 end Code
 
@@ -136,32 +208,63 @@ theorem bound_ne_bag : boundary i ≠ bag j := by
   intro e
   exact lt_irrefl _ ((pair_inj e).2 ▸ (zero_lt_one (M := M)) : lt (num 1) (num 1))
 
+theorem graph_inj (e : graph i = graph j) : i = j :=
+  mul_left_cancel zero_lt_two (succ_inj (pair_inj e).1)
+
+theorem graph_ne_ord : graph i ≠ ord j l :=
+  fun e => oddEven i j (pair_inj e).1
+
+theorem graph_ne_bound : graph i ≠ boundary j := by
+  intro e
+  have q : (num 2 : M) = num 0 := (pair_inj e).2
+  rw [numeral 1] at q
+  exact succ_ne_zero _ q
+
+theorem graph_ne_bag : graph i ≠ bag j := by
+  intro e
+  have q : (num 2 : M) = num 1 := (pair_inj e).2
+  rw [numeral 1,numeral 0] at q
+  exact succ_ne_zero _ (succ_inj q)
+
 theorem mem_ord : mem x (ord i k) ↔ predOf x i k := by
   constructor
-  · rintro (⟨j,l,e,hp⟩|⟨_,e,_⟩|⟨_,e,_⟩)
+  · rintro (⟨j,l,e,hp⟩|⟨_,e,_⟩|⟨_,e,_⟩|⟨_,e,_⟩)
     · obtain ⟨rfl,rfl⟩ := ord_inj e
       exact hp
     · exact (bound_ne_ord e.symm).elim
     · exact (bag_ne_ord e.symm).elim
+    · exact (graph_ne_ord e.symm).elim
   · exact fun p => .inl ⟨i,k,rfl,p⟩
 
 theorem mem_bound : mem x (boundary j) ↔ domain x j := by
   constructor
-  · rintro (⟨_,_,e,_⟩|⟨i,e,p⟩|⟨_,e,_⟩)
+  · rintro (⟨_,_,e,_⟩|⟨i,e,p⟩|⟨_,e,_⟩|⟨_,e,_⟩)
     · exact (bound_ne_ord e).elim
     · obtain rfl := boundary_inj e
       exact p
     · exact (bound_ne_bag e).elim
+    · exact (graph_ne_bound e.symm).elim
   · exact fun p => .inr (.inl ⟨j,rfl,p⟩)
 
 theorem mem_bag : mem x (bag s) ↔ bit s x := by
   constructor
-  · rintro (⟨_,_,e,_⟩|⟨_,e,_⟩|⟨i,e,p⟩)
+  · rintro (⟨_,_,e,_⟩|⟨_,e,_⟩|⟨i,e,p⟩|⟨_,e,_⟩)
     · exact (bag_ne_ord e).elim
     · exact (bound_ne_bag e.symm).elim
     · obtain rfl := bag_inj e
       exact p
-  · exact fun p => .inr (.inr ⟨s,rfl,p⟩)
+    · exact (graph_ne_bag e.symm).elim
+  · exact fun p => .inr (.inr (.inl ⟨s,rfl,p⟩))
+
+theorem mem_graph : mem x (graph j) ↔ entry x j := by
+  constructor
+  · rintro (⟨_,_,e,_⟩|⟨_,e,_⟩|⟨_,e,_⟩|⟨i,e,p⟩)
+    · exact (graph_ne_ord e).elim
+    · exact (graph_ne_bound e).elim
+    · exact (graph_ne_bag e).elim
+    · obtain rfl := graph_inj e
+      exact p
+  · exact fun p => .inr (.inr (.inr ⟨j,rfl,p⟩))
 
 theorem comparable : mem (ord i k) (ord j l) ↔ before i k j l := by
   rw [mem_ord]

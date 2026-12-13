@@ -23,8 +23,13 @@ def kept (w : Form 4) : Form 4 :=
   .and w (.all (.imp (Signs.assignment (worldAt (slot 4)) (slot 1) 5)
     (Names.Code.domF (.var 4) (.var 0))))
 
+def widen {n : Nat} (z : Term n) : Term n :=
+  G.UnitPA.pack (Laver.Arith.next (.mul (.num 2) (.pow (.num 2) z)))
+    (Laver.Arith.next (Laver.Arith.next z))
+
 def budget : Form 4 :=
-  .lt (.var 3) (Laver.Arith.next (Laver.Arith.next (.add (.var 2) (.var 1))))
+  let z : Term 4 := Laver.Arith.next (Laver.Arith.next (.add (.var 2) (.var 1)))
+  .lt (.var 3) (widen (widen z))
 
 def selector : Form 4 := kept budget
 
@@ -46,8 +51,17 @@ theorem keptAt (w : Form 4) (i y e x : M) :
     Signs.value,Signs.get,each,arr,eitherF,no,eqn,both,someF,sat_ex,sat_read,Names.Code.sat_dom]
   <;> rfl
 
+def cap (z : M) := pair (S (mul (num 2) (pow (num 2) z))) (S (S z))
+def lim (z : M) := cap (cap z)
+
+theorem lt_cap (z : M) : lt z (cap z) :=
+  lt_trans (lt_succ_self _) (lt_trans (lt_succ_self _) (snd_lt_pair _ _))
+
+theorem lt_lim (z : M) : lt z (lim z) :=
+  lt_trans (lt_cap _) (lt_cap _)
+
 theorem eligible (i y e x : M) :
-    Choice.chart selector i y e x ↔ lt x (S (S (add e y))) ∧
+    Choice.chart selector i y e x ↔ lt x (lim (S (S (add e y)))) ∧
       ∀ h, Assignment.Admissible (names h) e → Names.domain x h :=
   (keptAt budget i y e x).symm
 
@@ -56,6 +70,7 @@ variable, including the default value at missing positions. -/
 theorem available (i y e j x : M) (hx : Diagonal.Lookup e j x) :
     Choice.chart selector i y e x := by
   refine (eligible i y e x).mpr ⟨?_,fun h a => a j x hx⟩
+  refine lt_trans ?_ (lt_lim _)
   by_cases r : Gets e j x
   · obtain ⟨z,_,d⟩ := r
     have b := lt_of_lt_of_le (fst_lt_pair x z) (lt_succ.mp d.2.1)

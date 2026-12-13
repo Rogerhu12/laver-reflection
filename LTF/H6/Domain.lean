@@ -7,20 +7,23 @@ variable {M : Type} [Ops M] {x y i k j l h s t c : M}
 
 theorem rule_mono (d : ∀ x, bit c x → bit t x) (p : rule h c y) :
     rule h t y := by
-  rcases p with a|a|⟨r,e,n,v⟩
+  rcases p with a|a|⟨r,e,n,v⟩|a
   · exact .inl a
   · exact .inr (.inl a)
-  · exact .inr (.inr ⟨r,e,n,fun z hz => d z (v z hz)⟩)
+  · exact .inr (.inr (.inl ⟨r,e,n,fun z hz => d z (v z hz)⟩))
+  · exact .inr (.inr (.inr a))
 
 theorem inspect (d : domain x h) :
     (∃ i k, x = ord i k ∧ lt i (S (S h))) ∨
     (∃ j, x = boundary j ∧ lt j h) ∨
-    (∃ s, x = bag s ∧ normal s ∧ ∀ z, bit s z → domain z h) := by
+    (∃ s, x = bag s ∧ normal s ∧ ∀ z, bit s z → domain z h) ∨
+    (∃ j, x = graph j ∧ lt (S j) h) := by
   obtain ⟨c,hx,g⟩ := d
-  rcases g x hx with a|a|⟨r,e,n,v⟩
+  rcases g x hx with a|a|⟨r,e,n,v⟩|a
   · exact .inl a
   · exact .inr (.inl a)
-  · exact .inr (.inr ⟨r,e,n,fun z hz => ⟨c,v z hz,g⟩⟩)
+  · exact .inr (.inr (.inl ⟨r,e,n,fun z hz => ⟨c,v z hz,g⟩⟩))
+  · exact .inr (.inr (.inr a))
 
 variable [IsPA M]
 
@@ -34,21 +37,26 @@ theorem ord_dom (hi : lt i (S (S h))) : domain (ord i k) h :=
 theorem bound_dom (hi : lt i h) : domain (boundary i) h :=
   generate fun _ => .inr (.inl ⟨_,rfl,hi⟩)
 
+theorem graph_dom (hi : lt (S i) h) : domain (graph i) h :=
+  generate fun _ => .inr (.inr (.inr ⟨_,rfl,hi⟩))
+
 theorem ord_iff : domain (ord i k) h ↔ lt i (S (S h)) := by
   refine ⟨fun p => ?_,ord_dom⟩
-  rcases inspect p with ⟨a,b,e,u⟩|⟨_,e,_⟩|⟨_,e,_⟩
+  rcases inspect p with ⟨a,b,e,u⟩|⟨_,e,_⟩|⟨_,e,_⟩|⟨_,e,_⟩
   · obtain ⟨rfl,rfl⟩ := ord_inj e
     exact u
   · exact (bound_ne_ord e.symm).elim
   · exact (bag_ne_ord e.symm).elim
+  · exact (graph_ne_ord e.symm).elim
 
 theorem bound_iff : domain (boundary i) h ↔ lt i h := by
   refine ⟨fun p => ?_,bound_dom⟩
-  rcases inspect p with ⟨_,_,e,_⟩|⟨j,e,u⟩|⟨_,e,_⟩
+  rcases inspect p with ⟨_,_,e,_⟩|⟨j,e,u⟩|⟨_,e,_⟩|⟨_,e,_⟩
   · exact (bound_ne_ord e).elim
   · obtain rfl := boundary_inj e
     exact u
   · exact (bound_ne_bag e).elim
+  · exact (graph_ne_bound e.symm).elim
 
 theorem finite_dom (k h : M) : domain (ord (num 0) k) h :=
   ord_dom (zero_lt_succ _)
@@ -56,21 +64,23 @@ theorem finite_dom (k h : M) : domain (ord (num 0) k) h :=
 theorem mono (p : domain x i) (q : le i j) : domain x j := by
   obtain ⟨a,hx,g⟩ := p
   refine ⟨a,hx,fun y hy => ?_⟩
-  rcases g y hy with ⟨b,k,e,d⟩|⟨k,e,d⟩|d
+  rcases g y hy with ⟨b,k,e,d⟩|⟨k,e,d⟩|d|⟨k,e,d⟩
   · refine .inl ⟨b,k,e,lt_of_lt_of_le d ?_⟩
     exact add_le_add_right (add_le_add_right q _) _
   · exact .inr (.inl ⟨k,e,lt_of_lt_of_le d q⟩)
-  · exact .inr (.inr d)
+  · exact .inr (.inr (.inl d))
+  · exact .inr (.inr (.inr ⟨k,e,lt_of_lt_of_le d q⟩))
 
 theorem inc (p : domain x h) : domain x (S h) :=
   mono p (.inl (lt_succ_self _))
 
 theorem initial (p : domain y h) (e : mem x y) : domain x h := by
-  rcases inspect p with ⟨a,b,rfl,d⟩|⟨a,rfl,d⟩|⟨a,rfl,_,g⟩
+  rcases inspect p with ⟨a,b,rfl,d⟩|⟨a,rfl,d⟩|⟨a,rfl,_,g⟩|⟨a,rfl,d⟩
   · obtain ⟨u,v,rfl,w⟩ := mem_ord.mp e
     exact ord_dom (lt_of_le_of_lt (Or.imp_right (fun z => z.1) w) d)
   · exact mono (mem_bound.mp e) (.inl d)
   · exact g x (mem_bag.mp e)
+  · exact mono (mem_graph.mp e).1 (.inl d)
 
 theorem bit_lt (hy : bit s y) : lt y s := by
   obtain ⟨q,_,r,_,e⟩ := hy
@@ -146,10 +156,10 @@ theorem addBag (u : closedCert h c) (n : normal s)
     fun z hz => ?_⟩
   rcases get z hz with d|d
   · exact rule_mono keep (u z d)
-  · exact .inr (.inr ⟨_,d,n,fun w e => keep w (inside w e)⟩)
+  · exact .inr (.inr (.inl ⟨_,d,n,fun w e => keep w (inside w e)⟩))
 
-theorem doubleton (dx : domain x h) (dy : domain y h) :
-    ∃ z, domain z h ∧ ∀ w, mem w z ↔ w = x ∨ w = y := by
+theorem codedDouble (dx : domain x h) (dy : domain y h) :
+    ∃ z, domain z h ∧ finiteRow x y z := by
   let P := fun w => w = x ∨ w = y
   obtain ⟨a,ha,tight⟩ := code_of (P := P) (by unfold P; definable)
     (S (add x y)) (by
@@ -160,7 +170,7 @@ theorem doubleton (dx : domain x h) (dy : domain y h) :
   · obtain ⟨i,k,eq⟩ := o
     obtain rfl := bounded_pred (s := a) (i := i) (k := k)
       (fun z hz => bit_lt ((eq z).mpr hz))
-    exact ⟨_,finite_dom k h,fun w => mem_ord.trans ((eq w).symm.trans (ha w))⟩
+    exact ⟨_,finite_dom k h,.inl ⟨k,rfl,fun w => (eq w).symm.trans (ha w)⟩⟩
   · obtain ⟨c,hx,u⟩ := dx
     obtain ⟨d,hy,v⟩ := dy
     obtain ⟨e,g,incBits⟩ := glue (h := h) (s := c) (t := d) u v
@@ -168,6 +178,16 @@ theorem doubleton (dx : domain x h) (dy : domain y h) :
       rcases (ha w).mp hw with rfl|rfl
       · exact incBits _ (.inl hx)
       · exact incBits _ (.inr hy)
-    exact ⟨bag a,addBag g ⟨o,tight⟩ inside,fun w => mem_bag.trans (ha w)⟩
+    exact ⟨bag a,addBag g ⟨o,tight⟩ inside,.inr ⟨a,rfl,ha⟩⟩
+
+theorem unpackDouble (p : finiteRow x y s) : ∀ w, mem w s ↔ w = x ∨ w = y := by
+  rcases p with ⟨k,rfl,r⟩|⟨k,rfl,r⟩
+  · exact fun w => mem_ord.trans (r w)
+  · exact fun w => mem_bag.trans (r w)
+
+theorem doubleton (dx : domain x h) (dy : domain y h) :
+    ∃ z, domain z h ∧ ∀ w, mem w z ↔ w = x ∨ w = y := by
+  obtain ⟨z,d,p⟩ := codedDouble dx dy
+  exact ⟨z,d,unpackDouble p⟩
 
 end LTF.H6.Names

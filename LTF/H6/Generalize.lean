@@ -56,8 +56,9 @@ theorem batchDef (w : Form 4) (h b i y e : M) :
 
 variable {w : Form 4} {h b i y e : M}
 
-theorem collect {k : M} (he : Assignment.Admissible (names h) e)
-    (good : Choice.Valid (names h) (chart w) y) : Batch w h b i y e k := by
+theorem collectAt {k : M}
+    (good : ∀ x, Names.domain x h → ∀ v, Next e i x v →
+      Choice.Positive (names h) (chart w) y v) : Batch w h b i y e k := by
   apply induction_on k (batchDef w h b i y e)
   · refine ⟨num 0,num 0,?_,fun x hx => (not_lt_zero _ hx).elim⟩
     intro c v hp
@@ -66,9 +67,7 @@ theorem collect {k : M} (he : Assignment.Admissible (names h) e)
     obtain ⟨p,s,a,steps⟩ := prev
     by_cases needed : (lt x b ∨ chart w i y e x) ∧ Names.domain x h
     · obtain ⟨v,d⟩ := nextExists e i x
-      have ok : Assignment.Admissible (names h) v :=
-        Assignment.preserves (D := names h) he needed.2 d.1
-      obtain ⟨t,u,hit,yes,z⟩ := good v ok b
+      obtain ⟨t,u,hit,yes,z⟩ := good x needed.2 v d b
       obtain ⟨l,r,lr,left,right⟩ := Join.merge a z
       refine ⟨l,r,lr,?_⟩
       intro j hj can adm
@@ -85,6 +84,11 @@ theorem collect {k : M} (he : Assignment.Admissible (names h) e)
       · exact steps j lt can adm
       · subst j
         exact (needed ⟨can,adm⟩).elim
+
+theorem collect {k : M} (he : Assignment.Admissible (names h) e)
+    (good : Choice.Valid (names h) (chart w) y) : Batch w h b i y e k :=
+  collectAt (fun _ dx v d =>
+    good v (Assignment.preserves (D := names h) he dx d.1))
 
 private theorem addBinder {p s : M} (a : Mask (names h) (chart w) b p s)
     (all : ∀ x, Responses w h b i y e p s x) :
@@ -126,14 +130,18 @@ private theorem addBinder {p s : M} (a : Mask (names h) (chart w) b p s)
       have k := ext _ _ hv
       exact ⟨v,d,k.1,k.2.mp pv⟩
 
-theorem genWith
-    (small : ∀ e, ∃ k, ∀ x, chart w i y e x → lt x k)
-    (good : Choice.Valid (names h) (chart w) y) :
-    Choice.Valid (names h) (chart w) (atom 4 i y) := by
-  intro e he b
-  obtain ⟨k,bound⟩ := small e
+/-- The hypothesis is local to the updates of e. This is useful
+inside alternating quantifiers where y need not be valid at unrelated
+valuations. -/
+theorem genAtWith (i : M)
+    (small : ∃ k, ∀ x, chart w i y e x → lt x k)
+    (good : ∀ x, Names.domain x h → ∀ v, Next e i x v →
+      Choice.Positive (names h) (chart w) y v) :
+    Choice.Positive (names h) (chart w) (atom 4 i y) e := by
+  intro b
+  obtain ⟨k,bound⟩ := small
   obtain ⟨p,s,a,steps⟩ :=
-    collect (b := b) (i := i) (k := add b k) he good
+    collectAt (b := b) (i := i) (k := add b k) good
   apply addBinder a
   intro x can adm
   have lt : lt x (add b k) :=
@@ -141,9 +149,23 @@ theorem genWith
       (fun t => lt_of_lt_of_le (bound x t) (le_add_left _ _))
   exact steps x lt can adm
 
+theorem genAt (i : M)
+    (good : ∀ x, Names.domain x h → ∀ v, Next e i x v →
+      Choice.Positive (names h) (chart selector) y v) :
+    Choice.Positive (names h) (chart selector) (atom 4 i y) e :=
+  genAtWith i ⟨lim (S (S (add e y))),fun x d => ((eligible i y e x).mp d).1⟩ good
+
+theorem genWith
+    (small : ∀ e, ∃ k, ∀ x, chart w i y e x → lt x k)
+    (good : Choice.Valid (names h) (chart w) y) :
+    Choice.Valid (names h) (chart w) (atom 4 i y) := by
+  intro e he
+  exact genAtWith i (small e) (fun _ dx v d =>
+    good v (Assignment.preserves (D := names h) he dx d.1))
+
 theorem gen (i : M) (good : Choice.Valid (names h) (chart selector) y) :
     Choice.Valid (names h) (chart selector) (atom 4 i y) :=
-  genWith (fun e => ⟨S (S (add e y)),fun x d => ((eligible i y e x).mp d).1⟩) good
+  genWith (fun e => ⟨lim (S (S (add e y))),fun x d => ((eligible i y e x).mp d).1⟩) good
 
 theorem genPA (h i y : Term n) :
     Proof [] (.imp (validF selector h y)
@@ -161,6 +183,7 @@ theorem allReflexivePA (h i : Term n) :
   (genPA h i (B.Internal.nodeT 0 [i,i])).mp (Choice.reflPA selector h i)
 
 #print axioms collect
+#print axioms genAt
 #print axioms genPA
 #print axioms allReflexivePA
 end LTF.H6.Tower

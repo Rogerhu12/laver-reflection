@@ -60,7 +60,9 @@ theorem interpret (t : Term 8) (p : B.Fm) (ρ : Fin (8+j) → M)
     let g := fun k => if k = i then (0 : Fin (8+(j+1))) else (f k).succ
     have go (w : Obj h) : sat (ext w.val ρ) (Top.interpret (adjacent t) (j+1) g p) ↔
         B.Fm.Holds rel (B.Fm.setAt θ i w) p := by
-      apply ih _ _ _ height
+      apply ih (ext w.val ρ) g (B.Fm.setAt θ i w)
+      · rw [pop j]
+        exact height
       intro k
       by_cases e : k = i
       · simp [B.Fm.setAt,g,e]
