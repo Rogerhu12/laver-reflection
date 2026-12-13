@@ -1,4 +1,5 @@
-import LTF.LT3.Binding
+import LTF.LT3.Height
+import LTF.LT3.Select
 import LTF.LT3.Run
 import LTF.LT3.Decode
 
@@ -90,8 +91,8 @@ example (choose : Proof R (hide 8 6 P)) (f : Earlier (P :: Top.raised R 6))
 #print axioms Mask.fromCode
 #print axioms Mask.noHolds
 #print axioms rejectReading
-#print axioms noHigh
-#print axioms topIff
+#print axioms highReading
+#print axioms selectCode
 #print axioms common
 #print axioms empty
 #print axioms noEquality
