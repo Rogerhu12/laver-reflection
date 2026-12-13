@@ -50,7 +50,7 @@ The remaining checks refer to the same witness, even for times other
 than the existentially selected one. -/
 def history (a : Levels) : Form 9 :=
   .and (replies restriction) (.and found (.and (rowEq a)
-    (.and agreement (.and visits (.and focused positive)))))
+    (.and descriptor (.and agreement (.and visits (.and focused positive))))))
 
 def witnessed (a : Levels) : Form 8 := .ex (.and restriction.record (history a))
 
@@ -75,10 +75,11 @@ theorem everyHistory {a : Levels} (domain : restriction.Domain Γ)
   have scope := (I.sat_skip ρ Z k permitted).mpr hk
   have success : sat (ext Z ρ) found :=
     (sat_ex ..).mpr ⟨k,(sat_and ..).mpr ⟨scope,pos k scope⟩⟩
+  have fields := soundCtx (descriptorInPA Γ) ρ c Z hz
   have ag := soundCtx (agreesInPA Γ) ρ c Z hz
   have vs := soundCtx (visitsInPA domain) ρ c Z hz
   simp only [history, sat_and]
-  exact ⟨ans,success,row,ag,vs,part,pos⟩
+  exact ⟨ans,success,row,fields,ag,vs,part,pos⟩
 
 /-- Start with E's independently constructed witness. -/
 theorem fromMake {a : Levels} (make : restriction.Make Γ)

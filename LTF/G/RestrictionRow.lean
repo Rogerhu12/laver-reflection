@@ -132,6 +132,48 @@ private theorem consTests (ρ : Fin n → M) (a : Form n) (as : List (Form n)) :
     sat ρ (tests (a :: as)) ↔ sat ρ a ∧ sat ρ (tests as) :=
   sat_and ρ a (tests as)
 
+/-- Equality of lookups in the descriptor and in the trial, with the
+newly bound value in front of Z and the eight selected slots. -/
+def sameField (i j : Nat) : Form 9 :=
+  .all (.iff (I.Trial.read (var 1) (.num i) (var 0))
+    (I.Trial.read (var 5) (.num j) (var 0)))
+
+def address (i v : Nat) : Form 9 := I.Trial.read (var 0) (.num i) (.num v)
+
+def descriptor : Form 9 :=
+  tests [sameField 0 0, sameField 1 1, sameField 2 2, sameField 3 3,
+    sameField 4 5, address 5 3, address 6 4, sameField 7 4, sameField 8 6,
+    address 9 1, address 10 2]
+
+private theorem fieldAt (ρ : Fin 8 → M) (Z : M) (i j : Nat) :
+    sat (ext Z ρ) (sameField i j) ↔ ∀ v, Gets Z (num i) v ↔ Gets (ρ 3) (num j) v := by
+  simp only [sameField, sat, sat_iff, sat_read] <;> rfl
+
+private theorem addressAt (ρ : Fin 8 → M) (Z : M) (i v : Nat) :
+    sat (ext Z ρ) (address i v) ↔ Gets Z (num i) (num v) :=
+  sat_read (ext Z ρ) (var 0) (.num i) (.num v)
+
+/-- Track every stored field, including the path X from trial slot 5.
+The two source columns and both anchors are literal addresses. -/
+theorem descriptorInPA (Γ : Context 8) :
+    Proof Γ (.all (.imp restriction.record descriptor)) := by
+  apply consequence
+  intro N ops pa ρ _ Z hz
+  obtain ⟨s,H,T,B,P,X,L,R,a,b⟩ := unpack ρ Z hz
+  let t := fieldsOf s H T B P X L R
+  let z := payload s H T B P X L
+  simp only [descriptor, consTests, fieldAt, addressAt]
+  rw [a,b]
+  exact ⟨transfer (gets_pack z 0) (gets_pack t 0),
+    transfer (gets_pack z 1) (gets_pack t 1),
+    transfer (gets_pack z 2) (gets_pack t 2),
+    transfer (gets_pack z 3) (gets_pack t 3),
+    transfer (gets_pack z 4) (gets_pack t 5),
+    gets_pack z 5, gets_pack z 6,
+    transfer (gets_pack z 7) (gets_pack t 4),
+    transfer (gets_pack z 8) (gets_pack t 6),
+    gets_pack z 9, gets_pack z 10, Eq.refl _⟩
+
 theorem route_iff (ρ : Fin 8 → M) (Z : M) (hz : sat (ext Z ρ) restriction.record) (p : M) :
     sat (ext p (ext Z ρ)) route ↔ sat (ext p ρ) UnitPA.Coded.path := by
   obtain ⟨hs,hn,hp,hl⟩ := fields ρ Z hz
@@ -445,6 +487,8 @@ theorem full_unit (live : Proof Γ available) :
     (fullLevels lower upper sim outside).Unit (restriction.law :: Γ) :=
   forget (full_record dom lower upper sim outside live)
 
+#check descriptorInPA
+#print axioms descriptorInPA
 #check unique_record
 #check every_record
 #check focus
