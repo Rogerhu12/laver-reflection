@@ -76,6 +76,31 @@ theorem missed_iff_path :
   · intro h
     exact completeCtx fun _ _ _ ρ ctx => (pathOnlyAt ρ ctx).mp (soundCtx h ρ ctx)
 
+theorem oneBlock_iff (ρ : Fin 3 → M) (ctx : SatCtx ρ I.Schedule.bad)
+    (m : M) (hb : ρ 2 = pair (S (num 0)) m) :
+    (∀ i, Bundle LTF.Endpoint.test ρ i) ↔
+    ¬ ∃ v, Success ρ (S (num 0)) m (num 0) (num 0) v := by
+  let t : M := S (num 0)
+  constructor
+  · rintro every ⟨v,hv⟩
+    obtain ⟨w,top,last,keep,_⟩ := pathOfBundle ρ t m hb (every _)
+    obtain ⟨y,hy⟩ := forcedOfSuccess ρ t m _ _ v hv
+    have eq := gets_unique (keep (num 0) (num 0) top y hy) last
+    obtain ⟨x,ey,_⟩ := hy.1.1
+    have pos := pair_pos x (num 0)
+    rw [← ey,eq] at pos
+    exact not_lt_zero _ pos
+  · intro no
+    refine blankBundle ρ ctx t m hb ?_ ?_
+    · intro yes
+      exact succ_ne_zero _ (nilLength (signLength ρ ctx m t (num 0) yes))
+    · intro i r z u k _ v hv
+      have ht := (chosenChild ρ ctx i r z u t m k v hv).1
+      have eq : num 0 = k := succ_inj ht
+      subst k
+      exact no ⟨v,((forceAt ρ i r z u t m (num 0) (num 0) v).mp hv).1⟩
+
+#print axioms oneBlock_iff
 #check missed_iff_path
 #print axioms missed_iff_path
 end LTF.F.Live.Names

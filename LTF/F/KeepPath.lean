@@ -54,6 +54,15 @@ theorem forceAt (ρ : Fin 3 → M) (i r z u t m k e v : M) :
   rw [sat,I.sat_skip,sat,sat,goalAt]
   rfl
 
+theorem forcedOfSuccess (ρ : Fin 3 → M) (t m k e v : M)
+    (h : Success ρ t m k e v) : ∃ y, Forced ρ t m k e y := by
+  let z : M := num 0
+  let σ := frame ρ z z z z t m
+  have rule := sound (Code.minimum Joint.order goalF) (ext e (ext k σ))
+  rw [sat,sat_ex,sat_ex] at rule
+  obtain ⟨y,hy⟩ := rule ⟨v,(goalAt ρ z z z z t m k e v).mpr h⟩
+  exact ⟨y,(forceAt ρ z z z z t m k e y).mp hy⟩
+
 theorem keepAt (ρ : Fin 3 → M) (i r z u t m w : M) (field : Gets u (num 3) w) :
     sat (frame ρ i r z u t m) (Chase.keep (Block.body LTF.Endpoint.block)
       LTF.Endpoint.block.path (Block.domain LTF.Endpoint.block)) ↔ Retains ρ t m w := by

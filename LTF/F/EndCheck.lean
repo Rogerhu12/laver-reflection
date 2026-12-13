@@ -1,4 +1,5 @@
 import LTF.F.PathOnly
+import LTF.Endpoint.Remaining
 
 /-! Check the exact Extend consumer without introducing a new reading. -/
 namespace LTF.F.Live
@@ -27,6 +28,15 @@ theorem cover_iff_path :
     Proof I.Schedule.bad (.all (.ex LTF.Endpoint.r.plan.schedule.batch.cover)) ↔
     Proof I.Schedule.bad Names.pathOnly :=
   linkedMissed_iff.symm.trans Names.missed_iff_path
+
+#check (LTF.Endpoint.Remaining.cover : LTF.Endpoint.Remaining →
+  Proof I.Schedule.bad (.all (.ex LTF.Endpoint.r.plan.schedule.batch.cover)))
+
+example (h : LTF.Endpoint.Remaining) : Proof I.Schedule.bad Names.pathOnly :=
+  cover_iff_path.mp h.cover
+
+example (h : Proof I.Schedule.bad Names.pathOnly) : LTF.Endpoint.r.plan.Extend :=
+  Stages.merge LTF.Endpoint.r.plan.schedule.batch (cover_iff_path.mpr h)
 
 #check cover_iff_path
 #print axioms cover_iff_path
