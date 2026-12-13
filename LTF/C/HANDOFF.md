@@ -6,8 +6,8 @@ There is no embedding scheme leaf in the ZF tree.
 
 ## Direct interface
 
-`Hilbert.Tree` has axiom leaves, MP and generalization. The integration
-test defines `compile` and `checked`, producing a B tape and a proof
+`Hilbert.Tree` has axiom leaves, MP and generalization. The joint module
+`LTF.Integration.FixedTape` defines `compile` and `checked`, producing a B tape and a proof
 of the corresponding `B.Prf .zf` equation. `OpenB.exact_matrix` opens
 B's embedding at its nine actual witness names. `Statement.reverseTwo`
 uses the two successor tests without changing either unary formula.
@@ -20,7 +20,9 @@ uses the two successor tests without changing either unary formula.
   `Direct.fromStagesPrf` verifies the implication with these antecedents.
   `Direct.numeric` has the exact list of scheme uses `[k+2]` on Lean naturals.
 
-Both arguments remain open. In `prepared`, the nine-witness context and
+C2 asks for `Checked Direct.segmentInput`, the first argument of
+`Direct.withTail`. The tree `Direct.prepare` reduces that problem to
+`Checked Direct.prepared`. Both this and the arithmetic argument remain open. In `prepared`, the nine-witness context and
 the derived facts must give `Statement.backwards LocalProduct.input`.
 In `readout`, `Direct.enriched` must give `fromB B.sigmaHat.body`
 at a natural index. Remaining work in the object theory includes
@@ -50,6 +52,10 @@ The antecedents of implications are part of the object-language formulas.
   elements and proves closure under unordered pairs. `LimitPair` derives
   the required directedness. `LevelQuery` constructs Kuratowski pairs
   with the three witnesses required by the query formula.
+* `Ordered.inject` proves injectivity of the ordered pair, including the
+  repeated-coordinate case. `Coordinate.read` evaluates a membership test
+  at the named coordinates. `Coordinate.move` identifies the transported
+  values by functionality on the respective domains.
 * `OpenB.tailPrf` obtains the last two steps and three domain bounds.
   `NatTrans.derive`, `Predecessor.derive` and `Growth.derive` work at
   internal indices. `Motion.growPrf` uses local membership-atom tests
@@ -79,28 +85,15 @@ does not supply a tape.
 
 ## Checks
 
-Lean 4.34.1. The B tests are outside the default glob. In a joint
-checkout with B at ba696f7, build both packages and run
-
-```sh
-{ echo 'import LTF.B.FinalRows'
-  cat LTF/C/tests/{AgainstB,OpenB,Direct,Rank,Growth,FinalRows}.lean.in
-  cat LTF/B/tests/AgainstC.lean.in
-} | lake env lean --stdin
-```
-
-The full joint test passed on afecc1a. `Direct.lastRows` checks B's PA theorems
-`target_PA` and `finalRows_PA` with the same two pending ZF tapes.
-The reported axiom dependencies are contained in `propext`,
+Lean 4.34.1. The separate build at bcf009d completed all 86 jobs.
+The joint test including the two pair closures, strict inequalities,
+B's final rows and its consumer test passed with B at ba696f7.
+The reported dependencies are contained in `propext`,
 `Classical.choice` and `Quot.sound`.
 
-The extended test below also uses `LevelQuery` and `StrictTail`.
-Its compilation is pending. It checks pair closure in both actual
-levels and the last two strict inequalities under local atom tests.
-
-```sh
-{ echo 'import LTF.C.LevelQuery'
-  echo 'import LTF.C.StrictTail'
-  cat LTF/C/tests/{AgainstB,OpenB,Direct,Rank,Growth,Pairs}.lean.in
-} | lake env lean --stdin
-```
+After merging main at 7630ac1, `LTF.C.FixedStages` imports the real
+`LTF.Integration.FixedTape` and `LTF.B.FinalRows` and compiles against
+them. It replaces the separate rank, growth, final rows and pair tests.
+`Direct.lastRows` checks B's PA deductions on the same two pending tapes.
+The older three test fragments are for separate builds without the
+joint module. Do not import both copies.
