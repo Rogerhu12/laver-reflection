@@ -16,8 +16,9 @@ theorem read (beginning : Proof (semanticCtx Signs.truth) (Block.beginBlock bloc
   readBlock candidate extra block Signs.truth Signs.level beginning one endAt
 
 example (h : Remaining) : r.Read := read h.beginning h.endAt
+example (h : Remaining) : Remaining := { h with one := LA6.one }
 example : q = E.Coded.restriction := rfl
-example : a.edge = edge := rfl
+example : a.edge = LTF.Endpoint.edge := rfl
 
 #print axioms invert
 #print axioms noSim
