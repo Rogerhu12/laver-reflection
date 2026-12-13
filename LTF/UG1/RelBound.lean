@@ -103,7 +103,7 @@ def cover : Tree (all 60 (all 61 (ex 65 (family 60 61 65)))) := by
 
 def assignments (d w : Nat) := all 47 (imp (Tuple.maps 47 100 d) (mem 47 w))
 
-private def assign : Rule (family 100 30 65) (imp (power 65 66) (assignments 30 66)) := by
+def assign : Rule (family 100 30 65) (imp (power 65 66) (assignments 30 66)) := by
   let Γ := [Tuple.maps 47 100 30,power 65 66,family 100 30 65]
   have t : Seq Γ (Tuple.maps 47 100 30) := Seq.top
   have p : Seq Γ (power 65 66) := Seq.top.weak
@@ -139,7 +139,7 @@ def cell (d w i s : Nat) := conj (mem i 101) (conj (Tuple.maps s 100 d) (op w i 
 def carrier (d w : Nat) := ex 54 (ex 55 (cell d w 54 55))
 def bounds (d x : Nat) := all 0 (imp (carrier d 0) (mem 0 x))
 
-private def over : Rule (assignments 30 66) (imp (family 101 66 67) (bounds 30 67)) := by
+def over : Rule (assignments 30 66) (imp (family 101 66 67) (bounds 30 67)) := by
   let Γ := [carrier 30 0,family 101 66 67,assignments 30 66]
   have f : Seq Γ (family 101 66 67) := Seq.top.weak
   have a : Seq Γ (assignments 30 66) := Seq.top.weak.weak
