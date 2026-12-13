@@ -43,6 +43,7 @@ private theorem positiveStep (s t a x y : Term n) :
   rw [Coordinates.actionLift] at up
   refine .intro (.intro (.intro (.intro ?_)))
   apply Proof.exE (p := L) (Exact.downTo act.fst (Exact.levelIntro hf))
+  simp only [Form.lift, Form.sub, shiftEq, Term.sub]
   exact atLower ((Path.raiseOK hf).more L) (Proof.here L (raiseCtx Δ))
     ((shiftLess ha).more L) ((shiftLess hx).more L) (up.more L)
 end Step

@@ -88,6 +88,7 @@ private theorem doubleAt (k : Nat) (σ : Fin (8+k) → M) (i j l : Fin (8+k)) :
 
 end Unpack
 
+omit [IsPA M] in
 /-- A witnessed bisimulation must contain the ordered pair it reads.
 The two intermediate rows cannot be the empty bottom numeral. -/
 theorem noSimOf (empty : ∀ x, ¬ Elt ρ x (zeroLabel M))
@@ -111,6 +112,7 @@ theorem noSim (no : ¬sat ρ available) (x y : M) :
     ¬ sat (ext x (ext y ρ)) a.sim :=
   noSimOf (emptyZero no) (fun _ _ => containsZero no) x y
 
+omit [IsPA M] in
 theorem allHighOf (empty : ∀ x, ¬ Elt ρ x (zeroLabel M))
     (contains : ∀ u z, Elt ρ u z → Elt ρ (zeroLabel M) z) (x : M) : sat (ext x ρ) a.upper := by
   change sat (ext x ρ) (.neg (.ex (.and (L1.Rows.rel 2 a.edge 1 0)

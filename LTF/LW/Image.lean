@@ -18,6 +18,7 @@ variable {M : Type} [Ops M] [IsPA M] {ρ : Fin 8 → M}
 
 def old (ρ : Fin 8 → M) (x : M) := sat (ext x ρ) source.old
 
+omit [IsPA M] in
 theorem imageAt (ρ : Fin 8 → M) (y : M) :
     (∃ x, sat (ext x (ext y ρ)) a.copy) ↔ old ρ y := by
   constructor
@@ -27,6 +28,7 @@ theorem imageAt (ρ : Fin 8 → M) (y : M) :
     exact hx
   · exact fun h => ⟨y,(source.copy_spec ρ y y).mpr ⟨h,rfl⟩⟩
 
+omit [IsPA M] in
 private theorem needsRow (h : sat ρ (L1.Rows.cover a)) {y : M} (hy : old ρ y) :
     ∃ z, Elt ρ y z ∧ ∀ w, Elt ρ w z → ∀ x, Elt ρ x w → Elt ρ x z := by
   simp only [L1.Rows.cover,sat,sat_ex,sat_and,unary 1,unary 2,binary 2,binary 3,
@@ -83,6 +85,7 @@ theorem forceRecord (cover : sat ρ (L1.Rows.cover a))
   rw [positive_unique ρ g t z tag pt] at bad
   exact lt_irrefl _ bad
 
+omit [IsPA M] in
 theorem representedOf (hi : ∀ x, sat (ext x ρ) a.upper)
     (off : ∀ x y, ¬sat (ext x (ext y ρ)) a.sim)
     (row : ∃ w, ∀ y, Elt ρ y w ↔ old ρ y) : sat ρ a.represented := by
@@ -114,13 +117,35 @@ theorem orderData (build : L1.Top.Construction a (a.represented :: r.qualified q
   obtain ⟨p,choose,fields⟩ := build
   exact ⟨p,choose,fields.order⟩
 
+omit [IsPA M] in
+/-- Decode a single member witness before specializing the five
+formulas. Slot 4 of the six-label frame becomes slot 5 under z. -/
+theorem orderedHasComparison (v : I.Levels) (σ : Fin 14 → M)
+    (h : sat σ (L1.Top.ordered v)) :
+    ∃ z, sat (ext z (ext (σ 4) (root 6 σ))) v.sim := by
+  rw [L1.Top.ordered,L1.Top.member,sat_ex] at h
+  obtain ⟨z,hz⟩ := h
+  rw [sat_and,sat_and,binary 7,peel 6] at hz
+  exact ⟨z,hz.2.2⟩
+
+omit [IsPA M] in
+theorem hiddenHasComparison (v : I.Levels) (σ : Fin 8 → M)
+    (h : sat σ (hide 8 6 (L1.Top.ordered v))) :
+    ∃ z x, sat (ext z (ext x σ)) v.sim := by
+  simp only [hide,sat_ex] at h
+  obtain ⟨k,l,b,u,w,f,t⟩ := h
+  obtain ⟨z,hz⟩ := orderedHasComparison v
+    (ext f (ext w (ext u (ext b (ext l (ext k σ)))))) t
+  exact ⟨z,l,hz⟩
+
+theorem hiddenOrder (data : OrderData) :
+    Proof (a.represented :: r.qualified q) (hide 8 6 (L1.Top.ordered a)) := by
+  obtain ⟨p,choose,order⟩ := data
+  exact L1.Top.mapHidden 6 (p := p) (q := L1.Top.ordered a) choose order
+
 theorem orderNeedsWindow (data : OrderData)
     (ctx : SatCtx ρ (a.represented :: r.qualified q)) : sat ρ available := by
-  obtain ⟨p,choose,order⟩ := data
-  have h := soundCtx (L1.Top.mapHidden 6 choose order) ρ ctx
-  simp only [hide,sat_ex,L1.Top.ordered,L1.Top.member,sat_and] at h
-  obtain ⟨K,l,b,V,W,e,z,_,_,sim⟩ := h
-  exact Classical.byContradiction (fun no =>
-    noSim no z l ((binary 7 _ a.sim 0 5).mp sim))
+  obtain ⟨x,y,e⟩ := hiddenHasComparison a ρ (soundCtx (hiddenOrder data) ρ ctx)
+  exact Classical.byContradiction fun no => noSim no x y e
 
 end LTF.LW

@@ -59,22 +59,17 @@ theorem noComparison : Proof ([] : Context 8) (.all (.all (.neg a.sim))) := by
 theorem noOrder : Proof ([] : Context 14) (.neg (L1.Top.ordered a)) := by
   apply I.consequence
   intro N _ _ σ _ h
-  rw [L1.Top.ordered,L1.Top.member,sat_ex] at h
-  obtain ⟨z,hz⟩ := h
-  rw [sat_and,sat_and,binary 7] at hz
-  exact sound noComparison (root 7 (ext z σ)) (σ 4) z hz.2.2
+  obtain ⟨z,hit⟩ := orderedHasComparison a σ h
+  exact sound noComparison (root 6 σ) (σ 4) z hit
 
 /-- T01 and T09 on the same six labels entail the negation of
 representation at Q for the fixed H5 formulas. -/
 theorem noRepresentation (h : OrderData) :
     Proof (r.qualified q) (.neg a.represented) := by
-  obtain ⟨p,choose,order⟩ := h
   apply I.consequence
   intro N _ _ σ ctx rep
-  have e := soundCtx (L1.Top.mapHidden 6 choose order) σ (ctx.cons rep)
-  simp only [hide,sat_ex] at e
-  obtain ⟨k,l,b,v,w,f,t⟩ := e
-  exact sound noOrder (ext f (ext w (ext v (ext b (ext l (ext k σ)))))) t
+  obtain ⟨x,y,e⟩ := hiddenHasComparison a σ (soundCtx (hiddenOrder h) σ (ctx.cons rep))
+  exact sound noComparison σ y x e
 
 /-- Even without trim or invariance, the raw copy row suffices at
 this particular interpretation. All its points are high and there
