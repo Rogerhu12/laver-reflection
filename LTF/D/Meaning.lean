@@ -83,7 +83,10 @@ theorem payload_eval (ρ : Env n) (s M U T : Term n) (i q : Nat)
     U.lift.lift T.lift.lift (var 1)
     (by simpa only [Term.eval_lift] using hs)
     (by simpa only [Term.eval_lift] using hm)
-    (by simpa only [Term.eval_lift, Term.eval] using hq)
+    (by
+      change q < 2^(s.lift.lift.eval (push q (push i ρ)))
+      rw [Term.eval_lift, Term.eval_lift]
+      exact hq)
   simp only [Term.eval_lift, Term.eval] at h
   exact h
 
@@ -95,7 +98,10 @@ theorem fixing_eval (ρ : Env n) (s M a : Term n) (q : Nat)
   have h := fixes_eval (push q ρ) s.lift M.lift (var 0) a.lift
     (by simpa only [Term.eval_lift] using hs)
     (by simpa only [Term.eval_lift] using hm)
-    (by simpa only [Term.eval_lift, Term.eval] using hq)
+    (by
+      change q < 2^(s.lift.eval (push q ρ))
+      rw [Term.eval_lift]
+      exact hq)
     (by simpa only [Term.eval_lift] using ha)
   simp only [Term.eval_lift, Term.eval] at h
   exact h
