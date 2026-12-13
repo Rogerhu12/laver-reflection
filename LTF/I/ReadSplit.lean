@@ -97,7 +97,9 @@ private theorem branches (s : Form 7) (ρ : Fin 11 → M) (ctx : SatCtx ρ (shar
     change (num A.sigmaBlock.code : M) = pair j m at hj
     change pair (ρ 3) (ρ 1) = pair j c at hc
     have code : (num A.sigmaBlock.code : M) =
-        pair (num 2) (num A.sigmaBlock.body.code) := B.HeadCheck.numCons 2 A.sigmaBlock.body.code
+        pair (num 2) (num A.sigmaBlock.body.code) := by
+      rw [A.Block.code,num_pair]
+      rfl
     have len : ρ 3 = num 2 := (pair_inj hc).1.trans (pair_inj (hj.symm.trans code)).1
     have eq : sat (ext k ρ) (.eq (.var 4) (.num 2)) := len
     exact .inr ⟨k,((((raise_iff k).mpr ctx).cons g).cons inst).cons eq⟩
