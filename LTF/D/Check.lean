@@ -21,6 +21,9 @@ import LTF.D.OrbitPowers
 import LTF.D.Threshold
 import LTF.D.SyncRow
 import LTF.D.PathPack
+import LTF.D.FirstEdge
+import LTF.D.TrialGoal
+import LTF.D.SyncRun
 
 open LTF.D
 
@@ -362,3 +365,14 @@ open LTF.D
 #print axioms Internal.PathPack.seed
 #check Internal.PathPack.step
 #print axioms Internal.PathPack.step
+
+#check Internal.Exact.jumpAt
+#print axioms Internal.Exact.jumpAt
+#check Internal.Exact.Sync.initialProof
+#print axioms Internal.Exact.Sync.initialProof
+#check Internal.Exact.Sync.goalTrack
+#print axioms Internal.Exact.Sync.goalTrack
+#check Internal.Exact.Sync.Course.runTo
+#print axioms Internal.Exact.Sync.Course.runTo
+#check Internal.Exact.Sync.finishRun
+#print axioms Internal.Exact.Sync.finishRun
