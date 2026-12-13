@@ -298,13 +298,13 @@ private theorem atTicket [IsPA M] {ρ : Fin 8 → M} {s H n b p x l u z : M}
   have src' : ρ 3 = ticket s' H' n' b' p' x' l' u' := src
   have h := code.symm.trans src'
   unfold ticket at h
-  obtain ⟨rfl,h⟩ := pair_inj h
-  obtain ⟨rfl,h⟩ := pair_inj h
-  obtain ⟨rfl,h⟩ := pair_inj h
-  obtain ⟨rfl,h⟩ := pair_inj h
-  obtain ⟨rfl,h⟩ := pair_inj h
-  obtain ⟨rfl,h⟩ := pair_inj h
-  obtain ⟨rfl,_⟩ := pair_inj h
+  obtain ⟨rfl,rest1⟩ := pair_inj h
+  obtain ⟨rfl,rest2⟩ := pair_inj rest1
+  obtain ⟨rfl,rest3⟩ := pair_inj rest2
+  obtain ⟨rfl,rest4⟩ := pair_inj rest3
+  obtain ⟨rfl,rest5⟩ := pair_inj rest4
+  obtain ⟨rfl,rest6⟩ := pair_inj rest5
+  obtain ⟨rfl,_⟩ := pair_inj rest6
   exact out
 
 /-- Two history witnesses are forced to have the same descriptor.

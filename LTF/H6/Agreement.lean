@@ -59,9 +59,22 @@ private theorem bindZero (σ : Fin 13 → M) :
 theorem positiveZero (σ : Fin 8 → M) :
     sat σ (Signs.positive (worldAt (N 0)) (slot 6) (slot 7) 8) ↔
       Positive (fun x => Names.domain x (num 0)) Names.mem (σ 1) (σ 0) := by
-  simp only [Signs.positive,each,arr,both,someF,Signs.hit,sat,sat_ex,sat_and,signAt,
-    atomZero,propZero,bindZero]
-  <;> rfl
+  simp only [Signs.positive,each,arr,both,someF,Signs.hit,sat,sat_ex,sat_and,signAt]
+  apply forall_congr'
+  intro b
+  apply exists_congr
+  intro p
+  apply exists_congr
+  intro s
+  apply and_congr Iff.rfl
+  apply and_congr Iff.rfl
+  apply forall_congr'
+  intro c
+  apply forall_congr'
+  intro v
+  let η := ext v (ext c (ext s (ext p (ext b σ))))
+  exact imp_congr Iff.rfl (and_congr (atomZero η)
+    (and_congr (propZero η) (bindZero η)))
 
 theorem bottomAt (σ : Fin 7 → M) :
     sat σ bottom ↔ ∀ e, Admits (fun x => Names.domain x (num 0)) e →

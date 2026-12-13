@@ -88,6 +88,8 @@ theorem trim (Γ : Context 8) : (adjacent t).Trim Γ := by
     exact (high t σ w).mpr (Names.initial d (((edge t σ w z).mp e).1 d))
   · let o := ord (num 0 : N) (num 0)
     refine ⟨o,fun w => ?_⟩
+    change sat (ext w (ext o σ)) (adjacent t).edge ↔
+      sat (ext w (ext z σ)) (adjacent t).edge ∧ sat (ext w σ) (adjacent t).upper
     rw [edge t σ w o,typed (Names.finite_dom _ _),Names.mem_ord,edge t σ w z,high t σ w]
     constructor
     · rintro ⟨i,k,_,less|⟨_,less⟩⟩
@@ -158,6 +160,8 @@ theorem rawAt (z : M) : sat (ext z ρ) (adjacent t).raw ↔
   simp only [sat,sat_iff,sat_and,sat_ex,atRel 2,atRel 3,atUn 2,pop 2,pop 1,pop 0]
   apply forall_congr'
   intro w
+  change (sat (ext w (ext z ρ)) (adjacent t).edge ↔
+    (∃ b, sat (ext b (ext w ρ)) (adjacent t).copy) ∧ sat (ext w ρ) (adjacent t).upper) ↔ _
   rw [edge t ρ w z,image t ρ w,high t ρ w]
   exact iff_congr Iff.rfl ⟨And.left,fun p => ⟨p,Names.inc p⟩⟩
 
