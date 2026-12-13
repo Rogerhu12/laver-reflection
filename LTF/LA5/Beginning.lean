@@ -48,7 +48,8 @@ private theorem start (ρ : Fin 6 → M) (m t : M)
   rw [dst] at trans
   have proof := peel t c p trans
   change sat _ (Signs.residual (slot 6) (slot 5) (slot 3) false 7)
-  simp only [Signs.residual,someF,both,sat_ex,sat_and,sat_instanceGraph,satProv]
+  simp only [Signs.residual,someF,both,eqn,sat_ex,sat_and,Bool.false_eq_true,↓reduceIte,
+    sat_instanceGraph,satProv]
   refine ⟨u,c,num 0,p,⟨l,len,formed,t,x,c,src,dst,cert⟩,dst,?_,proof,?_⟩
   · exact (add_zero t).symm
   · intro trial _
