@@ -57,6 +57,34 @@ private theorem sameTail (σ τ : Fin 28 → M)
     sat σ tailTest ↔ sat τ tailTest := by
   rw [← support,sat_sub,sat_sub,e]
 
+private def agree (k : Nat) (σ τ : Fin n → M) :=
+  ∀ i : Fin n, ¬ (i.val + k = 5 ∨ i.val + k = 19) → σ i = τ i
+
+omit [Ops M] in
+private theorem step {k : Nat} {σ τ : Fin n → M} {x y : M}
+    (h : k = 5 ∨ k = 19 ∨ x = y) (t : agree (k+1) σ τ) :
+    agree k (ext x σ) (ext y τ) := by
+  intro i
+  refine Fin.cases ?_ (fun j => ?_) i
+  · intro no
+    have ne : ¬ (k = 5 ∨ k = 19) := by simpa using no
+    rcases h with e|e|e
+    · exact (ne (.inl e)).elim
+    · exact (ne (.inr e)).elim
+    · exact e
+  · intro no
+    exact t j (by simpa only [Fin.val_succ,Nat.succ_add,Nat.add_succ] using no)
+
+private theorem agreeTail {σ τ : Fin 28 → M} (h : agree 0 σ τ) :
+    sat σ tailTest ↔ sat τ tailTest := by
+  apply sameTail
+  funext i
+  unfold clear
+  split
+  · rfl
+  · rename_i no
+    exact h i no
+
 private theorem testCons (σ : Fin n → M) (b : Form n) (bs : List (Form n)) :
     sat σ (tests (b :: bs)) ↔ sat σ b ∧ sat σ (tests bs) :=
   sat_and σ b (tests bs)
@@ -107,10 +135,11 @@ theorem replaceCell [IsPA M] (ρ : Fin 8 → M) (z : M) (no : ¬ sat (ext z ρ) 
   obtain ⟨s,H,N,B,P,X,U,V,T,C,c,w,A,F,S,par,_,_,hr,ht,he⟩ := v
   let payload := pair (ρ 3) (pair U (pair V P))
   let b := pair (num 0) payload
+  let time := val (input ρ z (num 0)) source.query.answer
   let σ (D Z : M) : Fin 28 → M :=
     ext S (ext F (ext A (ext w (ext c (ext D (ext T (ext V (ext U (ext X
       (ext P (ext B (ext N (ext H (ext s
-        (ext (val (input ρ Z (num 0)) source.query.answer) (input ρ Z (num 0)))))))))))))))))
+        (ext time (input ρ Z (num 0)))))))))))))))))
   have old : sat (σ C z) tailTest := by
     simp only [tailTest,testCons]
     exact ⟨hr,ht,he⟩
@@ -120,39 +149,30 @@ theorem replaceCell [IsPA M] (ρ : Fin 8 → M) (z : M) (no : ¬ sat (ext z ρ) 
   constructor
   · simp only [truthTag,sat_ex]
     exact ⟨D,payload,Eq.refl _⟩
-  · have eq : (fun i => val (σ C z) (clear i)) =
-        (fun i => val (σ D (pair D b)) (clear i)) := by
-      funext i
-      match i with
-      | 0 => rfl
-      | 1 => rfl
-      | 2 => rfl
-      | 3 => rfl
-      | 4 => rfl
-      | 5 => rfl
-      | 6 => rfl
-      | 7 => rfl
-      | 8 => rfl
-      | 9 => rfl
-      | 10 => rfl
-      | 11 => rfl
-      | 12 => rfl
-      | 13 => rfl
-      | 14 => rfl
-      | 15 => rfl
-      | 16 => rfl
-      | 17 => rfl
-      | 18 => rfl
-      | 19 => rfl
-      | 20 => rfl
-      | 21 => rfl
-      | 22 => rfl
-      | 23 => rfl
-      | 24 => rfl
-      | 25 => rfl
-      | 26 => rfl
-      | 27 => rfl
-    have repl := (sameTail _ _ eq).mp old
+  · have eq : agree 0 (σ C z) (σ D (pair D b)) := by
+      dsimp only [σ,input]
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inl rfl) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inr rfl)) ?_
+      refine step (.inr (.inl rfl)) ?_
+      exact fun _ _ => rfl
+    have repl := (agreeTail eq).mp old
     simp only [tailTest,testCons] at repl
     simp only [visit,hide,sat_ex,testCons,sat_read]
     refine ⟨s,H,N,B,P,X,U,V,T,D,c,w,A,F,S,?_,Eq.refl _,digit,repl⟩

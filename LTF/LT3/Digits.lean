@@ -1,4 +1,5 @@
-import LTF.LT3.Templates
+import LTF.LT3.Zero
+import LTF.L1.Top
 
 /-! Read the actual PA list supplied by T04. Every read below m
 uses the same code as both of the endpoint reads. -/
@@ -22,13 +23,13 @@ def omegaCtx (Δ : Context 14) : Context 18 := trace :: Top.raised Δ 4
 
 /-- Keep the T04 digit code u when binding z. The guard on the
 index is internal to PA. This projection works for arbitrary D,f,a₀. -/
-theorem traceAt {M : Type} [Ops M] [IsPA M] (ρ : Fin 14 → M)
-    (h : sat ρ (Top.name a)) (d f x : M) :
+theorem traceAt (b : I.Levels) {M : Type} [Ops M] [IsPA M] (ρ : Fin 14 → M)
+    (h : sat ρ (Top.name b)) (d f x : M) :
     ∃ z, sat (ext x (ext z (ext f (ext d ρ)))) trace := by
   rw [Top.name,sat_ex] at h
   obtain ⟨u,hu⟩ := h
   rw [sat_and,sat_read,sat_and] at hu
-  have first : sat (ext u ρ) (Top.first a) := hu.2.1
+  have first : sat (ext u ρ) (Top.first b) := hu.2.1
   rw [Top.first,sat_ex] at first
   obtain ⟨z,hz⟩ := first
   rw [sat_and,sat_read] at hz
@@ -38,8 +39,10 @@ theorem traceAt {M : Type} [Ops M] [IsPA M] (ρ : Fin 14 → M)
   rw [sat_and,sat_read,sat_and,sat_read]
   refine ⟨hz.1,hu.1,?_⟩
   intro j hj
-  have chain : sat (ext u ρ) (Top.chain a) := hu.2.2
-  obtain ⟨v,hv⟩ := (sat_ex ..).mp (chain j hj)
+  have chain : sat (ext u ρ) (Top.chain b) := hu.2.2
+  have hj' := chain j hj
+  rw [sat_ex] at hj'
+  obtain ⟨v,hv⟩ := hj'
   obtain ⟨w,hw⟩ := (sat_ex ..).mp hv
   rw [sat_and,sat_read,sat_and,sat_read] at hw
   simp only [sat_ex,sat_and,sat_read]
@@ -50,7 +53,7 @@ variable {Δ : Context 14}
 theorem t20 (history : Proof Δ (Top.name a)) : Proof Δ (hide 14 4 trace) := by
   apply I.consequence
   intro M _ _ ρ ctx
-  obtain ⟨z,hz⟩ := traceAt ρ (soundCtx history ρ ctx)
+  obtain ⟨z,hz⟩ := traceAt a ρ (soundCtx history ρ ctx)
     (pair (num 0) (S (ρ 6))) (ρ 0) bottom
   simp only [hide,sat_ex]
   exact ⟨pair (num 0) (S (ρ 6)),ρ 0,z,bottom,hz⟩
