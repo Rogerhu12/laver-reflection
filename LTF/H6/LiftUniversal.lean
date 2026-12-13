@@ -50,6 +50,7 @@ theorem sat_moves (ρ : Fin n → M) (h e v : Term n) :
   simp only [movesF,sat,sat_lookup,sat_inGraph,val_lift,val]
   <;> rfl
 
+omit [IsPA M] in
 theorem sat_prefix (ρ : Fin n → M) (c : Term n) :
     sat ρ (prefixF c) ↔ Prefix (val ρ c) := by
   simp only [prefixF,sat_ex,sat_and,sat_digit,sat_alt,sat_boolean,sat,Choice.val_atom,val_lift,val]
@@ -84,13 +85,15 @@ theorem binder (i : M) (b : Pull h c) : Pull h (atom 4 i c) := by
   exact b u t (updates a (Names.graph_eq.mpr ⟨dx,r⟩) s g)
     (instantiate p (Names.target_domain dx r) g)
 
+omit [IsPA M] in
+private theorem failureDef (R : M → M → Prop) (d : Definable₂ R) (h s : M) :
+    Definable (fun z => bit s z ∧ ¬ R h z) := by
+  unfold bit pair S
+  definable
+
 theorem descend (h : M) (p : Prefix c) : Pull h c := by
   obtain ⟨s,hs,g⟩ := p
-  let P := fun z => bit s z ∧ ¬ Pull h z
-  have dp : Definable P := by
-    have d := pullDef (M := M)
-    unfold P bit pair S
-    definable
+  have dp := failureDef Pull pullDef h s
   apply Classical.byContradiction
   intro bad
   obtain ⟨z,⟨hz,no⟩,least⟩ := Names.least dp c ⟨hs,bad⟩

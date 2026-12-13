@@ -1,4 +1,8 @@
 import LTF.H6.PieceEnd
+import LTF.H6.Bridge
+import LTF.H6.Elimination
+import LTF.H6.Members
+import LTF.H6.Quantifiers
 import LTF.H6.FreeLogic
 import LTF.H6.FreeConservative
 import LTF.H6.FreeBoundary
