@@ -1,6 +1,6 @@
 import LTF.A.Generator
-import LTF.A.Readback
-import LTF.I.Scan
+import LTF.A.SubstituteFixed
+import LTF.I.Upper
 import LTF.I.Translate
 import LTF.B.Graph
 
@@ -76,16 +76,16 @@ private theorem atOutput (c : UpperInput) (s : I.SubstituteFixed) :
 
 /-- The input from A only constructs the arithmetic instance. It makes
 no assertion about the verifier, translation, graph or generator. -/
-theorem run (c : UpperInput) (s : I.SubstituteFixed) : PA (GraphRun backend (dGraph c)) := by
+theorem run (c : UpperInput) : PA (GraphRun backend (dGraph c)) := by
   apply Proof.gen
   change Proof [] (.ex (pair c (.var 1) (.var 0)))
   apply Generator.map (Proof.fresh (generator_PA c))
   apply Proof.exE (Proof.here _ _)
   rw [Form.lift,sub_pair]
-  exact (atOutput c s).weak (by simp; exact .inl rfl)
+  exact (atOutput c A.Outer.substituteFixed).weak (by simp; exact .inl rfl)
 
-theorem generate (c : UpperInput) (s : I.SubstituteFixed) : PA (Generated backend) :=
-  generated_of_graph backend (dGraph c) (run c s)
+theorem generate (c : UpperInput) : PA (Generated backend) :=
+  generated_of_graph backend (dGraph c) (run c)
 
 #check run
 #check generate

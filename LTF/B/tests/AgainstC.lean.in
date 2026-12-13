@@ -1,0 +1,13 @@
+
+/-! Append after the three public C test fragments and import LTF.B.Target. -/
+namespace LTF.B.Integration
+open LTF.C.Hilbert
+open Laver.Arith
+
+theorem direct (h : Checked Direct.geometry) (j : Checked Direct.arithmetic) :
+    PA (withTarget.certified (Direct.assemble h j)) :=
+  target_PA (Direct.assemble h j)
+
+#check direct
+#print axioms direct
+end LTF.B.Integration
