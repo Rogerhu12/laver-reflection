@@ -8,7 +8,6 @@ open Descent (edge)
 open Stage (elt mul)
 open CommonRank (acts)
 open IdentityDiagonal (rankData)
-open CutSet (power)
 set_option maxRecDepth 8192
 
 private theorem fresh {n : Nat} {Γ : List Formula}
@@ -75,15 +74,15 @@ private def square : Rule topPowers (imp level (ex 62 (conj (mem 62 84) box))) :
   let Γ := [level,topPowers]
   have s : Seq Γ level := Seq.top
   have p : Seq Γ topPowers := Seq.top.weak
-  have b : Seq Γ (imp (mem 61 84) (ex 62 (conj (mem 62 84) (RankPower.cover 61 62)))) :=
-    Alpha.convert (p.inst 61 (by decide)) (by decide)
+  have b : Seq Γ (all 61 (imp (mem 61 84) (ex 62 (conj (mem 62 84) (RankPower.cover 61 62))))) :=
+    Alpha.convert p (by decide)
   have t : Seq Γ (imp SegmentRange.covers box) :=
     (Seq.mp.liftTree (Tree.generalize Stage.carrier ColumnSpace.cells)).inst 60 (by decide)
   have k : Seq Γ (ex 62 (conj (mem 62 84) box)) := by
     apply Seq.obtainEx (p.spec.mp s.first) _ (fresh (by decide)) (by decide)
     let q := conj (mem 61 84) (RankPower.cover 60 61)
     have a : Seq (q::Γ) q := Seq.top
-    apply Seq.obtainEx (b.weak.mp a.first) _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx (b.spec.weak.mp a.first) _ (fresh (by decide)) (by decide)
     let u := conj (mem 62 84) (RankPower.cover 61 62)
     have f : Seq (u::q::Γ) u := Seq.top
     exact Seq.witness 62 (Seq.pair f.first (t.weak.weak.mp (Seq.pair a.second.weak f.second)))
