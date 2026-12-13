@@ -9,6 +9,11 @@ open LTF.G.UnitPA.Coded (sat_read)
 
 variable {M : Type} [Ops M] [IsPA M]
 
+private theorem noSimAt {n : Nat} (σ : Fin n → M) (f : Sub 10 n) :
+    ¬ sat σ ((LTF.Endpoint.Raw.sim LTF.Endpoint.Signs.interior).sub f) := by
+  rw [sat_sub]
+  exact sound noInteriorPair _
+
 theorem excludesDigit (ρ : Fin 3 → M) (i r u z j t m w e v x : M)
     (h : sat (env ρ i r u z j) LTF.Endpoint.extra)
     (tag : ρ 2 = pair t m) (hj : lt j t)
@@ -18,9 +23,7 @@ theorem excludesDigit (ρ : Fin 3 → M) (i r u z j t m w e v x : M)
   simp only [LTF.Endpoint.extra,LaverReflection.each,LaverReflection.arr,
     LTF.Endpoint.Signs.get,sat,sat_read] at h
   have same := h t m tag hj w hw e he x hx v hv
-  simp only [LTF.Endpoint.Signs.bottom,LTF.Endpoint.Signs.quotient,
-    LTF.Endpoint.Signs.binary,sat_sub] at same
-  exact sound noInteriorPair _ same
+  exact noSimAt _ _ same
 
 theorem noHead (ρ : Fin 3 → M) (i r u z t m w e x : M)
     (allJ : ∀ j, lt j i → sat (env ρ i r u z j) (groups LTF.Endpoint.test))
