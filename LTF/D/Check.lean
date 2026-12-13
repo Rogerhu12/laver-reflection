@@ -1,5 +1,5 @@
 import LTF.D.Codec
-import LTF.D.Inside
+import LTF.D.Action
 import LTF.D.Meaning
 
 open LTF.D
@@ -66,3 +66,10 @@ open LTF.D
 #check Internal.entryStep
 #check Internal.ltInside
 #print axioms Internal.ltInside
+
+#check Internal.boundary
+#print axioms Internal.boundary
+#check Internal.valueProof
+#print axioms Internal.valueProof
+#check Internal.ltAction
+#print axioms Internal.ltAction

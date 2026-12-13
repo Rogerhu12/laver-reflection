@@ -65,7 +65,13 @@ extracts the negative zero test at column 2^t of row 1. This uses induction
 for positivity of powers and an explicit existential elimination rule.
 `Internal.ltInside : Laver.Arith.PA Internal.insideSentence` additionally
 extracts a table with tableOK, 2^t < 2^s and a nonzero cell witness below
-2^s at (1,2^t). This gives a single in-range entry at each threshold.
+2^s at (1,2^t). `Internal.boundary` locates a true-to-false step by
+induction. Applied to divisibility by powers of two, it gives
+`Internal.valueProof`, a valuation strictly below s for every nonzero
+residue below 2^s. `Internal.ltAction : Laver.Arith.PA Internal.actionSentence`
+uses this in the very table obtained for t to give ∀ t ∃ s M,
+tableOK(s,M) ∧ ∃ y, actionF(s,M,1,t,y). This is a one-step action. A
+sequence of steps still needs control in one common table.
 
 `Internal.sixthProof : Laver.Arith.PA Internal.sixthSentence` specializes
 the bounded family of row witnesses at 5. `Internal.Window.proof` is a PA
@@ -102,5 +108,8 @@ lake env leanchecker --verbose LT LTF
 The shared work ledger at main 817842b records a successful build of
 all five modules at 38a8b5174061 against 56dd896. This includes LT_trial
 and Code.LT_code. The change removed two non-Std tactics and corrected
-the path index. The later additions and updated check file await separate
-build, dependency inspection and kernel replay.
+the path index. The integration build at 4e31da4 reported 15/16 with
+two failures in Meaning (the row at slot zero under one or two binders).
+Commit e1d5423 changes the goals in payload_eval and fixing_eval before
+rewriting the lifted level. Rechecking those two changes and the later
+arithmetic lemmas, dependency inspection and kernel replay are pending.
