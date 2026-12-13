@@ -81,7 +81,7 @@ theorem line (inst : Origin (tag 3)) (dist : Origin (tag 4)) (subst : Origin (ta
   have left (k : Nat) (law : Origin (tag k)) (eq : i = num k) : sat (ext c ρ) truth := by
     have got : sat (ext t ρ) (tag k) := by
       simp only [tag,I.Instruction.starts,sat_ex,sat]
-      exact ⟨b,x,p,eq ▸ e⟩
+      exact ⟨b,x,p,show t = row x (one 0 (pair (num k) b)) p from eq ▸ e⟩
     exact (satSegment ρ t truth).mp (soundCtx law _ g got) st c ck
   rcases (classify (ext c (ext t ρ)) (x := x) (p := p) (b := b) hi e pr).2 with a|u|u|u
   · exact (read ρ c).mpr a
