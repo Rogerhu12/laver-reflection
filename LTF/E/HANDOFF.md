@@ -26,3 +26,21 @@ The first batch builds with `lake build LTF.E.Tests`. Run
 Build with `lake build LTF.E.Check`. The permitted dependencies are
 propext, Classical.choice and Quot.sound. Record tests and qualification
 are being connected to these results.
+
+## Binary queries
+
+`Source.Valid` records an old pair of prefixes, a row P, an old
+parameter tuple and a cut. `Read M L b N G d x y T` searches for a
+new chain and applies G on it. It handles the in-range case.
+`read_move`, `read_back`, `read_fixed_after` and `read_mono` prove
+covariance, descent, invisibility in future slots and input monotonicity.
+No read correctness condition occurs in the definition.
+
+`forward_clash` rules out a guard and refusal of its reading.
+`read_conflict_at` rules out a reading and the rejected guard. It uses
+`Reverse.walkAt`, a path with eight checked comparisons at rank one,
+and needs a separate `WalkCloses` proof for the particular guard.
+`Signs.Evaluation.dual` gives the uniform depth bound for a command
+evaluation tree, conditional on its atomic checks. `Signs.Links.dual`
+and `Signs.Links.cross` are finite inference rules, with actual link
+commands still to be furnished.
