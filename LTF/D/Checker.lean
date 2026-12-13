@@ -74,7 +74,7 @@ def Fields.code (f : Fields n) :=
   let w := f.w
   consT w.s (consT w.H (consT w.M (consT f.B (consT w.P (consT f.X w.pairCode)))))
 
-def Fields.common (f : Fields n) : Form n :=
+def Fields.facts (f : Fields n) : Form n :=
   let w := f.w
   let len := Laver.Arith.next f.count
   let bounds := Form.and (.lt (num 5) w.H) (.and (.lt f.count w.H) (.eq (Laver.Arith.next f.predH) w.H))
@@ -82,8 +82,10 @@ def Fields.common (f : Fields n) : Form n :=
     (.and (readF w.s f.B w.H w.base) (readF (radix w.s w.H) f.X (num 0) w.T))
   let path := Form.and (usable len w.H w.s w.M f.B f.X)
     (chain len w.H w.s w.M w.P f.X)
-  .and (.eq f.z f.code) (.and bounds (.and (tableOK w.s w.M) (.and endpoints
-    (.and (column w.H w.s f.B) (.and (orbit w.H w.s w.M f.B) path)))))
+  .and bounds (.and (tableOK w.s w.M) (.and endpoints
+    (.and (column w.H w.s f.B) (.and (orbit w.H w.s w.M f.B) path))))
+
+def Fields.common (f : Fields n) : Form n := .and (.eq f.z f.code) f.facts
 
 def Fields.checked (f : Fields n) := Form.and f.common f.w.result
 def Fields.source (f : Fields n) := Form.and f.common f.w.input

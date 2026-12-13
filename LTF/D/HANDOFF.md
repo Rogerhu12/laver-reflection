@@ -5,7 +5,7 @@ Use Lean 4.34.1 and the repository's LT modules. All declarations below are in
 
 ## Supply interface
 
-Use `LTF.D.Supply`, namespace `LTF.D.Internal.Supply`. The open target is
+Use `LTF.D.Emit`, namespace `LTF.D.Internal.Supply`. The open target is
 `Laver.Arith.PA supply`, i.e. LT implies ∀ k ∃ z, trial(z,k) where the
 required length is k+1. The matrix is concrete. It checks the table,
 the base orbit of row 1, every edge and action, both cells and admission.
@@ -23,6 +23,13 @@ This layout is distinct from the preliminary all-list model in Code.
   `projectSupply` derives supply from raw, an explicit **open** arithmetic
   sentence about synchronized columns and two source bands. None of
   these implications alone establishes supply.
+* `packTrial : PA (.imp dataSentence supply)` removes the need to supply z
+  or its field equation. `dataSentence` requests 31 numeric fields under
+  a single universal length quantifier assuming LT. `packAtLength` builds
+  z by substitution, then introduces the output binder outside the field
+  binders. `packWindow` and `packTriple` target the two consumer signatures.
+  The remaining D goal is `PA dataSentence`. This is a proof obligation
+  internal to D.
 
 ## Natural-number theorems
 
@@ -64,7 +71,8 @@ are specified by `Window.slots`. It uses source columns as base-s digit
 blocks, with the six digits tied to each block by `readF`. The table is the
 original arithmetic certificate in base 2^s+1. `actionF` requires both
 arguments below s and tests exact 2-adic valuation of the looked-up value.
-See `action_eval` and `fixes_eval` for their standard interpretations.
+See `action_eval`, `fixes_eval`, `witnesses_eval` and `eligible_eval`
+for their standard interpretations.
 
 `Window.input` asks for two bands of coordinates with the endpoint
 separations, the indexed edge witnesses to T, the jump on the two source

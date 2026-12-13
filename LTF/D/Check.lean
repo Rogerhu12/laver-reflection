@@ -1,5 +1,6 @@
 import LTF.D.Codec
-import LTF.D.Supply
+import LTF.D.Emit
+import LTF.D.Meaning
 
 open LTF.D
 
@@ -50,3 +51,14 @@ open LTF.D
 #print axioms Internal.Supply.rawWindow
 #print axioms Internal.Supply.rawTriple
 #print axioms Internal.Supply.trial5_eval
+
+#check Internal.witnesses_eval
+#print axioms Internal.witnesses_eval
+#check Internal.eligible_eval
+#print axioms Internal.eligible_eval
+#check Internal.Supply.packAtLength
+#print axioms Internal.Supply.packAtLength
+#check Internal.Supply.packTrial
+#print axioms Internal.Supply.packTrial
+#check Internal.Supply.packTriple
+#print axioms Internal.Supply.packTriple
