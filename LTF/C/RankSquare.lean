@@ -129,7 +129,7 @@ private def buildStage : Seq stageCtx stage := by
   exact Seq.witness 51 (Seq.witness 53 (Seq.pair s.first (Seq.pair (Seq.pair c f)
     (Seq.pair (e.second.mp t.second.second) r))))
 
-private def restrictGraph : Tree (imp indexData (imp (point 52) stage)) := by
+def restrictGraph : Tree (imp indexData (imp (point 52) stage)) := by
   have a : Seq [point 52,indexData] indexData := Seq.top.weak
   have k : Seq [point 52,indexData] stage := by
     apply Seq.obtainEx ((Seq.mp.liftTree successor).mp a) _ (fresh (by decide)) (by decide)

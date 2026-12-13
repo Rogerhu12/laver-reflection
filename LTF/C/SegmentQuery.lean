@@ -73,7 +73,7 @@ def derive : Tree (imp bounds (imp (describes D 3 F) (tests D (iff (query 3) loo
 
 /-- Convert before specializing the coordinates. Slot 16 is bound
 inside EntryCanon.query but is free in the target cell. -/
-private def asCells : Tree (imp (LevelQuery.cells D) (tests D (cell D))) := by
+def asCells : Tree (imp (LevelQuery.cells D) (tests D (cell D))) := by
   let Γ := [conj (mem 32 D) (mem 33 D),LevelQuery.cells D]
   have l : Seq Γ (LevelQuery.cells D) := Seq.top.weak
   have c : Seq Γ (all 20 (all 21 (all 22 (iff (EntryCanon.query 20 21 22)

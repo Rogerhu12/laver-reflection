@@ -53,7 +53,7 @@ private def rawLink : Rule PointCut.input (imp IndexCut.agrees oldLink) := by
   have a := Seq.gen 27 t.first.intro (clearPoints (by decide +kernel))
   exact (Seq.gen 53 a (clearPoints (by decide +kernel))).intro.intro.proof
 
-private def qPrefix := all 24 (all 26 (iff (query 51 24 26)
+def qPrefix := all 24 (all 26 (iff (query 51 24 26)
   (conj (mem 24 80) (query 87 24 26))))
 private def newLink := all 53 (all 55 (imp (conj (eq 86 53) (eq 27 55))
   (conj (Right.below.change 27 55) Right.points)))
@@ -62,12 +62,12 @@ private def newRule := imp qSeed (imp qPrefix newLink)
 private def oldAll := DirectRules.quantify (30 :: oldNames) oldRule
 private def newAll := DirectRules.quantify (0 :: CopySeed.names) newRule
 
-private def generalizePoints {p : Formula} (d : Tree p) :
+def generalizePoints {p : Formula} (d : Tree p) :
     (vs : List Nat) → Tree (DirectRules.quantify vs p)
   | [] => d
   | i :: vs => Tree.generalize i (generalizePoints d vs)
 
-private def openPoints {p : Formula} :
+def openPoints {p : Formula} :
     (vs : List Nat) → Tree (DirectRules.quantify vs p) → Tree p
   | [], d => d
   | i :: vs, d => openPoints vs (Tree.specSelf (x:=i) (p:=DirectRules.quantify vs p) d)
@@ -81,7 +81,7 @@ private def renamedPoints : Tree newRule := by
   have y : Tree newAll := Tree.mp (Alpha.sound 220 oldAll newAll pointNames) x
   exact openPoints (p:=newRule) (0 :: CopySeed.names) y
 
-private def queryPrefix : Rule prefixU qPrefix := by
+def queryPrefix : Rule prefixU qPrefix := by
   have h : Seq [prefixU] prefixU := Seq.top
   have p : Seq [prefixU] (iff (edge 51 24 26) (conj (mem 24 80) (edge 87 24 26))) :=
     (h.inst 24 (by decide)).inst 26 (by decide)

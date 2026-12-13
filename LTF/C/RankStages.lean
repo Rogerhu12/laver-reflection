@@ -78,7 +78,7 @@ def aligned : Tree (imp orderData (imp big (imp (level 126) (ex 34 (here 34 126)
     exact Seq.witness 34 (Seq.pair a.first j)
   exact x.intro.intro.intro.proof
 
-private def bounded : Tree (imp big (imp (here 34 126) (mem 126 30))) := by
+def bounded : Tree (imp big (imp (here 34 126) (mem 126 30))) := by
   let Γ := [here 34 126,big]
   have h : Seq Γ big := Seq.top.weak
   have a : Seq Γ (here 34 126) := Seq.top

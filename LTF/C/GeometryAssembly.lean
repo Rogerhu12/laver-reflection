@@ -1,3 +1,4 @@
+import LTF.C.GeometryTyped
 import LTF.C.GeometryAction
 import LTF.C.GeometryPrefix
 import LTF.C.GeometryOrbit
@@ -32,7 +33,6 @@ structure Remaining where
   interpolate : Rule ticket request
   agree : Rule interpolationBody Height.compatible
   left : Rule selected (Height.block [Right.L,Orbit.Q,X] leftGraphs)
-  realized : Rule leftGraphs Orbit.realized
   right : Rule leftGraphs (Height.block [Right.U,Right.P] powers)
   start : Rule powers Right.start
   cutRows : Rule powers (ex Diagonal.cuts system)
@@ -105,7 +105,7 @@ def orbitStep (a : Remaining) : Rule powers
   have b := l.second.second.second
   have graph : Seq [powers] Orbit.graphLaws := Seq.pair b.first
     (Seq.pair ((Seq.mp.liftTree bounded).mp l) (Seq.pair b.second.first
-      (Seq.pair b.second.second ((Seq.mp.liftTree a.realized).mp l))))
+      (Seq.pair b.second.second ((Seq.mp.liftTree (realized a.generator)).mp l))))
   exact (Seq.pair link (Seq.pair (Seq.pair ((Seq.mp.liftTree boundTrans).mp l) graph)
     p.second.first)).intro.proof
 
