@@ -1,3 +1,4 @@
+import LTF.LA34.Coordinates
 import LTF.Endpoint.Fixed
 import LTF.B.HeadModel
 
@@ -10,9 +11,10 @@ open LTF.G.UnitPA (numeric numeric_spec positive_spec)
 open LTF.G.UnitPA.Coded (cellBelow number_below truthTag reading visit tests parameters sat_read)
 open LTF.D.Internal.Supply (hide)
 open LTF.F.Internal (skip)
+open Coordinates (digitAt visitTestAt orbitAt)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 1600000
 variable {M : Type} [Ops M]
 
 private def bot (M : Type) [Ops M] : M := pair (num 0) (num 0)
@@ -71,7 +73,8 @@ in slot 16 after the fifteen witnesses is unused. -/
 private theorem visitBot (ρ : Fin 8 → M) (z k x y t : M)
     (h : sat (ext t (ext y (ext x (ext k (ext z ρ))))) visit) :
     sat (ext t (ext (bot M) (ext x (ext k (ext z ρ))))) visit := by
-  simp only [visit, hide, sat_ex, tests, parameters, List.foldr, sat_and, sat_read] at h ⊢
+  simp only [visit, hide, sat_ex, tests, parameters, List.foldr, sat_and, sat_read,
+    digitAt,visitTestAt,sat,val_lift] at h ⊢
   obtain ⟨s,H,N,B,P,X,O,Q,T,c,a,w,A,C,S,h⟩ := h
   exact ⟨s,H,N,B,P,X,O,Q,T,c,a,w,A,C,S,h⟩
 
@@ -132,9 +135,9 @@ private theorem interiorAt (ρ : Fin 8 → M) (y z : M) :
   simp only [Signs.interior, LaverReflection.both, sat_and, Signs.binary, sat_sub]
   refine and_congr ?_ (and_congr ?_ ?_)
   · simp only [low, Signs.below, LaverReflection.someF, LaverReflection.both,
-      Signs.get, cellBelow, sat_ex, sat_and, sat_read] <;> rfl
+      Signs.get, cellBelow, sat_ex, sat_and, sat_read, orbitAt, sat, val_lift] <;> rfl
   · simp only [low, Signs.below, LaverReflection.someF, LaverReflection.both,
-      Signs.get, cellBelow, sat_ex, sat_and, sat_read] <;> rfl
+      Signs.get, cellBelow, sat_ex, sat_and, sat_read, orbitAt, sat, val_lift] <;> rfl
   · apply Iff.of_eq
     apply congrArg (fun σ => sat σ edge)
     funext i
@@ -145,7 +148,7 @@ private theorem interiorAt (ρ : Fin 8 → M) (y z : M) :
 
 private theorem lowBot (ρ : Fin 8 → M) (y : M) (h : low ρ y) : low ρ (bot M) := by
   simp only [low, Signs.below, LaverReflection.someF, LaverReflection.both,
-    Signs.get, sat_read, sat_ex, sat_and] at h ⊢
+    Signs.get, sat_read, sat_ex, sat_and, orbitAt] at h ⊢
   obtain ⟨s,t,p,l,x,z,h1,h2,h3,h4,h5,o,_⟩ := h
   refine ⟨s,t,p,l,x,z,h1,h2,h3,h4,h5,o,?_⟩
   exact number_below _ _ _ (num 0) rfl
@@ -189,7 +192,7 @@ private theorem noPairs (ρ : Fin 8 → M) (s : Form 10)
     (x y z : M) :
     ¬ sat (ext z (ext x (ext y ρ))) (Raw.reads s 3 0 1 2) := by
   intro h
-  simp only [Raw.reads, Raw.double, sat_ex, sat_and, sat, sat_iff, twoAt 4, twoAt 7] at h
+  simp only [Raw.reads, Raw.double, sat_ex, sat_and, sat, sat_iff, Nat.reduceAdd, twoAt 4, twoAt 7] at h
   obtain ⟨w,_,a,b,ha,hb,hw⟩ := h
   have inA : sat (ext x (ext a ρ)) s :=
     (ha x).mpr (fun hn => (hn rfl).elim)
