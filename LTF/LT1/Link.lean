@@ -31,19 +31,14 @@ theorem restrictionLaw : Proof r.selected q.law :=
 /-- A direct PA test for competing implementations of W02 and R03. -/
 theorem selectedConflict (late : W02) (cover : R03) :
     Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
-  (Proof.intro (conflict geometry late cover)).mp restrictionLaw
+  selectedConflictAt geometry restrictionLaw late cover
 
 /-- Even permitting an arbitrary joint choice of labels, R03 makes
 the order input equivalent to exclusion of the selected context.
 The forward direction does not invoke the timing proof. -/
 theorem orderCriterion (cover : R03) :
-    LW.OrderData ↔ Proof r.selected (.neg (.eq (.num 0) (.num 0))) := by
-  constructor
-  · rintro ⟨c,choose,ord⟩
-    have bad := necessary choose LT3.noOrder ord
-    exact (Proof.intro ((Proof.intro bad).mp (representedOfCover geometry cover))).mp restrictionLaw
-  · intro h
-    exact ⟨P,t01,orderIff.mpr ((h.more q.law).more a.represented)⟩
+    LW.OrderData ↔ Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
+  orderCriterionAt geometry restrictionLaw cover
 
 theorem ranks (late : W02) (cover : R03) : LT2.Ranks Δ where
   labels := t02

@@ -63,11 +63,11 @@ private theorem fixedHits (ρ : Fin n → R) (s t x y : Term n)
   rw [samePrefix,sat_below]
   intro i hi
   have u := p i hi
-  simp only [hitF,sat_ex,sat_and,sat_read,sat_action,val_lift,val,ext_zero,ext_succ] at u
+  simp only [hitF,sat_ex,sat_and,sat_read,sat_action,val_lift,val,ext_zero] at u
   obtain ⟨a,b,ha,hb,e⟩ := u
   have eq := ((L.act_def (two_pow_pos _) a b).mp e).2.2
   have ab : a = b := (L.act_zero (le_of_lt ha.1)).symm.trans eq
-  subst b
+  rw [← ab] at hb
   simp only [sat_ex,sat_and,sat_read,val_lift,val]
   exact ⟨a,ha,hb⟩
 

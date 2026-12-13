@@ -1,6 +1,7 @@
 import LTF.LT1.Reach
 import LTF.LT3.Run
 import LTF.LT3.Decode
+import Lean
 
 /-! Check the twelve projections without importing the E3 installer
 or any LT2 implementation. The additional parameter is the precise
@@ -38,6 +39,35 @@ theorem allFields (g : Geometry) (late : W02) (cover : R03)
 theorem topAt (g : Geometry) (late : W02) (cover : R03) (truth : Top.TableProof a Δ) :
     r.Top q a :=
   Top.top a r q ⟨P,t01,allFields g late cover truth⟩ (window late) LT3.t29
+
+/-- A direct test for circular dependencies between the other
+groups' obligations. Neither T09 nor an order input is assumed. -/
+theorem selectedConflictAt (g : Geometry) (law : Proof r.selected q.law)
+    (late : W02) (cover : R03) :
+    Proof r.selected (.neg (.eq (.num 0) (.num 0))) :=
+  (Proof.intro (conflict g late cover)).mp law
+
+/-- This criterion applies to *any* common existential choice.
+It does not require that the candidate choose our particular P. -/
+theorem orderCriterionAt (g : Geometry) (law : Proof r.selected q.law) (cover : R03) :
+    LW.OrderData ↔ Proof r.selected (.neg (.eq (.num 0) (.num 0))) := by
+  constructor
+  · rintro ⟨c,choose,ord⟩
+    have bad := necessary choose LT3.noOrder ord
+    exact (Proof.intro ((Proof.intro bad).mp (representedOfCover g cover))).mp law
+  · intro h
+    exact ⟨P,t01,orderIff.mpr ((h.more q.law).more a.represented)⟩
+
+theorem atHeightFrom (g : Geometry) (late : W02) (cover : R03)
+    (truth : Top.TableProof a Δ)
+    (dom : q.Domain r.selected) (forward : q.Forward r.selected)
+    (reverse : q.Reverse r.selected)
+    (trim : a.Trim (r.qualified q)) (inc : a.Inclusion (r.qualified q))
+    (inv : a.Invariant (r.qualified q)) :
+    Proof r.selected (r.level.inst Reading.height) :=
+  r.topOfRecord q a (E.Coded.make r) (E.Coded.time _) dom (E.Coded.decision _)
+    forward reverse (Endpoint.unitRow dom (window late)) trim Endpoint.upward inc inv
+    (topAt g late cover truth)
 
 section
 variable (g : Geometry) (truth : Top.TableProof a Δ)
@@ -89,5 +119,24 @@ end
 #print axioms t12
 #print axioms allFields
 #print axioms topAt
+
+#print axioms selectedConflictAt
+#print axioms orderCriterionAt
+#print axioms atHeightFrom
+
+open Lean in
+run_cmd do
+  let checked := #[``LTF.LT1.t01, ``LTF.LT1.t02, ``LTF.LT1.t03,
+    ``LTF.LT1.t04, ``LTF.LT1.t05, ``LTF.LT1.t06, ``LTF.LT1.t07,
+    ``LTF.LT1.t08, ``LTF.LT1.t09, ``LTF.LT1.t10, ``LTF.LT1.t11,
+    ``LTF.LT1.t12, ``LTF.LT1.orderIff, ``LTF.LT1.noCover,
+    ``LTF.LT1.coverIffEmpty, ``LTF.LT1.noReach, ``LTF.LT1.budgetFromReach,
+    ``LTF.LT1.selectedConflictAt, ``LTF.LT1.orderCriterionAt,
+    ``LTF.LT1.allFields, ``LTF.LT1.topAt, ``LTF.LT1.atHeightFrom]
+  for decl in checked do
+    for ax in (← collectAxioms decl) do
+      unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError "Unexpected axiom {ax} in {decl}"
+  logInfo m!"LT1 checked the axiom dependencies of {checked.size} declarations"
 
 end LTF.LT1

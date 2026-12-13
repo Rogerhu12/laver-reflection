@@ -33,6 +33,7 @@ theorem timeBounds (ρ : Fin 8 → M) (h : sat ρ (Clock.fit start)) :
   exact ⟨le_trans j (le_trans (le_of_lt (lt_succ_self k)) (le_trans later fit)),
     lt_of_lt_of_le (lt_trans early (lt_succ_self _)) later,fit⟩
 
+omit [IsPA M] in
 theorem timeAt (ρ : Fin 8 → M) (y z : M) :
     LW.atRead ρ y z 0 = answer (val ρ start) := rfl
 
