@@ -29,12 +29,17 @@ tail and the matrix under common binders. `Triple.reduce` converts
 `Remaining` to `Rules`. `Triple.uniform` consumes those rules and
 the zero-input supply, with b,a,d universally quantified.
 
-The interface at I revision `7535413` uses `I.triple`, `I.pieces`,
+The interface at I revision `9ad56cb` uses `I.triple`, `I.pieces`,
 `I.Trial.hasLevel` and `I.witnessBound`. The component proof binds
 s,rest,t,m outside j and v. Its final slots are v,j,m,t,rest,s,z,r,i,d,a,b.
-`Joint.lean.in` tests the concrete types including D's `trial5` and
-`packTriple` at `4e31da4`. It is an integration test for a checkout
-containing A, B, D and I. Those packages are absent from this branch.
+`Prefix.tests` puts a single name assignment outside the group index.
+Group zero is for the matrix. The next b+a positions are available
+to witness and parameter groups. The choice of b+a+1 does not bound
+the selection stages. `Prefix.length` and `Prefix.start` use no LT.
+`Joint.lean.in` tests Length, Start and Small against I's actual
+`datum`, B's `scanForm` and D's `trial5` and `packTriple` at
+`4e31da4`. The joint test requires the absent packages A, B, D and I.
+The Small adapter needs the matrix, local digit reads and eligibility.
 
 F still needs coded conditions and quotients, the task and graph
 instances with D/E, and the matrix from G's satisfaction. These must
@@ -44,8 +49,8 @@ lemmas do not instantiate those sequents.
 ## Verification
 
 The joint review reports compilation and replay of all 12 modules at
-`aa2914c`, then compilation of all 15 at `24bdb5c`. The new Extension
-and Components proofs, updated Check, joint test and current dependency
+`aa2914c`, then compilation of all 15 at `24bdb5c`. The new Extension,
+Components and Prefix proofs, updated Check, joint test and current dependency
 prints await verification.
 
 ```sh

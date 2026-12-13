@@ -1,49 +1,54 @@
-import LTF.F.Components
-import LTF.F.Endpoint
-import LTF.I.Trial
-import LTF.I.Payload
-import LTF.I.Translate
-import LTF.I.Checker
-import LTF.I.Upper
+import LTF.F.Prefix
+import LTF.I.Endpoint
+import LTF.A.Order
 
-/-! Joint type test, to run after overlaying the sibling packages. -/
-
+/-! Joint test against the fixed scanner, trial and arithmetic payload. -/
 namespace LTF.F.Joint
 open Laver.Arith
 open LTF.F.Internal
 set_option maxRecDepth 4096
 set_option maxHeartbeats 1600000
 
-def backend : A.Outer.Backend where
-  translate := I.translation I.Translate.ordinary
-  prfTE := I.Checker.prfTE
-
-def data := I.triple backend D.Internal.Supply.trial5 I.witnessBound
 def entry : Form 12 := I.Trial.read (.var 6) (.var 1) (.var 0)
-
-theorem slots : data.rfn = A.Outer.RFN backend := rfl
-theorem payload : data.payload = I.pieces.body := rfl
-theorem level : Proof [] (.imp data.trial Triple.Component.header) :=
+theorem slots : I.datum.rfn = A.Outer.RFN I.fixedBackend := rfl
+theorem payload : I.datum.payload = I.pieces.body := rfl
+theorem level : Proof [] (.imp I.datum.trial Triple.Component.header) :=
   I.Trial.hasLevel
 theorem code : Payload.widen I.pieces.header = Triple.Component.blockEq := rfl
-theorem bound : data.bound = Triple.Component.bound entry := rfl
-
-/-- In particular, no extra numerical argument is fed to the matrix. -/
-theorem supply : PA (.imp D.Internal.Supply.dataSentence data.supply) :=
+theorem bound : I.datum.bound = Triple.Component.bound entry := rfl
+theorem supply : PA (.imp D.Internal.Supply.dataSentence I.datum.supply) :=
   D.Internal.Supply.packTriple
 
-theorem lower (X : Triple.Diagram) (C : Trace.Chain 7) (eligible : Form 12)
-    (h : data.Remaining X I.pieces C entry eligible)
-    (d : PA D.Internal.Supply.dataSentence) :
-    PA (.imp ltSentence (A.Outer.RFN backend)) :=
-  data.uniform X (data.reduce X I.pieces C entry eligible h) (supply.mp d)
+def schedule (item : Form 5) (test : Form 7) (values : Form 6)
+    (chain : Trace.Chain 7) : I.Schedule :=
+  ⟨item, Prefix.tests test, Prefix.enough, values, chain⟩
 
-#check lower
+variable (item : Form 5) (test : Form 7) (values : Form 6) (chain : Trace.Chain 7)
+
+theorem length : (schedule item test values chain).Length := Prefix.length
+
+theorem start : (schedule item test values chain).Start :=
+  Prefix.start I.datum item test values I.pieces
+    (fun {_} {_} t => A.Outer.ltZ t)
+    (Proof.here I.datum.fails [I.datum.accepted])
+
+theorem small (s : I.Schedule) (eligible : Form 12) (m : s.Matrix)
+    (names : Proof (Triple.Component.fixed s.atList)
+      (.all (.imp Triple.Component.requested (.ex (.and entry eligible)))))
+    (initial : Proof (Triple.Component.fixed s.atList)
+      (.all (.all (.imp eligible Triple.Component.range)))) : s.Small :=
+  Triple.Component.boundList entry (Triple.Component.trialLevel I.datum s.diagram level)
+    (Triple.Component.blockHeader I.pieces code m)
+    (Triple.Component.allSmall entry eligible names initial)
+
+#check length
+#check start
+#check small
 #print axioms slots
-#print axioms payload
-#print axioms code
-#print axioms bound
 #print axioms level
 #print axioms supply
-#print axioms lower
+#print axioms bound
+#print axioms length
+#print axioms start
+#print axioms small
 end LTF.F.Joint
