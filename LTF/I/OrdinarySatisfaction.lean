@@ -33,10 +33,43 @@ private theorem outRow (ρ : Env 10) (a p : T) :
     C.Correct ((nodeT 6 [a,p]).eval ρ) ↔ C.Answer (a.eval ρ) (p.eval ρ) := by
   simp [Correct]
 
+private theorem evalEx (ρ : Env 10) (x p : T) :
+    (exF x p).eval ρ = exCode (x.eval ρ) (p.eval ρ) := rfl
+
+private theorem evalConj (ρ : Env 10) (p q : T) :
+    (andF p q).eval ρ = conjCode (p.eval ρ) (q.eval ρ) := rfl
+
+private theorem evalImp (ρ : Env 10) (p q : T) :
+    (impF p q).eval ρ = B.node 3 [p.eval ρ,q.eval ρ] := rfl
+
+private theorem evalAll (ρ : Env 10) (x p : T) :
+    (allF x p).eval ρ = B.node 4 [x.eval ρ,p.eval ρ] := rfl
+
+private theorem evalEq (ρ : Env 10) (x y : T) :
+    (eqF x y).eval ρ = (B.Fm.eq (x.eval ρ) (y.eval ρ)).code := rfl
+
+private theorem evalMem (ρ : Env 10) (x y : T) :
+    (memF x y).eval ρ = (B.Fm.mem (x.eval ρ) (y.eval ρ)).code := rfl
+
+private theorem evalLocal (ρ : Env 10) (i : Nat) (x : T) (p : B.Fm) :
+    (localize i x (.num p.code)).eval ρ = (bindName i (x.eval ρ) p).code := rfl
+
+private theorem evalNat (ρ : Env 10) (x : T) :
+    (natAt x).eval ρ = (number (x.eval ρ)).code := rfl
+
+private theorem evalSucc (ρ : Env 10) (x y : T) :
+    (succAt x y).eval ρ =
+      (bindName 0 (x.eval ρ) (bindName 1 (y.eval ρ) (B.succAt 0 1))).code := rfl
+
+private theorem evalGraph (ρ : Env 10) (x y z : T) (g : B.Fm) :
+    (localize 0 x (localize 1 y (localize 2 z (.num g.code)))).eval ρ =
+      (bindName 0 (x.eval ρ) (bindName 1 (y.eval ρ) (bindName 2 (z.eval ρ) g))).code := rfl
+
 private theorem termsCorrect (c : Clause) (hc : c ∈ terms) : Horn.Sound C.Correct c := by
   simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl
-  all_goals simp only [Horn.Sound, fact, one, binary, two, valRow]
+  all_goals simp only [Horn.Sound, fact, one, binary, two, valRow, evalEx, evalConj,
+    evalGraph, evalLocal, evalSucc, evalEq]
   · exact fun ρ _ _ => C.variableAt (ρ 0) (ρ 1) (ρ 2) (ρ 3)
   · exact fun ρ _ _ => C.zeroAt (ρ 6) (ρ 2) (ρ 3)
   · exact fun ρ h _ => successor (j := ρ 2) h (ρ 3)
@@ -54,7 +87,8 @@ private theorem formulasCorrect (c : Clause) (hc : c ∈ formulas) : Horn.Sound 
   simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
   all_goals simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
-    matRow, blkRow, outRow, Bool.false_eq_true, ite_true, ite_false]
+    matRow, blkRow, outRow, evalEx, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    Bool.false_eq_true, ite_true, ite_false]
   · exact fun ρ l r => equality (d := ρ 2) l r
   · exact fun ρ l r => less (d := ρ 2) l r
   · exact fun _ l r => imply l r

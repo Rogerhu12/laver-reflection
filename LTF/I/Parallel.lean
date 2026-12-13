@@ -50,11 +50,11 @@ theorem term_iff (R : Inv M) (t d j z p : M) :
   constructor
   · rintro (he | ⟨_,_,_,_,_,he,h⟩ | ⟨_,_,_,he,_⟩ | ⟨_,_,_,_,he,_⟩ | ⟨_,_,he,_⟩)
     · exact (B.HeadCheck.nonzero _ _ he).elim
-    · obtain ⟨rfl,e⟩ := pair_inj (pair_inj he).2
-      obtain ⟨rfl,e⟩ := pair_inj e
-      obtain ⟨rfl,e⟩ := pair_inj e
-      obtain ⟨rfl,e⟩ := pair_inj e
-      obtain ⟨rfl,_⟩ := pair_inj e
+    · obtain ⟨rfl,e1⟩ := pair_inj (pair_inj he).2
+      obtain ⟨rfl,e2⟩ := pair_inj e1
+      obtain ⟨rfl,e3⟩ := pair_inj e2
+      obtain ⟨rfl,e4⟩ := pair_inj e3
+      obtain ⟨rfl,_⟩ := pair_inj e4
       exact h
     · exact (clash (i := 3) (j := 4) he (by decide)).elim
     · exact (clash (i := 3) (j := 5) he (by decide)).elim
@@ -70,9 +70,9 @@ theorem matrix_iff (R : Inv M) (t d p : M) :
   · rintro (he | ⟨_,_,_,_,_,he,_⟩ | ⟨_,_,_,he,h⟩ | ⟨_,_,_,_,he,_⟩ | ⟨_,_,he,_⟩)
     · exact (B.HeadCheck.nonzero _ _ he).elim
     · exact (clash (i := 4) (j := 3) he (by decide)).elim
-    · obtain ⟨rfl,e⟩ := pair_inj (pair_inj he).2
-      obtain ⟨rfl,e⟩ := pair_inj e
-      obtain ⟨rfl,_⟩ := pair_inj e
+    · obtain ⟨rfl,e1⟩ := pair_inj (pair_inj he).2
+      obtain ⟨rfl,e2⟩ := pair_inj e1
+      obtain ⟨rfl,_⟩ := pair_inj e2
       exact h
     · exact (clash (i := 4) (j := 5) he (by decide)).elim
     · exact (clash (i := 4) (j := 6) he (by decide)).elim
@@ -89,10 +89,10 @@ theorem block_iff (R : Inv M) (k t d p : M) :
     · exact (B.HeadCheck.nonzero _ _ he).elim
     · exact (clash (i := 5) (j := 3) he (by decide)).elim
     · exact (clash (i := 5) (j := 4) he (by decide)).elim
-    · obtain ⟨rfl,e⟩ := pair_inj (pair_inj he).2
-      obtain ⟨rfl,e⟩ := pair_inj e
-      obtain ⟨rfl,e⟩ := pair_inj e
-      obtain ⟨rfl,_⟩ := pair_inj e
+    · obtain ⟨rfl,e1⟩ := pair_inj (pair_inj he).2
+      obtain ⟨rfl,e2⟩ := pair_inj e1
+      obtain ⟨rfl,e3⟩ := pair_inj e2
+      obtain ⟨rfl,_⟩ := pair_inj e3
       exact h
     · exact (clash (i := 5) (j := 6) he (by decide)).elim
   · intro h
@@ -110,8 +110,8 @@ theorem answer_iff (R : Inv M) (r q : M) :
     · exact (clash (i := 6) (j := 3) he (by decide)).elim
     · exact (clash (i := 6) (j := 4) he (by decide)).elim
     · exact (clash (i := 6) (j := 5) he (by decide)).elim
-    · obtain ⟨rfl,e⟩ := pair_inj (pair_inj he).2
-      obtain ⟨rfl,_⟩ := pair_inj e
+    · obtain ⟨rfl,e1⟩ := pair_inj (pair_inj he).2
+      obtain ⟨rfl,_⟩ := pair_inj e1
       exact h
   · intro h
     right
