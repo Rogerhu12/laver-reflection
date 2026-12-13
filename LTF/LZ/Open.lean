@@ -22,6 +22,7 @@ theorem trueAt (σ : Fin 7 → M) (h : TrueCode (σ 0)) :
   have bound := lt_succ_self (σ 0)
   exact Signs.realize σ dT bound ev (h T dT _ bound ev)
 
+omit [IsPA M] in
 theorem witnesses {k : Nat} {body : B.Raw.A} (σ : Fin 11 → M)
     (ctx : SatCtx σ (opened r k body)) :
     σ 2 = one k (σ 1) ∧ Runs B.Raw.wf (σ 1) (num 1) ∧

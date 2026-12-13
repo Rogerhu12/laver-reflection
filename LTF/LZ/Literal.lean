@@ -32,24 +32,24 @@ private theorem flagAt {T : M → Prop} {q : M} (ev : Eval T q) (f : B.Fm)
     (h : lt (num f.code) q) : T (num f.code) ↔ flag f = true := by
   induction f with
   | eq i j =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at h ⊢
-    exact iff_of_false (ev.atom 0 (by decide) _ _ h) (by decide)
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at h ⊢
+    exact iff_of_false (ev.atom 0 (by decide) _ _ h) Bool.false_ne_true
   | mem i j =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at h ⊢
-    exact iff_of_false (ev.atom 1 (by decide) _ _ h) (by decide)
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at h ⊢
+    exact iff_of_false (ev.atom 1 (by decide) _ _ h) Bool.false_ne_true
   | neg x ih =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at h ⊢
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at h ⊢
     have hx := lt_trans (smallerOne 2 (num x.code)) h
     exact (ev.neg _ h).trans ((not_congr (ih hx)).trans (notFlag _).symm)
   | imp x y ix iy =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at h ⊢
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at h ⊢
     have hx := lt_trans (smallerLeft 3 (num x.code) (num y.code)) h
     have hy := lt_trans (smallerRight 3 (num x.code) (num y.code)) h
     apply (ev.imp _ _ h).trans
     rw [ix hx,iy hy]
     exact (impFlag _ _).symm
   | all i x ih =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at h ⊢
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at h ⊢
     have hx := lt_trans (smallerRight 4 (num i) (num x.code)) h
     exact (ev.all _ _ h).trans (ih hx)
 
@@ -61,23 +61,23 @@ private theorem readFlag {σ : Fin 7 → M} {p s : M}
     mark s (num f.code) e ↔ flag f = true := by
   induction f generalizing e with
   | eq i j =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at m ⊢
-    exact iff_of_false (((d.2.2 _ _ m).1 (num i) (num j)).1 rfl) (by decide)
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at m ⊢
+    exact iff_of_false (((d.2.2 _ _ m).1 (num i) (num j)).1 rfl) Bool.false_ne_true
   | mem i j =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at m ⊢
-    exact iff_of_false (((d.2.2 _ _ m).1 (num i) (num j)).2 rfl) (by decide)
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at m ⊢
+    exact iff_of_false (((d.2.2 _ _ m).1 (num i) (num j)).2 rfl) Bool.false_ne_true
   | neg x ih =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at m ⊢
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at m ⊢
     obtain ⟨a,b⟩ := ((d.2.2 _ _ m).2.1 (num x.code)).1 rfl
     exact b.trans ((not_congr (ih e a)).trans (notFlag _).symm)
   | imp x y ix iy =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at m ⊢
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at m ⊢
     obtain ⟨a,b,c⟩ := ((d.2.2 _ _ m).2.1 (num x.code)).2 (num y.code) rfl
     apply c.trans
     rw [ix e a,iy e b]
     exact (impFlag _ _).symm
   | all i x ih =>
-    simp only [B.Fm.code,B.node,B.encList,numCons] at m ⊢
+    simp only [B.Fm.code,B.node,B.encList,id_eq,numCons] at m ⊢
     obtain ⟨pos,neg⟩ := (d.2.2 _ _ m).2.2 (num i) (num x.code) rfl
     constructor
     · intro h

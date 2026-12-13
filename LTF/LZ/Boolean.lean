@@ -29,8 +29,6 @@ private def rule (T : M → Prop) (c : M) : Prop :=
 private def filled (q : M) : Prop :=
   ∃ t : M, ∀ c, lt c q → (bit t c ↔ rule (bit t) c)
 
-variable [IsPA M]
-
 private theorem defRule (t : M) : Definable (rule (bit t)) := by
   change Definable (fun c => rule (bit t) c)
   unfold rule one two bit pair S
@@ -40,6 +38,8 @@ private theorem defFilled : Definable (filled (M := M)) := by
   change Definable (fun q : M => filled q)
   unfold filled rule one two bit pair S
   definable
+
+variable [IsPA M]
 
 theorem smallerOne (k : Nat) (x : M) : lt x (one k x) :=
   lt_trans (fst_lt_pair x (num 0)) (snd_lt_pair (num k) _)
