@@ -148,6 +148,18 @@ theorem scanRow (wf ax : B.Raw.A) {q r p c : M}
 
 end Direct
 
+/-- The output of the direct scan belongs to the given ZF origin and
+coincides with the conclusion carried by that same tape. -/
+theorem directChecked {M : Type} [Ops M] [IsPA M] {d q a p z : M}
+    (e : d = row a (one 0 (one 7 z)) p)
+    (h : Runs (B.Raw.verify B.embedding) (pair d q) (num 1)) :
+    a = q ∧ Runs B.Raw.zf (pair z q) (num 1) := by
+  rw [e] at h
+  obtain ⟨eq,ok⟩ := Direct.scanRow B.Raw.wf (B.Raw.ax B.embedding) h
+  have pass := Direct.axiomTest B.embedding (Direct.goodAxiom _ _ ok)
+  rw [eq] at pass
+  exact ⟨eq,pass⟩
+
 /-- Z01 at the exact eight slots of the checked suffix. -/
 theorem scan (r : I.Lines.Reading) : Proof (directLane :: prior r) checked := by
   apply I.consequence
@@ -163,10 +175,8 @@ theorem scan (r : I.Lines.Reading) : Proof (directLane :: prior r) checked := by
   have lane : sat ρ directLane := ctx _ (.head _)
   rw [directLane,satGraph,valPair] at lane
   change Runs (B.Raw.verify B.embedding) (pair (ρ 1) (ρ 0)) (num 1) at lane
-  rw [e] at lane
-  obtain ⟨eq,ok⟩ := Direct.scanRow B.Raw.wf (B.Raw.ax B.embedding) lane
-  have pass := Direct.axiomTest B.embedding (Direct.goodAxiom _ _ ok)
-  rw [eq] at e pass
+  obtain ⟨eq,pass⟩ := directChecked e lane
+  rw [eq] at e
   rw [checked,sat_ex]
   refine ⟨o,(sat_and ..).mpr ⟨?_,?_⟩⟩
   · rw [src,sat_ex]
