@@ -231,7 +231,9 @@ private def forwardOff : Rule source (imp localStep (imp paired (off 74 48 54)))
       ((r.mp w).inst 30 (by decide)).inst 37 (by decide)
     have q : Seq (eq 36 100::Γ) (query 74 100 37) := eqMove e i.second.weak (by decide)
     have z := (k.mp t.second.first).weak.mp q
-    exact back e (eqMove z p.second.first.weak (by decide)) (by decide)
+    have incoming : Seq (eq 36 100::Γ) (query 48 100 37) :=
+      eqMove z p.second.first.weak (by decide)
+    exact back (p := query 48 36 37) e incoming (by decide)
   have v := splitCase (s.first.mp m) a b
   have r := Seq.gen 36 (Seq.gen 37 v.intro (clearSlots (by decide))) (clearSlots (by decide))
   exact r.intro.intro.intro.proof

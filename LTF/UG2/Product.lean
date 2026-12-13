@@ -1,3 +1,4 @@
+import LTF.UG2.Decrease
 import LTF.UG2.Closure
 import LTF.UG2.LowSupply
 import LTF.UG2.HighExit
@@ -20,7 +21,9 @@ set_option maxHeartbeats 24000000
 namespace Product
 
 private def chosen := conj Closure.origin Column.sample
-private def target := Height.block Closure.localNames traceData
+def lower := ex 2 (conj (edge K 27 2) (mem 2 1))
+def evidence := conj traceData lower
+private def target := Height.block Closure.localNames evidence
 
 private def obtainSmall : Rule chosen (Small.witnesses D) := by
   have h : Seq [chosen] chosen := Seq.top
@@ -83,7 +86,9 @@ private def lifted : Seq Γ target := by
     (Seq.pair m (Seq.pair h (Seq.pair x (Seq.pair o (Seq.pair k r)))))
   have z : Seq Γ traceData := Seq.pair h.first
     (Seq.pair p.first (Seq.pair p.second (Seq.pair x.second.second.second.second.second w)))
-  exact Seq.witness F (Seq.witness V (Seq.witness K (Seq.witness Height.B z)))
+  have a2 : Seq Γ lower :=
+    ((((Seq.mp.liftTree HighProof.decrease).mp m.first).mp h).mp x).mp t.second.second.first
+  exact Seq.witness F (Seq.witness V (Seq.witness K (Seq.witness Height.B (Seq.pair z a2))))
 
 private def assemble : Rule chosen target := by
   have u := Height.unpack [j,K,V] lifted (by decide +kernel)
@@ -93,11 +98,15 @@ private def assemble : Rule chosen target := by
   have r := Height.unpack [small,119] a (by decide +kernel)
   exact (r.intro.mp ((Seq.mp.liftTree obtainSmall).mp Seq.top)).intro.proof
 
-def interpolation : Rule Closure.origin target := by
+def interpolateLower : Rule Closure.origin (Height.block Closure.localNames evidence) := by
   have y : Seq [Column.sample,Closure.origin] target :=
     (Seq.mp.liftTree assemble).mp (Seq.pair Seq.top.weak Seq.top)
   have d := Height.unpack Column.names y (by decide +kernel)
   exact (d.intro.mp ((Seq.mp.liftTree Column.start).mp Seq.top)).intro.proof
+
+def interpolation : Rule Closure.origin (Height.block Closure.localNames traceData) :=
+  U1.cut interpolateLower (Stage.liftEx F (Stage.liftEx V (Stage.liftEx K
+    (Stage.liftEx Height.B (U1.project (p := traceData) (q := lower))))))
 
 end Product
 

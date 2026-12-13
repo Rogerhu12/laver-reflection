@@ -1,3 +1,4 @@
+import LTF.UG2.Strict
 import LTF.UG2.Pool
 import LTF.UG2.Carrier
 import LTF.UG2.Generators
@@ -9,9 +10,9 @@ import LTF.UG2.TransferReading
 import LTF.U1.Assembly
 
 /-! The remaining fields are exactly G01–G07 and G19–G42.
-Only the six fields used in the guarded descent enter the right unit
-proof. The original dirty branch of recognition is passed to U1
-unchanged and does not occur in any G08–G18 construction. -/
+G08–G18 are constructed independently. In particular right absorption
+uses only the single-column descent obtained during closure. No field of
+Outside is used before the call to assemble. -/
 namespace LTF.UG2
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 (Rule)
@@ -57,11 +58,27 @@ def left : Rule ready Absorption.left := Absorption.leftRule unit leftUnit
 
 def readings : Rule ready Distribution.readings := readingsFrom total left
 
-def units (d : GuardedDrop.Inputs) : Rule ready Stage.units :=
-  Absorption.units d unit cover total left readings
+def units : Rule ready Stage.units := by
+  have h : Seq [ready] ready := Seq.top
+  have u := (Seq.mp.liftTree unit).mp h.first.first
+  have a := (Seq.mp.liftTree left).mp h
+  have t := (Seq.mp.liftTree total).mp h
+  have z := (Seq.mp.liftTree Strict.noLoop).mp h
+  have d := ((Seq.mp.liftTree Distribution.derive).mp t).mp ((Seq.mp.liftTree readings).mp h)
+  exact ((Seq.mp.liftTree Absorption.derive).mp
+    (Seq.pair u (Seq.pair a (Seq.pair t (Seq.pair d z))))).intro.proof
 
-def Outside.drop (a : Outside) : GuardedDrop.Inputs :=
-  ⟨a.family,a.record,a.cleanStep,a.interpolate,a.fill,a.agree⟩
+/-- All the original graph laws before introducing any of the
+    unassigned geometric or arithmetic inputs. -/
+def graphs : Rule ready LocalProduct.graphs := by
+  have h : Seq [ready] ready := Seq.top
+  have c := h.first.first
+  have e := Seq.pair ((Seq.mp.liftTree unit).mp c) ((Seq.mp.liftTree generator).mp c)
+  have m := (Seq.mp.liftTree total).mp h
+  have v := (Seq.mp.liftTree units).mp h
+  have r := (Seq.mp.liftTree readings).mp h
+  have b := (Seq.mp.liftTree cover).mp c
+  exact (Seq.pair e (Seq.pair m (Seq.pair v (Seq.pair r b)))).intro.proof
 
 def assemble (a : Outside) : U1.Geometry.Inputs where
   copy := a.copy
@@ -80,7 +97,7 @@ def assemble (a : Outside) : U1.Geometry.Inputs where
   closure := LTF.UG2.closure
   single := LTF.UG2.single
   total := LTF.UG2.total
-  units := LTF.UG2.units a.drop
+  units := LTF.UG2.units
   readings := LTF.UG2.readings
   family := a.family
   chooseG := a.chooseG

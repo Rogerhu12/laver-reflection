@@ -83,25 +83,4 @@ def leftRule (unit : Rule carrierData (elt I))
   have e := d.second.mp (a.spec.weak.mp Seq.top)
   exact (Seq.gen 41 e.intro (fresh (by decide))).intro.proof
 
-def units (a : GuardedDrop.Inputs)
-    (unit : Rule carrierData (elt I))
-    (cover : Rule carrierData Stage.covered)
-    (total : Rule ready Stage.total)
-    (leftUnit : Rule ready left)
-    (readings : Rule ready Distribution.readings) : Rule ready Stage.units := by
-  have h : Seq [ready] ready := Seq.top
-  have c := h.first.first
-  have t := (Seq.mp.liftTree total).mp h
-  have x := (Seq.mp.liftTree unit).mp c
-  have y := (Seq.mp.liftTree leftUnit).mp h
-  have b := (Seq.mp.liftTree trans).mp c
-  have u := (Seq.mp.liftTree cover).mp c
-  have v := (Seq.mp.liftTree (GuardedDrop.allDrops a)).mp h
-  have k := (Seq.mp.liftTree HeightInduction.derive).mp (Seq.pair t (Seq.pair b (Seq.pair u v)))
-  have n := (Seq.mp.liftTree NoCycles.oneFromInduction).mp (Seq.pair x (Seq.pair t k))
-  have r := (Seq.mp.liftTree readings).mp h
-  have d := ((Seq.mp.liftTree Distribution.derive).mp t).mp r
-  exact ((Seq.mp.liftTree derive).mp
-    (Seq.pair x (Seq.pair y (Seq.pair t (Seq.pair d n))))).intro.proof
-
 end LTF.UG2.Absorption

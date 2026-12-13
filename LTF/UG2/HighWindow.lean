@@ -71,7 +71,9 @@ private def readPair : Rule background (imp (coords 41) Height.compatible) := by
     apply Seq.obtainEx b _ (fresh (by decide +kernel)) (by decide)
     have w : Seq (position::Γ) position := Seq.top
     apply Seq.obtainEx w.first _ (fresh (by decide +kernel)) (by decide)
-    have r := (Seq.mp.liftTree localRead.intro.intro.intro.intro.intro.proof).mp h.weak.weak
+    have r : Seq (left::position::Γ) (imp (inSquare D) (imp Height.available
+        (imp position (imp left answer)))) :=
+      (Seq.mp.liftTree localRead.intro.intro.intro.intro.intro.proof).mp h.weak.weak
     exact (((r.mp Seq.top.weak.weak.weak).mp e.weak.weak).mp w.weak).mp Seq.top
   have x := Seq.gen 17 (Seq.gen 18 d.intro (fresh (by decide +kernel)))
     (fresh (by decide +kernel))

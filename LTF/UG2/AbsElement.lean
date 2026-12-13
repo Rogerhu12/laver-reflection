@@ -117,7 +117,7 @@ private def oneTable := conj lang sat₀
 private def hasTable := ex 7 (ex 8 oneTable)
 private def singleTest := all 6 (imp num hasTable)
 
-private def singleRead : Rule model (imp (here 3) (imp num (reads hasTable))) := by
+private def oneTableReadAtNumber : Rule model (imp (here 3) (imp num (reads hasTable))) := by
   let Γ := [num,here 3,model]
   have h : Seq Γ model := Seq.top.weak.weak
   have v : Seq Γ (here 3) := Seq.top.weak
@@ -141,7 +141,7 @@ private def allLengths : Rule model (imp (here 3) (reads singleTest)) := by
   have d := ((Seq.mp.liftTree admits).mp h.weak).mp n
   have a : Seq (here 6::Γ) (reads num) := (Seq.mp.liftTree numberRead).mp h.weak
   have b : Seq (num::Γ) (reads hasTable) :=
-    (((Seq.mp.liftTree singleRead).mp h.weak).mp Seq.top.weak).mp Seq.top
+    (((Seq.mp.liftTree oneTableReadAtNumber).mp h.weak).mp Seq.top.weak).mp Seq.top
   exact (bounded 6 (fresh (by decide +kernel)) d a b).intro.intro.proof
 
 def truthRead : Rule model (imp (here 3) (reads (Small.truthOn 3))) := by

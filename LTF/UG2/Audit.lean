@@ -1,3 +1,6 @@
+import LTF.UG2.NoLoop
+import LTF.UG2.Decrease
+import LTF.UG2.Strict
 import LTF.UG2.AbsAgreement
 import LTF.UG2.AbsBounds
 import LTF.UG2.AbsCandidate
@@ -249,7 +252,7 @@ run_cmd do
         unless #[`propext, `Classical.choice, `Quot.sound].contains axName do
           throwError "Unexpected axiom {axName} in {modName} via {decl}"
         used := used.insert axName
-  unless modules == 228 do throwError "Expected 228 UG2 imports, saw {modules}"
+  unless modules == 231 do throwError "Expected 231 UG2 imports, saw {modules}"
   if checked == 0 then throwError "No UG2 declarations were checked"
   logInfo m!"UG2 checked {modules} imports and {checked} safe declarations. Axioms {used.toList}"
 
@@ -299,14 +302,16 @@ example : Rule ready Stage.total := LTF.UG2.total
 example : (assemble a).total = LTF.UG2.total := rfl
 #print axioms LTF.UG2.total
 
-example : GuardedDrop.Inputs → Rule ready Stage.units := LTF.UG2.units
-example : (assemble a).units = LTF.UG2.units a.drop := rfl
+example : Rule ready Stage.units := LTF.UG2.units
+example : (assemble a).units = LTF.UG2.units := rfl
 #print axioms LTF.UG2.units
 
 example : Rule ready Distribution.readings := LTF.UG2.readings
 example : (assemble a).readings = LTF.UG2.readings := rfl
 #print axioms LTF.UG2.readings
 
+example : Rule ready LocalProduct.graphs := graphs
+#print axioms graphs
 example : Outside → U1.Geometry.Inputs := assemble
 example (rest : Outside) : Rule ready LocalProduct.graphs := U1.Geometry.graphStep (assemble rest)
 example (rest : Outside) : Checked Direct.segmentInput := U1.Geometry.segment (assemble rest)

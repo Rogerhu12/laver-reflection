@@ -82,7 +82,9 @@ def mapped : Rule actual (imp locations (imp observations (targets 290))) := by
   have y := e.second.second
   have a0 := ((f.second.inst 116 (by decide)).inst i (by decide)).mp x.first
   have a1 := ((f.second.inst 117 (by decide)).inst V (by decide)).mp x.second.first
-  have a2 := ((f.second.inst small (by decide)).inst j (by decide)).mp x.second.second.first
+  have range : Seq Γ (all small (all j (imp (query 108 small j) (mem j 290)))) :=
+    Alpha.convert f.second (by decide)
+  have a2 := range.spec.spec.mp x.second.second.first
   have a3 := ((f.second.inst 119 (by decide)).inst K (by decide)).mp x.second.second.second
   have a4 := ((f.second.inst 118 (by decide)).inst Height.B (by decide)).mp y.second.first
   have t : Seq Γ (targets 290) := Seq.pair a0 (Seq.pair a1 (Seq.pair a2 (Seq.pair a3 a4)))
