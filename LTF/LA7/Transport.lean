@@ -19,14 +19,14 @@ def Terms (x y : T) := ∀ k : Nat, (x (5+k+1)).sub (erase k) = y (5+k)
 def Forms (p q : Pred) := ∀ k : Nat, (p (5+k+1)).sub (erase k) = q (5+k)
 
 private theorem topSlot (n : Nat) : slot n (n+1) = .var 0 := by
-  rw [slot, dif_pos (Nat.lt_succ_self n)]
+  rw [slot, dite_eq_left (Nat.lt_succ_self n)]
   apply congrArg Term.var
   apply Fin.ext
   simp
 
 private theorem nextSlot {i n : Nat} (h : i < n) :
     slot i (n+1) = (slot i n).lift := by
-  simp only [slot, dif_pos h, dif_pos (Nat.lt_succ_of_lt h), Term.lift]
+  simp only [slot, dite_eq_left h, dite_eq_left (Nat.lt_succ_of_lt h), Term.lift]
   apply congrArg Term.var
   apply Fin.ext
   simp only [Fin.val_succ]
@@ -38,23 +38,25 @@ theorem keep (i : Nat) (hi : i < 5) : Terms (slot i) (slot i) := by
   | zero =>
     rw [erase, nextSlot hi, B.Internal.plug_term]
   | succ k ih =>
-    rw [erase, nextSlot (i := i) (n := 5+k+1) (by omega), B.Internal.up_term, ih,
+    change (slot i (5+k+1+1)).sub (erase k).up = slot i (5+k+1)
+    rw [nextSlot (i := i) (n := 5+k+1) (by omega), B.Internal.up_term, ih,
       nextSlot (i := i) (n := 5+k) (by omega)]
 
 theorem fresh (i : Nat) : Terms (slot (5+i+1)) (slot (5+i)) := by
   intro k
   induction k with
   | zero =>
-    simp only [slot, dif_neg (show ¬5+i+1 < 5+0+1 by omega),
-      dif_neg (show ¬5+i < 5+0 by omega), Term.sub]
+    simp only [slot, dite_eq_right (show ¬5+i+1 < 5+0+1 by omega),
+      dite_eq_right (show ¬5+i < 5+0 by omega), Term.sub]
   | succ k ih =>
     rcases Nat.lt_trichotomy k i with h|h|h
-    · simp only [slot, dif_neg (show ¬5+i+1 < 5+(k+1)+1 by omega),
-        dif_neg (show ¬5+i < 5+(k+1) by omega), Term.sub]
+    · simp only [slot, dite_eq_right (show ¬5+i+1 < 5+(k+1)+1 by omega),
+        dite_eq_right (show ¬5+i < 5+(k+1) by omega), Term.sub]
     · subst i
       change (slot (5+k+1) (5+k+1+1)).sub (erase k).up = slot (5+k) (5+k+1)
       rw [topSlot, topSlot] <;> rfl
-    · rw [erase, nextSlot (i := 5+i+1) (n := 5+k+1) (by omega), B.Internal.up_term, ih,
+    · change (slot (5+i+1) (5+k+1+1)).sub (erase k).up = slot (5+i) (5+k+1)
+      rw [nextSlot (i := 5+i+1) (n := 5+k+1) (by omega), B.Internal.up_term, ih,
         nextSlot (i := 5+i) (n := 5+k) (by omega)]
 
 private theorem two {α β γ : Type} (f : α → β → γ) {a b : α} {u v : β}
