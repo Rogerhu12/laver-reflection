@@ -76,8 +76,11 @@ jobs:
             echo 'Audit accepted an incomplete project'
             exit 1
           fi
-          cat "$RUNNER_TEMP/omitted.log"
-          grep -Fq 'Missing project import LTF' "$RUNNER_TEMP/omitted.log"
+          if ! grep -Fq 'Missing project import LTF' "$RUNNER_TEMP/omitted.log"; then
+            cat "$RUNNER_TEMP/omitted.log"
+            exit 1
+          fi
+          echo 'Lean rejected the incomplete project as expected'
           export LT_AUDIT_REPORT="$RUNNER_TEMP/q1/audited.txt"
           lake env lean "$RUNNER_TEMP/q1/WholeAudit.lean" | tee "$RUNNER_TEMP/q1/lt-audit.log"
           if grep -E 'sorryAx|Lean\.ofReduce(Bool|Nat)' "$RUNNER_TEMP/q1/lt-audit.log"; then
@@ -119,7 +122,7 @@ jobs:
       - name: Upload verified module inventory and replay evidence
         id: evidence
         if: success() && steps.ledger.outcome == 'success'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: lean-audit-${{ github.sha }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/q1/
