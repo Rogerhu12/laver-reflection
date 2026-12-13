@@ -174,10 +174,10 @@ theorem unit_pos (i : R) : t.op (num 0) (S i) = t.res (S i) := by
   let d := pow (num 2 : R) s
   let P (j : R) := ∃ u, t.op (num 0) (S j) = u ∧ Rem d (S j) u
   have df : Definable P := by
-    unfold Definable P Rem
+    unfold Definable P Rem S
     apply dp_ex
     apply dp_and
-    · apply app₂ (t.defrow (num 0)) <;> definable
+    · exact app₂ (t.defrow (num 0)) (dt_add (dt_var 1) (dt_const (num 1))) (dt_var 0)
     · definable
   have eq {j : R} (h : P j) : t.op (num 0) (S j) = t.res (S j) := by
     obtain ⟨u,e,r⟩ := h
@@ -237,7 +237,7 @@ private theorem row_rise {a : R} (ha : lt a (pow (num 2) s))
     unfold Definable P
     apply dp_all
     apply dp_imp
-    · apply app₂ (t.defrow a) <;> definable
+    · exact app₂ (t.defrow a) (dt_add (dt_var 1) (dt_const (num 1))) (dt_var 0)
     · definable
   suffices h : P i from h _ rfl
   apply induction_on i df
@@ -258,7 +258,7 @@ private theorem all_rise (k : R) :
   let P (j : R) := ∀ a, lt a D → le D (add a j) → ∀ i b v,
     Rem D (S i) b → Entry s M a b v → v = num 0 ∨ lt a v
   have df : Definable P := by
-    unfold P le Rem
+    unfold P le Rem S
     definable
     all_goals first | (apply dpEntry <;> definable) | (unfold Entry Digit; definable)
   have go (j : R) (h : P j) (a : R) (ha : lt a D) (aj : le D (add a j)) (i : R) :

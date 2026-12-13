@@ -573,8 +573,10 @@ private theorem recode {U : R} (hs : lt (num 0) s) (hq : lt q (pow (num 2) s))
         (fun i x => (le i H ∧ G i x) ∨ (¬le i H ∧ num 0 = x)) := by
       funext i x
       by_cases k : le i H
-      · simp only [F,if_pos k,spec i x k,k,true_and,not_true_eq_false,false_and,or_false]
-      · simp only [F,if_neg k,k,false_and,not_false_eq_true,true_and,false_or]
+      · rw [show F i = f i from if_pos k]
+        simp only [spec i x k,k,true_and,not_true_eq_false,false_and,or_false]
+      · rw [show F i = num 0 from if_neg k]
+        simp only [k,false_and,not_false_eq_true,true_and,false_or]
     rw [e]
     unfold le
     definable

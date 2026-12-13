@@ -9,6 +9,8 @@ open Laver.Arith (Form Term)
 open LTF.D.Internal.Supply (hide trial trial5 slots)
 open LTF.A.Model
 
+set_option maxRecDepth 4096
+
 variable {M : Type} [Ops M] {n : Nat}
 
 def pack (d : Data M) : M :=
