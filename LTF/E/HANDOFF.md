@@ -1,64 +1,64 @@
-# LTF E
+# E · Two-input records
 
-This package currently works over standard finite tables in Lean 4.34.1.
-It supplies no PA derivation yet. Use `h = B H + 1` for the first time above
-the base. `Slots.push j v x` acts by j and extends to v. The product of
-two slot families permits simultaneous binding of two inputs.
+These are finite-table and model theorems in Lean 4.34.1. They supply no PA
+derivation. All public names below are in `LTF.E`.
 
-- `Test.wide` transfers from a source prefix with arbitrary final entry below
-  the target start. `Test.edge` specializes to the original column.
-- `command_test` and `instance_clash` handle fresh parameters chosen after
-  the row, with eligibility expressed inside the body.
+## Finite statements
 
-The first batch builds with `lake build LTF.E.Tests`. Run
-`lake env lean LTF/E/Check.lean` for types and dependency checks.
-- `Run.map`, `compress`, `abstraction` use the actual base and m+1 edges.
-  The old context must be covariant and its conflict with the body must
-  hold on every m-edge run. Neither a global bound on the final column
-  image nor an earlier representative of the fresh tuple is needed.
-- `Slots.backOrder` and `Slots.futuresOrder` derive the full comparison
-  from one-slot dominance and the cell cut law. `Slots.replaceRowAfter`
-  covers a later action sending the original cut to s.
-- `bridgeForward` and `bridgeReverse` supply the transformed chains, row
-  identities and strict bounds, including a rank-one return edge.
-  These two facts alone are geometric, not assertions about truth.
+* `Test.wide`, `Test.edge`, `command_test`, `instance_clash`, `compress` and
+  `abstraction` use the column witnesses. Abstraction costs one extra edge.
+  The fresh tuple is selected after the action.
+* `Binary.member` is the domain test and an existential `Read` along an
+  actual chain. `Full` checks the two stored bits and a cell witness.
+  `read_move`, `read_back`, `read_mono`, `Window.fromRead` and
+  `Window.fromRefusal` supply transport and both bridge inferences.
+* `History.qualification` chooses one record before all k, x, y. At k,
+  a reading excludes the opposite formula sign at k+1 on the old
+  parameters, P x and extended y. The inputs must be valid and fully
+  eligible. The formula data include a sign evaluation tree, monotonicity,
+  cell projection and slot order. No totality of finite signs is used.
+  For depth n let g = 2(4·2^n − 3) + 6. Qualification starts at 17g+26.
+  Queries require k+17g+22 ≤ len. `fixed_record` supplies a biconditional
+  on extended inputs when the body is decided and the gate holds.
+* `restrictionGraph` specializes to equality of visible keys. It needs
+  preservation and reflection of key equality under simultaneous action,
+  constancy on comparable labels and a `Domain` witness.
+  `trialGraph` proves the cell instance from `Sync`, H ≥ 6, len ≥ 323 and
+  one valid initial d. The first three edges supply the larger cell c.
+  For 165 ≤ k and k+158 ≤ len and both inputs valid at k,
+  membership at k+147 is equivalent to x ≤ d, y < c and y = P x.
+  `trialRestriction` also gives existence and uniqueness at the input time.
 
-Build with `lake build LTF.E.Check`. The permitted dependencies are
-propext, Classical.choice and Quot.sound. Record tests and qualification
-are being connected to these results.
+## Downstream
 
-## Binary queries
+`Transfer.graphOfTrials` and `Transfer.outputs` use selected histories,
+common finite realizations and separate interpretations of read and body
+tags. `Transfer.Presentation.history` depends only on the trial. A location
+supplies the index bounds and eligible assignments. `Presentation.decode`
+derives the observation from the synchronized chain.
 
-`Source.Valid` records an old pair of prefixes, a row P, an old
-parameter tuple and a cut. `Read M L b N G d x y T` searches for a
-new chain and applies G on it. It handles the in-range case.
-`read_move`, `read_back`, `read_fixed_after` and `read_mono` prove
-covariance, descent, invisibility in future slots and input monotonicity.
-No read correctness condition occurs in the definition.
+The joint test `Consumers.lean.test` targets D a863cb3, F 24bdb5c and
+G 6d4c2da. Its imports live on the other branches. With those modules built
+in a joint checkout, run `lake env lean --stdin < LTF/E/Consumers.lean.test`.
+`trialPair` checks the actual D pair and zero admission.
+`FGConsumer.Names.arena` supplies G's output fields.
+`FGConsumer.Names.fixedRaw` proves the bounded iff from raw rows and the
+selected equality history. The equality test separates inputs by a
+singleton row, using the zero label as an explicit parameter.
+`FGConsumer.Names.graphInLevel` uses F's schedule and G's level to pass the
+common relation to the quotient. It checks the equality, pair scan,
+well-foundedness and bisimulation formulas in F's syntax.
 
-`forward_clash` rules out a guard and refusal of its reading.
-`read_conflict_at` rules out a reading and the rejected guard. It uses
-`Reverse.walkAt`, a path with eight checked comparisons at rank one,
-and needs a separate `WalkCloses` proof for the particular guard.
-`Signs.Evaluation.dual` gives the uniform depth bound for a command
-evaluation tree, conditional on its atomic checks. `Signs.Links.dual`
-and `Signs.Links.cross` are finite inference rules, with actual link
-commands still to be furnished.
+Open inputs include a uniform enumeration of the label slots and formula
+codes, F's actual history requests and presentation of the tags in each
+trial, the cut bounds, and G's level structure. The finite and diagram
+statements here do not construct the whole schedule or a PA proof.
 
-## Finite qualification
+## Checks
 
-`Horizon.qualify` and `sync_full` derive both stored bit conditions and
-the cell witness. `Two.walkCloses` discharges the comparison path for a
-pair of monotone, complementary guard signs. `Window.fromRead` and
-`Window.fromRefusal` give double and single rejection, respectively,
-after compressing the synchronized segment. The cut for SlotOrder is the
-last coordinate of a cell. All coordinates through that cut must be fixed.
-
-`fixed_record` constructs a record before quantifying over k, x and y.
-Its finite biconditional compares the raw reading on the extended pair
-at answerIndex with the formula on the synchronized pair at k+1. It
-requires the formula to be decided on that pair. `Horizon.query` handles
-partial signs by ruling out opposite observations. The ordinary slot,
-test, comparison, bound and eligibility hypotheses are explicit.
-`Atom.rules` builds the guard laws for decided atoms without a reader
-hypothesis. The corresponding targets built with Lean 4.34.1.
+The source tree through `0f52268` passed a clean `lake build` (59 jobs),
+`lake env lean LTF/E/Check.lean`, `lake env lean Audit.lean`, joint
+import and `lake env leanchecker --verbose LT LTF` (56 modules including
+all 38 in E). The additional test at `e258605` passed Lean via standard
+input with the three revisions above. The inspected dependencies are
+subsets of `propext`, `Classical.choice` and `Quot.sound`.
