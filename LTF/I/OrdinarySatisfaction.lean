@@ -84,6 +84,31 @@ private theorem binCorrect (g : B.ArithGraph.Ternary) (k : Nat)
   intro ρ l r
   exact operation (j := ρ 3) (op := g) hf k mk code ev l r (ρ 4)
 
+private theorem evalName (ρ : Env 10) (d : T) :
+    (name d).eval ρ = d.eval ρ + 3 := rfl
+
+private theorem evalNext (ρ : Env 10) (d : T) :
+    (next d).eval ρ = d.eval ρ + 1 := rfl
+
+private theorem evalVar (ρ : Env 10) (i : Fin 10) :
+    (Term.var i).eval ρ = ρ i := rfl
+
+private theorem evalGuard (ρ : Env 10) (d : T) :
+    (andF (natAt (name d)) (memF (name d) (name (next d)))).eval ρ =
+      (guardFm (d.eval ρ)).code := by
+  rw [evalConj,evalNat,evalMem,evalName,evalName,evalNext]
+  exact bothCode (number (d.eval ρ+3)) (.mem (d.eval ρ+3) (d.eval ρ+1+3))
+where
+  bothCode (P Q : B.Fm) : conjCode P.code Q.code = (both P Q).code := rfl
+
+private theorem evalStep (ρ : Env 10) (d z p : T) :
+    (exF (name d) (andF p (succAt (name d) z))).eval ρ =
+      B.node 2 [B.node 4 [d.eval ρ+3,B.node 2 [
+        B.node 2 [B.node 3 [p.eval ρ,B.node 2 [(bindName 0 (d.eval ρ+3)
+          (bindName 1 (z.eval ρ) (B.succAt 0 1))).code]]]]]] := by
+  rw [evalEx,evalConj,evalSucc,evalName]
+  rfl
+
 private theorem termsCorrect (c : Clause) (hc : c ∈ terms) : Horn.Sound C.Correct c := by
   simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl
@@ -91,7 +116,7 @@ private theorem termsCorrect (c : Clause) (hc : c ∈ terms) : Horn.Sound C.Corr
     exact fun ρ _ _ => C.variableAt (ρ 0) (ρ 1) (ρ 2) (ρ 3)
   · simp only [Horn.Sound, fact, valRow, evalLocal]
     exact fun ρ _ _ => C.zeroAt (ρ 6) (ρ 2) (ρ 3)
-  · simp only [Horn.Sound, one, valRow, evalEx, evalConj, evalSucc]
+  · simp only [Horn.Sound, one, valRow, evalStep, evalVar, evalName, evalNext]
     exact fun ρ h _ => successor (j := ρ 2) h (ρ 3)
   · exact C.binCorrect B.ArithGraph.addition 3 Nat.add (A.Tm.add) C.plus
       (fun _ _ => rfl) (fun _ _ _ => rfl)
@@ -104,7 +129,8 @@ private theorem formulasCorrect (c : Clause) (hc : c ∈ formulas) : Horn.Sound 
   simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
   all_goals simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
-    matRow, blkRow, outRow, evalEx, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
     Bool.false_eq_true, ite_true, ite_false]
   · exact fun ρ l r => equality (d := ρ 2) l r
   · exact fun ρ l r => less (d := ρ 2) l r
