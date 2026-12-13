@@ -10,7 +10,7 @@ set_option maxRecDepth 8192
 
 def inLevel := all 34 (imp (mem 34 27) (mem 34 30))
 def levelPremise := conj (OpenB.low.change 1 27) ((OpenB.domainStage.change 1 27).change 3 30)
-private def readLevel : Rule levelPremise inLevel := by
+def readLevel : Rule levelPremise inLevel := by
   have h : Seq [conj OpenB.low OpenB.domainStage] (FixedCut.facts 1 3) := ⟨FixedCut.domain⟩
   let t := Tree.generalize 1 (Tree.generalize 3 h.first.intro.proof)
   have d : Seq [] (imp levelPremise inLevel) :=
