@@ -1,4 +1,4 @@
-import LTF.A.Period
+import LTF.A.PeriodReduction
 
 /-! Consumer checks for the fixed period construction. -/
 namespace LTF.A.Period.Audit
@@ -33,8 +33,20 @@ example (impl : PA (.imp ltSentence I.reflection))
     PA (.iff LaverReflection.LT LaverReflection.RFN) :=
   .pair (Period.lower impl hc) (Period.upper c t)
 
+example (c : B.UpperInput) : Tape c ↔
+    PA (.all (.all (.imp (instanceGraph fixed (single (.var 1)) (.var 0))
+      (.ex (.ex (.and (independent.translate.sub writerRow)
+        (independent.proof.sub writerRow))))))) :=
+  tape_iff_uniform c
+
+example (c : B.UpperInput) (ic : Recode implementation independent) :
+    PA (.imp LaverReflection.RFN LaverReflection.LT) :=
+  Period.upper c (tapeOfRecode c ic)
+
 #print axioms Period.upper
 #print axioms Period.lower
 #print axioms Period.assemble
+#print axioms tape_iff_uniform
+#print axioms tapeOfRecode
 
 end LTF.A.Period.Audit
