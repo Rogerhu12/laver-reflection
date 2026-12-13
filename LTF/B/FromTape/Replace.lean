@@ -250,4 +250,65 @@ theorem sub {a : M} (ok : Source.Checked B c l)
     Runs Raw.subst (pair x (pair y a)) u :=
   certified ok h
 
+
+/-- Definable graph of substitution. A binder of the substituted
+name keeps its entire subtree. Every other binder recurses. -/
+def Next (x y : M) (R : M → M → Prop) (n q : M) :=
+  (∃ i j u v, Change x y i u ∧ Change x y j v ∧
+    ((n = equal i j ∧ q = equal u v) ∨ (n = member i j ∧ q = member u v))) ∨
+  (∃ a b, n = negS a ∧ q = negS b ∧ R a b) ∨
+  (∃ a b c d, n = impS a b ∧ q = impS c d ∧ R a c ∧ R b d) ∨
+  (∃ i a b, n = allS i a ∧ q = allS i b ∧ ((i = x ∧ b = a) ∨ (i ≠ x ∧ R a b)))
+
+structure Graph (x y : M) (R : M → M → Prop) : Prop where
+  defn : Definable₂ R
+  row : ∀ {n q}, R n q → Next x y R n q
+
+variable {R : M → M → Prop}
+
+private def Output (R : M → M → Prop) (n w : M) := ∀ q, R n q → w = q
+
+private theorem origin (ok : Graph x y R) : Output R (num 0) (num 0) := by
+  intro q h
+  rcases ok.row h with ⟨_,_,_,_,_,_,⟨e,_⟩|⟨e,_⟩⟩ | ⟨_,_,e,_⟩ |
+    ⟨_,_,_,_,e,_⟩ | ⟨_,_,_,e,_⟩
+  all_goals exact (nonzero _ _ e.symm).elim
+
+private theorem closeGraph (ok : Graph x y R) :
+    Fold.AlgebraP body (pair x y) (Output R) := by
+  intro n u v _ f g h hg hh
+  obtain ⟨w,r,e⟩ := output x y n g h
+  refine ⟨w,r,?_⟩
+  intro q hq
+  rcases ok.row hq with ⟨a,b,p,t,ha,hb,⟨ra,rb⟩|⟨ra,rb⟩⟩ |
+      ⟨a,b,ra,rb,ha⟩ | ⟨a,b,c',d',ra,rb,ha,hb⟩ | ⟨i,a,b,ra,rb,stop⟩
+  · rw [e.1 a b ra, select_change ha, select_change hb, rb]
+  · rw [e.2.1 a b ra, select_change ha, select_change hb, rb]
+  · have h1 : u = a := f.1 _ _ _ ra
+    subst u
+    rw [e.2.2.1 a ra,hg b ha,rb]
+  · have h1 : u = a := f.1 _ _ _ ra
+    have h2 : v = b := f.2 _ _ _ _ ra
+    subst u v
+    rw [e.2.2.2.1 a b ra,hg c' ha,hh d' hb,rb]
+  · have h2 : v = a := f.2 _ _ _ _ ra
+    subst v
+    rw [e.2.2.2.2 i a ra,select,rb]
+    rcases stop with ⟨hi,rfl⟩|⟨hi,hb⟩
+    · rw [if_pos hi]
+    · rw [if_neg hi,hh b hb]
+
+theorem Graph.run (ok : Graph x y R) {a b : M} (h : R a b) :
+    Runs Raw.subst (pair x (pair y a)) b := by
+  have dp : Definable₂ (Output R) := by
+    have hd := ok.defn
+    unfold Definable₂ Output
+    definable
+  have d := idRun (pair x (pair y a))
+  have p : Runs param (pair x (pair y a)) (pair x y) :=
+    pairRun (hdRun d) (hdRun (tlRun d))
+  obtain ⟨w,r,e⟩ := Fold.evaluateP dp (origin ok) (closeGraph ok) p (tlRun (tlRun d))
+  rw [← e b h]
+  exact r
+
 end LTF.B.FromTape.Replacement

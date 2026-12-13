@@ -80,8 +80,6 @@ private def safeStep : Raw.A :=
 private def Allowed (B c l x y n : M) :=
   H.Seen B c l 1 [n,x] ∨ ∃ r, H.Seen B c l 2 [n,x,y,r]
 
-private def SafeAt (B c l x y n w : M) := Allowed B c l x y n → w = num 1
-
 variable {A : M → Prop}
 
 /-- The free-name fold only uses these local inversion rules.
@@ -241,22 +239,36 @@ private theorem allowedCases (ok : Source.Checked B c l)
   · exact Or.inr (Or.inr (Or.inr
       ⟨i,a,e,Or.inr ⟨Or.inr ⟨b,Source.earlier hm ha⟩,fun eq => (hi eq).elim⟩⟩))
 
-private theorem safeZero (ok : Source.Checked B c l) : SafeAt B c l x y (num 0) (num 0) := by
+/-- Any definable family closed under the free-for subqueries
+suffices. An occurrence of the incoming name under a matching binder
+is checked by the actual free-name program. -/
+structure Permitted (x y : M) (A : M → Prop) : Prop where
+  defn : Definable A
+  row : ∀ {n}, A n →
+    (∃ i j, IsAtom n i j) ∨
+    (∃ a, n = negS a ∧ A a) ∨
+    (∃ a b, n = impS a b ∧ A a ∧ A b) ∨
+    (∃ i a, n = allS i a ∧ (i = x ∨
+      (A a ∧ (i = y → Runs Raw.free (pair x a) (num 0)))))
+
+private def Supported (A : M → Prop) (n w : M) := A n → w = num 1
+
+private theorem zeroFor (ok : Permitted x y A) : Supported A (num 0) (num 0) := by
   intro s
   have ne (k : Nat) (xs : List M) : num 0 ≠ H.pack k xs := by
     intro e
     have e' : lt (num 0) (H.pack k xs) := pair_pos _ _
     rw [← e] at e'
     exact lt_irrefl _ e'
-  rcases allowedCases ok s with ⟨i,j,t⟩|⟨a,e,_⟩|⟨a,b,e,_⟩|⟨i,a,e,_⟩
+  rcases ok.row s with ⟨i,j,t⟩|⟨a,e,_⟩|⟨a,b,e,_⟩|⟨i,a,e,_⟩
   · exact (Or.elim t (ne 0 [i,j]) (ne 1 [i,j])).elim
   · exact (ne 2 [a] e).elim
   · exact (ne 3 [a,b] e).elim
   · exact (ne 4 [i,a] e).elim
 
-private theorem safeStepOK (ok : Source.Checked B c l) (fd : Fold.Fields n u v)
-    (p : SafeAt B c l x y u g) (q : SafeAt B c l x y v h)
-    (seen : Allowed B c l x y n) :
+private theorem stepFor (ok : Permitted x y A) (fd : Fold.Fields n u v)
+    (p : Supported A u g) (q : Supported A v h)
+    (seen : A n) :
     Runs safeStep (pair (pair x y) (pair n (pair g h))) (num 1) := by
   have run := idRun (pair (pair x y) (pair n (pair g h)))
   have xx := hdRun (hdRun run)
@@ -264,7 +276,7 @@ private theorem safeStepOK (ok : Source.Checked B c l) (fd : Fold.Fields n u v)
   have nn := hdRun (tlRun run)
   have rr := tlRun (tlRun run)
   dsimp only [safeStep]
-  rcases allowedCases ok seen with ⟨i,j,t⟩ | ⟨a,rfl,ha⟩ | ⟨a,b,rfl,ha,hb⟩ | ⟨i,a,rfl,ha⟩
+  rcases ok.row seen with ⟨i,j,t⟩ | ⟨a,rfl,ha⟩ | ⟨a,b,rfl,ha,hb⟩ | ⟨i,a,rfl,ha⟩
   · rcases t with rfl|rfl
     · exact mux0 (hdRun nn) (litRun 1 _)
     · exact mux1 (hdRun nn) (litRun 1 _)
@@ -292,32 +304,46 @@ private theorem safeStepOK (ok : Source.Checked B c l) (fd : Fold.Fields n u v)
     subst h
     refine ifNeg ii xx e ?_
     by_cases ey : i = y
-    · have fr := compRun (pairRun xx (hdRun (tlRun (tlRun nn)))) (freeOfSeen ok (hf ey))
+    · have fr := compRun (pairRun xx (hdRun (tlRun (tlRun nn)))) (hf ey)
       subst i
       exact ifPos ii yy (ifNeg fr (litRun 1 _) (distinct 0 1 (by decide)) (tlRun rr))
     · exact ifNeg ii yy ey (tlRun rr)
 
-private theorem safeAlg (ok : Source.Checked B c l) (x y : M) :
-    Fold.AlgebraP safeStep (pair x y) (SafeAt B c l x y) := by
+private theorem algFor (ok : Permitted x y A) :
+    Fold.AlgebraP safeStep (pair x y) (Supported A) := by
   intro n u v _ fd g h p q
-  by_cases s : Allowed B c l x y n
-  · exact ⟨num 1,safeStepOK ok fd p q s,fun _ => rfl⟩
+  by_cases s : A n
+  · exact ⟨num 1,stepFor ok fd p q s,fun _ => rfl⟩
   obtain ⟨w,hw⟩ := total safeStep (pair (pair x y) (pair n (pair g h)))
   exact ⟨w,hw,fun t => (s t).elim⟩
 
+theorem Permitted.safe (ok : Permitted x y A) {a : M} (h : A a) :
+    Runs Raw.safe (pair x (pair y a)) (num 1) := by
+  have dp : Definable₂ (Supported A) := by
+    have hd := ok.defn
+    unfold Definable₂ Supported
+    definable
+  have r := idRun (pair x (pair y a))
+  obtain ⟨w,hw,p⟩ := Fold.evaluateP dp (zeroFor ok) (algFor ok)
+    (pairRun (hdRun r) (hdRun (tlRun r))) (tlRun (tlRun r))
+  have e := p h
+  subst w
+  exact hw
+
 theorem safe {a x y u : M} (ok : Source.Checked B c l) (_ha : WellFormed.Known B c l a)
     (h : H.Seen B c l 2 [a,x,y,u]) : Runs Raw.safe (pair x (pair y a)) (num 1) := by
-  have dp : Definable₂ (SafeAt B c l x y) := by
-    have hd := H.digit_def B c
-    unfold Definable₂ SafeAt Allowed H.Seen H.pack
+  refine Permitted.safe (A := Allowed B c l x y) (x := x) (y := y) ⟨?_,?_⟩ (.inr ⟨u,h⟩)
+  · have hd := H.digit_def B c
+    unfold Definable Allowed H.Seen H.pack
     simp only [List.foldr]
     unfold pair S
     definable
-  have r := idRun (pair x (pair y a))
-  obtain ⟨w,hw,p⟩ := Fold.evaluateP dp (safeZero ok) (safeAlg ok x y)
-    (pairRun (hdRun r) (hdRun (tlRun r))) (tlRun (tlRun r))
-  have e := p (Or.inr ⟨u,h⟩)
-  subst w
-  exact hw
+  · intro n hn
+    rcases allowedCases ok hn with a|b|d|⟨i,t,eq,under⟩
+    · exact .inl a
+    · exact .inr (.inl b)
+    · exact .inr (.inr (.inl d))
+    · refine .inr (.inr (.inr ⟨i,t,eq,?_⟩))
+      exact under.imp id (fun e => ⟨e.1,fun hi => freeOfSeen ok (e.2 hi)⟩)
 
 end LTF.B.FromTape.Absence

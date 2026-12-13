@@ -1,5 +1,9 @@
 import LTF.B.FromTape.WitnessAligned
-import LTF.B.FromTape.Transport
+import LTF.B.FromTape.Common
+import LTF.H.ReadTruth
+import LTF.H.Formation
+import LTF.H.Substitution
+import LTF.A.DirectBridge
 import LTF.B.FromTape.ZeroFragment
 
 /-! The embedding calculation is a closed ZF tape. It is independent
@@ -37,6 +41,22 @@ theorem hc (input : UpperInput) (align : Alignments) :
     Recode independent implementation :=
   recodeOfAlignment input embeddingStep align
 
+theorem hcOfFrames (input : UpperInput) (build : Witness.Frames) :
+    Recode independent implementation :=
+  Witness.ofDescent input embeddingStep build
+
+/-- Instantiate exactly the third argument of the consumer used by H5.
+The reverse direction is the separate B3 task. -/
+theorem compareTarget (input : UpperInput) (build : Witness.Frames)
+    (ic : Recode implementation independent) :
+    I.target ↔ Laver.Arith.PA (.iff LaverReflection.LT LaverReflection.RFN) :=
+  I.Direct.target_iff H.formation H.substitution (hcOfFrames input build) H.readTruth
+    A.Direct.formation A.Direct.substitution ic H.readTruthRev
+
+#check hcOfFrames
+#print axioms hcOfFrames
+#check compareTarget
+#print axioms compareTarget
 #check I.Direct.target_iff
 #check hc
 #check fragment_PA
