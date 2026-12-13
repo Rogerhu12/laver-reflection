@@ -1,0 +1,74 @@
+import LTF.LT3.Templates
+import LTF.Endpoint.Remaining
+
+/-! The six slots in the L1 cut. Keep the entire represented-row
+certificate at W, including its comparison with the copy graph. The
+other five labels remain arbitrary in the projection theorems. -/
+namespace LTF.LT1
+open Laver.Arith LTF.A.Model LTF.L1
+open LTF.Endpoint (r q a)
+open LTF.D.Internal.Supply (hide)
+open LTF.B.EmbeddingFormula
+
+set_option maxRecDepth 4096
+
+abbrev R : Context 8 := a.represented :: r.qualified q
+
+def witness : Form 9 :=
+  .and (Rows.un 1 a.upper 0) (.and a.raw
+    (.all (.all (a.conditions (.iff (a.member 2) a.image)))))
+
+theorem representedEq : a.represented = .ex witness := rfl
+
+/-- e,W,V,r',l,K,m,t,z,trial,i,d,assignment,block. -/
+def P : Form 14 := Rows.un 6 witness 1
+
+abbrev Δ : Context 14 := P :: Top.raised R 6
+
+theorem t01 : Proof R (hide 8 6 P) := by
+  apply I.consequence
+  intro M _ _ ρ ctx
+  have rep : sat ρ a.represented := ctx _ (.head _)
+  rw [representedEq,sat_ex] at rep
+  obtain ⟨w,hw⟩ := rep
+  simp only [hide,sat_ex]
+  let k := pair (num 0) (ρ 0)
+  refine ⟨k,LT3.bottom,w,LT3.bottom,w,LT3.bottom,?_⟩
+  rw [P,LT3.unary]
+  exact hw
+
+theorem t02 : Proof Δ (Top.domain a) := by
+  apply I.consequence
+  intro M _ _ σ _
+  simp only [Top.domain,sat_and]
+  exact ⟨LT3.typed 6 σ 5,LT3.typed 6 σ 4,LT3.typed 6 σ 3,
+    LT3.typed 6 σ 2,LT3.typed 6 σ 1,LT3.typed 6 σ 0⟩
+
+theorem t03 : Proof Δ (Rows.un 6 a.raw 1) := by
+  apply I.consequence
+  intro M _ _ σ ctx
+  have row : sat σ P := ctx _ (.head _)
+  rw [P,LT3.unary,witness,sat_and,sat_and] at row
+  rw [LT3.unary]
+  exact row.2.1
+
+/-- The antecedent testing an inductive set already fails at the
+empty-set clause. The fixed natural template holds for every K. -/
+theorem t05 : Proof Δ (Top.natK a) :=
+  LT3.partYes (j := 6) (B.ArithGraph.natural 0) rfl
+
+/-- The actual mapsTo test is vacuous since both the domain and
+the graph have no interpreted elements, including no graph entries. -/
+theorem t12 : Proof Δ (Top.functionGraph a) :=
+  LT3.partYes (j := 6) (mapsTo 5 3 4) rfl
+
+theorem noLeft : Proof [] (.neg (Top.leftLimit a)) :=
+  LT3.partNo (j := 6) (limit 1) rfl
+
+theorem noRight : Proof [] (.neg (Top.rightLimit a)) :=
+  LT3.partNo (j := 6) (limit 2) rfl
+
+theorem noBeyond : Proof [] (.neg (Top.beyond a)) :=
+  LT3.partNo (j := 6) (aboveOmega 1) rfl
+
+end LTF.LT1
