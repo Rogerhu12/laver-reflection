@@ -51,7 +51,7 @@ theorem forceAt (ρ : Fin 3 → M) (i r z u t m k e v : M) :
   apply and_congr Iff.rfl
   apply forall_congr'
   intro y
-  rw [sat,I.sat_skip,sat,goalAt]
+  rw [sat,I.sat_skip,sat,sat,goalAt]
   rfl
 
 theorem keepAt (ρ : Fin 3 → M) (i r z u t m w : M) (field : Gets u (num 3) w) :
@@ -68,12 +68,14 @@ theorem keepAt (ρ : Fin 3 → M) (i r z u t m w : M) (field : Gets u (num 3) w)
   apply imp_congr Iff.rfl
   apply forall_congr'
   intro v
-  rw [sat,Chase.childAt LTF.Endpoint.block.path,sat_sub]
+  rw [sat]
+  apply imp_congr (forceAt ρ i r z u t m k e v)
+  rw [Chase.childAt,sat_sub]
   have f : (fun j => val (ext v (ext e (ext k σ))) ((Sub.shift 10).up j)) =
       ext v (ext k σ) := by
     repeat' first | apply coordinate | rfl | exact emptyEq
   rw [f,pathAt σ w k v field]
-  exact imp_congr (forceAt ρ i r z u t m k e v) Iff.rfl
+
 
 #print axioms keepAt
 end LTF.F.Live.Names

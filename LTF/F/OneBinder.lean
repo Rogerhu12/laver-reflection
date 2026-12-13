@@ -8,24 +8,18 @@ open LTF.G.UnitPA.Coded (sat_read)
 
 variable {M : Type} [Ops M] [IsPA M]
 
-private def extraWith (p : Form 14) : Form 8 :=
-  .all (.all (.imp (.eq (.var 9) (B.Internal.pairT (.var 1) (.var 0)))
-    (.imp (.lt (.var 2) (.var 1))
-      (.all (.imp (I.Trial.read (.var 5) (.num 3) (.var 0))
-        (.all (.imp (I.Trial.read (.var 1) (.num 0) (.var 0))
-          (.all (.imp (I.Trial.read (.var 1) (.var 5) (.var 0))
-            (.all (.imp (I.Trial.read (.var 7) (.var 6) (.var 0)) p)))))))))))
+private theorem noQuotient {n : Nat} (σ : Fin n → M)
+    (f : LTF.Endpoint.Signs.Frame) (s : Form 10) (x y : LaverReflection.T)
+    (h : Proof [] (.neg (LTF.Endpoint.Raw.sim s))) :
+    ¬ sat σ ((LTF.Endpoint.Signs.quotient f s).same x y n) := by
+  change ¬ sat σ (LTF.Endpoint.Signs.binary f (LTF.Endpoint.Raw.sim s) x y n)
+  rw [LTF.Endpoint.Signs.binary,sat_sub]
+  exact sound h _
 
-private theorem extraShape : ∃ f : Sub 10 14, LTF.Endpoint.extra =
-    extraWith ((LTF.Endpoint.Raw.sim LTF.Endpoint.Signs.interior).sub f) :=
-  let frame := LTF.Endpoint.Signs.frameAt (LaverReflection.slot 4) (LaverReflection.slot 3)
-    (LaverReflection.N 0) (LaverReflection.N 0)
-  ⟨Fin.cases (.var 1) (Fin.cases (G.UnitPA.beta (.var 0)) (fun j => frame j 14)),rfl⟩
-
-private theorem noSimAt {n : Nat} (σ : Fin n → M) (f : Sub 10 n) :
-    ¬ sat σ ((LTF.Endpoint.Raw.sim LTF.Endpoint.Signs.interior).sub f) := by
-  rw [sat_sub]
-  exact sound noInteriorPair _
+private theorem noBottom {n : Nat} (σ : Fin n → M) (u i x y : LaverReflection.T) :
+    ¬ sat σ ((LTF.Endpoint.Signs.bottom u i).same x y n) :=
+  noQuotient σ (LTF.Endpoint.Signs.frameAt u i (LaverReflection.N 0) (LaverReflection.N 0))
+    LTF.Endpoint.Signs.interior x y noInteriorPair
 
 theorem excludesDigit (ρ : Fin 3 → M) (i r u z j t m w e v x : M)
     (h : sat (env ρ i r u z j) LTF.Endpoint.extra)
@@ -33,10 +27,9 @@ theorem excludesDigit (ρ : Fin 3 → M) (i r u z j t m w e v x : M)
     (hw : Gets u (num 3) w) (he : Gets w (num 0) e)
     (hv : Gets z j v) : ¬ Gets e j x := by
   intro hx
-  obtain ⟨f,eq⟩ := extraShape
-  rw [eq] at h
-  simp only [extraWith,sat,sat_read] at h
-  exact noSimAt _ f (h t m tag hj w hw e he x hx v hv)
+  simp only [LTF.Endpoint.extra,LaverReflection.each,LaverReflection.arr,
+    LTF.Endpoint.Signs.get,sat,sat_read] at h
+  exact noBottom _ _ _ _ _ (h t m tag hj w hw e he x hx v hv)
 
 theorem noHead (ρ : Fin 3 → M) (i r u z t m w e x : M)
     (allJ : ∀ j, lt j i → sat (env ρ i r u z j) (groups LTF.Endpoint.test))

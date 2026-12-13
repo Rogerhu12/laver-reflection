@@ -1,4 +1,4 @@
-import LTF.F.OneLength
+import LTF.F.EndCheck
 import LTF.F.Fair
 import LTF.F.Sweep
 import LTF.F.Finite
