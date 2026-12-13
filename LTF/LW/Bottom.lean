@@ -8,7 +8,8 @@ pair from being a row. -/
 namespace LTF.LW
 open Laver.Arith
 open LTF.A.Model
-open LTF.Endpoint (q r a available Raw.well Raw.double Raw.reads)
+open LTF.Endpoint (a available)
+open LTF.Endpoint.Raw (double reads)
 open LTF.G.UnitPA (numeric_spec positive_spec)
 open LTF.G.UnitPA.Coded (number_below)
 
@@ -26,7 +27,7 @@ theorem emptyZero (no : ¬sat ρ available) (x : M) : ¬ Elt ρ x (zeroLabel M) 
   · obtain ⟨⟨p,pos,_⟩,_⟩ := readOutside (fun recAt => no (ofRecord e recAt)) n e
     obtain ⟨l,b,eq⟩ := (positive_spec ..).mp pos
     have bad : (num 0 : M) = pair p l := (pair_inj eq).1
-    exact lt_irrefl (num 0 : M) (bad.symm ▸ pair_pos p l)
+    exact lt_irrefl (num 0 : M) (by have g := pair_pos p l; rw [← bad] at g; exact g)
 
 theorem containsZero (no : ¬sat ρ available) (e : Elt ρ x z) :
     Elt ρ (zeroLabel M) z := by
@@ -40,7 +41,7 @@ theorem containsZero (no : ¬sat ρ available) (e : Elt ρ x z) :
     obtain ⟨c,l,u,v,P,addr,got,move⟩ := visitData _ vis
     have tag := addressTag (ρ := ρ) (z := z) (c := c) (u := u) (v := v) (p := P) addr
     exact writeOutside away tag pos (move c got _ rfl rfl addr)
-      (number_below _ (.var 0) (.var 1) (num 0) rfl)
+      (number_below (ext (zeroLabel M) (ext p ρ)) (.var 0) (.var 1) (num 0) rfl)
 
 section Unpack
 variable {k : Nat}

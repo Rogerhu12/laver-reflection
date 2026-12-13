@@ -92,13 +92,30 @@ private theorem testSame (σ τ : Fin 28 → M)
   | ⟨11,_⟩ => exact h 14 (by decide) (by decide)
   | ⟨j+12,hj⟩ => omega
 
+private def frame (s H t b p X u v T l w a C f : M) (e : Fin 13 → M) (x : M) : Fin 28 → M :=
+  ext f (ext C (ext a (ext w (ext l (ext x (ext T (ext v (ext u (ext X
+    (ext p (ext b (ext t (ext H (ext s e))))))))))))))
+
+private theorem unchanged (s H t b p X u v T l w a C f : M) (σ τ : Fin 13 → M) (c d : M) :
+    sat (fun i => val (frame s H t b p X u v T l w a C f σ c) (testSlots i)) testForm →
+    sat (fun i => val (frame s H t b p X u v T l w a C f τ d) (testSlots i)) testForm := by
+  let env := frame s H t b p X u v T l w a C f
+  have same := testSame (env σ c) (env τ d) (by
+    intro i hi ne
+    match i with
+    | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ | ⟨3,_⟩ | ⟨4,_⟩ | ⟨6,_⟩ | ⟨7,_⟩ | ⟨8,_⟩
+    | ⟨9,_⟩ | ⟨10,_⟩ | ⟨11,_⟩ | ⟨12,_⟩ | ⟨13,_⟩ | ⟨14,_⟩ => rfl
+    | ⟨5,_⟩ => exact (ne rfl).elim
+    | ⟨i+15,_⟩ => simp only [Fin.val_mk] at hi; omega)
+  exact (congrArg (fun e => sat e testForm) same).mp
+
 /-- A single visit keeps all twelve geometric inputs, including the
 cut, the path code, and the column at the indicated answer time. -/
 def address (cell trial u v p : M) :=
   pair cell (pair (num 0) (pair trial (pair u (pair v p))))
 
 set_option maxRecDepth 4096 in
-theorem visitData (σ : Fin 13 → M) (h : sat σ visit) :
+theorem visitData [IsPA M] (σ : Fin 13 → M) (h : sat σ visit) :
     ∃ c l u v p, σ 4 = address c (σ 8) u v p ∧ Gets c (num 1) l ∧
       ∀ (d : M), Gets d (num 1) l → ∀ τ : Fin 13 → M,
         τ 0 = σ 0 → τ 8 = σ 8 → τ 4 = address d (σ 8) u v p → sat τ visit := by
@@ -118,16 +135,6 @@ theorem visitData (σ : Fin 13 → M) (h : sat σ visit) :
   · change sat (ext T (ext (τ 0) (ext X (ext (pow s (S H)) Fin.elim0)))) digitForm
     rw [time]
     exact read
-  · let env (e : Fin 13 → M) (x : M) : Fin 28 → M :=
-      ext f (ext C (ext a (ext w (ext l (ext x (ext T (ext v (ext u (ext X
-        (ext p (ext b (ext t (ext H (ext s e))))))))))))))
-    have same := testSame (env σ c) (env τ d) (by
-      intro i hi ne
-      match i with
-      | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ | ⟨3,_⟩ | ⟨4,_⟩ | ⟨6,_⟩ | ⟨7,_⟩ | ⟨8,_⟩
-      | ⟨9,_⟩ | ⟨10,_⟩ | ⟨11,_⟩ | ⟨12,_⟩ | ⟨13,_⟩ | ⟨14,_⟩ => rfl
-      | ⟨5,_⟩ => exact (ne rfl).elim
-      | ⟨i+15,_⟩ => simp only [Fin.val_mk] at hi; omega)
-    exact (congrArg (fun e => sat e testForm) same).mp checked
+  · exact unchanged s H t b p X u v T l w a C f σ τ c d checked
 
 end LTF.LW
