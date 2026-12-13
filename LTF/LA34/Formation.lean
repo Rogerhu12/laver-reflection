@@ -1,4 +1,4 @@
-import LTF.LA34.Agreement
+import LTF.LA34.Syntax
 import LTF.LA34.Fold
 
 /-! Internal formation of the MP antecedent. Invert the five
@@ -7,80 +7,14 @@ in the same stack. A positive stack entry carries a finite syntax
 certificate, with no reference to signs or assignments. -/
 namespace LTF.LA34
 open LTF.A.Model LTF.B.HeadCheck
-open LTF.LA34.Fold (Value Stack)
+open LTF.LA34.Fold (Stack)
 
 set_option maxRecDepth 4096
 set_option maxHeartbeats 1200000
 
 variable {M : Type} [Ops M]
 
-private def entry (w c : M) : Prop :=
-  (∃ i j, c = binaryCode 0 i j) ∨
-  (∃ i j, c = binaryCode 1 i j) ∨
-  (∃ x, c = negCode x ∧ bit w x) ∨
-  (∃ x y, c = binaryCode 3 x y ∧ bit w x ∧ bit w y) ∨
-  (∃ i y, c = binaryCode 4 i y ∧ bit w y)
-
-private theorem entry_iff (w c : M) : entry w c ↔ Node (bit w) c := by
-  constructor
-  · rintro (⟨i,j,rfl⟩|⟨i,j,rfl⟩|⟨x,rfl,hx⟩|⟨x,y,rfl,hx,hy⟩|⟨i,y,rfl,hy⟩)
-    · exact .eq i j
-    · exact .mem i j
-    · exact .neg x hx
-    · exact .imp x y hx hy
-    · exact .all i y hy
-  · intro h
-    cases h with
-    | eq i j => exact .inl ⟨i,j,rfl⟩
-    | mem i j => exact .inr (.inl ⟨i,j,rfl⟩)
-    | neg x hx => exact .inr (.inr (.inl ⟨x,rfl,hx⟩))
-    | imp x y hx hy => exact .inr (.inr (.inr (.inl ⟨x,y,rfl,hx,hy⟩)))
-    | all i y hy => exact .inr (.inr (.inr (.inr ⟨i,y,rfl,hy⟩)))
-
-theorem formed_def : Definable (Formed : M → Prop) := by
-  have e : (Formed : M → Prop) = fun c => ∃ w, bit w c ∧ ∀ z, bit w z → entry w z := by
-    funext c
-    simp only [Formed,entry_iff]
-  rw [e]
-  unfold entry binaryCode negCode bit pair S
-  definable
-
 variable [IsPA M]
-
-private theorem nodeMap {P Q : M → Prop} {c : M} (h : Node P c)
-    (f : ∀ x, lt x c → P x → Q x) : Node Q c := by
-  cases h with
-  | eq i j => exact .eq i j
-  | mem i j => exact .mem i j
-  | neg x hx => exact .neg x (f x (negSmall x) hx)
-  | imp x y hx hy => exact .imp x y (f x (leftSmall 3 x y) hx) (f y (rightSmall 3 x y) hy)
-  | all i y hy => exact .all i y (f y (rightSmall 4 i y) hy)
-
-/-- Reassemble child certificates even when the codes and certificate
-sizes are nonstandard. Only nodes through c are put in the new mask. -/
-theorem formNode {c : M} (h : Node Formed c) : Formed c := by
-  have d := formed_def (M := M)
-  have hp : Definable (fun z => z = c ∨ Formed z) := by
-    unfold Definable
-    exact dp_or (dp_eq (dt_var 0) (dt_const c)) (app₁ d (dt_var 0))
-  obtain ⟨w,bound,hm⟩ := comprehension hp (S c)
-  have put : bit w c := (hm c (lt_succ_self _)).mpr (.inl rfl)
-  refine ⟨w,put,?_⟩
-  intro z hz
-  have small : lt z (S c) := by
-    obtain ⟨q,_,r,_,e⟩ := hz
-    have low : le (pow (num 2) z) w := by
-      rw [e]
-      exact le_trans (le_mul_of_pos_right _ (zero_lt_succ (mul (num 2) q)))
-        (le_add_right (pair z q) r)
-    apply Classical.byContradiction
-    intro bad
-    exact not_lt_of_le (le_trans (pow_le_pow_two (le_of_not_lt bad)) low) bound
-  have node : Node Formed z := by
-    rcases (hm z small).mp hz with rfl|⟨u,hu,close⟩
-    · exact h
-    · exact nodeMap (close z hu) (fun _ _ hx => ⟨u,hx,close⟩)
-  exact nodeMap node (fun x hx hx' => (hm x (lt_trans hx small)).mpr (.inr hx'))
 
 namespace Formation
 
@@ -119,22 +53,22 @@ private theorem unaryTest {a b : B.Raw.A} {n r t : M}
   · exact .inr no
 
 private theorem output {n p q v : M}
-    (left : ∀ (k : Nat) x r, n = pair (num k) (pair x r) → Value Formed x p)
-    (right : ∀ (k : Nat) x y, n = binaryCode k x y → Value Formed y q)
-    (h : Runs inspectNode (pair n (pair p q)) v) : Value Formed n v := by
+    (left : ∀ (k : Nat) x r, n = pair (num k) (pair x r) → Fold.Value Formed x p)
+    (right : ∀ (k : Nat) x y, n = binaryCode k x y → Fold.Value Formed y q)
+    (h : Runs inspectNode (pair n (pair p q)) v) : Fold.Value Formed n v := by
   have first : ∀ z, Runs B.Raw.A.id.tl.hd (pair n (pair p q)) z → z = p :=
     fun _ h => hdOf (fun _ hh => sndOf hh) h
   have second : ∀ z, Runs B.Raw.A.id.tl.tl (pair n (pair p q)) z → z = q :=
     fun _ h => tlOf (fun _ hh => sndOf hh) h
   rcases binaryTest h with ⟨i,j,e,h⟩ | h
-  · exact .inr ⟨runLit h,e.symm ▸ formNode (.eq i j)⟩
+  · exact .inr ⟨runLit h,e.symm ▸ Formed.intro (.eq i j)⟩
   rcases binaryTest h with ⟨i,j,e,h⟩ | h
-  · exact .inr ⟨runLit h,e.symm ▸ formNode (.mem i j)⟩
+  · exact .inr ⟨runLit h,e.symm ▸ Formed.intro (.mem i j)⟩
   rcases unaryTest h with ⟨x,e,h⟩ | h
   · rw [first v h]
     rcases left 2 x (num 0) e with no|⟨yes,hx⟩
     · exact .inl no
-    · exact .inr ⟨yes,e.symm ▸ formNode (.neg x hx)⟩
+    · exact .inr ⟨yes,e.symm ▸ Formed.intro (.neg x hx)⟩
   rcases binaryTest h with ⟨x,y,e,h⟩ | h
   · obtain ⟨a,b,ha,hb,⟨eq,good⟩|⟨_,bad⟩⟩ := runIf h
     · have ep : p = num 1 := (first a ha).symm.trans (eq.trans (runLit hb))
@@ -144,13 +78,13 @@ private theorem output {n p q v : M}
       rw [second v good]
       rcases right 3 x y e with no|⟨yes,hy⟩
       · exact .inl no
-      · exact .inr ⟨yes,e.symm ▸ formNode (.imp x y fx hy)⟩
+      · exact .inr ⟨yes,e.symm ▸ Formed.intro (.imp x y fx hy)⟩
     · exact .inl (runLit bad)
   rcases binaryTest h with ⟨i,y,e,h⟩ | h
   · rw [second v h]
     rcases right 4 i y e with no|⟨yes,hy⟩
     · exact .inl no
-    · exact .inr ⟨yes,e.symm ▸ formNode (.all i y hy)⟩
+    · exact .inr ⟨yes,e.symm ▸ Formed.intro (.all i y hy)⟩
   · exact .inl (runLit h)
 
 private def base : B.Raw.A := B.Raw.A.id.tl.tl
@@ -160,7 +94,7 @@ private def successor : B.Raw.A := .add index (.lit 1)
 private theorem stage {c i z w : M} (stack : Stack Formed i z)
     (h : Runs (B.Raw.A.makeStep (.lit 0) (.comp inspectNode B.Raw.A.id.tl))
       (pair c (pair i z)) w) :
-    ∃ u, w = pair u z ∧ Value Formed (S i) u := by
+    ∃ u, w = pair u z ∧ Fold.Value Formed (S i) u := by
   let a := pair c (pair i z)
   have old : ∀ v, Runs base a v → v = z :=
     fun _ h => tlOf (fun _ hh => sndOf hh) h
@@ -206,7 +140,7 @@ end Formation
 /-- A scan that returns one on the premise supplies exactly the
 formation table consumed by LA34.agree. -/
 theorem formedOfRun {c : M} (h : Runs B.Raw.wf c (num 1)) : Formed c :=
-  Fold.fold (x := c) (f := Formation.inspectNode) formed_def
+  Fold.fold (x := c) (f := Formation.inspectNode) formedDef
     (fun _ _ _ stack step => Formation.stage stack step) h
 
 #print axioms formedOfRun
