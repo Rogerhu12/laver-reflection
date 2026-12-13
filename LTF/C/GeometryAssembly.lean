@@ -1,3 +1,4 @@
+import LTF.C.TableClosure
 import LTF.C.Absorption
 import LTF.C.GeometryEscape
 import LTF.C.IterationBuild
@@ -30,10 +31,9 @@ structure Remaining where
   limit : Rule seed limits
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
-  closure : Rule products onCarrier
   readings : Rule ready Distribution.readings
-  interpolate : Rule ticket request
-  agree : Rule interpolationBody Height.compatible
+  interpolate : Rule Before.input Before.needed
+  agree : Rule Before.body Height.compatible
   transport : Rule system Diagonal.transport
 
 section
@@ -76,7 +76,7 @@ def graphStep (a : Remaining) : Rule ready LocalProduct.graphs := by
   have c := h.first.first
   have ends := Seq.pair ((Seq.mp.liftTree unit).mp c) ((Seq.mp.liftTree generator).mp c)
   have m := (Seq.mp.liftTree total).mp h
-  have u := (Seq.mp.liftTree (units a.readings a.interpolate a.agree)).mp h
+  have u := (Seq.mp.liftTree (units a.readings (Before.later a.interpolate) (Before.laterAgree a.agree))).mp h
   have r := (Seq.mp.liftTree a.readings).mp h
   have b := (Seq.mp.liftTree cover).mp c
   exact (Seq.pair ends (Seq.pair m (Seq.pair u (Seq.pair r b)))).intro.proof
@@ -127,8 +127,8 @@ def setup (a : Remaining) : Rule system LocalProduct.setup := by
     r.first.first.first.first.first.first.first.first.first
   have m := Seq.pair ((Seq.mp.liftTree (graphStep a)).mp r)
     ((Seq.mp.liftTree orbitStep).mp h.first)
-  have l := (Seq.mp.liftTree (localStep a.interpolate a.agree)).mp t
-  have u := (Seq.mp.liftTree (familyStep a.interpolate a.agree)).mp r
+  have l := (Seq.mp.liftTree (localStep (Before.later a.interpolate) (Before.laterAgree a.agree))).mp t
+  have u := (Seq.mp.liftTree (familyStep (Before.later a.interpolate) (Before.laterAgree a.agree))).mp r
   exact (Seq.pair n (Seq.pair m (Seq.pair l
     (Seq.pair u ((Seq.mp.liftTree (criticalStep a)).mp h))))).intro.proof
 
@@ -144,7 +144,8 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have j := bindStep [Right.U,Right.P] (by decide) Iteration.Build.buildP k
   have i := bindStep [Right.L,Orbit.Q,X] (by decide) Iteration.Build.buildQ j
   have h := bindStep [R,segments] (by decide) (chooseG generator) i
-  have m : Rule products ready := retain (parallelRules a.closure single)
+  have m : Rule products ready := retain (parallelRules
+    (Before.closure (Before.early a.interpolate a.agree)) single)
   have f := bindStep [Stage.table] (by decide) table (compose m h)
   have e := bindStep [Stage.carrier,H,A,I,g] (by decide) carrier f
   have d := bindStep [Height.pool] (by decide) Pool.derive e
