@@ -1,10 +1,11 @@
-import LTF.B.NumRule
+import LTF.B.HornEval
+import LTF.B.Concrete
 import LTF.A.Reflection
 
 /-!
-Finite programs for the two binary relations in reflection. Atoms are
-B nodes. Zero is the empty Horn premise, tag 1 is B's pair of numerals
-and tag 2 pairs two conclusions. Formula codes are data inside atoms.
+Finite programs for ordinary translation. Atoms are
+B nodes. Zero is the empty Horn premise.
+Formula codes are data inside atoms.
 -/
 namespace LTF.I.Program
 open Laver.Arith
@@ -16,13 +17,6 @@ abbrev T := Term 10
 def fact (h : T) : Clause := ⟨10, .num 0, .num 0, h⟩
 def one (a h : T) : Clause := ⟨10, a, .num 0, h⟩
 def two (a b h : T) : Clause := ⟨10, a, b, h⟩
-def both (a b : T) := nodeT 2 [a,b]
-def three (a b c h : T) := two (both a b) c h
-def four (a b c d h : T) := two (both a b) (both c d) h
-
-def core : List Clause :=
-  [seedNum, stepNum, two (.var 0) (.var 1) (both (.var 0) (.var 1))]
-
 def eqF (a b : T) := nodeT 0 [a,b]
 def memF (a b : T) := nodeT 1 [a,b]
 def negF (a : T) := nodeT 2 [a]
