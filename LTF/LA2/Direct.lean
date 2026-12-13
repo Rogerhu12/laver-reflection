@@ -41,6 +41,7 @@ private theorem conclusion {x : M} (h : Runs lineTest.child (row q (one 0 o) p) 
   hdOf (a := lineTest.tl) (q := pair (one 0 o) (num 0))
     (fun _ g => tlOf (fun _ hh => lineValue hh) g) h
 
+omit [IsPA M] in
 private theorem tag {n : Nat} {xs : List B.Raw.A} {x y : M}
     (h : Runs (.tag n xs) x y) : ∃ v, y = pair (num n) v := by
   obtain ⟨u,v,hu,_,e⟩ := runPair h

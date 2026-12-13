@@ -135,6 +135,14 @@ theorem hit {p : B.Tape} {c : B.Fm} (ok : B.check (.te B.embedding) p c = true)
   .reductio (q := .ex (.ex counter)) (((obstruct ok).more _).mp (.here _ _))
     ((ruleForbids logic).weak (by intro _ h; cases h))
 
+/-- A model-level test of the whole proposed sequent. No restriction on
+the five ambient entries beyond the specified input conditions is added. -/
+theorem refutation {p : B.Tape} {c : B.Fm} (ok : B.check (.te B.embedding) p c = true)
+    (ρ : Fin 5 → M) (g : SatCtx ρ (inputs p c)) (miss : ¬ sat ρ I.datum.hit) :
+    ¬ r.Logical :=
+  fun logic => miss (soundCtx (hit ok logic) ρ g)
+
+#print axioms refutation
 #print axioms accepts
 #print axioms obstruct
 #print axioms hit

@@ -1,3 +1,4 @@
+import LTF.LA2.Row5
 import LTF.LA2.Pad
 import LTF.LA2.Direct
 import LTF.LA2.Suffix
@@ -19,6 +20,11 @@ set_option maxRecDepth 4096
 #check (Remaining.logic : Remaining → Proof r.context
   (.imp (table r.truth).logic (valid r.truth)))
 #check (necessary : r.Logical → Proof r.plan.localCtx (.neg endsInRefl))
+
+#check (Scan.invalid : Proof [I.Lines.suffix,Scan.tag5,.ex L1.ZFStep.directLane]
+  (.neg (valid r.truth)))
+#check Pad.obstruct
+#check Pad.refutation
 
 theorem excludes (h : Remaining) :
     Proof r.plan.localCtx (.neg endsInRefl) := necessary h.logic
