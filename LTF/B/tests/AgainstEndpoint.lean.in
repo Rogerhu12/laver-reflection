@@ -1,0 +1,24 @@
+/-! Joint test after the C, A and I fragments. Import LTF.I.Scan. -/
+namespace LTF.B.Integration
+open LTF.C.Hilbert Laver.Arith
+
+theorem sameBackend : backend = I.fixedBackend := rfl
+
+theorem onInput (c : UpperInput) :
+    PA (A.Outer.GraphRun I.fixedBackend (dGraph c)) := run c
+
+theorem fromPieces (h : Checked Direct.geometry) (j : Checked Direct.arithmetic) :
+    PA (A.Outer.Generated I.fixedBackend) :=
+  A.Outer.generated_of_graph I.fixedBackend _ (onInput (Direct.assemble h j))
+
+theorem throughScan (c : UpperInput) : PA (A.Outer.Generated I.fixedBackend) :=
+  I.Scan.generated c A.Outer.substituteFixed
+
+#check sameBackend
+#check onInput
+#check fromPieces
+#check throughScan
+#print axioms onInput
+#print axioms fromPieces
+#print axioms throughScan
+end LTF.B.Integration
