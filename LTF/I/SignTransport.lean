@@ -20,7 +20,7 @@ theorem under {n} (h : 5 ≤ n) : (ins n).up = ins (n+1) := by
     apply congrArg Term.var
     apply Fin.ext
     simp only [Fin.val_zero]
-    split <;> omega
+    exact (ite_eq_left (show 0 < n+1-5 by omega)).symm
   · change (ins n j).lift = ins (n+1) j.succ
     unfold ins
     change Term.var (Fin.succ _) = Term.var _
@@ -41,7 +41,7 @@ theorem ST.more (hx : ST n x y) : ST (n+1) x y :=
 
 theorem low (i : Nat) (hi : i < 5) (hn : 5 ≤ n) : ST n (slot i) (slot i) := by
   intro k hk
-  simp only [slot,dif_pos (show i < k by omega),dif_pos (show i < k+1 by omega),Term.sub,ins]
+  simp only [slot,dite_eq_left (show i < k by omega),dite_eq_left (show i < k+1 by omega),Term.sub,ins]
   apply congrArg Term.var
   apply Fin.ext
   dsimp
@@ -49,7 +49,7 @@ theorem low (i : Nat) (hi : i < 5) (hn : 5 ≤ n) : ST n (slot i) (slot i) := by
 
 theorem high (i : Nat) (hi : 5 ≤ i) (hn : i < n) : ST n (slot i) (slot (i+1)) := by
   intro k hk
-  simp only [slot,dif_pos (show i < k by omega),dif_pos (show i+1 < k+1 by omega),Term.sub,ins]
+  simp only [slot,dite_eq_left (show i < k by omega),dite_eq_left (show i+1 < k+1 by omega),Term.sub,ins]
   apply congrArg Term.var
   apply Fin.ext
   dsimp
@@ -100,7 +100,7 @@ theorem ex (hn : 5 ≤ n) {u v : T → F}
 
 theorem read (h : ST n x a) (g : ST n y b) (f : ST n z c) :
     SF n (get x y z) (get a b c) := by
-  unfold SF get Trial.read
+  unfold SF Signs.get Trial.read
   rw [A.Outer.tri_sub,h _ (Nat.le_refl _),g _ (Nat.le_refl _),f _ (Nat.le_refl _)]
 
 theorem mark (h : ST n x a) (g : ST n y b) (f : ST n z c) :
