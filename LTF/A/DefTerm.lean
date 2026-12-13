@@ -51,7 +51,6 @@ theorem app₄ {R : M → M → M → M → Prop} (d : Definable₄ R)
   rw [eq]
   exact hp (ext (f r) (ext (g r) (ext (h r) (fun _ => l r))))
 
-set_option maxHeartbeats 1500000 in
 theorem tb_def₄ : Definable₄ (TB (M := M)) := by
   unfold Definable₄ TB TClosed TStep Gets Drops DropClosed node mark bit pair S
   definable

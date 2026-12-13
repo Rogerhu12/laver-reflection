@@ -8,7 +8,6 @@ open Laver Laver.Arith Laver.Columns
 open Laver.Arith.Term (var num)
 open Laver.Certificate (digit)
 
-set_option maxHeartbeats 1500000
 set_option maxRecDepth 4096
 
 variable {n : Nat}

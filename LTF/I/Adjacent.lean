@@ -91,7 +91,6 @@ def WellFounded : Prop := Proof Γ a.upward
 def Inclusion : Prop := Proof Γ a.preserves
 def Invariant : Prop := Proof Γ a.invariant
 
-set_option maxHeartbeats 1200000 in
 theorem represent (u : a.Unit Γ) (trim : a.Trim Γ) (wf : a.WellFounded Γ)
     (inc : a.Inclusion Γ) (inv : a.Invariant Γ) : Proof Γ a.represented := by
   apply consequence

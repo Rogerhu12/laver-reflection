@@ -24,7 +24,6 @@ theorem bdTruth_spec (ρ : Env n) (c z : Term n) :
   rw [bdTruth,bin,Form.eval_sub,Fm.eval_out,truthBdG_trueAt]
   rfl
 
-set_option maxHeartbeats 1500000 in
 theorem tail_expansion : tailTest = Form.and
     (suffix (.var 4) (.var 1) (.var 3)) (bdTruth (.var 0) (.var 4)) := by
   rfl

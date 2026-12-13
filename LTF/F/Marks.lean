@@ -19,7 +19,6 @@ structure Marks (M : Type) where
   right : ∀ i x y, lt y (node i x y)
 
 namespace Marks
-set_option maxHeartbeats 800000
 variable {M : Type} (D : Marks M)
 
 /-- The endpoint is required for availability even when v is zero. -/

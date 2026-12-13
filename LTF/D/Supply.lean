@@ -7,7 +7,6 @@ namespace LTF.D.Internal.Supply
 open Laver.Arith
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 1200000
 
 variable {n : Nat} {Γ : Context n}
 

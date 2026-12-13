@@ -8,7 +8,6 @@ open Laver.Arith
 open Laver.Arith.Term (var num)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 1800000
 
 variable {n m l : Nat}
 

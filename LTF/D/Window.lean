@@ -7,7 +7,6 @@ namespace LTF.D.Internal
 open Laver.Arith
 open Laver.Arith.Term (var num)
 
-set_option maxHeartbeats 1600000
 set_option maxRecDepth 4096
 
 structure Band (n : Nat) where

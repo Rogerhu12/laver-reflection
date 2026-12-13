@@ -6,7 +6,6 @@ namespace LTF.D.Internal
 
 open LTF.D.Internal.Supply (composed)
 
-set_option maxHeartbeats 1000000
 
 open Laver.Arith
 open Laver.Arith.Term (var num add)

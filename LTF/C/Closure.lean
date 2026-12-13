@@ -68,7 +68,6 @@ variable {W} {I : Type} {c : Ctx W I} {X Y G C r s t x y : I → U}
 theorem cellD (vr : c.Var r) (vx : c.Var x) (vy : c.Var y) :
     c.D (fun i => W.cell (r i) (x i) (y i)) := pm vx vy vr
 
-set_option maxHeartbeats 1200000
 
 theorem gateD (g : Gate) (vX : c.Var X) (vr : c.Var r) (vs : c.Var s)
     (vx : c.Var x) (vy : c.Var y) :

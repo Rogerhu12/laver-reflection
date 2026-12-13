@@ -107,7 +107,6 @@ def numD (n : Nat) (vx : c.Var x) : c.D (fun i => x i = (c.w i).num n) := by
     exact d.congr fun _ => ⟨fun ⟨_,e,h⟩ => by rw [e] at h; exact h,
       fun h => ⟨_,rfl,h⟩⟩
 
-set_option maxHeartbeats 1500000
 
 variable {y z : ∀ i, c.U i}
 

@@ -3,7 +3,6 @@ import LTF.D.Bind
 /-! The first-row test uniformly at the input 2^t, inside PA. -/
 namespace LTF.D.Internal
 
-set_option maxHeartbeats 1500000
 
 open Laver.Arith
 open Laver.Arith.Term (var num add mul pow)

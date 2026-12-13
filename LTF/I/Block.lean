@@ -8,7 +8,6 @@ open LTF.A LTF.A.Model
 
 variable {M : Type} [Ops M] [IsPA M] {n : Nat}
 
-set_option maxHeartbeats 1000000 in
 theorem formBlock (e : Fin n → M) (b l : Tm n) (p : Block 1)
     (hb : tv e b = num p.code) (hl : tv e l = num 1) : bv e (formG b l) := by
   have h := sound (Outer.form_code 1 p) (M := M) Fin.elim0

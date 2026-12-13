@@ -17,13 +17,11 @@ def TLast (B c a v : M) : Prop :=
   ∃ x, lt x B ∧ ∃ y, lt y B ∧ ∃ u, lt u B ∧ ∃ w, lt w B ∧
     TStep (fun d z => TB B d a z) a c v x y u w
 
-set_option maxHeartbeats 1000000 in
 theorem tb_def (B a : M) : Definable₂ (fun c v => TB B c a v) := by
   have dg := gets_def a
   unfold Definable₂ TB TClosed TStep node mark bit pair S
   definable
 
-set_option maxHeartbeats 600000 in
 theorem tlast_def (B a : M) : Definable₂ (fun c v => TLast B c a v) := by
   have d := tb_def B a
   have dg := gets_def a

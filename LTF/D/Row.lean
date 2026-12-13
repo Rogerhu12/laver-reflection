@@ -9,7 +9,6 @@ namespace LTF.D.Internal
 open Laver Laver.Arith
 open Laver.Arith.Term (var num add mul pow)
 
-set_option maxHeartbeats 1000000
 
 variable {n : Nat}
 

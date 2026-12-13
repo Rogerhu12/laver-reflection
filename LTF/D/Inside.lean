@@ -8,7 +8,6 @@ open Laver.Arith.Term (var num add)
 open LTF.D.Internal.Supply (composed tableOK)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 2000000
 
 variable {n : Nat} {Γ : Context n}
 

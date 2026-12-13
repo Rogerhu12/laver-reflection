@@ -54,7 +54,6 @@ def Reports (W : World U) (X Y G A : U) :=
 
 namespace Ctx
 variable {I : Type} {c : Ctx W I} {X Y G A : I → U}
-set_option maxHeartbeats 1500000
 theorem graphCuts (vx : c.Var X) (vy : c.Var Y) (vg : c.Var G) :
     c.D (fun i => W.GraphCuts (c.height i) (X i) (Y i) (G i)) := by
   unfold GraphCuts
