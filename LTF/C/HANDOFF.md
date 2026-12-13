@@ -6,6 +6,15 @@ There is no embedding scheme leaf in the ZF tree.
 
 ## Current geometric deduction
 
+`AppliedCut.checkedFacts : Checked (OpenB.universal AppliedCut.conclusion)`
+is a closed tape for the deductions below. In particular, when X and
+Y are in the domain level and the original graph maps X to Y, the
+restriction to X belongs to the domain level and maps X into Y. The
+membership test gives the range bound on every input in X. `AppliedCut.tail`
+obtains both restrictions on the same strict terminal triple of ordinal
+values. A further argument must identify the images of the corresponding
+rank levels to obtain the analogous restrictions on those levels.
+
 `InternalCut.checkedFacts : Checked (OpenB.universal InternalCut.facts)`
 adds actual power sets and removes the auxiliary pair-closed bound
 from the cut theorem. At either level V, if X and Y are in V and the
@@ -23,11 +32,11 @@ indices, the last two strict steps and nested levels on one hierarchy,
 transitivity, ordinal inclusion, pair and subset closure, and bounded
 restriction in the two levels named by the concrete embedding formula.
 
-`FixedMotion.finish` has result type `Checked Direct.segmentInput`.
+`AppliedCut.finish` has result type `Checked Direct.segmentInput`.
 It still takes the open sequent
-`Seq (FixedMotion.facts :: ChainTail.result :: OpenB.context) Direct.segmentGoal`.
+`Seq (AppliedCut.conclusion :: ChainTail.result :: OpenB.context) Direct.segmentGoal`.
 The latter goal is `Statement.backwards LocalProduct.input`.
-`FixedMotion.consume` uses the exact `Direct.withTail` with this result
+`AppliedCut.consume` uses the exact `Direct.withTail` with this result
 and the separately required `Checked Direct.readout`.
 
 ## Direct interface
@@ -146,5 +155,6 @@ for the concrete deductions, with the three standard dependencies above.
 
 `InternalCut.dataPrf` compiled against the joint B verifier. The
 reported axioms of the endpoint proofs and `InternalCut.checkedFacts`
-are the three standard dependencies listed above. The continuation in
-`InternalCut.finish` is still open with the enlarged set of facts.
+are the three standard dependencies listed above.
+`AppliedCut.dataPrf`, `finish` and `consume` compiled with the same
+reported dependencies. Kernel replay of `LTF.C.AppliedCut` passed.
