@@ -162,16 +162,49 @@ private theorem sameCore (σ τ : Fin 28 → M)
   rw [e0,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13,e14,e15,e19,e23] at h
   exact h
 
+private def Stable (M : Type) [Ops M] (i : Nat) (p : Form n) :=
+  ∀ σ τ : Fin n → M, (∀ j, j.val ≠ i → σ j = τ j) → sat σ p → sat τ p
+
+omit [IsPA M] in
+private theorem hideStable (i k : Nat) (p : Form (n+k))
+    (ok : Stable M (i+k) p) : Stable M i (D.Internal.Supply.hide n k p) := by
+  induction k with
+  | zero => exact ok
+  | succ k ih =>
+    rw [D.Internal.Supply.hide]
+    apply ih
+    intro σ τ same h
+    rw [sat_ex] at h ⊢
+    obtain ⟨x,hx⟩ := h
+    refine ⟨x,ok _ _ ?_ hx⟩
+    intro j
+    refine Fin.cases ?_ (fun l ne => ?_) j
+    · exact fun _ => rfl
+    · exact same l (fun e => ne (congrArg Nat.succ e))
+
+private theorem coreStable : Stable M 16 visitCore := by
+  intro σ τ same
+  exact sameCore σ τ
+    (same 0 (by decide)) (same 1 (by decide)) (same 2 (by decide))
+    (same 3 (by decide)) (same 4 (by decide)) (same 5 (by decide))
+    (same 6 (by decide)) (same 7 (by decide)) (same 8 (by decide))
+    (same 9 (by decide)) (same 10 (by decide)) (same 11 (by decide))
+    (same 12 (by decide)) (same 13 (by decide)) (same 14 (by decide))
+    (same 15 (by decide)) (same 19 (by decide)) (same 23 (by decide))
+
+private theorem visitStable : Stable M 1 visit :=
+  hideStable (n := 13) 1 15 visitCore coreStable
+
 /-- The constant-test visit has no occurrence of the second input. -/
 theorem visitInput (ρ : Fin 9 → M) (k x y t y' : M)
     (h : sat (ext t (ext y (ext x (ext k ρ)))) visit) :
     sat (ext t (ext y' (ext x (ext k ρ)))) visit := by
-  change sat (ext t (ext y (ext x (ext k ρ)))) (D.Internal.Supply.hide 13 15 visitCore) at h
-  change sat (ext t (ext y' (ext x (ext k ρ)))) (D.Internal.Supply.hide 13 15 visitCore)
-  simp only [D.Internal.Supply.hide,sat_ex] at h ⊢
-  obtain ⟨s,b,c,d,a,o,p,w,v,x₁,x₂,x₃,x₄,x₅,x₆,hη⟩ := h
-  refine ⟨s,b,c,d,a,o,p,w,v,x₁,x₂,x₃,x₄,x₅,x₆,?_⟩
-  refine sameCore _ _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hη <;> rfl
+  refine visitStable _ _ ?_ h
+  intro j
+  refine Fin.cases ?_ (fun l => ?_) j
+  · exact fun _ => rfl
+  · refine Fin.cases ?_ (fun _ _ => rfl) l
+    exact fun ne => (ne rfl).elim
 
 end
 
