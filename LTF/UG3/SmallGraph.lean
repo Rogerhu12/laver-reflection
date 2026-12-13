@@ -27,16 +27,21 @@ private def inSource (i a : Fin 140) := conj (mem i.val 82) (rank i a)
 private def sourceRules := all 128 (all 121 (imp (inSource 128 121) (RankPair.rule 128 121)))
 private def ambient := (Square.rankData.change 27 82).change D 84
 
+private def baseLambda := conj (OpenB.read (B.EmbeddingFormula.limit (82 : Fin 100)))
+  (OpenB.read (B.EmbeddingFormula.rankStage (82 : Fin 100) 84))
+private def atLambdaRank : Rule baseLambda ambient := Alpha.sound 96 _ _ (by decide +kernel)
+private def unroll : Rule ambient (ex 20 sourceRules) := by
+  have z : Seq [] (imp ambient (ex 20 sourceRules)) :=
+    ((Seq.mp.liftTree (.generalize 27 (.generalize D common))).inst 82
+      (by decide +kernel)).inst 84 (by decide +kernel)
+  exact z.proof
 private def atLambda : Rule seed (ex 20 sourceRules) := by
   let s := conj (OpenB.read (B.EmbeddingFormula.limit (82 : Fin 100)))
     (OpenB.read (B.EmbeddingFormula.rankStage (82 : Fin 100) 84))
   have h : Seq [seed] seed := Seq.top
   have t := h.second.first
   have r : Seq [seed] s := Seq.pair t.first t.second.second.second.second.first
-  have a : Seq [seed] ambient := (Seq.mp.liftTree (Alpha.sound 96 s ambient (by decide))).mp r
-  have b : Seq [seed] (imp ambient (ex 20 sourceRules)) :=
-    ((Seq.mp.liftTree (.generalize 27 (.generalize D common))).inst 82 (by decide)).inst 84 (by decide)
-  exact (b.mp a).intro.proof
+  exact ((Seq.mp.liftTree (LTF.U1.cut atLambdaRank unroll)).mp r).intro.proof
 
 private def chainEnd : Rule seed (mem 90 82) := by
   have h : Seq [seed] seed := Seq.top

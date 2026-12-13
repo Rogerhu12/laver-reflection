@@ -83,7 +83,9 @@ private def compareMap : Rule resident (imp evaluated (imp imageEntries
       (conj (conj (mem 61 107) (mem 75 107)) (record 107 74 61 75)))) :=
     (((((r.inst 66 (by decide +kernel)).inst 61 (by decide +kernel)).inst 62 (by decide +kernel)).inst 74
       (by decide +kernel)).inst 61 (by decide +kernel)).inst 75 (by decide +kernel)
-  have f := (Seq.mp.liftTree Relative.onGraph).mp h.second.first
+  have f : Seq Γ (all 80 (all 81 (imp (mem 80 D)
+      (imp (edge F 80 81) (query 108 80 81))))) :=
+    Alpha.convert ((Seq.mp.liftTree Relative.onGraph).mp h.second.first) (by decide)
   have v66 : Seq Γ (imp (mem 66 D) (imp (edge F 66 74) (query 108 66 74))) :=
     (f.inst 66 (by decide)).inst 74 (by decide)
   have v61 : Seq Γ (imp (mem 61 D) (imp (edge F 61 61) (query 108 61 61))) :=

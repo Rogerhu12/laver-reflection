@@ -49,7 +49,7 @@ def derive (unit : Rule carrierData (elt I)) (generator : Rule carrierData (elt 
 
 /-- A regression at the consumer, separate from the leaf proofs. The
     unedited U1 record still includes the obstructed dirty projection. -/
-example (a : Geometry.Inputs) (period : Arithmetic.OrbitInputs)
+def consumer (a : Geometry.Inputs) (period : Arithmetic.OrbitInputs)
     (digits : Arithmetic.CodeInputs) : B.UpperInput := by
   let d := derive a.unit a.generator a.cover a.total a.units
   exact U1.upper { a with
@@ -66,6 +66,11 @@ example (a : Geometry.Inputs) (period : Arithmetic.OrbitInputs)
     boundTrans := d.boundTrans
     right := d.right } period digits
 
+theorem checked (a : Geometry.Inputs) (period : Arithmetic.OrbitInputs)
+    (digits : Arithmetic.CodeInputs) :
+    B.check .zf (consumer a period digits).tape (B.X.upper B.embedding B.sigmaHat) = true :=
+  (consumer a period digits).correct
+
 example : Rule ticket Guard.guarded := UG3.cleanStep
 example : Rule ticket Corrected.recognize := UG3.cleanStep
 example : Rule interpolationBody Corrected.oldTrace := Corrected.old
@@ -73,6 +78,8 @@ example : Rule interpolationBody Corrected.oldTrace := Corrected.old
 #check Corrected.simultaneous
 #check Corrected.retain
 #print axioms derive
+#print axioms consumer
+#print axioms checked
 #print axioms Corrected.guardedAt
 #print axioms Corrected.simultaneous
 #print axioms Corrected.retain

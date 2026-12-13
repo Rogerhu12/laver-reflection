@@ -147,4 +147,25 @@ def boundExists : Rule layered (imp (valid 108 106) (imp (layer 116 117)
     exact Seq.witness small (b.weak.mp Seq.top)
   exact u.intro.intro.intro.proof
 
+def targetIndices : Rule (valid 108 106)
+    (conj (RankHeight.frame 106) (RankHeight.test 106 107)) := by
+  have h : Seq [valid 108 106] modelHeight := ⟨heights⟩
+  exact (Seq.pair h.first ((Seq.mp.liftTree indexTest).mp h)).intro.proof
+
+def imageOrdinal : Rule layered (imp (valid 108 106) (imp (mem 61 27)
+    (imp (edge 108 61 70) (RankHeight.ordinal 70)))) := by
+  let Γ := [edge 108 61 70,mem 61 27,valid 108 106,layered]
+  have h : Seq Γ layered := Seq.top.weak.weak.weak
+  have v : Seq Γ (valid 108 106) := Seq.top.weak.weak
+  have a := (Seq.mp.liftTree transmits).mp (Seq.pair h v)
+  have b : Seq Γ (imp (mem 61 27) (RankHeight.ordinal 61)) :=
+    ((Seq.mp.liftTree Interpolation.belowGamma).mp h).inst 61 (by decide)
+  have z : Seq Γ (imp (query 108 61 70)
+      (imp (RankHeight.ordinal 61) (RankHeight.ordinal 70))) :=
+    (a.inst 61 (by decide)).inst 70 (by decide)
+  have e : Seq Γ (iff (query 108 61 70) (edge 108 61 70)) :=
+    (((Seq.mp.liftTree (.generalize 20 (.generalize 21 (.generalize 22
+      EntryCanon.canonical)))).inst 108 (by decide)).inst 61 (by decide)).inst 70 (by decide)
+  exact ((z.mp (e.second.mp Seq.top)).mp (b.mp Seq.top.weak)).intro.intro.intro.intro.proof
+
 end LTF.UG3.Small

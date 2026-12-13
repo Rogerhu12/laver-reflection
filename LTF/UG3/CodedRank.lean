@@ -15,7 +15,7 @@ private def allIn (r x : Nat) := all 31 (imp (mem 31 r) (imp (mem 31 34) (mem x 
 private def someAt (r x : Nat) := within r 31 (conj (mem 31 34) (mem x 31))
 private def full (r : Nat) := all 31 (imp (mem 31 r) (imp (mem 31 34)
   (all 32 (imp (mem 32 r) (imp (mem 32 31) (allIn r 32))))))
-private def checkAt (r x y : Nat) := within r 34 (conj (mem 34 31)
+def checkAt (r x y : Nat) := within r 34 (conj (mem 34 31)
   (conj (allIn r x) (conj (someAt r y) (imp (allIn r y) (full r)))))
 private def subAt (r : Nat) := all 31 (imp (mem 31 r) (imp (mem 31 34) (mem 31 32)))
 private def child (r : Nat) := within r 33 (conj (mem 33 32)
@@ -49,7 +49,7 @@ private def uniformCode : Proves (full 3) (full 4) :=
   Three.bind 31 n31 (Three.combine (Three.atom 31 34 n31 n34) (Three.bind 32 n32
     (Three.combine (Three.atom 32 31 n32 n31) every32 (by repeat' first | decide | constructor)) (by repeat' first | decide | constructor)) (by repeat' first | decide | constructor)) (by repeat' first | decide | constructor)
 
-private def read32 : Proves (checkAt 3 32 33) (checkAt 4 32 33) := by
+def read32 : Proves (checkAt 3 32 33) (checkAt 4 32 33) := by
   have a := Three.combine every33 uniformCode (by repeat' first | decide | constructor)
   have b := Three.andBoth some33 a (by repeat' first | decide | constructor)
   have c := Three.andBoth every32 b (by repeat' first | decide | constructor)

@@ -41,7 +41,7 @@ private def readSmall : Rule (accurate D) (imp (localExists D) (existsIn D)) := 
 def down : Rule (accurate 91) (imp (accurate D) (imp reverseTest reflectAt)) := by
   let Γ := [existsIn 91,reverseTest,accurate D,accurate 91]
   have r : Seq Γ reverseTest := Seq.top.weak
-  have s := ((Seq.mp.liftTree enterLarge).mp Seq.top.weak.weak.weak).mp Seq.top
+  have s : Seq Γ (localExists 91) := ((Seq.mp.liftTree enterLarge).mp Seq.top.weak.weak.weak).mp Seq.top
   exact (((Seq.mp.liftTree readSmall).mp Seq.top.weak.weak).mp (r.mp s)).intro.intro.intro.intro.proof
 
 def moves := all small (all 119 (imp imagePositions

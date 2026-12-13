@@ -13,7 +13,7 @@ set_option maxRecDepth 8192
 structure Inclusion (Γ Δ : List Formula) where
   use : ∀ {p}, Seq Γ p → Seq Δ p
 
-variable {Γ Δ Ω : List Formula} {n i j k a b c : Nat} {p q : Formula}
+variable {Γ Δ Ω : List Formula} {n : Nat}
 
 def add (Γ : List Formula) (r : Formula) : Inclusion Γ (r::Γ) := ⟨fun h => h.weak⟩
 def Inclusion.thenDo (e : Inclusion Γ Δ) (f : Inclusion Δ Ω) : Inclusion Γ Ω :=
@@ -42,6 +42,8 @@ inductive Coded (Γ : List Formula) : Formula → Nat → Type where
       (l : Coded Γ p a) (r : Coded Γ q b) : Coded Γ (imp p q) c
   | binder {i p a c} (high : 80 ≤ c) (d : Seq Γ (built 4 c (name i) a))
       (t : Coded Γ p a) : Coded Γ (all i p) c
+
+variable {i j k a b c : Nat} {p q : Formula}
 
 def Coded.member (t : Coded Γ p c) : Seq Γ (mem c 7) := by
   cases t with
@@ -76,7 +78,7 @@ private def withNot (ha : 80 ≤ a) (d : Seq Γ unaryLicense) (m : Seq Γ (mem a
   exact Seq.obtainEx h (f z (by unfold z; omega))
     (above (by unfold z; omega)) (outside (by unfold z; omega))
 
-def compileCode (p : Formula) (h : p.bound ≤ n) (d : Indices Γ n)
+def compileCode {Γ : List Formula} {n : Nat} {q : Formula} (p : Formula) (h : p.bound ≤ n) (d : Indices Γ n)
     (f : ∀ (Δ : List Formula) c, Inclusion Γ Δ → Coded Δ p c → Seq Δ q) :
     Seq Γ q := by
   cases p with
@@ -102,7 +104,7 @@ def compileCode (p : Formula) (h : p.bound ≤ n) (d : Indices Γ n)
     simp only [bound] at h
     apply compileCode p (by omega) d
     intro Δ a e x
-    apply compileCode r (by omega) (d.extend e)
+    apply compileCode (Γ := Δ) r (by omega) (d.extend e)
     intro Ω b g y
     have k := e.thenDo g
     apply withBinary (by decide) (by decide) x.high y.high (k.use d.arrow)
