@@ -59,6 +59,15 @@ theorem cover (unit : a.Unit Q) {P : Form 14}
   Proof.reductio (q := .eq (.num 0) (.num 0)) (.refl _)
     ((obstruction unit choose order).more _)
 
+/-- Use the pre-existing L1 construction interface when the caller
+already bundles the T leaves. The corresponding Remaining.inc field
+is always available directly through inc. -/
+theorem coverOfConstruction (domain : q.Domain r.selected)
+    (window : Proof r.selected Endpoint.available) (build : Top.Construction a R) :
+    Proof (r.qualified q) (Rows.cover a) := by
+  obtain ⟨P,choose,fields⟩ := build
+  exact cover (Endpoint.unitRow domain window) choose fields.order
+
 /-- Check the original four-input deduction as well as the shorter
 proof used on the actual endpoint. -/
 theorem viaRows (domain : q.Domain r.selected) (window : Proof r.selected Endpoint.available)
@@ -92,6 +101,7 @@ example (domain : q.Domain r.selected) (forward : q.Forward r.selected)
 #print axioms coverTest
 #print axioms obstruction
 #print axioms cover
+#print axioms coverOfConstruction
 #print axioms cut
 #print axioms viaRows
 #print axioms wf
