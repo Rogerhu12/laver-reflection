@@ -76,18 +76,35 @@ theorem pairing (h : M) (ij : i ≠ j) (ik : i ≠ k) (il : i ≠ l)
   intro y dy u hu
   exact pairRoot h ik il jk jl kl u x y (hu.1.2 i ij x hv.1.1) hu.1.1 dx dy
 
-/-- Use the checker codes themselves at the literal interface. -/
+/-- Symbolic expansion by constructor. Keeping the variable indices
+open avoids evaluating closed natural powers in the coding function. -/
+def emptyFormula (i j : Nat) :=
+  B.ZFHelpers.exF i (.all j (.neg (.mem j i)))
+
+def pairFormula (i j k l : Nat) : B.Fm :=
+  .all i (.all j (B.ZFHelpers.exF k (.all l (B.ZFHelpers.iffF
+    (.mem l k) (B.ZFHelpers.orF (.eq l i) (.eq l j))))))
+
+theorem emptyRaw (i j : Nat) :
+    (num (emptyFormula i j).code : M) = emptyCode (num i) (num j) := by
+  simp only [emptyFormula,B.ZFHelpers.exF,B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons]
+  <;> rfl
+
+theorem pairRaw (i j k l : Nat) :
+    (num (pairFormula i j k l).code : M) = pairCode (num i) (num j) (num k) (num l) := by
+  simp only [pairFormula,B.ZFHelpers.exF,B.ZFHelpers.iffF,B.ZFHelpers.andF,
+    B.ZFHelpers.orF,B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons]
+  <;> rfl
+
 theorem emptyLabelCode :
     (num (B.ZAx.empty.form.code) : M) = emptyCode (num 0) (num 7) := by
-  change (num (B.ZFHelpers.exF 0 (.all 7 (.neg (.mem 7 0)))).code : M) = _
-  simp only [B.ZFHelpers.exF,B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons]
-  <;> rfl
+  have e : B.ZAx.empty.form = emptyFormula 0 7 := rfl
+  exact (congrArg (fun a : B.Fm => (num a.code : M)) e).trans (emptyRaw 0 7)
 
 theorem pairLabelCode :
     (num (B.ZAx.pair.form.code) : M) = pairCode (num 0) (num 1) (num 2) (num 3) := by
-  simp only [B.ZAx.form,B.ZFHelpers.exF,B.ZFHelpers.iffF,B.ZFHelpers.andF,
-    B.ZFHelpers.orF,B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons]
-  <;> rfl
+  have e : B.ZAx.pair.form = pairFormula 0 1 2 3 := rfl
+  exact (congrArg (fun a : B.Fm => (num a.code : M)) e).trans (pairRaw 0 1 2 3)
 
 private theorem distinct {a b : Nat} (ne : a ≠ b) : (num a : M) ≠ num b :=
   fun h => ne (num_inj.mp h)
