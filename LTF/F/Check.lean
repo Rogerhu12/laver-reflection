@@ -1,5 +1,7 @@
 import LTF.F.Saturation
 import LTF.F.Strong
+import LTF.F.Omega
+import LTF.F.Endpoint
 
 namespace LTF.F.Check
 open Bounded
@@ -22,7 +24,10 @@ example : ¬ Hit (.eq (.var 0) (.var 1)) 1 [2] 2 := by
   cases ys with
   | nil => cases len
   | cons x xs =>
-    have e : xs = [] := by cases xs <;> simp_all only [List.length_cons, List.length_nil, Nat.succ.injEq, Nat.succ_ne_zero]
+    have e : xs = [] := by
+      cases xs with
+      | nil => rfl
+      | cons y ys => cases len
     subst xs
     change x = 2 at he
     exact (Nat.ne_of_lt (small x (by simp))) he
@@ -56,6 +61,8 @@ example : ∃ j, 5 ≤ j ∧ ∃ r, run j r ∧ Hit body 1 [4,7] r := by
     (fun x => ⟨x+1, fun _ hk _ hr => Nat.le_trans hk hr⟩) body 1 [4,7] ?_ 5
   exact ⟨3,2, Nat.lt_succ_self 2, rfl⟩
 
+#check Omega.Bottom.returnBlock
+#check Endpoint.reflect
 #check Schedule.elementary
 #check Internal.Trace.atValue
 #check Internal.Triple.uniform
