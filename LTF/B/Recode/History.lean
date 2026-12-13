@@ -14,10 +14,14 @@ def History (s b : M) := ∀ x, bit s x → lt x b ∧
 
 def Saved (p : M) := ∃ s b, History s b ∧ bit s p
 
-theorem savedDefinable : Definable (Saved (M := M)) := by
-  have db : Definable (Built (M := M)) := builtDefinable
-  unfold Saved History HeadCheck.row bit pair S
+private theorem suffixDefinable (P : M → Prop) (db : Definable P) :
+    Definable (fun p => ∃ s b, (∀ x, bit s x → lt x b ∧
+      (x = num 0 ∨ ∃ q r t, x = HeadCheck.row q r t ∧ P q ∧ bit s t)) ∧ bit s p) := by
+  unfold HeadCheck.row bit pair S
   definable
+
+theorem savedDefinable : Definable (Saved (M := M)) :=
+  suffixDefinable Built builtDefinable
 
 variable [IsPA M]
 

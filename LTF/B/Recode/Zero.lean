@@ -135,4 +135,9 @@ theorem icOfAxioms
     I.Direct.Recode I.Direct.implementation I.Direct.independent :=
   icOfOrigins (fun _ _ _ => wfPositive) origin scheme logical special program
 
+#print axioms mpProduced
+#print axioms genProduced
+#print axioms readProduced
+#print axioms icOfAxioms
+
 end LTF.B.Recode
