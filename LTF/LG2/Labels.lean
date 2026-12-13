@@ -1,4 +1,4 @@
-import LTF.Endpoint.Fixed
+import LTF.LG2.Visit
 
 /-! Raw labels for the fixed interpretation, in arbitrary PA models.
 The member slot is used by the range restriction. It is absent from
@@ -8,7 +8,7 @@ open Laver.Arith
 open LTF.A.Model
 open LTF.Endpoint (q source)
 open LTF.G.UnitPA (numeric numeric_spec positive positive_spec)
-open LTF.G.UnitPA.Coded (visit reading truthTag number_below)
+open LTF.G.UnitPA.Coded (reading truthTag number_below)
 open LTF.D.Internal.Supply (hide)
 
 set_option maxRecDepth 4096
@@ -29,29 +29,12 @@ private theorem descriptor (ρ : Fin 8 → M) (z k x y t : M)
   obtain ⟨s,H,N,B,P,X,L,R,u,w,_⟩ := h
   exact ⟨s,H,N,B,P,X,L,R,u,w⟩
 
-/-- Under a fresh variable, move just the second slot to that variable. -/
-private def moveMember : Laver.Arith.Sub 13 14 :=
-  Fin.cases (.var 1) (Fin.cases (.var 0) (fun i => .var i.succ.succ.succ))
-
-set_option maxHeartbeats 2000000 in
-private theorem unused : visit.sub moveMember = visit.lift := by rfl
-
-private theorem moveVisit (σ : Fin 11 → M) (t y b : M)
-    (h : sat (ext t (ext y σ)) visit) : sat (ext t (ext b σ)) visit := by
-  have v := (sat_lift _ b visit).mpr h
-  rw [← unused, sat_sub] at v
-  have e : (fun i => val (ext b (ext t (ext y σ))) (moveMember i)) = ext t (ext b σ) := by
-    funext i
-    refine Fin.cases ?_ (fun j => ?_) i
-    · rfl
-    refine Fin.cases ?_ (fun _ => ?_) j <;> rfl
-  rw [e] at v
-  exact v
-
 private theorem tagAt (σ : Fin 9 → M) (k x y t : M) :
     sat (ext t (ext y (ext x (ext k σ)))) truthTag.lift.lift.lift.lift ↔
       sat σ truthTag := by
   rw [sat_lift, sat_lift, sat_lift, sat_lift]
+
+variable [IsPA M]
 
 private theorem moveReading (ρ : Fin 8 → M) (z k x y t b : M)
     (off : ¬ sat (ext z ρ) q.record)
@@ -96,8 +79,6 @@ theorem moveRead (ρ : Fin 8 → M) (z k x y : M)
   exact (sat_and _ source.query.inRange.lift source.visit).mpr
     ⟨(sat_lift ..).mpr inp,moveReading ρ z k x y
       (val (ext y σ) source.query.answer) (rootLabel M) off read.2⟩
-
-variable [IsPA M]
 
 theorem notRecord (ρ : Fin 8 → M) : ¬ sat (ext (rootLabel M) ρ) q.record := by
   intro h
