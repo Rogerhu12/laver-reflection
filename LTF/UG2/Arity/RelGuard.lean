@@ -88,15 +88,15 @@ def arrowPremise := conj (mem 59 71) (conj (mem 58 71) arrowCode)
 def binderPremise := conj (mem 54 70) (conj (mem 60 71) binderCode)
 def guards := conj guardPremise (conj arrowPremise binderPremise)
 
-private def equations (v u : Nat) := imp (Tuple.maps 48 70 v)
-  (conj (atomRule 48 70 u 1 (mem 45 46)) (arrowRule 48 71 u))
+private def equations (v u : Nat) := all 48 (imp (Tuple.maps 48 70 v)
+  (conj (atomRule 48 70 u 1 (mem 45 46)) (arrowRule 48 71 u)))
 
 private def evaluate : Rule guards (imp (equations 84 72) (condition 74 84 72)) := by
   let Γ := [update 74 48 54 70 84,equations 84 72,guards]
   have p : Seq Γ (update 74 48 54 70 84) := Seq.top
   have e : Seq Γ (equations 84 72) := Seq.top.weak
   have g : Seq Γ guards := Seq.top.weak.weak
-  have m := e.mp p.first
+  have m := e.spec.mp p.first
   have l : Seq Γ (imp guardPremise (iff (query 72 59 48) (guardValue 48))) :=
     (m.first.spec.inst 100 (by decide)).inst 59 (by decide)
   have r : Seq Γ (imp arrowPremise
@@ -117,7 +117,8 @@ def conditionLeft : Rule bigLeft (imp guards (condition 74 84 72)) := by
   have k := a.weak.mp Seq.top
   have l := Seq.gen 74 (Seq.pair k.second.first k.second.second.second.first).intro
     (clearSlots (by decide +kernel))
-  have b : Seq [bigLeft] (equations 84 72) := l.inst 48 (by decide)
+  have b : Seq [bigLeft] (equations 84 72) :=
+    Seq.gen 48 (l.inst 48 (by decide)) (clearSlots (by decide +kernel))
   exact (((Seq.mp.liftTree evaluate).mp Seq.top).mp b.weak).intro.intro.proof
 
 def conditionRight : Rule bigRight (imp guards (condition 75 85 73)) := by
@@ -126,7 +127,8 @@ def conditionRight : Rule bigRight (imp guards (condition 75 85 73)) := by
   have k := a.weak.mp Seq.top
   have l := Seq.gen 75 (Seq.pair k.second.first k.second.second.second.first).intro
     (clearSlots (by decide +kernel))
-  have b : Seq [bigRight] (equations 85 73) := l.inst 48 (by decide)
+  have b : Seq [bigRight] (equations 85 73) :=
+    Seq.gen 48 (l.inst 48 (by decide)) (clearSlots (by decide +kernel))
   let u := Tree.generalize 74 (Tree.generalize 84 (Tree.generalize 72 evaluate))
   have c : Seq [bigRight] (imp guards (imp (equations 85 73) (condition 75 85 73))) :=
     (((Seq.mp.liftTree u).inst 75 (by decide)).inst 85 (by decide)).inst 73 (by decide)

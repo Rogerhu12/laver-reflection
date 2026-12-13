@@ -1,7 +1,7 @@
 import LTF.UG2.Arity.RelTruth
 
-/- G14. Internal-arity restriction, adapted from integration/UG1 at eba7b8f,
-LTF/UG1/RelNumeral.lean. -/
+/- G14. Internal-arity restriction. Adapted from integration/UG1,
+LTF/UG1/RelNumeral.lean (blob affccb8010fed77302bbe7394c16b3476bbda06c). -/
 /-! The five constructor tags are pairwise disjoint. Foundation on a
 two-element set gives cancellation of the von Neumann successor. -/
 namespace LTF.UG2.Arity
@@ -124,8 +124,11 @@ private def nextDiff (i j : Nat) (a : i < 4) (b : j < 4)
         have x : Seq Δ (predAt i 60) := Seq.top.weak
         have y : Seq Δ (predAt j 61) := Seq.top
         have e := ((Seq.mp.liftTree cancel).mp x.second).mp y.second
+        have sc : (number i 60).change 60 61 = number i 61 := by
+          rcases tiny i a with rfl|rfl|rfl|rfl <;> rfl
         have z : Seq Δ (number i 61) := by
-          rcases tiny i a with rfl|rfl|rfl|rfl <;> exact eqMove e x.first (by decide)
+          rw [← sc]
+          exact eqMove e x.first (by rcases tiny i a with rfl|rfl|rfl|rfl <;> decide)
         exact Seq.boom y.first (g.weak.weak.mp z)
       · simp [Fresh,predAt,Γ,conj,occurs,freeNum,succAt,Formula.iff]
     · simp [Fresh,Γ,freeNum]
@@ -138,9 +141,8 @@ private def increasing : ∀ i j : Nat, i < j → j ≤ 4 → Tree (clash i j)
   | i+1, j+1, h, b => nextDiff i j (by omega) (by omega) (increasing i j (by omega) (by omega))
 
 def different (i j : Nat) (a : i ≤ 4) (b : j ≤ 4) (n : i ≠ j) : Tree (clash i j) := by
-  by_cases h : i < j
-  · exact increasing i j h b
-  · have k : Seq [number j 15,number i 15] (neg (number i 15)) :=
+  exact if h : i < j then increasing i j h b else by
+    have k : Seq [number j 15,number i 15] (neg (number i 15)) :=
       (Seq.mp.liftTree (increasing j i (by omega) a)).mp Seq.top
     exact (Seq.deny Seq.top.weak k).intro.proof
 

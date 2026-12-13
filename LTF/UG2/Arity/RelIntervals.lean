@@ -1,3 +1,4 @@
+import LTF.UG2.Separate
 import LTF.UG2.Arity.RelBound
 import LTF.UG2.Arity.RelQuantifier
 
@@ -46,21 +47,13 @@ def floorLaw := all 0 (iff (mem 0 80) (conj (mem 0 67) floorTest))
 def ceilLaw := all 0 (iff (mem 0 81) (conj (mem 0 67) ceilTest))
 def limitData := conj (bounds 30 67) (conj floorLaw ceilLaw)
 
-private def lower : Tree (ex 80 floorLaw) := by
-  let p := floorTest
-  let s := all p.domain (ex p.subset p.defining)
-  have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
-    h.inst 67 (by decide +kernel)
-  exact (convert m (q := ex 80 floorLaw) (by decide +kernel)).proof
+private def lower : Tree (ex 80 floorLaw) :=
+  Separate.atNames (floorTest) 67 80 (by decide) (by decide) (by decide)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-private def upper : Tree (ex 81 ceilLaw) := by
-  let p := ceilTest
-  let s := all p.domain (ex p.subset p.defining)
-  have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
-    h.inst 67 (by decide +kernel)
-  exact (convert m (q := ex 81 ceilLaw) (by decide +kernel)).proof
+private def upper : Tree (ex 81 ceilLaw) :=
+  Separate.atNames (ceilTest) 67 81 (by decide) (by decide) (by decide)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 def limitsExist : Tree (Height.block [67,80,81] limitData) := by
   have d : Seq [] (Height.block [67,80,81] limitData) := by

@@ -1,3 +1,4 @@
+import LTF.UG2.Separate
 import LTF.UG2.Arity.RelEvaluation
 
 /- G14. Internal-arity restriction, adapted from integration/UG1 at eba7b8f,
@@ -20,13 +21,9 @@ def keep (w : Nat) := ex 54 (ex 55 (conj (cell 30 w 54 55) (value 54 55)))
 def lawAt (w : Nat) := iff (mem w 88) (conj (mem w 67) (keep w))
 def law := all 0 (lawAt 0)
 
-def collect : Tree (ex 88 law) := by
-  let p := keep 0
-  let s := all p.domain (ex p.subset p.defining)
-  have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
-    h.inst 67 (by decide +kernel)
-  exact (align m (q := ex 88 law) (by decide +kernel)).proof
+def collect : Tree (ex 88 law) :=
+  Separate.atNames (keep 0) 67 88 (by decide) (by decide) (by decide)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 def cleanResult : Rule law (clean 88) := by
   let Γ := [mem 0 88,law]
