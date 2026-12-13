@@ -177,7 +177,9 @@ theorem unit_pos (i : R) : t.op (num 0) (S i) = t.res (S i) := by
     unfold Definable P Rem S
     apply dp_ex
     apply dp_and
-    · exact app₂ (t.defrow (num 0)) (dt_add (dt_var 1) (dt_const (num 1))) (dt_var 0)
+    · exact app₂ (R := fun j u => t.op (num 0) j = u)
+        (f := fun σ : Fin 2 → R => add (σ 1) (num 1)) (g := fun σ => σ 0)
+        (t.defrow (num 0)) (dt_add (dt_var 1) (dt_const (num 1))) (dt_var 0)
     · definable
   have eq {j : R} (h : P j) : t.op (num 0) (S j) = t.res (S j) := by
     obtain ⟨u,e,r⟩ := h
@@ -237,7 +239,9 @@ private theorem row_rise {a : R} (ha : lt a (pow (num 2) s))
     unfold Definable P
     apply dp_all
     apply dp_imp
-    · exact app₂ (t.defrow a) (dt_add (dt_var 1) (dt_const (num 1))) (dt_var 0)
+    · exact app₂ (R := fun j u => t.op a j = u)
+        (f := fun σ : Fin 2 → R => add (σ 1) (num 1)) (g := fun σ => σ 0)
+        (t.defrow a) (dt_add (dt_var 1) (dt_const (num 1))) (dt_var 0)
     · definable
   suffices h : P i from h _ rfl
   apply induction_on i df

@@ -321,7 +321,14 @@ theorem reach {T : R → R → R} {i j n : R}
   have dp : Definable P := adv_def s M H (T i) (f := fun k => T k (num 0))
     (g := fun k => T k (num 1)) (h := fun k => T k (num 2))
     (de (num 0)) (de (num 1)) (de (num 2))
-  have dm : Definable (fun k => lt i k → le k n → P k) := by unfold le; definable
+  have dm : Definable (fun k => lt i k → le k n → P k) := by
+    unfold Definable
+    apply dp_imp
+    · apply dp_lt <;> definable
+    apply dp_imp
+    · unfold le
+      definable
+    · exact dp
   have u := g i (le_of_lt (lt_of_lt_of_le ij jn))
   have b (k : R) (hk : le k n) := advance_iff a u (g k hk) hh
   apply (b _ jn).mp
@@ -377,7 +384,8 @@ private theorem sat_col (ρ : Fin n → R) (h b x : Term n) (hb : lt (num 0) (va
   · intro g i hi
     rw [sat_adj]
       <;> try simpa only [val_lift] using hb
-    simpa only [val_lift,val,sat] using g.rise i hi
+    simp only [val_lift,val,sat]
+    exact g.rise i hi
 
 private theorem sat_hit (ρ : Fin n → R) (b t w u v i : Term n)
     (hb : lt (num 0) (val ρ b)) :
@@ -758,7 +766,8 @@ private theorem holdsPath (ρ : Fin n → R) (b h t c v y : Term n)
     refine ⟨dig d Y (num 0),?_⟩
     rw [sat_and,sat_read]
     refine ⟨?_,?_⟩
-    · simpa only [radix,Laver.Arith.next,val_lift,val,eb,eh,ey] using digit hd Y (num 0)
+    · simp only [radix,Laver.Arith.next,val_lift,val,eb,eh,ey]
+      exact digit hd Y (num 0)
     · unfold path at st
       refine step_to _ _ _ _ _ _ hs st ?_ ?_ ?_ ?_ ?_ <;>
         simp only [val_lift,val,eb,eh,et,ec] <;> rfl
@@ -774,7 +783,8 @@ private theorem holdsPath (ρ : Fin n → R) (b h t c v y : Term n)
     refine ⟨dig d Y (num 144),?_⟩
     rw [sat_and,sat_read]
     refine ⟨?_,?_⟩
-    · simpa only [radix,Laver.Arith.next,val_lift,val,eb,eh,ey] using digit hd Y (num 144)
+    · simp only [radix,Laver.Arith.next,val_lift,val,eb,eh,ey]
+      exact digit hd Y (num 144)
     · simp only [digitLessF,sat_ex,sat_and,sat_read,sat,val_lift,val,eb,eh,ev]
       exact ⟨_,_,digit hs _ _,digit hs _ _,last⟩
 

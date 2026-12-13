@@ -71,7 +71,7 @@ theorem code_inj {p q : R} {a b : Fin 6 → R} (e : code p a = code q b) :
 
 theorem output_bounds (hy : ValidM h t y) (hb : BelowM y b) (hc : lt b c)
     {q : R} {a : Fin 6 → R} (e : y = code q a) : lt q c ∧ ∀ i, lt (a i) c := by
-  have nz : y ≠ num 0 := by rw [e]; exact code_ne_zero ..
+  have nz : y ≠ num 0 := by rw [e]; exact code_ne_zero q a
   obtain ⟨p,v,ev,_,g,inc,_⟩ := hy.resolve_left nz
   obtain ⟨u,z,ez,top⟩ := hb.resolve_left nz
   obtain ⟨pq,va⟩ := code_inj (ev.symm.trans e)
