@@ -1,3 +1,4 @@
+import LTF.C.Growth
 import LTF.C.Endpoint
 import LTF.C.ChainTail
 import LTF.C.NoCycles
@@ -112,4 +113,16 @@ open World
 #print axioms Hilbert.Endpoint.derive
 #print axioms Hilbert.Endpoint.low
 #print axioms Hilbert.Endpoint.high
+#check Hilbert.NatTrans.derive
+#print axioms Hilbert.NatTrans.derive
+#check Hilbert.CriticalMove.up
+#print axioms Hilbert.CriticalMove.up
+#check Hilbert.InitialIndex.derive
+#print axioms Hilbert.InitialIndex.derive
+#check Hilbert.Predecessor.derive
+#print axioms Hilbert.Predecessor.derive
+#check Hilbert.Growth.derive
+#print axioms Hilbert.Growth.derive
+#check Hilbert.Motion.members
+#print axioms Hilbert.Motion.members
 end LTF.C
