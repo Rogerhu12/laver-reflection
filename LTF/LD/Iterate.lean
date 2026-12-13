@@ -206,6 +206,7 @@ private theorem tickPair {k z w : M}
   rw [eu] at hu'
   exact hs i ⟨S t,by rw [add_succ,ht]⟩ a b hm hu'
 
+omit [IsPA M] in
 private theorem conclude {k a b : M}
     (h : Runs (.iter nextPair (.lit (pairAt 0)) .id) k (pair a b)) :
     Runs (B.Raw.instanceCode B.embedding) k (pack 0 a (num B.embedding.body.code)) :=

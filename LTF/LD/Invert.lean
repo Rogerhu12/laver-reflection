@@ -27,7 +27,7 @@ private theorem fixedAtom (η : Fin 8 → M) (h : sat η L1.ZFStep.fixedLane) :
 private def Issues (ρ : Fin 10 → M) (q p w l : M) (c : Clause) : Prop :=
   ∀ γ : Fin c.arity → M,
     val γ c.head = recCode (row q (one 0 (one 8 (ρ 2))) p) w l (ρ 0) →
-    Holds fixedRules (val γ c.lhs) → sat ρ ticketCases
+    Holds fixedRules (val γ c.lhs) → q = ρ 0 ∧ sat ρ ticketCases
 
 private theorem skipSafe (ρ : Fin 10 → M) (q p w l : M) {c : Clause}
     (h : SafeHead M c) : Issues ρ q p w l c := by
@@ -39,13 +39,14 @@ variable [IsPA M]
 private theorem projections {q p m w l c d u v k : M}
     (e : recCode (row d (one 0 (one 8 k)) (num 0)) u v d =
       recCode (row q (one 0 (one 8 m)) p) w l c) :
-    m = k ∧ c = d := by
+    m = k ∧ c = d ∧ q = d := by
   have tail := (pair_inj e).2
   have tape := (pair_inj tail).1
   have rule := (pair_inj (pair_inj (pair_inj (pair_inj tape).1).2).2).1
   have tag := (pair_inj (pair_inj rule).2).1
   exact ⟨(pair_inj (pair_inj tag).2).1.symm,
-    (pair_inj (pair_inj (pair_inj (pair_inj tail).2).2).2).1.symm⟩
+    (pair_inj (pair_inj (pair_inj (pair_inj tail).2).2).2).1.symm,
+    (pair_inj (pair_inj (pair_inj tape).1).2).1.symm⟩
 
 private theorem singleIssue (ρ : Fin 10 → M) (q p w l : M) :
     Issues ρ q p w l (direct embedding) := by
@@ -55,6 +56,7 @@ private theorem singleIssue (ρ : Fin 10 → M) (q p w l : M) :
   let t := singleT (nodeT 8 [.var 0]) a
   have eq := projections (d := val γ a) (k := γ 0) (u := val γ t.span)
     (v := val γ t.len) (q := q) (m := ρ 2) (p := p) (w := w) (l := l) (c := ρ 0) e
+  refine ⟨eq.2.2.trans eq.2.1.symm,?_⟩
   simp only [ticketCases,sat_ex,sat_and]
   refine ⟨γ 0,γ 1,γ 2,?_,?_⟩
   · rw [ticketAt,satHolds]
@@ -64,7 +66,7 @@ private theorem singleIssue (ρ : Fin 10 → M) (q p w l : M) :
     apply False.elim
     apply no
     rw [ordinary,sat_and]
-    exact ⟨eq.1,eq.2⟩
+    exact ⟨eq.1,eq.2.1⟩
 
 private theorem offsetIssue (ρ : Fin 10 → M) (q p w l : M) :
     Issues ρ q p w l (extra embedding) := by
@@ -75,6 +77,7 @@ private theorem offsetIssue (ρ : Fin 10 → M) (q p w l : M) :
   have eq := projections (d := val γ a) (k := add (add (γ 0) (num 1)) (num 2))
     (u := val γ t.span) (v := val γ t.len) (q := q) (m := ρ 2) (p := p)
     (w := w) (l := l) (c := ρ 0) e
+  refine ⟨eq.2.2.trans eq.2.1.symm,?_⟩
   simp only [ticketCases,sat_ex,sat_and]
   refine ⟨γ 0,γ 1,γ 2,?_,?_⟩
   · rw [ticketAt,satHolds]
@@ -82,7 +85,7 @@ private theorem offsetIssue (ρ : Fin 10 → M) (q p w l : M) :
   · rw [sat]
     intro _
     simp only [L1.Back.extra,sat_and]
-    exact ⟨eq.1,eq.2⟩
+    exact ⟨eq.1,eq.2.1⟩
 
 private theorem ticketDistinct {n : Nat} (γ : Fin n → M) (i a b : Term n)
     (d w l q : M) (e : val γ (ticket i a b) = recCode d w l q) : False := by
@@ -110,6 +113,18 @@ private theorem issued (ρ : Fin 10 → M) (q p w l : M)
   · exact skipSafe ρ q p w l (librarySafe (stepBlock 1 (by decide)).typed _ h)
   · exact skipSafe ρ q p w l (librarySafe (condBlock embedding sigmaHat).typed _ h)
 
+theorem hornHead (ρ : Fin 10 → M) (q p : M)
+    (e : ρ 3 = row q (one 0 (one 8 (ρ 2))) p) (h : sat ρ L1.Back.horn) :
+    q = ρ 0 ∧ sat ρ ticketCases := by
+  rw [L1.Back.horn,skip,sat_sub,skip,sat_sub] at h
+  obtain ⟨w,l,hp⟩ := fixedAtom _ h
+  change Holds fixedRules (recCode (ρ 3) w l (ρ 0)) at hp
+  rw [e] at hp
+  have hn : recCode (row q (one 0 (one 8 (ρ 2))) p) w l (ρ 0) ≠ num 0 :=
+    nonzero _ _
+  obtain ⟨c,hc,γ,head,prev,_⟩ := lastRule hn hp
+  exact issued ρ q p w l c hc γ head prev
+
 /-- D02b1 at the exact selected context, retaining both skipped slots. -/
 theorem invert (r : I.Lines.Reading) :
     Proof (L1.Back.horn :: L1.Back.current r) L1.Back.ticketCases := by
@@ -122,13 +137,6 @@ theorem invert (r : I.Lines.Reading) :
   obtain ⟨q,p,e⟩ := tag
   change ρ 3 = row q (one 0 (one 8 (ρ 2))) p at e
   have h : sat ρ L1.Back.horn := ctx _ (.head _)
-  rw [L1.Back.horn,skip,sat_sub,skip,sat_sub] at h
-  obtain ⟨w,l,hp⟩ := fixedAtom _ h
-  change Holds fixedRules (recCode (ρ 3) w l (ρ 0)) at hp
-  rw [e] at hp
-  have hn : recCode (row q (one 0 (one 8 (ρ 2))) p) w l (ρ 0) ≠ num 0 :=
-    nonzero _ _
-  obtain ⟨c,hc,γ,head,prev,_⟩ := lastRule hn hp
-  exact issued ρ q p w l c hc γ head prev
+  exact (hornHead ρ q p e h).2
 
 end LTF.LD
