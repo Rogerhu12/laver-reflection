@@ -1,4 +1,4 @@
-import LTF.LA34.Diagram
+import LTF.LA34.Rules
 
 /-! Agreement uses internal codes throughout. A formation table need
 only contain the root and identify a legal constructor with its children

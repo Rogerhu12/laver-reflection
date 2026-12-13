@@ -1,5 +1,5 @@
 import LTF.LA34.Collapse
-import LTF.LA34.Valuation
+import LTF.LA34.Rules
 import LTF.B.Classify
 
 /-! Evaluate the actual masks of Endpoint.Signs on an arbitrary PA
@@ -17,36 +17,6 @@ set_option maxRecDepth 4096
 set_option maxHeartbeats 1200000
 
 variable {M : Type} [Ops M] {n : Nat}
-
-def negCode (x : M) := pair (num 2) (pair x (num 0))
-def binaryCode (k : Nat) (x y : M) := pair (num k) (pair x (pair y (num 0)))
-
-def Atoms (s c e : M) : Prop :=
-  ∀ i j, (c = binaryCode 0 i j → ¬ mark s c e) ∧
-    (c = binaryCode 1 i j → ¬ mark s c e)
-
-def Connectives (p s c e : M) : Prop :=
-  ∀ x, (c = negCode x → mark p x e ∧ (mark s c e ↔ ¬ mark s x e)) ∧
-    (∀ y, c = binaryCode 3 x y →
-      mark p x e ∧ mark p y e ∧ (mark s c e ↔ (mark s x e → mark s y e)))
-
-def Binders (D : M → Prop) (b p s c e : M) : Prop :=
-  ∀ i y, c = binaryCode 4 i y →
-    (mark s c e → ∀ x, lt x b → D x →
-      ∃ v, Update e i x v ∧ mark p y v ∧ mark s y v) ∧
-    (¬ mark s c e → ∃ x, D x ∧
-      ∃ v, Update e i x v ∧ mark p y v ∧ ¬ mark s y v)
-
-def Diagram (D : M → Prop) (b p s : M) : Prop :=
-  ∀ c e, mark p c e → Atoms s c e ∧ Connectives p s c e ∧ Binders D b p s c e
-
-def Positive (D : M → Prop) (c e : M) : Prop :=
-  ∀ b, ∃ p s, mark p c e ∧ mark s c e ∧ Diagram D b p s
-
-def Assigned (D : M → Prop) (e : M) : Prop := ∀ j x, Value e j x → D x
-
-def ValidAt (D : M → Prop) (c : M) : Prop :=
-  ∀ e, Assigned D e → Positive D c e
 
 def domain (ρ : Fin 6 → M) (x : M) : Prop :=
   sat (ext x (ext (num 0) (ext (num 0) (ext (num 0)
@@ -95,9 +65,7 @@ private theorem valueAt (σ : Fin n → M) (e j x : T)
     sat σ (Signs.value e j x n) ↔ Value (val σ (e n)) (val σ (j n)) (val σ (x n)) := by
   change (¬ sat σ (Signs.get e j x n) →
     sat σ (.and (.neg (.ex (Signs.get e j (slot n) (n+1)))) (.eq (x n) (.num 1)))) ↔ _
-  rw [sat_and,sat,sat_ex]
-  simp only [Signs.get,sat_read,he,hj]
-  simp only [vz]
+  simp only [sat_and,sat,sat_ex,Signs.get,sat_read,he,hj,vz]
   constructor
   · intro h
     by_cases g : Gets (val σ (e n)) (val σ (j n)) (val σ (x n))
@@ -148,7 +116,7 @@ private theorem updateAt (σ : Fin 17 → M) :
       Update (σ 4) (σ 3) (σ 1) (σ 0) := by
   rw [Signs.update,LaverReflection.both,sat_and]
   apply and_congr
-  · exact valueAt σ _ _ _ (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+  · exact valueAt σ (slot 16) (slot 13) (slot 15) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
   simp only [LaverReflection.each,LaverReflection.arr,LaverReflection.no,
     LaverReflection.eqn,sat]
   apply forall_congr'
@@ -179,7 +147,7 @@ private theorem binderAt (σ : Fin 13 → M) :
       Binders (domain (fun i => σ (param 7 i))) (σ 4) (σ 3) (σ 2) (σ 1) (σ 0) := by
   simp only [Signs.binder,LaverReflection.each,LaverReflection.both,LaverReflection.arr,
     LaverReflection.eqn,LaverReflection.no,LaverReflection.someF,LaverReflection.less,
-    Signs.hit,sat_and,sat,sat_ex,signAt,domAt,updateAt]
+    Signs.hit,sat_and,sat,sat_ex,signAt,Nat.reduceAdd,domAt,updateAt]
   <;> rfl
 
 private theorem positiveAt (ρ : Fin 6 → M) (c e : M) :
@@ -187,7 +155,7 @@ private theorem positiveAt (ρ : Fin 6 → M) (c e : M) :
       Positive (domain ρ) c e := by
   simp only [Signs.positive,LaverReflection.each,LaverReflection.someF,
     LaverReflection.both,LaverReflection.arr,Signs.hit,sat_and,sat_ex,sat,signAt,
-    atomAt,connectAt,binderAt]
+    Nat.reduceAdd,atomAt,connectAt,binderAt]
   <;> rfl
 
 private theorem assignedAt (ρ : Fin 6 → M) (c e : M) :
@@ -212,7 +180,7 @@ theorem truthAt (ρ : Fin 6 → M) (c : M) :
     sat (ext c ρ) Signs.truth ↔ ValidAt (domain ρ) c := by
   change sat (ext c ρ) (Signs.holds world (slot 6) 7) ↔ _
   simp only [Signs.holds,LaverReflection.each,LaverReflection.arr,sat,
-    assignedAt,positiveAt,ValidAt]
+    Nat.reduceAdd,assignedAt,positiveAt,ValidAt]
 
 #print axioms truthAt
 end LTF.LA34

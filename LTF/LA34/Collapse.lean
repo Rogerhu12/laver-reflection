@@ -12,7 +12,7 @@ open LTF.D.Internal.Supply (hide)
 open LTF.F.Internal (skip)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 4000000
 variable {M : Type} [Ops M]
 
 private def bot (M : Type) [Ops M] : M := pair (num 0) (num 0)
@@ -38,7 +38,7 @@ private theorem botNotRecord (ρ : Fin 8 → M) : ¬ sat (ext (bot M) ρ) q.reco
   let f : Fin 9 → M := ext N (ext B (ext X (ext (num 3) (ext (num 4)
     (ext P (ext L (ext (num 1) (ext (num 2) Fin.elim0))))))))
   have e : pair (num 0) (num 0) = pair s (pair H (A.Model.pack f)) := recEq
-  exact B.HeadCheck.nonzero _ _ (pair_inj e).2.symm
+  exact _root_.LTF.B.HeadCheck.nonzero _ _ (pair_inj e).2.symm
 
 private theorem botEmpty (ρ : Fin 8 → M) (y : M) : ¬ sat (ext y (ext (bot M) ρ)) edge := by
   intro h
@@ -54,7 +54,7 @@ private theorem botEmpty (ρ : Fin 8 → M) (y : M) : ¬ sat (ext y (ext (bot M)
   have rr := source.answer_domain ρ _ _ y (bot M) ((source.apply_args ..).mp (out n))
   obtain ⟨p,hp,_⟩ := (source.range_spec ..).mp rr
   obtain ⟨t,b,e⟩ := (positive_spec ..).mp hp
-  exact B.HeadCheck.nonzero p t
+  exact _root_.LTF.B.HeadCheck.nonzero p t
     (pair_inj (show pair (num 0) (num 0) = pair (pair p t) b from e)).1.symm
 
 private theorem cutBot (ρ : Fin 8 → M) (y z : M) (h : sat (ext y (ext z ρ)) cut) :
@@ -86,7 +86,7 @@ private theorem readBot (ρ : Fin 8 → M) (z k x y : M)
       (x = val ρ G.UnitPA.Data.zero ∧ sat (ext v (ext z ρ)) source.range) ∧
         ((sat (ext z ρ) truthTag → sat (ext t (ext v (ext x (ext k (ext z ρ))))) visit) ∧
          (¬ sat (ext z ρ) truthTag → sat (ext t (ext v (ext x (ext k (ext z ρ))))) E.Coded.readAt)) := by
-    change sat _ (.and (.and (.eq (.var 1) G.UnitPA.Data.zero.lift.lift.lift.lift)
+    change sat _ (Form.and (Form.and (.eq (.var 1) G.UnitPA.Data.zero.lift.lift.lift.lift)
       (skip (skip source.range))).lift (reading E.Coded.readAt)) ↔ _
     simp only [sat_and, sat_lift, I.sat_skip, reading, sat, val_lift]
     <;> rfl
@@ -172,34 +172,41 @@ private theorem twoAt (k : Nat) (σ : Fin (8+k) → M) (s : Form 10) (i j : Fin 
   · rfl
   refine Fin.cases ?_ (fun _ => ?_) t <;> rfl
 
-/-- The default value of assignments lies in the domain. -/
-theorem oneWell (ρ : Fin 8 → M) : sat (ext (num 1) ρ) (Raw.well Signs.interior) := by
+private theorem botWell (ρ : Fin 8 → M) (s : Form 10)
+    (nil : ∀ y, ¬ sat (ext y (ext (bot M) ρ)) s) :
+    sat (ext (num 1) ρ) (Raw.well s) := by
   have e : (num 1 : M) = bot M := B.HeadCheck.numCons 0 0
   rw [e]
-  simp only [Raw.well, sat, sat_ex, sat_and, twoAt]
+  simp only [Raw.well, sat, sat_ex, sat_and, twoAt 2, twoAt 3, twoAt 4]
   intro bad
   obtain ⟨z,hz,step⟩ := bad
   obtain ⟨y,_,h⟩ := step (bot M) hz
-  exact interiorEmpty ρ y h
+  exact nil y h
 
-private theorem noPairs (ρ : Fin 8 → M) (x y z : M) :
-    ¬ sat (ext z (ext x (ext y ρ))) (Raw.reads Signs.interior 3 0 1 2) := by
+private theorem noPairs (ρ : Fin 8 → M) (s : Form 10)
+    (nil : ∀ y, ¬ sat (ext y (ext (bot M) ρ)) s)
+    (botIn : ∀ y z, sat (ext y (ext z ρ)) s → sat (ext (bot M) (ext z ρ)) s)
+    (x y z : M) :
+    ¬ sat (ext z (ext x (ext y ρ))) (Raw.reads s 3 0 1 2) := by
   intro h
-  simp only [Raw.reads, Raw.double, sat_ex, sat_and, sat, sat_iff, twoAt] at h
+  simp only [Raw.reads, Raw.double, sat_ex, sat_and, sat, sat_iff, twoAt 4, twoAt 7] at h
   obtain ⟨w,_,a,b,ha,hb,hw⟩ := h
-  have inA : sat (ext x (ext a ρ)) Signs.interior :=
+  have inA : sat (ext x (ext a ρ)) s :=
     (ha x).mpr (fun hn => (hn rfl).elim)
-  have inB : sat (ext x (ext b ρ)) Signs.interior :=
+  have inB : sat (ext x (ext b ρ)) s :=
     (hb x).mpr (fun hn => (hn rfl).elim)
-  have inW : sat (ext a (ext w ρ)) Signs.interior :=
+  have inW : sat (ext a (ext w ρ)) s :=
     (hw a).mpr (fun hn => (hn rfl).elim)
-  have eq : bot M ≠ a → bot M = b := (hw (bot M)).mp (interiorBot ρ a w inW)
+  have eq : bot M ≠ a → bot M = b := (hw (bot M)).mp (botIn a w inW)
   have ne : bot M ≠ a := by
     intro e
     rw [← e] at inA
-    exact interiorEmpty ρ x inA
+    exact nil x inA
   rw [← eq ne] at inB
-  exact interiorEmpty ρ x inB
+  exact nil x inB
+
+theorem oneWell (ρ : Fin 8 → M) : sat (ext (num 1) ρ) (Raw.well Signs.interior) :=
+  botWell ρ _ (interiorEmpty ρ)
 
 /-- No two labels have an internally witnessed bisimulation here.
 This also rules out a positive membership atom, which needs such a witness. -/
@@ -208,7 +215,7 @@ theorem noSim (ρ : Fin 8 → M) (x y : M) :
   intro h
   rw [Raw.sim, sat_ex] at h
   obtain ⟨z,hz⟩ := h
-  exact noPairs ρ x y z ((sat_and ..).mp hz).2
+  exact noPairs ρ _ (interiorEmpty ρ) (interiorBot ρ) x y z ((sat_and ..).mp hz).2
 
 #print axioms oneWell
 #print axioms noSim

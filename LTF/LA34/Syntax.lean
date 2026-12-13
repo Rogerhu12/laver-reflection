@@ -61,9 +61,9 @@ theorem Formed.node {z : M} (h : Formed z) : Node Formed z := by
   exact descend (tree z hz) (fun x _ hx => ⟨w,hx,tree⟩)
 
 theorem Formed.intro {z : M} (h : Node Formed z) : Formed z := by
-  have hd : Definable (fun c => lt c (S z) ∧ (c = z ∨ Formed c)) := by
-    have f := formedDef (M := M)
-    definable
+  have hd : Definable (fun c => lt c (S z) ∧ (c = z ∨ Formed c)) :=
+    dp_and (dp_lt (dt_var 0) (dt_const (S z)))
+      (dp_or (dp_eq (dt_var 0) (dt_const z)) (app₁ formedDef (dt_var 0)))
   obtain ⟨w,put,get⟩ := B.HeadCheck.table hd (S z)
   refine ⟨w,put z (lt_succ_self z) ⟨lt_succ_self z,.inl rfl⟩,?_⟩
   intro c hc

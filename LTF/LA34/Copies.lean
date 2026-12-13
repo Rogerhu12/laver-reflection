@@ -106,7 +106,7 @@ theorem clone (L B e r h : M) : ∃ g, Cloned L B e r h g := by
     have d := copyDef L B e
     unfold P mark bit pair S
     definable
-  obtain ⟨g,put,get⟩ := B.HeadCheck.table dp
+  obtain ⟨g,put,get⟩ := _root_.LTF.B.HeadCheck.table dp
     (pair (pair r h) (pair e (limit L B e h)))
   refine ⟨g,?_⟩
   intro c v

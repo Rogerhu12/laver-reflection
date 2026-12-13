@@ -16,6 +16,7 @@ private theorem scanRow {a r p q : M} (wf ax : B.Raw.A)
     (h : Runs (B.Raw.raw wf ax) (pair (row a r p) q) (num 1)) :
     Runs wf q (num 1) := by
   let t := row a r p
+  unfold B.Raw.raw at h
   obtain ⟨u,v,hu,hv,⟨_,hz⟩|⟨_,ok⟩⟩ := runIf h
   · exact (oneNe (runLit hz)).elim
   obtain ⟨scan,output⟩ := runBoth ok
@@ -37,6 +38,7 @@ private theorem scanRow {a r p q : M} (wf ax : B.Raw.A)
     (fun _ f => tlOf h1 f) hc
   have h2 : ∀ w, Runs B.Raw.A.id.hd t w →
       w = pair (num 0) (pair a (pair r (num 0))) := fun _ g => fstOf g
+  unfold good at first
   obtain ⟨x,hx,check⟩ := runComp (runBoth (runBoth first).2).1
   have ex : x = a := hdOf (a := B.Raw.A.id.hd.tl) (q := pair r (num 0))
     (fun _ f => tlOf h2 f) hx
