@@ -103,46 +103,45 @@ theorem prf (ρ : Fin n → M) (d q : Term n) :
   rw [A.Outer.bin, B.prfTE_sub] at h
   exact h
 
-private theorem last (truth : Form 7) (ρ : Fin 6 → M) [IsPA M]
-    (h : sat ρ (.all (valid truth)))
-    (a : sat ρ datum.accepted.lift.lift.lift) :
-    sat ρ (interpreted truth) := by
-  have e : ρ = ext (ρ 0) (ext (ρ 1) (ext (ρ 2)
-      (ext (ρ 3) (ext (ρ 4) (ext (ρ 5) Fin.elim0))))) := by
-    funext j
-    match j with
-    | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ | ⟨3,_⟩ | ⟨4,_⟩ | ⟨5,_⟩ => rfl
-    | ⟨j+6,hj⟩ => omega
-  rw [e, sat_lift, sat_lift, sat_lift, F.Internal.Triple.accepted, sat_and] at a
-  let ρ₀ := ext (ρ 3) (ext (ρ 4) (ext (ρ 5) Fin.elim0))
-  have acc : sat ρ₀ (A.Outer.checked fixedBackend (.var 2) (.var 1) (.var 0)) := a.2
-  have use := h (ρ 3)
-  rw [valid, sat] at use
+private theorem unlift (D : Triple) (ρ : Fin 6 → M)
+    (a : sat ρ D.accepted.lift.lift.lift) :
+    sat (fun i : Fin 3 => ρ i.succ.succ.succ) D.checked := by
+  simp only [Form.lift, sat_sub, Triple.accepted, sat_and] at a
+  exact a.2
+
+/-- Keep the checked formulas abstract while opening their binders.
+The last four equalities are supplied by reduction at the call site. -/
+private theorem replay (D : Triple) (K : A.Outer.Backend) (predicate : Form 8)
+    (checker : Form 2) (truth good : Form 7) (goal : Form 6) (ρ : Fin 6 → M) [IsPA M]
+    (hd : D.checked = A.Outer.checked K (.var 2) (.var 1) (.var 0))
+    (hk : K.prfTE = checker)
+    (hg : good = .imp suffix (.all (.imp predicate (skip truth))))
+    (he : goal = .ex (.ex (.and (A.Outer.instanceGraph (.var 7) (.var 6) (.var 1))
+      (.and (A.Outer.bin K.translate (.var 1) (.var 0)) (skip truth)))))
+    (hp : ∀ e : Fin 8 → M, sat e predicate ↔
+      sat (ext (val e (.var 1)) (ext (val e (.var 0)) Fin.elim0)) checker)
+    (h : sat ρ (.all good)) (a : sat ρ D.accepted.lift.lift.lift) :
+    sat ρ goal := by
+  have acc := unlift D ρ a
+  rw [hd] at acc
+  rw [hg] at h
+  rw [he]
+  simp only [A.Outer.checked, hk, sat_ex, sat_and, A.Outer.instanceGraph, ternary,
+    binary, val_lift, val, sat_skip] at acc ⊢
+  obtain ⟨u,q,inst,tr,chk⟩ := acc
   have same : sat (ext (ρ 3) ρ) suffix := by
     rw [suffix, sat_ex]
     exact ⟨num 0, (sat_suffix ..).mpr (drops_start _)⟩
-  rw [A.Outer.checked, sat_ex] at acc
-  obtain ⟨u,hu⟩ := acc
-  rw [sat_ex] at hu
-  obtain ⟨q,hq⟩ := hu
-  rw [sat_and, sat_and] at hq
-  have chk := hq.2.2
-  rw [binary] at chk
-  have read := use same q
-  rw [sat, sat_skip] at read
-  have head : sat (ext q ρ) truth := by
-    apply read
-    rw [prf]
-    exact chk
-  rw [interpreted, sat_ex]
-  refine ⟨u, (sat_ex ..).mpr ⟨q, (sat_and ..).mpr ⟨?_, (sat_and ..).mpr ⟨?_,?_⟩⟩⟩⟩
-  · have has := hq.1
-    rw [A.Outer.instanceGraph, ternary] at has ⊢
-    exact has
-  · have has := hq.2.1
-    rw [binary] at has ⊢
-    exact has
-  · exact (sat_skip ..).mpr head
+  exact ⟨u,q,inst,tr,(sat_skip ρ (ρ 3) q truth).mp
+    (h (ρ 3) same q ((hp (ext q (ext (ρ 3) ρ))).mpr chk))⟩
+
+private theorem last (truth : Form 7) (ρ : Fin 6 → M) [IsPA M]
+    (h : sat ρ (.all (valid truth)))
+    (a : sat ρ datum.accepted.lift.lift.lift) :
+    sat ρ (interpreted truth) :=
+  replay datum fixedBackend (B.prfAt (.var 1) (.var 0)) B.prfTE truth
+    (valid truth) (interpreted truth) ρ rfl rfl rfl rfl
+    (fun e => prf e (.var 1) (.var 0)) h a
 
 theorem conclude {p : Plan} {truth : Form 7}
     (h : Proof p.localCtx (.all (Code.below (valid truth)))) :

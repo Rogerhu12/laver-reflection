@@ -1,3 +1,7 @@
+import LTF.C.LevelQuery
+import LTF.C.StrictTail
+import LTF.C.Growth
+import LTF.C.Endpoint
 import LTF.C.ChainTail
 import LTF.C.NoCycles
 import LTF.C.Atom
@@ -104,4 +108,34 @@ open World
 #print axioms Hilbert.NoCycles.noLoop
 #check Hilbert.NoCycles.noTwo
 #print axioms Hilbert.NoCycles.noTwo
+#check Hilbert.RankBridge.rule
+#check Hilbert.RankBridge.level
+#check Hilbert.SuccTrans.transfer
+#check Hilbert.Endpoint.derive
+#print axioms Hilbert.Endpoint.derive
+#print axioms Hilbert.Endpoint.low
+#print axioms Hilbert.Endpoint.high
+#check Hilbert.NatTrans.derive
+#print axioms Hilbert.NatTrans.derive
+#check Hilbert.CriticalMove.up
+#print axioms Hilbert.CriticalMove.up
+#check Hilbert.InitialIndex.derive
+#print axioms Hilbert.InitialIndex.derive
+#check Hilbert.Predecessor.derive
+#print axioms Hilbert.Predecessor.derive
+#check Hilbert.Growth.derive
+#print axioms Hilbert.Growth.derive
+#check Hilbert.Motion.members
+#print axioms Hilbert.Motion.members
+#check Hilbert.StrictTail.derive
+#check Hilbert.StrictTail.closedProof
+#print axioms Hilbert.StrictTail.closedProof
+#check Hilbert.RankPair.derive
+#check Hilbert.LimitPair.fromLimit
+#check Hilbert.LevelQuery.closedProof
+#check Hilbert.LevelQuery.domain
+#check Hilbert.LevelQuery.target
+#print axioms Hilbert.LevelQuery.closedProof
+#print axioms Hilbert.LevelQuery.domain
+#print axioms Hilbert.LevelQuery.target
 end LTF.C

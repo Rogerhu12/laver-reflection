@@ -1,5 +1,6 @@
 import LTF.I.Integration
 import LTF.I.PeriodPA
+import LTF.I.Range
 
 /-! Reproduce the types and trust boundary of the package. -/
 namespace LTF.I
@@ -8,6 +9,11 @@ namespace LTF.I
 #check upperFromZF
 #check Instance.singleton
 #check reflection_spec
+#check Translate.ordinaryTotal
+#check Translate.ordinary_output
+#check ordinary_check
+#check backend_check
+#check instance_check
 #check Tables.columnPA
 #check Tables.periodPA
 #check Query.qualify
@@ -18,6 +24,11 @@ namespace LTF.I
 #print axioms upperFromZF
 #print axioms substituteFixed
 #print axioms reflection_spec
+#print axioms Translate.ordinaryTotal
+#print axioms Translate.ordinary_output
+#print axioms ordinary_check
+#print axioms backend_check
+#print axioms instance_check
 #print axioms Query.qualify
 #print axioms Levels.represent
 #print axioms Instruction.classify
