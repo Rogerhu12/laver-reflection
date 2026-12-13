@@ -49,14 +49,26 @@ def renameEx {p q : Formula} {a b : Nat} (h : Seq [] (ex a p))
     obtain rfl := List.mem_singleton.mp hw
     exact f)) h.weak
 
-def innerExists : Tree (ex 111 (row 110 111)) := by
-  let p := inner 110 0
+private def matrix (p : Formula) (a b : Nat) :=
+  all 0 (iff (mem 0 b) (conj (mem 0 a) p))
+
+private def separate (p : Formula) (a b : Nat)
+    (ok : (ex p.subset p.defining).allowed p.domain a = true)
+    (inst : (ex p.subset p.defining).change p.domain a = ex p.subset (matrix p a p.subset))
+    (safe : (matrix p a b).allowed b p.subset = true)
+    (rename : (matrix p a b).change b p.subset = matrix p a p.subset)
+    (free : (ex b (matrix p a b)).occurs p.subset = false) :
+    Tree (ex b (matrix p a b)) := by
   let s := all p.domain (ex p.subset p.defining)
   have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  have z : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset)
-      (conj (mem 0 70) p)))) := h.inst 70 (by decide)
-  exact (renameEx z (b := 111) (q := all 0 (iff (mem 0 111) (conj (mem 0 70) p)))
-    (by decide) (by rfl) (by decide)).proof
+  have z : Seq [] (ex p.subset (matrix p a p.subset)) := by
+    rw [← inst]
+    exact h.inst a ok
+  exact (renameEx z safe rename free).proof
+
+def innerExists : Tree (ex 111 (row 110 111)) :=
+  separate (inner 110 0) 70 111 (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 private def innerIdentify : Rule (inner 110 16) (imp (op 16 112 113) (inside 110 112 113)) := by
   have idp : Seq [] (imp (op 16 102 103) (imp (op 16 112 113)
@@ -115,14 +127,9 @@ def innerRead : Rule (row 110 111) (imp innerBound (all 112 (all 113
   exact (Seq.gen 112 (Seq.gen 113 (Seq.pair f v)
     (clearSlots (by decide))) (clearSlots (by decide))).intro.intro.proof
 
-def outerExists : Tree (ex 58 (table)) := by
-  let p := outer 0
-  let s := all p.domain (ex p.subset p.defining)
-  have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  have z : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset)
-      (conj (mem 0 71) p)))) := h.inst 71 (by decide)
-  exact (renameEx z (b := 58) (q := all 0 (iff (mem 0 58) (conj (mem 0 71) p)))
-    (by decide) (by rfl) (by decide)).proof
+def outerExists : Tree (ex 58 table) :=
+  separate (outer 0) 71 58 (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 private def outerIdentify : Rule (outer 16) (imp (op 16 110 111) (outside 110 111)) := by
   have idp : Seq [] (imp (op 16 104 105) (imp (op 16 110 111)

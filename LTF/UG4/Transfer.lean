@@ -194,7 +194,7 @@ private def unrestricted (a : Assignment) (c : CellTest) (d : ClearTest) :
     ⟨.generalize 3 (.generalize 4 (.generalize 5 (edgesAtFive a c d)))⟩
   have u := ((t.inst 30 (by decide +kernel)).inst 91 (by decide +kernel)).inst 53
     (by decide +kernel)
-  exact Tree.mp (Alpha.sound 80 _ _ (by decide +kernel)) u.proof
+  exact Tree.mp (Alpha.sound 144 _ _ (by decide +kernel)) u.proof
 
 private def restrictToSeg : Rule (onEdges Right.F) Diagonal.transport := by
   have h : Seq [onEdges Right.F] (onEdges Right.F) := Seq.top

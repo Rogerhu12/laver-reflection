@@ -71,7 +71,7 @@ private def below : Seq inner (bad 2) := by
       failure 1 70 71 72,atIndex 1,laws] (failure 2 45 46 65) :=
     Seq.pair h.second.first.weak.weak.weak
       (Seq.pair e.weak.weak.weak (Seq.pair
-        (h.second.second.second.spec.weak.weak.weak.mp Seq.top.weak) Seq.top))
+        (h.second.second.spec.weak.weak.weak.mp Seq.top.weak) Seq.top))
   have b : Seq (neg (mem 65 46)::mem 65 72::neg (bad 2)::inner) (bad 2) :=
     Alpha.convert (Seq.witness 45 (Seq.witness 46 (Seq.witness 65 y))) (by decide)
   have f : Seq (mem 65 72::neg (bad 2)::inner) (mem 65 46) := Seq.raa b Seq.top.weak.weak
