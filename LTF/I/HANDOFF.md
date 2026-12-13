@@ -1,6 +1,6 @@
 # I · Assembly and comparison
 
-The fixed endpoint is `LTF.I.target`. The proof `LTF.I.assemble` is
+The fixed endpoint is `LTF.I.target`. The main theorem `LTF.I.assembleAll` is
 conditional. It constructs an actual first-order PA deduction given its
 local inputs. It does not establish the equivalence unconditionally.
 
@@ -15,14 +15,17 @@ git fetch origin '+refs/heads/ltf/*:refs/remotes/origin/ltf/*'
 git restore -W --source=4d08ff75897a35580ee6fd5adeaf359bf6156c4f LTF/A
 git restore -W --source=d6d64f14d995ca44b3490b49b2962e980cf8f45a LTF/B
 git restore -W --source=4e31da4deb52384e5aa923712ae9ea2d728f2348 LTF/D
+git restore -W --source=196b996211d83eb4fb64edeb61ea072f7ec2272a LTF/E
 git restore -W --source=141878e32302d799eaa1cc8621a8f860c72b6f52 LTF/F
 git restore -W --source=f446665092d9c393814fec4ec3cb6624997dba68 LTF/G
-lake build LTF.I.Assembly LTF.I.PeriodPA
-printf 'import LTF.I.Assembly\n#check LTF.I.assemble\n#print axioms LTF.I.assemble\n' | lake env lean --stdin
+lake build LTF.I.Audit
+lake env lean LTF/I/Audit.lean
 ```
 
-The shared base is `817842b`. C and E enter through obligations. Importing
-their external theorems would not discharge a PA sequent.
+The shared base is `817842b`. C enters through B's exact tape type.
+The earlier F `24bdb5c` supplies Endpoint and Triple. The pin above
+adds selection, component bounds and prefix valuation. E is used for
+the exact index calculations and G for deductions in the shared PA.
 
 ## Fixed formulas and proved adapters
 
@@ -54,7 +57,6 @@ their external theorems would not discharge a PA sequent.
   prefix are bounded. The assignment tail and matrix refer to one list
   in one trial. `Payload.parsed` joins them and `suffixesOfTrace` performs
   induction on the parameter chains.
-
 * `Plan` fixes F's selector, the b+a+1 group count, the two name lists
   and the downward numeral chains. `Plan.convertHeader` is needed because
   the two in A's compiled pair is written as two successors of zero
@@ -62,9 +64,9 @@ their external theorems would not discharge a PA sequent.
   sample cannot be proved by reduction at these pins. Our proof uses
   PA equality replacement before `Component.boundList`.
 
-## Inputs to the assembly
+## Inputs to the short assembly
 
-The plan is a choice of four PA formulas for the auxiliary construction.
+`assemble` takes the following inputs. The plan is a choice of four PA formulas for the auxiliary construction.
 One choice serves every argument. These formulas do not occur in the
 target. The final prefix fixes a common trial and a numeric list.
 
@@ -83,6 +85,64 @@ target. The final prefix fixes a common trial and a numeric list.
 F's model readback, E's finite two-input qualification and G's quotient
 representation do not directly yield these PA sequents. No existence of
 a ZF model is an input.
+
+## Detailed assembly with individual line cases
+
+`assembleAll` replaces just the `Matrix` row above. It retains the other
+eight inputs, with the same providers, and adds the 20 sequents below.
+These are names of propositions in `Dispatch`, `Record`, `Adjacent`
+and `Integration`. Every proof has to work for one common choice of
+
+* `r : Lines.Reading`, the plan, bottom satisfaction predicate on set
+  sentences and the interpretation of the selected scheme at a level
+* `q : Query 8`, the arithmetic tests for a single two-input record
+* `a : Levels`, the two well-foundedness predicates, copy graph, raw
+  membership and simulation at the adjacent levels
+
+These choices of auxiliary syntax are still to be supplied. They cannot
+alter translation, verification, the three outer inputs or partial truth.
+The new sequents are under `Plan.localCtx` or its extensions. This context
+contains the selected assignment, the final trial and the accepted triple.
+It does not contain LT or the family of failures.
+
+| Provider | Proposition | Remaining deduction |
+| --- | --- | --- |
+| B | Lines.Classify | Every tape with a checked conclusion has one of the five head shapes in PA |
+| G | Logical | Interpret the seven logical origins |
+| G | ZF | Interpret a ZF axiom row |
+| E | Make | Construct one record before k, x and y |
+| E | Time | Supply the horizon and actual qualification at the answer column |
+| E | Domain | Supply the low inputs, range and synchronized gate |
+| E | Decision | Produce the opposite sign when the positive guard fails |
+| E | Forward | Exclude a refusal in the presence of the positive guard |
+| E | Reverse | Exclude the opposite guard when the record is read |
+| G | Unit | Represent the raw image of the inclusion |
+| G | Trim | Cut a raw row by upper well-foundedness |
+| G | WellFounded | Infer well-foundedness from all raw members |
+| G | Inclusion | Preserve and reflect well-foundedness along the copy graph |
+| G | Invariant | Transport quotient membership along simulation of the container |
+| G | Top | Construct this numbered instance at m+3 using the record and representation |
+| G | Back | Transfer it one level down |
+| G | Base | Interpret the scheme row from the bottom instance |
+| G | Apply | Validate an MP row from earlier suffixes |
+| G | Generalize | Validate generalization from earlier suffixes |
+| F | Read | Recover the bounded matrix from the interpreted translation on the same list |
+
+The checked tape is stored newest row first. `Lines.valid` ranges over
+its actual suffixes and `Code.below` orders their codes. `Lines.base`
+and `append` supply the induction steps for G's `Lines.allLines`.
+Only a checked, active suffix with tag 8 binds the index m. The scheme
+proof uses G's `descend` with that index, never a universal embedding axiom.
+`Lines.conclude` specializes to the original tape at drop zero and keeps
+both translation witnesses. `Instruction.classify` audits the five shapes
+on ordinary tape codes. It does not supply `Lines.Classify`.
+
+`Query.qualify` fixes Z before checking the two inputs and compares
+the reading at E's answer index with the guard at k+1. `Levels.represent`
+constructs the raw row and the quotient range for every equivalent
+representative. The actual PA formulas for these finite operations and
+the satisfaction predicates remain inputs. E's `fixed_record` and G's
+external `represent` cannot be substituted for the required deductions.
 
 ## Independent check of H at 62c0bd4
 
