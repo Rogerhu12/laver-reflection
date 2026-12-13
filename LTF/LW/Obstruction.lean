@@ -29,7 +29,6 @@ private theorem notRecord (ρ : Fin 8 → M) : ¬ RecAt ρ (zeroLabel M) := by
   rw [← bad] at pos
   exact lt_irrefl _ pos
 
-omit [IsPA M] in
 private theorem cutZero (h : sat (ext x (ext z ρ)) cut) :
     sat (ext (zeroLabel M) (ext z ρ)) cut := by
   rw [cut,sat_ex] at h ⊢
@@ -39,8 +38,7 @@ private theorem cutZero (h : sat (ext x (ext z ρ)) cut) :
   rw [sat_and,I.sat_skip,sat_sub,sat_sub]
   refine ⟨hb.1,?_⟩
   change sat _ (cellBelow (.var 0) (.var 1))
-  apply number_below _ _ _ (num 0)
-  rfl
+  exact number_below (M := M) (n := 10) _ (.var 0) (.var 1) (num 0) rfl
 
 theorem universalMember (e : Elt ρ x z) : Elt ρ (zeroLabel M) z := by
   by_cases recAt : RecAt ρ z
