@@ -79,6 +79,41 @@ private theorem inputs (k u e v : M)
     (e_inst (ext v (ext u (ext e (source k)))) (stable_slot (by decide : 0 < 5))
       (stable_slot (by decide : 1 < 5)) (stable_slot (by decide : 3 < 5))).mpr hu⟩
 
+/-- Discharge the translation premise before unfolding either checker. -/
+private theorem packet_step {a b : Form 3} {i t g : Form 4}
+    (tr : Proof [i, a.lift] t)
+    (code : Proof [] (.imp (Form.and a b).lift (.imp i (.imp t g))))
+    (ρ : Fin 3 → M) (u : M) (h : sat ρ (.and a b)) (hi : sat (ext u ρ) i) :
+    sat (ext u ρ) g := by
+  have ht := sound (Proof.intro (Proof.intro tr)) (ext u ρ)
+  have hc := sound code (ext u ρ)
+  simp only [sat,sat_lift] at ht hc
+  exact hc h hi (ht ((sat_and ..).mp h).1 hi)
+
+private theorem reflect_at (p : Parts) (r : sat (M := M) Fin.elim0 p.sentence)
+    (b a e u v : M) (hs : sat (ext e (ext a (ext b Fin.elim0))) p.shape)
+    (hi : sat (ext v (ext u (ext e (ext a (ext b Fin.elim0))))) p.inst)
+    (ht : sat (ext v (ext u (ext e (ext a (ext b Fin.elim0))))) p.translate)
+    (hp : sat (ext v (ext u (ext e (ext a (ext b Fin.elim0))))) p.proof) :
+    sat (ext e (ext a (ext b Fin.elim0))) p.truth := by
+  simp only [Parts.sentence,sat,sat_and,sat_ex] at r
+  exact r b a e ⟨hs,u,v,hi,ht,hp⟩
+
+private theorem read_row (k d q u : M)
+    (inst : sat (ext u (ext k Fin.elim0)) (instanceGraph fixed (single (.var 1)) (.var 0)))
+    (out : sat (ext u (ext q (ext d (ext k Fin.elim0))))
+      (.ex (.ex (.and (independent.translate.sub row) (independent.proof.sub row)))))
+    (rf : sat (M := M) Fin.elim0 independent.sentence) :
+    sat (ext k Fin.elim0) sigma := by
+  simp only [sat_ex,sat_and,sat_row] at out
+  obtain ⟨e,v,tr,pf⟩ := out
+  obtain ⟨shape,sub⟩ := inputs k u e v inst
+  exact read_fixed k e (reflect_at independent rf (num sigmaBlock.code)
+    (pair k (num 0)) e u v shape sub tr pf)
+
+private theorem translate_fixed : I.TranslateOutput fixedBackend.translate :=
+  I.translateOutput I.Translate.ordinary
+
 private theorem apply_packet (c : B.UpperInput) (changeTape : Tape c)
     (k d q : M) (h : sat (ext q (ext d (ext k Fin.elim0))) (I.Scan.packet c))
     (rf : sat (M := M) Fin.elim0 independent.sentence) :
@@ -89,16 +124,9 @@ private theorem apply_packet (c : B.UpperInput) (changeTape : Tape c)
   let ρ := ext u (ext q (ext d (ext k (M := M) Fin.elim0)))
   have hu : sat ρ (instanceGraph fixed (single (.var 3)) (.var 0)) :=
     (sat_instanceGraph ..).mpr ((sat_instanceGraph ..).mp inst)
-  have ht := sound (Proof.intro (Proof.intro
-    (I.translateOutput I.Translate.ordinary c))) ρ
-  have hconv := sound changeTape ρ
-  simp only [ρ,sat,sat_lift,sat_ex,sat_and,sat_row] at hconv ht
-  have emit := ((sat_and _ (I.emitted c) (B.prfAt (.var 1) (.var 0))).mp h).1
-  obtain ⟨e,v,tr,pf⟩ := hconv h hu (ht emit hu)
-  obtain ⟨shape,sub⟩ := inputs k u e v inst
-  simp only [Parts.sentence,sat,sat_and,sat_ex] at rf
-  exact read_fixed k e
-    (rf (num sigmaBlock.code) (pair k (num 0)) e ⟨shape,u,v,sub,tr,pf⟩)
+  refine read_row k d q u inst ?_ rf
+  exact packet_step (b := B.prfAt (.var 1) (.var 0)) (translate_fixed c)
+    changeTape (ext q (ext d (ext k Fin.elim0))) u h hu
 
 end
 
