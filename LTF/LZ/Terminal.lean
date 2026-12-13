@@ -1,5 +1,6 @@
 import LTF.LZ.Literal
 import LTF.H.Length
+import LTF.A.AssignmentAccess
 
 /-! The three sign failures can occur as actual verified lines, even
 with the prior. The extra local hypotheses must therefore do real work.
@@ -65,12 +66,15 @@ private theorem atSuffix (σ : Fin 6 → M) (t : M) :
   simp only [suffix,sat_ex,sat_suffix]
   <;> rfl
 
-def badLine : Form 7 :=
-  .and (I.Lines.table r.truth).prior
-    (.and (I.Lines.table r.truth).zf (.neg (valid r.truth)))
+def broken (p : Form 7) : Form 7 :=
+  .and (I.Lines.table p).prior
+    (.and (I.Lines.table p).zf (.neg (valid p)))
 
-theorem failure (z : B.ZAx) (hz : flag z.form = false) :
-    Proof [] (.imp (oldest z) (badLine.inst (.num (tape z)))) := by
+def badLine := broken r.truth
+
+private theorem test (p : Form 7) (z : B.ZAx)
+    (no : Proof [] (.neg (p.inst (.num z.form.code)))) :
+    Proof [] (.imp (oldest z) ((broken p).inst (.num (tape z)))) := by
   apply I.consequence
   intro N _ _ σ _
   let t : N := num (tape z)
@@ -82,8 +86,10 @@ theorem failure (z : B.ZAx) (hz : flag z.form = false) :
   have chk : sat θ (B.prfAt (.var 1) (.var 0)) :=
     (I.Lines.prf θ (.var 1) (.var 0)).mpr
       ((I.Lines.prf θ (.num (tape z)) (.num z.form.code)).mp (sound (passes z) θ))
-  change sat (ext t σ) badLine
-  rw [badLine,sat_and,sat_and]
+  change sat (ext t σ) (broken p)
+  rw [broken,sat_and,sat_and]
+  change sat (ext t σ) (Code.below (valid p)) ∧ sat (ext t σ) (.and (.and suffix (.ex (B.prfAt (.var 1) (.var 0))))
+    (I.Instruction.zf (.var 0))) ∧ ¬ sat (ext t σ) (valid p)
   refine ⟨?_,(sat_and ..).mpr ⟨(sat_and ..).mpr ⟨tail,(sat_ex ..).mpr ⟨c,chk⟩⟩,?_⟩,?_⟩
   · obtain ⟨i,hi⟩ := (atSuffix ..).mp tail
     have eq : t = row c (one 0 (one 7 (num z.code))) (num 0) := tapeEq z
@@ -97,16 +103,29 @@ theorem failure (z : B.ZAx) (hz : flag z.form = false) :
   · simp only [I.Instruction.zf,I.Instruction.starts,sat_ex,sat]
     exact ⟨num z.code,c,num 0,tapeEq z⟩
   · intro pos
-    have sign := (I.sat_skip σ t c r.truth).mp (pos tail c chk)
-    exact sound (failsOnEveryTrial z hz) σ ((sat_inst ..).mpr sign)
+    have sign := (I.sat_skip σ t c p).mp (pos tail c chk)
+    exact sound no σ ((sat_inst ..).mpr sign)
+
+theorem failure (z : B.ZAx) (hz : flag z.form = false) :
+    Proof [] (.imp (oldest z) (badLine.inst (.num (tape z)))) :=
+  test r.truth z (failsOnEveryTrial z hz)
+
+private theorem forbid (u : I.Lines.Reading) (h : u.ZF) (z : B.ZAx)
+    (reject : Proof [] (.imp (oldest z) ((broken u.truth).inst (.num (tape z))))) :
+    Proof u.plan.localCtx (.neg (oldest z)) := by
+  apply I.consequence
+  intro N _ _ σ ctx
+  rw [sat]
+  intro last
+  have bad := (sat_inst ..).mp (sound reject σ last)
+  rw [broken,sat_and,sat_and] at bad
+  have full : SatCtx (ext (num (tape z)) σ) u.context :=
+    ((raise_iff _).mpr ctx).cons bad.1
+  exact bad.2.2 (soundCtx h _ full bad.2.1)
 
 theorem excludes (h : r.ZF) (z : B.ZAx) (hz : flag z.form = false) :
-    Proof r.plan.localCtx (.neg (oldest z)) := by
-  apply I.consequence
-  intro N _ _ σ ctx last
-  have bad := (sat_inst ..).mp (sound (failure z hz) σ last)
-  rw [badLine,sat_and,sat_and] at bad
-  exact bad.2.2 (soundCtx h _ (((raise_iff _).mpr ctx).cons bad.1) bad.2.1)
+    Proof r.plan.localCtx (.neg (oldest z)) :=
+  forbid r h z (failure z hz)
 
 /-- The standalone obstruction is itself proved in PA. The six-slot
 local context is intentionally absent in this statement. -/
@@ -120,8 +139,9 @@ theorem witness (z : B.ZAx) (hz : flag z.form = false) :
   have last : sat θ (oldest z) := by
     rw [oldest,sat_inst,atSuffix]
     exact ⟨num 0,drops_start d⟩
+  have got : sat (ext d θ) badLine := (sat_inst ..).mp (sound (failure z hz) θ last)
   simp only [sat_ex]
-  exact ⟨o,o,d,o,o,o,d,(sat_inst ..).mp (sound (failure z hz) θ last)⟩
+  exact ⟨o,o,d,o,o,o,d,got⟩
 
 #print axioms failure
 #print axioms witness

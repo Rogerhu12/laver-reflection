@@ -48,6 +48,8 @@ example : flag (B.ZAx.form .infinity) = false := rfl
 #check (Terminal.excludes : r.ZF → ∀ z : B.ZAx, flag z.form = false →
   Proof r.plan.localCtx (.neg (Terminal.oldest z)))
 #check Terminal.onExample
+#print axioms Terminal.refute
+#print axioms Terminal.trialAt
 #print axioms Terminal.failure
 #print axioms Terminal.witness
 #print axioms Terminal.onExample

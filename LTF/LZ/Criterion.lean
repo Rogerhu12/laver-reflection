@@ -19,7 +19,8 @@ set_option maxRecDepth 4096
 theorem checkedAt (s : Reading) : Proof (frame s) checked :=
   trace s (scan s) (horn s)
 
-theorem current (h : r.ZF) : Proof (frame r) (skip r.truth) := by
+theorem current {r : Reading} (h : r.ZF) : Proof (frame r) (skip r.truth) := by
+  unfold Reading.ZF at h
   have hv : Proof ((table r.truth).zf :: r.context) (valid r.truth) :=
     (h.more _).mp (.here _ _)
   have hx : Proof (suffix :: (table r.truth).zf :: r.context)
@@ -80,7 +81,7 @@ theorem exactCriterion :
     r.ZF ↔ absent .ext ∧ absent .power ∧ absent .infinity := by
   constructor
   · intro h
-    exact ⟨excludes h _ notExt,excludes h _ notPower,excludes h _ notInfinity⟩
+    exact ⟨excludes h .ext notExt,excludes h .power notPower,excludes h .infinity notInfinity⟩
   · rintro ⟨he,hp,hi⟩
     exact L1.ZFStep.zf r {
       scan := scan r
