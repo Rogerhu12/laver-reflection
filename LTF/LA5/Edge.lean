@@ -10,7 +10,7 @@ open LTF.G.UnitPA.Coded (number_below truthTag reading visit cellBelow orbit sat
 open LaverReflection (slot someF both)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 900000
 
 variable {M : Type} [Ops M]
 
@@ -27,21 +27,42 @@ private theorem isRecord (ρ : Fin 8 → M) (z k a x t : M)
   simp only [E.Coded.rawRecord, hide, sat_ex, E.Coded.Data.equations, sat_and]
   exact ⟨s,b,n,d,p,w,l,v,trial,recEq⟩
 
-/-- The constant-test visit does not inspect its second argument. -/
+open LTF.G.UnitPA.Coded (tests parameters visitTest)
+open LTF.D.Internal (readF)
+open LTF.D.Internal.Supply (radix)
+
+private theorem consTests {n : Nat} (σ : Fin n → M) (a : Form n) (l : List (Form n)) :
+    sat σ (tests (a :: l)) ↔ sat σ a ∧ sat σ (tests l) := sat_and σ a (tests l)
+
+variable [IsPA M]
+
+/-- The visit keeps its own witnesses. Only the two column checks
+need a syntactic substitution once the field reads are projected. -/
 private theorem sameVisit (ρ : Fin 11 → M) (t x y : M) :
     sat (ext t (ext x ρ)) visit → sat (ext t (ext y ρ)) visit := by
-  let del : Laver.Arith.Sub 13 13 := Fin.cases (.var 0)
-    (Fin.cases (.num 0) (fun i => .var i.succ.succ))
-  have fixed : visit = visit.sub del := by rfl
-  rw [fixed, sat_sub, sat_sub]
-  have e : (fun i => val (ext t (ext x ρ)) (del i)) =
-      (fun i => val (ext t (ext y ρ)) (del i)) := by
-    funext i
-    refine Fin.cases ?_ (fun j => ?_) i
-    · rfl
-    refine Fin.cases ?_ (fun _ => ?_) j <;> rfl
-  rw [e]
-  exact id
+  intro h
+  simp only [visit, hide, sat_ex] at h ⊢
+  obtain ⟨s,H,n,b,p,X,o,po,T,c,r,w,A,C,S,h⟩ := h
+  refine ⟨s,H,n,b,p,X,o,po,T,c,r,w,A,C,S,?_⟩
+  let env (v : M) := ext S (ext C (ext A (ext w (ext r (ext c (ext T (ext po
+    (ext o (ext X (ext p (ext b (ext n (ext H (ext s (ext t (ext v ρ))))))))))))))))
+  let del : Laver.Arith.Sub 28 28 := fun j => if j.val = 16 then .num 0 else .var j
+  have move (f : Form 28) (hf : f = f.sub del) : sat (env x) f → sat (env y) f := by
+    rw [hf,sat_sub,sat_sub]
+    have eq : (fun j => val (env x) (del j)) = (fun j => val (env y) (del j)) := by
+      funext j
+      match j with
+      | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ | ⟨3,_⟩ | ⟨4,_⟩ | ⟨5,_⟩ | ⟨6,_⟩ | ⟨7,_⟩
+      | ⟨8,_⟩ | ⟨9,_⟩ | ⟨10,_⟩ | ⟨11,_⟩ | ⟨12,_⟩ | ⟨13,_⟩ | ⟨14,_⟩
+      | ⟨15,_⟩ | ⟨16,_⟩ => rfl
+      | ⟨j+17,_⟩ => unfold del; split <;> rfl
+    rw [eq]
+    exact id
+  simp only [parameters,consTests,sat_read] at h ⊢
+  refine ⟨h.1,h.2.1,h.2.2.1,?_,?_,Eq.refl (num 0 : M)⟩
+  · exact move (readF (radix (.var 14) (.var 13)) (.var 9) (.var 15) (.var 6)) rfl h.2.2.2.1
+  · exact move (visitTest (.var 14) (.var 13) (.var 12) (.var 11) (.var 8) (.var 7)
+      (.var 4) (.var 6) (.var 3) (.var 2) (.var 1) (.var 0)) rfl h.2.2.2.2.1
 
 private theorem replaceVisit (ρ : Fin 8 → M) (z k a x t y : M)
     (neg : ¬sat (ext z ρ) q.record)
@@ -53,8 +74,6 @@ private theorem replaceVisit (ρ : Fin 8 → M) (z k a x t y : M)
   by_cases tag : sat (ext z ρ) truthTag
   · exact ⟨fun _ => sameVisit _ t x y (h.1 tag),fun h' => (h' tag).elim⟩
   · exact (neg (isRecord ρ z k a x t (h.2 tag))).elim
-
-variable [IsPA M]
 
 private theorem noRecord (ρ : Fin 8 → M) : ¬sat (ext rootName ρ) q.record := by
   intro h
@@ -141,14 +160,18 @@ private theorem lowerRoot (ρ : Fin 8 → M) (x y : M) (i : Nat) (hi : i = 9 ∨
         (fun j : Fin 16 => val (env rootName) (if j.val = 6 then .num 0 else .var j)) := by
       funext j
       match j with
-      | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ | ⟨3,_⟩ | ⟨4,_⟩ | ⟨5,_⟩ | ⟨6,_⟩ | ⟨i+7,_⟩ => rfl
+      | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ | ⟨3,_⟩ | ⟨4,_⟩ | ⟨5,_⟩ | ⟨6,_⟩ => rfl
+      | ⟨i+7,_⟩ => split <;> rfl
     rw [e]
     exact id
   refine ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,?_,?_⟩
   · exact move (orbit (.var 5) (.var 4) (.var 3) (.var 9) (.var 1) (.var 0)) rfl path
   · rcases hi with rfl|rfl
     · exact number_below (env rootName) (.var 6) (.var 0) (num 0) rfl
-    · exact move (cellBelow (.var 7) (.var 0)) rfl cell
+    · change sat (env x) (cellBelow (.var 7) (.var 0)) at cell
+      change sat (env rootName) (cellBelow (.var 7) (.var 0))
+      simp only [cellBelow,sat_ex,sat_and,sat,sat_read,val_lift] at cell ⊢
+      exact cell
 
 omit [IsPA M] in
 private theorem edgeAt (ρ : Fin 8 → M) (x y : M) :

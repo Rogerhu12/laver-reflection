@@ -51,10 +51,12 @@ private theorem start (ρ : Fin 6 → M) (m t : M)
   refine ⟨u,c,num 0,p,⟨l,len,formed,t,x,c,src,dst,cert⟩,dst,?_,proof,?_⟩
   · exact (add_zero t).symm
   · intro trial _
+    let ξ := ext (num 0) (ext t (ext m (ext t (fun i : Fin 3 => ρ i.succ.succ.succ))))
+    let η := ext (num 0) (ext trial (ext p (ext (num 0) (ext c (ext u ξ)))))
     refine (sat_ex ..).mpr ⟨num 0,(sat_and ..).mpr ⟨?_,(sat_and ..).mpr ⟨?_,?_⟩⟩⟩
-    · exact nilBinds _ rfl rfl
-    · exact assigned _ (slot 11) (inc (plus (slot 0) (slot 1))) (slot 12)
-    · exact (atResidual _ (slot 11) (inc (plus (slot 0) (slot 1)))).mpr pos
+    · exact nilBinds η rfl rfl
+    · exact assigned η (slot 11) (inc (plus (slot 0) (slot 1))) (slot 12)
+    · exact (atResidual η (slot 11) (inc (plus (slot 0) (slot 1)))).mpr pos
 
 /-- Drop only the four slots hidden by Block.fields. The chosen
 instance, original parameter list, proof code and header are preserved. -/
