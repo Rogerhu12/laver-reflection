@@ -77,7 +77,7 @@ private def earlierEquivalence : Rule (conj (transitive 51) (conj (mem 1 51) Tru
     exact Seq.witness 2 (Seq.witness 13 (Seq.pair w.first (Seq.pair q w.second.second)))
   exact (Seq.pair a.intro b.intro).intro.proof
 
-private def inheritRule : Rule (conj (transitive 51) (conj Truncated.definition
+def inheritRule : Rule (conj (transitive 51) (conj Truncated.definition
     (Endpoint.rule 52))) (Endpoint.rule 53) := by
   let p := conj (transitive 51) (conj Truncated.definition (Endpoint.rule 52))
   let Γ := [query 53 1 3,p]
@@ -91,7 +91,7 @@ private def inheritRule : Rule (conj (transitive 51) (conj Truncated.definition
   have v := Seq.gen 15 u (clearSlots (by decide))
   exact (Seq.gen 1 (Seq.gen 3 v.intro (clearSlots (by decide))) (clearSlots (by decide))).intro.proof
 
-private def successor : Tree (ex 51 (succAt 60 51)) := by
+def successor : Tree (ex 51 (succAt 60 51)) := by
   have a : Seq [] (ex 51 (Junk.add 60 60 51)) :=
     Alpha.convert ((Seq.mp.liftTree Junk.adjoin).spec.inst 60 (by decide)) (by decide)
   let p := Junk.add 60 60 51

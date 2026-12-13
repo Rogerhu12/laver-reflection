@@ -100,7 +100,7 @@ def restriction : Rule restricts localMap := by
 
 private def testAt := imp (conj (query 86 36 37) image) (iff (mem 36 30) (mem 37 91))
 
-private def membership : Rule original testAt := by
+def membership : Rule original testAt := by
   let p := ((OpenB.elementary.change 5 86).change 3 84).change 4 85
   have h : Seq [original] original := Seq.top
   have r : Seq [original] p :=
