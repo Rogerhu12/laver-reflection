@@ -1,6 +1,16 @@
 # G · Adjacent levels
 
-Work in progress in `LTF.G`. These sources are awaiting compiler and kernel checks.
+The representation entry point is `LTF.G.represent` in `Representation.lean`.
+It returns a raw label t, a proof of W, the exact raw row, the range in the
+quotient, transitivity and the biconditional at every equivalent code.
+`Adj.map_eq`, `Adj.change_reps` and `Adj.range_unique` handle change of
+representatives and uniqueness. `Initial.good_iff`, `sim_up`, `sim_down`
+derive both transfer laws from initiality and bounded cuts on old rows.
+`RecordOps` needs an unfiltered lower segment and three cuts, with no
+assumption on the existence of a set model.
+
+The shared ledger verifies the three original modules at 55ac2a930d6d.
+The new files and the corrected binder case are awaiting verification.
 Use a clean `lake build`, then `lake env leanchecker --verbose LT LTF`.
 Each module includes type or dependency queries.
 
