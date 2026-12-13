@@ -48,14 +48,14 @@ theorem positiveAt (hw : WorldSpec W) (σ : Fin 11 → M) :
     sat σ (positive W (slot 9) (slot 10) 11) ↔ observed (σ 1) (σ 0) := by
   rw [localEq hw]
   simp only [observed,positive,atomic,propositional,binder,update,value,
-    each,someF,arr,no,both,iffF,eitherF,eqn,less,get,sat_ex,sat_and,sat_iff,sat,
+    each,someF,arr,no,both,iffF,eitherF,eqn,less,Endpoint.Signs.get,sat_ex,sat_and,sat_iff,sat,
     flatSpec.dom,flatSpec.same,flatSpec.mem,sat_read,hitAt] <;> rfl
 
 private theorem basePositive (hw : WorldSpec W) (σ : Fin 8 → M) :
     sat σ (positive W (slot 6) (slot 7) 8) ↔ observed (σ 1) (σ 0) := by
   rw [localEq hw]
   simp only [observed,positive,atomic,propositional,binder,update,value,
-    each,someF,arr,no,both,iffF,eitherF,eqn,less,get,sat_ex,sat_and,sat_iff,sat,
+    each,someF,arr,no,both,iffF,eitherF,eqn,less,Endpoint.Signs.get,sat_ex,sat_and,sat_iff,sat,
     flatSpec.dom,flatSpec.same,flatSpec.mem,sat_read,hitAt] <;> rfl
 
 theorem truthAt (σ : Fin 7 → M) : sat σ truth ↔ ∀ w, observed (σ 0) w := by
