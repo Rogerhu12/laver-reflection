@@ -63,8 +63,8 @@ theorem fromRefusal (last : Edge s H V Z) (i : Inputs L low cut d U x y)
   have rt := refuse_edge f.source (by omega) f.step f.gap₀ u.xOk u.yOk yj
   exact forward_clash f.source f.size f.height (Nat.le_of_lt hr) f.base f.old f.gap f.step
     f.edges f.finish f.next (f.sync _ (Nat.zero_le _)) o test mono u.xOk u.yOk
-    (Nat.le_trans u.cx (Nat.le_of_lt f.source.cut))
-    (Nat.le_trans u.cy (Nat.le_of_lt f.source.cut)) z rt
+    (Nat.lt_trans u.cx f.source.cut)
+    (Nat.lt_trans u.cy f.source.cut) z rt
 
 /-- All old and new parameters are qualified at the required ranks.
 In particular x after P is checked using synchronization on just 0,1. -/

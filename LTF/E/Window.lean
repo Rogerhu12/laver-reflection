@@ -33,9 +33,9 @@ structure Inputs (L : Slots s (B H+1) X) (low : X → Col → Prop)
   yOk : L.ok (U 0) y
   lx : low x U
   ly : low y U
-  cx : cut x ≤ d.c
-  cy : cut y ≤ d.c
-  px : act s d.P (cut x) ≤ d.c
+  cx : cut x < d.c
+  cy : cut y < d.c
+  px : act s d.P (cut x) < d.c
 
 def argsAt (M : Slots s (B H+1) D) (L : Slots s (B H+1) X)
     (d : Source D) (x y : X) (t : Nat) : D × X × X :=
@@ -83,13 +83,17 @@ theorem inputs_map (i : Inputs L low cut d U x y) (o : SlotOrder L cut pre)
   have u := (a.map hj hv).step.src
   have t : act s j (U 0) < s := u.lt (Nat.zero_le _)
   have f := (frontOf a.usable).cut (by omega : 1 ≤ H)
+  have ct : act s j d.c < s :=
+    Nat.lt_trans (a.map hj hv).source.cut ((a.map hj hv).source.left.lt (Nat.zero_le _))
+  have below {x : Nat} (hc : x < d.c) : act s j x < (d.shift M j).c :=
+    act_strict (Nat.lt_of_le_of_lt (act_mono (Nat.le_of_lt hc)) ct) hc
   refine ⟨L.valid i.xOk hj (Nat.le_refl _) t,L.valid i.yOk hj (Nat.le_refl _) t,
     lt.move f i.xOk hj (u.lt (by omega)) i.lx,lt.move f i.yOk hj (u.lt (by omega)) i.ly,
     ?_,?_,?_⟩
-  · rw [o.cutMove i.xOk hj (Nat.le_refl _) t]; exact act_mono i.cx
-  · rw [o.cutMove i.yOk hj (Nat.le_refl _) t]; exact act_mono i.cy
+  · rw [o.cutMove i.xOk hj (Nat.le_refl _) t]; exact below i.cx
+  · rw [o.cutMove i.yOk hj (Nat.le_refl _) t]; exact below i.cy
   · simp only [o.cutMove i.xOk hj (Nat.le_refl _) t, Source.shift, act_intertwine]
-    exact act_mono i.px
+    exact below i.px
 
 theorem valid (i : Inputs L low cut d U x y) :
     (M.prod (L.prod L)).ok (T 0 0) (argsAt M L d x y (T 0 0)) :=

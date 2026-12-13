@@ -122,7 +122,7 @@ theorem read_conflict (v : Source.Valid M b d) (hb : 2 ≤ b) (hH : b < H)
     (ktst : Test (M.prod (L.prod L)) k KG) (hk : k ≤ b)
     (close : WalkCloses M L N elig low pre G KG)
     (hx : L.ok (U 0) x) (hy : L.ok (T 0) y)
-    (cx : cut x ≤ d.c) (cy : cut y ≤ d.c) (cx' : cut (L.push d.P (T 0) x) ≤ d.c)
+    (cx : cut x < d.c) (cy : cut y < d.c) (cx' : cut (L.push d.P (T 0) x) < d.c)
     (lx : low (L.push 0 (T 0) x) T) (ly : low y T) (lx' : low (L.push d.P (T 0) x) T)
     (ep : elig (M.push 0 (T 0) d.p) T)
     (read : Read M L b N G d (L.push 0 (T 0) x) y T)
@@ -164,7 +164,7 @@ theorem read_conflict_at (v : Source.Valid M b d) (hb : 2 ≤ b) (hH : b < H)
     (ktst : Test (M.prod (L.prod L)) k KG) (hk : k ≤ b)
     (close : WalkCloses M L N elig low pre G KG)
     (hx : L.ok (U 0) x) (hy : L.ok (U 0) y)
-    (cx : cut x ≤ d.c) (cy : cut y ≤ d.c) (cx' : act s d.P (cut x) ≤ d.c)
+    (cx : cut x < d.c) (cy : cut y < d.c) (cx' : act s d.P (cut x) < d.c)
     (lx : low x U) (ly : low y U) (ep : elig d.p d.O)
     (read : Read M L b N G d (L.push 0 (T 0) x) (L.push 0 (T 0) y) T)
     (rej : KG (M.push 0 (T 0) d.p,L.push d.P (T 0) x,L.push 0 (T 0) y) T) : False := by
@@ -186,12 +186,12 @@ theorem read_conflict_at (v : Source.Valid M b d) (hb : 2 ≤ b) (hH : b < H)
     rwa [hs]
   have hxy := ltst.congr (hu'.map hp) ht' hv' sync lx'
   have hh := v.left.base
-  have hcy : cut (L.push 0 (T 0) y) ≤ d.c := by
+  have hcy : cut (L.push 0 (T 0) y) < d.c := by
     have hcs := Nat.le_of_lt (Nat.lt_trans v.cut (v.left.lt (Nat.zero_le _)))
     rw [ord.cutMove hy (Row.id hh)
-      (by rw [act_zero (Nat.le_of_lt hu)]; exact hut) ht, act_zero (Nat.le_trans cy hcs)]
+      (by rw [act_zero (Nat.le_of_lt hu)]; exact hut) ht, act_zero (Nat.le_trans (Nat.le_of_lt cy) hcs)]
     exact cy
-  have hcx : cut (L.push d.P (T 0) x) ≤ d.c := by
+  have hcx : cut (L.push d.P (T 0) x) < d.c := by
     rw [ord.cutMove hx v.row (Nat.le_of_eq hs) ht]
     exact cx'
   exact read_conflict v hb hH old gap step hs ord refl ltst etst he gtst hr ktst hk close

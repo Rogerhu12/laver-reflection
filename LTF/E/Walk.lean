@@ -83,7 +83,7 @@ private theorem Seen.extend {j : Nat} {t : Nat}
 
 private theorem compareThen {j k t v w : Nat} (ord : SlotOrder D cut pre)
     (hx : D.ok t x) (ht : t ≤ s) (hh : h ≤ s)
-    (hj : Row s h j) (hk : Row s h k) (fix : Fix s j (cut x))
+    (hj : Row s h j) (hk : Row s h k) (fix : Fix s j (cut x + 1))
     (h₁ : act s j t ≤ v) (hv : v < s) (h₂ : act s k v ≤ w) (hw : w < s) :
     pre w (D.push (comp s k j) w x) (D.push k w x) := by
   have tv := Nat.le_trans (act_ge ht j) h₁
@@ -93,10 +93,10 @@ private theorem compareThen {j k t v w : Nat} (ord : SlotOrder D cut pre)
 
 private theorem compareAfter {j k t v w : Nat} (ord : SlotOrder D cut pre)
     (hx : D.ok t x) (hh : h ≤ s)
-    (hj : Row s h j) (hk : Row s h k) (fix : Fix s k (act s j (cut x)))
+    (hj : Row s h j) (hk : Row s h k) (fix : Fix s k (act s j (cut x) + 1))
     (h₁ : act s j t ≤ v) (hv : v < s) (h₂ : act s k v ≤ w) (hw : w < s) :
     pre w (D.push (comp s k j) w x) (D.push j w x) := by
-  have hfix : Fix s k (cut (D.push j v x)) := by rw [ord.cutMove hx hj h₁ hv]; exact fix
+  have hfix : Fix s k (cut (D.push j v x) + 1) := by rw [ord.cutMove hx hj h₁ hv]; exact fix
   have hpre := ord.back (D.valid hx hj h₁ hv) hk hfix h₂ hw
   rwa [D.mul hx hj h₁ hv hk h₂ hw,
     D.extend hx hh hj h₁ hv (Nat.le_trans (act_ge (Nat.le_of_lt hv) k) h₂) hw] at hpre
@@ -124,7 +124,7 @@ theorem Reverse.walk {S : Nat → Col} {P W c Q : Nat}
     (step : Edge s H U T) (hp : Row s h P) (hw : Row s h W) (sync : act s P (U 0) = T 0)
     (ord : SlotOrder D cut pre) (refl : ∀ {t a}, D.ok t a → pre t a a)
     (test : Test D 1 low) (hx : D.ok (U 0) x) (hy : D.ok (T 0) y)
-    (cx : cut x ≤ c) (cy : cut y ≤ c) (cx' : cut (D.push P (T 0) x) ≤ c)
+    (cx : cut x < c) (cy : cut y < c) (cx' : cut (D.push P (T 0) x) < c)
     (lx : low (D.push 0 (T 0) x) T) (ly : low y T) (lx' : low (D.push P (T 0) x) T) :
     let Z := image s Q (S 0)
     Walk D low pre Z 8
@@ -204,31 +204,31 @@ theorem Reverse.walk {S : Nat → Col} {P W c Q : Nat}
   have e := (hu.map test fT fP hj jj).extend test hu.1 fP.start hj j₀ w.lowEdge
   have e' := e.extend test hu.1 fA.start hj
     (Nat.le_trans j₀ (Nat.le_of_lt (w.lowEdge.before h₀ h₀))) aZ
-  have hcx : cut u ≤ c := by
+  have hcx : cut u < c := by
     unfold u
     rw [ord.cutMove hx (Row.id hh) (show act s 0 (U 0) ≤ T 0 by
       rw [act_zero (Nat.le_of_lt ub)]; exact ut) t, act_zero
-        (Nat.le_trans cx (Nat.le_of_lt (Nat.lt_trans hc (fo.lt h₀))))]
+        (Nat.le_trans (Nat.le_of_lt cx) (Nat.le_of_lt (Nat.lt_trans hc (fo.lt h₀))))]
     exact cx
   have qfix : Fix s Q c := fixCut w.first.fix (Nat.le_of_lt hc)
   have cq := compareThen ord hu.1 (Nat.le_of_lt t) hh hq hm (fixCut qfix hcx)
     q₀ (fA.lt h₀) mz z
   have ci := compareThen ord hu.1 (Nat.le_of_lt t) hh hi hm (fixCut w.iFix hcx)
     i₀ (fA.lt h₀) mz z
-  have cj : act s J (cut u) ≤ c := by
-    have hp' : act s P (cut x) ≤ c := by
+  have cj : act s J (cut u) < c := by
+    have hp' : act s P (cut x) < c := by
       rwa [ord.cutMove hx hp (Nat.le_of_eq sync) t] at cx'
     have ux : cut u = cut x := by
       unfold u
       rw [ord.cutMove hx (Row.id hh) (show act s 0 (U 0) ≤ T 0 by
         rw [act_zero (Nat.le_of_lt ub)]; exact ut) t,
-        act_zero (Nat.le_trans cx (Nat.le_of_lt (Nat.lt_trans hc (fo.lt h₀))))]
-    have hq1 := w.first.fix (cut x) (Nat.lt_of_le_of_lt cx hc)
-    have hq2 := w.first.fix (act s P (cut x)) (Nat.lt_of_le_of_lt hp' hc)
+        act_zero (Nat.le_trans (Nat.le_of_lt cx) (Nat.le_of_lt (Nat.lt_trans hc (fo.lt h₀))))]
+    have hq1 := w.first.fix (cut x) (Nat.lt_trans cx hc)
+    have hq2 := w.first.fix (act s P (cut x)) (Nat.lt_trans hp' hc)
     calc
       _ = act s J (act s Q (cut x)) := by rw [hq1,ux]
       _ = act s Q (act s P (cut x)) := act_intertwine _ _ _ _
-      _ ≤ c := by rw [hq2]; exact hp'
+      _ < c := by rw [hq2]; exact hp'
   have ij₀ : act s I (P' 0) ≤ Z 0 := by
     have eq : act s I (act s J (T 0)) = C' 0 := w.ijHead 0 hb₀
     rw [jj 0 h₀] at eq
@@ -265,7 +265,7 @@ theorem Reverse.walkAt {S : Nat → Col} {P W c Q : Nat}
     (sync : ∀ i, i ≤ 1 → act s P (U i) = T i)
     (ord : SlotOrder D cut pre) (refl : ∀ {t a}, D.ok t a → pre t a a)
     (test : Test D 1 low) (hx : D.ok (U 0) x) (hy : D.ok (U 0) y)
-    (cx : cut x ≤ c) (cy : cut y ≤ c) (cx' : act s P (cut x) ≤ c)
+    (cx : cut x < c) (cy : cut y < c) (cx' : act s P (cut x) < c)
     (lx : low x U) (ly : low y U) :
     let Z := image s Q (S 0)
     Walk D low pre Z 8
@@ -279,12 +279,12 @@ theorem Reverse.walkAt {S : Nat → Col} {P W c Q : Nat}
   have hU := fU.lt (Nat.zero_le _)
   have hC : c ≤ s := Nat.le_of_lt (Nat.lt_trans hc (fo.lt (Nat.zero_le _)))
   have h₀ := sync 0 (Nat.zero_le _)
-  have hcy : cut (D.push 0 (T 0) y) ≤ c := by
+  have hcy : cut (D.push 0 (T 0) y) < c := by
     rw [ord.cutMove hy (Row.id fo.base)
       (show act s 0 (U 0) ≤ T 0 by rw [act_zero (Nat.le_of_lt hU)]; exact ut) hT,
-      act_zero (Nat.le_trans cy hC)]
+      act_zero (Nat.le_trans (Nat.le_of_lt cy) hC)]
     exact cy
-  have hcx : cut (D.push P (T 0) x) ≤ c := by
+  have hcx : cut (D.push P (T 0) x) < c := by
     rw [ord.cutMove hx hp (Nat.le_of_eq h₀) hT]; exact cx'
   have ax : Seen D low U x := ⟨hx,lx⟩
   have a := w.walk hb hH fo hc step hp hw h₀ ord refl test hx (D.extOk hy fo.base ut hT)

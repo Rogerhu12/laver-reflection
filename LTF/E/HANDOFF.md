@@ -44,3 +44,21 @@ and needs a separate `WalkCloses` proof for the particular guard.
 evaluation tree, conditional on its atomic checks. `Signs.Links.dual`
 and `Signs.Links.cross` are finite inference rules, with actual link
 commands still to be furnished.
+
+## Finite qualification
+
+`Horizon.qualify` and `sync_full` derive both stored bit conditions and
+the cell witness. `Two.walkCloses` discharges the comparison path for a
+pair of monotone, complementary guard signs. `Window.fromRead` and
+`Window.fromRefusal` give double and single rejection, respectively,
+after compressing the synchronized segment. The cut for SlotOrder is the
+last coordinate of a cell. All coordinates through that cut must be fixed.
+
+`fixed_record` constructs a record before quantifying over k, x and y.
+Its finite biconditional compares the raw reading on the extended pair
+at answerIndex with the formula on the synchronized pair at k+1. It
+requires the formula to be decided on that pair. `Horizon.query` handles
+partial signs by ruling out opposite observations. The ordinary slot,
+test, comparison, bound and eligibility hypotheses are explicit.
+`Atom.rules` builds the guard laws for decided atoms without a reader
+hypothesis. The corresponding targets built with Lean 4.34.1.

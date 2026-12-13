@@ -167,15 +167,15 @@ structure SlotOrder {s h : Nat} {X : Type} (D : Slots s h X)
     cut (D.push j v x) = act s j (cut x)
   mono : ∀ {t x y j v}, D.ok t x → D.ok t y → pre t x y → Row s h j →
     act s j t ≤ v → v < s → pre v (D.push j v x) (D.push j v y)
-  back : ∀ {t x j v}, D.ok t x → Row s h j → Fix s j (cut x) →
+  back : ∀ {t x j v}, D.ok t x → Row s h j → Fix s j (cut x + 1) →
     act s j t ≤ v → v < s → pre v (D.push j v x) (D.push 0 v x)
 
 theorem Slots.futuresOrder {h : Nat} {X : Type} (D : Slots s h X)
     {cut : X → Nat} {r : X → X → Prop} (hh : h ≤ s)
-    (hb : ∀ {t x}, D.ok t x → cut x ≤ s)
+    (hb : ∀ {t x}, D.ok t x → cut x < s)
     (hc : ∀ {t x j v}, D.ok t x → Row s h j → act s j t ≤ v → v < s →
       cut (D.push j v x) = act s j (cut x))
-    (hr : D.Back cut r) : SlotOrder D cut (D.Futures r) where
+    (hr : D.Back (fun x => cut x + 1) r) : SlotOrder D cut (D.Futures r) where
   cutMove := hc
   mono hx hy hf hj hjv hv := D.futures_map hx hy hf hj hjv hv
   back := by
@@ -187,7 +187,12 @@ theorem Slots.futuresOrder {h : Nat} {X : Type} (D : Slots s h X)
       rw [act_top] at this
       omega
     intro a b ha hab hbs
-    exact D.backOrder (fun h₁ h₂ h₃ h₄ => Nat.le_of_eq (hc h₁ h₂ h₃ h₄))
-      hr hh hx ht (hb hx) hj hf hjv hv ha hab hbs
+    have move {t x j v} (a : D.ok t x) (b : Row s h j) (c : act s j t ≤ v) (d : v < s) :
+        cut (D.push j v x) + 1 ≤ act s j (cut x + 1) := by
+      rw [hc a b c d]
+      have hs := hb (D.valid a b c d)
+      rw [hc a b c d] at hs
+      exact act_strict hs (Nat.lt_succ_self _)
+    exact D.backOrder (cut := fun z => cut z + 1) move hr hh hx ht (hb hx) hj hf hjv hv ha hab hbs
 
 end LTF.E

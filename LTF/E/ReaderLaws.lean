@@ -110,7 +110,7 @@ theorem forward_clash {Z : Nat → Col} (v : Source.Valid M b d)
     (now : act s d.P (U 0) = Z 0 0)
     (o : SlotOrder L cut pre) (test : Test (M.prod (L.prod L)) r G)
     (mono : InputMono M L r pre G)
-    (hx : L.ok (U 0) x) (hy : L.ok (U 0) y) (cx : cut x ≤ d.O 0) (cy : cut y ≤ d.O 0)
+    (hx : L.ok (U 0) x) (hy : L.ok (U 0) y) (cx : cut x < d.O 0) (cy : cut y < d.O 0)
     (g : G (M.push 0 (Z 0 0) d.p, L.push d.P (Z 0 0) x, L.push 0 (Z 0 0) y) (Z 0))
     (k : Refuse M L b N G d (L.push 0 (Z 0 0) x) (L.push 0 (Z 0 0) y) (Z 0)) :
     False := by

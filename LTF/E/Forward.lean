@@ -22,7 +22,7 @@ def InputMono (M : Slots s h D) (L : Slots s h X) (r : Nat)
 row applied directly to the new label. -/
 theorem SlotOrder.liftInput {t u v : Nat} (o : SlotOrder L cut pre)
     (hx : L.ok u x) (hh : h ≤ s) (hp : Row s h P) (hq : Row s h Q)
-    (hf : Fix s Q (cut x)) (hu : u ≤ s) (ht : t < s)
+    (hf : Fix s Q (cut x + 1)) (hu : u ≤ s) (ht : t < s)
     (hut : act s P u = t) (hvt : act s Q t = v) (hv : v < s) :
     pre v (L.push Q v (L.push P t x)) (L.push (table s Q P) v x) := by
   have hut' : u ≤ t := Nat.le_trans (act_ge hu P) (Nat.le_of_eq hut)
@@ -65,7 +65,7 @@ theorem Forward.guard (g : Forward s H b N O PO U T F V P Q l)
     (hr : r ≤ H) (o : SlotOrder L cut pre)
     (test : Test (M.prod (L.prod L)) r B) (mono : InputMono M L r pre B)
     (hp : M.ok (O 0) p) (hx : L.ok (U 0) x) (hy : L.ok (U 0) y)
-    (hcx : cut x ≤ O 0) (hcy : cut y ≤ O 0)
+    (hcx : cut x < O 0) (hcy : cut y < O 0)
     (hB : B (M.push 0 (T 0 0) p, L.push P (T 0 0) x, L.push 0 (T 0 0) y) (T 0)) :
     let z := act s (comp s l Q) (T 0 0)
     B (M.push (comp s l Q) z p,
@@ -104,8 +104,8 @@ theorem Forward.guard (g : Forward s H b N O PO U T F V P Q l)
     L.push Q (act s Q (T 0 0)) (L.push 0 (T 0 0) y)) (image s Q (T 0)) at hq
   rw [M.afterExt hp hh hot hts hQ (Nat.le_refl _) hqt,
     L.afterExt hy hh hut hts hQ (Nat.le_refl _) hqt] at hq
-  have hfx : Fix s Q (cut x) := fun i hi => g.first.fix i (Nat.lt_of_lt_of_le hi hcx)
-  have hfy : Fix s Q (cut y) := fun i hi => g.first.fix i (Nat.lt_of_lt_of_le hi hcy)
+  have hfx : Fix s Q (cut x + 1) := fun i hi => g.first.fix i (Nat.lt_of_lt_of_le hi hcx)
+  have hfy : Fix s Q (cut y + 1) := fun i hi => g.first.fix i (Nat.lt_of_lt_of_le hi hcy)
   have h₁ := o.liftInput hx hh hP hQ hfx (Nat.le_of_lt hus) hts hnow rfl hqt
   have h₂ := o.back hy hQ hfy (act_mono hut) hqt
   have hpp := M.valid hp hQ (act_mono hot) hqt
