@@ -2,8 +2,8 @@ import LTF.LT1.Conflict
 import LTF.LW.Window
 
 /-! Isolate the remaining length issue without invoking LW.lateTime,
-which consumes T09 in its empty-image branch. The only implication
-used here from LW.Window is the inhabited case LW.occupied. -/
+which consumes T09 in its empty-image branch. The occupied branch alone uses
+LW.forceRecord. The comparison itself works before qualification. -/
 namespace LTF.LT1
 open Laver.Arith LTF.A.Model LTF.L1
 open LTF.Endpoint (a r q source available)
@@ -12,30 +12,37 @@ open LTF.G.UnitPA.Coded (start number_below selected_trial)
 set_option maxRecDepth 4096
 
 private theorem budgetOfVisit :
-    Proof (r.qualified q) (.imp available (Clock.fit start)) :=
-  .intro (Clock.necessary (Proof.here Clock.visit (r.qualified q))).snd
+    Proof r.selected (.imp available (Clock.fit start)) :=
+  .intro (Clock.necessary (Proof.here Clock.visit r.selected)).snd
 
-/-- The hull input can hold only where there are no old points.
-This is stronger than saying that it forces a visit on an old point. -/
-theorem emptyOfCover (cover : R03) :
-    Proof (r.qualified q) (.neg (.ex source.old)) := by
+/-- Pointwise in PA, before inserting q.law or the representation.
+If there is an old label, the raw hull forces a window, which in turn
+forces the very visit excluded by transitivity. -/
+theorem coverAt :
+    Proof r.selected (.iff (Rows.cover a) (.neg (.ex source.old))) := by
   apply I.consequence
-  intro M _ _ ρ ctx inhabited
-  have trial := soundCtx ((selected_trial r).more q.law) ρ ctx
-  have live := soundCtx (LW.occupied cover) ρ ctx inhabited
-  have fit := soundCtx budgetOfVisit ρ ctx live
-  have nil : SatCtx ρ [] := by simp [SatCtx]
-  exact soundCtx noCover ρ ((nil.cons fit).cons trial) (soundCtx cover ρ ctx)
+  intro M _ _ ρ ctx
+  rw [sat_iff]
+  constructor
+  · intro cover inhabited
+    have trial := soundCtx (selected_trial r) ρ ctx
+    have live := LW.forceRecord cover (LW.pathPositive ρ ctx) ((sat_ex ..).mp inhabited)
+    have fit := soundCtx budgetOfVisit ρ ctx live
+    have nil : SatCtx ρ [] := by simp [SatCtx]
+    exact soundCtx noCover ρ ((nil.cons fit).cons trial) cover
+  · intro empty y old
+    have im := (LW.unary 1 (ext y ρ) (Rows.old a) 0).mp old
+    change sat (ext y ρ) (Rows.old a) at im
+    simp only [Rows.old,sat_ex,LW.binary 2,LW.peel 1,LW.peel 0] at im
+    exact (empty ((sat_ex ..).mpr ⟨y,(LW.imageAt ρ y).mp im⟩)).elim
+
+theorem emptyOfCover (cover : R03) :
+    Proof (r.qualified q) (.neg (.ex source.old)) :=
+  (coverAt.fst.more q.law).mp cover
 
 theorem coverIffEmpty :
-    R03 ↔ Proof (r.qualified q) (.neg (.ex source.old)) := by
-  refine ⟨emptyOfCover,fun empty => ?_⟩
-  apply I.consequence
-  intro M _ _ ρ ctx y old
-  have im := (LW.unary 1 (ext y ρ) (Rows.old a) 0).mp old
-  change sat (ext y ρ) (Rows.old a) at im
-  simp only [Rows.old,sat_ex,LW.binary 2,LW.peel 1,LW.peel 0] at im
-  exact (soundCtx empty ρ ctx ((sat_ex ..).mpr ⟨y,(LW.imageAt ρ y).mp im⟩)).elim
+    R03 ↔ Proof (r.qualified q) (.neg (.ex source.old)) :=
+  ⟨emptyOfCover,fun h => (coverAt.snd.more q.law).mp h⟩
 
 /-- Under R03 the representation can always be made with the bottom
 numeral. This proof is independent of the question of order. -/
@@ -61,9 +68,15 @@ theorem oldOfReach : Proof r.selected (.imp reach (.ex source.old)) := by
   refine ⟨LT3.bottom,(source.old_spec ρ LT3.bottom).mpr ⟨p,hp,?_⟩⟩
   exact number_below (ext LT3.bottom (ext p ρ)) (.var 0) (.var 1) (num 0) rfl
 
+/-- No old transitive cover is possible as soon as m+2 fits. -/
+theorem shortObstruction : Proof r.selected (.imp reach (.neg (Rows.cover a))) :=
+  .intro (.negI (q := .ex source.old)
+    (((oldOfReach.more reach).mp (.here _ _)).more _)
+    (((coverAt.fst.more reach).more (Rows.cover a)).mp (.here _ _)))
+
 theorem noReach (cover : R03) : Proof (r.qualified q) (.neg reach) :=
-  .negI (q := .ex source.old) (((oldOfReach.more q.law).more reach).mp (.here _ _))
-    ((emptyOfCover cover).more _)
+  .negI (q := Rows.cover a) (cover.more _)
+    (((shortObstruction.more q.law).more reach).mp (.here _ _))
 
 theorem budgetFromReach (law : Proof r.selected q.law) (cover : R03)
     (bound : Proof r.selected reach) : W02 := by

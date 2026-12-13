@@ -263,6 +263,7 @@ private theorem dpAdvance {P Q U : R → R → Prop}
   definable
   all_goals apply dpAct <;> definable
 
+omit [IsPA R] in
 private theorem adv_def (s M H : R) (u : R → R) {f g h : R → R}
     (df : Definable₂ (fun j x => f j = x)) (dg' : Definable₂ (fun j x => g j = x))
     (dh : Definable₂ (fun j x => h j = x)) :

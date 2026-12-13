@@ -41,6 +41,8 @@ end
 #check construction
 #check top
 #check noCover
+#check coverAt
+#check shortObstruction
 #check coverIffEmpty
 #check noReach
 #print axioms pathPositive
@@ -49,6 +51,8 @@ end
 #print axioms noCover
 #print axioms emptyOfCover
 #print axioms representedOfCover
+#print axioms coverAt
+#print axioms shortObstruction
 #print axioms coverIffEmpty
 #print axioms noReach
 #print axioms budgetFromReach
@@ -80,6 +84,7 @@ run_cmd do
     ``LTF.LT1.t04, ``LTF.LT1.t05, ``LTF.LT1.t06, ``LTF.LT1.t07,
     ``LTF.LT1.t08, ``LTF.LT1.t09, ``LTF.LT1.t10, ``LTF.LT1.t11,
     ``LTF.LT1.t12, ``LTF.LT1.orderIff, ``LTF.LT1.noCover,
+    ``LTF.LT1.coverAt, ``LTF.LT1.shortObstruction,
     ``LTF.LT1.coverIffEmpty, ``LTF.LT1.noReach, ``LTF.LT1.budgetFromReach,
     ``LTF.LT1.qualifiedCriterion, ``LTF.LT1.topOfReach,
     ``LTF.LT1.ranks, ``LTF.LT1.selectedConflict, ``LTF.LT1.orderCriterion,
