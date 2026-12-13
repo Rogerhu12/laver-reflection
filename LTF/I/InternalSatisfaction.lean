@@ -22,11 +22,22 @@ private theorem answerAt (R : Reading M) (e : Fin 10 → M) (t p : T) :
     Good (inv R) (val e (nodeT 6 [t,p])) ↔ (R.closed (val e p) ↔ TrueBlock (val e t)) :=
   answer_iff (inv R) (val e t) (val e p)
 
+private theorem evalEx (e : Fin 10 → M) (i p : T) :
+    val e (exF i p) = someAt (val e i) (val e p) := rfl
+
+private theorem evalAnd (e : Fin 10 → M) (p q : T) :
+    val e (andF p q) = conj (val e p) (val e q) := rfl
+
+private theorem evalLoc (e : Fin 10 → M) (i : Nat) (x p : T) :
+    val e (localize i x p) = loc i (val e x) (val e p) := rfl
+
+private theorem evalNum (e : Fin 10 → M) (k : Nat) : val e (.num k) = num k := rfl
+
 private theorem stableBinary (R : Reading M) (tag : Nat) (g : B.ArithGraph.Ternary)
     (h : ∀ {a b d j p q}, Val R a d (S (S j)) (high j) p →
       Val R b d (S (S j)) (high (S j)) q → ∀ z, Val R (node tag a b) d j z (opAt g j z p q)) :
     Stable (Good (inv R)) (binary tag g) := by
-  simp only [Stable,binary,two,termAt]
+  simp only [Stable,binary,two,termAt,evalEx,evalAnd,evalLoc,evalNum]
   exact fun e l r => h (j := e 3) l r (e 4)
 
 private theorem stableTerms (L : Laws R) (c : Clause) (hc : c ∈ terms) :
