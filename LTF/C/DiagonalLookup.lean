@@ -21,7 +21,7 @@ def hits := ex 31 (ex 32 (ex 33 (conj (mem 44 31)
   (conj (conj (pieceAt 115 31 32) (edge F 32 33)) (edge 33 44 44)))))
 private def same := conj (edge segments 44 17) (edge segments 44 17)
 private def one := conj (pieceAt 115 126 17) (conj (mem 44 126) (mem 44 126))
-private def agreement := iff same (ex 126 one)
+private def agreement := all 17 (iff same (ex 126 one))
 private def value := conj (conj same (edge F 17 18)) (edge 18 44 44)
 private def readAt := ex 17 (ex 18 value)
 private def body := conj (mem 44 126)
@@ -40,7 +40,7 @@ private def project : Seq [agreement] (imp readAt hits) := by
   let Γ := [value,ex 18 value,readAt,agreement]
   have h : Seq Γ value := Seq.top
   have k : Seq Γ agreement := Seq.top.weak.weak.weak
-  apply Seq.obtainEx (k.first.mp h.first.first) _ (fresh (by decide +kernel)) (by decide +kernel)
+  apply Seq.obtainEx (k.spec.first.mp h.first.first) _ (fresh (by decide +kernel)) (by decide +kernel)
   have t : Seq (one::Γ) one := Seq.top
   exact Seq.witness 126 (Seq.witness 17 (Seq.witness 18 (Seq.pair t.second.first
     (Seq.pair (Seq.pair t.first h.first.second.weak) h.second.weak))))
@@ -54,7 +54,7 @@ private def restore : Seq [agreement] (imp hits readAt) := by
   let Γ := [body,ex 18 body,ex 17 (ex 18 body),hits,agreement]
   have h : Seq Γ body := Seq.top
   have k : Seq Γ agreement := Seq.top.weak.weak.weak.weak
-  have c := k.second.mp (Seq.witness 126 (Seq.pair h.second.first.first (Seq.pair h.first h.first)))
+  have c := k.spec.second.mp (Seq.witness 126 (Seq.pair h.second.first.first (Seq.pair h.first h.first)))
   exact Seq.witness 17 (Seq.witness 18 (Seq.pair (Seq.pair c h.second.first.second) h.second.second))
 
 private def exchange : Tree (imp agreement (iff readAt hits)) := (Seq.pair project restore).intro.proof
@@ -84,8 +84,8 @@ private def shared : Tree (imp (coords 115) (imp CommonRank.chain agreement)) :=
   have h := ((Seq.mp.liftTree CommonRank.derive).mp
     (Seq.top.weak : Seq Γ (coords 115))).mp (Seq.top : Seq Γ CommonRank.chain)
   have d := Seq.gen 15 (Seq.gen 16 h (fresh (by decide +kernel))) (fresh (by decide +kernel))
-  have t : Seq Γ agreement := (d.inst 44 (by decide +kernel)).inst 44 (by decide +kernel)
-  exact t.intro.intro.proof
+  have t : Seq Γ (iff same (ex 126 one)) := (d.inst 44 (by decide +kernel)).inst 44 (by decide +kernel)
+  exact (Seq.gen 17 t (fresh (by decide +kernel))).intro.intro.proof
 
 private def lookup : Tree (imp SegmentQuery.bounds (imp (describes D g F)
     (imp both (iff visible readAt)))) := by

@@ -75,7 +75,7 @@ private def onPiece : Rule rankData (imp (pieceAt 13 31 32) (all 17 at17)) := by
     exact ((t.weak.mp (Seq.pair b b)).first.mp Seq.top).second
   have v := ((Seq.mp.liftTree insideLevel).mp h).mp Seq.top
   have r : Seq (edge 13 17 17::mem 17 31::Γ) (edge 32 17 17) := by
-    have b := v.weak.weak.mp Seq.top.weak
+    have b : Seq (edge 13 17 17::mem 17 31::Γ) (mem 17 D) := v.weak.weak.mp Seq.top.weak
     exact (t.weak.weak.mp (Seq.pair b b)).second.mp (Seq.pair (Seq.pair Seq.top.weak Seq.top.weak) Seq.top)
   exact (Seq.gen 17 (Seq.pair f.intro r.intro.intro) (freshDiag (by decide +kernel))).intro.intro.proof
 
