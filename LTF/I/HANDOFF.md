@@ -33,6 +33,12 @@ their external theorems would not discharge a PA sequent.
   coincide via `Prf_TE`. No equivalence of the checker formulas in PA
   is assumed. `Scan.generated` uses `B.generator_PA` directly and
   A's `upper_of_generated` already discharges the truth equation.
+* `Instance.singleton` proves the existence of the output of the actual
+  substitution graph for each fixed one-parameter block. In an arbitrary
+  PA model, induction constructs a numeral trace even for a nonstandard
+  exponent. Finite bit sets are combined by internal comprehension and
+  recursion on the external syntax. `substituteFixed` specializes this to
+  the period block. Thus `upperFromZF` requires only `FixedProof`.
 * `Upper` projects the conclusion from the same nine-register state.
   A literal instance of the fixed block uses B's packed numeral wrapper.
   `fixedInstance_unique`, `translation_fixed` and `translation_other`
@@ -65,7 +71,6 @@ target. The final prefix fixes a common trial and a numeric list.
 | Provider | Proposition | Remaining deduction |
 | --- | --- | --- |
 | C | FixedProof | Exhibit B.UpperInput, including the pure ZF scan |
-| A | SubstituteFixed | Construct the closed instance code at an arbitrary exponent |
 | D | Coordinates | Derive dataSentence uniformly in the requested length |
 | F | Extend | Merge the next item with the old realization, including failed selection |
 | F | Zero | Place zero in each numeral chain |
