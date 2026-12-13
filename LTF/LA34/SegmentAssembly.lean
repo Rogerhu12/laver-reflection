@@ -5,7 +5,8 @@ original reading context. The three origin sequents below are exactly
 the non-inference fields of I4's SemanticSteps. -/
 namespace LTF.LA34.Segments
 open Laver.Arith (Form Proof raiseCtx Peano)
-open LTF.A.Model LTF.Endpoint (r)
+open LTF.A.Model
+open LTF.Endpoint (r)
 open LTF.I (consequence)
 open LTF.I.Lines (valid)
 open LTF.I.References

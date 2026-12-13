@@ -1,4 +1,5 @@
 import LTF.H6.Segments
+import LTF.H6.Foundation
 import LTF.H6.FreeExt
 import LTF.H6.FreeInfinity
 import LTF.H6.FreeRegression
@@ -14,7 +15,7 @@ open LTF.B.Raw.ZACode
 open LTF.B.HeadCheck
 open LTF.B.Internal LTF.B.Internal.Replay
 open LTF.F.Internal (skip)
-open LTF.L1.ZFStep (checked src test noSplice)
+open LTF.L1.ZFStep (checked src noSplice)
 open LTF.B (ZAx)
 
 def frame : Context 8 :=
@@ -42,18 +43,18 @@ theorem trace : Proof frame checked := by
   refine ⟨z,(sat_and ..).mpr ⟨?_,?_⟩⟩
   · rw [src,sat_ex]
     exact ⟨p,e⟩
-  · rw [test,satGraph,valPair]
+  · rw [L1.ZFStep.test,satGraph,valPair]
     exact pass.2
 
-def Case (b : B.Raw.A) := Proof (test b :: src :: raiseCtx frame) (skip truth).lift
+def Case (b : B.Raw.A) := Proof (L1.ZFStep.test b :: src :: raiseCtx frame) (skip truth).lift
 
 theorem joinCases {a b : B.Raw.A} (l : Case a) (r : Case b) : Case (eitherA a b) := by
   unfold Case
   apply I.consequence
   intro N _ _ ρ h
   have rest : SatCtx ρ (src :: raiseCtx frame) := fun _ hi => h _ (.tail _ hi)
-  have e : sat ρ (test (eitherA a b)) := h _ (.head _)
-  rw [test,satGraph] at e
+  have e : sat ρ (L1.ZFStep.test (eitherA a b)) := h _ (.head _)
+  rw [L1.ZFStep.test,satGraph] at e
   rcases runEither (a := a) (b := b) e with ha|hb
   · exact soundCtx l ρ (rest.cons ((satGraph ..).mpr ha))
   · exact soundCtx r ρ (rest.cons ((satGraph ..).mpr hb))
@@ -63,8 +64,8 @@ theorem fixedCase (z : ZAx) (v : Proof []
   unfold Case
   apply I.consequence
   intro N _ _ ρ g
-  have h : sat ρ (test (fixed z)) := g _ (.head _)
-  rw [test,satGraph,valPair] at h
+  have h : sat ρ (L1.ZFStep.test (fixed z)) := g _ (.head _)
+  rw [L1.ZFStep.test,satGraph,valPair] at h
   obtain ⟨w,u,d⟩ := runEq (a := B.Raw.A.id) (b := .lit (B.cons z.code z.form.code)) h
   have eq := (runId u).symm.trans (runLit d)
   rw [numCons] at eq
@@ -79,9 +80,10 @@ theorem empty : Case (fixed .empty) := fixedCase .empty (Free.emptyPA _)
 theorem pairing : Case (fixed .pair) := fixedCase .pair (Free.pairPA _)
 theorem infinity : Case (fixed .infinity) := fixedCase .infinity (Free.infinityPA _)
 
+theorem foundation : Case (fixed .foundation) := fixedCase .foundation Free.foundationPA
+
 theorem line
     (unions : Case (fixed .union)) (powers : Case (fixed .power))
-    (foundation : Case (fixed .foundation))
     (sep : Case (scheme 7 sepA)) (repl : Case (scheme 8 replA)) :
     Origin (I.Instruction.zf (.var 0)) := by
   have casesAt : Case B.Raw.zf :=
@@ -93,11 +95,12 @@ theorem line
   apply Proof.gen
   apply Proof.intro
   apply Proof.exE trace
-  have both := Proof.here (.and src (test B.Raw.zf)) (raiseCtx frame)
+  have both := Proof.here (.and src (L1.ZFStep.test B.Raw.zf)) (raiseCtx frame)
   exact (((Proof.intro (Proof.intro casesAt)).more _).mp both.fst).mp both.snd
 
 #print axioms trace
 #print axioms extensional
 #print axioms infinity
+#print axioms foundation
 #print axioms line
 end LTF.H6.Pieces.ZF

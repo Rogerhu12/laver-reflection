@@ -6,7 +6,8 @@ six-slot environment. The intermediate implication has no independent
 certificate. It is proved here by the inner application. -/
 namespace LTF.LA34.Segments
 open Laver.Arith (Form Proof)
-open LTF.A.Model LTF.B.HeadCheck LTF.Endpoint (r)
+open LTF.A.Model LTF.B.HeadCheck
+open LTF.Endpoint (r)
 open LTF.I.References
 set_option maxRecDepth 4096
 set_option maxHeartbeats 600000
