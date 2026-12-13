@@ -71,7 +71,7 @@ def lower : Rule (conj layered (room 91))
   have y := (((Seq.mp.liftTree fromLarge).mp u).mp p).first.mp b.second.second
   exact (Seq.pair b.first (Seq.pair b.second.first y)).intro.intro.intro.proof
 
-private def mapped : Rule actual (imp locations (imp observations (targets 290))) := by
+def mapped : Rule actual (imp locations (imp observations (targets 290))) := by
   let Γ := [observations,locations,actual]
   have h : Seq Γ actual := Seq.top.weak.weak
   have e := (((Seq.mp.liftTree Small.observed).mp h).mp Seq.top.weak).mp Seq.top

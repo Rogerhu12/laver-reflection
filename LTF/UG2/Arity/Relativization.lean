@@ -1,3 +1,4 @@
+import LTF.UG2.Canonical
 import LTF.UG2.Arity.RelAgreement
 
 /- G14. Internal-arity restriction, adapted from integration/UG1 at eba7b8f,
@@ -10,8 +11,8 @@ open EntryCanon (query)
 open Ordered (op)
 open OpenB (read)
 open Junk (clearSlots)
-set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
+set_option maxRecDepth 32768
+set_option maxHeartbeats 24000000
 
 def natural := read (B.ArithGraph.natural (100 : Fin 101))
 def language := read (B.EmbeddingFormula.language (100 : Fin 104) 101)
@@ -34,9 +35,10 @@ def result := conj language (conj left (conj right raw))
 def answer := ex 101 (ex 102 (ex 103 result))
 def ambient := conj bigLanguage (conj bigLeft (conj bigRight ambientAgreement))
 
-private def deep {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
-    (e : Alpha.check 112 p q = true) : Seq Γ q :=
-  (Seq.mp.liftTree (Alpha.sound 112 p q e)).mp d
+private def canonical {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
+    (hp : p.bound ≤ 512) (hq : q.bound ≤ 512)
+    (e : Canonical.check 512 p q = true) : Seq Γ q :=
+  (Seq.mp.liftTree (Canonical.verified p q hp hq e)).mp d
 
 def supply : Rule original (imp natural (imp (succAt 100 70)
     (Height.block [71,72,73] ambient))) := by
@@ -46,11 +48,12 @@ def supply : Rule original (imp natural (imp (succAt 100 70)
   have s : Seq Γ (all 100 (imp natural (all 70 (imp (succAt 100 70) next)))) :=
     convert (Seq.mp.liftTree Induction.natStep) (by decide +kernel)
   have k := (s.spec.mp Seq.top.weak).spec.mp Seq.top
-  have f := h.second.inst 70 (by decide +kernel)
-  have a := f.mp k
-  have b : Seq Γ (Height.block [71,72,73] ambient) :=
-    deep a (by decide +kernel)
-  exact b.intro.intro.intro.proof
+  -- Normalize the implication as a whole, before applying its
+  -- antecedent. The instantiated conclusion contains both tables.
+  have f : Seq Γ (imp next (Height.block [71,72,73] ambient)) :=
+    canonical (h.second.inst 70 (by decide +kernel)) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel)
+  exact (f.mp k).intro.intro.intro.proof
 
 /-- Use the original language at n, before increasing the arity. -/
 private def getLanguage : Rule original (imp natural (ex 101 language)) := by

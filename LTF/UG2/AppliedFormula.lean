@@ -9,17 +9,16 @@ open LTF.U1 LTF.U1.Geometry
 open Height (D)
 open Descent (edge)
 open FixedFormula (params result uses slots)
-open Alphabet (names)
 open Sat (legal)
 
 set_option maxRecDepth 16384
 set_option maxHeartbeats 20000000
 
 def allowedNames : Formula → Bool
-  | .eq i j | .mem i j => decide (i ∈ names) && decide (j ∈ names)
+  | .eq i j | .mem i j => decide (i ∈ Alphabet.names) && decide (j ∈ Alphabet.names)
   | .neg p => allowedNames p
   | .imp p q => allowedNames p && allowedNames q
-  | .all i p => decide (i ∈ names) && allowedNames p
+  | .all i p => decide (i ∈ Alphabet.names) && allowedNames p
 
 theorem checkedNames (p : Formula) (h : allowedNames p = true) : legal p := by
   induction p with

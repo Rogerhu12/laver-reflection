@@ -1,3 +1,4 @@
+import LTF.UG2.Relation
 import LTF.UG2.Space
 import LTF.UG2.Canonical
 

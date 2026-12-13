@@ -113,8 +113,9 @@ private def boundedMap : Rule (maps 253 254 255) (boundedBy 253 254 255) := by
   have e : Seq (shape::Γ) (query 253 37 38) :=
     Alpha.convert (Seq.witness 36 (Seq.pair (Seq.top.weak : Seq (shape::Γ) (mem 36 253))
       y.second)) (by decide)
-  have u : Seq (shape::Γ) (mem 38 255) :=
-    ((h.second.weak.inst 37 (by decide)).inst 38 (by decide)).mp e
+  have a : Seq Γ (all 37 (all 38 (imp (query 253 37 38) (mem 38 255)))) :=
+    Alpha.convert h.second (by decide)
+  have u : Seq (shape::Γ) (mem 38 255) := a.weak.spec.spec.mp e
   have w := Seq.witness 37 (Seq.witness 38 (Seq.pair (Seq.pair y.first u) y.second))
   have z := (Height.unpack [37,38] w (by decide)).intro.mp (h.first.first.spec.mp Seq.top)
   exact (Seq.gen 36 z.intro (fresh (by decide))).intro.proof
