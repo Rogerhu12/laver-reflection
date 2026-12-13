@@ -20,3 +20,13 @@ The statement matches `LTF.I.SymbolicTruth` in I at `7535413`.
 
 `lake build LTF.A.TruthEquation` passed on Lean 4.34.1. The axiom check for
 the closed derivation reports `propext`, `Classical.choice`, `Quot.sound`.
+
+## Assembly inputs
+
+In I at `9ad56cb`, supply `Outer.dropTwo` for `TwoDrops`,
+`Outer.matrixEquation` for `MatrixTruth` and `Outer.substituteFixed` for
+`SubstituteFixed`. Import `LTF.A.SubstituteFixed` for the last proof.
+It constructs a substitution support for every internal exponent.
+`LTF.A.UniqueGraph` proves `Outer.instance_functional` with the source,
+assignment and both outputs universally quantified. `lake build LTF.A.Check`
+passed, including the three closed interface checks and axiom inspection.
