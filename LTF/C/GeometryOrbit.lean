@@ -42,7 +42,7 @@ def row : Rule leftGraphs Stage.row := by
   have z := Seq.gen 43 t.first (by intro q hq; obtain rfl := List.mem_singleton.mp hq; decide +kernel)
   exact (Seq.gen 42 z (by intro q hq; obtain rfl := List.mem_singleton.mp hq; decide +kernel)).intro.proof
 
-private def trans : Rule carrierData (transitive A) := by
+def trans : Rule carrierData (transitive A) := by
   have h : Seq [carrierData] carrierData := Seq.top
   have l : Seq [carrierData] limits := h.first.first.first.first.second.first
   have t : Seq [carrierData] (transitive 90) :=
