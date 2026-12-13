@@ -1,85 +1,62 @@
-# F · One-trial witness recovery
+# F · Recovering the witnesses of one trial
 
-Branch `ltf/f` includes the merge `aa2914c` of `817842b` and `ce43825` of `54319ed`. The full
-coded PA argument remains open.
+Branch `ltf/f` incorporates main at `817842b` and `54319ed`.
+The unconditional PA proof remains open.
 
-## Model layer
+## Shared build
 
-* `Trials.reject`, `witness`, `decideSign` use prefix transport.
-  `Tasks.minimum`, `unique`, `fair`, `common` give least-coded stages and
-  finite gathering. The projection of the unique stage uses choice.
-* `Schedule.diagram` and `Schedule.elementary` require local tasks,
-  incompatibilities and pair transport. `Signs.Diagram.sat_sub` handles
-  variable substitution under binders.
-* `Short.induce`, `Short.Numbers.total`, `Base.laws`, `Bounded.transfer`
-  use short paths, commands and bounded witness tasks.
-  `Trials.NumberSlot.extend` handles a fresh bounded witness.
-  `Order.strong` and `Order.inside` give the two induction patterns for G.
-* `Omega.Bottom.returnBlock` uses the bottom row, target recursion and
-  three comparison tasks. `readback` obtains one realization with
-  `Hit p k as (size r)`. Bounds apply to the k leading entries. The
-  parameter tail is unchanged. `noFailure` excludes the failed realization.
+* `Schedule.elementary`, `Signs.Diagram.sat_sub`, `Short.induce`,
+  `Bounded.transfer`, `Omega.Bottom.returnBlock` and `noFailure`
+  give the model argument under their task, transport and row laws.
+  The syntax here is external.
+* `Internal.Triple.uniform` binds b,a,d independently. `Code.minimum`,
+  `Selection.success`, `Stages.every` and `Stages.merge` are PA
+  deductions. The last rule allows the whole realization to change
+  when the prefix grows. `Paths.all` proves the numeral induction.
+* `Spine.suffix` works from two terminating lists and matching
+  positions. `Marks.transfer` uses strong induction on codes in an
+  arithmetic domain. `Cells.table` tests local transitions at visited
+  entries. `Group.test` also checks parameter histories and eligibility.
+  Its mask check only requests a visit at the root.
 
-## PA layer
+## Joint test
 
-`Internal.Batch.allPrefixes`, `Trace.Chain.inductionPA`, `Code.strong`
-and `Code.minimum` use object induction. `OrderRules` requests A's
-`wk`, `ltZ` and `ltSplit`. `Payload.parsed` joins the assignment
-tail and the matrix under common binders. `Triple.reduce` converts
-`Remaining` to `Rules`. `Triple.uniform` consumes those rules and
-the zero-input supply, with b,a,d universally quantified.
+`Joint.lean.in` depends on packages absent from this branch. It targets
+A `4d08ff7`, B `d6d64f1`, D `4e31da4`, G `f446665`, I `0500a81`.
+The adapter uses A's PA completeness for all models of the shared
+calculus. The formula, assignment, and proof are object variables.
 
-The interface at I revision `5fc9649` uses `I.triple`, `I.pieces`,
-`I.Trial.hasLevel` and `I.witnessBound`. The component proof binds
-s,rest,t,m outside j and v. Its final slots are v,j,m,t,rest,s,z,r,i,d,a,b.
-`Valuation.allNames` puts one joint assignment (numeric list z, other
-names u) outside the group index. `Valuation.swap` recovers that list
-without changing the other names. `Selection.items` minimizes the
-candidate predicate if a candidate exists. A failed search still needs
-the negative branch of the extension proof.
-Group zero is for the matrix. The next b+a positions are available
-to witness and parameter groups. The choice of b+a+1 does not bound
-the selection stages. `Prefix.length` and `Valuation.start` use no LT.
-`Joint.lean.in` tests the schedule against I’s actual
-`datum`, B's `prfTE` at `d6d64f1` and D's `trial5` and `packTriple` at
-`4e31da4`. The joint test requires the absent packages A, B, D and I.
-`Paths.zero` and `Paths.move` derive the chain rules for arbitrary
-history tables with a zero entry and local successor edges. The joint
-adapter uses the real get graph. `convertedHeader` now accepts a PA
-conversion, as the compiled coefficient 2 uses two successors of zero.
-The joint test imports A at `4d08ff7` for `Model.completeness`.
-`Decode.completeCtx` works for every model of the shared PA schemas.
-`Spine.suffix` compares lists by reverse induction from a common
-terminator. `Decode.tail` takes `Histories`, i.e. local reads of the
-candidate suffix and the numeral histories. The two needed induction
-formulas are definable by `indexInd` and `reverseInd`.
-The `Decode.small` adapter opens D's 31 hidden fields in arbitrary
-PA models. Its `Eligible` premise only bounds defined prefix digits
-by field 23, the initial column head. `trialFields` preserves slots
-31 and 32, and `cap` projects the strict bound by the same level
-in field 26. Existence of the prefix digits follows from the drop
-in `Histories`.
-
-`Decode.plan` uses I's Plan directly. Its `Initial` uses pair
-injectivity on D's level and its `Names` uses the very same fields.
-`Marks.transfer` uses strong induction on codes in the arithmetic
-domain. `Decode.rowInd` proves definability. `Decode.matrix` reads
-the masks in the same u, including availability at binder endpoints.
-
-`Joint.lower` still requires D's Coordinates and F's Extend,
-Histories, Eligible, Roots and Steps for one candidate and test.
-The last two concern the root sign and the local evaluation equations
-on the visited cells. The prefix of u contains B, visit bits and
-positive bits. Constructing those objects from D/E/G and verifying
-the coded conditions and quotient are open.
+* `Joint.supply` uses D's `packTriple`. `Decode.trialFields`
+  opens `trial5` at the original (r,i). `cap` uses the strict bound
+  from slot 23 to slot 26. The level belongs to that r by injectivity.
+* `Decode.oneTrial : PA (Packet.result I.datum observations)`
+  is conditional inside PA. Given a trial and a list z with the
+  specified observations it produces a hit in that trial. `readSame`
+  keeps z. `packetBound` bounds each leading digit separately.
+  `packetTail` identifies the parameter suffix. `fromCells` proves
+  the matrix from local checks, a root visit and its positive bit.
+* `Decode.simultaneous` collects definable cutoffs in the PA model
+  before choosing r,u,z. `groupNames`, `groupHistories` and
+  `groupCells` specialize the joint group tests. `groupRead` has
+  I's `Reading.Read` type under the remaining `Sign` obligation.
+* `Decode.finish` is conditional. D still owes `Coordinates`.
+  F needs the stage liveness, successful and missed search rules
+  from coded conditions using E, and the sign transfer for the
+  interpreted block. B and G need the classification and local
+  line rules in I's calculus, including descent for one numeral.
+  Auxiliary masks are not part of D's trial.
 
 ## Verification
 
-The joint review reports compilation and replay of all 12 modules at
-`aa2914c`, then compilation of all 15 at `24bdb5c`. The new Extension,
-Components, Prefix, Valuation, Selection, Paths, Spine and Marks
-proofs, updated Check, joint test and current dependency prints await
-verification.
+The joint checks cover 12 modules including replay at `aa2914c`
+and compilation of 15 at `24bdb5c`. The joint audit at the latter
+revision reported only `propext`, `Classical.choice` and `Quot.sound`.
+[The branch build](https://github.com/Rogerhu12/laver-reflection/actions/runs/49092323506)
+at `3501b13` built all 23 F modules on Lean 4.34.1 (44 jobs).
+`Marks.transfer` and `Spine.prefixBound` used no axioms.
+`Paths.all` used `propext` and `Quot.sound`. Standalone replay was
+skipped by the branch workflow. Further changes and the joint test
+await verification.
 
 ```sh
 lake build LTF.F.Short LTF.F.Signs LTF.F.Readback
@@ -89,5 +66,6 @@ lake env leanchecker --verbose LT LTF
 lake env leanchecker --fresh LTF.F.Check
 ```
 
-After overlaying the indicated packages and compiling their imports, run
-`lake env lean --stdin < LTF/F/Joint.lean.in`.
+After adding the indicated sibling packages in a separate checkout,
+run `lake build LTF.I.Dispatch LTF.A.TruthEquation LTF.A.TruthPA LTF.F.Check`
+and `lake env lean --stdin < LTF/F/Joint.lean.in`.
