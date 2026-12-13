@@ -25,7 +25,7 @@ def fromLayered : Rule layered rankData := by
   have x : Seq [layered] src := Seq.pair h.second.first.first h.second.second.first
   exact ((Seq.mp.liftTree (Alpha.sound 64 src rankData (by decide))).mp x).intro.proof
 
-private def rankInput : Rule (conj low domainStage)
+def rankInput : Rule (conj low domainStage)
     (ex RankRule.H ((RankCover.input.change 30 1).change 31 3)) := by
   let p := conj low domainStage
   have h : Seq [p] p := Seq.top
@@ -55,7 +55,7 @@ def ranksAt : Rule layered (ex RankRule.H readyRank) := by
       (by decide)).inst D (by decide)
   exact LTF.U1.cut fromLayered r.proof
 
-private def pairs : Rule RankCover.input (all 32 (all 33
+def pairs : Rule RankCover.input (all 32 (all 33
     (imp RankPair.both (edge 31 32 33)))) := by
   let Γ := [RankPair.both,RankCover.input]
   have h : Seq Γ RankCover.input := Seq.top.weak
@@ -85,7 +85,7 @@ def orderedSome : Rule layered
     Alpha.convert h (by decide)
   exact e.intro.proof
 
-private def located : Rule (Height.cell D) (all 123 (imp (pairAt 123) (mem 123 D))) := by
+def located : Rule (Height.cell D) (all 123 (imp (pairAt 123) (mem 123 D))) := by
   let Γ := [pairAt 123,Height.cell D]
   have h : Seq Γ (Height.cell D) := Seq.top.weak
   have k : Seq Γ (imp (pairAt 7) (imp (pairAt 123) (eq 7 123))) :=

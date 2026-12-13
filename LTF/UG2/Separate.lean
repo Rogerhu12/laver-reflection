@@ -58,7 +58,7 @@ private def normalize (p : Formula) (d s u v : Nat)
   have w : 0 ≠ s := by omega
   have z : s ≠ v := by omega
   have ok : (ex s (test p d s)).allowed d u = true := by
-    simp [ex,test,iff,conj,allowed,bne,a.1,c,hu.ne]
+    simp [ex,test,iff,conj,allowed,bne,a.1,c,Nat.ne_of_lt hu]
   have e : Seq [] (ex s (test p u s)) := by
     simpa [ex,test,iff,conj,change,a.2,i,j] using h.inst u ok
   let n := all v (neg (test p u v))
@@ -66,7 +66,7 @@ private def normalize (p : Formula) (d s u v : Nat)
   have good : (neg (test p u v)).allowed v s = true := by
     simp [test,iff,conj,allowed,bne,b.1,w]
   have m : Seq [n,test p u s] (neg (test p u s)) := by
-    simpa [test,iff,conj,change,b.2,hne,hv.ne] using l.inst s good
+    simpa [test,iff,conj,change,b.2,hne,Nat.ne_of_lt hv] using l.inst s good
   have free : (ex v (test p u v)).occurs s = false := by
     simp [ex,test,iff,conj,occurs,bne,g,Ne.symm w,z,c]
   exact Seq.obtainEx e (Seq.deny Seq.top.weak m) (by simp [Fresh]) free

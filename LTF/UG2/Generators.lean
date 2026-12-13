@@ -1,3 +1,4 @@
+import LTF.UG2.Canonical
 import LTF.UG2.ExtTrace
 
 /-! G10 and G11. Both maps use height eta and the same stage V_eta.
@@ -41,7 +42,9 @@ private def named :=
 
 private def shift : Rule (mapAt 66)
     (OpenB.read (B.EmbeddingFormula.elementary (66 : Fin 120) 30 91)) :=
-  Alpha.sound 256 _ _ (by decide)
+  Canonical.convert (mapAt 66)
+    (OpenB.read (B.EmbeddingFormula.elementary (66 : Fin 120) 30 91))
+    (by decide +kernel) (by decide +kernel) (by rfl)
 
 private def nameHeight : Rule (baseAt 66) named := by
   have h : Seq [baseAt 66] (baseAt 66) := Seq.top

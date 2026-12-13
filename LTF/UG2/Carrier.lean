@@ -1,3 +1,4 @@
+import LTF.UG2.Separate
 import LTF.UG2.Fibres
 import LTF.UG2.GeneratorTraces
 import LTF.UG2.Layers
@@ -23,11 +24,21 @@ private def separated := all 110 (iff (elt 110) (conj (mem 110 62) (predicate 11
 private def layersAt := Bounds.layers 30 60 61 62
 
 private def separate : Tree (ex Stage.carrier separated) := by
-  let p := predicate 0
-  let t := all p.domain (ex p.subset p.defining)
-  have h : Seq [] t := ⟨Tree.omitBind t t.bound (.leaf (.separation p))⟩
-  exact (Alpha.convert (h.inst 62 (by decide))
-    (q := ex Stage.carrier separated) (by decide)).proof
+  -- The schema's free test variable is 0. Move the internal
+  -- cleanliness binder away from 0 before instantiating Separation.
+  let p := conj (all 55 (imp (mem 55 0) (Height.keep 55)))
+    (ex 111 (conj (mem 111 Height.pool) (describes D 0 111)))
+  have a := Separate.atNames p 62 Stage.carrier (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+  let m := Separate.test p 62 Stage.carrier
+  have d : Seq [m] m := Seq.top
+  have v : Seq [m] (iff (elt 110) (conj (mem 110 62)
+      (conj (all 55 (imp (mem 55 110) (Height.keep 55)))
+        (ex 111 (conj (mem 111 Height.pool) (describes D 110 111)))))) :=
+    d.inst 110 (by decide)
+  have r : Seq [m] separated :=
+    Alpha.convert (Seq.gen 110 v (fresh (by decide))) (by decide)
+  exact (Stage.liftEx Stage.carrier r.intro.proof).mp a
 
 private def caps : Tree (ex 60 (ex 61 (ex 62 layersAt))) := by
   have a : Seq [] (all 60 (ex 61 (ex 62 (ex 63 (Bounds.layers 60 61 62 63))))) :=

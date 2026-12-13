@@ -1,3 +1,4 @@
+import LTF.UG2.Relation
 import LTF.UG2.GuardedDrop
 import LTF.C.NoCycles
 
@@ -11,7 +12,7 @@ open Descent (I A)
 open Stage (elt mul)
 open LTF.U1 (Rule)
 open LTF.U1.Geometry (carrierData ready acts)
-open LTF.U1.Junk (clearSlots)
+open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 8192
 set_option maxHeartbeats 2000000
 
@@ -53,9 +54,9 @@ def derive : Rule data Stage.units := by
     h.second.second.first.spec.inst I (by decide)
   have w : Seq ctx value := Seq.top
   have d : Seq ctx (mul 41 I I) := eqMove unique w.second.first (by decide)
-  have r := Seq.obtainEx (v.mp (Seq.pair Seq.top h.first)) d (clearSlots (by decide)) (by decide)
+  have r := Seq.obtainEx (v.mp (Seq.pair Seq.top h.first)) d (fresh (by decide)) (by decide)
   exact (Seq.gen 41 (Seq.pair (h.second.first.spec.mp Seq.top) r).intro
-    (clearSlots (by decide))).intro.proof
+    (fresh (by decide))).intro.proof
 
 def trans : Rule carrierData (transitive A) := by
   have h : Seq [carrierData] carrierData := Seq.top
@@ -80,7 +81,7 @@ def leftRule (unit : Rule carrierData (elt I))
   have d : Seq [elt 41,ready] (iff (mul I 41 41) (acts I 41 41)) :=
     (v.weak.mp (Seq.pair u.weak Seq.top)).inst 41 (by decide)
   have e := d.second.mp (a.spec.weak.mp Seq.top)
-  exact (Seq.gen 41 e.intro (clearSlots (by decide))).intro.proof
+  exact (Seq.gen 41 e.intro (fresh (by decide))).intro.proof
 
 def units (a : GuardedDrop.Inputs)
     (unit : Rule carrierData (elt I))

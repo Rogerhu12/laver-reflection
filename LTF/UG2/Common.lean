@@ -77,7 +77,8 @@ private def inside : Seq ctx (mem 121 D) := by
   have r : Seq ctx hit := Seq.top
   have p : Seq ctx (iff (mem 121 D) (RankPair.test 27 121)) :=
     topRule.weak.inst 121 (by decide)
-  have s : Seq ctx (sub 121 121) := Seq.gen 16 (Seq.self _) (fresh (by decide))
+  have s : Seq ctx (sub 121 121) :=
+    Seq.mp.liftTree (.generalize 16 (Seq.self (Γ := []) (mem 16 121)).proof)
   have a : Seq ctx (ex 13 (RankPair.earlier 27 121 128 13)) := by
     let n := all 13 (neg (RankPair.earlier 27 121 128 13))
     have h : Seq (n::ctx) n := Seq.top
