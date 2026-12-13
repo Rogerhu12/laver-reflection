@@ -19,15 +19,39 @@ private theorem cellAt {n : Nat} (σ : Fin n → M) (y p : Term n) :
   simp only [G.UnitPA.Coded.cellBelow,sat_ex,sat_and,sat,sat_read,val_lift]
   <;> rfl
 
+private def Under (r h x : M) : Prop :=
+  ∃ s t p l a z, Gets r (num 0) s ∧ Gets r (num 2) t ∧ Gets r (num 4) p ∧
+    Gets r (num 6) l ∧ Gets l (num 0) a ∧ orbitR s t p h a z ∧
+    ∃ b d, x = pair b d ∧ (b ≠ num 0 → ∃ v, Gets b (num 6) v ∧ lt v z)
+
+private theorem under8 (σ : Fin 10 → M) :
+    sat σ (LTF.Endpoint.Signs.below (LaverReflection.slot 4)
+      (LaverReflection.slot 6) (LaverReflection.slot 8) 10) ↔
+    Under (σ 5) (σ 3) (σ 1) := by
+  simp only [LTF.Endpoint.Signs.below,LaverReflection.someF,LaverReflection.both,
+    LTF.Endpoint.Signs.get,sat_ex,sat_and,sat_read,orbitAt,cellAt]
+  <;> rfl
+
+private theorem under9 (σ : Fin 10 → M) :
+    sat σ (LTF.Endpoint.Signs.below (LaverReflection.slot 4)
+      (LaverReflection.slot 6) (LaverReflection.slot 9) 10) ↔
+    Under (σ 5) (σ 3) (σ 0) := by
+  simp only [LTF.Endpoint.Signs.below,LaverReflection.someF,LaverReflection.both,
+    LTF.Endpoint.Signs.get,sat_ex,sat_and,sat_read,orbitAt,cellAt]
+  <;> rfl
+
+omit [IsPA M] in
+private theorem lowerNumber (r h y : M) (a : Under r h y) : Under r h nilName := by
+  obtain ⟨s,t,p,l,x,z,hs,ht,hp,hl,ha,hz,_⟩ := a
+  exact ⟨s,t,p,l,x,z,hs,ht,hp,hl,ha,hz,num 0,num 0,rfl,fun ne => (ne rfl).elim⟩
+
 private theorem under (ρ : Fin 8 → M) (x y : M)
     (h : sat (ext x (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 8) 10)) :
     sat (ext nilName (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 9) 10) ∧
     sat (ext nilName (ext y ρ)) (LTF.Endpoint.Signs.below (LaverReflection.slot 4) (LaverReflection.slot 6) (LaverReflection.slot 8) 10) := by
-  simp only [LTF.Endpoint.Signs.below,LaverReflection.someF,LaverReflection.both,
-    LTF.Endpoint.Signs.get,sat_ex,sat_and,sat_read,orbitAt,cellAt] at h ⊢
-  obtain ⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,cell⟩ := h
-  exact ⟨⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,⟨num 0,num 0,rfl,fun ne => (ne rfl).elim⟩⟩,
-    ⟨s,t,p,l,a,z,hs,ht,hp,hl,ha,hz,cell⟩⟩
+  rw [under8] at h
+  rw [under9,under8]
+  exact ⟨lowerNumber (ρ 3) (ρ 1) y h,h⟩
 
 omit [IsPA M] in
 private theorem interiorAt (ρ : Fin 8 → M) (x y : M) :
