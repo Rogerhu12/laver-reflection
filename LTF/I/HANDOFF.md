@@ -77,3 +77,40 @@ F's external readback theorem quantifies over semantic structures.
 E's two-input qualification and G's adjacent-level representation are also
 external. The open PA interpretations of those results must be coordinated
 with the same schedule. No existence of a model is an input to this proof.
+
+## Independent check of H at 62c0bd4
+
+The historical H sentence tests every positive shift below the bound
+by exhibiting two differing entries at cyclic distance j. The shared
+certificate just tests that entry j in row one is nonzero.
+
+* `Tables.columnPA` proves the local biconditional in PA for **every**
+  valid table with d > 1 and j < d. Digit uniqueness follows by two
+  quotient comparisons. A definable induction along the row gives
+  the zero row, then descending induction shows every nonzero entry
+  in row a exceeds a. Left distributivity makes a * 0 idempotent, hence
+  zero. A second row induction propagates equality at columns zero
+  and j through wraparound. In the other direction columns zero and j
+  themselves exhibit the disagreement.
+* `Tables.periodPA` is an unconditional PA proof for the two closed LT
+  sentences. It uses A's completeness theorem with arbitrary PA models.
+  The external checks in `Period` play no role in the deduction.
+* `Bridge.inc` maps terms, simultaneous substitutions, axioms, open
+  deductions and closed PA proofs in both directions. It identifies
+  the cyclic formula with the historical H syntax by reduction.
+  `transport_goal r` transfers either proof of the equivalence when
+  the right side is exactly the translated r. H at this revision did
+  not yet specify the full reflection predicate.
+
+Run separately from the proof library in the same disposable checkout.
+
+```sh
+lake build LTF.I.PeriodPA
+{
+  echo 'import LTF.I.PeriodPA'
+  git show 62c0bd4d0450059362a87c371fa76151c5a97888:src/Challenge/LaverReflectionChallenge.lean | sed '/^import /d'
+  cat LTF/I/Bridge.inc
+  echo '#print axioms LTF.I.Tables.columnPA'
+  echo '#print axioms LTF.I.Bridge.transport_goal'
+} | lake env lean --stdin
+```
