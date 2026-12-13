@@ -1,7 +1,7 @@
 import LTF.Endpoint.Fixed
 import LTF.E.InternalFields
 import LTF.G.UnitCells
-import LTF.E.CheckedAction
+import LTF.E.ActionLaws
 
 /-! The marker is iterated for the internal number of steps m+2.
 A simultaneous bound by the current column head keeps each action
@@ -207,13 +207,15 @@ private theorem pathAt (ρ : Fin 8 → M) (σ : Fin 33 → M)
     exact ⟨fields 0,fields 2,fields 4,fields 6,val σ slots.w.left.p,
       get 0,get 2,get 4,get 6,fst,hz⟩
 
-/-- The old marker exists and is positive even for a nonstandard path length. -/
-theorem pathPositive (ρ : Fin 8 → M) (trial : sat ρ I.Trial.atTriple.lift.lift.lift)
+/-- The old marker exists and is positive even for a nonstandard path length.
+Only the two table projections are needed after unpacking the trial. -/
+theorem pathAtSlots (ρ : Fin 8 → M) (σ : Fin 33 → M)
+    (ok : sat σ slots.checked) (code : ρ 3 = E.Coded.PAQuery.pack (input σ))
+    (count : ρ 4 = val σ slots.count)
+    (L : ActionLaws (val σ slots.w.s) (val σ slots.w.M))
+    (hp : lt (val σ slots.w.P) (pow (num 2) (val σ slots.w.s)))
     (fit : le (add (ρ 0) (num 2)) (S (ρ 4))) :
     ∃ p, sat (ext p ρ) (G.UnitPA.first Endpoint.source.path) ∧ lt (num 0) p := by
-  obtain ⟨σ,ok,code,count⟩ := openTrial8 ρ trial
-  let L := (table_of_check σ slots ok).table.laws
-  have hp := row_bound σ slots ok
   obtain ⟨pos,base⟩ := initial σ slots ok
   rw [count] at fit
   obtain ⟨y,z,g,good⟩ := buildTrace L hp base (headMove σ slots ok) pos fit

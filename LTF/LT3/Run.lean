@@ -1,3 +1,4 @@
+import LTF.LT3.Templates
 import LTF.LT3.Digits
 
 /-! The two non-realizable projections and the joint T20–T27 cut. -/

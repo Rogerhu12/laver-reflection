@@ -15,6 +15,20 @@ open LTF.G.UnitPA.Coded (start selected_trial)
 
 set_option maxRecDepth 4096
 
+open LTF.E.Coded.PAQuery (openTrial8 table_of_check row_bound)
+open LTF.D.Internal.Supply (slots)
+
+variable {M : Type} [Ops M] [IsPA M]
+
+/-- The old marker exists and is positive even for a nonstandard path length. -/
+theorem pathPositive (ρ : Fin 8 → M) (trial : sat ρ I.Trial.atTriple.lift.lift.lift)
+    (fit : le (add (ρ 0) (num 2)) (S (ρ 4))) :
+    ∃ p, sat (ext p ρ) (G.UnitPA.first Endpoint.source.path) ∧ lt (num 0) p := by
+  obtain ⟨σ,ok,code,count⟩ := openTrial8 ρ trial
+  let L := (table_of_check σ slots ok).table.laws
+  have hp := row_bound σ slots ok
+  exact pathAtSlots ρ σ ok code count L hp fit
+
 /-- Localize the incompatibility even before qualification or
 representation, with no assumption on the law of the E record. -/
 theorem noCover : Proof [I.Trial.atTriple.lift.lift.lift,Clock.fit start]
