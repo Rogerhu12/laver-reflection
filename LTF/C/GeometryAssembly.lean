@@ -1,3 +1,4 @@
+import LTF.C.IterationBuild
 import LTF.C.CarrierEnds
 import LTF.C.GeometryTable
 import LTF.C.GeometryCarrier
@@ -33,8 +34,6 @@ structure Remaining where
   readings : Rule ready Distribution.readings
   interpolate : Rule ticket request
   agree : Rule interpolationBody Height.compatible
-  left : Rule selected (Height.block [Right.L,Orbit.Q,X] leftGraphs)
-  right : Rule leftGraphs (Height.block [Right.U,Right.P] powers)
   transport : Rule system Diagonal.transport
 
 section
@@ -142,8 +141,8 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have endStep : Rule system LocalProduct.input :=
     compose (setup a) (introduceBind LocalProduct.setup 76)
   have k := bindStep [Diagonal.cuts] (by decide) cutRows endStep
-  have j := bindStep [Right.U,Right.P] (by decide) a.right k
-  have i := bindStep [Right.L,Orbit.Q,X] (by decide) a.left j
+  have j := bindStep [Right.U,Right.P] (by decide) Iteration.Build.buildP k
+  have i := bindStep [Right.L,Orbit.Q,X] (by decide) Iteration.Build.buildQ j
   have h := bindStep [R,segments] (by decide) (chooseG generator) i
   have m : Rule products ready := retain (parallelRules a.closure single)
   have f := bindStep [Stage.table] (by decide) table (compose m h)
