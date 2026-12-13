@@ -1,5 +1,5 @@
 import LTF.L1.Clock
-import LTF.Endpoint.Fixed
+import LTF.Endpoint.Rows
 import LTF.A.Numerals
 
 /-!
@@ -258,5 +258,147 @@ theorem window (r : Reading) : Proof (selected r) Endpoint.available :=
 #print axioms window
 #print axioms make
 #print axioms readList
+
+open LTF.Endpoint (q permitted replies found)
+
+private theorem zeroPair {n : Nat} (σ : Fin n → M) (p : Form (n+2)) :
+    sat σ ((p.inst (.num 0)).inst (.num 0)) ↔
+      sat (ext (num 0) (ext (num 0) σ)) p := by
+  rw [sat_inst,sat_inst] <;> rfl
+
+private theorem zeroTest (σ : Fin 13 → M) (hx : σ 2 = num 0) (hy : σ 1 = num 0)
+    (h : sat σ E.Coded.gate) : sat σ E.Coded.compareAt := by
+  simp only [E.Coded.gate, E.Coded.compareAt, E.Coded.usingZ, E.Coded.lookup,
+    hide, sat_ex, sat_and] at h ⊢
+  obtain ⟨S,H,N,B,P,X,L,R,trial,recEq,_⟩ := h
+  refine ⟨S,H,N,B,P,X,L,R,trial,recEq,?_⟩
+  intro neg
+  have bots : sat (ext R (ext L (ext X (ext P (ext B (ext N (ext H (ext S σ))))))))
+      (.and (.eq (.var 10) (.num 0)) (.eq (.var 9) (.num 0))) :=
+    (sat_and ..).mpr ⟨hx,hy⟩
+  exact (neg bots).elim
+
+/-- Original trial and corresponding record, with all fields still
+arbitrary in the arithmetic model. -/
+private def ticket (s H n b p x l u : M) : M :=
+  pair s (pair H (pair n (pair b (pair p (pair x (pair l (pair u (num 0))))))))
+
+private def descriptor (s H n b p x l : M) : M :=
+  pair s (pair H (pair n (pair b (pair x (pair (num 3)
+    (pair (num 4) (pair p (pair l (pair (num 1) (pair (num 2) (num 0)))))))))))
+
+private theorem atTicket [IsPA M] {ρ : Fin 8 → M} {s H n b p x l u z : M}
+    (code : ρ 3 = ticket s H n b p x l u) (hz : sat (ext z ρ) q.record) :
+    z = descriptor s H n b p x l := by
+  change sat (ext z ρ) E.Coded.record at hz
+  rw [E.Coded.record, sat_sub, sat_sub, sat_sub, E.Coded.onTriple, sat_sub,
+    sat_sub, sat_sub] at hz
+  simp only [E.Coded.rawRecord, hide, sat_ex, E.Coded.Data.equations, sat_and] at hz
+  obtain ⟨s',H',n',b',p',x',l',u',src,out⟩ := hz
+  have src' : ρ 3 = ticket s' H' n' b' p' x' l' u' := src
+  have h := code.symm.trans src'
+  unfold ticket at h
+  obtain ⟨rfl,h⟩ := pair_inj h
+  obtain ⟨rfl,h⟩ := pair_inj h
+  obtain ⟨rfl,h⟩ := pair_inj h
+  obtain ⟨rfl,h⟩ := pair_inj h
+  obtain ⟨rfl,h⟩ := pair_inj h
+  obtain ⟨rfl,h⟩ := pair_inj h
+  obtain ⟨rfl,_⟩ := pair_inj h
+  exact out
+
+/-- Two history witnesses are forced to have the same descriptor.
+The last (right) cell is absent from the descriptor. -/
+theorem uniqueRecord [IsPA M] (ρ : Fin 8 → M) {z w : M} (hz : sat (ext z ρ) q.record)
+    (hw : sat (ext w ρ) q.record) : z = w := by
+  change sat (ext z ρ) E.Coded.record at hz
+  rw [E.Coded.record, sat_sub, sat_sub, sat_sub, E.Coded.onTriple, sat_sub,
+    sat_sub, sat_sub] at hz
+  simp only [E.Coded.rawRecord, hide, sat_ex, E.Coded.Data.equations, sat_and] at hz
+  obtain ⟨s,H,n,b,p,x,l,u,src,out⟩ := hz
+  have left : z = descriptor s H n b p x l := out
+  have right := atTicket (ρ := ρ) (s := s) (H := H) (n := n) (b := b)
+    (p := p) (x := x) (l := l) (u := u) src hw
+  exact left.trans right.symm
+
+/-- The actual lookup of column k+1 is needed even for the two zero
+cells. Project the head of that column out of the same usable segment. -/
+theorem guardAt [IsPA M] (r : Reading) (ρ : Fin 8 → M) (ctx : SatCtx ρ (selected r))
+    (z k : M) (hz : sat (ext z ρ) q.record) (hk : sat (ext k ρ) permitted) :
+    sat (ext (num 0) (ext (num 0) (ext k (ext z ρ)))) q.guard := by
+  have hi : le (S k) (S (ρ 4)) := by
+    have w : sat (ext k ρ) (Clock.bot E.Coded.window) := ((sat_and ..).mp
+      ((sat_and ..).mp hk).2).1
+    rw [Clock.bot,sat_inst,sat_inst,E.Coded.window,sat_and] at w
+    exact le_trans (le_trans (le_trans (le_add_right _ _) (le_add_right _ _))
+      (le_add_right _ _)) (le_of_not_lt w.2)
+  obtain ⟨s,H,n,b,p,x,l,u,code,⟨base,hb⟩,heads,_⟩ :=
+    dataOfTrial ρ (soundCtx (selectedTrial r) ρ ctx)
+  have tag := atTicket (ρ := ρ) (s := s) (H := H) (n := n) (b := b)
+    (p := p) (x := x) (l := l) (u := u) code hz
+  obtain ⟨c,v,hc,hv⟩ := heads (S k) hi
+  let σ := ext (num 0) (ext (num 0) (ext k (ext z ρ)))
+  have gate : sat (ext (S k) σ) E.Coded.gate := by
+    simp only [E.Coded.gate,E.Coded.usingZ,lookup,hide,sat_ex,sat_and,
+      legal,coord,headAt,colAt,satDigit]
+    refine ⟨s,H,n,b,p,x,l,u,code,tag,base,hb,v,⟨c,hc,hv⟩,?_,?_⟩
+    · exact fun h => (h rfl).elim
+    · exact fun h => (h rfl).elim
+  change sat σ ((Form.and E.Coded.gate E.Coded.compareAt).inst (Laver.Arith.next (.var 2)))
+  exact (sat_inst ..).mpr ((sat_and ..).mpr ⟨gate,zeroTest _ rfl rfl gate⟩)
+
+def zeroGuard : Form 10 := (q.guard.inst (.num 0)).inst (.num 0)
+
+theorem guard (r : Reading) :
+    Proof (selected r) (.all (.imp q.record (.all
+      (.imp (skip permitted) zeroGuard)))) := by
+  apply I.consequence
+  intro N _ _ ρ ctx z hz k hk
+  exact (zeroPair (ext k (ext z ρ)) q.guard).mpr
+    (guardAt r ρ ctx z k hz ((I.sat_skip ρ z k permitted).mp hk))
+
+/-- The answer comes from the record's own universal comparison. No
+global domain or comparison sequent is required in this projection. -/
+theorem answer (r : Reading) :
+    Proof (selected r) (.all (.imp q.record (.imp replies found))) := by
+  apply I.consequence
+  intro N _ _ ρ ctx z hz ans
+  obtain ⟨k,hk⟩ := (sat_ex ρ permitted).mp (soundCtx (window r) ρ ctx)
+  let o : N := num 0
+  let σ := ext o (ext o (ext k (ext z ρ)))
+  have sc : sat σ (I.Query.insertRecord q.scope) :=
+    (G.UnitPA.Data.insert q.scope ρ k o o z).mpr
+      ((zeroPair (ext k ρ) q.scope).mp ((sat_and ..).mp hk).2)
+  have read : sat σ q.read :=
+    ((sat_iff ..).mp (ans k o o sc)).mpr (guardAt r ρ ctx z k hz hk)
+  exact (sat_ex ..).mpr ⟨k,(sat_and ..).mpr
+    ⟨(I.sat_skip ρ z k permitted).mpr hk,(zeroPair _ q.read).mpr read⟩⟩
+
+theorem response (r : Reading) :
+    Proof (qualified r q) (.ex (.and q.record (.and replies found))) := by
+  apply I.consequence
+  intro N _ _ ρ ctx
+  have sel : SatCtx ρ (selected r) := F.Joint.Decode.pop ctx
+  have law : sat ρ (.ex (.and q.record replies)) := ctx _ (.head _)
+  obtain ⟨z,hz⟩ := (sat_ex ..).mp law
+  obtain ⟨recEq,ans⟩ := (sat_and ..).mp hz
+  exact (sat_ex ..).mpr ⟨z,(sat_and ..).mpr ⟨recEq,(sat_and ..).mpr
+    ⟨ans,soundCtx (answer r) ρ sel z recEq ans⟩⟩⟩
+
+/-- A descriptor constructed separately from the trial does not
+need its own reply field. It coincides with the one from the law. -/
+theorem resolved (r : Reading) :
+    Proof (qualified r q) (.all (.imp q.record (.and replies found))) := by
+  apply I.consequence
+  intro N _ _ ρ ctx z hz
+  obtain ⟨w,hw⟩ := (sat_ex ..).mp (soundCtx (response r) ρ ctx)
+  obtain ⟨recEq,ok⟩ := (sat_and ..).mp hw
+  rw [uniqueRecord ρ hz recEq]
+  exact ok
+
+#print axioms guard
+#print axioms answer
+#print axioms response
+#print axioms resolved
 
 end LTF.H6.Time
