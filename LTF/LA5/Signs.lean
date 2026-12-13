@@ -10,8 +10,9 @@ open LTF.F.Joint.Decode (signAt)
 open LTF.G.UnitPA.Coded (sat_read)
 open LaverReflection (T slot N each someF no both eitherF arr eqn iffF less)
 
-set_option maxRecDepth 8192
-set_option maxHeartbeats 500000
+set_option maxRecDepth 4096
+set_option pp.proofs false
+set_option maxHeartbeats 180000
 
 variable {M : Type} [Ops M] {n : Nat}
 
@@ -57,25 +58,56 @@ theorem assigned (ρ : Fin n → M) (u i e : T) :
   intro j x _
   exact domAt (ext x (ext j ρ)) u i (slot (n+1))
 
-/-- Each abbreviation is evaluated only at the two actual depths.
-Here the name of the formula is immediately below the assignment. -/
+
+private theorem atomic8 (ρ : Fin 13 → M) (u i : T) :
+    sat ρ (Signs.atomic (Signs.bottom u i) (slot 10) (slot 11) (slot 12) 13) ↔
+      Atom (ρ 2) (ρ 1) (ρ 0) := by
+  simp only [Signs.atomic,Signs.value,Signs.get,Signs.hit,each,someF,no,both,eitherF,arr,
+    eqn,iffF,sat_and,sat_ex,sat_iff,sat_read,signAt,sat,sameAt,memAt] <;> rfl
+
+private theorem connectives8 (ρ : Fin 13 → M) :
+    sat ρ (Signs.propositional (slot 9) (slot 10) (slot 11) (slot 12) 13) ↔
+      Connectives (ρ 3) (ρ 2) (ρ 1) (ρ 0) := by
+  simp only [Signs.propositional,Signs.hit,each,no,both,arr,eqn,iffF,sat_and,sat_iff,
+    signAt,sat] <;> rfl
+
+private theorem binder8 (ρ : Fin 13 → M) (u i : T) :
+    sat ρ (Signs.binder (Signs.bottom u i) (slot 8) (slot 9) (slot 10) (slot 11) (slot 12) 13) ↔
+      Binder (ρ 4) (ρ 3) (ρ 2) (ρ 1) (ρ 0) := by
+  simp only [Signs.binder,Signs.update,Signs.value,Signs.get,Signs.hit,each,someF,
+    no,both,eitherF,arr,eqn,less,sat_and,sat_ex,sat_read,signAt,sat,
+    domAt,true_and,true_implies] <;> rfl
+
 theorem atTruth (ρ : Fin 8 → M) (u i : T) :
     sat ρ (Signs.positive (Signs.bottom u i) (slot 6) (slot 7) 8) ↔
       Positive (ρ 1) (ρ 0) := by
-  simp only [Signs.positive,Signs.atomic,Signs.propositional,Signs.binder,
-    Signs.update,Signs.value,Signs.get,Signs.hit,each,someF,no,both,eitherF,arr,
-    eqn,iffF,less,sat_and,sat_ex,sat_iff,sat_read,signAt,sat,
-    domAt,sameAt,memAt,true_and,true_implies]
-  <;> rfl
+  simp only [Signs.positive,Signs.hit,each,someF,both,arr,sat_and,sat_ex,signAt,
+    sat,atomic8,connectives8,binder8] <;> rfl
+
+private theorem atomic13 (ρ : Fin 18 → M) (u i : T) :
+    sat ρ (Signs.atomic (Signs.bottom u i) (slot 15) (slot 16) (slot 17) 18) ↔
+      Atom (ρ 2) (ρ 1) (ρ 0) := by
+  simp only [Signs.atomic,Signs.value,Signs.get,Signs.hit,each,someF,no,both,eitherF,arr,
+    eqn,iffF,sat_and,sat_ex,sat_iff,sat_read,signAt,sat,sameAt,memAt] <;> rfl
+
+private theorem connectives13 (ρ : Fin 18 → M) :
+    sat ρ (Signs.propositional (slot 14) (slot 15) (slot 16) (slot 17) 18) ↔
+      Connectives (ρ 3) (ρ 2) (ρ 1) (ρ 0) := by
+  simp only [Signs.propositional,Signs.hit,each,no,both,arr,eqn,iffF,sat_and,sat_iff,
+    signAt,sat] <;> rfl
+
+private theorem binder13 (ρ : Fin 18 → M) (u i : T) :
+    sat ρ (Signs.binder (Signs.bottom u i) (slot 13) (slot 14) (slot 15) (slot 16) (slot 17) 18) ↔
+      Binder (ρ 4) (ρ 3) (ρ 2) (ρ 1) (ρ 0) := by
+  simp only [Signs.binder,Signs.update,Signs.value,Signs.get,Signs.hit,each,someF,
+    no,both,eitherF,arr,eqn,less,sat_and,sat_ex,sat_read,signAt,sat,
+    domAt,true_and,true_implies] <;> rfl
 
 theorem atResidual (ρ : Fin 13 → M) (u i : T) :
     sat ρ (Signs.positive (Signs.bottom u i) (slot 10) (slot 12) 13) ↔
       Positive (ρ 2) (ρ 0) := by
-  simp only [Signs.positive,Signs.atomic,Signs.propositional,Signs.binder,
-    Signs.update,Signs.value,Signs.get,Signs.hit,each,someF,no,both,eitherF,arr,
-    eqn,iffF,less,sat_and,sat_ex,sat_iff,sat_read,signAt,sat,
-    domAt,sameAt,memAt,true_and,true_implies]
-  <;> rfl
+  simp only [Signs.positive,Signs.hit,each,someF,both,arr,sat_and,sat_ex,signAt,
+    sat,atomic13,connectives13,binder13] <;> rfl
 
 theorem fromTruth (ρ : Fin 7 → M) (h : sat ρ Signs.truth) (v : M) :
     Positive (ρ 0) v :=

@@ -41,6 +41,7 @@ theorem well (ρ : Fin 8 → M) (x : M) : sat (ext x ρ) (Raw.well Signs.interio
   obtain ⟨v,_,hv⟩ := step rootName (rooted ρ x z hx)
   exact emptyRoot ρ v hv
 
+omit [IsPA M] in
 private theorem leftMember {ρ : Fin 8 → M} {x y z : M} (h : twoNames ρ x y z) :
     link ρ x z := (h x).mpr (fun hne => (hne rfl).elim)
 
