@@ -4,6 +4,21 @@
 requires `B.check .zf tape (B.X.upper B.embedding B.sigmaHat) = true`.
 There is no embedding scheme leaf in the ZF tree.
 
+## Current geometric deduction
+
+`FixedMotion.checkedFacts : Checked (OpenB.universal FixedMotion.facts)`
+is closed. It derives membership transfer, strict growth at internal
+indices, the last two strict steps and nested levels on one hierarchy,
+transitivity, ordinal inclusion, pair and subset closure, and bounded
+restriction in the two levels named by the concrete embedding formula.
+
+`FixedMotion.finish` has result type `Checked Direct.segmentInput`.
+It still takes the open sequent
+`Seq (FixedMotion.facts :: ChainTail.result :: OpenB.context) Direct.segmentGoal`.
+The latter goal is `Statement.backwards LocalProduct.input`.
+`FixedMotion.consume` uses the exact `Direct.withTail` with this result
+and the separately required `Checked Direct.readout`.
+
 ## Direct interface
 
 `Hilbert.Tree` has axiom leaves, MP and generalization. The joint module
@@ -115,3 +130,5 @@ joint module. Do not import both copies.
 The branch build at 80a0bec passed all 370 jobs. The branch workflow
 skips full replay. The five additional modules Tuple, MemberTest,
 Nested, Truncated and TruncatedMap passed individual Lean checks.
+FixedCut and FixedMotion passed the same checks including `#print axioms`
+for the concrete deductions, with the three standard dependencies above.
