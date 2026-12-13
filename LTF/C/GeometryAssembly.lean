@@ -1,3 +1,4 @@
+import LTF.C.Absorption
 import LTF.C.GeometryEscape
 import LTF.C.IterationBuild
 import LTF.C.CarrierEnds
@@ -30,7 +31,6 @@ structure Remaining where
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
   closure : Rule products onCarrier
-  units : Rule ready Stage.units
   readings : Rule ready Distribution.readings
   interpolate : Rule ticket request
   agree : Rule interpolationBody Height.compatible
@@ -76,7 +76,7 @@ def graphStep (a : Remaining) : Rule ready LocalProduct.graphs := by
   have c := h.first.first
   have ends := Seq.pair ((Seq.mp.liftTree unit).mp c) ((Seq.mp.liftTree generator).mp c)
   have m := (Seq.mp.liftTree total).mp h
-  have u := (Seq.mp.liftTree a.units).mp h
+  have u := (Seq.mp.liftTree (units a.readings a.interpolate a.agree)).mp h
   have r := (Seq.mp.liftTree a.readings).mp h
   have b := (Seq.mp.liftTree cover).mp c
   exact (Seq.pair ends (Seq.pair m (Seq.pair u (Seq.pair r b)))).intro.proof

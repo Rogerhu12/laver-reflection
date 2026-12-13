@@ -35,7 +35,7 @@ def carried : Tree (imp traces (imp oldTrace (elt 3))) := by
     exact Seq.deny s.second.weak (v.inst F (by decide))
   exact (u.second.mp (Seq.pair s.first e)).intro.intro.proof
 
-private def action : Tree (imp bounds (imp oldTrace (imp result (acts 3 T)))) := by
+def action : Tree (imp bounds (imp oldTrace (imp result (acts 3 T)))) := by
   let Γ := [result,oldTrace,bounds]
   have o : Seq Γ result := Seq.top
   have s : Seq Γ oldTrace := Seq.top.weak
@@ -51,7 +51,7 @@ private def action : Tree (imp bounds (imp oldTrace (imp result (acts 3 T)))) :=
       (Seq.intro (l.second.weak.mp (r.first.weak.mp Seq.top)))
   exact (Seq.pair o.first t).intro.intro.intro.proof
 
-private def readLaw : Tree (imp (law 115) (imp (conj (elt 3) (elt 115))
+def readLaw : Tree (imp (law 115) (imp (conj (elt 3) (elt 115))
     (iff (mul 3 115 T) (acts 3 T)))) := by
   let Γ := [conj (elt 3) (elt 115),law 115]
   have a : Seq Γ (law 115) := Seq.top.weak

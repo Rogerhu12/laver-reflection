@@ -134,7 +134,7 @@ private def rightPart : Formula → Formula
   | .neg (.imp _ (.neg b)) => b
   | p => p
 
-private def allValues : Rule poolLaw HeightFibres.total :=
+def allValues : Rule poolLaw HeightFibres.total :=
   PoolMaps.total (read (B.EmbeddingFormula.limit (106 : Fin 120)))
     (read (B.EmbeddingFormula.rankStage (106 : Fin 120) 107))
     (rightPart (read (B.EmbeddingFormula.mapsTo (108 : Fin 120) 30 107)))
@@ -171,12 +171,12 @@ def fill : Rule interpolationBody Height.filled := by
   have v := (Seq.mp.liftTree allValues).mp l
   exact ((((Seq.mp.liftTree HeightFibres.fill).mp c).mp v).mp h.second.second.first.first).intro.proof
 
-private def under {p q : Formula} (a : Formula) (d : Rule p q) :
+def under {p q : Formula} (a : Formula) (d : Rule p q) :
     Rule (imp a p) (imp a q) := by
   have h : Seq [a,imp a p] (imp a p) := Seq.top.weak
   exact ((Seq.mp.liftTree d).mp (h.mp Seq.top)).intro.intro.proof
 
-private def liftBlock {p q : Formula} (d : Rule p q) :
+def liftBlock {p q : Formula} (d : Rule p q) :
     (vs : List Nat) → Rule (Height.block vs p) (Height.block vs q)
   | [] => d
   | i::is => Stage.liftEx i (liftBlock d is)
