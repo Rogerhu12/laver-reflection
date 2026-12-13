@@ -55,7 +55,7 @@ private def preserve : Rule RankCover.input (conj (pairs 31) (subsets 31)) := by
     (Seq.gen 15 (Seq.gen 16 d.intro (fresh (by decide))) (fresh (by decide))) (by decide)
   exact (Seq.pair a k).intro.proof
 
-private def basic : Rule base (Stable.closed 3) := by
+def basic : Rule base (Stable.closed 3) := by
   let p := (RankCover.input.change 30 1).change 31 3
   have h : Seq [base] (ex H p) := ⟨Square.rankInput⟩
   have t : Seq [base] (Endpoint.trans 3) := ⟨trans⟩

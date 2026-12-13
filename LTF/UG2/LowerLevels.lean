@@ -164,17 +164,23 @@ private def included : Rule (conj readyRank within)
     exact Seq.deny v.weak (k.inst 128 (by decide))
   exact (Seq.pair (y.second.mp w) tr).intro.proof
 
-def layerFacts : Rule layered (all 128 (all 121 (imp lower
+def rankWitness : Rule rankData (ex RankRule.H readyRank) := by
+  have r : Seq [] (imp rankData (ex RankRule.H readyRank)) :=
+    ((Seq.mp.liftTree (.generalize 1 (.generalize 3 rankInput))).inst 27
+      (by decide)).inst Height.D (by decide)
+  exact r.proof
+
+def innerLevels : Rule rankData (all 128 (all 121 (imp lower
     (conj (mem 121 Height.D) (Endpoint.trans 121))))) := by
-  let Γ := [lower,layered]
-  have h : Seq Γ layered := Seq.top.weak
+  let Γ := [lower,rankData]
+  have h : Seq Γ rankData := Seq.top.weak
   have r : Seq Γ lower := Seq.top
   have s := (Seq.mp.liftTree graphAt).mp r
   have d : Seq Γ (LimitPair.down.change 30 27) :=
-    Alpha.convert h.second.first.first.first.second.first (by decide)
+    Alpha.convert h.first.first.second.first (by decide)
   have u : Seq Γ (imp (mem 128 27) (Endpoint.trans 128)) := d.inst 128 (by decide)
   have t := u.mp r.first
-  have z := (Seq.mp.liftTree ranksAt).mp h
+  have z := (Seq.mp.liftTree rankWitness).mp h
   have a : Seq Γ (conj (mem 121 Height.D) (Endpoint.trans 121)) := by
     apply Seq.obtainEx z _ (fresh (by decide)) (by decide)
     apply Seq.obtainEx s.weak _ (fresh (by decide)) (by decide)
@@ -184,6 +190,10 @@ def layerFacts : Rule layered (all 128 (all 121 (imp lower
   exact (Seq.gen 128 (Seq.gen 121 a.intro (fresh (by decide)))
     (fresh (by decide))).intro.proof
 
+
+def layerFacts : Rule layered (all 128 (all 121 (imp lower
+    (conj (mem 121 Height.D) (Endpoint.trans 121))))) :=
+  LTF.U1.cut fromLayered innerLevels
 
 /-- A single hierarchy supplies the membership test for every independently
     presented sublevel. The equality branch also uses this same hierarchy. -/

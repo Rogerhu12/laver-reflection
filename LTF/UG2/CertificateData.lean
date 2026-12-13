@@ -24,14 +24,14 @@ def backPoints := points 92 116 117 118 118 116 117 118 118
 def forwards : Rule actual (elementaryAt 108 290) := by
   have h : Seq [actual] actual := Seq.top
   have m : Seq [actual] (elementaryAt 108 290) :=
-    PackNames.cast h.first.second.second.second.first
-      (by decide +kernel) (by decide +kernel) (by rfl)
+    PackNames.checked h.first.second.second.second.first
+      (by decide +kernel) (by decide +kernel) (by decide +kernel)
   exact m.intro.proof
 
 def backwards : Rule frame (elementaryAt 92 91) := by
   have h : Seq [frame] frame := Seq.top
   have m : Seq [frame] (elementaryAt 92 91) :=
-    PackNames.cast h.second.first (by decide +kernel) (by decide +kernel) (by rfl)
+    PackNames.checked h.second.first (by decide +kernel) (by decide +kernel) (by decide +kernel)
   exact m.intro.proof
 
 def observed : Rule actual (imp locations (imp observations (conj mainPoints lastPoints))) := by

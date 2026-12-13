@@ -47,4 +47,9 @@ def cast {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
     (e : Canonical.form id 1024 p = Canonical.form id 1024 q) : Seq Γ q :=
   (Seq.mp.liftTree (Canonical.convertL p q hp hq e)).mp d
 
+def checked {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
+    (hp : p.bound ≤ 1024) (hq : q.bound ≤ 1024)
+    (e : Canonical.check 1024 p q = true) : Seq Γ q :=
+  (Seq.mp.liftTree (Canonical.verifiedL p q hp hq e)).mp d
+
 end LTF.UG2.PackNames

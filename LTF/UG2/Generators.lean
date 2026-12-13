@@ -42,9 +42,9 @@ private def named :=
 
 private def shift : Rule (mapAt 66)
     (OpenB.read (B.EmbeddingFormula.elementary (66 : Fin 120) 30 91)) :=
-  Canonical.convert (mapAt 66)
+  Canonical.verified (mapAt 66)
     (OpenB.read (B.EmbeddingFormula.elementary (66 : Fin 120) 30 91))
-    (by decide +kernel) (by decide +kernel) (by rfl)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 private def nameHeight : Rule (baseAt 66) named := by
   have h : Seq [baseAt 66] (baseAt 66) := Seq.top

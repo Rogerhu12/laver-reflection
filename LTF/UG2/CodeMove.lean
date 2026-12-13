@@ -27,7 +27,7 @@ private theorem allows {x y : Nat} {p : Formula} (h : p.occurs x = false) :
 
 private theorem positions {p : Formula} {c : Nat} (h : legal p) (k : c = 251 ∨ c = 252) :
     (cert p c).allowed c 250 = true ∧ (cert p c).change c 250 = cert p 250 := by
-  have t : unused c := by rcases k with rfl|rfl <;> decide
+  have t : unused c := by rcases k with rfl|rfl <;> unfold unused <;> decide
   have a := quiet t p h (r := 8) (t := 211) (show c ≠ 210 by omega) (show c ≠ 3 by omega)
   have b := quiet t p h (r := 8) (t := 210) (show c ≠ 211 by omega) (show c ≠ 3 by omega)
   have d := quiet t p h (r := 9) (t := 211) (show c ≠ 210 by omega) (show c ≠ 4 by omega)
@@ -50,11 +50,11 @@ def switch {p : Formula} (h : legal p) (c : Nat) (k : c = 251 ∨ c = 252) :
   have z := positions h k
   have t : (ex c (cert p c)).occurs 250 = false := by
     have g : (cert p c).occurs 250 = false :=
-      absent (by decide) p h (by omega)
+      absent (by unfold unused; decide) p h (by omega)
     simp [ex,occurs,g]
   let a := ex 250 (cert p 250)
   have u : Seq [a] (ex c (cert p c)) := by
-    apply Seq.obtainEx Seq.top _ (fresh (by simp [a,ex,occurs])) t
+    apply Seq.obtainEx Seq.top _ (fresh (by simp [ex,occurs])) t
     let n := all c (neg (cert p c))
     have w : Seq [n,cert p 250,a] n := Seq.top
     have x : Seq [n,cert p 250,a] (neg (cert p 250)) := by
@@ -66,7 +66,7 @@ def switch {p : Formula} (h : legal p) (c : Nat) (k : c = 251 ∨ c = 252) :
 
 theorem clear {p : Formula} (h : legal p) {c : Nat} (k : c = 251 ∨ c = 252) :
     (ex 250 (cert p 250)).occurs c = false := by
-  have u : unused c := by rcases k with rfl|rfl <;> decide
+  have u : unused c := by rcases k with rfl|rfl <;> unfold unused <;> decide
   have a := absent (c := 250) u p h (by omega)
   simp [ex,occurs,a]
 

@@ -65,7 +65,7 @@ private def source := ((OpenB.elementary.change 5 73).change 3 30).change 4 107
 private def target := CriticalMove.members.change 5 73
 private def embedding := OpenB.read (B.EmbeddingFormula.elementary (73 : Fin 120) 30 107)
 
-private def renameMap : Rule embedding source := Canonical.convert embedding source (by decide +kernel) (by decide +kernel) (by rfl)
+private def renameMap : Rule embedding source := Canonical.verified embedding source (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 def elementary : Rule (valid 73 106) (((OpenB.elementary.change 5 73).change 3 D).change 4 107) := by
   have v : Seq [valid 73 106] (valid 73 106) := Seq.top

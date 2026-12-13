@@ -211,4 +211,27 @@ def convertL (p q : Formula) (hp : p.bound ≤ 1024) (hq : q.bound ≤ 1024)
     (e : form id 1024 p = form id 1024 q) : Tree (imp p q) :=
   atDepth 1024 p q hp hq e
 
+/-- Compute a single Boolean before asking the kernel for equality.
+This avoids repeated elaboration of large partial normal forms. -/
+def equal : Formula → Formula → Bool
+  | .eq i j, .eq a b => i == a && j == b
+  | .mem i j, .mem a b => i == a && j == b
+  | .neg u, .neg v => equal u v
+  | .imp a b, .imp c d => equal a c && equal b d
+  | .all i u, .all j v => i == j && equal u v
+  | _, _ => false
+
+private theorem equal_iff (a b : Formula) : equal a b = true ↔ a = b := by
+  induction a generalizing b <;> cases b <;> simp_all [equal]
+
+def check (n : Nat) (a b : Formula) := equal (form id n a) (form id n b)
+
+def verified (a b : Formula) (hp : a.bound ≤ 512) (hq : b.bound ≤ 512)
+    (h : check 512 a b = true) : Tree (imp a b) :=
+  convert a b hp hq ((equal_iff _ _).mp h)
+
+def verifiedL (a b : Formula) (hp : a.bound ≤ 1024) (hq : b.bound ≤ 1024)
+    (h : check 1024 a b = true) : Tree (imp a b) :=
+  convertL a b hp hq ((equal_iff _ _).mp h)
+
 end LTF.UG2.Canonical

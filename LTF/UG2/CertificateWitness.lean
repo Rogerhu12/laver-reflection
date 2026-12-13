@@ -1,4 +1,5 @@
 import LTF.UG2.CertificateTransfer
+import LTF.UG2.RelativeWitness
 
 /-! Reopen the two witnesses obtained by reflecting the single
 existential formula. Both membership proofs are retained explicitly. -/
@@ -10,20 +11,6 @@ open Relation (fresh)
 
 set_option maxRecDepth 16384
 set_option maxHeartbeats 30000000
-
-variable {Γ : List Formula} {a p q : Formula} {i : Nat}
-
-def witnessRel (i : Nat) (m : Seq Γ a) (d : Seq Γ p) :
-    Seq Γ (neg (all i (imp a (neg p)))) :=
-  Seq.deny d.weak (Seq.top.spec.mp m.weak)
-
-def obtainRel (h : Seq Γ (neg (all i (imp a (neg p)))))
-    (k : Seq (conj a p::Γ) q) (fr : Fresh i Γ) (fv : q.occurs i = false) : Seq Γ q := by
-  have n : Seq (neg q::Γ) (neg (conj a p)) :=
-    Seq.deny (k.intro.weak.weak.mp Seq.top) Seq.top.weak
-  have t : Seq (p::a::neg q::Γ) (conj a p) := Seq.pair Seq.top.weak Seq.top
-  have u : Seq (a::neg q::Γ) (neg p) := Seq.deny t n.weak.weak
-  exact Seq.raa (Seq.gen i u.intro (fr.cons fv)) h.weak
 
 def inside (u : Nat) := conj (mem small u) (conj (mem 119 u) (rel u low))
 def witnesses (u : Nat) := ex small (ex 119 (inside u))

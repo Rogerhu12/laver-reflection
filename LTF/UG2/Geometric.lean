@@ -41,6 +41,11 @@ private def allSmall : Rule piecesSmall Window.bounds := by
 def conditions := conj tracesLocal (conj piecesSmall
   (conj law (conj Distribution.typed family)))
 private def externalData := conj Window.localLaws (conj Window.bounds Interchange.productsAt)
+def packSlots {Γ : List Formula} {p : Formula} (d : Seq Γ p) :
+    (vs : List Nat) → Seq Γ (Height.block vs p)
+  | [] => d
+  | i::vs => Seq.witness i (packSlots d vs)
+
 private def bind : Rule externalData
     (imp (Height.block CommonSquare.slots witness)
       (Height.block CommonSquare.slots CommonSquare.data)) := by
@@ -50,13 +55,7 @@ private def bind : Rule externalData
   have j : Seq Γ Window.input := Seq.pair h.first (Seq.pair a.first a.second.first)
   have k : Seq Γ Window.start := Seq.pair j (Seq.pair h.second.first a.second.second)
   have d := (Seq.mp.liftTree Window.bridge).mp (Seq.pair k h.second.second)
-  have put : ∀ vs, Seq Γ (Height.block vs CommonSquare.data) := by
-    intro vs
-    unfold Height.block
-    induction vs with
-    | nil => exact d
-    | cons i vs ih => exact Seq.witness i ih
-  exact (Height.unpack CommonSquare.slots (put CommonSquare.slots)
+  exact (Height.unpack CommonSquare.slots (packSlots d CommonSquare.slots)
     (by decide)).intro.intro.proof
 
 private def tested : Rule (conj externalData point) CommonSquare.witnesses := by

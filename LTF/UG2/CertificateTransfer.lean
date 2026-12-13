@@ -30,7 +30,7 @@ def mainTransfer : Rule (elementaryAt 108 290) (imp mainPoints (imp (rel D mainL
   have d := ((c.inst 108 (by decide +kernel)).inst D (by decide +kernel)).inst 290 (by decide +kernel)
   have z := ((Seq.mp.liftTree d.proof).mp m).mp t
   have u : Seq Γ (imp (rel D mainLow) (rel 290 mainHigh)) :=
-    PackNames.cast z.first (by decide +kernel) (by decide +kernel) (by rfl)
+    PackNames.checked z.first (by decide +kernel) (by decide +kernel) (by decide +kernel)
   exact u.intro.intro.proof
 
 private def lastTransferTest := PackNames.pack (Height.describes 117 118 119) 117 118 119 119
@@ -47,7 +47,7 @@ def lastTransfer : Rule (elementaryAt 108 290) (imp lastPoints (imp (rel D (Heig
   have d := ((c.inst 108 (by decide +kernel)).inst D (by decide +kernel)).inst 290 (by decide +kernel)
   have z := ((Seq.mp.liftTree d.proof).mp m).mp t
   have u : Seq Γ (imp (rel D (Height.describes 117 118 119)) (rel 290 (Height.describes V Height.B K))) :=
-    PackNames.cast z.first (by decide +kernel) (by decide +kernel) (by rfl)
+    PackNames.checked z.first (by decide +kernel) (by decide +kernel) (by decide +kernel)
   exact u.intro.intro.proof
 
 private def backTransferTest := PackNames.pack (hasSmall) 116 117 118 118
@@ -64,7 +64,7 @@ def backTransfer : Rule (elementaryAt 92 91) (imp backPoints (imp (rel 91 hasSma
   have d := ((c.inst 92 (by decide +kernel)).inst D (by decide +kernel)).inst 91 (by decide +kernel)
   have z := ((Seq.mp.liftTree d.proof).mp m).mp t
   have u : Seq Γ (imp (rel 91 hasSmall) (rel D hasSmall)) :=
-    PackNames.cast z.second (by decide +kernel) (by decide +kernel) (by rfl)
+    PackNames.checked z.second (by decide +kernel) (by decide +kernel) (by decide +kernel)
   exact u.intro.intro.proof
 
 def reflects : Rule frame (imp inputs (imp (rel 91 hasSmall) (rel D hasSmall))) := by

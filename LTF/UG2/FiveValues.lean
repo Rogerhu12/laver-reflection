@@ -96,13 +96,7 @@ private def result := block CommonSquare.slots Geometric.witness
 private def close : Rule arguments result := by
   have h : Seq [values,arguments] arguments := Seq.top.weak
   have w := (Seq.mp.liftTree setup).mp (Seq.pair Seq.top h)
-  have t : ∀ vs, Seq [values,arguments] (block vs Geometric.witness) := by
-    intro vs
-    unfold block
-    induction vs with
-    | nil => exact w
-    | cons i vs ih => exact Seq.witness i ih
-  have k := Height.unpack list (t CommonSquare.slots) (by decide)
+  have k := Height.unpack list (Geometric.packSlots w CommonSquare.slots) (by decide)
   exact (k.intro.mp ((Seq.mp.liftTree pick).mp Seq.top)).intro.proof
 
 private def join : Rule (conj choice (ex 73 info)) result := by
