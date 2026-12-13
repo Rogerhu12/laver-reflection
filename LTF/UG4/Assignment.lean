@@ -51,8 +51,8 @@ private def succ : Seq ctx (succAt 23 6) := by
   · exact back (p := mem 7 6) (i := 7) (j := 23) Seq.top more.first.weak.weak rfl
 
 private def nat : Seq ctx num := by
-  let n := fun k => Statement.inductiveAtZero.change 0 k
-  have s : Seq ctx (Induction.step Statement.inductiveAtZero) :=
+  let n := fun k => LTF.C.Statement.inductiveAtZero.change 0 k
+  have s : Seq ctx (Induction.step LTF.C.Statement.inductiveAtZero) :=
     Seq.mp.liftTree Induction.natStep
   have t : Seq ctx (imp (n 23) (all 5 (imp (succAt 23 5) (n 5)))) :=
     s.inst 23 (by decide)
