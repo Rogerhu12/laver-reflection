@@ -85,8 +85,7 @@ theorem reflectUpper (domain : q.Domain r.selected) (window : Proof r.selected a
   have z := imageRow ρ (soundCtx (unitRow domain window) ρ ctx)
   have slice := soundCtx cut ρ ctx
   simp only [reflect, Rows.cut, sat, sat_iff, sat_ex, sat_and,
-    Rows.atUn 1, Rows.atUn 2, Rows.atUn 3, Rows.atRel 2, Rows.atRel 3,
-    Rows.atRel 4, Rows.pop 0, Rows.pop 1, Rows.pop 2, Rows.pop 3] at slice ⊢
+    Rows.atUn 1, Rows.atUn 2, Rows.atUn 3, Rows.atRel 2, Rows.atRel 4, Rows.pop 0, Rows.pop 1, Rows.pop 2, Rows.pop 3] at slice ⊢
   intro x y cp
   have eq := ((source.copy_spec ρ x y).mp cp).2
   subst x
