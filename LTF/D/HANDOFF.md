@@ -14,6 +14,8 @@ The first field gives the level for witness bounds. Columns use base s,
 paths use base s^(H+1), cells and the outer record use cons lists.
 This layout is distinct from the preliminary all-list model in Code.
 
+The two F types were checked against revision 3501b1335dc9.
+
 * Set `LTF.F.Internal.Window.admitsZero` to `trial3 : Form 3`.
   `supply3` then matches Window.supply (z, k, instance).
 * Set `LTF.F.Internal.Triple.trial` to `trial5 : Form 5`.
@@ -83,8 +85,8 @@ so iteration requires an additional argument.
 `Internal.stabilityProof : Laver.Arith.PA Internal.stabilitySentence`
 transfers the unsaturated valuation y of z at s to z + 2^s u at S > s.
 Its proof uses additive cancellation and the two cases for the quotient
-comparison, including equality. To apply it across tables one must still
-derive the congruence of actual entries from tableOK.
+comparison, including equality. The application to table
+entries is the transfer theorem below.
 
 `Internal.sixthProof : Laver.Arith.PA Internal.sixthSentence` specializes
 the bounded family of row witnesses at 5. `Internal.Window.proof` is a PA
@@ -110,8 +112,31 @@ readings with the existential witnesses of the distributive law.
 `Internal.Step.nextProof` uses the successor rule, including wrap at d,
 to give a common value below d for a*(b+1) and (a*b)*(a+1).
 
-The natural-number construction is separate from a PA proof. Internal
-table arithmetic, orbit iteration, construction of a coded synchronous
+For a valid table of modulus d with 1 < d, `Internal.Step.zeroRowProof`
+asserts 0*b = b for every b < d. `Internal.cyclicBelow` handles the
+wrap from the last column. `Internal.downward` derives descending
+induction over all rows. `Internal.Step.riseProof` gives, at each
+address below d, a reading x < d with x ≠ 0 → a < x. `tableRise`
+applies this implication to any supplied reading. `zeroColumnProof`
+derives a*0 = 0, since a nonzero x = a*0 would force x*(a+1) = a+1.
+`firstProjectionProof` states compatibility at column 1 between
+valid tables of moduli d and D when 1 < d and d divides D. Its
+`residue d A a` means ∃ q, A = a + d*q. The row addresses a, A
+and the smaller reading u have explicit bounds.
+
+In `Internal.Projection`, `proof : PA sentence` derives the entire
+paired table relation from `ground` (two valid codes, both moduli
+larger than one, d divides D). `project` then compares arbitrary readings
+at related addresses. `transferProof : PA transferSentence` specializes
+to powers of two and gives, inside PA, s < S → tableOK(s,M) →
+tableOK(S,N) → actionF(s,M,1,x,y) → actionF(S,N,1,x,y). No other
+connection between M and N is assumed. `extensionProof : PA extensionSentence`
+uses LT to choose S > s and a table N with actions defined at every
+index ≤ s, preserving every unsaturated action of row 1 in every
+valid old table of level s.
+
+The natural-number construction is separate from a PA proof. The
+remaining action laws, orbit iteration, construction of a coded synchronous
 ladder and full trial verification from `Laver.Arith.ltSentence` remain open.
 
 ## Checks

@@ -1,6 +1,6 @@
 import LTF.D.Codec
 import LTF.D.Stability
-import LTF.D.Successor
+import LTF.D.Extension
 import LTF.D.Meaning
 
 open LTF.D
@@ -97,3 +97,26 @@ open LTF.D
 #check Internal.Step.nextDerivation
 #check Internal.Step.nextProof
 #print axioms Internal.Step.nextProof
+
+#check Internal.cyclicBelow
+#print axioms Internal.cyclicBelow
+#check Internal.downward
+#print axioms Internal.downward
+#check Internal.Step.identityEntry
+#print axioms Internal.Step.zeroRowProof
+#check Internal.Step.tableRise
+#print axioms Internal.Step.riseProof
+#check Internal.Step.zeroColumn
+#print axioms Internal.Step.zeroColumnProof
+#check Internal.Step.projectOne
+#print axioms Internal.Step.firstProjectionProof
+
+#check Internal.Projection.project
+#check Internal.Projection.proof
+#print axioms Internal.Projection.proof
+#check Internal.Projection.persist
+#check Internal.Projection.transferProof
+#print axioms Internal.Projection.transferProof
+
+#check Internal.Projection.extensionProof
+#print axioms Internal.Projection.extensionProof
