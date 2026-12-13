@@ -11,7 +11,7 @@ open LTF.F.Internal
 open LTF.Endpoint (r)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 300000
 variable {M : Type} [Ops M]
 
 def joinTape (u s p : M) := add u (mul s p)

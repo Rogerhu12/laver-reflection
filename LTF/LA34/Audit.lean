@@ -1,19 +1,21 @@
-import LTF.LA34.SegmentAssembly
 import LTF.LA34.FixedTruth
 import LTF.LA34.Inputs
 import LTF.Endpoint.Remaining
 
-/-! For the direct proof the only external inputs are the two syntactic
-reference inversions.
-They refer to the original suffix of d and to the conclusion currently
-being checked. The syntax table for the shared premise
-is derived locally from the same checked proof. -/
+/-! The shared premise's formation table is derived from the actual
+checker. Neither argument assumes a semantic inference law.
+
+On a tree with I4 at 8d19c9e, the intended inputs are
+`I.References.genReferences` and `I.References.mpReferences fixed mixed`.
+The latter requires the two carry sequents of ReferenceBridge.
+See `Segments.mpFromSegments` for the separate solution using I4's
+component decomposition and the three origin cases on segments. -/
 namespace LTF.LA34
 open Laver.Arith LTF.A.Model LTF.Endpoint
 open LTF.I.Lines (suffix valid table)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 500000
 
 variable {M : Type} [Ops M]
 
@@ -89,9 +91,6 @@ example : a.sim = Raw.sim edge := rfl
   (.imp (table r.truth).mp (valid r.truth)))
 #check (gen : GenReferences → Proof r.context
   (.imp (table r.truth).gen (valid r.truth)))
-
-#check (Segments.mpFromSegments : Segments.Geometry → GenReferences → Segments.Origins →
-  Proof r.context (.imp (table r.truth).mp (valid r.truth)))
 
 example (m : MPReferences) (g : GenReferences) (logic : r.Logical) (zf : r.ZF)
     (top : Proof r.selected (r.level.inst I.Lines.Reading.height))

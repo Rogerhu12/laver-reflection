@@ -88,6 +88,9 @@ theorem mpFromSegments (geo : Geometry) (refs : Proof [] Input.gen) (orig : Orig
   intro _
   exact soundCtx (allLines geo refs orig) ρ ((raise_iff t).mp base) t
 
+#check (mpFromSegments : Geometry → Proof [] Input.gen → Origins →
+  Proof r.context (.imp (I.Lines.table r.truth).mp (valid r.truth)))
+
 #print axioms allLines
 #print axioms mpFromSegments
 end LTF.LA34.Segments
