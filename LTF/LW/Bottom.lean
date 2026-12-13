@@ -18,20 +18,19 @@ variable {M : Type} [Ops M] [IsPA M] {ρ : Fin 8 → M}
 
 def zeroLabel (M : Type) [Ops M] : M := pair (num 0) (num 0)
 
-theorem emptyZero (no : ¬sat ρ available) (x : M) : ¬ Elt ρ x (zeroLabel M) := by
+theorem emptyOff (away : ¬ RecAt ρ (zeroLabel M)) (x : M) : ¬ Elt ρ x (zeroLabel M) := by
   intro e
   by_cases n : NumAt ρ x (zeroLabel M)
   · obtain ⟨u,v,_,code,ltuv⟩ := (numeric_spec ..).mp n
     have eq : (num 0 : M) = v := (pair_inj code).2
     exact not_lt_zero u (eq.symm ▸ ltuv)
-  · obtain ⟨⟨p,pos,_⟩,_⟩ := readOutside (fun recAt => no (ofRecord e recAt)) n e
+  · obtain ⟨⟨p,pos,_⟩,_⟩ := readOutside away n e
     obtain ⟨l,b,eq⟩ := (positive_spec ..).mp pos
     have bad : (num 0 : M) = pair p l := (pair_inj eq).1
     exact lt_irrefl (num 0 : M) (by have g := pair_pos p l; rw [← bad] at g; exact g)
 
-theorem containsZero (no : ¬sat ρ available) (e : Elt ρ x z) :
+theorem containsOff (away : ¬RecAt ρ z) (e : Elt ρ x z) :
     Elt ρ (zeroLabel M) z := by
-  have away : ¬ RecAt ρ z := fun recAt => no (ofRecord e recAt)
   by_cases n : NumAt ρ x z
   · obtain ⟨u,v,_,code,ltuv⟩ := (numeric_spec ..).mp n
     have b : NumAt ρ (zeroLabel M) z :=
@@ -42,6 +41,12 @@ theorem containsZero (no : ¬sat ρ available) (e : Elt ρ x z) :
     have tag := addressTag (ρ := ρ) (z := z) (c := c) (u := u) (v := v) (p := P) addr
     exact writeOutside away tag pos (move c got _ rfl rfl addr)
       (number_below (ext (zeroLabel M) (ext p ρ)) (.var 0) (.var 1) (num 0) rfl)
+
+theorem emptyZero (no : ¬sat ρ available) (x : M) : ¬ Elt ρ x (zeroLabel M) :=
+  fun h => emptyOff (fun hz => no (ofRecord h hz)) x h
+
+theorem containsZero (no : ¬sat ρ available) (e : Elt ρ x z) : Elt ρ (zeroLabel M) z :=
+  containsOff (fun hz => no (ofRecord e hz)) e
 
 section Unpack
 variable {k : Nat}
@@ -85,7 +90,8 @@ end Unpack
 
 /-- A witnessed bisimulation must contain the ordered pair it reads.
 The two intermediate rows cannot be the empty bottom numeral. -/
-theorem noSim (no : ¬sat ρ available) (x y : M) :
+theorem noSimOf (empty : ∀ x, ¬ Elt ρ x (zeroLabel M))
+    (contains : ∀ u z, Elt ρ u z → Elt ρ (zeroLabel M) z) (x y : M) :
     ¬ sat (ext x (ext y ρ)) a.sim := by
   intro h
   change sat _ (.ex (.and (Endpoint.Raw.bis a.edge) (reads a.edge 3 0 1 2))) at h
@@ -97,9 +103,13 @@ theorem noSim (no : ¬sat ρ available) (x y : M) :
   have xu : Elt ρ x u := (uu x).mpr (fun _ => rfl)
   have xv : Elt ρ x v := (uv x).mpr (fun ne => (ne rfl).elim)
   have up : Elt ρ u p := (outer u).mpr (fun ne => (ne rfl).elim)
-  have vz : zeroLabel M = v := (outer _).mp (containsZero no up)
-    (fun eq => emptyZero no x (eq.symm ▸ xu))
-  exact emptyZero no x (vz.symm ▸ xv)
+  have vz : zeroLabel M = v := (outer _).mp (contains u p up)
+    (fun eq => empty x (eq.symm ▸ xu))
+  exact empty x (vz.symm ▸ xv)
+
+theorem noSim (no : ¬sat ρ available) (x y : M) :
+    ¬ sat (ext x (ext y ρ)) a.sim :=
+  noSimOf (emptyZero no) (fun _ _ => containsZero no) x y
 
 theorem allHigh (no : ¬sat ρ available) (x : M) : sat (ext x ρ) a.upper := by
   change sat (ext x ρ) (.neg (.ex (.and (L1.Rows.rel 2 a.edge 1 0)
