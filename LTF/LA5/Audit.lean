@@ -14,7 +14,8 @@ set_option maxRecDepth 8192
 example : r = F.Joint.Decode.reading candidate (F.Joint.Decode.linked extra block)
     Signs.truth Signs.level := rfl
 example : q = E.Coded.restriction := rfl
-example : a.edge = edge := rfl
+example : a.edge = Endpoint.edge := rfl
+example : a.sim = Raw.sim Endpoint.edge := rfl
 
 /-- The only remaining arguments of the grouped read are A06 and A07. -/
 theorem read (one : Proof (semanticCtx Signs.truth) (Block.openBinder block))
@@ -36,6 +37,8 @@ def fill (c : B.UpperInput) (d : I.Coordinates)
   ⟨c,d,cover,beginning,one,endAt,logic,zf,domain,forward,reverse,window,trim,
     inc,inv,top,down,mp,gen,hc,ic⟩
 
+#check read
+#check fill
 #print axioms rooted
 #print axioms emptyRoot
 #print axioms well
