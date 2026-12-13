@@ -39,6 +39,13 @@ Results with implications retain their object-language antecedents.
   descent, least return and right-power survival. The existential witnesses
   for the tables and height relations are shared. `Statement.reverseTwo`
   implements the shift by two without renaming either large formula.
+* `HeightInduction.derive` takes a least counterexample among realized
+  heights and proves set induction for the multiplication graph.
+  `Reduction.reduce` then removes all height and representation data.
+  Both power graphs fix the only permitted value at index zero.
+* `Squares.fromAlgebra` proves by internal induction that on each right
+  power x, multiplication by the generator has the same value as x acting
+  on itself. Only the backward recurrence is needed.
 
 ## Exact downstream test
 
@@ -46,7 +53,9 @@ Results with implications retain their object-language antecedents.
 names. `Direct.joinPrf` checks a pure ZF proof of
 `geometry → arithmetic → B.X.upper B.embedding B.sigmaHat`.
 `Direct.assemble : Checked geometry → Checked arithmetic → B.UpperInput`
-applies two MPs. Both argument tapes remain open. This direct route
+applies two MPs. Both argument tapes remain open. With those same
+arguments, `Direct.downstream` instantiates `B.concrete_numeric` including
+the list of uses `[k+2]` on Lean naturals. This direct route
 bypasses the separate three-premise conversion via `Statement.pointwise`.
 
 1. `Direct.geometry` is the universal closure of the nine-witness
@@ -55,7 +64,7 @@ bypasses the separate three-premise conversion via `Statement.pointwise`.
    reflected interpolation and common segment tests, including the
    hypotheses of `Distribution.readings`. Construct the
    multiplication and power graphs and prove the displayed local laws.
-2. `Direct.arithmetic` is `outputStep Stage.output (fromB B.sigmaHat.body)`.
+2. `Direct.arithmetic` is `outputStep Reduction.output (fromB B.sigmaHat.body)`.
    Prove the return length is a power of two, identify the classical table
    on the left orbit, lift right powers, derive the least period bound and
    realize the encoded certificate using B's arithmetic graphs.
@@ -79,6 +88,5 @@ the default glob until B is available. With both packages built run
 cat LTF/C/tests/{AgainstB,OpenB,Direct}.lean.in | lake env lean --stdin
 ```
 
-The joint test passed against the B dependency closure at 35f431d,
-unchanged at 0d2ee9e. Audited axioms are contained in
+The joint test passed against B at d8cc8fc. Audited axioms are contained in
 `propext`, `Classical.choice`, `Quot.sound`.

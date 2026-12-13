@@ -1,3 +1,5 @@
+import LTF.C.Squares
+import LTF.C.Reduction
 import LTF.C.LocalProduct
 import LTF.C.Stage
 import LTF.C.RankRule
@@ -73,4 +75,12 @@ open World
 #print axioms Hilbert.Distribution.derive
 #print axioms Hilbert.LocalProduct.reduce
 #print axioms Hilbert.LocalProduct.combine
+#check Hilbert.HeightInduction.derive
+#check Hilbert.Reduction.reduce
+#check Hilbert.Reduction.combine
+#print axioms Hilbert.HeightInduction.derive
+#print axioms Hilbert.Reduction.reduce
+#print axioms Hilbert.Reduction.combine
+#check Hilbert.Squares.fromAlgebra
+#print axioms Hilbert.Squares.fromAlgebra
 end LTF.C

@@ -37,7 +37,8 @@ def column (y : Nat) := all 42 (imp (elt 42)
 def row := all 42 (all 43 (imp (edge L 42 43)
   (conj (elt 42) (mul g 42 43))))
 def origin := all 4 (imp (vacuous 4)
-  (conj (edge Q 4 g) (all 15 (imp (edge P 4 15) (eq 15 g)))))
+  (conj (edge Q 4 g) (conj (all 15 (imp (edge Q 4 15) (eq 15 g)))
+    (all 15 (imp (edge P 4 15) (eq 15 g))))))
 def links := conj (column g) (conj row origin)
 
 def allColumns (φ : Formula) :=

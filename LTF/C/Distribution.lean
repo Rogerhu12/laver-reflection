@@ -85,7 +85,7 @@ def typed := all 41 (all 42 (imp pair (all 49 (imp (mul 41 42 49) (elt 49)))))
 private def product := conj (elt 43) (conj (mul 41 42 43)
   (all 44 (imp (mul 41 42 44) (eq 43 44))))
 
-private def outputs : Tree (imp total (conj inhabited typed)) := by
+def outputs : Tree (imp total (conj inhabited typed)) := by
   have h : Seq [total] total := Seq.top
   have d : Seq [pair,total] (ex 43 product) := h.spec.spec.weak.mp Seq.top
   have a : Seq [total] inhabited := by
