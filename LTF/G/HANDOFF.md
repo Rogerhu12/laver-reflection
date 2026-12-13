@@ -1,6 +1,9 @@
 # G · Adjacent levels
 
-The representation entry point is `LTF.G.represent` in `Representation.lean`.
+The record-level entry point is `LTF.G.Arena.representation` in `Arena.lean`.
+`Arena` requires F's shift, cut laws and E/F's eligible record outputs with
+their two read cases. `Arena.Tests` supplies names for three auxiliary tests.
+`Arena.unit` and `Arena.slice` derive the inputs for `LTF.G.represent`.
 It returns a raw label t, a proof of W, the exact raw row, the range in the
 quotient, transitivity and the biconditional at every equivalent code.
 `Adj.map_eq`, `Adj.change_reps` and `Adj.range_unique` handle change of
