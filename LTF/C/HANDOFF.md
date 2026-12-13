@@ -46,6 +46,10 @@ The antecedents of implications are part of the object-language formulas.
   converts the hierarchy recursion, using `EntryCanon.canonical` for the
   two pair tests. `OpenB.domainPrf` and `targetPrf` consume B's own
   rank-stage and limit formulas.
+* `RankPair.derive` takes a strict upper bound for the indices of two
+  elements and proves closure under unordered pairs. `LimitPair` derives
+  the required directedness. `LevelQuery` constructs Kuratowski pairs
+  with the three witnesses required by the query formula.
 * `OpenB.tailPrf` obtains the last two steps and three domain bounds.
   `NatTrans.derive`, `Predecessor.derive` and `Growth.derive` work at
   internal indices. `Motion.growPrf` uses local membership-atom tests
@@ -89,3 +93,14 @@ The full joint test passed on afecc1a. `Direct.lastRows` checks B's PA theorems
 `target_PA` and `finalRows_PA` with the same two pending ZF tapes.
 The reported axiom dependencies are contained in `propext`,
 `Classical.choice` and `Quot.sound`.
+
+The extended test below also uses `LevelQuery` and `StrictTail`.
+Its compilation is pending. It checks pair closure in both actual
+levels and the last two strict inequalities under local atom tests.
+
+```sh
+{ echo 'import LTF.C.LevelQuery'
+  echo 'import LTF.C.StrictTail'
+  cat LTF/C/tests/{AgainstB,OpenB,Direct,Rank,Growth,Pairs}.lean.in
+} | lake env lean --stdin
+```

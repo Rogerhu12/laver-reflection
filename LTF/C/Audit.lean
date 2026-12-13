@@ -1,3 +1,4 @@
+import LTF.C.LevelQuery
 import LTF.C.StrictTail
 import LTF.C.Growth
 import LTF.C.Endpoint
@@ -129,4 +130,12 @@ open World
 #check Hilbert.StrictTail.derive
 #check Hilbert.StrictTail.closedProof
 #print axioms Hilbert.StrictTail.closedProof
+#check Hilbert.RankPair.derive
+#check Hilbert.LimitPair.fromLimit
+#check Hilbert.LevelQuery.closedProof
+#check Hilbert.LevelQuery.domain
+#check Hilbert.LevelQuery.target
+#print axioms Hilbert.LevelQuery.closedProof
+#print axioms Hilbert.LevelQuery.domain
+#print axioms Hilbert.LevelQuery.target
 end LTF.C
