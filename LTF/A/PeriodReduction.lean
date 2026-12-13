@@ -132,12 +132,66 @@ def Ordinary : Prop :=
 private def fromRecognized : Args 2 6 := Outer.two (.var 2) (.var 0)
 
 -- Both independent predicates ignore the two outer slots a,b. Check
--- this on their actual syntax, including the two new witness binders.
+-- their support once, before substituting the large arithmetic terms.
+private def innerTerm {n : Nat} : Laver.Arith.Term n → Bool
+  | .var i => decide (i.val + 2 < n)
+  | .num _ => true
+  | .add x y | .mul x y | .pow x y => innerTerm x && innerTerm y
+
+private def inner {n : Nat} : Form n → Bool
+  | .eq x y | .lt x y => innerTerm x && innerTerm y
+  | .neg p | .all p => inner p
+  | .imp p q => inner p && inner q
+
+private def agree {n m : Nat} (s t : Args n m) :=
+  ∀ i : Fin n, i.val + 2 < n → s i = t i
+
+private theorem agreeTerm {n m : Nat} {s t : Args n m} (e : agree s t)
+    (x : Laver.Arith.Term n) (h : innerTerm x = true) : x.sub s = x.sub t := by
+  induction x with
+  | var i => exact e i (of_decide_eq_true h)
+  | num => rfl
+  | add x y ih jh | mul x y ih jh | pow x y ih jh =>
+    simp only [innerTerm, Bool.and_eq_true] at h
+    simp only [Laver.Arith.Term.sub, ih h.1, jh h.2]
+
+private theorem agreeForm {n m : Nat} (p : Form n) (h : inner p = true)
+    {s t : Args n m} (e : agree s t) : p.sub s = p.sub t := by
+  induction p generalizing m with
+  | eq x y | lt x y =>
+    simp only [inner, Bool.and_eq_true] at h
+    simp only [Form.sub, agreeTerm e x h.1, agreeTerm e y h.2]
+  | neg p ih => exact congrArg Form.neg (ih h e)
+  | imp p q ih jh =>
+    simp only [inner, Bool.and_eq_true] at h
+    exact congrArg₂ Form.imp (ih h.1 e) (jh h.2 e)
+  | all p ih =>
+    rw [Form.sub, Form.sub]
+    apply congrArg Form.all
+    apply ih h
+    intro i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · intro _; rfl
+    · intro hj
+      exact congrArg Laver.Arith.Term.lift (e j (by omega))
+
 set_option maxRecDepth 8192 in
+private theorem translationInner : inner independent.translate = true := by decide +kernel
+
+set_option maxRecDepth 8192 in
+private theorem proofInner : inner independent.proof = true := by decide +kernel
+
 private theorem sameOutput :
     output (compose fromRecognized.up.up writerRow) =
       output (compose (Laver.Arith.Sub.shift 5).up.up newRow) := by
-  rfl
+  have e : agree (compose fromRecognized.up.up writerRow)
+      (compose (Laver.Arith.Sub.shift 5).up.up newRow) := by
+    intro i hi
+    match i with
+    | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ => rfl
+    | ⟨j+3,h⟩ => omega
+  unfold output
+  rw [agreeForm _ translationInner e, agreeForm _ proofInner e]
 
 theorem onRecognized (h : Uniform) :
     Proof [] (.imp (I.Translation.recognized (.var 1)) (output newRow)) := by

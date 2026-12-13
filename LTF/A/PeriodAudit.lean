@@ -1,4 +1,5 @@
 import LTF.A.PeriodReduction
+import LTF.H.FromL1
 
 /-! Consumer checks for the fixed period construction. -/
 namespace LTF.A.Period.Audit
@@ -61,5 +62,22 @@ example (c : B.UpperInput) (hc : Recode independent implementation)
 
 #print axioms onRecognized
 #print axioms recode_iff
+
+-- Both routes below use main's actual H5 lower inputs and the same c.
+open Endpoint.FromL1 (LowerInputs)
+
+theorem grouped (o : L1.Fixed.Obligations) (h : LowerInputs)
+    (hc : Recode independent implementation) (c : B.UpperInput) (t : Tape c) :
+    PA (.iff LaverReflection.LT LaverReflection.RFN) :=
+  .pair (Period.lower (Endpoint.FromL1.lower (L1.Fixed.leaves o) h) hc)
+    (Period.upper c t)
+
+example (o : L1.Fixed.Obligations) (h : LowerInputs)
+    (hc : Recode independent implementation) (c : B.UpperInput)
+    (t : Tape c) (rest : Ordinary) :
+    PA (.iff LaverReflection.LT LaverReflection.RFN) :=
+  Endpoint.endpoint (Endpoint.FromL1.remaining o h c hc ((recode_iff c).mpr ⟨t,rest⟩))
+
+#print axioms grouped
 
 end LTF.A.Period.Audit
