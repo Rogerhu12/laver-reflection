@@ -9,6 +9,15 @@ import LTF.D.LastStep
 import LTF.D.Meaning
 import LTF.D.StrictBase
 import LTF.D.ActionCut
+import LTF.D.FixedBelow
+import LTF.D.ActionDomain
+import LTF.D.MonotoneAction
+import LTF.D.ComposeAction
+import LTF.D.Intertwine
+import LTF.D.EdgeRules
+import LTF.D.ImageColumn
+import LTF.D.RunPower
+import LTF.D.OrbitPowers
 
 open LTF.D
 
@@ -258,3 +267,82 @@ open LTF.D
 
 #check Internal.Exact.byRow
 #print axioms Internal.Exact.rowCutProof
+
+#check Internal.Exact.fixedBelow
+#check Internal.Exact.fixedDivisor
+#check Internal.Exact.nondecreasing
+#check Internal.Exact.atCritical
+#print axioms Internal.Exact.criticalProof
+#print axioms Internal.Exact.nondecreasing
+#print axioms Internal.Exact.fixedDivisor
+
+#check Internal.Step.minZero
+#print axioms Internal.Step.minZero
+#check Internal.Step.zeroIffMultiple
+#print axioms Internal.Step.zeroIffMultiple
+#check Internal.Step.leastPeriodProof
+#print axioms Internal.Step.leastPeriodProof
+#check Internal.Step.dvdByValue
+#print axioms Internal.Step.dvdByValue
+#check Internal.Step.residueAtValue
+#print axioms Internal.Step.residueAtValue
+#check Internal.Step.zeroOfRepeatGap
+#print axioms Internal.Step.zeroOfRepeatGap
+#check Internal.Step.distinctPowers
+#print axioms Internal.Step.distinctPowers
+#check Internal.Exact.actSpec
+#print axioms Internal.Exact.actSpec
+#check Internal.Exact.actionStrict
+#print axioms Internal.Exact.actionStrict
+#check Internal.Exact.realizedBelow
+#print axioms Internal.Exact.realizedBelow
+#check Internal.Exact.fixLift
+#print axioms Internal.Exact.fixLift
+#check Internal.Step.compositionProof
+#print axioms Internal.Step.compositionProof
+#check Internal.Exact.composeActionProof
+#print axioms Internal.Exact.composeActionProof
+#check Internal.Exact.intertwine
+#print axioms Internal.Exact.intertwine
+
+#check Internal.Exact.imageBound
+#print axioms Internal.Exact.imageBound
+#check Internal.Exact.beforeEdge
+#print axioms Internal.Exact.beforeEdge
+#check Internal.Exact.readGuard
+#print axioms Internal.Exact.readGuard
+#check Internal.Exact.mapColumn
+#print axioms Internal.Exact.mapColumn
+#check Internal.Exact.mapFamily
+#print axioms Internal.Exact.mapFamily
+#check Internal.Exact.chainFamily
+#print axioms Internal.Exact.chainFamily
+#check Internal.Exact.mapEdge
+#print axioms Internal.Exact.mapEdge
+#check Internal.Exact.chainEdge
+#print axioms Internal.Exact.chainEdge
+#check Internal.Exact.mapProof
+#print axioms Internal.Exact.mapProof
+#check Internal.Exact.transProof
+#print axioms Internal.Exact.transProof
+
+#check Internal.Full.collectDigits
+#print axioms Internal.Full.collectDigits
+#check Internal.Exact.imageTotal
+#print axioms Internal.Exact.imageTotal
+#check Internal.Exact.imageColumn
+#print axioms Internal.Exact.imageColumn
+#check Internal.Exact.imageProof
+#print axioms Internal.Exact.imageProof
+
+#check Internal.Exact.RunStep.result
+#print axioms Internal.Exact.RunStep.result
+#check Internal.Exact.powerAll
+#print axioms Internal.Exact.powerAll
+#check Internal.Exact.powerProof
+#print axioms Internal.Exact.powerProof
+
+#check Internal.Exact.firstShift
+#print axioms Internal.Exact.firstShift
+#check Internal.Exact.poweredBaseProof
+#print axioms Internal.Exact.poweredBaseProof

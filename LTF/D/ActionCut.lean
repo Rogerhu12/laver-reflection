@@ -84,7 +84,7 @@ theorem movedAction (f : Proof Γ (tableOK s M)) (l : Proof Γ (tableOK (Laver.A
   let p := Form.and (.lt (var 0) d.lift) (residue d.lift a.lift (var 0))
   apply increaseFromCell
   apply Proof.exE (p := p) (representative (powPos (Laver.Arith.next x)) a)
-  simp only [Form.lift, divisibleSub, Term.sub, shiftEq]
+  simp only [Form.lift, divisibleSub, shiftEq]
   have k := Proof.here p (raiseCtx Γ)
   have w := shiftProof v
   change Proof _ (.neg (dividesF d a).lift) at w
