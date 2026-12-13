@@ -30,17 +30,17 @@ private theorem descriptor (ρ : Fin 8 → M) (z k x y t : M)
   exact ⟨s,H,N,B,P,X,L,R,u,w⟩
 
 /-- Under a fresh variable, move just the second slot to that variable. -/
-private def replace : Laver.Arith.Sub 13 14 :=
+private def moveMember : Laver.Arith.Sub 13 14 :=
   Fin.cases (.var 1) (Fin.cases (.var 0) (fun i => .var i.succ.succ.succ))
 
 set_option maxHeartbeats 2000000 in
-private theorem unused : visit.sub replace = visit.lift := by rfl
+private theorem unused : visit.sub moveMember = visit.lift := by rfl
 
 private theorem moveVisit (σ : Fin 11 → M) (t y b : M)
     (h : sat (ext t (ext y σ)) visit) : sat (ext t (ext b σ)) visit := by
   have v := (sat_lift _ b visit).mpr h
   rw [← unused, sat_sub] at v
-  have e : (fun i => val (ext b (ext t (ext y σ))) (replace i)) = ext t (ext b σ) := by
+  have e : (fun i => val (ext b (ext t (ext y σ))) (moveMember i)) = ext t (ext b σ) := by
     funext i
     refine Fin.cases ?_ (fun j => ?_) i
     · rfl
@@ -78,8 +78,8 @@ theorem moveRead (ρ : Fin 8 → M) (z k x y : M)
   have read := (sat_and (ext (val (ext y σ) source.query.answer) (ext y σ))
     source.query.inRange.lift source.visit).mp h
   have input := (sat_lift ..).mp read.1
-  unfold σ at input
-  change sat _ (.and (.eq (.var 1) G.UnitPA.Data.zero.lift.lift.lift.lift)
+  change sat (ext y (ext x (ext k (ext z ρ))))
+    (.and (.eq (.var 1) G.UnitPA.Data.zero.lift.lift.lift.lift)
     (F.Internal.skip (F.Internal.skip source.range))) at input
   rw [sat_and, sat, val_lift, val_lift, val_lift, val_lift,
     I.sat_skip, I.sat_skip] at input
@@ -88,9 +88,9 @@ theorem moveRead (ρ : Fin 8 → M) (z k x y : M)
     (source.range_spec ..).mpr ⟨p,hp,number_below (ext (rootLabel M) (ext p ρ))
       (.var 0) (.var 1) (num 0) rfl⟩
   have inp : sat (ext (rootLabel M) σ) source.query.inRange := by
-    change sat _ (.and (.eq (.var 1) G.UnitPA.Data.zero.lift.lift.lift.lift)
+    change sat (ext (rootLabel M) (ext x (ext k (ext z ρ))))
+      (.and (.eq (.var 1) G.UnitPA.Data.zero.lift.lift.lift.lift)
       (F.Internal.skip (F.Internal.skip source.range)))
-    unfold σ
     rw [sat_and, sat, val_lift, val_lift, val_lift, val_lift, I.sat_skip, I.sat_skip]
     exact ⟨input.1,range⟩
   exact (sat_and _ source.query.inRange.lift source.visit).mpr
