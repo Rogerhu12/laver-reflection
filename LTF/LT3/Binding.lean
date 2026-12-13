@@ -1,5 +1,4 @@
-import LTF.LT3.Select
-import LTF.LT3.Height
+import LTF.LT3.Level
 
 namespace LTF.LT3
 open Laver.Arith LTF.A.Model
@@ -10,34 +9,21 @@ open LaverReflection (slot)
 
 set_option maxRecDepth 4096
 
-private theorem denyInst (Γ : Context 8) (p : Form 9) (t : Term 8)
+private theorem denyAtHeight (Γ : Context 8) (p : Form 9)
     (deny : ∀ (M : Type) [Ops M] [IsPA M] (ρ : Fin 8 → M),
-      SatCtx ρ Γ → ¬ sat (ext (val ρ t) ρ) p) : Proof Γ (.neg (p.inst t)) := by
+      SatCtx ρ Γ → ¬ sat (ext (add (ρ 0) (num 3)) ρ) p) :
+    Proof Γ (.neg (p.inst Reading.height)) := by
   apply I.consequence
   intro M _ _ ρ ctx h
-  exact deny M ρ ctx ((sat_inst ρ t p).mp h)
+  exact deny M ρ ctx ((sat_inst ρ Reading.height p).mp h)
 
-private theorem atTop {M : Type} [Ops M] (ρ : Fin 8 → M) (H c : M)
-    (pos : H ≠ num 0) (active : sat ρ I.Lines.active.lift)
-    (hc : sat (ext (ρ 1) (ext c Fin.elim0)) B.prfTE)
-    (lvl : sat (ext H ρ) Endpoint.Signs.level) :
-    sat (ext c (ext H ρ)) (Endpoint.Signs.higher (slot 8) (slot 9) 10) := by
-  rw [Endpoint.Signs.level,sat_and] at lvl
-  have above : sat (ext H ρ) Endpoint.Signs.above := lvl.2 pos
-  have suffix : sat (ext H ρ) I.Lines.suffix.lift.lift := by
-    rw [sat_lift]
-    rw [Form.lift,sat_sub,I.Lines.active,sat_and] at active
-    rw [Form.lift,sat_sub]
-    exact active.1
-  have checked : sat (ext c (ext H ρ)) (B.prfAt (.var 3) (.var 0)) := by
-    rw [I.Lines.prf]
-    exact hc
-  exact above suffix c checked
+private theorem same : r.level = Endpoint.Signs.level := rfl
 
 /-- The output picked at j=0 has to be read at j=m+3. -/
 theorem noHigh (align : Proof (Back.current r) Back.equation) :
     Proof r.selected (.neg (r.level.inst Reading.height)) := by
-  apply denyInst
+  rw [same]
+  refine denyAtHeight r.selected Endpoint.Signs.level ?_
   intro M _ _ ρ ctx step
   let H := add (ρ 0) (num 3)
   have gap : lt (add (ρ 0) (num 2)) H := by
@@ -50,7 +36,8 @@ theorem noHigh (align : Proof (Back.current r) Back.equation) :
     rw [e] at pos
     exact lt_irrefl _ pos
   obtain ⟨c,d,hd,hc⟩ := selectCode align ρ ctx pos
-  have read := atTop ρ H c ne (ctx _ (.tail _ (.head _))) hc step
+  have active : sat ρ I.Lines.active.lift := ctx _ (.tail _ (.head _))
+  have read := atTop ρ H c ne active hc step
   let σ := ext c (ext H ρ)
   exact Mask.noHolds σ d hd (highReading σ gap read)
 
@@ -65,5 +52,9 @@ private theorem iffBad {Γ : Context 8} {p : Form 8} (deny : Proof Γ (.neg p)) 
 theorem topIff (align : Proof (Back.current r) Back.equation) :
     r.Top q a ↔ Proof (a.represented :: r.qualified q) (.neg (.eq (.num 0) (.num 0))) :=
   iffBad (((noHigh align).more q.law).more a.represented)
+
+#check noHigh
+#print axioms noHigh
+#print axioms topIff
 
 end LTF.LT3
