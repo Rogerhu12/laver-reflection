@@ -8,8 +8,9 @@ open Formula
 open LTF.U1 (Rule)
 open LTF.U1.Arithmetic
 
-def functional := onTable (imp digit (all 127 (imp (mem 127 70)
-  (imp (digit.change 122 127) (eq 127 122)))))
+/-- Same binder and equality orientation as UD1.Digits.uniqueAt. -/
+def functional := onTable (imp digit (all 123 (imp (mem 123 70)
+  (imp (digit.change 122 123) (eq 122 123)))))
 
 private def candidate (v : Nat) := conj (mem v 70) (represents 120 121 v)
 private def output := conj (mem 122 70)
@@ -21,14 +22,14 @@ private theorem fresh {i : Nat} {Γ : List Formula}
   intro p hp
   simpa using List.all_eq_true.mp h p hp
 
-private def move : Rule (ex 122 output) (ex 127 (candidate 127)) := by
+private def move : Rule (ex 122 output) (ex 123 (candidate 123)) := by
   have h : Seq [ex 122 output] (ex 122 output) := Seq.top
-  have t : Seq [ex 122 output] (ex 127 (candidate 127)) := by
+  have t : Seq [ex 122 output] (ex 123 (candidate 123)) := by
     apply Seq.obtainEx h _ (fresh (by decide)) (by decide)
     have u : Seq [output,ex 122 output] output := Seq.top
     apply Seq.deny (Seq.pair u.first u.second.first).weak
-    have f : Seq [all 127 (neg (candidate 127)),output,ex 122 output]
-        (all 127 (neg (candidate 127))) := Seq.top
+    have f : Seq [all 123 (neg (candidate 123)),output,ex 122 output]
+        (all 123 (neg (candidate 123))) := Seq.top
     exact f.inst 122 (by decide)
   exact t.intro.proof
 
@@ -41,16 +42,17 @@ private def reverseCell : Seq ctx (represents 120 121 122) := by
   have d : Seq ctx digit := Seq.top
   have i : Seq ctx inside := Seq.top.weak
   have u := (h.second.second.spec.spec.spec.mp i).mp d
-  have f : Seq ctx (imp (conj rowCol (mem 127 70))
-      (imp (represents 120 121 127) (digit.change 122 127))) :=
-    h.second.first.spec.spec.inst 127 (by decide)
+  have f : Seq ctx (imp (conj rowCol (mem 123 70))
+      (imp (represents 120 121 123) (digit.change 122 123))) :=
+    h.second.first.spec.spec.inst 123 (by decide)
   have w := (Seq.mp.liftTree move).mp (h.first.spec.spec.mp i.first)
   apply Seq.obtainEx w _ (fresh (by decide)) (by decide)
-  have v : Seq (candidate 127::ctx) (candidate 127) := Seq.top
+  have v : Seq (candidate 123::ctx) (candidate 123) := Seq.top
   have g := (f.weak.mp (Seq.pair i.first.weak v.first)).mp v.second
   have e := (u.spec.weak.mp v.first).mp g
-  exact ((Seq.ax (.eqChange 127 122 (represents 120 121 127)
-    (by decide))).mp e).mp v.second
+  apply Seq.raa v.second.weak
+  exact ((Seq.ax (.eqChange 122 123 (neg (represents 120 121 122))
+    (by decide))).mp e.weak).mp Seq.top
 
 set_option maxRecDepth 8192 in
 private def decodeRule : Rule test decode := by

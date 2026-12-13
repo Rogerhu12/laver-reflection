@@ -53,6 +53,23 @@ def remaining (t : CodeTail) : Assembly.Remaining decode where
   large := compile t.large
   noEarly := compile t.noEarly
 
+/-- Accept the full U1 record as well as the smaller tail. -/
+def tail (a : CodeInputs) : CodeTail where
+  addition := a.addition
+  multiplication := a.multiplication
+  exponentiation := a.exponentiation
+  digits := a.digits
+  uniqueDigit := a.uniqueDigit
+  smallCode := a.smallCode
+  cells := a.cells
+  generator := a.generator
+  distrib := a.distrib
+  large := a.large
+  noEarly := a.noEarly
+
+def viaTapes (a : OrbitInputs) (b : CodeInputs) : Checked Direct.readout :=
+  Assembly.readout (Tape.ofOrbitInputs a) (remaining (tail b))
+
 def literal := B.Fm.all 0 (.imp (toB Statement.inductiveAtZero)
   (.imp (toB Direct.enriched) B.sigmaHat.body))
 
@@ -72,6 +89,14 @@ theorem checkedCode (a : Tape.PeriodTapes) (b : Assembly.Remaining decode) :
   rw [← matrix]
   exact Assembly.accepted a b
 
+theorem pureReadout (a : Tape.PeriodTapes) (b : Assembly.Remaining decode) :
+    B.uses (Assembly.readout a b).val = [] :=
+  B.pure_uses (B.check_iff.mp (checkedReadout a b)).1
+
+theorem pureUpper (s : Checked Direct.prepared) (a : Tape.PeriodTapes)
+    (b : Assembly.Remaining decode) : B.uses (Assembly.upper s a b).tape = [] :=
+  B.pure_uses (B.check_iff.mp (Assembly.upper s a b).correct).1
+
 def viaTrees (a : OrbitInputs) (b : CodeTail) : Checked Direct.readout :=
   LTF.U1.Arithmetic.readout a (fill b)
 
@@ -84,11 +109,15 @@ theorem consume (s : Checked Direct.prepared) (a : Tape.PeriodTapes)
   LTF.I.upperFromZF (show LTF.I.FixedProof from ⟨Assembly.upper s a b⟩)
 
 #check fill
+#check viaTapes
 #check viaTrees
 #check checkedReadout
 #check checkedCode
 #check consume
 #print axioms fill
+#print axioms viaTapes
+#print axioms pureReadout
+#print axioms pureUpper
 #print axioms viaTrees
 #print axioms checkedReadout
 #print axioms checkedCode
