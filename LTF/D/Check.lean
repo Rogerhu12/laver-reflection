@@ -1,4 +1,5 @@
-import LTF.D.Trial
+import LTF.D.Codec
+import LTF.D.Order
 
 open LTF.D
 
@@ -18,3 +19,12 @@ open LTF.D
 #print axioms LT_trial_at
 #check LT_trial
 #print axioms LT_trial
+
+#check Code.read_pack
+#print axioms Code.read_pack
+#check Code.LT_code
+#print axioms Code.LT_code
+#check Internal.zeroProof
+#print axioms Internal.zeroProof
+#check Internal.restrictImp
+#print axioms Internal.restrictImp
