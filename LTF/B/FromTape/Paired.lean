@@ -75,18 +75,18 @@ private theorem good_def (de : Definable E) : Definable (Good E) := by
 
 variable [IsPA M]
 
-private theorem firstRoom (d : M) : Room d d (S (S d)) d :=
+theorem firstRoom (d : M) : Room d d (S (S d)) d :=
   ⟨lt_irrefl _,lt_irrefl _,lt_trans (lt_succ_self _) (lt_succ_self _)⟩
 
-private theorem secondRoom (d : M) : Room d (S d) (S (S d)) (S d) :=
+theorem secondRoom (d : M) : Room d (S d) (S (S d)) (S d) :=
   ⟨fun h => lt_irrefl _ (lt_trans h (lt_succ_self _)),
     fun h => lt_irrefl _ (lt_trans h (lt_succ_self _)),lt_succ_self _⟩
 
-private theorem Room.step (r : Room d z j y) : Room d (S z) (S j) j :=
+theorem Room.step (r : Room d z j y) : Room d (S z) (S j) j :=
   ⟨fun h => r.1 (lt_trans (lt_succ_self _) h),
     fun h => r.2.1 (lt_trans r.2.2 h),lt_succ_self _⟩
 
-private theorem Room.left (r : Room d z j y) : Room d (S z) (S (S j)) j :=
+theorem Room.left (r : Room d z j y) : Room d (S z) (S (S j)) j :=
   ⟨r.step.1,r.step.2.1,lt_trans (lt_succ_self _) (lt_succ_self _)⟩
 
 private theorem advance (rules : Rules E) (R : H.Prior M) (r : M) (st : Translate.Step R r)

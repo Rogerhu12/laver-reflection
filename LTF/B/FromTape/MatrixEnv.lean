@@ -52,7 +52,7 @@ theorem Bi.imp (p : Bi C a x) (q : Bi C b y) : Bi C (impS a b) (impS x y) :=
 theorem Bi.conj (p : Bi C a x) (q : Bi C b y) : Bi C (andS a b) (andS x y) :=
   (p.imp q.neg).neg
 
-private theorem fromBottom (w : Formed C) (x y : M) : Under C (bot x) (bot y) := by
+theorem fromBottom (w : Formed C) (x y : M) : Under C (bot x) (bot y) := by
   have a := Syntax.neg (Syntax.all x (Syntax.eqF x x))
   have b := Syntax.neg (Syntax.all y (Syntax.eqF y y))
   have t : Local [bot x,C] (bot y) := Local.explode a b
