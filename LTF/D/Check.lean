@@ -1,5 +1,5 @@
 import LTF.D.Codec
-import LTF.D.Window
+import LTF.D.Supply
 
 open LTF.D
 
@@ -41,3 +41,12 @@ open LTF.D
 #check Internal.Window.derive
 #check Internal.Window.proof
 #print axioms Internal.Window.proof
+
+#check Internal.Supply.trial3
+#check Internal.Supply.trial5
+#check Internal.Supply.projectSupply
+#check Internal.Supply.forWindow
+#check Internal.Supply.forTriple
+#print axioms Internal.Supply.rawWindow
+#print axioms Internal.Supply.rawTriple
+#print axioms Internal.Supply.trial5_eval

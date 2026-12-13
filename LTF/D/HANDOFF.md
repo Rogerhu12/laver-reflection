@@ -3,6 +3,27 @@
 Use Lean 4.34.1 and the repository's LT modules. All declarations below are in
 `LTF.D`. No dependencies on other work packages.
 
+## Supply interface
+
+Use `LTF.D.Supply`, namespace `LTF.D.Internal.Supply`. The open target is
+`Laver.Arith.PA supply`, i.e. LT implies ∀ k ∃ z, trial(z,k) where the
+required length is k+1. The matrix is concrete. It checks the table,
+the base orbit of row 1, every edge and action, both cells and admission.
+The eight fields of z are s, H, table, base column, P, path, c and d.
+The first field gives the level for witness bounds. Columns use base s,
+paths use base s^(H+1), cells and the outer record use cons lists.
+This layout is distinct from the preliminary all-list model in Code.
+
+* Set `LTF.F.Internal.Window.admitsZero` to `trial3 : Form 3`.
+  `supply3` then matches Window.supply (z, k, instance).
+* Set `LTF.F.Internal.Triple.trial` to `trial5 : Form 5`.
+  `supply5` then matches Triple.supply (z, k, proof, assignment, formula).
+* `forWindow` and `forTriple` derive the two implications from supply
+  inside PA. The additional parameters do not enter the checker.
+  `projectSupply` derives supply from raw, an explicit **open** arithmetic
+  sentence about synchronized columns and two source bands. None of
+  these implications alone establishes supply.
+
 ## Natural-number theorems
 
 * `ladder_pair` takes `6 ≤ H` and a `Laver.Columns.Ladder s H len B P C`.
@@ -67,7 +88,8 @@ lake build
 lake env leanchecker --verbose LT LTF
 ```
 
-At `38a8b51` both non-Std contradiction tactics were replaced and the
-path index for the successor column was corrected. The check module
-requests types and dependencies. Compilation, printed dependencies and
-kernel replay for the current sources are pending verification.
+The shared work ledger at main 817842b records a successful build of
+all five modules at 38a8b5174061 against 56dd896. This includes LT_trial
+and Code.LT_code. The change removed two non-Std tactics and corrected
+the path index. The later additions and updated check file await separate
+build, dependency inspection and kernel replay.
