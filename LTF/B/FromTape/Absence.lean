@@ -1,0 +1,272 @@
+import LTF.B.FromTape.WellFormed
+import LTF.B.FromTape.Logical
+import LTF.B.FromTape.Fold
+
+/-! The free-variable and safety checks on an independent proof tape.
+Only the branches justified by a source row have a prescribed return
+value. Other recursive calls can use totality of the scanner. -/
+namespace LTF.B.FromTape.Absence
+open LTF.A.Model
+open LTF.B.HeadCheck LTF.B.FromTape.Scan
+open LTF.B.FromTape.Source (IsAtom negS impS allS)
+variable {M : Type} [Ops M] [IsPA M]
+variable {B c l x y n u v g h z : M}
+
+private def mux (k t0 t1 t2 t3 t4 : Raw.A) : Raw.A :=
+  Raw.A.ite k (Raw.A.lit 0) t0
+    (Raw.A.ite k (Raw.A.lit 1) t1
+      (Raw.A.ite k (Raw.A.lit 2) t2 (Raw.A.ite k (Raw.A.lit 3) t3 t4)))
+
+private theorem distinct (i j : Nat) (h : i ≠ j) : (num i : M) ≠ num j := by
+  simp [num_inj, h]
+
+omit [IsPA M] in
+private theorem mux0 {a b₀ b₁ b₂ b₃ b₄ : Raw.A} (ha : Runs a x (num 0))
+    (hb : Runs b₀ x y) : Runs (mux a b₀ b₁ b₂ b₃ b₄) x y :=
+  ifPos ha (litRun 0 _) hb
+
+private theorem mux1 {a b₀ b₁ b₂ b₃ b₄ : Raw.A} (ha : Runs a x (num 1))
+    (hb : Runs b₁ x y) : Runs (mux a b₀ b₁ b₂ b₃ b₄) x y :=
+  ifNeg ha (litRun 0 _) (distinct 1 0 (by decide))
+  (ifPos ha (litRun 1 _) hb)
+
+private theorem mux2 {a b₀ b₁ b₂ b₃ b₄ : Raw.A} (ha : Runs a x (num 2))
+    (hb : Runs b₂ x y) : Runs (mux a b₀ b₁ b₂ b₃ b₄) x y :=
+  ifNeg ha (litRun 0 _) (distinct 2 0 (by decide))
+  (ifNeg ha (litRun 1 _) (distinct 2 1 (by decide))
+  (ifPos ha (litRun 2 _) hb))
+
+private theorem mux3 {a b₀ b₁ b₂ b₃ b₄ : Raw.A} (ha : Runs a x (num 3))
+    (hb : Runs b₃ x y) : Runs (mux a b₀ b₁ b₂ b₃ b₄) x y :=
+  ifNeg ha (litRun 0 _) (distinct 3 0 (by decide))
+  (ifNeg ha (litRun 1 _) (distinct 3 1 (by decide))
+  (ifNeg ha (litRun 2 _) (distinct 3 2 (by decide))
+  (ifPos ha (litRun 3 _) hb)))
+
+private theorem mux4 {a b₀ b₁ b₂ b₃ b₄ : Raw.A} (ha : Runs a x (num 4))
+    (hb : Runs b₄ x y) : Runs (mux a b₀ b₁ b₂ b₃ b₄) x y :=
+  ifNeg ha (litRun 0 _) (distinct 4 0 (by decide))
+  (ifNeg ha (litRun 1 _) (distinct 4 1 (by decide))
+  (ifNeg ha (litRun 2 _) (distinct 4 2 (by decide))
+  (ifNeg ha (litRun 3 _) (distinct 4 3 (by decide))
+  hb)))
+
+private def freeStep : Raw.A :=
+  let X := Raw.A.id.hd
+  let N := Raw.A.id.tl.hd
+  let a := N.tl.hd
+  let b := N.tl.tl.hd
+  let p := Raw.A.id.tl.tl.hd
+  let q := Raw.A.id.tl.tl.tl
+  let o := Raw.A.lit 0
+  let t := Raw.A.lit 1
+  let atom := Raw.A.ite (Raw.A.ite X a t o) t t (Raw.A.ite X b t o)
+  mux N.hd atom atom p (Raw.A.ite p t t q) (Raw.A.ite (Raw.A.ite X a o t) t q o)
+
+private def safeStep : Raw.A :=
+  let X := Raw.A.id.hd.hd
+  let Y := Raw.A.id.hd.tl
+  let N := Raw.A.id.tl.hd
+  let a := N.tl.hd
+  let b := N.tl.tl.hd
+  let p := Raw.A.id.tl.tl.hd
+  let q := Raw.A.id.tl.tl.tl
+  let o := Raw.A.lit 0
+  let t := Raw.A.lit 1
+  let under := Raw.A.ite a X t (Raw.A.ite a Y
+    (Raw.A.ite (Raw.A.comp Raw.free (Raw.A.pair X b)) t o q) q)
+  mux N.hd t t p (Raw.A.ite p t q o) under
+
+private def FreeAt (B c l x n w : M) := H.Seen B c l 1 [n,x] → w = num 0
+
+private def Allowed (B c l x y n : M) :=
+  H.Seen B c l 1 [n,x] ∨ ∃ r, H.Seen B c l 2 [n,x,y,r]
+
+private def SafeAt (B c l x y n w : M) := Allowed B c l x y n → w = num 1
+
+private theorem freeStepOK (ok : Source.Checked B c l)
+    (fd : Fold.Fields n u v) (p : FreeAt B c l x u g) (q : FreeAt B c l x v h)
+    (seen : H.Seen B c l 1 [n,x]) :
+    Runs freeStep (pair x (pair n (pair g h))) (num 0) := by
+  obtain ⟨m,hm,row⟩ := ok.absent seen
+  have run := idRun (pair x (pair n (pair g h)))
+  have xx := hdRun run
+  have nn := hdRun (tlRun run)
+  have rr := tlRun (tlRun run)
+  dsimp only [freeStep]
+  rcases row with ⟨i,j,at₀,hi,hj⟩ | ⟨a,rfl,ha⟩ | ⟨a,b,rfl,ha,hb⟩ | ⟨i,a,rfl,ha⟩
+  · rcases at₀ with rfl|rfl
+    · refine mux0 (hdRun nn) ?_
+      exact ifNeg (ifNeg xx (hdRun (tlRun nn)) hi.symm (litRun 0 _))
+        (litRun 1 _) (distinct 0 1 (by decide))
+        (ifNeg xx (hdRun (tlRun (tlRun nn))) hj.symm (litRun 0 _))
+    · refine mux1 (hdRun nn) ?_
+      exact ifNeg (ifNeg xx (hdRun (tlRun nn)) hi.symm (litRun 0 _))
+        (litRun 1 _) (distinct 0 1 (by decide))
+        (ifNeg xx (hdRun (tlRun (tlRun nn))) hj.symm (litRun 0 _))
+  · have eu := fd.1 (num 2) a (num 0) rfl
+    subst u
+    have eg := p (Source.earlier hm ha)
+    subst g
+    exact mux2 (hdRun nn) (hdRun rr)
+  · have eu := fd.1 (num 3) a (pair b (num 0)) rfl
+    have ev := fd.2 (num 3) a b (num 0) rfl
+    subst u v
+    have eg := p (Source.earlier hm ha)
+    have eh := q (Source.earlier hm hb)
+    subst g h
+    exact mux3 (hdRun nn)
+      (ifNeg (hdRun rr) (litRun 1 _) (distinct 0 1 (by decide)) (tlRun rr))
+  · refine mux4 (hdRun nn) ?_
+    by_cases e : x = i
+    · subst i
+      exact ifNeg (ifPos xx (hdRun (tlRun nn)) (litRun 0 _))
+        (litRun 1 _) (distinct 0 1 (by decide)) (litRun 0 _)
+    · have ev := fd.2 (num 4) i a (num 0) rfl
+      subst v
+      have eh := q (Source.earlier hm (ha.resolve_left e.symm))
+      subst h
+      exact ifPos (ifNeg xx (hdRun (tlRun nn)) e (litRun 1 _))
+        (litRun 1 _) (tlRun rr)
+
+private theorem freeAlg (ok : Source.Checked B c l) (x : M) :
+    Fold.AlgebraP freeStep x (FreeAt B c l x) := by
+  intro n u v _ fd g h p q
+  by_cases s : H.Seen B c l 1 [n,x]
+  · exact ⟨num 0,freeStepOK ok fd p q s,fun _ => rfl⟩
+  obtain ⟨w,hw⟩ := total freeStep (pair x (pair n (pair g h)))
+  exact ⟨w,hw,fun t => (s t).elim⟩
+
+private theorem freeOfSeen (ok : Source.Checked B c l) {a : M}
+    (h : H.Seen B c l 1 [a,x]) : Runs Raw.free (pair x a) (num 0) := by
+  have dp : Definable₂ (FreeAt B c l x) := by
+    have hd := H.digit_def B c
+    unfold Definable₂ FreeAt H.Seen H.pack
+    simp only [List.foldr]
+    unfold pair S
+    definable
+  have r := idRun (pair x a)
+  obtain ⟨w,hw,p⟩ := Fold.evaluateP dp (fun _ => rfl) (freeAlg ok x) (hdRun r) (tlRun r)
+  have e := p h
+  subst w
+  exact hw
+
+theorem free (ok : Source.Checked B c l) {a x : M} (_ha : WellFormed.Known B c l a)
+    (h : H.Seen B c l 1 [a,x]) : Runs Raw.free (pair x a) (num 0) :=
+  freeOfSeen ok h
+
+private def Cases (B c l x y n : M) :=
+  (∃ i j, IsAtom n i j) ∨
+  (∃ a, n = negS a ∧ Allowed B c l x y a) ∨
+  (∃ a b, n = impS a b ∧ Allowed B c l x y a ∧ Allowed B c l x y b) ∨
+  (∃ i a, n = allS i a ∧ (i = x ∨
+    (Allowed B c l x y a ∧ (i = y → H.Seen B c l 1 [a,x]))))
+
+private theorem absentCases (ok : Source.Checked B c l)
+    (s : H.Seen B c l 1 [n,x]) : Cases B c l x y n := by
+  obtain ⟨m,hm,row⟩ := ok.absent s
+  rcases row with ⟨i,j,t,_⟩|⟨a,e,ha⟩|⟨a,b,e,ha,hb⟩|⟨i,a,e,ha⟩
+  · exact Or.inl ⟨i,j,t⟩
+  · exact Or.inr (Or.inl ⟨a,e,Or.inl (Source.earlier hm ha)⟩)
+  · exact Or.inr (Or.inr (Or.inl
+      ⟨a,b,e,Or.inl (Source.earlier hm ha),Or.inl (Source.earlier hm hb)⟩))
+  · refine Or.inr (Or.inr (Or.inr ⟨i,a,e,?_⟩))
+    rcases ha with hi|ha
+    · exact Or.inl hi
+    · exact Or.inr ⟨Or.inl (Source.earlier hm ha),fun _ => Source.earlier hm ha⟩
+
+private theorem allowedCases (ok : Source.Checked B c l)
+    (s : Allowed B c l x y n) : Cases B c l x y n := by
+  rcases s with hs|⟨r,hr⟩
+  · exact absentCases ok hs
+  obtain ⟨m,hm,row⟩ := ok.replace hr
+  rcases row with ⟨ha,_⟩ | ⟨i,j,_,_,_,_,t⟩ | ⟨a,b,e,_,ha⟩ |
+    ⟨a,b,p,q,e,_,ha,hb⟩ | ⟨i,a,b,e,_,_,hi,ha⟩
+  · exact absentCases ok (Source.earlier hm ha)
+  · exact Or.inl ⟨i,j,t.imp And.left And.left⟩
+  · exact Or.inr (Or.inl ⟨a,e,Or.inr ⟨b,Source.earlier hm ha⟩⟩)
+  · exact Or.inr (Or.inr (Or.inl
+      ⟨a,b,e,Or.inr ⟨p,Source.earlier hm ha⟩,Or.inr ⟨q,Source.earlier hm hb⟩⟩))
+  · exact Or.inr (Or.inr (Or.inr
+      ⟨i,a,e,Or.inr ⟨Or.inr ⟨b,Source.earlier hm ha⟩,fun eq => (hi eq).elim⟩⟩))
+
+private theorem safeZero (ok : Source.Checked B c l) : SafeAt B c l x y (num 0) (num 0) := by
+  intro s
+  have ne (k : Nat) (xs : List M) : num 0 ≠ H.pack k xs := by
+    intro e
+    have e' : lt (num 0) (H.pack k xs) := pair_pos _ _
+    rw [← e] at e'
+    exact lt_irrefl _ e'
+  rcases allowedCases ok s with ⟨i,j,t⟩|⟨a,e,_⟩|⟨a,b,e,_⟩|⟨i,a,e,_⟩
+  · exact (Or.elim t (ne 0 [i,j]) (ne 1 [i,j])).elim
+  · exact (ne 2 [a] e).elim
+  · exact (ne 3 [a,b] e).elim
+  · exact (ne 4 [i,a] e).elim
+
+private theorem safeStepOK (ok : Source.Checked B c l) (fd : Fold.Fields n u v)
+    (p : SafeAt B c l x y u g) (q : SafeAt B c l x y v h)
+    (seen : Allowed B c l x y n) :
+    Runs safeStep (pair (pair x y) (pair n (pair g h))) (num 1) := by
+  have run := idRun (pair (pair x y) (pair n (pair g h)))
+  have xx := hdRun (hdRun run)
+  have yy := tlRun (hdRun run)
+  have nn := hdRun (tlRun run)
+  have rr := tlRun (tlRun run)
+  dsimp only [safeStep]
+  rcases allowedCases ok seen with ⟨i,j,t⟩ | ⟨a,rfl,ha⟩ | ⟨a,b,rfl,ha,hb⟩ | ⟨i,a,rfl,ha⟩
+  · rcases t with rfl|rfl
+    · exact mux0 (hdRun nn) (litRun 1 _)
+    · exact mux1 (hdRun nn) (litRun 1 _)
+  · have eu := fd.1 (num 2) a (num 0) rfl
+    subst u
+    have eg := p ha
+    subst g
+    exact mux2 (hdRun nn) (hdRun rr)
+  · have eu := fd.1 (num 3) a (pair b (num 0)) rfl
+    have ev := fd.2 (num 3) a b (num 0) rfl
+    subst u v
+    have eg := p ha
+    have eh := q hb
+    subst g h
+    exact mux3 (hdRun nn) (ifPos (hdRun rr) (litRun 1 _) (tlRun rr))
+  · refine mux4 (hdRun nn) ?_
+    have ii := hdRun (tlRun nn)
+    by_cases e : i = x
+    · subst i
+      exact ifPos ii xx (litRun 1 _)
+    obtain ⟨hs,hf⟩ := ha.resolve_left e
+    have ev := fd.2 (num 4) i a (num 0) rfl
+    subst v
+    have eh := q hs
+    subst h
+    refine ifNeg ii xx e ?_
+    by_cases ey : i = y
+    · have fr := compRun (pairRun xx (hdRun (tlRun (tlRun nn)))) (freeOfSeen ok (hf ey))
+      subst i
+      exact ifPos ii yy (ifNeg fr (litRun 1 _) (distinct 0 1 (by decide)) (tlRun rr))
+    · exact ifNeg ii yy ey (tlRun rr)
+
+private theorem safeAlg (ok : Source.Checked B c l) (x y : M) :
+    Fold.AlgebraP safeStep (pair x y) (SafeAt B c l x y) := by
+  intro n u v _ fd g h p q
+  by_cases s : Allowed B c l x y n
+  · exact ⟨num 1,safeStepOK ok fd p q s,fun _ => rfl⟩
+  obtain ⟨w,hw⟩ := total safeStep (pair (pair x y) (pair n (pair g h)))
+  exact ⟨w,hw,fun t => (s t).elim⟩
+
+theorem safe {a x y u : M} (ok : Source.Checked B c l) (_ha : WellFormed.Known B c l a)
+    (h : H.Seen B c l 2 [a,x,y,u]) : Runs Raw.safe (pair x (pair y a)) (num 1) := by
+  have dp : Definable₂ (SafeAt B c l x y) := by
+    have hd := H.digit_def B c
+    unfold Definable₂ SafeAt Allowed H.Seen H.pack
+    simp only [List.foldr]
+    unfold pair S
+    definable
+  have r := idRun (pair x (pair y a))
+  obtain ⟨w,hw,p⟩ := Fold.evaluateP dp (safeZero ok) (safeAlg ok x y)
+    (pairRun (hdRun r) (hdRun (tlRun r))) (tlRun (tlRun r))
+  have e := p (Or.inr ⟨u,h⟩)
+  subst w
+  exact hw
+
+end LTF.B.FromTape.Absence
