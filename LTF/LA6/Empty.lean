@@ -175,17 +175,49 @@ private theorem cellAt (ρ : Fin n → M) (x y : Term n) :
 private def left : Form 10 := Signs.below (slot 4) (slot 6) (slot 9) 10
 private def right : Form 10 := Signs.below (slot 4) (slot 6) (slot 8) 10
 
+private def body (r j x : Term 16) : Form 16 :=
+  .and (I.Trial.read r (.num 0) (.var 5))
+    (.and (I.Trial.read r (.num 2) (.var 4))
+    (.and (I.Trial.read r (.num 4) (.var 3))
+    (.and (I.Trial.read r (.num 6) (.var 2))
+    (.and (I.Trial.read (.var 2) (.num 0) (.var 1))
+    (.and (orbit (.var 5) (.var 4) (.var 3) j (.var 1) (.var 0))
+      (cellBelow x (.var 0)))))))
+
+private def line (r j x s t p l u v : M) :=
+  Gets r (num 0) s ∧ Gets r (num 2) t ∧ Gets r (num 4) p ∧ Gets r (num 6) l ∧
+    Gets l (num 0) u ∧ trajectory s t p j u v ∧ under x v
+
+private theorem bodyAt (ρ : Fin 16 → M) (r j x : Term 16) :
+    sat ρ (body r j x) ↔
+      line (val ρ r) (val ρ j) (val ρ x) (ρ 5) (ρ 4) (ρ 3) (ρ 2) (ρ 1) (ρ 0) := by
+  simp only [body,sat_and,sat_read,pathAt,cellAt] <;> rfl
+
+omit [IsPA M] in
+private theorem six (ρ : Fin 10 → M) (f : Form 16) :
+    sat ρ (.ex (.ex (.ex (.ex (.ex (.ex f)))))) ↔
+    ∃ s t p l u v, sat (ext v (ext u (ext l (ext p (ext t (ext s ρ)))))) f := by
+  simp only [sat_ex]
+
+private def below (r j x : M) := ∃ s t p l u v, line r j x s t p l u v
+
+private theorem belowAt (ρ : Fin 10 → M) (i : Fin 10) :
+    sat ρ (.ex (.ex (.ex (.ex (.ex (.ex
+      (body (.var 11) (.var 9) (.var i.succ.succ.succ.succ.succ.succ)))))))) ↔
+      below (ρ 5) (ρ 3) (ρ i) := by
+  rw [six]
+  simp only [bodyAt] <;> rfl
+
 private theorem leftRoot (ρ : Fin 8 → M) (x y : M)
     (h : sat (ext x (ext y ρ)) left) : sat (ext botName (ext y ρ)) left := by
-  simp only [left,Signs.below,someF,both,sat_ex,sat_and,Signs.get,sat_read,pathAt,cellAt] at h ⊢
-  obtain ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,path,_⟩ := h
-  refine ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,path,?_⟩
+  have b := (belowAt (ext x (ext y ρ)) 0).mp h
+  obtain ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,path,_⟩ := b
+  refine (belowAt (ext botName (ext y ρ)) 0).mpr ⟨s,t,p,l,u,v,gs,gt,gp,gl,gu,path,?_⟩
   exact number_below (ext botName (ext v Fin.elim0)) (.var 0) (.var 1) (num 0) rfl
 
 private theorem rightRoot (ρ : Fin 8 → M) (x y : M)
-    (h : sat (ext x (ext y ρ)) right) : sat (ext botName (ext y ρ)) right := by
-  simp only [right,Signs.below,someF,both,sat_ex,sat_and,Signs.get,sat_read,pathAt,cellAt] at h ⊢
-  exact h
+    (h : sat (ext x (ext y ρ)) right) : sat (ext botName (ext y ρ)) right :=
+  (belowAt (ext botName (ext y ρ)) 1).mpr ((belowAt (ext x (ext y ρ)) 1).mp h)
 
 private def lastEdge : Form 10 :=
   Signs.binary Signs.ambient edge (slot 9) (slot 8) 10
