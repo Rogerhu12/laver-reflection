@@ -64,6 +64,13 @@ theorem blockHeader {Δ : Context 6} (P : Payload.Pieces)
   exact bindTwo (a := .and (Payload.widen P.header) (Payload.widen P.matrix)) h
     (.fst (.here _ _))
 
+/-- The code constructor in the compiler may expand numeral symbols. -/
+theorem convertedHeader {Δ : Context 6} (P : Payload.Pieces)
+    (eq : Proof [] (.imp (Payload.widen P.header) blockEq)) (h : Proof Δ P.reading) :
+    Proof Δ (.ex (.ex blockEq)) :=
+  bindTwo (a := .and (Payload.widen P.header) (Payload.widen P.matrix)) h
+    (eq.closed.mp (.fst (.here _ _)))
+
 /-- Both headers are fixed outside the component index. In the innermost
 context the slots are v,j,m,t,rest,s,z,r,i,d,a,b. -/
 def requested : Form 11 := .lt (.var 0) (.var 2)
@@ -112,7 +119,7 @@ structure Remaining (P : Payload.Pieces) (C : Trace.Chain 7) (get eligible : For
   suffix : X.numeralChain = P.suffixes
   atom : X.atom = P.reading
   bound : D.bound = Component.bound get
-  code : Payload.widen P.header = Component.blockEq
+  code : Proof [] (.imp (Payload.widen P.header) Component.blockEq)
   projection : Proof [] (.imp D.trial Component.header)
   length : Proof D.counter (.ex X.enough)
   items : Proof D.counter (D.batch X).each
@@ -140,7 +147,7 @@ theorem reduce (P : Payload.Pieces) (C : Trace.Chain 7) (get eligible : Form 12)
     rw [r.bound]
     have each := Component.allSmall get eligible r.names r.initial
     have out := Component.boundList get (Component.trialLevel D X r.projection)
-      (Component.blockHeader P r.code r.matrix) each
+      (Component.convertedHeader P r.code r.matrix) each
     exact .gen (.gen (.gen (.intro (.intro out))))
   numerals := by
     rw [r.suffix]

@@ -43,6 +43,10 @@ the selection stages. `Prefix.length` and `Valuation.start` use no LT.
 `Joint.lean.in` tests the schedule against I’s actual
 `datum`, B's `scanForm` and D's `trial5` and `packTriple` at
 `4e31da4`. The joint test requires the absent packages A, B, D and I.
+`Paths.zero` and `Paths.move` derive the chain rules for arbitrary
+history tables with a zero entry and local successor edges. The joint
+adapter uses the real get graph. `convertedHeader` now accepts a PA
+conversion, as the compiled coefficient 2 uses two successors of zero.
 The Small adapter needs the matrix, local digit reads and eligibility.
 
 F still needs coded conditions and quotients, the task and graph
@@ -54,8 +58,9 @@ lemmas do not instantiate those sequents.
 
 The joint review reports compilation and replay of all 12 modules at
 `aa2914c`, then compilation of all 15 at `24bdb5c`. The new Extension,
-Components, Prefix, Valuation and Selection proofs, updated Check, joint test and current dependency
-prints await verification.
+Components, Prefix, Valuation, Selection and Paths
+proofs, updated Check, joint test and current dependency prints await
+verification.
 
 ```sh
 lake build LTF.F.Short LTF.F.Signs LTF.F.Readback

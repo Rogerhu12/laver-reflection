@@ -4,6 +4,7 @@ import LTF.F.Omega
 import LTF.F.Endpoint
 import LTF.F.Selection
 import LTF.F.Extension
+import LTF.F.Paths
 
 namespace LTF.F.Check
 open Bounded
@@ -65,6 +66,8 @@ example : ∃ j, 5 ≤ j ∧ ∃ r, run j r ∧ Hit body 1 [4,7] r := by
     (fun x => ⟨x+1, fun _ hk _ hr => Nat.le_trans hk hr⟩) body 1 [4,7] ?_ 5
   exact ⟨3,2, Nat.lt_succ_self 2, rfl⟩
 
+#check Internal.Paths.all
+#print axioms Internal.Paths.all
 #check Internal.Triple.reduce
 #print axioms Internal.Triple.Component.trialLevel
 #print axioms Internal.Triple.reduce
