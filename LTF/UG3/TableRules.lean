@@ -28,7 +28,7 @@ def obtainLabels (u : RankInputs) : Rule TruthBound.stage (imp Natural.hypothese
 def termAt (a : Nat) := query 8 a 10
 def tested := all 49 (imp (atR 49) (sameIn 200 (termAt 49)))
 def part (x a : Nat) := imp (mem x a) (atR x)
-def limits (a : Nat) := conj (part 50 a) (part 51 a)
+def limits (a : Nat) := all 41 (part 41 a)
 def scope := conj assignment (conj labels (conj tested (conj (limits 6) (limits 7))))
 
 private def readQuery : Rule assignment tested := by
@@ -48,11 +48,7 @@ private def positions : Rule assignment (conj (limits 6) (limits 7)) := by
   have b : Seq [assignment] (imp (atR 7) (all 41 (part 41 7))) := t.inst 7 (by decide)
   have x := a.mp p.first
   have y := b.mp p.second.second
-  have i : Seq [assignment] (limits 6) :=
-    Seq.pair (x.inst 50 (by decide)) (x.inst 51 (by decide))
-  have j : Seq [assignment] (limits 7) :=
-    Seq.pair (y.inst 50 (by decide)) (y.inst 51 (by decide))
-  exact (Seq.pair i j).intro.proof
+  exact (Seq.pair x y).intro.proof
 
 def prepare : Rule (conj assignment labels) scope := by
   let p := conj assignment labels
@@ -103,13 +99,13 @@ def clauses := conj equalRule (conj memberRule (conj negRule (conj arrowRule all
 private def equality : SameAt [scope] equalRule := by
   have h : Seq [scope] scope := Seq.top
   have m := h.second.second.second.first
-  exact absoluteClause h.second.first.first m.first m.second
+  exact absoluteClause h.second.first.first (m.inst 50 (by decide)) (m.inst 51 (by decide))
     (equivalence atCode (atomicTest (Relativize.equal 200 45 46)))
 
 private def membership : SameAt [scope] memberRule := by
   have h : Seq [scope] scope := Seq.top
   have m := h.second.second.second.first
-  exact absoluteClause h.second.first.second.first m.first m.second
+  exact absoluteClause h.second.first.second.first (m.inst 50 (by decide)) (m.inst 51 (by decide))
     (equivalence atCode (atomicTest (Relativize.member 200 45 46)))
 
 private def negation : SameAt [scope] negRule := by
@@ -117,7 +113,8 @@ private def negation : SameAt [scope] negRule := by
   have u := h.second.first.second.second.first.spec
   let a := conj (mem 51 7) Three.notCode
   have t : Seq [a,scope] a := Seq.top
-  have v := h.second.second.second.second.second.weak.mp t.first
+  have hv : Seq [scope] (part 51 7) := h.second.second.second.second.inst 51 (by decide)
+  have v := hv.weak.mp t.first
   have b := (u.weak.mp v).spec.first.mp t.second
   have w : Seq double (atR 51) := Seq.top.weak
   have z : Seq double (atR 52) := Seq.top
@@ -136,7 +133,7 @@ private def arrow : SameAt [scope] arrowRule := by
   have hx : Seq triple (imp (atR 50) (sameIn 200 (termAt 50))) := c.inst 50 (by decide)
   have hy : Seq triple (imp (atR 51) (sameIn 200 (termAt 51))) := c.inst 51 (by decide)
   have k := implies (hx.mp Seq.top.weak.weak) (hy.mp Seq.top.weak)
-  exact absoluteClause h.second.first.second.second.second.first m.first m.second
+  exact absoluteClause h.second.first.second.second.second.first (m.inst 50 (by decide)) (m.inst 51 (by decide))
     (equivalence atCode k)
 
 private def binder : SameAt [scope] allRule := by
@@ -145,7 +142,7 @@ private def binder : SameAt [scope] allRule := by
   have u : Seq triple quantData :=
     Seq.pair h.first.weak.weak.weak (Seq.pair Seq.top.weak.weak Seq.top.weak)
   have k := (Seq.mp.liftTree quantAbs).mp u
-  exact absoluteClause h.second.first.second.second.second.second m.first.first m.second.second
+  exact absoluteClause h.second.first.second.second.second.second (m.first.inst 50 (by decide)) (m.second.inst 51 (by decide))
     (equivalence atCode k)
 
 def allClauses : Rule scope (sameIn 200 clauses) :=

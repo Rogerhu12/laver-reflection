@@ -6,7 +6,7 @@ is known, the asserted rank stage at d forces the second parameter
 into the same level as well. -/
 namespace LTF.UG3.Inward.Comparison
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.U1
-open Relativize (Same cover)
+open Relativize (Same)
 open TruthBound (stage)
 open CodeClosure (above)
 open Ranks (fresh)
@@ -31,7 +31,7 @@ private def rankBound : Rule context (imp (mem 27 64) (imp (Narrow.level 27 68)
   have x := ((Seq.mp.liftTree indexBound).mp h).mp Seq.top
   exact (((Seq.mp.liftTree sourceValue).mp h.first).mp x).intro.intro.proof
 
-private def firstCover : Rule context (cover 200 27 (all 68 check)) := by
+private def firstCover : Rule context (Relativize.cover 200 27 (all 68 check)) := by
   let p := Relativize.inside 200 27 (all 68 check)
   let Γ := [mem 27 64,p,context]
   have h : Seq Γ context := Seq.top.weak.weak
@@ -41,7 +41,7 @@ private def firstCover : Rule context (cover 200 27 (all 68 check)) := by
   have v := Seq.gen 68 t.intro (fresh (by decide +kernel))
   exact (Seq.gen 27 v (fresh (by decide +kernel))).intro.intro.proof
 
-private def secondCover : Rule context (cover 200 68 check) := by
+private def secondCover : Rule context (Relativize.cover 200 68 check) := by
   let p := Relativize.inside 200 68 check
   let Γ := [Narrow.level 27 68,mem 27 64,p,context]
   have h : Seq Γ context := Seq.top.weak.weak.weak
@@ -74,8 +74,8 @@ private def localTest (u : RankInputs) (inside : Rule stage graphBound)
 private def full (u : RankInputs) (inside : Rule stage graphBound)
     (test : Rule stage recognizes) (truth : Rule stage checksTruth) :
     Rule context (sameIn 200 (Small.comparisons 64 119)) := by
-  have a : Seq [context] (cover 200 27 (all 68 check)) := ⟨firstCover⟩
-  have b : Seq [context] (cover 200 68 check) := ⟨secondCover⟩
+  have a : Seq [context] (Relativize.cover 200 27 (all 68 check)) := ⟨firstCover⟩
+  have b : Seq [context] (Relativize.cover 200 68 check) := ⟨secondCover⟩
   have d := Relativize.universal (localTest u inside test truth) b.weak (fresh (by decide +kernel))
   exact (Relativize.universal d a (fresh (by decide +kernel))).intro.proof
 

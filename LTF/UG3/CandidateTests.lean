@@ -17,7 +17,7 @@ def recognizes := imp above (imp (mem 68 200) (imp (mem 73 200)
   (imp (mem 74 200) (sameIn 200 elem))))
 def premise := conj stage (conj above (conj (mem 68 200) (mem 119 200)))
 private def output := conj candidateLimit
-  (conj candidateRank (conj elem (agreesAt 68 119 74)))
+  (conj candidateRank (conj elem (Small.agreesAt 68 119 74)))
 
 private def bounded (inside : Rule stage graphBound) : Rule premise (imp (mem 106 200)
     (imp output (twoPoints 200 73 74))) := by
@@ -42,7 +42,7 @@ private def atImages (u : RankInputs) (test : Rule stage recognizes) :
   have v := (Seq.mp.liftTree ambientAt).mp h.first
   have d := ((((Seq.mp.liftTree agreement).mp v).mp h.second.second.first).mp
     h.second.second.second).mp Seq.top
-  have x : Same Γ 200 (conj elem (agreesAt 68 119 74)) := Relativize.both c d.weak
+  have x : Same Γ 200 (conj elem (Small.agreesAt 68 119 74)) := Relativize.both c d.weak
   have y : Same Γ 200 output := Relativize.both a (Relativize.both b.weak x.weak.weak)
   exact y.intro.intro.intro.intro.proof
 

@@ -58,7 +58,7 @@ def specializeAt (x y : Nat) (hx : x < 1024) (hy : y < 1024)
   obtain ⟨j,t⟩ := shift (vals := dst) p r 1024 hx hy (fun i => substAt x y (dst i)) (fun _ => rfl)
   have k := (Seq.mp.liftTree (Δ := []) (.generalize x d)).inst y
     (by simp [conj,iff,allowed,g,j,a,b])
-  simpa only [conj,iff,change,u,t] using k.proof
+  simpa only [wrap,Rule,conj,iff,change,u,t] using k.proof
 
 private theorem permitted {p : Formula} (d : p.bound ≤ y) : p.allowed x y = true := by
   induction p with

@@ -38,7 +38,7 @@ private def chooseHeight (u : RankInputs) (a : Checked) (j : Nat)
   have k := Arity.vacant j fixedTable
   have d := (Seq.mp.liftTree (Δ := []) (.generalize 201 (allTests u a))).inst j
     (Bool.and_eq_true_iff.mpr ⟨h,k.2⟩)
-  simpa only [change,k.1] using d.proof
+  simpa only [wrap,Rule,change,k.1] using d.proof
 
 private def domainTable (u : RankInputs) (a : Checked) : Rule (region 30 27) (tableAt 30) := by
   have t := Tree.generalize 200 (chooseHeight u a 27 (by decide +kernel))
@@ -76,15 +76,8 @@ private def etaRead : Rule (tableAt 91) (imp (params 91) (verify 91)) := by
   have y := ((e.spec.mp p.second.first).mp p.second.second.first).mp Seq.top
   exact (Seq.gen 119 y.intro (fresh (by decide +kernel))).intro.intro.proof
 
-private def targetRead : Rule (tableAt 107) targetTest := by
-  let Γ := [tableAt 107]
-  have h : Seq Γ (tableAt 107) := Seq.top
-  have a : Seq Γ (all 68 (all 119 (row 107 35 68 119))) := h.inst i (by decide +kernel)
-  have b : Seq Γ (all 119 (row 107 35 40 119)) := a.inst V (by decide +kernel)
-  have d : Seq Γ (row 107 35 40 K) := b.inst K (by decide +kernel)
-  have x := Seq.gen K d (fresh (by decide +kernel))
-  have y := Seq.gen V x (fresh (by decide +kernel))
-  exact (Seq.gen i y (fresh (by decide +kernel))).intro.proof
+private def targetRead : Rule (tableAt 107) targetTest :=
+  Alpha.sound 3 _ _ (by decide +kernel)
 
 def assemble (u : RankInputs) (a : Checked) : Rule opened (imp condition absoluteness) := by
   let Γ := [condition,opened]

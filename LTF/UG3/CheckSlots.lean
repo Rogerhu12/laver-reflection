@@ -62,7 +62,7 @@ private def row : Rule (ambient 200) (imp (mem 119 200) (imp (mem 74 200)
   exact t.intro.intro.intro.intro.proof
 
 def agreement : Rule (ambient 200) (imp (mem 68 200) (imp (mem 119 200)
-    (imp (mem 74 200) (sameIn 200 (agreesAt 68 119 74))))) := by
+    (imp (mem 74 200) (sameIn 200 (Small.agreesAt 68 119 74))))) := by
   let Γ := [mem 74 200,mem 119 200,mem 68 200,ambient 200]
   have u : Seq Γ (ambient 200) := Seq.top.weak.weak.weak
   have a : Seq Γ (mem 119 200) := Seq.top.weak
