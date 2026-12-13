@@ -21,15 +21,41 @@ private theorem noBottom {n : Nat} (σ : Fin n → M) (u i x y : LaverReflection
   noQuotient σ (LTF.Endpoint.Signs.frameAt u i (LaverReflection.N 0) (LaverReflection.N 0))
     LTF.Endpoint.Signs.interior x y noInteriorPair
 
+open LaverReflection (each arr less N)
+
+private def compareNames (same : LaverReflection.T → LaverReflection.T → LaverReflection.F) : Form 8 :=
+  let j := LaverReflection.slot 7
+  let z := LaverReflection.slot 6
+  let u := LaverReflection.slot 5
+  (each fun t => each fun m =>
+    arr (fun n => Form.eq (LaverReflection.slot 0 n) (B.Internal.pairT (t n) (m n)))
+      (arr (less j t) (each fun p => arr (LTF.Endpoint.Signs.get u (N 3) p)
+        (each fun e => arr (LTF.Endpoint.Signs.get p (N 0) e)
+          (each fun x => arr (LTF.Endpoint.Signs.get e j x)
+            (each fun v => arr (LTF.Endpoint.Signs.get z j v)
+              (same x (fun n => G.UnitPA.beta (v n))))))))) 8
+
+private theorem excludeAt (cmp : LaverReflection.T → LaverReflection.T → LaverReflection.F)
+    (none : ∀ (σ : Fin 14 → M) (a b : LaverReflection.T), ¬ sat σ (cmp a b 14))
+    (ρ : Fin 3 → M) (i r u z j t m w e v x : M)
+    (h : sat (env ρ i r u z j) (compareNames cmp))
+    (tag : ρ 2 = pair t m) (hj : lt j t)
+    (hw : Gets u (num 3) w) (he : Gets w (num 0) e)
+    (hv : Gets z j v) : ¬ Gets e j x := by
+  intro hx
+  simp only [compareNames,LaverReflection.each,LaverReflection.arr,
+    LTF.Endpoint.Signs.get,sat,sat_read] at h
+  exact none _ _ _ (h t m tag hj w hw e he x hx v hv)
+
 theorem excludesDigit (ρ : Fin 3 → M) (i r u z j t m w e v x : M)
     (h : sat (env ρ i r u z j) LTF.Endpoint.extra)
     (tag : ρ 2 = pair t m) (hj : lt j t)
     (hw : Gets u (num 3) w) (he : Gets w (num 0) e)
     (hv : Gets z j v) : ¬ Gets e j x := by
-  intro hx
-  simp only [LTF.Endpoint.extra,LaverReflection.each,LaverReflection.arr,
-    LTF.Endpoint.Signs.get,sat,sat_read] at h
-  exact noBottom _ _ _ _ _ (h t m tag hj w hw e he x hx v hv)
+  let s := LaverReflection.slot 4
+  let d := LaverReflection.slot 3
+  exact excludeAt (LTF.Endpoint.Signs.bottom s d).same (fun σ => noBottom σ s d)
+    ρ i r u z j t m w e v x h tag hj hw he hv
 
 theorem noHead (ρ : Fin 3 → M) (i r u z t m w e x : M)
     (allJ : ∀ j, lt j i → sat (env ρ i r u z j) (groups LTF.Endpoint.test))

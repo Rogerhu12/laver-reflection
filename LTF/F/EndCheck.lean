@@ -1,4 +1,4 @@
-import LTF.F.OneLength
+import LTF.F.PathOnly
 
 /-! Check the exact Extend consumer without introducing a new reading. -/
 namespace LTF.F.Live
@@ -23,6 +23,13 @@ theorem linkedPointsOfOnce (h : Proof I.Schedule.bad Names.once) :
   Stages.every Joint.order (offer LTF.Endpoint.test) (run LTF.Endpoint.test)
     LTF.Endpoint.r.plan.test linkedSelected (Names.missed_iff_once.mpr h)
 
+theorem cover_iff_path :
+    Proof I.Schedule.bad (.all (.ex LTF.Endpoint.r.plan.schedule.batch.cover)) ↔
+    Proof I.Schedule.bad Names.pathOnly :=
+  linkedMissed_iff.symm.trans Names.missed_iff_path
+
+#check cover_iff_path
+#print axioms cover_iff_path
 #check linkedExtend_iff
 #check linkedExtend_iff_once
 #print axioms linkedExtend_iff
