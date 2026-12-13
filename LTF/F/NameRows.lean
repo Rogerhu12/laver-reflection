@@ -132,7 +132,7 @@ private def visitCore : Form 28 :=
   tests [
     parameters (var 23) (var 14) (var 13) (var 12) (var 11) (var 10) (var 9),
     .eq (var 19) (G.UnitPA.Coded.code (var 5) (var 23) (var 8) (var 7) (var 10)),
-    Trial.read (var 5) (Term.num 1) (var 4),
+    I.Trial.read (var 5) (Term.num 1) (var 4),
     readF (radix (var 14) (var 13)) (var 9) (var 15) (var 6),
     visitTest (var 14) (var 13) (var 12) (var 11) (var 8) (var 7)
       (var 4) (var 6) (var 3) (var 2) (var 1) (var 0)]
@@ -170,7 +170,7 @@ theorem visitInput (ρ : Fin 9 → M) (k x y t y' : M)
   rw [visit,hidden] at h ⊢
   obtain ⟨η,hη⟩ := h
   refine ⟨η,?_⟩
-  exact sameCore _ _ rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl hη
+  refine sameCore _ _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hη <;> rfl
 
 end
 
