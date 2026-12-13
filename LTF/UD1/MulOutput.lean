@@ -27,7 +27,7 @@ private def usePoint : Rule point (check 140 141 144 145) := by
   have b : Seq Γ (imp (mul 140 141 145) (eq 142 145)) :=
     castSeq (h.second.second.inst 145 (by decide +kernel)) (by decide +kernel)
   have e := a.mp p
-  have n : Seq Γ (N 144) := eqMove e m (by decide +kernel)
+  have n : Seq Γ (N 144) := castSeq (eqMove e m (by decide +kernel)) (by decide +kernel)
   have t : Seq (mul 140 141 145::Γ) (eq 144 145) :=
     eqMove e.weak (b.weak.mp Seq.top) rfl
   exact (Seq.pair n t.intro).intro.intro.proof

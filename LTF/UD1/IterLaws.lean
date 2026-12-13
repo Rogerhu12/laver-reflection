@@ -27,6 +27,10 @@ private def swap (k : Kind) : Rule (operand k) (all 140 (imp (N 140) (premise k)
 
 open LTF.UD1.IterScale (same paired pieces under backward)
 
+private def identical {p q : Formula} (h : p = q) : Rule p q := by
+  rw [h]
+  exact same
+
 private def contra {a b c : Formula} (d : Rule a b) : Rule (imp b c) (imp a c) := by
   have h : Seq [a,imp b c] a := Seq.top
   exact (Seq.top.weak.mp ((Seq.mp.liftTree d).mp h)).intro.intro.proof
@@ -47,24 +51,24 @@ def addForward : Rule (graph .add 141 142)
   · apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact same
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact same
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact same
+    exact identical (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def addReverse : Rule (OpenB.read (B.ArithGraph.addition (140 : Fin 160) 141 143))
@@ -92,7 +96,7 @@ def addReverse : Rule (OpenB.read (B.ArithGraph.addition (140 : Fin 160) 141 143
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact same
+    exact identical (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def addAt : Rule (normalized .add) addLaw :=
@@ -110,24 +114,24 @@ def mulForward : Rule (graph .mul 141 142)
   · apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact same
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact same
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact same
+    exact identical (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def mulReverse : Rule (OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 141 143))
@@ -155,7 +159,7 @@ def mulReverse : Rule (OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 1
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact same
+    exact identical (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def mulAt : Rule (normalized .mul) mulLaw :=
@@ -173,24 +177,24 @@ def powForward : Rule (graph .pow 141 142)
   · apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact same
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact same
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact same
+    exact identical (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def powReverse : Rule (OpenB.read (B.ArithGraph.exponentiation (140 : Fin 160) 141 143))
@@ -218,7 +222,7 @@ def powReverse : Rule (OpenB.read (B.ArithGraph.exponentiation (140 : Fin 160) 1
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact same
+    exact identical (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def powAt : Rule (normalized .pow) powLaw :=
@@ -234,7 +238,8 @@ private def swapArguments {p q : Formula}
   let H := all 140 (all 141 p)
   have d : Seq [H] H := Seq.top
   have a : Seq [H] (all 141 (p.change 140 139)) := d.inst 139 u
-  have t : Seq [H] q := e ▸ a.inst 140 v
+  have t : Seq [H] ((p.change 140 139).change 141 140) := a.inst 140 v
+  rw [e] at t
   exact (Seq.gen 139 (Seq.gen 140 t (by simp [Fresh,H,occurs]))
     (by simp [Fresh,H,f])).intro.proof
 
@@ -258,10 +263,10 @@ private def useMul : Rule mulLaw (at165 B.ArithGraph.multiplication) := by
   exact underAll 140 (underAll 141 (underImp _ (uniqueMap a b.proof)))
 
 def mulStep : Rule addLaw (operand .mul) :=
-  cut useAdd (swapArguments (by decide +kernel) (by decide +kernel) rfl (by decide +kernel))
+  cut useAdd (swapArguments (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel))
 
 def powStep : Rule mulLaw (operand .pow) :=
-  cut useMul (swapArguments (by decide +kernel) (by decide +kernel) rfl (by decide +kernel))
+  cut useMul (swapArguments (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel))
 
 def nextLaw (k : Kind) : Rule (operand k) (normalized k) :=
   cut (swap k) (normalizedLaw k)

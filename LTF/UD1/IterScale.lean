@@ -42,7 +42,8 @@ def under {i j : Nat} {a b p q : Formula}
   have y := (Seq.mp.liftTree v).mp (h.spec.weak.mp x)
   have d : Seq [r] ((imp b q).change j i) := y.intro
   have w := Seq.gen i d (by simp [Fresh,r,occurs])
-  have t : Seq [r] (imp b q) := e ▸ w.inst j s
+  have t : Seq [r] (((imp b q).change j i).change i j) := w.inst j s
+  rw [e] at t
   exact (Seq.gen j t (by simp [Fresh,r,f])).intro.proof
 
 def rewind {a b p q : Formula} {i j : Nat}
@@ -52,7 +53,8 @@ def rewind {a b p q : Formula} {i j : Nat}
     Rule (conj a (conj b (ex i p))) (conj a (conj b (ex j q))) := by
   let t := all j (neg (p.change i j))
   have n : Seq [t,ex i p] t := Seq.top
-  have u : Seq [t,ex i p] (neg p) := e ▸ n.inst i s
+  have u : Seq [t,ex i p] (neg ((p.change i j).change j i)) := n.inst i s
+  rw [e] at u
   have z : Fresh i [ex i p] := by simp [Fresh,ex,occurs]
   have v := Seq.gen i u (z.cons f)
   have r : Seq [ex i p] (ex j (p.change i j)) := Seq.deny v Seq.top.weak
@@ -68,6 +70,10 @@ def backward {i j : Nat} {a b p q : Formula}
   have x : Seq [b,r] (a.change i j) := (Seq.mp.liftTree u).mp Seq.top
   have y := (Seq.mp.liftTree v).mp ((h.inst j s).weak.mp x)
   exact (Seq.gen j y.intro (by simp [Fresh,r,f])).intro.proof
+
+def recast {p q v w : Formula} (a : Rule p q) (h : p = v) (t : q = w) : Rule v w := by
+  rw [← h, ← t]
+  exact a
 
 private def add164Core : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 164) 141 142))
@@ -92,7 +98,7 @@ private def add166Core : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 165) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -111,7 +117,7 @@ private def add168Core : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 165) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -130,7 +136,7 @@ private def add170Core : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 165) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -149,7 +155,7 @@ private def add172Core : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 165) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -168,7 +174,7 @@ private def add174Core : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 165) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -187,7 +193,7 @@ private def mul168CoreInner : Rule
     (OpenB.read (B.ArithGraph.addition (163 : Fin 165) 140 164)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -201,7 +207,7 @@ private def mul168Core : Rule
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -223,7 +229,7 @@ private def mul168Core : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact mul168CoreInner
+    exact recast mul168CoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def mul168 : Tree (all 140 (all 141 (all 142 (imp
@@ -236,7 +242,7 @@ private def mul170CoreInner : Rule
     (OpenB.read (B.ArithGraph.addition (163 : Fin 165) 140 164)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -250,7 +256,7 @@ private def mul170Core : Rule
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -272,7 +278,7 @@ private def mul170Core : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact mul170CoreInner
+    exact recast mul170CoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def mul170 : Tree (all 140 (all 141 (all 142 (imp
@@ -285,7 +291,7 @@ private def mul172CoreInner : Rule
     (OpenB.read (B.ArithGraph.addition (163 : Fin 165) 140 164)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -299,7 +305,7 @@ private def mul172Core : Rule
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -321,7 +327,7 @@ private def mul172Core : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact mul172CoreInner
+    exact recast mul172CoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def mul172 : Tree (all 140 (all 141 (all 142 (imp
@@ -334,7 +340,7 @@ private def mul174CoreInner : Rule
     (OpenB.read (B.ArithGraph.addition (163 : Fin 165) 140 164)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -348,7 +354,7 @@ private def mul174Core : Rule
     (OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -370,7 +376,7 @@ private def mul174Core : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact mul174CoreInner
+    exact recast mul174CoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def mul174 : Tree (all 140 (all 141 (all 142 (imp
@@ -383,7 +389,7 @@ private def pow166CoreInnerInner : Rule
     (OpenB.read (B.ArithGraph.addition (168 : Fin 170) 163 169)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -397,7 +403,7 @@ private def pow166CoreInner : Rule
     (OpenB.read (B.ArithGraph.multiplication (163 : Fin 165) 140 164)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -419,7 +425,7 @@ private def pow166CoreInner : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact pow166CoreInnerInner
+    exact recast pow166CoreInnerInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def pow166Core : Rule
@@ -427,7 +433,7 @@ private def pow166Core : Rule
     (OpenB.read (B.ArithGraph.exponentiation (140 : Fin 160) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -449,7 +455,7 @@ private def pow166Core : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact pow166CoreInner
+    exact recast pow166CoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def pow166 : Tree (all 140 (all 141 (all 142 (imp
@@ -462,7 +468,7 @@ private def pow170CoreInnerInner : Rule
     (OpenB.read (B.ArithGraph.addition (168 : Fin 170) 163 169)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -476,7 +482,7 @@ private def pow170CoreInner : Rule
     (OpenB.read (B.ArithGraph.multiplication (163 : Fin 165) 140 164)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -498,7 +504,7 @@ private def pow170CoreInner : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact pow170CoreInnerInner
+    exact recast pow170CoreInnerInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 private def pow170Core : Rule
@@ -506,7 +512,7 @@ private def pow170Core : Rule
     (OpenB.read (B.ArithGraph.exponentiation (140 : Fin 160) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -528,7 +534,7 @@ private def pow170Core : Rule
     · decide +kernel
     · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact pow170CoreInner
+    exact recast pow170CoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def pow170 : Tree (all 140 (all 141 (all 142 (imp
@@ -541,7 +547,7 @@ private def add165Core : Rule
     (OpenB.read (B.ArithGraph.addition (140 : Fin 160) 141 142)) := by
   apply rewind
   · decide +kernel
-  · rfl
+  · decide +kernel
   · decide +kernel
   apply pieces
   · exact Alpha.sound 140 _ _ (by decide +kernel)
@@ -581,24 +587,24 @@ private def mul160Core : Rule
   · apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact same
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact same
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
     apply under
     · decide +kernel
     · decide +kernel
-    · rfl
+    · decide +kernel
     · exact Alpha.sound 140 _ _ (by decide +kernel)
-    exact mul160CoreInner
+    exact recast mul160CoreInner (by decide +kernel) (by decide +kernel)
   · exact Alpha.sound 140 _ _ (by decide +kernel)
 
 def mul160 : Tree (all 140 (all 141 (all 142 (imp

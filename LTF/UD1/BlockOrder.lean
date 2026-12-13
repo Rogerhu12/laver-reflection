@@ -19,27 +19,27 @@ private def plus : Rule (sums 162 158 140 150 149) (strictAt 162 158 150 149) :=
 
 private def step0 : Rule (sums 139 158 140 150 149) (strictAt 139 158 150 149) := by
   have t : Seq [] (imp (sums 139 158 140 150 149) (strictAt 139 158 150 149)) :=
-    (Seq.mp.liftTree (Tree.generalize 162 plus)).inst 139 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 162 plus)) 139 (by decide +kernel) (by decide +kernel)
   exact t.proof
 
 private def step1 : Rule (sums 139 138 140 150 149) (strictAt 139 138 150 149) := by
   have t : Seq [] (imp (sums 139 138 140 150 149) (strictAt 139 138 150 149)) :=
-    (Seq.mp.liftTree (Tree.generalize 158 step0)).inst 138 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 158 step0)) 138 (by decide +kernel) (by decide +kernel)
   exact t.proof
 
 private def step2 : Rule (sums 139 138 143 150 149) (strictAt 139 138 150 149) := by
   have t : Seq [] (imp (sums 139 138 143 150 149) (strictAt 139 138 150 149)) :=
-    (Seq.mp.liftTree (Tree.generalize 140 step1)).inst 143 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 140 step1)) 143 (by decide +kernel) (by decide +kernel)
   exact t.proof
 
 private def step3 : Rule (sums 139 138 143 151 149) (strictAt 139 138 151 149) := by
   have t : Seq [] (imp (sums 139 138 143 151 149) (strictAt 139 138 151 149)) :=
-    (Seq.mp.liftTree (Tree.generalize 150 step2)).inst 151 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 150 step2)) 151 (by decide +kernel) (by decide +kernel)
   exact t.proof
 
 private def step4 : Rule (sums 139 138 143 151 152) (strictAt 139 138 151 152) := by
   have t : Seq [] (imp (sums 139 138 143 151 152) (strictAt 139 138 151 152)) :=
-    (Seq.mp.liftTree (Tree.generalize 149 step3)).inst 152 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 149 step3)) 152 (by decide +kernel) (by decide +kernel)
   exact t.proof
 
 def leftBlock := conj (mem 139 140) (conj MulCompare.shortGraph (add 139 143 151))
@@ -64,7 +64,8 @@ def remainders : Rule inputs (imp (eq 145 141) (imp (mem 139 138) (mem 151 152))
   have c : Seq Γ MulCompare.equalIndices :=
     Seq.pair Seq.top (Seq.pair x.second.first y.second.first)
   have e := (Seq.mp.liftTree MulCompare.equalProduct).mp c
-  have z : Seq Γ (add 138 143 152) := eqMove e y.second.second (by decide)
+  have z : Seq Γ (add 138 143 152) :=
+    Inst.substitute e y.second.second (by decide +kernel) (by decide +kernel)
   exact ((Seq.mp.liftTree step4).mp (Seq.pair x.second.second z)).intro.intro.proof
 
 def exclusions (q q' r r' : Nat) :=

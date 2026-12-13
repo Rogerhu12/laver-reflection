@@ -34,7 +34,7 @@ private def renameOne {Γ : List Formula} {i : Nat} (j : Nat) {p q : Formula}
 theorem below (x : Index) {i : Nat} (h : 136 ≤ i) : x.val ≠ i := by omega
 
 private theorem changeProduct : (payload 145 139 151 142).change 142 143 =
-    payload 145 139 151 143 := by rfl
+    payload 145 139 151 143 := by decide +kernel
 
 private def copyProduct {Γ : List Formula} {x y v : Index} (d : Seq Γ (leftData x y v)) :
     Seq Γ (ex 142 (observation 145 139 151 142 x y v)) := by
@@ -47,7 +47,7 @@ private def copyProduct {Γ : List Formula} {x y v : Index} (d : Seq Γ (leftDat
       show (payload 145 139 151 142).allowed 142 143 = true by decide]
 
 private theorem changeSum : (payload 145 139 152 142).change 152 151 =
-    payload 145 139 151 142 := by rfl
+    payload 145 139 151 142 := by decide +kernel
 
 private def copySum {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 142 (observation 145 139 151 142 x y v))) :
     Seq Γ (ex 152 (ex 142 (observation 145 139 152 142 x y v))) := by
@@ -60,7 +60,7 @@ private def copySum {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 142 (obs
       show (payload 145 139 152 142).allowed 152 151 = true by decide]
 
 private theorem changeRemainder : (payload 145 138 152 142).change 138 139 =
-    payload 145 139 152 142 := by rfl
+    payload 145 139 152 142 := by decide +kernel
 
 private def copyRemainder {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 152 (ex 142 (observation 145 139 152 142 x y v)))) :
     Seq Γ (ex 138 (ex 152 (ex 142 (observation 145 138 152 142 x y v)))) := by
@@ -73,7 +73,7 @@ private def copyRemainder {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 15
       show (payload 145 138 152 142).allowed 138 139 = true by decide]
 
 private theorem changeQuotient : (payload 141 138 152 142).change 141 145 =
-    payload 145 138 152 142 := by rfl
+    payload 145 138 152 142 := by decide +kernel
 
 private def copyQuotient {Γ : List Formula} {x y v : Index} (d : Seq Γ (ex 138 (ex 152 (ex 142 (observation 145 138 152 142 x y v))))) :
     Seq Γ (ex 141 (ex 138 (ex 152 (ex 142 (observation 141 138 152 142 x y v))))) := by

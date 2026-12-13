@@ -42,7 +42,7 @@ private def bound : Seq context (mem 4 145) := by
   have h : Seq context inputs := Seq.top.weak.weak.weak.weak
   have t : Seq context (imp (conj (inductiveAtZero.change 0 145)
       (conj (le 5 145) (succAt 4 5))) (mem 4 145)) :=
-    (Seq.mp.liftTree (Tree.generalize 141 MulOrder.lowerIndex)).inst 145 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 141 MulOrder.lowerIndex)) 145 (by decide +kernel) (by decide +kernel)
   exact t.mp (Seq.pair h.second.first (Seq.pair Seq.top.weak Seq.top.weak.weak))
 
 private def longer : Seq context (mem 4 141) := by
@@ -139,12 +139,12 @@ private def shifted := OpenB.read (B.ArithGraph.multiplication (140 : Fin 160) 1
 
 private def shiftY : Rule shifted (ex 160 (pathAt 160 145 142)) := by
   have d : Seq [] (imp shifted (ex 160 (pathAt 160 145 142))) :=
-    (Seq.mp.liftTree (Tree.generalize 141 MulOrder.extract)).inst 145 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 141 MulOrder.extract)) 145 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 def extract : Rule shortGraph shortPath := by
   have d : Seq [] (imp shortGraph shortPath) :=
-    (Seq.mp.liftTree (Tree.generalize 142 shiftY)).inst 143 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 142 shiftY)) 143 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 def derive : Rule (conj upper shortGraph) agrees := by

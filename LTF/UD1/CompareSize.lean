@@ -6,10 +6,10 @@ open LTF.C.Hilbert LTF.C.Hilbert.Readout
 open LTF.U1 LTF.U1.Arithmetic
 
 def leftConversion : Rule (smallPower 3) (power 5 6 3) :=
-  Alpha.sound 300 _ _ (by decide)
+  Alpha.sound 300 _ _ (by decide +kernel)
 
 def rightConversion : Rule (smallPower 4) (power 5 6 4) :=
-  Alpha.sound 300 _ _ (by decide)
+  Alpha.sound 300 _ _ (by decide +kernel)
 
 def large (p : Tree powLaw) : Rule sized Witness.large :=
   fromConversions p leftConversion rightConversion

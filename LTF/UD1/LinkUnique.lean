@@ -6,15 +6,14 @@ The unique value in the graph law stays locally bound. -/
 namespace LTF.UD1.LinkUnique
 open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Arithmetic
-open GraphForm (number)
 open GraphLink (Kind raw canonical atScope edge)
 
 def law (k : Kind) := graphLaw (raw k)
 private def resultAt (k : Kind) (z : Nat) := atScope k 160 140 141 z
-private def record (k : Kind) := conj (number 142) (conj (resultAt k 142)
+private def record (k : Kind) := conj (GraphForm.number 142) (conj (resultAt k 142)
   (all 143 (imp (resultAt k 143) (eq 142 143))))
 private def normal (k : Kind) := all 140 (all 141 (imp
-  (conj (number 140) (number 141)) (ex 142 (record k))))
+  (conj (GraphForm.number 140) (GraphForm.number 141)) (ex 142 (record k))))
 
 private theorem normalEq (k : Kind) : law k = normal k := by
   unfold law graphLaw
@@ -25,7 +24,7 @@ private theorem normalEq (k : Kind) : law k = normal k := by
   rfl
 
 private def arguments (k : Kind) :
-    Rule (resultAt k 144) (conj (number 140) (number 141)) := by
+    Rule (resultAt k 144) (conj (GraphForm.number 140) (GraphForm.number 141)) := by
   have h : Seq [resultAt k 144] (resultAt k 144) := Seq.top
   cases k <;> exact (Seq.pair h.first h.second.first).intro.proof
 

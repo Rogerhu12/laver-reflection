@@ -1,3 +1,4 @@
+import LTF.UD1.Inst
 import LTF.UD1.AddGap
 import LTF.UD1.Scale
 
@@ -25,7 +26,7 @@ private def context := [inductiveAtZero.change 0 156,inputs]
 private def pick : Seq context (ex 142 result) := by
   have h : Seq context inputs := Seq.top.weak
   have w : Seq context (imp (conj (nat 156) (nat 140)) (ex 142 result)) :=
-    (h.first.inst 156 (by decide)).inst 140 (by decide)
+    Inst.atPair h.first 156 140 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
   have x : Seq context (inductiveAtZero.change 0 156) := Seq.top
   have a : Seq context (nat 156) := Alpha.convert x (by decide)
   have b : Seq context (nat 140) := Alpha.convert h.second (by decide)
@@ -33,17 +34,21 @@ private def pick : Seq context (ex 142 result) := by
 
 private def convert : Rule (localAdd 156 140 142) (add 156 140 142) := by
   have d : Seq [] (imp (localAdd 156 140 142) (add 156 140 142)) :=
-    (((Seq.mp.liftTree Scale.liftAdd).inst 156 (by decide)).inst 140 (by decide)).spec
+    by
+      have t : Seq [] (all 142 (imp (localAdd 156 140 142) (add 156 140 142))) :=
+        Inst.atPair (Seq.mp.liftTree Scale.liftAdd) 156 140 (by decide)
+          (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      exact t.spec
   exact d.proof
 
 private def left156 : Rule (add 156 140 150) (history 156 150) := by
   have d : Seq [] (imp (add 156 140 150) (history 156 150)) :=
-    (Seq.mp.liftTree (Tree.generalize 162 AddOrder.extract)).inst 156 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 162 AddOrder.extract)) 156 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 private def right142 : Rule (add 156 140 142) (history 156 142) := by
   have d : Seq [] (imp (add 156 140 142) (history 156 142)) :=
-    (Seq.mp.liftTree (Tree.generalize 150 left156)).inst 142 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 150 left156)) 142 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 private def choose : Seq context (ex 150 (history 156 150)) := by
@@ -62,27 +67,27 @@ def table : Rule inputs AddGap.table := by
 
 private def left139 : Rule (add 139 140 150) (history 139 150) := by
   have d : Seq [] (imp (add 139 140 150) (history 139 150)) :=
-    (Seq.mp.liftTree (Tree.generalize 162 AddOrder.extract)).inst 139 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 162 AddOrder.extract)) 139 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 private def middle141 : Rule (add 139 141 150) (ex 165 (route 165 139 141 150)) := by
   have d : Seq [] (imp (add 139 141 150) (ex 165 (route 165 139 141 150))) :=
-    (Seq.mp.liftTree (Tree.generalize 140 left139)).inst 141 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 140 left139)) 141 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 def first : Rule (add 139 141 151) (ex 165 (route 165 139 141 151)) := by
   have d : Seq [] (imp (add 139 141 151) (ex 165 (route 165 139 141 151))) :=
-    (Seq.mp.liftTree (Tree.generalize 150 middle141)).inst 151 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 150 middle141)) 151 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 private def left141 : Rule (add 141 140 150) (history 141 150) := by
   have d : Seq [] (imp (add 141 140 150) (history 141 150)) :=
-    (Seq.mp.liftTree (Tree.generalize 162 AddOrder.extract)).inst 141 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 162 AddOrder.extract)) 141 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 private def second : Rule (add 141 140 149) (history 141 149) := by
   have d : Seq [] (imp (add 141 140 149) (history 141 149)) :=
-    (Seq.mp.liftTree (Tree.generalize 150 left141)).inst 149 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 150 left141)) 149 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 def adjacent := conj addLaw (conj (mem 139 140)

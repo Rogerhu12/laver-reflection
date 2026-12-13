@@ -86,34 +86,34 @@ def allShow : Rule sizeHyp (all 120 (imp (mem 120 70) (atIndex 120))) :=
 
 def read120 : Map sizeHyp (below 120) (mem 120 70) := by
   have h : Seq [sizeHyp] (all 120 (imp (below 120) (mem 120 70))) := ⟨allRead⟩
-  exact (h.inst 120 (by decide +kernel)).intro.proof
+  exact (recast (b:=imp (below 120) (mem 120 70)) (h.inst 120 (by decide +kernel)) (by decide +kernel)).intro.proof
 
 def read121 : Map sizeHyp (below 121) (mem 121 70) := by
   have h : Seq [sizeHyp] (all 120 (imp (below 120) (mem 120 70))) := ⟨allRead⟩
-  exact (h.inst 121 (by decide +kernel)).intro.proof
+  exact (recast (b:=imp (below 121) (mem 121 70)) (h.inst 121 (by decide +kernel)) (by decide +kernel)).intro.proof
 
 def read122 : Map sizeHyp (below 122) (mem 122 70) := by
   have h : Seq [sizeHyp] (all 120 (imp (below 120) (mem 120 70))) := ⟨allRead⟩
-  exact (h.inst 122 (by decide +kernel)).intro.proof
+  exact (recast (b:=imp (below 122) (mem 122 70)) (h.inst 122 (by decide +kernel)) (by decide +kernel)).intro.proof
 def show122 : Map sizeHyp (mem 122 70) (atIndex 122) := by
   have h : Seq [sizeHyp] (all 120 (imp (mem 120 70) (atIndex 120))) := ⟨allShow⟩
-  exact (h.inst 122 (by decide +kernel)).intro.proof
+  exact (recast (b:=imp (mem 122 70) (atIndex 122)) (h.inst 122 (by decide +kernel)) (by decide +kernel)).intro.proof
 
 def show123 : Map sizeHyp (mem 123 70) (atIndex 123) := by
   have h : Seq [sizeHyp] (all 120 (imp (mem 120 70) (atIndex 120))) := ⟨allShow⟩
-  exact (h.inst 123 (by decide +kernel)).intro.proof
+  exact (recast (b:=imp (mem 123 70) (atIndex 123)) (h.inst 123 (by decide +kernel)) (by decide +kernel)).intro.proof
 
 def show124 : Map sizeHyp (mem 124 70) (atIndex 124) := by
   have h : Seq [sizeHyp] (all 120 (imp (mem 120 70) (atIndex 120))) := ⟨allShow⟩
-  exact (h.inst 124 (by decide +kernel)).intro.proof
+  exact (recast (b:=imp (mem 124 70) (atIndex 124)) (h.inst 124 (by decide +kernel)) (by decide +kernel)).intro.proof
 
 def show125 : Map sizeHyp (mem 125 70) (atIndex 125) := by
   have h : Seq [sizeHyp] (all 120 (imp (mem 120 70) (atIndex 120))) := ⟨allShow⟩
-  exact (h.inst 125 (by decide +kernel)).intro.proof
+  exact (recast (b:=imp (mem 125 70) (atIndex 125)) (h.inst 125 (by decide +kernel)) (by decide +kernel)).intro.proof
 
 def show126 : Map sizeHyp (mem 126 70) (atIndex 126) := by
   have h : Seq [sizeHyp] (all 120 (imp (mem 120 70) (atIndex 120))) := ⟨allShow⟩
-  exact (h.inst 126 (by decide +kernel)).intro.proof
+  exact (recast (b:=imp (mem 126 70) (atIndex 126)) (h.inst 126 (by decide +kernel)) (by decide +kernel)).intro.proof
 
 #print axioms readBound
 #print axioms showBound

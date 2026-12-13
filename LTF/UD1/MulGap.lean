@@ -78,7 +78,7 @@ private def successor : Rule fixed (ex 148 nextIndex) := by
   have n : Seq [fixed] (inductiveAtZero.change 0 145) :=
     Alpha.convert h.second.first.second.first (by decide)
   have w : Seq [fixed] (imp (inductiveAtZero.change 0 145) (ex 5 (succAt 145 5))) :=
-    (Seq.mp.liftTree (Tree.generalize 0 Orbit.successorExists)).inst 145 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 0 Orbit.successorExists)) 145 (by decide +kernel) (by decide +kernel)
   have s : Seq [fixed] (ex 148 (succAt 145 148)) := Alpha.convert (w.mp n) (by decide)
   have b : Seq [fixed] (imp (inductiveAtZero.change 0 141) (OrbitCover.interval 141)) :=
     (Seq.mp.liftTree OrbitCover.bounds).inst 141 (by decide)
@@ -148,14 +148,14 @@ def nextValue : Rule products (ex 149 stepBound) := by
 private def leftSum := ex 165 (route 165 139 143 151)
 private def first : Rule (AddBlocks.add 139 143 151) leftSum := by
   have d : Seq [] (imp (AddBlocks.add 139 143 151) leftSum) :=
-    (Seq.mp.liftTree (Tree.generalize 141 AddBlocks.first)).inst 143 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 141 AddBlocks.first)) 143 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 private def sums := conj AddGap.table (conj (mem 139 140)
   (conj leftSum (history 143 149)))
 private def gap : Rule sums (mem 151 149) := by
   have d : Seq [] (imp sums (mem 151 149)) :=
-    (Seq.mp.liftTree (Tree.generalize 141 AddGap.gap)).inst 143 (by decide)
+    Inst.atName (Seq.mp.liftTree (Tree.generalize 141 AddGap.gap)) 143 (by decide +kernel) (by decide +kernel)
   exact d.proof
 
 private def path := conj (inductiveAtZero.change 0 142)
