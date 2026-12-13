@@ -22,3 +22,16 @@ order (closed arithmetic code, translated code) and (proof, conclusion).
 `PA Outer.TruthEquation` (open). The latter is stronger than both
 `Outer.equation_standard` and `sigmaTruthGround`. All four files
 Apply, Length, Reflection and TruthPA build in Lean 4.34.1.
+
+## Uniform truth
+
+`Outer.truth_of_matrix` reduces the closed equation to PA proofs of
+`Outer.DropTwo` and `Outer.MatrixEquation`. Both are still open in this batch.
+`Model.completeness` converts validity in every model of the shared schemas
+to an actual PA derivation. `Model.square` and `Model.tb_unique_cross` work
+also at nonstandard cutoffs. The local builds of Internal, Henkin and
+TermUnique passed. The axiom checks for these results are contained in
+`propext`, `Classical.choice` and `Quot.sound`.
+
+`Outer.internal` takes graph generation, truth, trial supply and witness
+recovery as implications in PA. This gives no unconditional equivalence.
