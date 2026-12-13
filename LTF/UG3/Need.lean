@@ -118,7 +118,7 @@ private def derive : Rule layered (imp (valid 108 106)
   exact (Seq.gen 119 z.intro (fresh (by decide +kernel))).intro.intro.intro.intro.proof
 
 private def renameLocal : Rule localResult need :=
-  Alpha.sound 152 _ _ (by decide +kernel)
+  Alpha.sound 8 localResult need (by decide +kernel)
 
 def fromRestrictions : Rule layered (imp (valid 108 106) (imp Interpolation.condition
     (imp rankImages (imp restrictionTruth need)))) := by

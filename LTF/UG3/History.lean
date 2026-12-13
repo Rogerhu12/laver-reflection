@@ -8,11 +8,11 @@ open Descent (edge I)
 open RankRule (H sub)
 set_option maxRecDepth 8192
 
-private def segment := conj (layer 128 121) (point 61 62)
-private def position := conj (mem 61 27) (EntryCanon.query H 61 62)
-private def pair := conj (mem 61 D) (mem 62 D)
+def segment := conj (layer 128 121) (point 61 62)
+def position := conj (mem 61 27) (EntryCanon.query H 61 62)
+def pair := conj (mem 61 D) (mem 62 D)
 
-private def coordinates : Rule layered (imp Square.readyRank (imp position pair)) := by
+def coordinates : Rule layered (imp Square.readyRank (imp position pair)) := by
   let Γ := [position,Square.readyRank,layered]
   have t : Seq Γ position := Seq.top
   have h : Seq Γ Square.readyRank := Seq.top.weak
@@ -33,13 +33,13 @@ private def coordinates : Rule layered (imp Square.readyRank (imp position pair)
     exact Seq.deny u.weak (w.inst 61 (by decide))
   exact (Seq.pair (a.mp t.first) (b.second.mp z)).intro.intro.intro.proof
 
-private def separate : Tree (ex 66 sliced) := by
+def separate : Tree (ex 66 sliced) := by
   let q := conj (piece H 121 122) (Square.direct H 122)
   have d : Seq [] (ex 122 q) :=
     (Seq.mp.liftTree (.generalize 115 Square.cutWithDomain)).inst H (by decide)
   exact ((Seq.mp.liftTree (Alpha.sound 64 (ex 122 q) (ex 66 sliced) (by decide))).mp d).proof
 
-private def useSegment : Rule layered (imp RankBridge.raw (imp position
+def useSegment : Rule layered (imp RankBridge.raw (imp position
     (imp segment (imp sliced graph)))) := by
   let Γ := [sliced,segment,position,RankBridge.raw,layered]
   have h : Seq Γ layered := Seq.top.weak.weak.weak.weak
@@ -63,7 +63,7 @@ private def useSegment : Rule layered (imp RankBridge.raw (imp position
   have y : Seq Γ graph := Seq.pair r (Seq.pair m.first.first (Seq.pair a b))
   exact y.intro.intro.intro.intro.intro.proof
 
-private def cover (unit : Rule carrierData (Stage.elt I)) (units : Rule ready Stage.units) :
+def cover (unit : Rule carrierData (Stage.elt I)) (units : Rule ready Stage.units) :
     Rule ready (imp pair (ex 121 (ex 128 segment))) := by
   let Γ := [pair,ready]
   let p := conj (ex 128 (layer 128 121)) (point 61 62)

@@ -210,6 +210,23 @@ def rulesAt : Rule (conj downward readyRank) levelRules := by
   exact (Seq.gen 128 (Seq.gen 121 a.intro (fresh (by decide)))
     (fresh (by decide))).intro.proof
 
+def queriesAt : Rule (conj downward readyRank) (all 128 (all 121
+    (imp (layer 128 121) (query H 128 121)))) := by
+  let p := conj downward readyRank
+  let Γ := [lower,p]
+  have h : Seq Γ p := Seq.top.weak
+  have r : Seq Γ lower := Seq.top
+  have s := (Seq.mp.liftTree graphAt).mp r
+  have u : Seq Γ (imp (mem 128 27) (Endpoint.trans 128)) := h.first.inst 128 (by decide)
+  have t := u.mp r.first
+  have a : Seq Γ (query H 128 121) := by
+    apply Seq.obtainEx s _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+    exact (Seq.mp.liftTree identified).mp (Seq.pair h.second.weak.weak
+      (Seq.pair r.first.weak.weak (Seq.pair t.weak.weak Seq.top)))
+  exact (Seq.gen 128 (Seq.gen 121 a.intro (fresh (by decide)))
+    (fresh (by decide))).intro.proof
+
 def orderData := conj (LimitPair.linear.change 30 27) (conj downward levelRules)
 
 def orderedLevels : Rule layered (ex H orderData) := by

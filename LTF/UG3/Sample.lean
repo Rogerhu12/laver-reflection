@@ -46,7 +46,7 @@ private def separate : Tree (ex 118 slice) := by
     exact (Seq.top (p := all 118 (neg slice))).inst 122 (by decide)
   exact s.proof
 
-private def small : Rule layered (imp rank (imp slice (mem 118 D))) := by
+def cutSmall : Rule layered (imp rank (imp slice (mem 118 D))) := by
   let Γ := [slice,rank,layered]
   have h : Seq Γ layered := Seq.top.weak.weak
   have a : Seq Γ (imp (pieceAt 115 117 118) (mem 118 D)) :=
@@ -96,7 +96,7 @@ private def atRank : Rule inputs (all 116 (all 117 (imp rank samples))) := by
   have r : Seq Γ rank := Seq.top
   have t : Seq Γ (imp (mem 116 gamma) (mem 116 D)) :=
     ((Seq.mp.liftTree below).mp h.first).inst 116 (by decide)
-  have a := ((Seq.mp.liftTree small).mp h.first).mp r
+  have a := ((Seq.mp.liftTree cutSmall).mp h.first).mp r
   have z := ((Seq.mp.liftTree retain).mp h.second.second).mp r
   have u : Seq Γ samples := by
     apply Seq.obtainEx (Seq.mp.liftTree separate) _ (fresh (by decide)) (by decide)

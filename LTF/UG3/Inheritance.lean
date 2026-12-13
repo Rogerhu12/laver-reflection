@@ -17,10 +17,10 @@ private def target : Rule layered targetData := by
   have v : Seq [layered] p := Seq.pair h.second.first.second.second h.second.second.second.first
   exact ((Seq.mp.liftTree (Alpha.sound 96 p targetData (by decide))).mp v).intro.proof
 
-private def parameters := conj (Endpoint.trans D)
+def parameters := conj (Endpoint.trans D)
   (conj (Endpoint.trans 91) (conj (mem 27 91) (tall 27)))
 
-private def readLevels : Rule layered parameters := by
+def readLevels : Rule layered parameters := by
   have h : Seq [layered] layered := Seq.top
   have t := (Seq.mp.liftTree target).mp h
   have a : Seq [layered] (imp Square.rankData (Endpoint.trans D)) :=

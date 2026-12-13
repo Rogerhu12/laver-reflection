@@ -234,7 +234,7 @@ private def ordinal : Rule Square.rankData
     Alpha.convert h.first.first.second.first (by decide)
   exact (Seq.pair p q).intro.proof
 
-private def each : Rule Square.rankData
+def each : Rule Square.rankData
     (all 116 (imp (mem 116 27) (ex 117 (layer 116 117)))) := by
   let Γ := [mem 116 27,Square.rankData]
   have h : Seq Γ Square.rankData := Seq.top.weak

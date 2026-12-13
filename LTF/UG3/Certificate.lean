@@ -47,8 +47,27 @@ def domainLevel : Rule layered (Narrow.level 27 30) := by
   have h : Seq [layered] p := Seq.pair a.second.first.first a.second.second.first
   exact ((Seq.mp.liftTree (Alpha.sound 96 p (Narrow.level 27 30) (by decide))).mp h).intro.proof
 
-private def identify : Rule (candidate 30 K) Narrow.cut :=
-  Alpha.sound 6 (candidate 30 K) Narrow.cut (by decide +kernel)
+private def comparisonAt := conj (OpenB.read (B.EmbeddingFormula.limit (106 : Fin 120)))
+  (conj (OpenB.read (B.EmbeddingFormula.rankStage (106 : Fin 120) 73))
+    (conj (OpenB.read (B.EmbeddingFormula.elementary (74 : Fin 120) 30 73))
+      (agreesAt 30 K 74)))
+
+private def atGraph : Rule comparisonAt ((ex 108 Narrow.comparison).change 107 73) := by
+  let q := Narrow.comparison.change 107 73
+  have a : Seq [comparisonAt] comparisonAt := Seq.top
+  have b : Seq [all 108 (neg q),comparisonAt] (all 108 (neg q)) := Seq.top
+  have v : Seq [all 108 (neg q),comparisonAt] (neg comparisonAt) :=
+    b.inst 74 (by decide +kernel)
+  have w : Seq [comparisonAt] (ex 108 q) := Seq.deny a.weak v
+  exact w.intro.proof
+
+private def identify : Rule (candidate 30 K) Narrow.cut := by
+  have h : Seq [comparisonAt] ((ex 108 Narrow.comparison).change 107 73) := ⟨atGraph⟩
+  have v : Seq [comparisonAt] Narrow.cut := by
+    apply Seq.deny h.weak
+    exact (Seq.top (p := all 107 (neg (ex 108 Narrow.comparison)))).inst 73
+      (by decide +kernel)
+  exact (Height.unpack [73,74] v (by decide +kernel)).intro.proof
 
 private def named : Rule (testOn 30 K) Narrow.localMap := by
   let Γ := [edge K 27 106,testOn 30 K]

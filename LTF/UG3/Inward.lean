@@ -26,9 +26,9 @@ private def choose {i j : Nat} (a : Seq Γ (all i (imp (mem i r)
     (d : y ≠ j) : Seq Γ (imp (mem y r) (imp (mem x y) (mem x r))) := by
   have u : Seq Γ (imp (mem y r) (all j (imp (mem j y) (mem j r)))) := by
     have t := a.inst y (by simp [allowed,Ne.symm d])
-    simpa only [change,if_pos rfl,if_neg e,if_neg h.symm] using t
+    simpa only [change,if_true,if_neg e,if_neg h.symm] using t
   have c := (u.weak.mp (Seq.top (p := mem y r))).inst x (by simp [allowed])
-  exact Seq.intro (by simpa only [change,if_pos rfl,if_neg d,if_neg f] using c)
+  exact Seq.intro (by simpa only [change,if_true,if_neg d,if_neg f] using c)
 
 def space (d : Seq Γ (Endpoint.trans r)) (e : Seq Γ (transitive r))
     (h : r ≠ 40) (k : r ≠ 41) (m : r ≠ 1) (n : r ≠ 2) : Space Γ r where
@@ -48,7 +48,7 @@ def spaceTop (d : Seq Γ (Endpoint.trans 107)) : Space Γ 107 :=
 def byEq (a : Seq Γ (mem x r)) (e : r ≠ i) : Seq Γ (imp (eq i x) (mem i r)) := by
   have h : Seq [neg (mem i r),eq i x] (neg (mem x r)) := by
     have d := ((Seq.ax (Γ := [neg (mem i r),eq i x]) (.eqChange i x (neg (mem i r)) rfl)).mp Seq.top.weak).mp Seq.top
-    simpa only [change,if_pos rfl,if_neg e] using d
+    simpa only [change,if_true,if_neg e] using d
   exact Seq.intro (Seq.raa a.weak.weak
     (((Seq.mp.liftTree h.intro.intro.proof).mp Seq.top.weak).mp Seq.top))
 

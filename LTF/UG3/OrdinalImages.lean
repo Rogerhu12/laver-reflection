@@ -27,7 +27,7 @@ private def namedMap : Rule MapCells.renamed (imp (Three.models D 107) (Three.se
   have d := Seq.mp.liftTree (Δ := []) (.generalize 3 customTarget)
   exact (d.inst D (by decide +kernel)).proof
 
-private def highLevel : Rule (valid 108 1) (trans 107) := by
+def highLevel : Rule (valid 108 1) (trans 107) := by
   let stage := (conj OpenB.low OpenB.domainStage).change 3 107
   let src := conj (OpenB.read (B.EmbeddingFormula.limit (1 : Fin 120)))
     (OpenB.read (B.EmbeddingFormula.rankStage (1 : Fin 120) 107))

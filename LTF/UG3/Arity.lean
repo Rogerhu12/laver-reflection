@@ -51,7 +51,7 @@ theorem vacant {p : Formula} {i : Nat} (j : Nat) (h : p.occurs i = false) :
   | all a p hp =>
     by_cases e : a = i
     · simp [change,allowed,e]
-    · have d : p.occurs i = false := by simpa [occurs,e] using h
+    · have d : p.occurs i = false := by simpa [occurs,Ne.symm e] using h
       have u := hp d
       simp [change,allowed,e,u.1,u.2,d]
 

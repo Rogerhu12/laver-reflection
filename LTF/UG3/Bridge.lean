@@ -146,7 +146,7 @@ def subsetTransfer : Rule (conj layered (conj poolLaw (mem F pool))) (all 64 (al
   have u := Seq.gen 66 (Seq.gen 67 two.second.second.intro.intro (fresh (by decide)))
     (fresh (by decide))
   have v := Seq.gen 64 (Seq.gen 65 u (fresh (by decide))) (fresh (by decide))
-  exact ((Seq.mp.liftTree v.intro.proof).mp ((Seq.mp.liftTree fromPool).mp Seq.top)).intro.proof
+  exact LTF.U1.cut fromPool v.intro.proof
 
 def transfers : Rule (conj layered (conj poolLaw (mem F pool))) Rectangle.transferData := by
   let p := conj layered (conj poolLaw (mem F pool))

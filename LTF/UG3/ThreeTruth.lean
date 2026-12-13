@@ -218,7 +218,7 @@ private def neg₁ : Rule sat₁ (negative 4 9) := by
     exact (B.EmbeddingFormula.tarski (6 : Fin 10) 4 7 9).bounded 10 (by decide)
   exact (Seq.gen 10 d.intro fr).intro.proof
 
-private def expose : Rule bundle (conj system agree) := by
+def expose : Rule bundle (conj system agree) := by
   have h : Seq [bundle] bundle := Seq.top
   have a := (Seq.mp.liftTree generation).mp h.first
   have b := (Seq.mp.liftTree truth₀).mp h.second.first
