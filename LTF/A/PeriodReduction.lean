@@ -164,7 +164,7 @@ private theorem agreeForm {n m : Nat} (p : Form n) (h : inner p = true)
   | neg p ih => exact congrArg Form.neg (ih h e)
   | imp p q ih jh =>
     simp only [inner, Bool.and_eq_true] at h
-    exact congrArg₂ Form.imp (ih h.1 e) (jh h.2 e)
+    simp only [Form.sub, ih h.1 e, jh h.2 e]
   | all p ih =>
     rw [Form.sub, Form.sub]
     apply congrArg Form.all
@@ -173,7 +173,7 @@ private theorem agreeForm {n m : Nat} (p : Form n) (h : inner p = true)
     refine Fin.cases ?_ (fun j => ?_) i
     · intro _; rfl
     · intro hj
-      exact congrArg Laver.Arith.Term.lift (e j (by omega))
+      exact congrArg Laver.Arith.Term.lift (e j (Nat.lt_of_succ_lt_succ hj))
 
 set_option maxRecDepth 8192 in
 private theorem translationInner : inner independent.translate = true := by decide +kernel
@@ -189,7 +189,9 @@ private theorem sameOutput :
     intro i hi
     match i with
     | ⟨0,_⟩ | ⟨1,_⟩ | ⟨2,_⟩ => rfl
-    | ⟨j+3,h⟩ => omega
+    | ⟨j+3,h⟩ =>
+      change j + 3 + 2 < 5 at hi
+      omega
   unfold output
   rw [agreeForm _ translationInner e, agreeForm _ proofInner e]
 
