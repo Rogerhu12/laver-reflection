@@ -40,7 +40,9 @@ def up (n : Nat) (x : B.Tag n) : B.Tag (n+1) :=
 theorem initial (n : Nat) : Initial (B.rel n) (B.rel (n+1)) (B.up n) := by
   refine ⟨?_,fun _ _ => Iff.rfl,?_⟩
   · intro x y e
-    exact Subtype.ext (congrArg Subtype.val e)
+    have hv : (B.up n x).val = (B.up n y).val :=
+      congrArg (fun z : B.Tag (n+1) => z.val) e
+    exact Subtype.ext hv
   · intro y z e
     exact ⟨⟨z.val,B.down n z.val y.val y.property e⟩,Subtype.ext rfl⟩
 

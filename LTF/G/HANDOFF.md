@@ -22,8 +22,10 @@ of members of omega, U the quotient and mem projected along Subtype.val.
 `Bottom.zeroRow`, `successor` and `strictOrder` supply the row descriptions.
 This model interface does not discharge F's arithmetic `Triple.Rules`.
 
-The shared ledger verifies the three original modules at 55ac2a930d6d.
-The new files and the corrected binder case are awaiting verification.
+Independent joint build and kernel replay passed for all 14 modules at
+efb9067. The b6325cc snapshot built 17 of 20 modules. The high-level
+subtype projection in Arena.initial has since been made explicit.
+Later modules are awaiting verification.
 Use `lake build`, `lake env lean LTF/G/Check.lean` and `lake env leanchecker --verbose LT LTF`.
 Each module includes type or dependency queries.
 
