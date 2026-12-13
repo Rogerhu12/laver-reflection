@@ -187,14 +187,23 @@ def extract : Rule Geometry.system context := by
   have t := (Seq.mp.liftTree high).mp (Seq.pair r.first.second.second r.second.second.first)
   exact (Seq.pair (Seq.pair s t) f.second.second.first).intro.proof
 
+private def renamed := ((OpenB.elementary.change 3 30).change 4 91).change 5 53
+
+private def align : Rule Geometry.elementarity renamed :=
+  Alpha.sound 128 _ _ (by decide +kernel)
+
+private def adapt : Rule context (conj localLevels renamed) := by
+  have h : Seq [context] context := Seq.top
+  exact (Seq.pair h.first ((Seq.mp.liftTree align).mp h.second)).intro.proof
+
 private def unrestricted (a : Assignment) (c : CellTest) (d : ClearTest) :
     Rule context (onEdges Right.F) := by
   have t : Seq [] (all 3 (all 4 (all 5
       (imp (conj levels OpenB.elementary) (onEdges 5))))) :=
     ⟨.generalize 3 (.generalize 4 (.generalize 5 (edgesAtFive a c d)))⟩
-  have u := ((t.inst 30 (by decide +kernel)).inst 91 (by decide +kernel)).inst 53
-    (by decide +kernel)
-  exact Tree.mp (Alpha.sound 144 _ _ (by decide +kernel)) u.proof
+  have u : Seq [] (imp (conj localLevels renamed) (onEdges Right.F)) :=
+    ((t.inst 30 (by decide +kernel)).inst 91 (by decide +kernel)).inst 53 (by decide +kernel)
+  exact cut adapt u.proof
 
 private def restrictToSeg : Rule (onEdges Right.F) Diagonal.transport := by
   have h : Seq [onEdges Right.F] (onEdges Right.F) := Seq.top
