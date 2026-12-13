@@ -8,7 +8,6 @@ open Laver.Arith LTF.A.Model
 open LTF.I.References (inTape Segment satInTape splitEnv segmentValid)
 open LTF.I.Lines (Reading)
 open LTF.L1
-open LTF.F.Internal (Code)
 open LTF.B.HeadCheck (row one)
 
 def active : Form 7 := .and inTape (.ex (B.prfAt (.var 1) (.var 0)))

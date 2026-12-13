@@ -13,6 +13,7 @@ set_option maxHeartbeats 650000
 
 variable {M : Type} [Ops M] [IsPA M]
 
+omit [IsPA M] in
 private theorem validAt (ρ : Fin 6 → M) (t : M) (truth : Form 7) :
     sat (ext t ρ) (I.Lines.valid truth) ↔
       (sat (ext t ρ) I.Lines.suffix → ∀ c, Checked t c → sat (ext c ρ) truth) := by
