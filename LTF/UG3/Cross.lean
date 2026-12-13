@@ -45,11 +45,11 @@ def escape := conj (mem 102 27) (conj (edge F 102 103) (neg (mem 103 27)))
 def later := conj (mem 102 116) (conj (mem 116 27) (edge F 116 i))
 def result := all 102 (all 103 (imp escape (all 116 (all i (imp later (mem 27 i))))))
 
-private def frameData := conj (Endpoint.trans 90)
+def frameData := conj (Endpoint.trans 90)
   (conj (LimitPair.down.change 30 90) (conj (LimitPair.linear.change 30 90)
   (conj (mem 27 90) (succAt 90 A))))
 
-private def frameOf : Rule carrierData frameData := by
+def frameOf : Rule carrierData frameData := by
   have h : Seq [carrierData] carrierData := Seq.top
   have l : Seq [carrierData] layered := h.first.first.first.first
   have k := l.second.first.second.second.first
@@ -58,10 +58,10 @@ private def frameOf : Rule carrierData frameData := by
     Alpha.convert k.second.first (by decide)
   have c : Seq [carrierData] (LimitPair.linear.change 30 90) :=
     Alpha.convert k.second.second (by decide)
-  have t : Seq [carrierData] (mem 27 90) := l.first.second.second.second.second.second.second.second.first
+  have t : Seq [carrierData] (mem 27 90) := l.first.second.second.second.second.second.second.second.second.first
   exact (Seq.pair a (Seq.pair b (Seq.pair c (Seq.pair t h.second.second.second.first)))).intro.proof
 
-private def included : Rule (conj frameData (mem 1 A)) (all 42 (imp (mem 42 1) (mem 42 90))) := by
+def included : Rule (conj frameData (mem 1 A)) (all 42 (imp (mem 42 1) (mem 42 90))) := by
   let p := conj frameData (mem 1 A)
   let Γ := [mem 42 1,p]
   have h : Seq Γ p := Seq.top.weak

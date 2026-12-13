@@ -26,6 +26,25 @@ private def raw : Rule actual (conj range (agrees F 108)) := by
     Alpha.convert h.first.second.second.second.first.first.second (by decide)
   exact (Seq.pair r h.second).intro.proof
 
+def graphRange := all 119 (all 120 (imp (mem 119 D) (imp (edge F 119 120) (mem 120 107))))
+
+def mapsInto : Rule actual graphRange := by
+  let Γ := [edge F 119 120,mem 119 D,actual]
+  have h : Seq Γ actual := Seq.top.weak.weak
+  have u := (Seq.mp.liftTree raw).mp h
+  have m : Seq Γ (imp (EntryCanon.query 108 119 120) (mem 120 107)) :=
+    (u.first.inst 119 (by decide)).inst 120 (by decide)
+  have b : Seq Γ (imp (mem 119 D) (all 105 (iff (edge F 119 105) (edge 108 119 105)))) :=
+    u.second.inst 119 (by decide)
+  have c : Seq Γ (iff (edge F 119 120) (edge 108 119 120)) :=
+    (b.mp Seq.top.weak).inst 120 (by decide)
+  have r : Seq Γ (iff (EntryCanon.query 108 119 120) (edge 108 119 120)) :=
+    (((Seq.mp.liftTree (.generalize 20 (.generalize 21 (.generalize 22
+      EntryCanon.canonical)))).inst 108 (by decide)).inst 119 (by decide)).inst 120 (by decide)
+  have z := m.mp (r.second.mp (c.first.mp Seq.top))
+  exact (Seq.gen 119 (Seq.gen 120 z.intro.intro (fresh (by decide +kernel)))
+    (fresh (by decide +kernel))).intro.proof
+
 private def restrict : Rule (conj indices (conj range (agrees F 108))) inside := by
   let p := conj indices (conj range (agrees F 108))
   let Γ := [earlier small j,p]

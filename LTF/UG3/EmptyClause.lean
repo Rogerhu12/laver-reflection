@@ -106,24 +106,24 @@ def positive : Rule tag (imp (clause 4 9) (imp (maps 11 6 4)
     Seq.witness 40 (Seq.pair (Seq.pair d.first a) (q.second.mp k))
   exact r.intro.intro.intro.intro.intro.intro.proof
 
-private def reject : Rule (mem 21 6) (imp (Coordinate.total 40 6)
-    (imp (query 40 21 31) (imp (vacuous 31) (neg (Coordinate.value 40))))) := by
-  let Γ := [vacuous 31,query 40 21 31,Coordinate.total 40 6,mem 21 6]
+private def reject : Rule (mem 21 6) (imp (Coordinate.total 55 6)
+    (imp (query 55 21 31) (imp (vacuous 31) (neg (Coordinate.value 55))))) := by
+  let Γ := [vacuous 31,query 55 21 31,Coordinate.total 55 6,mem 21 6]
   have m : Seq Γ (mem 21 6) := Seq.top.weak.weak.weak
-  have v : Seq Γ (imp (Coordinate.total 40 6) (Coordinate.single 40 6)) :=
-    ((Seq.mp.liftTree Coordinate.unique).inst 40 (by decide)).inst 6 (by decide)
-  have u : Seq Γ (imp (mem 21 6) (Coordinate.singleAt 40 21)) :=
+  have v : Seq Γ (imp (Coordinate.total 55 6) (Coordinate.single 55 6)) :=
+    ((Seq.mp.liftTree Coordinate.unique).inst 55 (by decide)).inst 6 (by decide)
+  have u : Seq Γ (imp (mem 21 6) (Coordinate.singleAt 55 21)) :=
     (v.mp Seq.top.weak.weak).inst 21 (by decide)
-  have e : Seq Γ (imp (query 40 21 46) (imp (query 40 21 31) (eq 46 31))) :=
+  have e : Seq Γ (imp (query 55 21 46) (imp (query 55 21 31) (eq 46 31))) :=
     ((u.mp m).inst 46 (by decide)).inst 31 (by decide)
   have w : Seq Γ (neg (mem 45 31)) := (Seq.top : Seq Γ (vacuous 31)).inst 45 (by decide)
-  have a : Seq (Coordinate.atValues 40 45 46::Γ) (Coordinate.atValues 40 45 46) := Seq.top
-  have z : Seq (Coordinate.atValues 40 45 46::Γ) (mem 45 31) :=
+  have a : Seq (Coordinate.atValues 55 45 46::Γ) (Coordinate.atValues 55 45 46) := Seq.top
+  have z : Seq (Coordinate.atValues 55 45 46::Γ) (mem 45 31) :=
     eqMove ((e.weak.mp a.second.first).mp Seq.top.weak.weak) a.second.second rfl
-  have y : Seq Γ (all 45 (neg (ex 46 (Coordinate.atValues 40 45 46)))) :=
+  have y : Seq Γ (all 45 (neg (ex 46 (Coordinate.atValues 55 45 46)))) :=
     Seq.gen 45 (Seq.deny (Seq.gen 46 (Seq.deny z w.weak) (fresh (by decide))).weak
       Seq.top) (fresh (by decide))
-  have r : Seq Γ (neg (Coordinate.value 40)) := Seq.deny y.weak Seq.top
+  have r : Seq Γ (neg (Coordinate.value 55)) := Seq.deny y.weak Seq.top
   exact r.intro.intro.intro.intro.proof
 
 def negative : Rule tag (imp (clause 3 8) (imp (query 10 21 31)
@@ -142,7 +142,10 @@ def negative : Rule tag (imp (clause 3 8) (imp (query 10 21 31)
   have q : Seq Γ (imp (conj (neg (eq 21 20)) (query 10 21 31)) (query 40 21 31)) :=
     (u.first.second.inst 21 (by decide)).inst 31 (by decide)
   have y := (q.mp (Seq.pair n k))
-  have z := ((((Seq.mp.liftTree reject).mp t.first.second.first).mp u.first.first.first.second).mp y).mp x
+  have rj : Seq Γ (imp (mem 21 6) (imp (Coordinate.total 40 6)
+      (imp (query 40 21 31) (imp (vacuous 31) (neg (Coordinate.value 40)))))) :=
+    (Seq.mp.liftTree (.generalize 55 reject)).inst 40 (by decide)
+  have z := (((rj.mp t.first.second.first).mp u.first.first.first.second).mp y).mp x
   have e : Seq Γ (imp (maps 40 6 3) (rule 40 8)) := h.inst 40 (by decide)
   have g : Seq Γ AtomicClause.guard := Seq.pair t.first.first (Seq.pair t.first.second.first t.second)
   have a := ((e.mp u.first.first).spec.spec.spec.mp g).first.mp u.second

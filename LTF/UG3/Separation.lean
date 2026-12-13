@@ -99,15 +99,22 @@ private def fromSquare : Rule desc (imp (inSquare D)
     exact Seq.witness 7 (Seq.pair (d.second.weak.mp (Seq.pair v.first u)) v.second)
   exact z.intro.intro.intro.proof
 
-def cutAt : Tree (ex 122 (piece 115 121 122)) := by
+def direct (g t : Nat) := all 15 (all 16
+  (imp (cell t) (conj (inSquare 121) (cell g))))
+
+def cutWithDomain : Tree (ex 122 (conj (piece 115 121 122) (direct 115 122))) := by
   have h : Seq [desc] desc := Seq.top
   have a := (Seq.mp.liftTree into).mp h
   have b := (Seq.mp.liftTree fromSquare).mp h
   have v : Seq [desc] (Height.tests D (iff (cell 122) (conj (inSquare 121) (cell 115)))) :=
     Seq.gen 15 (Seq.gen 16 (Seq.intro (Seq.pair a.weak (b.weak.mp Seq.top)))
       (fresh (by decide))) (fresh (by decide))
-  have z : Seq [desc] (ex 122 (piece 115 121 122)) :=
-    Seq.witness 122 (Seq.pair ((Seq.mp.liftTree clean).mp h) v)
+  have y : Seq [desc] (direct 115 122) :=
+    Seq.gen 15 (Seq.gen 16 a (fresh (by decide))) (fresh (by decide))
+  have z := Seq.witness 122 (Seq.pair (Seq.pair ((Seq.mp.liftTree clean).mp h) v) y)
   exact (Seq.obtainEx (Seq.mp.liftTree separate) z (fresh (by decide)) (by decide)).proof
+
+def cutAt : Tree (ex 122 (piece 115 121 122)) :=
+  (Stage.liftEx 122 LTF.U1.project).mp cutWithDomain
 
 end LTF.UG3.Square

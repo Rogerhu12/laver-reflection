@@ -19,10 +19,10 @@ private theorem fresh {i : Nat} {Γ : List Formula}
 
 def indices := all 34 (imp (mem 34 gamma) (mem 34 D))
 
-def below : Rule layered indices := by
-  have h : Seq [layered] (ex RankRule.H Square.readyRank) := ⟨Square.ranksAt⟩
-  have v : Seq [Square.readyRank,layered] indices := by
-    let Γ := [Square.readyRank,layered]
+def onLevel : Rule Square.rankData indices := by
+  have h : Seq [Square.rankData] (ex RankRule.H Square.readyRank) := ⟨Square.rankWitness⟩
+  have v : Seq [Square.readyRank,Square.rankData] indices := by
+    let Γ := [Square.readyRank,Square.rankData]
     have t : Seq Γ Square.readyRank := Seq.top
     have d : Seq Γ (imp ((OrdinalIndex.input.change 30 27).change 31 D) indices) :=
       ((Seq.mp.liftTree (.generalize 30 (.generalize 31 OrdinalIndex.derive))).inst 27
@@ -30,6 +30,8 @@ def below : Rule layered indices := by
     exact d.mp (Seq.pair t.second (Seq.pair t.first.second.second.first
       (Seq.pair t.first.first t.first.second.first)))
   exact (Seq.obtainEx h v (fresh (by decide)) (by decide)).intro.proof
+
+def below : Rule layered indices := LTF.U1.cut Square.fromLayered onLevel
 
 private def slice := piece 115 117 118
 private def rank := layer 116 117

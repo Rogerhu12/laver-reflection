@@ -46,11 +46,14 @@ private def rankInput : Rule (conj low domainStage)
 
 def readyRank := (RankCover.input.change 30 27).change 31 D
 
-def ranksAt : Rule layered (ex RankRule.H readyRank) := by
+def rankWitness : Rule rankData (ex RankRule.H readyRank) := by
   have r : Seq [] (imp rankData (ex RankRule.H readyRank)) :=
     ((Seq.mp.liftTree (.generalize 1 (.generalize 3 rankInput))).inst 27
       (by decide)).inst D (by decide)
-  exact LTF.U1.cut fromLayered r.proof
+  exact r.proof
+
+def ranksAt : Rule layered (ex RankRule.H readyRank) :=
+  LTF.U1.cut fromLayered rankWitness
 
 private def pairs : Rule RankCover.input (all 32 (all 33
     (imp RankPair.both (edge 31 32 33)))) := by
