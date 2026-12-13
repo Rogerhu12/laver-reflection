@@ -22,7 +22,12 @@ For F's `Omega.Bottom.exactRow` use `Arena.bottomRow` with M the subtype
 of members of omega, U the quotient and mem projected along Subtype.val.
 `Bottom.inside` uses an induction instance for membership in omega.
 `Bottom.zeroRow`, `successor` and `strictOrder` supply the row descriptions.
-This model interface does not discharge F's arithmetic `Triple.Rules`.
+The joint test `Joint.lean.in` uses F at 4233532c8. It builds a G bottom
+from F's order and induction operations and constructs F's `Omega.Bottom`.
+It uses separate short tests for well-foundedness and containment.
+Run `lake env lean --stdin < LTF/G/Joint.lean.in` after compiling F and G
+in the same checkout. This optional test is outside the default build.
+The model interface does not discharge F's arithmetic `Triple.Rules`.
 
 Independent joint build and kernel replay passed for all 14 modules at
 efb9067. The b6325cc snapshot built 17 of 20 modules. The high-level

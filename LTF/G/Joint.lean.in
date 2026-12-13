@@ -1,0 +1,66 @@
+import LTF.G.Bottom
+import LTF.F.Omega
+import LTF.F.Extension
+
+/-! Joint model-level interface test. This file needs the F modules. -/
+namespace LTF.G.Joint
+open LTF.F.Bounded
+variable {α N R C J : Type} {r : α → α → Prop} {A : Ops N}
+  {run : Nat → R → Prop} {v : R → N → Nat}
+  {E : LTF.F.Short.Tests C J}
+
+def fromF (name : N → α)
+    (row : ∀ x n, r x (name n) ↔ ∃ m, A.lt m n ∧ x = name m)
+    (h : Laws A run v) (many : ∀ k, ∃ t, run k t)
+    (task : LTF.F.Short.Task E A.zero (fun i j => A.succ i = j)
+      (fun n => ∀ m, A.lt m n → W r (name m))) : Bottom r N where
+  name := name
+  zero := A.zero
+  succ := A.succ
+  lt := A.lt
+  row := row
+  first := LTF.F.Order.first h many
+  step := LTF.F.Order.step h many
+  linear := LTF.F.Order.linear h many
+  inductW := LTF.F.Order.strong h many (fun n => W r (name n)) task
+
+theorem toF (L : Level r) (name : N → α)
+    (row : ∀ x n, r x (name n) ↔ ∃ m, A.lt m n ∧ x = name m)
+    (h : Laws A run v) (many : ∀ k, ∃ t, run k t)
+    (task : LTF.F.Short.Task E A.zero (fun i j => A.succ i = j)
+      (fun n => ∀ m, A.lt m n → W r (name m)))
+    (allNames : Row r (fun x => ∃ m, name m = x))
+    (cut : ∀ n, Slice r (fun u => Sim r u (name n)))
+    (ω : L.World) (hw : InductiveSet L.mem ω)
+    {C' J' : Type} {T : LTF.F.Short.Tests C' J'}
+    (number : LTF.F.Short.Task T A.zero (fun i j => A.succ i = j)
+      (fun n => L.mem ((fromF name row h many task).num L n) ω))
+    (I : Ops {Z // L.mem Z ω})
+    (empty : EmptyAt L.mem I.zero.val)
+    (step : ∀ y : {Z // L.mem Z ω}, Next L.mem y.val (I.succ y).val)
+    (ord : ∀ a b, I.lt a b ↔ L.mem a.val b.val)
+    (ind : ∀ u, L.mem I.zero.val u →
+      (∀ y : {Z // L.mem Z ω}, L.mem y.val u → L.mem (I.succ y).val u) → ∀ y : {Z // L.mem Z ω}, L.mem y.val u) :
+    ∃ b : LTF.F.Omega.Bottom A I L.World,
+      ∀ n, (b.embed n).val = (fromF name row h many task).num L n := by
+  let B := fromF name row h many task
+  have inside := B.inside L ω hw
+    (LTF.F.Order.inside (fun n => L.mem (B.num L n) ω) number)
+  let f := fun n => (⟨B.num L n,inside n⟩ : {Z // L.mem Z ω})
+  obtain ⟨t,ht⟩ := B.exactRow L allNames ω inside
+  have z : f A.zero = I.zero := by
+    apply Subtype.ext
+    apply L.extensional
+    intro X
+    exact ⟨fun e => False.elim (B.zeroRow L X e),fun e => False.elim (empty X e)⟩
+  have s (x : N) : f (A.succ x) = I.succ (f x) := by
+    apply Subtype.ext
+    exact L.extensional (fun X => (B.successor L x X).trans (step (f x) X).symm)
+  have lt (x y : N) : I.lt (f x) (f y) ↔ A.lt x y :=
+    (ord _ _).trans (B.strictOrder L cut x y)
+  exact ⟨⟨f,fun y u => L.mem y.val u,t,ht,z,s,lt,ind⟩,fun _ => rfl⟩
+
+#check fromF
+#check toF
+#print axioms toF
+end LTF.G.Joint
