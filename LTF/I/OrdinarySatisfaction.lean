@@ -109,39 +109,268 @@ private theorem evalStep (ρ : Env 10) (d z p : T) :
   rw [evalEx,evalConj,evalSucc,evalName]
   rfl
 
+private theorem terms0 : Horn.Sound C.Correct (
+  let i : T := .var 0
+  let l : T := .var 1
+  let j : T := .var 2
+  let z : T := .var 3
+  let a : T := .var 4
+  let p : T := .var 5
+  let d : T := .var 6
+  let o : T := .num 0
+  fact (value (src 0 i o) (.add l (next i)) j z (eqF (name l) z))) := by
+  simp only [Horn.Sound, fact, valRow, evalEq]
+  exact fun ρ _ _ => C.variableAt (ρ 0) (ρ 1) (ρ 2) (ρ 3)
+
+private theorem terms1 : Horn.Sound C.Correct (
+  let i : T := .var 0
+  let l : T := .var 1
+  let j : T := .var 2
+  let z : T := .var 3
+  let a : T := .var 4
+  let p : T := .var 5
+  let d : T := .var 6
+  let o : T := .num 0
+  fact (value (src 1 o o) d j z (localize 0 z (.num (B.nm 0 0).code)))) := by
+  simp only [Horn.Sound, fact, valRow, evalLocal]
+  exact fun ρ _ _ => C.zeroAt (ρ 6) (ρ 2) (ρ 3)
+
+private theorem terms2 : Horn.Sound C.Correct (
+  let i : T := .var 0
+  let l : T := .var 1
+  let j : T := .var 2
+  let z : T := .var 3
+  let a : T := .var 4
+  let p : T := .var 5
+  let d : T := .var 6
+  let o : T := .num 0
+  one (value a d (next j) (name j) p)
+     (value (src 2 a o) d j z (exF (name j) (andF p (succAt (name j) z))))) := by
+  simp only [Horn.Sound, one, valRow, evalStep, evalVar, evalName, evalNext]
+  exact fun ρ h _ => successor (j := ρ 2) h (ρ 3)
+
+private theorem terms3 : Horn.Sound C.Correct (
+  let i : T := .var 0
+  let l : T := .var 1
+  let j : T := .var 2
+  let z : T := .var 3
+  let a : T := .var 4
+  let p : T := .var 5
+  let d : T := .var 6
+  let o : T := .num 0
+  binary 3 B.ArithGraph.addition) := by
+  exact C.binCorrect B.ArithGraph.addition 3 Nat.add (A.Tm.add) C.plus
+    (fun _ _ => rfl) (fun _ _ _ => rfl)
+
+private theorem terms4 : Horn.Sound C.Correct (
+  let i : T := .var 0
+  let l : T := .var 1
+  let j : T := .var 2
+  let z : T := .var 3
+  let a : T := .var 4
+  let p : T := .var 5
+  let d : T := .var 6
+  let o : T := .num 0
+  binary 4 B.ArithGraph.multiplication) := by
+  exact C.binCorrect B.ArithGraph.multiplication 4 Nat.mul (A.Tm.mul) C.times
+    (fun _ _ => rfl) (fun _ _ _ => rfl)
+
+private theorem terms5 : Horn.Sound C.Correct (
+  let i : T := .var 0
+  let l : T := .var 1
+  let j : T := .var 2
+  let z : T := .var 3
+  let a : T := .var 4
+  let p : T := .var 5
+  let d : T := .var 6
+  let o : T := .num 0
+  binary 5 B.ArithGraph.exponentiation) := by
+  exact C.binCorrect B.ArithGraph.exponentiation 5 (fun x y => x ^ y) (A.Tm.pow)
+    C.power (fun _ _ => rfl) (fun _ _ _ => rfl)
+
 private theorem termsCorrect (c : Clause) (hc : c ∈ terms) : Horn.Sound C.Correct c := by
   simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl
-  · simp only [Horn.Sound, fact, valRow, evalEq]
-    exact fun ρ _ _ => C.variableAt (ρ 0) (ρ 1) (ρ 2) (ρ 3)
-  · simp only [Horn.Sound, fact, valRow, evalLocal]
-    exact fun ρ _ _ => C.zeroAt (ρ 6) (ρ 2) (ρ 3)
-  · simp only [Horn.Sound, one, valRow, evalStep, evalVar, evalName, evalNext]
-    exact fun ρ h _ => successor (j := ρ 2) h (ρ 3)
-  · exact C.binCorrect B.ArithGraph.addition 3 Nat.add (A.Tm.add) C.plus
-      (fun _ _ => rfl) (fun _ _ _ => rfl)
-  · exact C.binCorrect B.ArithGraph.multiplication 4 Nat.mul (A.Tm.mul) C.times
-      (fun _ _ => rfl) (fun _ _ _ => rfl)
-  · exact C.binCorrect B.ArithGraph.exponentiation 5 (fun x y => x ^ y) (A.Tm.pow)
-      C.power (fun _ _ => rfl) (fun _ _ _ => rfl)
+  · exact C.terms0
+  · exact C.terms1
+  · exact C.terms2
+  · exact C.terms3
+  · exact C.terms4
+  · exact C.terms5
+
+private theorem formulas0 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  relation 6 eqF) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun ρ l r => equality (d := ρ 2) l r
+
+private theorem formulas1 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  relation 7 memF) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun ρ l r => less (d := ρ 2) l r
+
+private theorem formulas2 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  two (matrix a d p) (matrix b d q) (matrix (src 8 a b) d (impF p q))) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun _ l r => imply l r
+
+private theorem formulas3 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  two (matrix a d p) (matrix b d q) (matrix (src 9 a b) d (andF p q))) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun _ l r => conjoin l r
+
+private theorem formulas4 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  fact (matrix (src 10 o o) d (negF (allF o (eqF o o))))) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun ρ _ _ => C.absurdity (ρ 2)
+
+private theorem formulas5 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  bounded true) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun ρ l r => universal (d := ρ 2) l r
+
+private theorem formulas6 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  bounded false) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun ρ l r => existential (d := ρ 2) l r
+
+private theorem formulas7 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  one (matrix a d p) (block o a d p)) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun _ h _ => baseBlock h
+
+private theorem formulas8 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  one (block k a (next d) p) (block (next k) a d (exF x (andF (natAt x) p)))) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun ρ h _ => nextBlock (d := ρ 2) h
+
+private theorem formulas9 : Horn.Sound C.Correct (
+  let a : T := .var 0
+  let b : T := .var 1
+  let d : T := .var 2
+  let p : T := .var 3
+  let q : T := .var 4
+  let k : T := .var 5
+  let x := name d
+  let o : T := .num 0
+  one (block k a o p) (nodeT 6 [pairT k a,p])) := by
+  simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
+    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
+    evalVar, evalName, evalNext,
+    Bool.false_eq_true, ite_true, ite_false]
+  exact fun _ h _ => answer h
 
 private theorem formulasCorrect (c : Clause) (hc : c ∈ formulas) : Horn.Sound C.Correct c := by
   simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-  all_goals simp only [Horn.Sound, fact, one, relation, bounded, two, valRow,
-    matRow, blkRow, outRow, evalEx, evalGuard, evalConj, evalNat, evalImp, evalAll, evalMem, evalEq,
-    evalVar, evalName, evalNext,
-    Bool.false_eq_true, ite_true, ite_false]
-  · exact fun ρ l r => equality (d := ρ 2) l r
-  · exact fun ρ l r => less (d := ρ 2) l r
-  · exact fun _ l r => imply l r
-  · exact fun _ l r => conjoin l r
-  · exact fun ρ _ _ => C.absurdity (ρ 2)
-  · exact fun ρ l r => universal (d := ρ 2) l r
-  · exact fun ρ l r => existential (d := ρ 2) l r
-  · exact fun _ h _ => baseBlock h
-  · exact fun ρ h _ => nextBlock (d := ρ 2) h
-  · exact fun _ h _ => answer h
+  · exact C.formulas0
+  · exact C.formulas1
+  · exact C.formulas2
+  · exact C.formulas3
+  · exact C.formulas4
+  · exact C.formulas5
+  · exact C.formulas6
+  · exact C.formulas7
+  · exact C.formulas8
+  · exact C.formulas9
 
 private theorem correct {x : Nat} (h : Horn.Derivation program x) : C.Correct x := by
   induction h with
