@@ -28,7 +28,8 @@ theorem tail_lt (a b : Nat) : b < cons a b := by
 @[simp] theorem hd_cons (a b : Nat) : hd (cons a b) = a := by
   have ha := lt_cons a b
   apply Nat.le_antisymm
-  · by_contra h
+  · apply Classical.byContradiction
+    intro h
     have hh : a + 1 ≤ hd (cons a b) := by omega
     have d := (le_v ha (cons a b)).mp hh
     rw [Nat.pow_succ, cons] at d
@@ -152,7 +153,7 @@ theorem sync_copy (h : Sync s H len B P path) :
     exact edge_copy (h.edges i hi) (same_path H (Nat.le_of_lt hi) path)
       (same_path H (i := i+1) hi path)
   · intro i hi
-    rw [path_at (Nat.le_of_lt hi), path_at (i := (i+1)) hi]
+    rw [path_at (Nat.le_of_lt hi), path_at (j := i+1) hi]
     funext k
     exact congrFun (h.move i hi) (min k H)
 
@@ -177,7 +178,7 @@ theorem valid_encode (t : Trial s H len 1 P path c d) :
   simp only [Valid, encode, hd_cons, tl_cons, asCell_cell]
   exact ⟨t',t'.zero⟩
 
-theorem LT_code (lt : LT) (hl : 1 ≤ len) (hh : 6 ≤ H) (hf : len ≤ H) :
+theorem LT_code (lt : Laver.LT) (hl : 1 ≤ len) (hh : 6 ≤ H) (hf : len ≤ H) :
     ∃ z, Valid H len z := by
   obtain ⟨s,P,C,t,_⟩ := LT_trial_at lt hl hh hf
   exact ⟨_,valid_encode t⟩

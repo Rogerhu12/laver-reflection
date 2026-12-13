@@ -50,7 +50,7 @@ theorem assoc (x y z : Term n) : Proof Γ (.eq (add (add x y) z) (add x (add y z
       exact tr (.base (.add0 _)) (sym (addL x (.base (.add0 y))))
     · have ih := Proof.here (assocF x y) []
       simp only [assocF, Form.sub, Term.sub, skeep]
-      exact tr (.base (.addS _ _)) (tr (addR (num 1) ih)
+      exact tr (.base (.addS (add x.lift y.lift) (var 0))) (tr (addR (num 1) ih)
         (tr (sym (.base (.addS x.lift (add y.lift (var 0)))))
           (sym (addL x.lift (.base (.addS y.lift (var 0)))))))
   have k := h.spec z
@@ -95,7 +95,7 @@ theorem ltLast (x y z : Term n) :
   simp only [raiseCtx, List.map, Form.lift, Form.sub, shiftEq]
   refine closeGap x.lift.lift y.lift.lift z.lift.lift (var 1) (var 0) ?_ (.here _ _)
   apply Proof.mp (Proof.base (.inj y.lift.lift (add x.lift.lift (var 1))))
-  exact tr (.hyp (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
+  exact tr (b := add x.lift.lift (Laver.Arith.next (var 1))) (.hyp (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
     (.base (.addS x.lift.lift (var 1)))
 
 def below (x : Term n) (R : Form (n+1)) : Form n :=

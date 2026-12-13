@@ -35,7 +35,8 @@ theorem leastBelow_spec (R : Nat → Prop) (s : Nat) :
       · omega
     · rename_i h
       have eq (i : Nat) (hi : i < k+1) (hr : R i) : i = k := by
-        by_contra he
+        apply Classical.byContradiction
+        intro he
         exact h ⟨i,by omega,hr⟩
       split
       · rename_i hk
@@ -99,7 +100,7 @@ theorem Trial.moveRange (w : Trial s H len a P path c d)
   rw [w.chain.move i hi]
   exact (w.chain.usable (i+1) hi).dst.lt hk
 
-theorem LT_trial_at (h : LT) (hl : 1 ≤ len) (hh : 6 ≤ H) (hf : len ≤ H) :
+theorem LT_trial_at (h : Laver.LT) (hl : 1 ≤ len) (hh : 6 ≤ H) (hf : len ≤ H) :
     ∃ s P C, Trial s H len 1 P (mainPath C) (firstCell C) (secondCell C) ∧
       Admits s H 1 (mainPath C) 0 := by
   obtain ⟨s,P,C,hs,ho,L,w⟩ := LT_synchronous h H len
@@ -107,7 +108,7 @@ theorem LT_trial_at (h : LT) (hl : 1 ≤ len) (hh : 6 ≤ H) (hf : len ≤ H) :
     ⟨hs, by decide, Nat.one_lt_two_pow (by omega), hh, hl, hf, ho, w, ladder_pair hh L⟩
   exact ⟨s,P,C,t,t.zero⟩
 
-theorem LT_trial (h : LT) (len : Nat) (hl : 1 ≤ len) :
+theorem LT_trial (h : Laver.LT) (len : Nat) (hl : 1 ≤ len) :
     ∃ s P path c d, Trial s (max 6 len) len 1 P path c d ∧
       Admits s (max 6 len) 1 path 0 := by
   obtain ⟨s,P,C,w,h0⟩ := LT_trial_at h hl (Nat.le_max_left 6 len) (Nat.le_max_right 6 len)
