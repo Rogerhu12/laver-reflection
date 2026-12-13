@@ -1,0 +1,11 @@
+name = "lt"
+version = "0.1.0"
+defaultTargets = ["LT", "LTF"]
+
+[[lean_lib]]
+name = "LT"
+globs = ["LT.*"]
+
+[[lean_lib]]
+name = "LTF"
+globs = ["LTF.*"]

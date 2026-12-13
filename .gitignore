@@ -1,0 +1,16 @@
+/.lake/
+*.olean
+*.olean.*
+*.ilean
+*.c
+*.o
+*.trace
+*.log
+*.zip
+*.pdf
+*.tex
+.DS_Store
+Thumbs.db
+/.env
+/.vscode/
+__pycache__/
