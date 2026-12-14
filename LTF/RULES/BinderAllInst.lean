@@ -39,8 +39,9 @@ theorem atValue (table : Table h i e k t)
   · obtain ⟨headKey,headGraph⟩ := Key.total e (atom 4 j a) (num 0)
     have headWF := RawTree.wfAllIntro j wf
     have leaf : Free.Leaf (atom 4 j a) := ⟨j,a,.inr (.inr rfl)⟩
-    have read := (evalOther leaf (notOwnAll atBinder)).trans
-      (BinderAlignment.seedKey headWF headGraph)
+    have read : Eval h i t e (atom 4 j a) ↔ OldKeyReading.Truth h headKey :=
+      (evalOther leaf (notOwnAll atBinder)).trans
+        (BinderAlignment.seedKey headWF headGraph)
     have trueKey := read.mp ((table.read headSmall).mp yes)
     obtain ⟨source,g,sourceWF,admittedG,other,positive⟩ :=
       (OldKeyReading.truthLeaf (Key.leaf headGraph leaf)).mp trueKey

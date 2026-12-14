@@ -152,7 +152,8 @@ theorem sound (table : Table h i e k t)
         exact (ih a lower b f' w r wa wb childSmall sameW
           admittedW admittedF targetGraph sourceGraph).2 bodyNegative
           (every w sameW admittedW)
-    · have read := (evalOther leaf own).trans (BinderAlignment.seedKey wc left)
+    · have read : Eval h i t g c ↔ OldKeyReading.Truth h key :=
+        (evalOther leaf own).trans (BinderAlignment.seedKey wc left)
       constructor
       · intro positive
         exact read.mpr ((OldKeyReading.readAt right).mp

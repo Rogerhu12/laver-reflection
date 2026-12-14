@@ -1,4 +1,5 @@
 import LTF.RULES.PaddingOrder
+import LTF.RULES.Definable3
 
 /-! A comparison for genuinely different assignments. All source
 values are at least the default; target values dominate them at the
