@@ -64,10 +64,12 @@ theorem missingSlot {k : w.NumberOps} (C : w.NumberCopy k) {e t : M}
     (h : ¬ w.NumericSlots k e t) :
     ∃ i, lt i t ∧ ∀ n, ¬ w.mem (w.value e (add i (num 3))) (k.number n) := by
   classical
-  by_contra no
+  apply Classical.byContradiction
+  intro no
   apply h
   intro i hi
-  by_contra miss
+  apply Classical.byContradiction
+  intro miss
   apply no
   refine ⟨i,hi,fun n hn => ?_⟩
   obtain ⟨j,_,eq⟩ := (C.members _ _).mp hn
