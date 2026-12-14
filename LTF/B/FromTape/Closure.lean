@@ -26,7 +26,16 @@ theorem adds_def : Definable₂ (Adds (M := M)) := by
   have dh := has_def (M := M)
   have da := accepted_def (M := M)
   unfold Definable₂ Adds Extension
-  definable
+  apply dp_ex
+  apply dp_and
+  · apply dp_and
+    · exact app₁ dv (dt_var 0)
+    · apply dp_and
+      · exact app₂ dh (dt_var 0) (dt_var 2)
+      · apply dp_all
+        exact dp_imp (app₂ dh (dt_var 2) (dt_var 0))
+          (app₂ dh (dt_var 1) (dt_var 0))
+  · exact app₂ da (dt_var 0) (dt_var 2)
 
 variable [IsPA M]
 
@@ -39,15 +48,24 @@ theorem addBinder (w : Scan.WF (Source.allS h q)) (proof : Adds p q) :
 theorem reclose (ok : Source.Checked B c l)
     (cl : H.Seen B c l 3 [a,h,q]) (wf : Known B c l q) :
     Known B c l a ∧ (Adds p a → Adds p q) := by
-  let P := fun r => ∀ i b, r = H.pack 3 [a,i,b] → Known B c l b →
+  let P : M → Prop := fun r => ∀ i b : M, r = H.pack 3 [a,i,b] → Known B c l b →
     Known B c l a ∧ (Adds p a → Adds p b)
   have dp : Definable P := by
     have dk := known_def B c l
     have da := adds_def (M := M)
-    unfold Definable P H.pack
-    simp only [List.foldr]
-    unfold pair S
-    definable
+    unfold Definable P
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · apply dp_eq (dt_var 2)
+      exact dPair (dt_const (num 3)) (dPair (dt_const a)
+        (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0)))))
+    · apply dp_imp
+      · exact app₁ dk (dt_var 0)
+      · apply dp_and
+        · exact app₁ dk (dt_const a)
+        · exact dp_imp (app₂ da (dt_const p) (dt_const a))
+            (app₂ da (dt_const p) (dt_var 0))
   suffices s : P (H.pack 3 [a,h,q]) from s h q rfl wf
   refine ok.induct dp ?_ cl
   intro R r row ih i b e known
