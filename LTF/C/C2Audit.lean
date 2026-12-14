@@ -5,7 +5,7 @@ import LTF.C.RecognitionRegression
 the reduced input and the original upper tape consumer. -/
 namespace LTF.C.Hilbert.C2.Audit
 open Formula
-open Recognition (Guard Junk)
+open Recognition
 
 example : Height.oldTrace =
     conj (Height.clean 3) (conj (mem Height.F Height.pool) (Height.describes Height.D 3 Height.F)) := rfl
