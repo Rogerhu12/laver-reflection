@@ -1,7 +1,6 @@
 import LTF.SUPPLY.OutputInvert
 
-/-! Uniqueness is an internal Horn invariant, not induction on a
-decoded Lean syntax tree. Comparing a second derivation uses the
+/-! Uniqueness is proved through an internal Horn invariant. Comparing a second derivation uses the
 uniform PA inversion from OutputInvert. -/
 namespace LTF.SUPPLY.Output
 open LTF.A.Model
@@ -221,18 +220,15 @@ private theorem uniqueAndEval (γ : Fin 10 → M) (p q : I.Program.T) :
 private theorem uniqueLocEval (γ : Fin 10 → M) (i : Nat) (x p : I.Program.T) :
     val γ (localize i x p) = loc i (val γ x) (val γ p) := rfl
 
-private theorem uniqueBinaryValue (tag : Nat) (g : B.ArithGraph.Ternary) (γ : Fin 10 → M) :
-    val γ (binary tag g).head =
-      termRow (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
-        (opAt g (γ 3) (γ 4) (γ 5) (γ 6)) := by
-  simp only [binary,I.Program.two,uniqueValueEval,uniqueExEval,uniqueAndEval,uniqueLocEval] <;> rfl
-
 private theorem uniqueBinary (o : Op) (g : B.ArithGraph.Ternary)
     (template : o.template = (g (j := 3) 0 1 2).body) :
     Stable (Good (uniqueInv (M := M))) (binary o.tag g) := by
   intro γ l r
   change Fin 10 → M at γ
-  rw [uniqueBinaryValue]
+  dsimp only [binary,I.Program.two] at l r ⊢
+  simp only [uniqueValueEval,uniqueExEval,uniqueAndEval,uniqueLocEval] at l r ⊢
+  change Good uniqueInv (termRow (node o.tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+    (opAt g (γ 3) (γ 4) (γ 5) (γ 6)))
   unfold opAt
   rw [← template]
   change Good uniqueInv (termRow (node o.tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
@@ -278,9 +274,9 @@ private theorem uniqueFormulas (c : B.Internal.Clause) (hc : c ∈ formulas) :
       (bothUnique ((matrix_iff uniqueInv _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
   · exact (matrix_iff uniqueInv _ _ _).mpr (botUnique (γ 2))
   · exact (matrix_iff uniqueInv _ _ _).mpr
-      (allUnique ((term_iff uniqueInv _ _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
+      (allUnique ((term_iff uniqueInv _ _ _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
   · exact (matrix_iff uniqueInv _ _ _).mpr
-      (exUnique ((term_iff uniqueInv _ _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
+      (exUnique ((term_iff uniqueInv _ _ _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
   · exact (block_iff uniqueInv _ _ _ _).mpr rfl
   · exact (block_iff uniqueInv _ _ _ _).mpr rfl
   · exact (answer_iff uniqueInv _ _).mpr rfl

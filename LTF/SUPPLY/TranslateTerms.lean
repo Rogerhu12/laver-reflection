@@ -169,9 +169,16 @@ private theorem stableBinary (tag : Nat) (g : B.ArithGraph.Ternary)
     (h : ∀ {a b d j p q : M}, TermSound a d (S (S j)) (high j) p →
       TermSound b d (S (S j)) (high (S j)) q →
       ∀ z, TermSound (node tag a b) d j z (opAt g j z p q)) :
-    Stable (Good (invariant (M := M))) (binary tag g) := by
-  simp only [Stable,binary,two,termAt,evalEx,evalAnd,evalLoc,evalNum]
-  exact fun e l r => h (j := e 3) l r (e 4)
+    Stable (Good (invariant (M := M))) (LTF.I.Translate.binary tag g) := by
+  change ∀ e : Fin 10 → M,
+    Good invariant (termRow (e 0) (e 2) (S (S (e 3))) (high (e 3)) (e 5)) →
+    Good invariant (termRow (e 1) (e 2) (S (S (e 3))) (high (S (e 3))) (e 6)) →
+    Good invariant (termRow (node tag (e 0) (e 1)) (e 2) (e 3) (e 4)
+      (opAt g (e 3) (e 4) (e 5) (e 6)))
+  intro e left right
+  exact (term_iff invariant _ _ _ _ _).mpr
+    (h (j := e 3) ((term_iff invariant _ _ _ _ _).mp left)
+      ((term_iff invariant _ _ _ _ _).mp right) (e 4))
 
 private theorem stableTerms (c : Clause) (hc : c ∈ terms) :
     Stable (Good (invariant (M := M))) c := by
@@ -192,7 +199,7 @@ private theorem stableFormulas (c : Clause) (hc : c ∈ formulas) :
   simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hc
   rcases hc with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
   all_goals
-    simp only [Stable,fact,one,relation,bounded,two,termAt,matAt,blkAt,answerAt,
+    simp only [Stable,fact,one,LTF.I.Translate.relation,LTF.I.Translate.bounded,LTF.I.Program.two,termAt,matAt,blkAt,answerAt,
       Bool.false_eq_true,ite_true,ite_false]
     exact fun _ _ _ => trivial
 
