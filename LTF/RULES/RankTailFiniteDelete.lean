@@ -111,7 +111,7 @@ private theorem retainedDelete (predicate : Definable P)
     (law : Clause head tail)
     (other : ¬ Key.Graph (num 0) env head chosen) :
     Read (Delete.Terminal P chosen) head env ↔ Read P head env := by
-  obtain ⟨i,a,rfl,_⟩ := law.head
+  obtain ⟨i,a,rfl,_⟩ := law.universalHead
   obtain ⟨key,graph⟩ := Key.total env (atom 4 i a) (num 0)
   have different : key ≠ chosen := fun equal => other (equal ▸ graph)
   exact (Delete.head predicate graph).trans
@@ -130,7 +130,7 @@ theorem cofactorFalse (predicate : Definable P)
       Read (Delete.Terminal P chosen) tail env ↔ Read P tail env := by
     obtain ⟨q,degree,small⟩ := bounded head tail env hit
     exact Delete.lowerRead predicate (RawTree.wfAllIntro binder formed) rank origin
-      (((valid head tail env hit).lower degree).mono small)
+      (RankBoolean.mono ((valid head tail env hit).lower degree) small)
   constructor
   · intro allRows head tail env hit yes
     have old := (splitting.1 head tail env).mp hit
@@ -138,7 +138,7 @@ theorem cofactorFalse (predicate : Definable P)
     exact (tailSame head tail env old.1).mp (allRows head tail env old.1 atHead)
   · intro remaining head tail env hit yes
     by_cases same : Key.Graph (num 0) env head chosen
-    · obtain ⟨i,a,shape,_⟩ := (valid head tail env hit).head
+    · obtain ⟨i,a,shape,_⟩ := (valid head tail env hit).universalHead
       subst head
       have falseKey := ((Delete.head predicate same).mp yes).2
       exact (falseKey rfl).elim

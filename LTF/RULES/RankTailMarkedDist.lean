@@ -25,7 +25,7 @@ theorem RankedLive.raise (source : RankedLive h q p s) (small : le q r) :
   obtain ⟨yes,no,mask,keep,closed⟩ := source challenge
   exact ⟨yes,no,mask,keep,fun d g hit => (closed d g hit).mono small⟩
 
-private theorem releaseHeads (wf : WF b)
+theorem releaseHeads (wf : WF b)
     (first : Key.Graph (num 0) e (atom 4 i b) key)
     (second : Key.Graph (num 0) f (atom 4 j c) key)
     (left : Next e i x e') (right : Next f j x f') :

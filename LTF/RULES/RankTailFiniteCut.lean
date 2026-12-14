@@ -85,7 +85,7 @@ theorem clauseDefined : Definable₂ (Clause (M := M)) := by
     · apply app₁ NormImages.wfDefined
       apply dt_var
 
-theorem Clause.head (law : Clause head tail) : ∃ i a, head = atom 4 i a ∧ WF a := by
+theorem Clause.universalHead (law : Clause head tail) : ∃ i a, head = atom 4 i a ∧ WF a := by
   rcases law with ⟨i,j,a,equal,wf,_,_⟩ |
     ⟨i,a,b,equal,_,wa,wb,_⟩ | ⟨i,a,equal,_,wf⟩
   · exact ⟨i,a,equal,wf⟩
@@ -192,7 +192,7 @@ theorem Split.goalsLower (splitting : Split chosen rows kept goals)
   intro c e hit
   obtain ⟨head,old,_⟩ := (splitting.2 c e).mp hit
   obtain ⟨q,rank,small⟩ := bounded head c e old
-  exact ((valid head c e old).lower rank).mono small
+  exact RankBoolean.mono ((valid head c e old).lower rank) small
 
 theorem Split.noSelected (splitting : Split chosen rows kept goals)
     (hit : At kept head tail env) : ¬ Key.Graph (num 0) env head chosen :=
@@ -202,7 +202,7 @@ private theorem retainedHead (predicate : Definable P)
     (law : Clause head tail) {q : M} (degree : Degree head q) (small : le q r)
     (other : ¬ Key.Graph (num 0) env head chosen) :
     Read (Patch.Terminal P r chosen) head env ↔ Read P head env := by
-  obtain ⟨i,a,rfl,wf⟩ := law.head
+  obtain ⟨i,a,rfl,wf⟩ := law.universalHead
   obtain ⟨key,graph⟩ := Key.total env (atom 4 i a) (num 0)
   have different : key ≠ chosen := fun equal => other (equal ▸ graph)
   have equation := Patch.head (r := r) (chosen := chosen) predicate wf graph degree
@@ -217,7 +217,7 @@ private theorem raisedHead (predicate : Definable P)
     (law : Clause head tail) {q : M} (degree : Degree head q)
     (same : Key.Graph (num 0) env head chosen) :
     Read (Patch.Terminal P r chosen) head env := by
-  obtain ⟨i,a,rfl,wf⟩ := law.head
+  obtain ⟨i,a,rfl,wf⟩ := law.universalHead
   exact (Patch.head (r := r) (chosen := chosen) predicate wf same degree).mpr (.inr rfl)
 
 /-- This is an exact one-step elimination, including every same-key
@@ -235,7 +235,7 @@ theorem cofactorTrue (predicate : Definable P)
       Read (Patch.Terminal P r chosen) tail env ↔ Read P tail env := by
     obtain ⟨q,degree,small⟩ := bounded head tail env hit
     exact Patch.lowerRead predicate (RawTree.wfAllIntro binder formed) rank origin
-      (((valid head tail env hit).lower degree).mono small)
+      (RankBoolean.mono ((valid head tail env hit).lower degree) small)
   constructor
   · intro allRows
     constructor

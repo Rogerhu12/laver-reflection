@@ -27,7 +27,7 @@ theorem upperDefined (rows : M) : Definable (Upper rows) := by
       (dp_lt (dt_var 0) (dt_var 4)))
 
 theorem Valid.headWF (valid : Valid rows) (hit : At rows head tail env) : WF head := by
-  obtain ⟨i,a,equal,formed⟩ := (valid head tail env hit).head
+  obtain ⟨i,a,equal,formed⟩ := (valid head tail env hit).universalHead
   rw [equal]
   exact RawTree.wfAllIntro i formed
 

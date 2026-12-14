@@ -612,3 +612,15 @@ coherence are proved. The table is not reselected for each tail.
 Artificial conditional descendants are not treated as actual parents;
 distribution demands and the general conditional-cut/Joint step remain
 open. All new declarations await remote verification.
+
+## Actual negative-target distribution responses
+
+The latest archived build reached FiniteCut and found a section-name
+collision plus ambiguous field dispatch; universalHead and explicit
+RankBoolean.mono repair those source errors without changing the
+statements. RankTailFiniteMarked then supplies the actual negative-target
+branch of distribution: one shared lower table consumes the positive
+parent, the negative parent's selector response, both value-key releases,
+freshness and Boolean MP. Its query box and challenge are fixed before
+any mask. A merely false candidate bit still supplies no negative parent.
+The common Joint step and exact Origin goals remain open.
