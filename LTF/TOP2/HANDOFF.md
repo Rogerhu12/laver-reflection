@@ -20,11 +20,15 @@ Their runs are respectively 49268481857, 49272799667, 49273560579,
 49274235280 and 49275590894. The last compiled all table, quotient,
 Interface and InterfaceQuotient modules; only RawPA.rawInput timed out.
 
-Current candidate a569c9052ff8600d06154c571d9d10093c9a0b8e is in run
-49276903274. Module build, independent statement, joint import and axiom
-audit passed. Kernel replay is still in progress; no full success claimed.
-This candidate includes the direct limit assignment bound and abstract
-soundness factor fixing RawPA. The next finite-resource draft is unverified.
+Checked a569c9052ff8600d06154c571d9d10093c9a0b8e passed run
+49276903274, job 151609309381. Root verified the exact build, independent
+statement, joint import, declaration/axiom audit, full replay and fresh
+entry-point replay. Evidence artifact: 16749191370. The final comparator
+was skipped because the final solution is absent. This is a fully checked
+conditional table construction, not a completed TOP obligation.
+The next finite/record candidate 3d05a39331b23d59f64b8497a0ec74e8a70da532
+is in run 49279364973 on integration/TOP-2-records-1149. Its build is pending.
+This checkpoint adds independently reviewed, still unverified refinements.
 
 At approximately 11:41 UTC the shared temporary filesystem filled, followed
 by an execution-host disconnect. All proof drafts had verified Git blobs.
@@ -150,3 +154,41 @@ D.run realization. ofCutoff needs a real negative-sign exclusion on trials
 of the original condition. Neither theorem proves that exclusion. Independent
 review checked that stable decision has not been confused with positive truth.
 These two new modules and the finite descriptor reduction await Actions.
+
+## Local pairs and finite record readback
+
+The insertion matrix already among the seven tests suffices to construct
+the ordered pairs needed inside either limit carrier. TableSeparation.pairs
+handles both the existence of an empty row and the degenerate alternative.
+In the latter case the last graph argument lies in every row, the other
+singleton arguments coincide with it, and graph functionality identifies
+the output. No foundation or extra global pairing law is assumed.
+
+Table.boxOfTests and tablesOfTests remove the global pair input.
+Interface.Support is now exactly TableSeparation; Interface.construct uses
+the narrower theorem. The earlier tablesAtLimits signatures are preserved
+for TOP-3, which merged checked a569 in 339f97399dddec38fd7bbd2deb31970058727a6c.
+
+LanguageRecord builds the E.atom_record for a finite movement-invariant
+relation on Cell times Fin edge.width. The record retains the query syntax
+and projected parameter block. RecordView.compare uses the same actual
+schedule edge, link, body sign and operation sign. A Decoder and View
+are explicit inputs: the new operation reader has not been identified
+with the actual old PA record decoder. In particular the E.Coded equality
+restriction cannot simply be relabelled as this nonfunctional reader.
+
+RecordSigns.conflictOfFailure fixes one of the eleven matrices, its
+parameters and its bound before a candidate record is proposed. For every
+record, it gives opposite read/body signs jointly stable on all late runs.
+Readback chooses an actual picked history before y, with a length bound
+allowed to depend on y. ofReadback combines one sufficiently late trial
+with RecordView.compare. The fixed label, picked history and concrete View
+remain to be constructed. This is an exact sufficient input, not an assumed
+unconditional separation proof.
+
+Live queue 75d8f780d686ec4e72a5f242f97893ac175b1058 read: the author directs
+EXPORT to hand remaining TOP-1 work to UG2-c57c after its check. Existing
+TOP-1 ownership remains until that handoff; TOP-2 and TOP-3 are unchanged.
+A direct quotient of the actual typed labels is being investigated using
+the existing invariant and similarity laws. It may remove the raw all-label
+requirements; the shared ranks and fixed high consumer still must be met.

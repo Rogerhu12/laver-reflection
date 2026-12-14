@@ -1,3 +1,4 @@
+import LTF.TOP2.RecordFailure
 import LTF.TOP2.LanguageSigns
 import LTF.TOP2.InterfacePA
 import LTF.TOP2.TableArena
@@ -65,3 +66,15 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.RecordCuts.support
 #print axioms LTF.TOP2.RecordSigns.common
 #print axioms LTF.TOP2.RecordSigns.ofCutoff
+
+#check LTF.TOP2.TableSeparation.pairs
+#check LTF.TOP2.tablesOfTests
+#check LTF.TOP2.RecordView.qualified
+#check LTF.TOP2.RecordView.compare
+#check LTF.TOP2.RecordSigns.conflictOfFailure
+#check LTF.TOP2.RecordSigns.ofReadback
+#print axioms LTF.TOP2.TableSeparation.pairs
+#print axioms LTF.TOP2.tablesOfTests
+#print axioms LTF.TOP2.RecordView.qualified
+#print axioms LTF.TOP2.RecordView.compare
+#print axioms LTF.TOP2.RecordSigns.ofReadback

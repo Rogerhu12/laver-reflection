@@ -5,8 +5,8 @@ import LTF.TOP2.QuotientSeparation
 /-!
 # The table input on the supplied raw edge
 
-For the table construction it suffices to construct the quotient,
-its ordered pairs, and seven quotient separation tests on the raw edge.
+The table construction uses the quotient and seven separation tests.
+The two limit histories supply the local ordered pairs.
 The raw proof uses four cuts to build the quotient and one raw formula
 for each of the seven tests. All eleven precede the width binder.
 
@@ -106,8 +106,7 @@ def RawTableSeparation (r : α → α → Prop) :=
 
 theorem supportOfTests (L : G.Level r) (sep : RawTableSeparation r) :
     Support L.mem :=
-  ⟨Quotient.orderedPairs L,
-    Quotient.quotientSeparationOfTests L (tests := tableMatrices) sep⟩
+  Quotient.quotientSeparationOfTests L (tests := tableMatrices) sep
 
 theorem supportOfRaw (L : G.Level r) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
     Support L.mem :=

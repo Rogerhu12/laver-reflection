@@ -16,3 +16,10 @@
   and the common closed-test sign reduction. Record availability and actual
   negative-sign exclusion remain open. Preserve the preceding replay while
   checking the next candidate on an auxiliary TOP-2 integration branch.
+
+- T2-Q, 2026-12-14 12:13 UTC: root verified full a569c90 success, including
+  both replays and artifact 16749191370. Final comparator skipped; TOP open.
+  Preserved the current 3d05a39 run. Added the independently reviewed local
+  pairing proof, narrower seven-test support, finite E record, and exact
+  simultaneous conflict/readback argument. These changes await CI.
+  Read the directed TOP-1 handoff at queue 75d8f78; assignments unchanged.

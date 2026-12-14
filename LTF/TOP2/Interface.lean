@@ -14,7 +14,7 @@ open Laver.Arith LTF.A.Model
 open LTF.L1
 open LTF.L1.Rows (env atUn pop)
 open LTF.D.Internal.Supply (hide)
-open LTF.B.ArithGraph (Pair InOmega)
+open LTF.B.ArithGraph (InOmega)
 open LTF.B.EmbeddingFormula (language tarski limit rankStage)
 open LTF.H6.Rank (Stage)
 open LTF.TOP3 (Reading)
@@ -42,11 +42,9 @@ structure Premises (a : I.Levels) (Δ : Context 14) : Prop where
   source : Proof Δ (Top.sourceRank a)
   target : Proof Δ (Top.targetRank a)
 
-/-- The limit ranks supply the bounds. Only ordered pairing and the
-seven fixed separation instances are used outside the rank histories. -/
-structure Support (r : α → α → Prop) : Prop where
-  pairs : ∀ x y, ∃ w, Pair r w x y
-  separation : TableSeparation r
+/-- The seven fixed separation tests suffice. The two rank histories
+supply both the bounds and the required ordered pairs. -/
+abbrev Support (r : α → α → Prop) := TableSeparation r
 
 /-- All representation inputs are supplied at the original six names,
 before the width binder. No language, table, or power row is requested. -/
@@ -67,7 +65,7 @@ def Triple (r : α → α → Prop) (n V W F S T : α) :=
 theorem construct {θ : Nat → α} (H : Histories r θ)
     (C : Support r) {n : α} (hn : InOmega r n) :
     ∃ F S T, Triple r n (θ 3) (θ 4) F S T :=
-  tablesAtLimitsOfTests H.left H.source H.right H.target hn C.pairs C.separation
+  tablesOfTests H.left H.source H.right H.target hn C
 
 section Models
 variable {M : Type} [Ops M] {ρ : Fin 8 → M}
