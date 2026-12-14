@@ -17,10 +17,36 @@ variable {M : Type} [Ops M] [IsPA M]
 variable {h p s actualP actualS seed n start plan top bound z bottom rows : M}
 variable {nodes points challenge u v ceiling table i originEnv body r key : M}
 
-/-- Every observation read from the old candidate lies below
-bottom, although the actual lower table covers the larger update box.
-The negative sources may be included in a later response Mask. -/
-theorem fromFalse
+/-- Only strict lower Boolean observations at their actual degree
+windows are compared. This excludes unrelated keys placed only
+inside the larger bottom prefix. -/
+def GradedAgrees (P : M → Prop) (h plan top table : M) :=
+  ∀ q window c e, le q top → Lookup plan q window →
+    RankBoolean.Hull q c → Assignment.Admissible (names h) e →
+    lt (pair c e) window → (Read P c e ↔ mark table c e)
+
+theorem gradedOfBottom {P : M → Prop}
+    (built : Windows.Plan (Windows.Cover seed) n start plan)
+    (within : le top n) (first : Lookup plan (num 0) bottom)
+    (matching : FiniteTableTests.Agrees P h bottom table) :
+    GradedAgrees P h plan top table := by
+  intro q window c e lower lookup hull admitted small
+  exact matching c e (RankBoolean.formed hull) admitted
+    (lt_of_lt_of_le small
+      (built.belowFirst (le_trans lower within) lookup first))
+
+private theorem aliasDegree {a b e f chosen degree : M}
+    (formed : WF a) (rank : Degree a degree)
+    (origin : Key.Graph (num 0) e a chosen)
+    (alias : Key.Graph (num 0) f b chosen) : Degree b degree := by
+  obtain ⟨q,other⟩ := KeyDegree.total b
+  have same := Key.measureCoincide formed origin alias rank other
+  exact same.symm ▸ other
+
+/-- Each real exit reads only a strict lower Boolean tail or guard
+inside that counterrequest's own degree window. Larger updated body
+queries are consumed in the actual table, without candidate matching. -/
+theorem fromGraded
     (best : Coded.Best h p s plan top bound z)
     (built : Windows.Plan (Windows.Cover seed) n start plan)
     (within : le top n) (first : Lookup plan (num 0) bottom)
@@ -34,7 +60,7 @@ theorem fromFalse
     (right : RankSlice.Slice actualS ceiling v)
     (joint : GlobalFiniteTable h u v points table)
     (atoms : Coded.TableAtoms h points table)
-    (matching : FiniteTableTests.Agrees (Coded.Terminal z) h bottom table)
+    (matching : GradedAgrees (Coded.Terminal z) h plan top table)
     (typed : Assignment.Admissible (names h) originEnv)
     (formed : WF body) (rank : Degree (atom 4 i body) r)
     (lower : lt r top) (rankRoom : le r ceiling)
@@ -108,9 +134,16 @@ theorem fromFalse
     have tailSmall : lt (pair d env) bottom :=
       MultiArchiveMax.pointSmall
         (le_of_lt (Choice.rightSmall 3 (atom 4 i a) d)) whole
+    have tailWindow : lt (pair d env) window :=
+      MultiArchiveMax.pointSmall
+        (le_of_lt (Choice.rightSmall 3 (atom 4 i a) d)) small
+    have tailHull : RankBoolean.Hull r d :=
+      (catalog.valid (atom 4 i a) d env row).lower
+        (aliasDegree (RawTree.wfAllIntro i formed) rank origin graph)
     have deniedCode : ¬ Read (Coded.Terminal code) d env := by
       intro yes
-      exact noTail ((matching d env (RawTree.substWF wf sub) admitted tailSmall).mpr
+      exact noTail ((matching r window d env (le_of_lt lower) lookup
+        tailHull admitted tailWindow).mpr
         ((agrees d env (RawTree.substWF wf sub) admitted
           (budget.sourcePoint tailSmall)).mp yes))
     have direct : FiniteTests.Direct (Coded.Terminal code) h rows i originEnv body :=
@@ -140,9 +173,20 @@ theorem fromFalse
           (atom 3 a (atom 4 i b)))) whole
     have guardSmall : lt (pair a env) bottom :=
       MultiArchiveMax.pointSmall (le_of_lt (Choice.leftSmall 3 a (atom 4 i b))) tailSmall
+    have tailWindow : lt (pair (atom 3 a (atom 4 i b)) env) window :=
+      MultiArchiveMax.pointSmall
+        (le_of_lt (Choice.rightSmall 3 (atom 4 i (atom 3 a b))
+          (atom 3 a (atom 4 i b)))) small
+    have guardWindow : lt (pair a env) window :=
+      MultiArchiveMax.pointSmall
+        (le_of_lt (Choice.leftSmall 3 a (atom 4 i b))) tailWindow
+    have tailHull : RankBoolean.Hull r (atom 3 a (atom 4 i b)) :=
+      (catalog.valid (atom 4 i (atom 3 a b)) (atom 3 a (atom 4 i b)) env row).lower
+        (aliasDegree (RawTree.wfAllIntro i formed) rank origin graph)
     have conditionCode : Read (Coded.Terminal code) a env :=
       (agrees a env wa admitted (budget.sourcePoint guardSmall)).mpr
-        ((matching a env wa admitted guardSmall).mp condition)
+        ((matching r window a env (le_of_lt lower) lookup
+          (RankBoolean.implication tailHull).1 admitted guardWindow).mp condition)
     obtain ⟨leftBody,child,targetKey,shape,rootTarget,aliasTarget⟩ :=
       Conditional.rightHead origin graph
     have children : WF leftBody ∧ WF child :=
@@ -184,9 +228,15 @@ theorem fromFalse
           .inr (.inr ⟨i,a,rfl,rfl,wf⟩)⟩
     have tailSmall : lt (pair a env) bottom :=
       MultiArchiveMax.pointSmall (le_of_lt (Choice.rightSmall 4 i a)) whole
+    have tailWindow : lt (pair a env) window :=
+      MultiArchiveMax.pointSmall (le_of_lt (Choice.rightSmall 4 i a)) small
+    have tailHull : RankBoolean.Hull r a :=
+      (catalog.valid (atom 4 i a) a env row).lower
+        (aliasDegree (RawTree.wfAllIntro i formed) rank origin graph)
     have deniedCode : ¬ Read (Coded.Terminal code) a env := by
       intro yes
-      exact noTail ((matching a env wf admitted tailSmall).mpr
+      exact noTail ((matching r window a env (le_of_lt lower) lookup
+        tailHull admitted tailWindow).mpr
         ((agrees a env wf admitted (budget.sourcePoint tailSmall)).mp yes))
     have direct : FiniteTests.Direct (Coded.Terminal code) h rows i originEnv body :=
       ⟨formed,atom 4 i a,a,env,key,row,.inr ⟨i,a,rfl,rfl,wf⟩,
@@ -194,7 +244,91 @@ theorem fromFalse
     exact FiniteTableTests.directCounter budget joint agrees typed
       (budget.sourcePoint point) direct
 
+/-- Every observation read from the old candidate lies below
+bottom, although the actual lower table covers the larger update box.
+The negative sources may be included in a later response Mask. -/
+theorem fromFalse
+    (best : Coded.Best h p s plan top bound z)
+    (built : Windows.Plan (Windows.Cover seed) n start plan)
+    (within : le top n) (first : Lookup plan (num 0) bottom)
+    (keys : ∀ c e key, lt (pair c e) bottom →
+      Key.Graph (num 0) e c key → lt key bound)
+    (catalog : FiniteCut.Catalogue bottom rows)
+    (budget : BoundedResponses.Budget bottom rows nodes points)
+    (source : Mask h challenge actualP actualS)
+    (negativeKeep : ∀ c e, mark s c e → mark actualS c e)
+    (left : RankSlice.Slice actualP ceiling u)
+    (right : RankSlice.Slice actualS ceiling v)
+    (joint : GlobalFiniteTable h u v points table)
+    (atoms : Coded.TableAtoms h points table)
+    (matching : FiniteTableTests.Agrees (Coded.Terminal z) h bottom table)
+    (typed : Assignment.Admissible (names h) originEnv)
+    (formed : WF body) (rank : Degree (atom 4 i body) r)
+    (lower : lt r top) (rankRoom : le r ceiling)
+    (origin : Key.Graph (num 0) originEnv (atom 4 i body) key)
+    (point : lt (pair (atom 4 i body) originEnv) bottom)
+    (denied : ¬ Read (Coded.Terminal z) (atom 4 i body) originEnv) :
+    FiniteTableTests.Counter h (prefixWitnessLimit nodes) table i originEnv body := by
+  exact fromGraded best built within first keys catalog budget source
+    negativeKeep left right joint atoms (gradedOfBottom built within first matching)
+    typed formed rank lower rankRoom origin point denied
+
 variable {seedP seedS old : M}
+
+/-- A genuine atomic response prefix can answer the entire bounded
+exit without changing any old observation. The candidate maximum
+itself is not reselected in the extension. -/
+theorem stableSourceGraded
+    (best : Coded.Best h p s plan top bound z)
+    (built : Windows.Plan (Windows.Cover seed) n start plan)
+    (within : le top n) (first : Lookup plan (num 0) bottom)
+    (keys : ∀ c e key, lt (pair c e) bottom →
+      Key.Graph (num 0) e c key → lt key bound)
+    (catalog : FiniteCut.Catalogue bottom rows)
+    (budget : BoundedResponses.Budget bottom rows nodes points)
+    (stable : ExtendibleTables.Extendible
+      (AtomicResponses.Family h ceiling seedP seedS) bottom old)
+    (matching : GradedAgrees (Coded.Terminal z) h plan top old)
+    (negativeKeep : ∀ c e, mark s c e → mark seedS c e)
+    (marked : mark seedP (atom 4 i body) originEnv)
+    (typed : Assignment.Admissible (names h) originEnv)
+    (formed : WF body) (rank : Degree (atom 4 i body) r)
+    (lower : lt r top) (rankRoom : le r ceiling)
+    (origin : Key.Graph (num 0) originEnv (atom 4 i body) key)
+    (point : lt (pair (atom 4 i body) originEnv) bottom) :
+    Read (Coded.Terminal z) (atom 4 i body) originEnv := by
+  apply Classical.byContradiction
+  intro denied
+  obtain ⟨later,fresh,a,d,yes,no,after,_,mask,keep,left,right,joint,atoms,history,_⟩ :=
+    AtomicResponses.continueAt stable (add points (prefixWitnessLimit nodes))
+  have room : le points later := le_trans
+    (le_add_right points (prefixWitnessLimit nodes)) after
+  have large : le (prefixWitnessLimit nodes) later := le_trans
+    (le_add_left points (prefixWitnessLimit nodes)) after
+  have actualTable := joint.restrict room
+  have actualAtoms := (atoms.restrict room).tableAtoms
+  have actualMatching : GradedAgrees (Coded.Terminal z) h plan top fresh := by
+    intro q window c e lower lookup hull admitted small
+    have room := built.belowFirst (le_trans lower within) lookup first
+    exact (matching q window c e lower lookup hull admitted small).trans
+      (history (pair c e) (lt_of_lt_of_le small room))
+  obtain ⟨value,updated,below,domain,next,falseBody⟩ :=
+    fromGraded best built within first keys catalog budget mask
+      (fun c e hit => keep.2 c e (negativeKeep c e hit))
+      left right actualTable actualAtoms actualMatching typed formed rank
+      lower rankRoom origin point denied
+  have actualMarked := keep.1 (atom 4 i body) originEnv marked
+  obtain ⟨actual,actualNext,forced⟩ :=
+    ((mask (atom 4 i body) originEnv (.inl actualMarked)).2.2.2
+      i body r rfl rank).1 actualMarked value
+        (.inl (lt_of_lt_of_le below large)) domain
+  have same : actual = updated := Choice.nextUnique actualNext next
+  subst actual
+  have query := budget.allUpdates i body originEnv value updated
+    (budget.sourcePoint point) below next
+  have trueBody := (actualTable.forces (Assignment.preserves typed domain next.1)
+    query (FiniteMarked.TailForces.onHigher forced rankRoom left right)).mpr trivial
+  exact falseBody trueBody
 
 /-- A genuine atomic response prefix can answer the entire bounded
 exit without changing any old observation. The candidate maximum
@@ -218,37 +352,13 @@ theorem stableSource
     (origin : Key.Graph (num 0) originEnv (atom 4 i body) key)
     (point : lt (pair (atom 4 i body) originEnv) bottom) :
     Read (Coded.Terminal z) (atom 4 i body) originEnv := by
-  apply Classical.byContradiction
-  intro denied
-  obtain ⟨later,fresh,a,d,yes,no,after,_,mask,keep,left,right,joint,atoms,history,_⟩ :=
-    AtomicResponses.continueAt stable (add points (prefixWitnessLimit nodes))
-  have room : le points later := le_trans
-    (le_add_right points (prefixWitnessLimit nodes)) after
-  have large : le (prefixWitnessLimit nodes) later := le_trans
-    (le_add_left points (prefixWitnessLimit nodes)) after
-  have actualTable := joint.restrict room
-  have actualAtoms := (atoms.restrict room).tableAtoms
-  have actualMatching : FiniteTableTests.Agrees (Coded.Terminal z) h bottom fresh :=
-    fun c e wf admitted small =>
-      (matching c e wf admitted small).trans (history (pair c e) small)
-  obtain ⟨value,updated,below,domain,next,falseBody⟩ :=
-    fromFalse best built within first keys catalog budget mask
-      (fun c e hit => keep.2 c e (negativeKeep c e hit))
-      left right actualTable actualAtoms actualMatching typed formed rank
-      lower rankRoom origin point denied
-  have actualMarked := keep.1 (atom 4 i body) originEnv marked
-  obtain ⟨actual,actualNext,forced⟩ :=
-    ((mask (atom 4 i body) originEnv (.inl actualMarked)).2.2.2
-      i body r rfl rank).1 actualMarked value
-        (.inl (lt_of_lt_of_le below large)) domain
-  have same : actual = updated := Choice.nextUnique actualNext next
-  subst actual
-  have query := budget.allUpdates i body originEnv value updated
-    (budget.sourcePoint point) below next
-  have trueBody := (actualTable.forces (Assignment.preserves typed domain next.1)
-    query (FiniteMarked.TailForces.onHigher forced rankRoom left right)).mpr trivial
-  exact falseBody trueBody
+  exact stableSourceGraded best built within first keys catalog budget stable
+    (gradedOfBottom built within first matching) negativeKeep marked typed
+    formed rank lower rankRoom origin point
 
+#print axioms gradedOfBottom
+#print axioms fromGraded
+#print axioms stableSourceGraded
 #print axioms fromFalse
 #print axioms stableSource
 end LTF.RULES.RankTail.FinitePrefixTests
