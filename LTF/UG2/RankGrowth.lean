@@ -54,9 +54,15 @@ private def domainMinimumProof : Tree domainMinimum := by
   have k : Seq [] domainMinimum := f.inst D (by decide)
   exact k.proof
 
+/-- The closed renaming certificate is checked before applying the tree rule. -/
+private theorem minimumRenaming :
+    Alpha.check 96 domainMinimum
+      (imp (transitive D) (imp possible (ex 81 minimal))) = true := by
+  decide +kernel
+
 private def firstBad : Rule (transitive D) (imp possible (ex 81 minimal)) := by
   have k : Seq [] domainMinimum := ⟨domainMinimumProof⟩
-  exact (rename k (q := imp (transitive D) (imp possible (ex 81 minimal))) (by decide)).proof
+  exact (rename k minimumRenaming).proof
 
 def data := conj Agreement.total (conj links transport)
 private def assumptions := conj (edge 73 81 84) (conj minimal data)
