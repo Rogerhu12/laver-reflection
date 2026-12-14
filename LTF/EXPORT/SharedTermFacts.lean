@@ -131,22 +131,29 @@ def ready {n : Nat} (r d : Nat) : Term n → Nat → Nat → Bool
 
 /-- The returned object consists entirely of actual pure-ZF proof trees. -/
 def ofReady {n : Nat} (r d : Nat) (t : Term n) (z w : Nat)
-    (checked : ready r d t z w = true) : Facts r d t z w := by
-  induction t generalizing z w with
-  | var i => exact variableFacts r d i z w (Variable.namesOfCheck checked)
-  | num k => exact numeral r d k z w checked
-  | add t u ih jh =>
+    (checked : ready r d t z w = true) : Facts r d t z w :=
+  match t with
+  | .var i => variableFacts r d i z w (Variable.namesOfCheck checked)
+  | .num k => numeral r d k z w checked
+  | .add t u => by
     obtain ⟨children,here⟩ := Bool.and_eq_true_iff.mp checked
     obtain ⟨first,second⟩ := Bool.and_eq_true_iff.mp children
-    exact binary .plus r d t u z w (ih _ _ first) (jh _ _ second) here
-  | mul t u ih jh =>
+    exact binary .plus r d t u z w
+      (ofReady r d t (z+1) (w+1) first)
+      (ofReady r d u (z+2) (w+2) second) here
+  | .mul t u => by
     obtain ⟨children,here⟩ := Bool.and_eq_true_iff.mp checked
     obtain ⟨first,second⟩ := Bool.and_eq_true_iff.mp children
-    exact binary .times r d t u z w (ih _ _ first) (jh _ _ second) here
-  | pow t u ih jh =>
+    exact binary .times r d t u z w
+      (ofReady r d t (z+1) (w+1) first)
+      (ofReady r d u (z+2) (w+2) second) here
+  | .pow t u => by
     obtain ⟨children,here⟩ := Bool.and_eq_true_iff.mp checked
     obtain ⟨first,second⟩ := Bool.and_eq_true_iff.mp children
-    exact binary .power r d t u z w (ih _ _ first) (jh _ _ second) here
+    exact binary .power r d t u z w
+      (ofReady r d t (z+1) (w+1) first)
+      (ofReady r d u (z+2) (w+2) second) here
+termination_by structural t
 
 def total {n r d z w : Nat} {t : Term n} (facts : Facts r d t z w)
     (fresh : (Environment.context r d).occurs z = false) :

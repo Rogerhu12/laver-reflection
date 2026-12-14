@@ -35,6 +35,12 @@ def graph (m x y z : Nat) (base step : Formula) :=
 def addition (m x y z : Nat) :=
   graph m x y z (eq x (m+2)) (successor (m+3) (m+4))
 
+def multiplication (m x y z : Nat) :=
+  graph m x y z (numeral 0 (m+2)) (addition (m+5) (m+3) x (m+4))
+
+def exponentiation (m x y z : Nat) :=
+  graph m x y z (numeral 1 (m+2)) (multiplication (m+5) (m+3) x (m+4))
+
 variable {m : Nat}
 
 theorem entryEq (f i a : Fin m) :
@@ -82,6 +88,24 @@ theorem additionEq (x y z : Fin m) :
   rw [graphEq]
   rfl
 
+theorem multiplicationEq (x y z : Fin m) :
+    fromB (LTF.B.ArithGraph.multiplication x y z).body = multiplication m x.val y.val z.val := by
+  unfold LTF.B.ArithGraph.multiplication
+  rw [graphEq]
+  rw [additionEq (Fin.last (m+3)).castSucc (LTF.B.ArithGraph.u₄ x.castSucc)
+    (Fin.last (m+4))]
+  rfl
+
+theorem exponentiationEq (x y z : Fin m) :
+    fromB (LTF.B.ArithGraph.exponentiation x y z).body = exponentiation m x.val y.val z.val := by
+  unfold LTF.B.ArithGraph.exponentiation
+  rw [graphEq]
+  rw [multiplicationEq (Fin.last (m+3)).castSucc (LTF.B.ArithGraph.u₄ x.castSucc)
+    (Fin.last (m+4))]
+  rfl
+
 #print axioms graphEq
 #print axioms additionEq
+#print axioms multiplicationEq
+#print axioms exponentiationEq
 end LTF.B.FromTape.OperationSyntax

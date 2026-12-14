@@ -56,19 +56,20 @@ inductive MatrixData (r : Nat) : {n : Nat} → Nat → BForm n → Type where
       MatrixData r d (.ex t p)
 
 def compareMatrix {n r d : Nat} {p : BForm n} (data : MatrixData r d p) :
-    Both (Environment.context r d) (sourceMatrix r d p) (sharedMatrix r d p) := by
-  induction data with
-  | equality left right fresh next =>
-    exact Bounded.atom _ _ (eq _ _) left right fresh next
-  | membership left right fresh next =>
-    exact Bounded.atom _ _ (mem _ _) left right fresh next
-  | negation child ih => exact Bounded.negation _ ih
-  | implication left right ih jh => exact Bounded.implication ih jh
-  | conjunction left right ih jh => exact Bounded.conjunction ih jh
-  | universal w copy names term child naturalForward naturalBackward total unique ih =>
-    exact Bounded.universal names term ih naturalForward naturalBackward total unique
-  | existential names fresh next term child naturalForward naturalBackward ih =>
-    exact Bounded.existential names fresh next term ih naturalForward naturalBackward
+    Both (Environment.context r d) (sourceMatrix r d p) (sharedMatrix r d p) :=
+  match data with
+  | .equality left right fresh next =>
+      Bounded.atom _ _ (eq _ _) left right fresh next
+  | .membership left right fresh next =>
+      Bounded.atom _ _ (mem _ _) left right fresh next
+  | .negation child => Bounded.negation _ (compareMatrix child)
+  | .implication left right => Bounded.implication (compareMatrix left) (compareMatrix right)
+  | .conjunction left right => Bounded.conjunction (compareMatrix left) (compareMatrix right)
+  | .universal _ _ names term child naturalForward naturalBackward total unique =>
+      Bounded.universal names term (compareMatrix child) naturalForward naturalBackward total unique
+  | .existential names fresh next term child naturalForward naturalBackward =>
+      Bounded.existential names fresh next term (compareMatrix child) naturalForward naturalBackward
+termination_by structural data
 
 inductive BlockData (r : Nat) {n : Nat} (p : BForm n) : Nat → Nat → Type where
   | matrix {d : Nat} (data : MatrixData r d p) : BlockData r p d 0
@@ -80,11 +81,12 @@ inductive BlockData (r : Nat) {n : Nat} (p : BForm n) : Nat → Nat → Type whe
       BlockData r p d (k+1)
 
 def compareBlocks {n r d k : Nat} {p : BForm n} (data : BlockData r p d k) :
-    Both (Environment.context r d) (sourceBlocks r d k p) (sharedBlocks r d k p) := by
-  induction data with
-  | matrix data => exact compareMatrix data
-  | next child fresh naturalForward naturalBackward ih =>
-    exact Bounded.leading fresh ih naturalForward naturalBackward
+    Both (Environment.context r d) (sourceBlocks r d k p) (sharedBlocks r d k p) :=
+  match data with
+  | .matrix rows => compareMatrix rows
+  | .next child fresh naturalForward naturalBackward =>
+      Bounded.leading fresh (compareBlocks child) naturalForward naturalBackward
+termination_by structural data
 
 def compareBody (r : Nat) (data : BlockData r Laver.Arith.matrix 0 2) :
     Both (Environment.natural r) (sourceBody r) (fromB (body r)) :=
