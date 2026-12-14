@@ -921,3 +921,23 @@ condition prefix and chooses the real finite key bound before graph
 stabilization. Its encodedResponse consumes the same actual atomic table
 and exact graph sources to supply the old reading, both signs and all
 old raw clauses required by the first cut.
+
+OwnResponses now chooses among all visible responding universal nodes,
+using VisibleResponses rather than only the previously generated demand
+closure. Its minimum is relative to the actual condition prefix; no
+minimum over every later continuation is claimed. WrappedClause handles
+the actual raw instantiation, distribution and self clauses under an
+outer binder absent from the selected major.
+
+PinnedResponses and PinnedFamily stabilize the entire failure graph and
+both complete bottom-window projections in one finite persistence step.
+Every later response retains OwnReady and bounded negative safety in the
+same actual Mask and table. Continuations are chosen inside this definable
+downward-closed subfamily; arbitrary atomic continuations are not substituted.
+PinnedPrepared constructs its certificate factory from the actual blocked
+improvement theorem, fixing the original query and key bounds first.
+WindowProjection and RefutationProjection transport the complete finite
+certificate and actual source windows; the projections alone are not Masks.
+RefutationSafety derives used-negative safety from the actual response.
+All three exact Origin goals remain open; these pending modules require
+remote compilation and full audit/replay before being called accepted.
