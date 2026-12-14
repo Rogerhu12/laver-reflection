@@ -565,3 +565,25 @@ the audit covered 67516 safe declarations and 46114 theorems, using
 only `propext`, `Classical.choice`, and `Quot.sound`.
 See `LTF/C/C2.md` for the exact evidence. The independent final comparator
 was skipped; RULES does not reopen the accepted geometry.
+
+## Finite rule elimination and the first window-batch corrections
+
+The actual archived Integration log for `172b5ef2ac56d0fed96cee10d0711210fd70e509`
+(run 49278224575, job 151613916199) reported three source failures:
+AtomicReading's DP assignment arity, MajorWindow's raw Absent definability
+and reserved pattern name, and ConditionalChoice's explicit Next DP terms.
+They are corrected in the same definitions; CodedObservations receives the
+same raw-Absent correction. The last full accepted checkpoint remains
+`fd7f50ffee40ef8b8c90b257e6a141596865c06d` until this revision passes.
+
+`RankTailFiniteCut` constructs actual internal finite codes for residual
+instantiation, distribution and WF-self clauses and the selected key's
+tail obligations. All tails lie in the strict lower Boolean hull, and
+its positive cofactor is an exact equivalence. It does not turn a false
+universal bit into a negative certificate or assume lower consistency.
+`RankTailWindowLaws` proves preservation of the real lower-degree rules.
+`RankTailCodedRaise` consumes the actual finite candidate maximum and the
+conditionally least descendant: only negative-source exclusion and the
+chosen instantiation/self tails remain. These three obligations, the
+general Joint step and all three exact Origin inputs remain open.
+The new sources await remote compilation, inventory audit and both replays.

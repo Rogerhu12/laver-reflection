@@ -16,6 +16,7 @@ def Terminal (z key : M) :=
   AtomicTruth key ∨ (Truncate.Universal key ∧ bit z key)
 
 private theorem memDefined : Definable₂ (Names.mem (M := M)) := by
+  change DP (n := 2) (fun ρ : Fin 2 → M => Names.mem (ρ 0) (ρ 1))
   have formula : DP (fun ρ : Fin 2 → M =>
       sat ρ (Names.Code.memF (.var 0) (.var 1))) :=
     Cutoff.dp_sat _ (fun ρ => ρ) (fun i => dt_var i)

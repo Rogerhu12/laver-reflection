@@ -40,14 +40,19 @@ def PossibleDegree (P : M → Prop) (h i sourceBody sourceEnv degree : M) :=
 theorem respondsDefined (predicate : Definable P) (h i sourceBody sourceEnv : M) :
     Definable₂ (Responds P h i sourceBody sourceEnv) := by
   unfold Definable₂ Responds
-  repeat' first
-    | apply app₂ (Patch.defined predicate)
-    | apply nextDef
-    | apply app₁ (Tower.defined h)
-    | apply dt_var
-    | apply dt_const
-    | apply dp_imp
-    | apply dp_all
+  apply dp_all
+  apply dp_all
+  apply dp_all
+  exact dp_imp (app₁ (Tower.defined h) (dt_var 2))
+    (dp_imp
+      (_root_.LTF.RULES.RankTail.nextDef
+        (dt_const sourceEnv) (dt_const i) (dt_var 2) (dt_var 1))
+      (dp_imp
+        (_root_.LTF.RULES.RankTail.nextDef
+          (dt_var 4) (dt_const i) (dt_var 2) (dt_var 0))
+        (dp_imp
+          (app₂ (Patch.defined predicate) (dt_const sourceBody) (dt_var 1))
+          (app₂ (Patch.defined predicate) (dt_var 3) (dt_var 0)))))
 
 theorem possibleDefined (predicate : Definable P) (h i sourceBody sourceEnv : M) :
     Definable (PossibleDegree P h i sourceBody sourceEnv) := by

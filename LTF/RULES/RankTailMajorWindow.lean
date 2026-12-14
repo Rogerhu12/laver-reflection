@@ -52,8 +52,8 @@ private theorem substDef {n : Nat} {x y a d : (Fin n → M) → M}
 private theorem absentDef {n : Nat} {x a : (Fin n → M) → M}
     (dx : DT x) (da : DT a) :
     DP (fun ρ => Absent (x ρ) (a ρ)) :=
-  dp_not (app₂ (RawRec.runDef (M := M) B.Raw.free)
-    (dt_pair dx da) (dt_const (num 1)))
+  app₂ (RawRec.runDef (M := M) B.Raw.free)
+    (dt_pair dx da) (dt_const (num 0))
 
 private theorem admittedDefined (h : M) :
     Definable (Assignment.Admissible (names h)) := by
@@ -141,9 +141,9 @@ theorem lowAt
       Truncate.LowDistribution P e r (S c) ∧ Truncate.LowSelf P e r (S c) := by
   have rows (q code : M) (lower : lt q r) (small : lt code (S c)) :
       ValidAt P h q code e := by
-    obtain ⟨window,at⟩ := Diagonal.existsLookup plan q
-    exact earlier q lower code e window at
-      (MultiArchiveMax.pointSmall (lt_succ.mp small) (covered q lower window at))
+    obtain ⟨window,rowAt⟩ := Diagonal.existsLookup plan q
+    exact earlier q lower code e window rowAt
+      (MultiArchiveMax.pointSmall (lt_succ.mp small) (covered q lower window rowAt))
   refine ⟨?_,?_,?_⟩
   · intro x y a d q small wf safe sub rank lower
     exact ((rows q _ lower small) admitted).1 x y a d rfl wf safe sub rank
