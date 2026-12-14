@@ -42,9 +42,9 @@ Selected Focus already excludes union/power through High.excludesLiterals and ZF
 
 ## Next uncompiled batch and live work
 
-Drafts supply actual numeral-family selection and return-row reads, numerical atomic comparisons, quantifier macros, dynamic extensionality on the original unrestricted P.ok domain, and empty/pair. Independent reviews preserve the whole original clock; extensionality uses the minimum guard only inside the negative Gate and pays4 physical steps. It never pushes the whole clock to that minimum. Further drafts address natural-input reading and selected ordered-pair graph families. These are NOT accepted until their exact combined commit passes CI.
+The current48-file candidate supplies actual numeral-family selection and return-row reads, numerical atomic comparisons, quantifier macros, dynamic extensionality on the original unrestricted P.ok domain, empty/pair/infinity, and positive natural-input reading. Independent reviews preserve the whole original clock; extensionality uses the minimum guard only inside the negative Gate and pays4 physical steps. It never pushes the whole clock to that minimum. It also supplies selected ordered-pair graph families. Exact scope is OPEN_DIGITS.md. These are NOT accepted until their exact combined commit passes CI.
 
-Assigned local work: independent handles infinity/foundation/embedding; lead handles dynamic sep/repl and the fixed-clock return direction; high handles natural/operations/graph arithmetic. Generic Matrix.Leaves sees the current scalar level, so an Age-history construction cannot be used without an explicit transfer. Forward DigitClock Push and reverse Push have different directions.
+Foundation analysis now suspects a same-clock obstruction from finite comparison of omega+k and omega+(k+1). It is not yet a checked theorem. Independent is constructing the exact foundation witness; lead is investigating stronger rank-sensitive comparison; high handles natural/operations/graph arithmetic. No claim that the current Scale interpretation validates all ZF. Generic Matrix.Leaves sees the current scalar level, so an Age-history construction cannot be used without an explicit transfer. Forward DigitClock Push and reverse Push have different directions.
 
 ## Coordination and recovery
 
