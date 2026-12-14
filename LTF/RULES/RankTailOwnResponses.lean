@@ -1,3 +1,4 @@
+import LTF.RULES.Definable3
 import LTF.RULES.RankTailVisibleResponses
 import LTF.RULES.RankTailAuxiliaryExclusion
 import LTF.RULES.RankTailAtomicResponses
@@ -124,7 +125,7 @@ theorem answer
   have noParent : ¬ mark base (atom 4 binder body) env :=
     fun yes => denied ((oldMatching (pair (atom 4 binder body) env) small).mpr yes)
   obtain ⟨closed,records,_,selected,selectedBelow⟩ :=
-    VisibleResponses.select (nodes := k) (k := conditionCut)
+    VisibleResponses.select (seedS := seedS) (nodes := k) (k := conditionCut)
       marked wf typed rank inside small noParent
   have selectedInside : le selected.degree r := le_trans selectedBelow inside
   have selectedSmall := (records.healthy _ selected.member).1

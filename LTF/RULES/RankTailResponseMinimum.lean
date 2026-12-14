@@ -83,7 +83,8 @@ theorem possibleDefined (defined : Definable₂ F) (h nodes k old : M) :
   apply dp_and (dp_lt (dt_var 2) (dt_const nodes))
   apply dp_and (app₂ atDegreeDefined (dt_var 2) (dt_var 3))
   apply dp_and (dp_not (dp_bit (dt_const old) (dt_var 2)))
-  apply dp_and (dp_le (dt_const k) (dt_var 1))
+  apply dp_and (dp_or (dp_lt (dt_const k) (dt_var 1))
+    (dp_eq (dt_const k) (dt_var 1)))
   apply dp_and (app₂ (ExtendibleTables.prefixDefined k)
     (dt_const old) (dt_var 0))
   exact dp_and

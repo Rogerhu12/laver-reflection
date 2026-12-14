@@ -1024,3 +1024,20 @@ f8bc7b36b0be352a7b16130bc2ccd438af542d6b4b3afe75471d27152784a2a8.
 The later pinned-family, prepared-priority and gap-patch modules in this
 commit chain are submitted for their own remote check. They are not covered
 by the accepted 88f96f3 result. All three exact Origin inputs remain open.
+
+## Actual 3466137 build repair and finite response saturation
+
+Run 49315563625/job 151744522955 failed at two root modules. OwnResponses
+lacked the Definable3 import and left the negative seed parameter implicit
+in VisibleResponses.select; both are now explicit. ResponseMinimum used
+an unavailable dp_le helper; its arithmetic definition now uses the actual
+lt-or-equality definition. The same helper use in ResponsePattern was
+removed before submission. No budgets or workflow settings changed.
+
+ResponsePattern chooses the maximal complete finite response code among
+actual extendible histories of one fixed family. The code remains complete
+in every later history because responses persist and a new bit would
+contradict the proved numeric maximum. ResponseBatch extracts the false
+same-degree responding keys on that one history, with actual responses
+for every member and actual counter continuations for every omitted
+visible target. Saturation is stated only for the fixed point window.
