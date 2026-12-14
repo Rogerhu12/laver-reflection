@@ -1,5 +1,6 @@
 import LTF.RULES.DistSyntax
-import LTF.RULES.DistBounds
+import LTF.RULES.DistCode
+import LTF.RULES.LivePaired
 import LTF.H6.FreeUpdate
 import LTF.H6.FreeInversion
 import LTF.RULES.SubstitutionEnv
@@ -91,27 +92,44 @@ theorem cross (wf : WF c) (absent : Absent x c) (same : Except x e f)
   let dw := RawRec.runDef (M := M) B.Raw.wf
   let df := RawRec.runDef (M := M) B.Raw.free
   have dp : Definable R := by
-    unfold Definable R Fresh WF Absent Except
-    repeat' first
-      | apply app₂ dw
-      | apply app₂ df
-      | apply DistCode.positiveDef selector
-      | apply DistCode.negativeDef selector
-      | apply Assignment.dpLookup
-      | apply dt_pair
-      | apply dt_var
-      | apply dt_const
-      | apply dp_eq
-      | apply dp_not
-      | apply dp_and
-      | apply dp_iff
-      | apply dp_imp
-      | apply dp_all
+    unfold Definable R
+    apply dp_all
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · unfold Fresh WF Absent
+      apply dp_and
+      · apply app₂ dw
+        · apply dt_var
+        · apply dt_const
+      · apply app₂ df
+        · apply dt_pair <;> apply dt_var
+        · apply dt_const
+    apply dp_imp
+    · unfold Except
+      apply dp_all
+      apply dp_imp
+      · apply dp_not
+        apply dp_eq <;> apply dt_var
+      apply dp_all
+      apply dp_iff
+      · apply Assignment.dpLookup <;> apply dt_var
+      · apply Assignment.dpLookup <;> apply dt_var
+    apply dp_not
+    apply dp_and
+    · apply DistCode.positiveDef selector
+      · apply dt_const
+      · apply dt_var
+      · apply dt_var
+    · apply DistCode.negativeDef selector
+      · apply dt_const
+      · apply dt_var
+      · apply dt_var
   suffices done : R c from done x e f ⟨wf,absent⟩ same ⟨yes,no⟩
   apply strong_induction_on c dp
   intro c ih x e f fresh same signed
   have boolean (nonleaf : ¬ Leaf c) : False :=
-    DistBounds.booleanCase (defined x) (fun _ q => shape q)
+    LivePaired.booleanCase (defined x) (fun _ q => shape q)
       (fun _ q => underNeg q) (fun _ _ q => underImp q) fresh nonleaf
       (fun d hd fd _ pos neg => ih d hd x e f fd same ⟨pos,neg⟩)
       (fun d hd fd _ pos neg => ih d hd x f e fd same.symm ⟨pos,neg⟩)

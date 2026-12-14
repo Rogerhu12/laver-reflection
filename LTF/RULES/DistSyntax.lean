@@ -17,7 +17,7 @@ private theorem tagApart {u v : M} (i j : Nat) (ne : i ≠ j) :
     pair (num i) u ≠ pair (num j) v :=
   fun eq => ne (num_inj.mp (pair_inj eq).1)
 
-private theorem wfNegChild {a : M} (wf : WF (negCode a)) : WF a := by
+theorem wfNegChild {a : M} (wf : WF (negCode a)) : WF a := by
   obtain ⟨i,j,kind⟩ := RawTree.wfCases wf
   rcases kind with eq | eq | ⟨eq,hi⟩ | ⟨eq,_,_⟩ | ⟨eq,_⟩
   · exact (tagApart 2 0 (by decide) eq).elim
@@ -28,7 +28,7 @@ private theorem wfNegChild {a : M} (wf : WF (negCode a)) : WF a := by
   · exact (tagApart 2 3 (by decide) eq).elim
   · exact (tagApart 2 4 (by decide) eq).elim
 
-private theorem wfImpChildren {a d : M} (wf : WF (atom 3 a d)) : WF a ∧ WF d := by
+theorem wfImpChildren {a d : M} (wf : WF (atom 3 a d)) : WF a ∧ WF d := by
   obtain ⟨i,j,kind⟩ := RawTree.wfCases wf
   rcases kind with eq | eq | ⟨eq,_⟩ | ⟨eq,hi,hj⟩ | ⟨eq,_⟩
   · exact (tagApart 3 0 (by decide) eq).elim
@@ -44,13 +44,15 @@ theorem defined (x : M) : Definable (Fresh x) := by
   let dw := RawRec.runDef (M := M) B.Raw.wf
   let df := RawRec.runDef (M := M) B.Raw.free
   unfold Definable Fresh WF Absent
-  repeat' first
-    | apply app₂ dw
-    | apply app₂ df
-    | apply dt_pair
-    | apply dt_var
-    | apply dt_const
-    | apply dp_and
+  apply dp_and
+  · apply app₂ dw
+    · apply dt_var
+    · apply dt_const
+  · apply app₂ df
+    · apply dt_pair
+      · apply dt_const
+      · apply dt_var
+    · apply dt_const
 
 theorem shape {x c : M} (h : Fresh x c) :
     Free.Leaf c ∨ (∃ a, c = negCode a) ∨ ∃ a d, c = atom 3 a d := by
