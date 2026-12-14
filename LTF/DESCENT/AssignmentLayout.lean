@@ -635,3 +635,83 @@ theorem ClosedInput.beyondCopy (a : ClosedInput ρ x t b c)
 
 #print axioms ClosedInput.beyondCopy
 end LTF.DESCENT
+
+
+/-! The actual bottom cut already contains the natural witnesses.
+Separating the external numeric copy as if it were an internal formula
+would imply full omega coverage; this is a separate obligation, not a
+consequence of PA definability of the digit graph. -/
+namespace LTF.DESCENT.World
+open LTF.A.Model LTF.B.ArithGraph (InOmega)
+variable {M X : Type} [Ops M] [IsPA M] (w : World M X)
+
+theorem omegaInside (k : w.NumberOps) {b x : X}
+    (ind : G.InductiveSet w.mem b) (hx : InOmega w.mem x) : w.mem x b := by
+  obtain ⟨⟨z,hz,hzero⟩,step⟩ := ind
+  apply (w.omegaTest x).mp hx b
+  · intro u hu
+    have eq : u = z := k.ext _ _ (fun q => iff_of_false (hu q) (hzero q))
+    rwa [eq]
+  · intro u hu v hv
+    obtain ⟨y,hy,hnext⟩ := step u hu
+    have eq : v = y := k.ext _ _ (fun q => (hv q).trans (hnext q).symm)
+    rwa [eq]
+
+theorem omegaOfRepresentedLabels (a : Ambient w) (k : w.NumberOps) {b x : X}
+    (ind : G.InductiveSet w.mem b)
+    (rep : w.Represented (fun y => ∃ n, y = k.number n))
+    (hx : InOmega w.mem x) : ∃ n, x = k.number n := by
+  obtain ⟨v,hv⟩ := a.cut _ rep b
+  have row : G.InductiveSet w.mem v := by
+    refine ⟨⟨k.number (num 0), (hv _).mpr ⟨w.omegaInside k ind (k.natural _),_,rfl⟩,
+      k.first⟩,?_⟩
+    intro y hy
+    obtain ⟨_,n,rfl⟩ := (hv y).mp hy
+    exact ⟨k.number (S n), (hv _).mpr ⟨w.omegaInside k ind (k.natural _),_,rfl⟩,
+      k.increase n⟩
+  exact ((hv x).mp (w.omegaInside k row hx)).2
+
+#print axioms omegaInside
+#print axioms omegaOfRepresentedLabels
+end LTF.DESCENT.World
+
+namespace LTF.DESCENT.Prepared
+open LTF.A.Model LTF.H6 LTF.TOP3 LTF.TOP3.Offset
+open LTF.B.ArithGraph (InOmega)
+variable {M : Type} [Ops M] [IsPA M] {ρ : Fin 8 → M} {D : Display}
+  {C : Offset.System D ρ} {U : World M C.level.World}
+
+/-- Use the same initial cut as Prepared.checked, rather than adding a
+different interpretation for arithmetic witnesses. -/
+theorem inductiveAtZero (data : Prepared C U) :
+    ∃ b, C.Cut (num 0) b ∧ G.InductiveSet U.mem b := by
+  obtain ⟨b,row⟩ := cutAtZero C
+  obtain ⟨down,full⟩ := lowerCut C row
+  have base : U.mem (U.read (num 1)) b := by
+    rw [data.rel]
+    exact (row _).mpr data.base
+  have access := data.oldWitnesses row
+  have a := ambient C U data.rel data.localTests
+  have dwn : G.Closed U.mem b := by rw [data.rel]; exact down
+  have sub : ∀ y, U.mem y b → ∀ z, G.Sub U.mem z y → U.mem z b := by
+    rw [data.rel]
+    exact full
+  let c := U.initial b base access dwn sub
+  exact ⟨b,row,c.inductiveRow a⟩
+
+theorem omegaAtZero (data : Prepared C U) {x : C.level.World}
+    (hx : InOmega U.mem x) : FromZero C x := by
+  obtain ⟨b,row,ind⟩ := data.inductiveAtZero
+  have a := ambient C U data.rel data.localTests
+  have h := U.omegaInside a.numbers ind hx
+  rw [data.rel] at h
+  exact (row _).mp h
+
+theorem zeroPrefix (data : Prepared C U) (c : M) : U.MatrixAt (num 0) c := by
+  have a := ambient C U data.rel data.localTests
+  exact U.matrixAtZero a.numbers (U.numberCopy a.numbers a.insert) c
+
+#print axioms inductiveAtZero
+#print axioms omegaAtZero
+#print axioms zeroPrefix
+end LTF.DESCENT.Prepared
