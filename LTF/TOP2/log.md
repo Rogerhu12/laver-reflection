@@ -156,3 +156,9 @@
   checked; neither six tests nor aboveOmega is an input. Shared
   reading/projection APIs remain. Positive work changes to the
   original structured table consumer and actual bounded readback.
+
+- T2-Q: CI19 caught a wrongly scoped text replacement: double's dF
+  was changed while unionRow's macro remained. Restored double from
+  the original verified blob and anchored the replacement at union's
+  dr declaration, with a uniqueness check and direct source review.
+  All proof statements and budgets remain unchanged.

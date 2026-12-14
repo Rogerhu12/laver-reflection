@@ -624,3 +624,13 @@ and handle range at the original internal width with the same
 actual rank input. A separate finite original-row producer keeps
 the real N.mem/N.op and states its dependence on the observation
 bound explicitly. No finite approximation is called full readback.
+
+## Correctly scoped union repair
+
+The d1a96ef check (run 49314066873, job 151739137984) found that the
+previous text replacement had matched double's short dF block instead
+of unionRow's identical-looking block. Restore double's original
+proof and replace only the block anchored by unionRow's dr declaration.
+The intended explicit union proof now has explicit arity one. This
+repairs the editing mistake and the still-unfixed macro timeout;
+no mathematical statement or budget changes.
