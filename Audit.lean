@@ -27,6 +27,7 @@ import LTF.UG4.Audit
 import LTF.UP1.Audit
 import LTF.UD1.Audit
 import LTF.PERIOD.Audit
+import LTF.SUPPLY.Audit
 import LTF
 import Lean
 
