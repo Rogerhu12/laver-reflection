@@ -364,3 +364,76 @@
   Preserved required43 source files and exact T13–17 candidate at dee370bb;
   all independent reviews complete, full CI49384364745 pending. Queue9faef72f.
   Native20:20 retry failed before git; remote work and exact audits continue.
+
+## Full validation continuation
+
+- T2-Q: Full362f877 completed its first build. The only roots are the
+  already-reviewed BranchJoint explicit binders and Cover's final
+  implicit-to-explicit Valid application. Make those exact changes and
+  retain every formula, cost and original dependency. Actual same-table
+  cover/boxes and upper-stage consumer still require the repaired gates.
+
+- T2-Q: Full2ff99 compiled Joint/Cover/Copies. Qualify the Point.frame in
+  two actual split applications and introduce the final Valid endpoints
+  in Boxes. No new theorem premises or budgets. Full joint acceptance
+  remains pending, separate from accepted finiteb80c13a.
+
+- T2-Q: Full388250b compiled Boxes. Repair only JointFull's explicit
+  validity endpoints and the PAQuery input/pack namespace. Root checked
+  the exact diff and independent review; retain default200000 budgets.
+
+- T2-Q: Fullce354 accepted all current gates, run49378132160/job151969056680/artifact16803121121,2137/61040/41629, three permitted axioms, no replay, comparator skipped. Root checked archived log and real ledger. Submit twenty-six reviewed modules: exact accepted primary least-column core, original three-slot/omega consumers, actual same-stream three limits and first two ambient powers. Higher Power/Bound and complete delivery remain open.
+
+- T2-Q: inspected full run49380336262 logs for f3ff7ba. Only root diagnostics
+  were LanguageBlocks.closed (unresolved free-variable cases) and explicit
+  Valid endpoint binders in Blocks/PathCommand. Split the six name cases
+  and bind w,z,path,no; statements, costs, default budgets and gates remain.
+  Exact repaired tree requires fresh complete CI. Full ce354 remains accepted.
+
+- T2-Q: retrieved full run49382457331 and actual ledger for7d7b705:
+  four applicable gates passed,2163/61435/41925, three permitted axioms,
+  artifact16804717058, no replay, comparator skipped; receipt7712641350.
+  All43 required same-tape Merge/Collection/Power/growth files were read
+  by root and independently reviewed by both peers. They supply the exact
+  original T13–17 front as a source candidate; full exact CI is still needed.
+  The actual counter e remains, same-cut T18/RunProof are explicit.
+
+- T2-Q: run49384364745 failed at BranchMerge.sym relation inference,
+  GatherInstall's original endpoint inference, PowerInstall's push notation.
+  Three minimal fixes reviewed by root and both peers; no changed premise,
+  formula, budget or gate. Exact original-context review also found that
+  FullInput.retained is stronger than Top.top's represented/qualified context.
+  The current front is a retained-failure consumer, not completed original
+  T13–17. The missing actual context conversion is being investigated.
+
+- T2-Q: inspected full run49385862603/job151996607246. Factor MergeCuts
+  at abstract descriptors, beta-reduce GrowLimit's predicate, use remaining
+  two binders after simp in GatherPaid, qualify namespace references. Add
+  seven independently reviewed same-wrapper original-context adapters.
+  Original.T13–T17 now target the actual represented/qualified context;
+  exact Top.top application preserves all other original obligations.
+  No source/context weakening or default-budget increase; new gates pending.
+
+- T2-Q: c98e013 run49387990871 failed only BranchMergeCuts specializations.
+  Abstract validity and use point-free explicit generic payCode. No formula,
+  mathematical premise or default budget changed. COORD retained-trial High
+  route read; no claim to actual high, agreement/run or original Origins.
+
+- T2-Q: run49389705847/job152010251834 built corrected Cuts/Stream/Start;
+  only GrowUpper specialization timed out. Factor generic history/higher/
+  atTop helpers and explicit matrix arguments. All original signatures,
+  cuts, default budgets and gates preserved; exact enlarged CI pending.
+
+- T2-Q, 21:10 UTC: root read full b162 job152016155612 log. The runner
+  shut down with exit143 and no Lean diagnostic. Record this as incomplete,
+  not accepted. Applied only the independently reviewed PowerPaid code
+  composition refactor, preserving every statement and default budget.
+  Exact original-context T13–17 and Top.top adapters remain pending gates.
+
+- T2-Q: root verified Full f0d5a249642a2439460440e0f9b9669d6bc594cf,
+  run49393841264/job152024968690/artifact16810043478. All four applicable
+  gates passed:2213 modules/61939 safe declarations/42301 theorems, only
+  three permitted axioms. Read real ledger and literal Original.T13–17/top
+  types. No replay; final comparator skipped. Merge exact checked sources
+  into primary, adopting accepted owner cafe4213 outside TOP2 unchanged,
+  preserving all33 prior draft notes and both historical handoffs/logs.

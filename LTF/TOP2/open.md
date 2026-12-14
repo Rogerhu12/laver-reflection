@@ -1,27 +1,22 @@
-# TOP-2 current obligations
+# TOP-2 remaining integration obligations
 
-Accepted proof: f99a02102bada76d91b90dafb1cdfa46c8da4101.
-Run49363391400, job151916342026, artifact16795912475 passed default build,
-independent statement, exact all-module joint imports and declaration/axiom
-audit: 1447 modules, 53404 safe declarations, 36197 theorems; only propext,
-Classical.choice and Quot.sound. Root read the full archived log and real
-ledger. Digest102df6275ad38b9415082a1dd271a4f7f305e9961ab3667d5ca3e2c85dc9e3b6.
-No replay; final comparator SKIPPED. No full TOP-2 delivery.
-Public receipt: issue1 comment7710127474.
+The owned Original.T13–T17 sequents and their unchanged Top.top consumer
+are checked at f0d5a249642a2439460440e0f9b9669d6bc594cf. The primary merge
+preserves exactly those proof sources. Its own Actions receipt is pending.
 
-1. Supply the actual original four rank/limit sequents on the same program;
-   their original table consumer is now accepted without extra Late/Motion.
-2. Validate finite4891cf6/run49359481080 actual Signed/book supply.
-3. Validate Full362f877/run49364226252 same-table rows and upperCut.
-4. Construct genuine upper Stage with two limits, aboveOmega and order;
-   retain the counter-selected e. Numeric grades are not ambient ranks.
-5. Matrixe899637/run49357621162 is separate; its reviewed follow-ups and
-   limitation drafts are saved in Full candidate DRAFTS.md. No original
-   Foundation conclusion is accepted yet.
-6. Finish actual same-witness T13–T17, action/transfer/high, preserving
-   original fails, independent K and all internal widths. Final actual
-   comparator execution is required; conditional libraries aren't delivery.
+TOP-1 still supplies FirstTwelve on the agreed reading and first cut.
+TOP-3 supplies same-table T18, the same-name RunProof, Clock.visit and
+T29 readback. Merge.originalTop accepts any first cut satisfying those
+original inputs. The separate Merge.build retained route leaves those
+same substantive agreement/run/readback inputs explicit.
 
-Current six-module candidate builds Stage from actual Bound and LocalExt;
-construct those two objects on the same Full quotient, and validate the
-exact candidate. No prior history or induction is now an extra Stage input.
+COORD's TrialLower.High route retains failure in its implication at the
+unchanged H6 reading. Actual High, three original logical Origins and four
+original ZF cases remain open to their owners. The final PA equivalence
+requires its actually executed comparator. No skipped comparator counts.
+
+Earlier Shadow/Horizon/raw-least notes under drafts are uncompiled historical
+work, not new assumptions or accepted inputs. The Matrix Foundation-rate
+obstruction applies only to its original Route/Book interpretation. Original
+counter-selected e, six names, eight slots, host/count/K, all internal widths
+and assignments are preserved by the delivered table package.

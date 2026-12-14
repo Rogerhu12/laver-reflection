@@ -1,11 +1,41 @@
-import LTF.TOP2.BranchLeastWell
-import LTF.TOP2.BranchLeastOrdinal
+import LTF.TOP2.LanguageMergeTop
+import LTF.TOP2.LanguageMergeFront
 import LTF.TOP2.LanguageUniform
 import LTF.TOP2.LanguageFixed
-import LTF.TOP2.BranchDiagonal
 import LTF.TOP2.BranchInductive
+import LTF.TOP2.BranchLeastWell
+import LTF.TOP2.BranchLeastOrdinal
+import LTF.TOP2.LanguageChosen
+import LTF.TOP2.LanguageLeastRank
+import LTF.TOP2.LanguageBase
+import LTF.TOP2.BranchLeastOmega
+import LTF.TOP2.LanguageLeastOmega
+import LTF.TOP2.BranchJointExtra
+import LTF.TOP2.BranchFullBlocks
+import LTF.TOP2.BranchFullOrdinal
+import LTF.TOP2.BranchFullRise
+import LTF.TOP2.BranchFullChain
+import LTF.TOP2.LanguageBlocks
+import LTF.TOP2.LanguageNested
+import LTF.TOP2.LanguagePathLow
+import LTF.TOP2.LanguagePathMove
+import LTF.TOP2.LanguagePathFound
+import LTF.TOP2.LanguagePathCommand
+import LTF.TOP2.BranchTwo
+import LTF.TOP2.BranchTwoHistory
+import LTF.TOP2.LanguageTwo
 import LTF.TOP2.BranchColumns
 import LTF.TOP2.BranchLeastStage
+import LTF.TOP2.BranchDiagonal
+import LTF.TOP2.LanguageUpper
+import LTF.TOP2.LanguageUpperCut
+import LTF.TOP2.BranchJoint
+import LTF.TOP2.LanguageFullCover
+import LTF.TOP2.LanguageFullCopies
+import LTF.TOP2.LanguageFullBoxes
+import LTF.TOP2.BranchJointFull
+import LTF.TOP2.LanguageFullInput
+import LTF.TOP2.LanguageFullLive
 import LTF.TOP2.BranchPrograms
 import LTF.TOP2.BranchReplacement
 import LTF.TOP2.InterfaceAsymm
@@ -860,23 +890,103 @@ import LTF.TOP2.QuotientReading
 #check LTF.TOP2.Branch.tablesOfLimits
 #print axioms LTF.TOP2.Branch.tablesOfLimits
 
-#check LTF.TOP2.Branch.Bill.sameSignal
-#print axioms LTF.TOP2.Branch.Bill.sameSignal
-#check LTF.TOP2.Branch.Bill.together
-#print axioms LTF.TOP2.Branch.Bill.together
-#check LTF.TOP2.Branch.Fixed.atNames
-#print axioms LTF.TOP2.Branch.Fixed.atNames
-#check LTF.TOP2.Branch.FullInput.upperIff
-#print axioms LTF.TOP2.Branch.FullInput.upperIff
-#check LTF.TOP2.Branch.InductiveRank.fixed
-#print axioms LTF.TOP2.Branch.InductiveRank.fixed
-#check LTF.TOP2.Branch.InductiveRank.withColumn
-#print axioms LTF.TOP2.Branch.InductiveRank.withColumn
-#check LTF.TOP2.Branch.InductiveRank.stage
-#print axioms LTF.TOP2.Branch.InductiveRank.stage
+/-! Actual joint graded table and original consumers. -/
+#check LTF.TOP3.Command.Charge.onBad
+#print axioms LTF.TOP3.Command.Charge.onBad
+#check LTF.TOP3.Command.Heredity.Expiry.Shelter.fullCover
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Shelter.fullCover
+#check LTF.TOP3.Command.Heredity.Expiry.Copies.Double.same
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Copies.Double.same
+#check LTF.TOP3.Command.Heredity.Expiry.Boxes.fullBox
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Boxes.fullBox
+#check LTF.TOP3.Command.Heredity.Expiry.signedAt
+#print axioms LTF.TOP3.Command.Heredity.Expiry.signedAt
+#check LTF.TOP3.Command.Heredity.Expiry.atTrial
+#print axioms LTF.TOP3.Command.Heredity.Expiry.atTrial
+#check LTF.TOP3.Command.Heredity.Expiry.stageCutsOfLate
+#print axioms LTF.TOP3.Command.Heredity.Expiry.stageCutsOfLate
+#check LTF.TOP3.Command.Heredity.Expiry.stageCuts
+#print axioms LTF.TOP3.Command.Heredity.Expiry.stageCuts
+#check LTF.TOP2.Branch.FullInput.atBranch
+#print axioms LTF.TOP2.Branch.FullInput.atBranch
+#check LTF.TOP2.Branch.FullInput.onAnyContext
+#print axioms LTF.TOP2.Branch.FullInput.onAnyContext
 
-#print axioms LTF.TOP2.Branch.InductiveRank.well
-#print axioms LTF.TOP2.Branch.InductiveRank.indexes
-#print axioms LTF.TOP2.Branch.InductiveRank.localAt
-#print axioms LTF.TOP2.Branch.InductiveRank.Local.initial
+#check LTF.TOP2.Branch.FullInput.upperCut
+#print axioms LTF.TOP2.Branch.FullInput.upperCut
+#print axioms LTF.TOP2.Branch.FullInput.readHit
+#print axioms LTF.TOP2.Branch.FullInput.diagonalMap
+
+
+#print axioms LTF.TOP2.Branch.Bill.sameSignal
+#print axioms LTF.TOP2.Branch.InductiveRank.stage
 #print axioms LTF.TOP2.Branch.InductiveRank.Local.contains
+#print axioms LTF.TOP2.Branch.InductiveRank.above
+#print axioms LTF.TOP2.Branch.FullInput.firstFive
+#print axioms LTF.TOP2.Branch.FullInput.firstSeventeen
+#print axioms LTF.TOP2.Branch.FullInput.firstOfBound
+#print axioms LTF.TOP2.Branch.FullInput.firstOfLarger
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Added.cofinal
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Blocks.fullChain
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Short.paid
+#print axioms LTF.TOP2.Branch.FullInput.Nested.atBad
+#print axioms LTF.TOP2.Branch.FullInput.Nested.sequent
+#print axioms LTF.TOP2.Branch.FirstTwo.Initial.pairBound
+#print axioms LTF.TOP2.Branch.FirstTwo.Initial.history
+#print axioms LTF.TOP2.Branch.FullInput.Nested.produce
+
+/-! Actual extensional table-front candidate. -/
+#check LTF.TOP2.Branch.Merge.Base.extensional
+#print axioms LTF.TOP2.Branch.Merge.Base.extensional
+#check LTF.TOP3.Command.Heredity.Expiry.Gather.paidAll
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Gather.paidAll
+#check LTF.TOP3.Command.Heredity.Expiry.Power.paid
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Power.paid
+#check LTF.TOP2.Branch.Merge.Base.power
+#print axioms LTF.TOP2.Branch.Merge.Base.power
+#check LTF.TOP2.Branch.Grow.boundAt
+#print axioms LTF.TOP2.Branch.Grow.boundAt
+#check LTF.TOP2.Branch.Merge.Base.upper
+#print axioms LTF.TOP2.Branch.Merge.Base.upper
+#check LTF.TOP2.Branch.Merge.actualFront
+#print axioms LTF.TOP2.Branch.Merge.actualFront
+#check LTF.TOP2.Branch.Merge.T13
+#print axioms LTF.TOP2.Branch.Merge.T13
+#check LTF.TOP2.Branch.Merge.T14
+#print axioms LTF.TOP2.Branch.Merge.T14
+#check LTF.TOP2.Branch.Merge.T15
+#print axioms LTF.TOP2.Branch.Merge.T15
+#check LTF.TOP2.Branch.Merge.T16
+#print axioms LTF.TOP2.Branch.Merge.T16
+#check LTF.TOP2.Branch.Merge.T17
+#print axioms LTF.TOP2.Branch.Merge.T17
+#check LTF.TOP2.Branch.Merge.build
+#print axioms LTF.TOP2.Branch.Merge.build
+
+/-! Original-context table obligations and exact Top.top consumers. -/
+#check LTF.TOP2.Branch.Merge.allTests
+#print axioms LTF.TOP2.Branch.Merge.allTests
+#check LTF.TOP2.Branch.Merge.allSeven
+#print axioms LTF.TOP2.Branch.Merge.allSeven
+#check LTF.TOP2.Branch.Merge.onOriginal
+#print axioms LTF.TOP2.Branch.Merge.onOriginal
+#check LTF.TOP2.Branch.Merge.fieldsIff
+#print axioms LTF.TOP2.Branch.Merge.fieldsIff
+#check LTF.TOP2.Branch.Merge.allWidths
+#print axioms LTF.TOP2.Branch.Merge.allWidths
+#check LTF.TOP2.Branch.Merge.Original.tables
+#print axioms LTF.TOP2.Branch.Merge.Original.tables
+#check LTF.TOP2.Branch.Merge.Original.T13
+#print axioms LTF.TOP2.Branch.Merge.Original.T13
+#check LTF.TOP2.Branch.Merge.Original.T14
+#print axioms LTF.TOP2.Branch.Merge.Original.T14
+#check LTF.TOP2.Branch.Merge.Original.T15
+#print axioms LTF.TOP2.Branch.Merge.Original.T15
+#check LTF.TOP2.Branch.Merge.Original.T16
+#print axioms LTF.TOP2.Branch.Merge.Original.T16
+#check LTF.TOP2.Branch.Merge.Original.T17
+#print axioms LTF.TOP2.Branch.Merge.Original.T17
+#check LTF.TOP2.Branch.Merge.originalTop
+#print axioms LTF.TOP2.Branch.Merge.originalTop
+#check LTF.TOP2.Branch.Merge.Original.top
+#print axioms LTF.TOP2.Branch.Merge.Original.top
