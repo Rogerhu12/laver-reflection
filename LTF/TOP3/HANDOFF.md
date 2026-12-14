@@ -19,7 +19,7 @@ Root reviewed each complete job log. All six library gates, including both repla
 ## Branches and current checks
 
 integration/TOP-3 retains 30f4c19 plus evidence-only e1b87cf5835701db7d8db9dd44a2fe9639acfecc. integration/TOP-3-internal retains 6ef3e84 plus 42c695b585b2f3ce26b39818f4b90742bae8311b. integration/TOP-3-host retains accepted 584e9a7.
-integration/TOP-3-finite is the joint candidate, preserving accepted Stage and Unit. Parent 04df7c184502e039df1d258649978b16981964dc failed run 49331409063, job 151801287747 at SeparationBind, RelationApply, RelativeSecond, ActivationWrite, NameSetup and NameStarts. This revision supplies explicit world binders, the rectangular pair bound, remaining arithmetic definability constructors and qualified syntax fresh variables. No statement or budget changes. Complete joint acceptance remains pending.
+integration/TOP-3-finite is the joint candidate, preserving accepted Stage and Unit. Parent b9c25812dbc94b381d985a01d5e5768b256d84bb failed run 49332392958, job 151804820860 at RelationApply, ActivationResult, NameRecursive and NameBlock. This revision gives full world binders and explicit nested existential types. SeparationOrigin, RelativeSecond, the arithmetic Setup and activation through Requests compiled. Statements and budgets are unchanged; complete joint acceptance remains pending.
 
 ## Accepted scope and limits
 

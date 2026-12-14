@@ -25,7 +25,7 @@ theorem ready (p : Env.Finite P b) (g : Activated P raw rank m)
     a.base p g o,a.requests p g⟩
 
 theorem read (r : Ready T h m) :
-    ∃ b (P : Slots T h M) raw rank, Env.Finite P b ∧
+    ∃ b : M, ∃ P : Slots T h M, ∃ raw : M → M → M → Prop, ∃ rank : M → M, Env.Finite P b ∧
       Activated P raw rank m ∧ Original P raw rank := by
   obtain ⟨b,e,a,f,g,t,z,c⟩ := r
   refine ⟨b,slots a,Mem s b e,level s e,finite a,

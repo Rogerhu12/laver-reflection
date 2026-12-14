@@ -75,7 +75,9 @@ theorem replacementLine {Sg : M → Sign (Point.frame c.series (slots p d))}
   have stable : (comparison.comparison.paired p d).Bound a (Sg a) := by
     intro w z path bad
     exact comparison.formula q f readEq readMem mem a (argL (argR h)) wf path bad
-  refine Closes.weaken ?_ (lineRoom a u x y o)
+  intro w₀ z₀ path₀ bad₀
+  refine Closes.weaken (A := (Test.top (Point.frame c.series (slots p d))).both
+    (Sg (arrow (equal x y) (arrow a u))).neg) ?_ (lineRoom a u x y o) path₀ bad₀
   apply (f.imp h).introduce
   apply (f.imp (argR h)).introduce
   rintro w t path ⟨⟨⟨_,eq⟩,yes⟩,no⟩

@@ -46,9 +46,9 @@ theorem bodyAnswer (p₁ : lt (num 1) h) (i j q : Fin m)
   have b : Load y (num j.val) (beta k) := own.2.1
   obtain ⟨z,r,no⟩ := own.2.2
   obtain ⟨c,gs⟩ := get u (exLow hc).1
-  exact invalidate g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u q)
+  exact fun {_} step => invalidate g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u q)
     (B.ArithGraph.fresh m) (a.alt hit (apart i)) (b.alt hit (apart j)) (r.alt hit (apart q))
-    gs no.mp (exLow hc).2
+    gs no.mp (exLow hc).2 step
 
 theorem recursionAnswer (p₁ : lt (num 1) h) (i j q : Fin m)
     (xs : Load w (num i.val) (beta x)) (ys : Load w (num j.val) (beta k))

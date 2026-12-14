@@ -19,7 +19,8 @@ open LTF.B.HeadCheck LTF.I.References LTF.B.Raw.ZACode
 
 theorem pairedSeparation (C : Chain T h H l X) (pos : lt (num 0) h)
     (hi : lt d H) (mark : le (num 2) d) :
-    ∃ b (P : Slots T h M) raw rank (p : Env.Finite P b) v,
+    ∃ b : M, ∃ P : Slots T h M, ∃ raw : M → M → M → Prop, ∃ rank : M → M,
+    ∃ p : Env.Finite P b, ∃ v : M,
     Activated P raw rank s ∧ Original P raw rank ∧
     Good C.series (Env.edit p d) (Env.atom C.series d b raw) v d ∧
     Logic d (Test.top (Point.frame C.series (Env.slots p d)))

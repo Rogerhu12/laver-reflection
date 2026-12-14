@@ -41,8 +41,10 @@ theorem blockSucc (h : BlockOK J k x (S d) p) : BlockOK J (S k) x d (wrap d p) :
   · obtain ⟨i,rfl⟩ := ok
     have no : ¬ Accept k x (pair i a) :=
       fun yes => bad ((I.Translate.PrefixPA.succ ..).mpr ⟨i,yes⟩)
-    have body := h _ (drops_next i da) no _ (prepend own hit load) (conjLow small).2
-    exact .inr (Test.after first (le_add_left ..) (fun part => body part rfl))
+    right
+    apply Test.after first (le_add_left _ p)
+    intro z' part
+    exact h _ (drops_next i da) no _ (prepend own hit load) (conjLow small).2 part rfl
   exact .inl (nat.no ok first (le_add_right ..))
 
 theorem BlockOK.reject (h : BlockOK J k x (num 0) p)
