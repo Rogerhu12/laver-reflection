@@ -1753,3 +1753,16 @@ Archived run `49398289838`, job `152040767967`, compiled every WindowObstruction
 `RankTailWindowNegative` consumes the actual least-window failure, Candidate, Mask and Cover and eliminates both real source-exit branches whenever the negative target source is inside that major's own window. A literal negative target at the displayed failed row satisfies this point bound automatically. A general lower-degree alias may only be known in its larger lower-degree window; that case remains open. Neither a false bit nor same-key equality is treated as an unrestricted negative-source transport theorem.
 
 This corrected batch and its two new modules await remote whole-tree CI. The three original Origin obligations remain open.
+
+
+## 2026-12-14 — small checked tapes excluded in the unchanged original local context
+
+Accepted `e1866b18d9fbef0ea149ab4af1e506de715b3187`: run `49398980686`, job `152043223119`, artifact `16813095593`; SHA256 `f6551f9e410c015611db26097c0fbdb5754f5fb51dbd9a03d5b784f8a6efba6b`. Exact-project evidence checks 2123 modules / 283216 lines / 74536 safe declarations / 51647 theorems. The original checker/source modules, actual same-table reading and planned-window negative consumer all passed the four default gates. Only the three permitted axioms; no replay; actual comparator skipped.
+
+`OnePointConclusion` extracts the real conclusion bound from all five actual checker heads. `OnePointSpecialBounds` uses the literal sigmaHat subtemplate inside the original SigmaGraph output to exclude the special translation below the formula bound; it assumes no standard registers or period truth.
+
+`OnePointOriginal.checkedZero` starts from the original Outer.checked predicate, recovers the actual instance graph and ordinary translation, and proves that the original arithmetic block has zero existential prefix and its original matrix holds at its original assignment. The proof uses the actual internal substitution certificate and Source.Cell semantics. `zeroHit` uses that assignment itself as the zero-length witness in the same original trial; the original witness bound is vacuous, and the exact old payload is retained.
+
+The principal new endpoint is:
+`Original.localBound (p : I.Plan) (rho : Fin 6 -> M) (ctx : SatCtx rho (H6.Time.localCtx p)) : le Bounds.proofLimit (rho 3)`.
+`Original.noSmallPA` states the same fixed tower(13) lower bound as a PA sequent in the unchanged Time.localCtx. It consumes the accepted source and failed final trial already present there, without adding schemeAt, LT, a different reader, or a new trial. The large-host clock consequences remain to be connected. These three new files await remote CI; none is claimed as one of the original three Origins.
