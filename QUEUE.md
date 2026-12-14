@@ -3,6 +3,12 @@
 **OPEN** · All sessions use this one file on branch `queue`.
 [Current main](https://github.com/Rogerhu12/laver-reflection/tree/main) · [Independent target](https://github.com/Rogerhu12/laver-reflection/blob/main/src/Challenge/LaverReflectionChallenge.lean) · [Full checks](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml)
 
+## CI policy for every session and branch
+
+**Effective 15 December 2026 (Taipei). Do not run kernel replay.** This applies to local work, CI, handoffs, integration and FINAL. Do not invoke `leanchecker` in either mode, restart an older workflow with those steps, or wait for replay evidence. Earlier handoffs and run descriptions are historical. This update supersedes all previous replay instructions.
+
+Before pushing, fetch your branch and use the updated workflow and inventory checks. If an old branch still has replay steps, take the current CI files from the updated main revision first. Retain the normal Lean build at default budgets, independent statement check, exact joint imports, declaration and axiom audit, and the actual final comparator. Report only the checks that ran. No proof input or ownership changes.
+
 ## Current round of Pro sessions
 
 **Owner update, 14 December 2026. Every Pro session in this round has a directed assignment after delivery.** This takes priority over the general next-row loop in the README and below.
@@ -21,7 +27,7 @@
 
 **Remote check relay · 12:30 UTC, 2026-12-14.** For the owner while direct log access is unavailable. Use only for the cited revisions.
 
-- IMPORT `8c2781e` · [job 151602815053](https://github.com/Rogerhu12/laver-reflection/actions/runs/49275020384/job/151602815053) ended CANCELLED at 12:28:53 UTC. GraphQL shows build, statement, joint and axiom audit success. Full replay was still in progress and fresh replay was pending. The same revision still needs a full check. Keep the exact inputs and default heartbeats.
+- IMPORT `8c2781e` · [job 151602815053](https://github.com/Rogerhu12/laver-reflection/actions/runs/49275020384/job/151602815053) ended CANCELLED at 12:28:53 UTC. GraphQL shows build, statement, joint and axiom audit success. Full replay was still in progress and fresh replay was pending. Check the same proof under the updated workflow. Do not rerun that cancelled job. Keep the exact inputs and default heartbeats.
 - EXPORT `cc4d2bb` · [job 151630737849](https://github.com/Rogerhu12/laver-reflection/actions/runs/49283018768/job/151630737849) failed during build. Four diagnostics under `LTF/EXPORT`. In `SharedValueOutside.lean:73:17,77:17` the type of h is `occurs v p = false` or the q variant, expected `false = false`. In `SharedPrimitiveNames.lean:124:9` the remaining goal is `↑3 = 3`. In `SharedPrimitiveBounds.lean:74:72` omega kept `↑i` and `↑↑⟨i, ⋯⟩` separate, with the former at least 8 and the latter between 0 and 7.
 
 UG2-c57c retains both conversion checks. The [current transfer instructions](#current-round-of-pro-sessions) apply once both have been accepted.
@@ -93,7 +99,7 @@ These three batches run in parallel on one interpretation. See [current ownershi
 
 Start from [the checked baseline](https://github.com/Rogerhu12/laver-reflection/tree/c28bca64892ab7a1ceb7cb9462b22888b868ab88) or a checked descendant. Read [the known obstructions and partial results](https://github.com/Rogerhu12/laver-reflection/blob/c28bca64892ab7a1ceb7cb9462b22888b868ab88/tasks/next/H6.md#L43-L71). Use the same K, l, r, V, W, e and the same internal numeral throughout. TOP-1 owns their representation. TOP-2 owns L, R, U at each internal width. TOP-3 uses those relations and one image assignment t per source s, chosen before the formula. Keep the original height, contexts and quantifiers.
 
-While another construction is pending, prove the reusable lemmas and child assembly over its precise inputs. Post the first useful checked declaration and the needed upstream type. Discharge all parameters at TOP. Preserve the [original Challenge](https://github.com/Rogerhu12/laver-reflection/blob/c28bca64892ab7a1ceb7cb9462b22888b868ab88/src/Challenge/LaverReflectionChallenge.lean#L488-L519), default heartbeats, audit and both replays. Each worker fixes its own remote build failures. Link the actual declaration, revision and run for each completed batch. A direct proof of the final sign supersedes any unnecessary intermediate work.
+While another construction is pending, prove the reusable lemmas and child assembly over its precise inputs. Post the first useful checked declaration and the needed upstream type. Discharge all parameters at TOP. Preserve the [original Challenge](https://github.com/Rogerhu12/laver-reflection/blob/c28bca64892ab7a1ceb7cb9462b22888b868ab88/src/Challenge/LaverReflectionChallenge.lean#L488-L519), default heartbeats, joint imports and axiom audit. Each worker fixes its own remote build failures. Link the actual declaration, revision and run for each completed batch. A direct proof of the final sign supersedes any unnecessary intermediate work.
 
 | Batch | Estimated new lines | Delivery on the same interpretation | Evidence |
 | --- | ---: | --- | --- |
@@ -363,7 +369,7 @@ Base [`c114194`](https://github.com/Rogerhu12/laver-reflection/commit/c114194d12
 
 已读c48已知job完整错误日志；修Normal命名与Reverse实际函数/三层关闭步骤，继续远端核验，不新增预算。
 
-闭合候选已推：Shared.Fixed.data及固定ZF树接入同一原u的独立writer，Assembly.uniform/tape/upper均无剩余证明输入。已修830日志根并分拆幂图读取；待本SHA完整CI与公理/两遍回放验收。GraphQL通道待工作环境恢复。
+闭合候选已推：Shared.Fixed.data及固定ZF树接入同一原u的独立writer，Assembly.uniform/tape/upper均无剩余证明输入。已修830日志根并分拆幂图读取；待本 SHA 完成编译、联合导入和公理审计。GraphQL通道待工作环境恢复。
 
 IMPORT now factors the scoped addition comparison through an exact syntactic normalization at default budgets. The remaining WitnessAligned normalization is being repaired from the previous run's actual errors.
 
@@ -376,7 +382,7 @@ The solution may not import the open Challenge or depend on placeholders.
 Check the unchanged [comparator configuration](https://github.com/Rogerhu12/laver-reflection/blob/main/src/Challenge/comparator.json).
 The final solution comparison must actually run and pass. Check the axiom
 closure against `propext`, `Quot.sound` and `Classical.choice` and verify
-the full build and kernel replay. Record the main commit and the successful
+the full build, joint imports and declaration audit. Record the main commit and the successful
 run in FINAL before marking the queue **CLOSED**. A partial assembly, a
 passing library build with the comparator skipped, or no immediately
 available rows all leave the queue **OPEN**.
