@@ -49,12 +49,12 @@ These object mappings do not constitute theorem acceptance.
 
 ## Additive Full commands and three nested limits: reviewed, uncompiled
 
-- BranchJointExtra.lean: 759e9e94fa84b04cd1dcf502c132fecbd58f7d98
+- BranchJointExtra.lean: 3b661c5c324c8c98bab07394231db044ce7400a6
 - BranchFullBlocks.lean: 2f8b7c3eb4750e621a95b570d01f78213f0ba4d9
 - BranchFullOrdinal.lean: ef764d54db0240b5bc9d8797e7709bd02c8e96a2
 - BranchFullRise.lean: 46ee152b9b72482d81fe91f37ae84a9299248311
 - BranchFullChain.lean: 4080cabc689754198d4c1a52da252c92e3d8897f
-- LanguageBlocks.lean: d5b34ff35d3ab0384e4b0a0bf1e17c679d86acb0
+- LanguageBlocks.lean: cd8c0c80888b24d043200f408746bd5746a9232d
 - LanguageNested.lean: 745b0428cb97e7e6324e4363571c4878a93a7202
 
 ## Path commands under current review, not included in this source tree
@@ -62,4 +62,25 @@ These object mappings do not constitute theorem acceptance.
 - LanguagePathLow.lean: 039d7d674d193b5878463c582e19450c3bb0123c
 - LanguagePathMove.lean: 2d52feb3b3cbd0c384365734b4c4d36f877bf881
 - LanguagePathFound.lean: eebd2351148a1c3c0c4a2d797f2b1c48ef754b5e
-- LanguagePathCommand.lean: d7b58a6208331702f7762671e431892725ab0fa9
+- LanguagePathCommand.lean: 130618cfde671b26a2f75830f31465f4676a11bd
+
+- BranchTwo.lean: e5c6b161e8625c4f415113adfe5d087c0dad48f1
+- BranchTwoHistory.lean: f2b677bcca7605a8ec970ab9df1ad0d9da568a8f
+- LanguageTwo.lean: 43012d6fd7e9423647fbd5e6da0082d3c52713bd
+- LanguagePathOrdinal.lean: 460e1e387a2df822e6789e9709a8535c15343022
+- LanguagePathHeight.lean: 32f4b0383fca0ddb2f6c0866717dce765465a408
+
+## Horizon repair drafts: independently reviewed, uncompiled
+
+- BranchHorizon.lean: 43dc2b55b81b59b3ea90df57f4545cc785d6ed4d
+- BranchHorizonPath.lean: f14ad0a49a8a770b54d6962eddf1269cc2470e18
+- BranchHorizonClimb.lean: aa1ce8f33e6115568b3fadcd4354b3a9267f1926
+- BranchHorizonValues.lean: 2b6d8ae03b4900b00724369d4c87068cb0321593
+- BranchHorizonMatch.lean: 9ce98868bc7816c2a04bcb8c34bb7ebaab549824
+- BranchHorizonNoLoop.lean: 939d942c92648867dece1c07f62e2f34ad84fcde
+- BranchHorizonGap.lean: 6e7fabeba20927e701a7f920ed35b49338c13ba2
+- BranchHorizonLimit.lean: af9c892c758fd2ee4157ad86cb091b916663a31a
+- BranchHorizonCompare.lean: b5a639dbd2ced3ca90d97b0f485afbdd7c01a73c
+
+These alter the initial observation and only treat the first infinite block.
+The full Book/Scale, higher blocks and original Foundation remain open.

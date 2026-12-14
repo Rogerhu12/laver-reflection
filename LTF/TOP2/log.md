@@ -348,3 +348,12 @@
   Preserve finite4891cf6 and Full362f877 running jobs. Matrix8af reached our
   code after accepted T3 dependencies; its sole root is Ext qualification
   and concrete specialization, being repaired without budget changes.
+
+- T2-Q: exact4a22e8c passed all current library gates, run49371755157,
+  job151946162641, artifact16799916867:1455/53565/36329, three permitted
+  axioms. Root checked full archived log and actual ledger; no replay,
+  comparator skipped. Both least-column foundation/ordinal modules accepted.
+  Save reviewed nested-limit and actual two-power drafts, not as acceptance.
+  Finite b80c13a and Full2ff99e0 apply actual root fixes after their cold
+  builds ended. Matrixbd91f38 repairs its next sole namespace diagnostic.
+  Queue race reread preserved COORD's new exact lower-consumer instructions.

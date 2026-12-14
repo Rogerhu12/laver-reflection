@@ -4,14 +4,14 @@ Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
 
 ## Accepted evidence and rules
 
-Accepted proof: 3977fc641362ac0181458e053bf6da372d17fcf4.
-Run49370220663, job151940713967, artifact16797543972 passed default build,
+Accepted proof: 4a22e8c2ada2c08ef2fcbacf895165cd1a3aa69d.
+Run49371755157, job151946162641, artifact16799916867 passed default build,
 independent statement, exact all-module joint imports and declaration/axiom
-audit: 1453 modules, 53528 safe declarations, 36300 theorems; only propext,
+audit: 1455 modules, 53565 safe declarations, 36329 theorems; only propext,
 Classical.choice and Quot.sound. Root read the full archived log and real
-ledger. Digest6da6189e7bea74fb2dd01063e864c3cb6b07332e4fc88affe6c97beff7b29839.
+ledger. Digest18d5d337806e5e4ccaeb696986f3eab1598e80b4df842a72fd6583539307014d.
 No replay; final comparator SKIPPED. No full TOP-2 delivery.
-Prior f99a021 acceptance and receipt comment7710127474 remain in the log.
+Prior3977fc6 acceptance receipt: issue1 comment7711138416.
 
 Native public partial clone/pull resumed. Main read/pulled at
 bbd3d1db31f505b567e38660caf3bd06e0637cff; root README blob
@@ -220,7 +220,7 @@ deleting any represented falling set from a bound proves G.W in the least
 columns; local extensionality and the actual rank bound then identify closed
 ordinal initial segments and contain every internal natural in each limit.
 These are conditional consequences of the actual Bound/LocalExt inputs,
-which remain open. The two new modules require their own exact validation.
+which remain open. Both new modules passed every current gate at4a22e8c.
 
 The seven additive Full command/nested-limit source objects returned by the
 current reviewers are saved in DRAFTS.md. They preserve one new stream
@@ -229,3 +229,23 @@ limits. Their isolated Full dependency is still building; no acceptance yet.
 Matrix8af2b2e failed only in BranchMatrixExt: local B namespace shadow and
 concrete-code reduction. The reviewed abstract-code repair preserves every
 formula, clock and default budget; its next exact combined run is required.
+
+## Current remote repairs and saved positive work
+
+Finite b80c13a6bb562ba17931efcbf804010cdcfe0995 and Full
+2ff99e05a7189f8bba1cb4a88b43720791708ded apply only the observed explicit
+endpoint/binder errors in the common BranchJoint; Full also fixes the final
+Cover Valid wrapper. Their initial jobs finished and the exact repairs now
+need validation. Matrixbd91f3898b7a9737efdb0d00b5c9040e939a5efd qualifies
+Names.Fits after Ext compiled; Foundation is still blocked/unaccepted.
+
+DRAFTS records the seven reviewed same-stream nested-limit files and the
+next actual two-power and Horizon source objects. None is credited before
+its exact combined gates. A possible higher-power obstruction is under
+investigation; no full selected countercontext or global failure is claimed.
+
+Queue98c077c5a295227b3474bfb4fbd79abad80b7c01 was updated after a CAS race.
+Read COORD's common lower consumer: one Form8 P at n,q,z,r,i,d,a,b, one
+Reader with predicate=Priced.output P, actual suffix cost and original host,
+plus exact BlockRules/coordinates/cover. Logical rates alone are not old
+Origin proofs. TOP-2 ownership and original target remain unchanged.
