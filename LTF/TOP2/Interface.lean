@@ -43,10 +43,10 @@ structure Premises (a : I.Levels) (Δ : Context 14) : Prop where
   target : Proof Δ (Top.targetRank a)
 
 /-- The limit ranks supply the bounds. Only ordered pairing and the
-literal separation scheme are used outside the rank histories. -/
+seven fixed separation instances are used outside the rank histories. -/
 structure Support (r : α → α → Prop) : Prop where
   pairs : ∀ x y, ∃ w, Pair r w x y
-  separation : ∀ p, B.Valid r (B.ZAx.sep p).form
+  separation : TableSeparation r
 
 /-- All representation inputs are supplied at the original six names,
 before the width binder. No language, table, or power row is requested. -/
@@ -67,7 +67,7 @@ def Triple (r : α → α → Prop) (n V W F S T : α) :=
 theorem construct {θ : Nat → α} (H : Histories r θ)
     (C : Support r) {n : α} (hn : InOmega r n) :
     ∃ F S T, Triple r n (θ 3) (θ 4) F S T :=
-  tablesAtLimits H.left H.source H.right H.target hn C.pairs C.separation
+  tablesAtLimitsOfTests H.left H.source H.right H.target hn C.pairs C.separation
 
 section Models
 variable {M : Type} [Ops M] {ρ : Fin 8 → M}

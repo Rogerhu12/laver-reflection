@@ -1,4 +1,4 @@
-import LTF.TOP2.LanguageComprehension
+import LTF.TOP2.LanguageCuts
 import LTF.TOP2.TableBound
 
 /-!
@@ -98,6 +98,36 @@ theorem atLimit (lim : G.Limit r t) (stage : Stage r t W)
 
 end Assignments
 
+/-- The separation matrices are the same in every model. Codes for the
+language, the range bound and the five table predicates have no model
+or interpretation parameters. Each code binds its own local slots. -/
+def tableMatrices : List B.Fm :=
+  languageMatrix.body :: Assignments.rangeMatrix.body :: CutSyntax.compiled.formulas
+
+theorem tableMatrices_length : tableMatrices.length = 7 := rfl
+
+def TableSeparation (r : α → α → Prop) :=
+  ∀ p ∈ tableMatrices, B.Valid r (B.ZAx.sep p).form
+
+namespace TableSeparation
+
+theorem ofAll (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) : TableSeparation r :=
+  fun p _ => sep p
+
+theorem language (sep : TableSeparation r) :
+    B.Valid r (B.ZAx.sep languageMatrix.body).form :=
+  sep _ (.head _)
+
+theorem range (sep : TableSeparation r) :
+    B.Valid r (B.ZAx.sep Assignments.rangeMatrix.body).form :=
+  sep _ (.tail _ (.head _))
+
+theorem cuts (sep : TableSeparation r) (n W F : α) : TableCuts r n W F :=
+  CutSyntax.compiled.cuts (fun p h => sep p (.tail _ (.tail _ h))) n W F
+
+end TableSeparation
+
+#print axioms TableSeparation.cuts
 #print axioms Assignments.bounded
 #print axioms Assignments.inLimit
 #print axioms Assignments.atLimit

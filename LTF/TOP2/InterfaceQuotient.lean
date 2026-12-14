@@ -6,7 +6,9 @@ import LTF.TOP2.QuotientSeparation
 # The table input on the supplied raw edge
 
 For the table construction it suffices to construct the quotient,
-its ordered pairs, and the quotient separation scheme on the raw edge.
+its ordered pairs, and seven quotient separation tests on the raw edge.
+The raw proof uses four cuts to build the quotient and one raw formula
+for each of the seven tests. All eleven precede the width binder.
 
 An independent power-set lemma is also useful for stronger operations.
 A quotient subset can be represented outside the chosen raw set, so
@@ -92,9 +94,24 @@ open LTF.L1.Rows (env edge)
 open Interpretation (Realization)
 variable {a : I.Levels} {Δ : Context 14}
 
+/-- Four cuts for similarity, then the language cut, the assignment
+range cut and the five cuts for the partial satisfaction construction. -/
+def rawTableMatrices : List B.Fm := Quotient.rawMatrices tableMatrices
+
+theorem rawTableMatrices_length : rawTableMatrices.length = 11 := by
+  rw [rawTableMatrices,Quotient.rawMatrices_length,tableMatrices_length] <;> rfl
+
+def RawTableSeparation (r : α → α → Prop) :=
+  ∀ p ∈ rawTableMatrices, B.Valid r (B.ZAx.sep p).form
+
+theorem supportOfTests (L : G.Level r) (sep : RawTableSeparation r) :
+    Support L.mem :=
+  ⟨Quotient.orderedPairs L,
+    Quotient.quotientSeparationOfTests L (tests := tableMatrices) sep⟩
+
 theorem supportOfRaw (L : G.Level r) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
     Support L.mem :=
-  ⟨(Quotient.rowsOfSeparation L (sep _)).op,fun p => Quotient.quotientSeparation L p sep⟩
+  supportOfTests L (fun p _ => sep p)
 
 /-- The quotient at the original fourteen-slot assignment needs no
 new labels, power set, action or quotient separation assumption. -/
@@ -107,25 +124,45 @@ theorem inputOfRealized (supply : Realized a Δ) : Input a Δ := by
   obtain ⟨D,sep⟩ := supply M σ ctx
   exact ⟨D.level.World,D.level.mem,⟨D.reading⟩,supportOfRaw D.level sep⟩
 
-/-- With the literal well-foundedness and similarity tests, even the
-level and its link relation are constructed from raw rows and separation. -/
+/-- All representation assumptions hold at the original six labels.
+The statements use the raw arithmetic edge with literal equality. -/
+def FixedRawInput (a : I.Levels) (Δ : Context 14) :=
+  ∀ (M : Type) [Ops M] [IsPA M] (σ : Fin 14 → M), SatCtx σ Δ →
+    G.Rows (edge a (env 6 σ)) ∧ RawTableSeparation (edge a (env 6 σ))
+
+theorem inputOfFixedRaw (upper : a.upper = Endpoint.Raw.well a.edge)
+    (same : a.sim = Endpoint.Raw.sim a.edge) (supply : FixedRawInput a Δ) : Input a Δ := by
+  intro M _ _ σ ctx
+  obtain ⟨rows,sep⟩ := supply M σ ctx
+  let L := Quotient.levelOfTests (tests := tableMatrices) rows sep
+  have D := Interpretation.realizeRaw a (env 6 σ) L upper same
+  exact ⟨L.World,L.mem,⟨D.reading⟩,supportOfTests L sep⟩
+
+theorem componentsOfFixedRaw (upper : a.upper = Endpoint.Raw.well a.edge)
+    (same : a.sim = Endpoint.Raw.sim a.edge)
+    (supply : FixedRawInput a Δ) (P : Premises a Δ) : Components a Δ :=
+  components (inputOfFixedRaw upper same supply) P
+
+/-- A supplier of the entire scheme may specialize to these fixed tests. -/
 def RawInput (a : I.Levels) (Δ : Context 14) :=
   ∀ (M : Type) [Ops M] [IsPA M] (σ : Fin 14 → M), SatCtx σ Δ →
     G.Rows (edge a (env 6 σ)) ∧ ∀ p, B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form
 
 theorem inputOfRaw (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge) (supply : RawInput a Δ) : Input a Δ := by
-  apply inputOfRealized
+  apply inputOfFixedRaw upper same
   intro M _ _ σ ctx
   obtain ⟨rows,sep⟩ := supply M σ ctx
-  exact ⟨Interpretation.realizeRaw a (env 6 σ)
-    (Quotient.levelOfSeparation rows sep) upper same,sep⟩
+  exact ⟨rows,fun p _ => sep p⟩
 
 theorem componentsOfRaw (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge)
     (supply : RawInput a Δ) (P : Premises a Δ) : Components a Δ :=
   components (inputOfRaw upper same supply) P
 
+#print axioms rawTableMatrices_length
+#print axioms supportOfTests
+#print axioms componentsOfFixedRaw
 #print axioms supportOfRaw
 #print axioms inputOfRealized
 #print axioms componentsOfRaw

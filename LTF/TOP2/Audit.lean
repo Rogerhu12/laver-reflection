@@ -49,3 +49,9 @@ import LTF.TOP2.QuotientReading
 #check LTF.TOP2.tablesAtLimits
 #print axioms LTF.TOP2.Assignments.inLimit
 #print axioms LTF.TOP2.tablesAtLimits
+
+#check LTF.TOP2.Interface.rawTableMatrices_length
+#check LTF.TOP2.Interface.RawPA.fixedComponents
+#print axioms LTF.TOP2.Quotient.levelOfTests
+#print axioms LTF.TOP2.Quotient.quotientSeparationOfTests
+#print axioms LTF.TOP2.Interface.RawPA.fixedComponents
