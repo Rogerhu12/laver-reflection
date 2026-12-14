@@ -310,8 +310,23 @@ spelling and assignment. `GenericBinder`, `SeedFilter` and
 `SeedDistribution` reconstruct a fixed-binder table from an explicitly
 definable seed preserving old leaf signs and freshness. Table existence
 is proved by internal induction rather than added as a hypothesis.
-The raised seed is concrete; preserving the previous logical families
-through repeated repairs is still being proved. No simultaneous
+`SeedAlignment` and `SeedRules` supply actual-key agreement and the
+fixed-binder rules for a generic definable seed. `SeedPatch`, `SeedMixed`
+and `SeedOrigin` reconnect genuine old universal sources, without bounding
+their source codes by the new table cutoff. `SeedRank` proves comparison
+on every lower-degree Boolean hull, across all source assignments.
+`RaiseFilter.restore` rebuilds the table with the chosen second-binder
+universal true, retaining the entire original support, the first binder's
+distribution family and every equality-substitution rule.
+`RaisedAllInst.repair` restores every binder's self-instantiation and all
+raw safe instantiations in this same rebuilt table. It also gives every
+second-binder distribution row sharing that one chosen consequent.
+This does not yet close the whole second-binder distribution family.
+`CounterBranch` obtains actual least-update counterexamples from a failure
+of original positivity and actual lower-support compatible tables.
+`FinitePreference` and `RankPreference` prove internal finite lexicographic
+maximization. Applying them still requires a concrete candidate family
+closed under repair; this closure is not assumed or claimed. No simultaneous
 all-binder distribution, new generalization, or exact Origin input is
 claimed here. These latest sources remain candidates until remote
 compilation, audit and both replays have completed at one SHA.
