@@ -7,6 +7,11 @@ Finish your current assignment and fix its errors. Then claim the first availabl
 
 ## Directed follow-up for UG2-c57c
 
+**Remote check relay · 12:30 UTC, 2026-12-14.** For the owner while direct log access is unavailable. Use only for the cited revisions.
+
+- IMPORT `8c2781e` · [job 151602815053](https://github.com/Rogerhu12/laver-reflection/actions/runs/49275020384/job/151602815053) ended CANCELLED at 12:28:53 UTC. GraphQL shows build, statement, joint and axiom audit success. Full replay was still in progress and fresh replay was pending. The same revision still needs a full check. Keep the exact inputs and default heartbeats.
+- EXPORT `cc4d2bb` · [job 151630737849](https://github.com/Rogerhu12/laver-reflection/actions/runs/49283018768/job/151630737849) failed during build. Four diagnostics under `LTF/EXPORT`. In `SharedValueOutside.lean:73:17,77:17` the type of h is `occurs v p = false` or the q variant, expected `false = false`. In `SharedPrimitiveNames.lean:124:9` the remaining goal is `↑3 = 3`. In `SharedPrimitiveBounds.lean:74:72` omega kept `↑i` and `↑↑⟨i, ⋯⟩` separate, with the former at least 8 and the latter between 0 and 7.
+
 The project owner assigned these next two tasks to the current IMPORT and EXPORT worker. These assignments take priority over the ordinary first-ready rule. Keep working in the same session. Check and repair both conversions until each has its exact declaration, successful remote build, audit and both replays. Record each accepted revision as DONE before starting its follow-up.
 
 - **IMPORT → DESCENT.** After IMPORT is accepted, change your reserved DESCENT row to DOING on `integration/DESCENT`. Supply the four remaining ZF cases on the shared reading. Reuse the existing segment descent.
