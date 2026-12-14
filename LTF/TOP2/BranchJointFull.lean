@@ -133,7 +133,8 @@ private theorem openedSep (tbl : Certified c g p v d) (logic : Legal c g p v hi)
       LTF.TOP3.Command.Valid (Test.top _) (verdict c g p v hi) (request a) (request a) := by
     intro l z v' step bad
     exact Closes.weaken (fullSeparation tbl logic mark w l) (quantPrice _ _) step bad
-  exact logic.closeCover _ low base
+  intro u v path bad
+  exact logic.closeCover _ low base path bad
 
 private theorem openedRepl (tbl : Certified c g p v d) (logic : Legal c g p v hi)
     (mark : le (num 2) d)
@@ -144,7 +145,8 @@ private theorem openedRepl (tbl : Certified c g p v d) (logic : Legal c g p v hi
       LTF.TOP3.Command.Valid (Test.top _) (verdict c g p v hi) (replacement a) (replacement a) := by
     intro l z v' step bad
     exact Closes.weaken (fullReplacement tbl logic mark w l) (quant33 _ _) step bad
-  exact logic.closeCover _ low base
+  intro u v path bad
+  exact logic.closeCover _ low base path bad
 
 def fullEntries (ss rs : List Fm) := ZAx.empty :: ZAx.infinity :: Branch.Bill.entries ss rs
 
@@ -173,9 +175,10 @@ theorem commandAt (tbl : Certified c g p v d) (logic : Legal c g p v hi)
       · exact openedRepl tbl logic mark old (Branch.Bill.replRun a)
     intro w y path miss
     exact Closes.weaken base (le_of_lt paid) path miss
-  exact Charge.alphaValid (p := finite g p) tbl hi
+  intro x y path bad
+  exact Charge.alphaValid (p := finite g p) (n := k) tbl hi
     (Env.Square.lookup (α := alphabet c g p) tbl) z.form Branch.Bill.origin
-      (B.ZAx.closed z) old new source
+      (B.ZAx.closed z) old new source path bad
 
 def extras : List Fm := [Shelter.formula,Boxes.formula]
 
@@ -319,7 +322,7 @@ theorem atTrial (ss rs ps : List Fm) (ρ : Fin 8 → M)
       ∃ rank : M → M, ∃ p : Env.Finite P b, ∃ g : Graded P raw rank (η 26),
       ∃ J : Relative.Scale c.series (restrictedRows g p) (look g p) (S (Age.load n)),
       ∃ (hd : lt d (η 27)) (v : M) (y : Assign c g p d) (j u : M),
-        Branch.Good Branch.Trial.cover ρ (η 32) (pack (input η)) ∧
+        Branch.Good Branch.Trial.cover ρ (η 32) (LTF.E.Coded.PAQuery.pack (LTF.E.Coded.PAQuery.input η)) ∧
         Age.Start c.series (restrictedRows g p) (look g p) n J ∧
         Certified c g p v d ∧ Legal c g p v hd ∧
         Inside c.series (Env.slots (finite g p) d) k y.time j y.arg ∧
@@ -356,7 +359,7 @@ theorem atTrial (ss rs ps : List Fm) (ρ : Fin 8 → M)
   refine ⟨η,ok,b,P,raw,rank,p,g,J,hd,v,y,j,u,good,start,tbl,laws,inside,bound,?_,orig,named⟩
   refine Branch.Bill.pay zs ps extras ρ ?_ positive more
   apply (Branch.Demand.atFamily list (Branch.Bill.checks fs).lift.lift ρ k u).mpr
-  refine ⟨η 32,pack (input η),spend,good,?_⟩
+  refine ⟨η 32,LTF.E.Coded.PAQuery.pack (LTF.E.Coded.PAQuery.input η),spend,good,?_⟩
   rw [Branch.Demand.point,sat_lift,sat_lift,Branch.Bill.atChecks]
   exact ⟨equality,acyclic,signs⟩
 

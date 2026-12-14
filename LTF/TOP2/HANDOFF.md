@@ -223,3 +223,12 @@ explicit Point.frame and the last Valid wrapper needs explicit endpoints.
 Make only those three changes; every budget, formula and proof remains.
 Finite joint b80c13a6bb562ba17931efcbf804010cdcfe0995 is independently
 accepted; the larger Full tree still requires its own complete gates.
+
+## Third exact Full repair
+
+388250b5dd762e03f2c7d9188ebf9ab7d6509622,run49376543294,
+job151963355207, compiled Boxes. BranchJointFull has three explicit-Valid
+endpoint mismatches and ambiguous input/pack in atTrial. Reviewed3eca77d
+introduces only the endpoints and fully qualifies PAQuery.pack/input at
+both uses. No formula, cost or default budget changes. Any remaining default
+whnf issue must be resolved by factoring the proof, never raising limits.

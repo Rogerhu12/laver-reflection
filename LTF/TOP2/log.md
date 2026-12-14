@@ -328,3 +328,7 @@
   two actual split applications and introduce the final Valid endpoints
   in Boxes. No new theorem premises or budgets. Full joint acceptance
   remains pending, separate from accepted finiteb80c13a.
+
+- T2-Q: Full388250b compiled Boxes. Repair only JointFull's explicit
+  validity endpoints and the PAQuery input/pack namespace. Root checked
+  the exact diff and independent review; retain default200000 budgets.
