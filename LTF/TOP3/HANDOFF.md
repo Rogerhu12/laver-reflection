@@ -34,7 +34,12 @@ The earlier finite-input candidate is
 [run 49297821813](https://github.com/Rogerhu12/laver-reflection/actions/runs/49297821813).
 Its complete check is preserved. This extension adds nine modules on
 the original internal numeral copy and a definable minimum obstruction.
-Its own complete check is required. No checking budget or exclusion changes.
+The first extension 5e3da5308f0e97ad97c90d803369644a1ea20257,
+[run 49302930349](https://github.com/Rogerhu12/laver-reflection/actions/runs/49302930349),
+failed compilation. This follow-up adds the exact rank-definition
+import, qualifies the arithmetic numeral equation and separates three
+generic raw rank helpers from large concrete syntax. Public statements
+and all checking budgets remain unchanged. A complete check is required.
 
 ## Full tables
 

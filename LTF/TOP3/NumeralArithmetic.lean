@@ -50,7 +50,7 @@ theorem integer (k : Nat) (z : α) : B.IsNum r k z ↔ z = N.obj (num k) := by
     rintro rfl
     exact N.zero
   | succ k ih =>
-    rw [numeral k]
+    rw [LTF.A.Model.numeral k]
     constructor
     · rintro ⟨x,hx,s⟩
       rw [(ih x).mp hx] at s
