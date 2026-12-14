@@ -11,7 +11,7 @@ were rechecked remotely at 12:25 UTC while the host was offline; still c28bca6
 with unchanged content. This later check is not described as a native pull. Read root README, live queue,
 tasks/next/H6.md, tasks/next/L1.md, the exact consumer and H6 obstructions.
 Claim: 28bf2ed1ca4b6da1459caa40718bf0b8791e421d. Queue update:
-86a6ee9e3652022dc1ffe1fce55896b9e1f06a8d, exact-tip update. Issue comment 7698431100.
+3521de54786abd11a0ddd9bdbea861323f17b6f0, exact-tip update. Issue comment 7699322408.
 Issue #1 coordinates the shared witnesses. Queue note 95a5a2a is read:
 a new representation must account for the fixed high sign and lower consumer.
 
@@ -35,7 +35,8 @@ LanguageCuts.Five.cuts: default whnf timeout at lines 188 and 207, then the
 expected missing-constant cascade. The five cut proofs are now factored
 individually, using testSlice before filling any argument slots. Budgets
 are unchanged. The next combined candidate returns to integration/TOP-2.
-All changes after a569 await a successful combined check.
+The combined successor fc54d90 has now passed all available integration
+checks and both replays; the final comparator remains skipped.
 
 At approximately 11:41 UTC the shared temporary filesystem filled, followed
 by an execution-host disconnect. All proof drafts had verified Git blobs.
@@ -94,8 +95,7 @@ Level.pairing supply quotient ordered pairs without another good-label cut.
 Interface.RawPA.FixedProofs contains the row sequent and eleven PA
 separation sequents in the original context. fixedComponents uses these
 with five original domain/limit/rank sequents. No assumed language, truth
-set, power set or transfer conclusion is an input. This finite draft still
-requires Actions compilation, complete audit and replay.
+set, power set or transfer conclusion is an input. This finite path is included in the fully checked fc54d90 revision.
 
 ## Same reading and witnesses
 
@@ -160,7 +160,7 @@ RecordSigns.common reads its positive and negative statuses on every late
 D.run realization. ofCutoff needs a real negative-sign exclusion on trials
 of the original condition. Neither theorem proves that exclusion. Independent
 review checked that stable decision has not been confused with positive truth.
-These two new modules and the finite descriptor reduction await Actions.
+These modules and the finite descriptor reduction passed full checks at fc54d90.
 
 ## Local pairs and finite record readback
 
@@ -226,9 +226,9 @@ slots. There is no untyped all-label quotient or extra raw closure input.
 Typed.components consumes those tests and the same five Premises. The
 seven sequents and both actual rank histories are still to be supplied.
 
-The finite E record and all local pair/typed changes are in the same next
-candidate. No successful check or unconditional TOP-2 delivery is claimed
-until the corresponding run and original-context inputs are established.
+The finite E record and local pair/typed changes passed the combined
+fc54d90 check. Unconditional TOP-2 delivery still requires the actual
+original-context inputs.
 
 ## CI8 diagnostics
 
@@ -247,9 +247,11 @@ RecordFailure and the joint audit/replays still await this next run.
 ## Current replay and three concrete refinements
 
 fc54d90ba1fb517f00add899ceded1b3bb9148f9, run 49285402102,
-job 151638631712, passed build, statement, joint import and axiom audit.
-All submitted modules, including RecordFailure, compiled. Full replay is
-running. This candidate stays available while the next draft is checked.
+job 151638631712, passed build, statement, joint import, declaration/axiom
+audit, full project replay and fresh entry-point replay. Root verified
+the completed job and its logs; artifact 16752770551 records the evidence.
+The final comparator was skipped because the final solution is absent.
+All submitted modules, including RecordFailure, passed.
 
 TableSix recovers the full insertion separation instance, not merely
 a local variant. An empty graph is an assignment of empty width. A common
@@ -278,6 +280,89 @@ selected old history or global PA atom3 decoding equation: those still
 must follow from the intended concrete representation.
 
 All three refinements were independently checked against their exact
-source definitions and consumer quantifiers. They await remote build and
-complete replay. The only edit to InterfaceTyped is public visibility
-for raisedSat, for the following raw-to-typed producer; its proof is unchanged.
+source definitions and consumer quantifiers. Commit
+28d1cb7cbf3820ff0aa1ca82fc9584c9c6c003a8, run 49287026173, passed build,
+statement, joint import and axiom audit; full replay remains active at
+12:50 UTC. The only edit to InterfaceTyped is public visibility for
+raisedSat, for the following raw-to-typed producer; its proof is unchanged.
+
+## Raw separation from the chosen component
+
+InterfacePullback evaluates the exact raw translation through an existing
+Reading. With upper = Raw.well, same = Raw.sim, R05 closure and the four
+Typed laws, seven raw translated separation instances suffice for
+InputOfTests and the original Components. It needs neither raw rows on
+all arithmetic labels nor the four raw bisimulation cuts. Its separation
+proof sends every member of a good bound to the Reading before descent.
+
+InterfacePadding produces those seven raw instances from an actual
+component. Component extends G.Initial and adds closure in the reverse
+edge direction plus coverage of every good name. Only the original
+component carries G.Comprehension; the complement may fail raw rows.
+The proof treats parameters outside the component explicitly: mixed
+atoms are false, two fixed outside parameters give constant atoms,
+and guarded quantifiers range over component names. A bound outside
+the component has an empty required slice. A seed in the component
+constructs its empty row. No full-domain row or level premise is hidden.
+
+Presented records this component, seed and comprehension for each PA
+model and the same six witness values. Padding.seven then gives exactly
+Pullback.Seven in that original context. The actual component data,
+comprehension and the original limits/ranks still require a supplier.
+
+## A fixed PA reader and internal finite tables
+
+LabelOperation gives one fixed PA bit-lookup formula using the address
+pair q (pair x y). Its finite-edge theorem covers standard numeric edge
+codes. LabelBounds.internal is stronger: for any fixed PA formula and
+arbitrary internal bounds Q, X and Y, it constructs one table before
+q, x and y, with the exact global biconditional including all three
+bounds. The table is below 2^(pair Q (pair X Y)). The elimination proof
+also excludes every out-of-bound bit; no standardness or given table is
+assumed. tableProof converts this semantic theorem into the PA sequent.
+
+LanguageLabelPA preserves the original eight PA slots and gives an
+explicit arithmetic reader with the old zero-query licensing geometry.
+It proves the actual formula law and the k+147 answer-column equation.
+Its current finite-chart specialization holds a query pattern fixed
+while changing projected input names. However its numeric query does
+not yet contain the original M-valued parameter block: those parameters
+are in the selected chart/table. Consequently this is not yet a
+single old label with original parameters across arbitrary trials.
+The new reader has not been identified with the selected N.atom3/N.op.
+
+These modules were read independently and are the next Actions
+candidate. No replay result is attributed to them before their run.
+Work continues on a genuine source-parameter payload, a direct PA
+compiler for the eleven matrices, and the exact selected readback law.
+
+TOP-3 Display/System at 68ba5716a6d4544fbbfe23593510c00ebe173700
+was read. It supplies a padded component once its actual Family,
+Fits, rows, Recipe and finite RankTests are constructed. Its Tag
+comprehension is suitable for the Padding route; global raw rows on
+the padded complement must not be inferred. No completed System or
+fixed-high connection is yet supplied here. T13–T17 remain open.
+
+## Original names fixed before the trial
+
+LanguageSourcePA corrects the finite-chart payload limitation through
+SourcePA.code: the code injectively contains the syntax, exact arity and
+all original M-valued parameters, including nonstandard values and repeats.
+names chooses the old packed name Z once, before any visible list, trial
+edge, right input or operation table. finiteGraph constructs a bounded
+PA projection graph only on the specified finite list of visible queries;
+it makes no false claim to code an arbitrary total M-to-finite map.
+
+table and onEdge choose one table for the whole finite visible workload
+and all its finite input pairs, before the query, clock and input.
+selected chooses the original clock from its actual PA visit proof.
+For each visible workload it then constructs a table family indexed by
+the actual run realizations. Each raw matrix query has pointwise eventual
+agreement with the original N.mem bounded predicate. The stage may depend
+on the input. The proof uses the actual link and body signs on one trial.
+
+This supplies genuine fixed old parameter labels. It still constructs a
+new observation using a supplied table at each edge. It does not prove
+that this observation is the pre-existing N.atom3/N.op, that a picked
+history is available, or that one PA table covers an unbounded run.
+The direct compiler and selected readback connection remain active work.

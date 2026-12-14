@@ -42,3 +42,22 @@
   supplier and actual native Binary payload reader with independent reviews.
   Saved the next draft while retaining the pending replay. Public main and
   README were remotely rechecked at 12:25 UTC, unchanged at c28bca6.
+
+- T2-Q, 2026-12-14 12:53 UTC: verified full fc54d90 success and artifact
+  16752770551. The final comparator remains skipped. Preserved the
+  28d1cb7 full replay. Added the raw-to-typed pullback, component
+  separation producer, fixed PA bit operation, internally bounded
+  table comprehension, and the exact eight-slot query reader draft.
+  The finite chart still does not encode original M parameters in
+  its old numeric label; this limitation is explicit. Root reread
+  TOP-3 Display/System and retained its actual supplier obligations.
+  Native host retry again returned 502; remote Git objects remain
+  available and no other session's files were modified.
+
+- T2-Q, 2026-12-14 12:57 UTC: root reviewed LanguageSourcePA: fixed old
+  labels now injectively contain the original M parameters. A bounded
+  projection graph covers the actual finite visible list, and one table
+  per trial serves all its queries and input pairs. The selected clock
+  theorem gives eventual agreement of the new observation with each
+  bounded matrix. It does not identify that observation with N.atom3.
+  Included this refinement in the same next Actions candidate.

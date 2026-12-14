@@ -1,3 +1,7 @@
+import LTF.TOP2.LanguageSourcePA
+import LTF.TOP2.InterfacePadding
+import LTF.TOP2.LabelBounds
+import LTF.TOP2.LanguageLabelPA
 import LTF.TOP2.InterfaceTen
 import LTF.TOP2.LanguageLabel
 import LTF.TOP2.InterfaceTyped
@@ -103,3 +107,24 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.RecordLabel.qualified
 #print axioms LTF.TOP2.RecordLabel.held
 #print axioms LTF.TOP2.RecordLabel.read_eq
+
+#check LTF.TOP2.Interface.Pullback.components
+#check LTF.TOP2.Interface.Padding.Component.seven
+#check LTF.TOP2.Interface.Padding.seven
+#check LTF.TOP2.LabelOperation.internal
+#check LTF.TOP2.LabelOperation.tableProof
+#print axioms LTF.TOP2.Interface.Pullback.components
+#print axioms LTF.TOP2.Interface.Padding.Component.separation
+#print axioms LTF.TOP2.Interface.Padding.seven
+#print axioms LTF.TOP2.LabelOperation.internal
+#print axioms LTF.TOP2.LabelOperation.tableProof
+
+#check LTF.TOP2.LabelPA.selected
+#check LTF.TOP2.LabelPA.bitAt
+#check LTF.TOP2.SourcePA.code_inj
+#check LTF.TOP2.SourcePA.selected
+#print axioms LTF.TOP2.LabelPA.selected
+#print axioms LTF.TOP2.LabelPA.bitAt
+#print axioms LTF.TOP2.SourcePA.code_inj
+#print axioms LTF.TOP2.SourcePA.reindex
+#print axioms LTF.TOP2.SourcePA.selected
