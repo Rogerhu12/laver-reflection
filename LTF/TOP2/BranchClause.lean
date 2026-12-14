@@ -16,7 +16,7 @@ formula are objects, with no external bound on their widths.
 namespace LTF.TOP2.Branch
 open Laver.Arith LTF.A.Model
 open LTF.B (Fm)
-open LTF.B.Fm (Holds setAt)
+open LTF.B.Fm (setAt)
 open LTF.B.ZFHelpers (span)
 variable {M : Type} [Ops M] {α : Type}
 
@@ -117,7 +117,7 @@ theorem Traced.all {i : Nat} {p : Fm}
 
 theorem Atoms.holds (A : Atoms v π r) (p : Fm)
     (s : Traced v (fun k u => Signed k u p)) (θ : Nat → M) :
-    v (address p θ) ↔ Holds r (π ∘ θ) p := by
+    v (address p θ) ↔ LTF.B.Fm.Holds r (π ∘ θ) p := by
   induction p generalizing θ with
   | eq i j => exact A.eq _ _
   | mem i j => exact A.mem _ _
@@ -127,17 +127,17 @@ theorem Atoms.holds (A : Atoms v π r) (p : Fm)
   | imp p q ih jh =>
     have b : Traced v (fun k u => Signed k u p) := s.map (fun _ _ h => h.1)
     have c : Traced v (fun k u => Signed k u q) := s.map (fun _ _ h => h.2.1)
-    rw [s.imp,Holds,ih b θ,jh c θ]
+    rw [s.imp,LTF.B.Fm.Holds,ih b θ,jh c θ]
   | all i p ih =>
     have b : Traced v (fun k u => Signed k u p) := s.map (fun _ _ h => h.1)
     have atX (x : M) : v (address p (setAt θ i x)) ↔
-        Holds r (setAt (π ∘ θ) i (π x)) p := by
+        LTF.B.Fm.Holds r (setAt (π ∘ θ) i (π x)) p := by
       rw [ih b]
       have e : π ∘ setAt θ i x = setAt (π ∘ θ) i (π x) := by
         funext j
         by_cases eq : j = i <;> simp [setAt,eq]
       rw [e]
-    rw [s.all,Holds]
+    rw [s.all,LTF.B.Fm.Holds]
     constructor
     · intro h y
       obtain ⟨x,rfl⟩ := A.onto y

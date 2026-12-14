@@ -237,3 +237,9 @@
   Their real Signed/rank supply remains open. The additional lower
   consumer retains original fails through the same internal segment
   induction; old high and all seven origins are not declared solved.
+
+- T2-Q: CI31 compiled the entire original Stage/source/target/motion
+  path and its PA consumers, plus the retained-counterargument consumer.
+  Qualify only the intended set-formula Holds in BranchClause and its
+  direct dependent Ranks. New compiler/price work stays under review
+  while this exact accumulated library proceeds through current gates.

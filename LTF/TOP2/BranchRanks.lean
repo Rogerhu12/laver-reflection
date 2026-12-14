@@ -11,7 +11,6 @@ test for a subset in either history, is supplied as an object here.
 namespace LTF.TOP2.Branch
 open Laver.Arith LTF.A.Model
 open LTF.B (Fm)
-open LTF.B.Fm (Holds)
 open LTF.B.EmbeddingFormula (rankStage aboveOmega limit mapsTo)
 open LTF.L1
 open LTF.L1.Rows (env atUn)
@@ -35,7 +34,7 @@ structure Ranks (θ : Nat → M) (k : M) (u : M → Prop) : Prop where
 variable [IsPA M] {v : M → Prop} {θ : Nat → M}
 
 theorem Atoms.positive (A : Atoms v π r) {p : Fm} (s : Traced v (Positive θ p)) :
-    Holds r (π ∘ θ) p := by
+    LTF.B.Fm.Holds r (π ∘ θ) p := by
   obtain ⟨k,u,⟨_,f⟩,h,e⟩ := s.one (address p θ)
   exact (A.holds p (s.map (fun _ _ x => x.1)) θ).mp (e.mpr (f h))
 

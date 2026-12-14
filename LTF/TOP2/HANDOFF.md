@@ -159,11 +159,12 @@ These new modules have independent reviews and await exact CI.
 
 ## Verification and remaining work
 
-Run 49342387712 at 8634d75 compiled all four BranchPrefix/Formula/
-Cover/Trial modules, TableLocal, InterfaceLocal, Internal, Stage and
-Containment. Current repairs qualify the last syntax disjunction in
-CellLocal and explicitly set m=10 in InterfaceSource's language/tarski
-applications on the original 18 slots. No statement or budget changes.
+Run 49344038147 at 790076d compiled the entire Stage/table route,
+the original PA Components, same-motion Pair/Answer/Transport and
+Widths/Forward/ForwardPA, plus LanguageTrial. The only root failure
+was ambiguous Holds in BranchClause. The current repair qualifies
+the intended B.Fm.Holds there and in its direct dependent Ranks.
+All original statements, formulas, budgets and gates remain.
 
 Earlier StepCuts/GroundCuts now compile after keeping the ordinary fixed
 descriptor definitions irreducible during elaboration. Their bodies
