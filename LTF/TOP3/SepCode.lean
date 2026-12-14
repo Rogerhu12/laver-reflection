@@ -38,12 +38,51 @@ def coded (M : Type) [Ops M] := filterCode (num 0 : M) (num 1) (num 2) (num 3)
 
 variable [IsPA M]
 
+private theorem atomEq (i j : Nat) :
+    (num (B.Fm.eq i j).code : M) = equal (num i) (num j) := by
+  simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] <;> rfl
+
+private theorem atomMem (i j : Nat) :
+    (num (B.Fm.mem i j).code : M) = holds (num i) (num j) := by
+  simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] <;> rfl
+
+private theorem negCode (p : B.Fm) :
+    (num (B.Fm.neg p).code : M) = opposite (num p.code) := by
+  simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] <;> rfl
+
+private theorem impCode (p q : B.Fm) :
+    (num (B.Fm.imp p q).code : M) = arrow (num p.code) (num q.code) := by
+  simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] <;> rfl
+
+private theorem allCode (i : Nat) (p : B.Fm) :
+    (num (B.Fm.all i p).code : M) = quant (num i) (num p.code) := by
+  simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] <;> rfl
+
+private theorem exCode (i : Nat) (p : B.Fm) :
+    (num (exF i p).code : M) = existsC (num i) (num p.code) := by
+  rw [exF,negCode,allCode,negCode] <;> rfl
+
+private theorem bothCode (p q : B.Fm) :
+    (num (andF p q).code : M) = conj (num p.code) (num q.code) := by
+  rw [andF,negCode,impCode,negCode] <;> rfl
+
+private theorem equivCode (p q : B.Fm) :
+    (num (iffF p q).code : M) = iffC (num p.code) (num q.code) := by
+  rw [iffF,bothCode,impCode,impCode] <;> rfl
+
+private theorem upCode (a r t : Nat) :
+    (num (rising a r t).code : M) = rise (num a) (num r) (num t) := by
+  simp only [rising,allCode,impCode,exCode,bothCode,atomMem,rise]
+
+private theorem predCode (x j k a r t : Nat) :
+    (num (predicate x j k a r t).code : M) =
+      filterAt (num x) (num j) (num k) (num a) (num r) (num t) := by
+  simp only [predicate,bothCode,negCode,atomEq,atomMem,upCode,filterAt,cascade]
+
 private theorem raw (x j k a r t d b : Nat) :
     (num (expanded x j k a r t d b).code : M) =
       filterCode (num x) (num j) (num k) (num a) (num r) (num t) (num d) (num b) := by
-  simp only [expanded,predicate,rising,iffF,andF,exF,B.Fm.code,
-    B.node,B.encList,id_eq,B.HeadCheck.numCons]
-  <;> rfl
+  simp only [expanded,allCode,exCode,equivCode,bothCode,atomMem,predCode,filterCode,body]
 
 theorem label : (num instanceZF.form.code : M) = coded M := by
   have e : instanceZF.form = expanded 0 1 2 3 4 5 8 9 := rfl

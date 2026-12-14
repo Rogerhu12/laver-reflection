@@ -19,7 +19,9 @@ theorem numeralBody (hc : lt (naturalBody a i j k r) d)
     (q : Load w a (beta n)) (e : (frame L p d).Step (num 12) w z) :
     (signs L p v hd (naturalBody a i j k r)).pos z := by
   unfold naturalBody at hc ⊢
-  obtain ⟨x,b⟩ := get w (varLow (argL hc))
+  have hi : lt i d := lt_trans (lt_trans (lt_trans (fst_lt_pair ..)
+    (snd_lt_pair ..)) (snd_lt_pair ..)) (argR (argR hc))
+  obtain ⟨x,b⟩ := get w hi
   obtain ⟨u,l,t⟩ := Frame.parts (i := 11) (j := 1) e
   by_cases m : mem (beta (num 0)) x
   · apply (f.imp hc).right t

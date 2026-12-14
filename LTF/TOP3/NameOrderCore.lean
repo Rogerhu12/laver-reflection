@@ -29,7 +29,8 @@ theorem orderedCore (fresh : Spare i j k a b r)
   intro bad z step
   unfold orderedCode at hc step ⊢
   have h₂ := (exLow hc).2
-  let D := forbidden L p d i j k (orderedReflect T p)
+  let D := forbidden L p d i j k (R := fun x y z => G.OP mem y z x)
+    (by intro u x y z j a b c r m op; exact orderedReflect T p a b c r m op)
   have init : D w := ⟨_,_,_,c,e,t,bad⟩
   apply f.forbidAt hc step init
   rintro w₁ w₂ w₃ e₁ ⟨x,y,z,c₁,e₀,t₁,no⟩ j₁
@@ -65,7 +66,8 @@ theorem entryCore (iq : i ≠ q) (jq : j ≠ q) (kq : k ≠ q) (fresh : Spare q 
     intro z step
     exact (f.outBoth rest lit (fun _ => pair)).1 ⟨me,op⟩ step
   intro bad v step
-  let D := forbidden L p d i j k (entryReflect T p)
+  let D := forbidden L p d i j k (R := G.Reads mem)
+    (by intro u x y z j a b c r m rd; exact entryReflect T p a b c r m rd)
   have init : D w := ⟨_,_,_,c,e,t,bad⟩
   apply f.forbidAt hc step init
   rintro w₁ w₂ w₃ e₁ ⟨x,y,z,c₁,e₀,t₁,no⟩ j₁

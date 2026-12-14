@@ -1,4 +1,5 @@
 import LTF.TOP3.NameMinLaw
+import LTF.H6.Foundation
 
 /-! T3-R. The original foundation line has uniform cost eight
 in the name interpretation. -/
@@ -15,10 +16,8 @@ def regCode (i j k r : M) :=
   quant i (arrow (opposite (quant r (opposite (holds r i)))) (foundMin i j k))
 
 private theorem regLabel :
-    (num B.ZAx.foundation.form.code : M) = regCode (num 0) (num 1) (num 2) (num 7) := by
-  simp only [B.ZAx.form,B.ZFHelpers.exF,B.ZFHelpers.andF,B.emptyAt,B.Fm.code,
-    B.node,B.encList,id_eq,B.HeadCheck.numCons]
-  <;> rfl
+    (num B.ZAx.foundation.form.code : M) = regCode (num 0) (num 1) (num 2) (num 7) :=
+  H6.Free.Foundation.label
 
 variable (g : written L p v d) (hd : lt d H)
   (f : Logic d (Test.top (frame L p d)) (signs L p v hd) (edits T p d).under)
