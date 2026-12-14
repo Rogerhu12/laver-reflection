@@ -33,7 +33,7 @@ private def assignment : Tree (imp two (imp inDomain (ex 10 tuple))) := by
     Alpha.convert ((u.weak.weak.mp Seq.top.weak).mp Seq.top) (by decide)
   exact v.intro.intro.proof
 
-private def domain : Tree (imp (maps 5 3 4) (imp graphs base)) := by
+def domain : Tree (imp (maps 5 3 4) (imp graphs base)) := by
   have t := Tree.generalize 30 (Tree.generalize 33 (Tree.generalize 34
     (Tree.generalize 31 (Tree.generalize 32 Tuple.domain))))
   let Γ := [graphs,maps 5 3 4]
