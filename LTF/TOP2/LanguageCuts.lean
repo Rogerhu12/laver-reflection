@@ -54,7 +54,7 @@ def value (c : Clause (Fin m)) (ρ : Fin m → Fin k) (n V S s : Fin k) :
   | all i a => exact .allValue n V S s (ρ i) (ρ a)
 
 /-- Expanding Each uses two new slots except at the unary constructor. -/
-private def each {P : (A : Type) → (A → A → Prop) → (Fin m → A) → Clause A → Prop}
+def each {P : (A : Type) → (A → A → Prop) → (Fin m → A) → Clause A → Prop}
     (test : ∀ {j : Nat} (ρ : Fin m → Fin j) (c : Clause (Fin j)),
       Describes j (fun A r v => P A r (v ∘ ρ) (read v c))) :
     Describes m (fun A r v => Clause.Each (P A r v)) := by

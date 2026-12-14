@@ -1,243 +1,211 @@
-# TOP-2: internal language and both satisfaction relations
+# Isolated T2-Q finite joint validation
 
-Owner: T2-Q. Branch: integration/TOP-2. Task: T13–T17. Status: DOING.
-No complete TOP delivery or final equivalence is claimed.
+This branch combines accepted T3 f64db49ebc28f3f5c9adf9ba4aba55e7135d026f
+with the complete TOP2 subtree from d165dd5d49c7afe99feb422063e23a9f17e05517.
+Only TOP2 changes: BranchJoint.lean is the explicitly uncompiled draft
+now submitted to real joint checking, with Audit importing its endpoints.
+All T3 and other owner files, current workflow and budgets are preserved.
+No kernel replay. No new public row or coordinator assignment is claimed.
+Acceptance requires this exact combined SHA and all current gates.
+The original common ranks, action and high remain open.
 
-## Rules and checks
+# TOP-2: language and both satisfaction relations
 
-Latest main README read: c28bca64892ab7a1ceb7cb9462b22888b868ab88, fetched
-again at 2026-12-14 11:29 UTC, unchanged. Read root README, live queue,
-tasks/next/H6.md, tasks/next/L1.md, the exact consumer and H6 obstructions.
-Claim: 28bf2ed1ca4b6da1459caa40718bf0b8791e421d. Queue update:
-86a6ee9e3652022dc1ffe1fce55896b9e1f06a8d, exact-tip update. Issue comment 7698431100.
-Issue #1 coordinates the shared witnesses. Queue note 95a5a2a is read:
-a new representation must account for the fixed high sign and lower consumer.
+Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
 
-Use GitHub Actions only for Lean compilation and replay. The independent
-Challenge, comparator, default budgets and all acceptance gates are unchanged.
-The earlier c70f2a6, 2ded47e, de86b0a, 3cc9dbd and bc5d767 builds exposed
-localized rewrite, typing and normalization failures; these were repaired.
-Their runs are respectively 49268481857, 49272799667, 49273560579,
-49274235280 and 49275590894. The last compiled all table, quotient,
-Interface and InterfaceQuotient modules; only RawPA.rawInput timed out.
+## Accepted evidence and current rules
 
-Checked a569c9052ff8600d06154c571d9d10093c9a0b8e passed run
-49276903274, job 151609309381. Root verified the exact build, independent
-statement, joint import, declaration/axiom audit, full replay and fresh
-entry-point replay. Evidence artifact: 16749191370. The final comparator
-was skipped because the final solution is absent. This is a fully checked
-conditional table construction, not a completed TOP obligation.
-The next finite/record candidate 3d05a39331b23d59f64b8497a0ec74e8a70da532
-failed run 49279364973 on integration/TOP-2-records-1149 only at
-LanguageCuts.Five.cuts: default whnf timeout at lines 188 and 207, then the
-expected missing-constant cascade. The five cut proofs are now factored
-individually, using testSlice before filling any argument slots. Budgets
-are unchanged. The next combined candidate returns to integration/TOP-2.
-All changes after a569 await a successful combined check.
+Accepted proof: 235c5dd48e33b60f4bea6da29ac3f3256cc0108b.
+Run 49353932279, job 151882446426, artifact 16789588980 passed the
+default-budget build, independent statement, exact all-module joint
+imports and declaration/axiom audit: 1419 modules, 52873 safe declarations,
+35863 theorems. Only propext, Classical.choice and Quot.sound.
+Artifact SHA256: 4a7b09cc1d7664aab493b9ff907ac6cc483d8e5a7998f34bac3f879d03c39a59.
+The complete archived log, job steps, inventory and artifact were checked.
+Prior accepted Stage/motion/prefix library remains f8fe215728f2b394680b652b3740095d7883a757.
+No kernel replay ran. Final comparator skipped: the solution is absent.
+This accepts an intermediate library, not unconditional delivery.
 
-At approximately 11:41 UTC the shared temporary filesystem filled, followed
-by an execution-host disconnect. All proof drafts had verified Git blobs.
-The finite batch is preserved through connector-created Git objects while
-the terminal is unavailable. Resume normal native git after recovery.
-Do not delete other sessions' files or cancel the current replay.
+Native public partial clone/pull resumed. Main bbd3d1db31f505b567e38660caf3bd06e0637cff,
+root README 61f174c854d21996a2683b92fbf62fa7159f4b80, confirms the adopted
+no-replay policy. Native pull to b073a088 changed no root/task README.
+Queue b3604440 was read; subsequent public comments identify T1-R's
+accepted d87a6c128ff17eb6321c3c8d5668afffef648571. T1-R owns TOP-1,
+T3-R TOP-3, D-R DESCENT. No extra public row is created.
 
-## Mathematical construction
+Use Actions for Lean compilation and audits. Never run leanchecker
+locally or in CI or restart a superseded workflow. Keep the Challenge,
+comparator, default budgets and every current gate intact. Proof edits
+belong in TOP2. Preserve the original consumers. Full owned assignment
+and actual supplier/consumer delivery are required before directed transfer.
 
-Language and FullTable exactly decode the original five constructors,
-leastness, pair domain and all assignment updates. The width is always an
-internal object. holds_language and holds_tarski are exact equivalences.
+## Original interfaces and accepted Stage construction
 
-languageOfSeparation builds the least language in a genuine limit stage.
-Language.induct uses a separated object, not external syntax recursion.
-fullTableOfBox constructs the full table from compatible partial
-calculations using five fixed object-language separation matrices.
-Update constructs, identifies and transports assignment replacements,
-including repeated bound indices and the actual universal clause.
+Top.TableProof chooses an arbitrary PA-internal width and the original
+F,S,T on one simultaneous cut: typedTables, syntaxSet, sourceTable,
+targetTable and agrees. Original six names, formulas and all existing
+typed/grounded/seven/six/raw-ten routes remain available.
 
-Assignments.inLimit proves that every graph from an internal natural n
-into a limit stage W belongs to W. Its rangeMatrix separates indices i
-for which one B in W bounds all values below i. The empty case and both
-successor cases make the cut inductive: at a domain index use the unique
-value and RankBound.common; outside the domain retain the previous bound.
-Literal InOmega yields a bound at n, and assignmentsInStage puts the whole
-graph in W. An independent reviewer checked the exact matrix and both
-cases against the definitions. The proof uses no power set, regularity,
-extensionality, stage ordering, action or external finiteness.
+Premises has domain, two limit and two rankStage sequents. Actual V∈W,
+Top.member a 6 2 1, is a separate input. No constructor supplies the
+common arithmetic Reading, genuine histories or that membership by fiat.
 
-Table.boxAtLimit therefore uses the carrier as its own entry bound.
-tablesAtLimits constructs one common language and both full tables from
-two limit histories, pairing and literal separation. It does not assert
-that the target satisfaction set belongs to its own carrier.
-The earlier source bounds, rank comparison, powers and TableShift remain
-available for their separate uses.
+Data combines RankBound W, Rows, SetExt and Five: literal difference,
+restrict, contained, subsets and onGraph separation. Previous is the
+actual Stage query over arbitrary represented sets. Minimal plus Rows
+gives asymmetry. Histories at 1 and 2 detect independent/no-two-edge sets.
+Disjoint tags, two-color omissions and finite Charts build LocalRows H
+for every transitive H∈W, including empty H and external free parameters.
+The target history supplies H∈W containing every subset of V.
 
-## Finite resource specialization
+Partial tables are clipped to F∩D and V∩S. All updated assignments stay
+in V, and least-language comparison includes external competitors.
+sourceFromStage constructs a genuine FullTable at every internal n.
+The same Motion h is chosen after histories/V∈W and before n or F/S/T.
+It fixes a base rank, has h(V)=W and preserves literal member/Tarski.
+Source S∈W. targetOfImage restricts h(S) to F; only F⊆h(F) is needed.
+No target table or T18 is assumed.
 
-Describes now carries one concrete Scoped formula and an evaluation law
-for every domain and relation. Its syntax is independent of the arithmetic
-model, assignment and internal width, with no choice of formula codes.
+StageInput fixes the original arity-14 Reading, StageRows and action.
+hiddenStage/componentsFromStage retain the simultaneous cut. CellRows
+is an exact alternate input, not a consequence of Five alone.
 
-The seven tableMatrices are languageMatrix, Assignments.rangeMatrix,
-and five compiled cuts: overlap, completed domain, collected entries,
-insertion and extension. TableSeparation, fullTableAtLimitOfTests and
-tablesAtLimitsOfTests consume precisely this list. Broader wrappers remain.
+## Accepted transport and PA consumers
 
-Quotient.rawMatrices adds four actual raw cuts (diagonal, flipped
-similarity, composition and extension) to the raw translation of each of
-the seven. Interface.rawTableMatrices_length records eleven.
-levelOfTests constructs the actual quotient from raw rows and those tests;
-quotientSeparationOfTests supplies its seven instances. Three uses of
-Level.pairing supply quotient ordered pairs without another good-label cut.
+TablePair/Answer/Transport remove the additional graph-reading premise.
+A singleton recovers the image pair's first coordinate. Distinct
+equivalent formulas recover assignment coordinates; constant tables at
+internal n+1 handle degenerate pairs. The same h(s) works for all formulas,
+including width zero. assignmentImage supplies Maps and all entries.
 
-Interface.RawPA.FixedProofs contains the row sequent and eleven PA
-separation sequents in the original context. fixedComponents uses these
-with five original domain/limit/rank sequents. No assumed language, truth
-set, power set or transfer conclusion is an input. This finite draft still
-requires Actions compilation, complete audit and replay.
+widthsFromMotion is the actual TOP3.Matrix.Widths for the original e,
+without tests.read, injectivity or membership reflection. fullUnique
+uses the disagreement test and a two-valued probe on a symmetric
+difference, including arbitrary second coordinates. agreementFromMotion
+therefore concerns the same already-chosen F/S/T.
 
-## Same reading and witnesses
+StageGraphInput, agreesFromStage, tableProofFromStage and transferFromStage
+are accepted original PA consumers. The actual arithmetic StageGraphInput,
+common ranks and Motion/act remain to be supplied.
 
-Interpretation.Realization.reading constructs TOP3.Reading from the actual
-G.Level quotient, upper/W equation and typed sim/Sim equation. QuotientReading
-discharges the equations for Raw.well/Raw.sim using existing LV decoders.
-InterfacePA's literal raw reading is used only for the resource tests;
-outputs retain the original upper domain and quotient equality.
-Raw rows on every arithmetic label are sufficient, not necessary:
-a typed Arena Tag and quotient may instead supply the generic Input.
+## Actual late trials, finite checks and payment
 
-Interface.hidden makes the single three-witness choice after the width.
-components gives T13–T17 under cut a, the conjunction of typedTables,
-syntaxSet, sourceTable and targetTable. tableProof takes T18 on that same
-cut. Premises retains domain, both limits and both rank-stage sequents;
-ordering and graph laws remain separate transfer inputs.
+BranchPrefix/Formula/Cover/Trial build one definable branch by PA
+induction on internal prefixes. Live means arbitrarily late matching
+certificates; forced-one choices yield unique compatible chosen prefixes.
+Late.matchAt realizes both signs of every requested internal prefix in
+one later certificate. This uses the actual SUPPLY.Output.closedCover
+under Schedule.bad. The fresh trial may differ from the old local tuple;
+selected alone does not imply the retained fails antecedent.
 
-TOP3.Reading is reused unchanged from
-579249132ea15240a016bf690c2005255bf6faae, including snoc/extend.
-Temporary Critical/CriticalTest/RunPA copies were removed.
-TableArena.push and shifted are public for TOP-3's requested T18 use.
-An external arena index never substitutes for the internal width or run length.
+LanguageTrial carries the original fails fact through the same segment
+induction. TrialLower.implementationLower/fromBranch end at unchanged
+PA (.imp ltSentence I.reflection), with the same seven origins and an
+explicit high implication from retained fails/actual late certificates.
+The old unconditional high is not proved.
 
-## Frontier and next work
+BranchClause uses a fixed counter-name at each negative universal address.
+Quotient/Reading build one common setoid and membership from finite signed
+clauses. Ranks translates literal positive rank roots to original
+arity-14 Premises. Those bridges are accepted and conditional.
 
-The actual TOP-1 branch remains c28bca6, with no new representation recorded.
-Old H6 fails the required ranks and tables; old H5 cannot furnish this
-Reading. These obstructions are not construction inputs and do not weaken
-the independent Challenge.
+Position/Compiler/Finite encode fixed formulas at real finite arity;
+internal names are arbitrary. Codes/Fresh/Bound prove address uniqueness,
+fresh counter-name invariance and an explicit PA reserve d(k), including
+a designated instance whose own address exceeds k.
+Price/PriceSigns perform actual internal induction for k decisions and
+two shared steps, retaining one final point, one bit code and duration n.
+Book.locate uses the row witnessing the actual Step.
 
-Arena.languageOf/level supplies Tag rows and separation once its naming
-laws are given, but an actual trial Arena and those laws are still absent.
-Integration/Records provides the concrete F.Schedule/FGConsumer.Names path.
-RecordCuts will compile the exact finite matrices to its signed Raw queries
-and use actual Available histories. Schedule rows, query histories/decoding
-and the arithmetic Reading remain obligations. Names.history is arbitrary
-in the current structure, so generic request availability cannot be inferred.
+Demand separates cutoff k from actual trial count K. Choose the trial
+only after fixing K>d(k)+k+2+n. Its Form 10 retains the actual cover and
+arithmetic parameters. Checked opens the same 33-slot tuple eta and proves
+K=eta32<H=eta27<=eta21, below all relevant column heads.
+CI34 (b073a088, run49351757314/job151874645490) compiled eight modules.
+Only Compiler's tactical constructor binders and Slots.sameInstance's
+address unfolding failed; repaired at 235c5dd48e33b60f4bea6da29ac3f3256cc0108b.
+Run49353932279 passed every current gate at that exact repair SHA.
+All eleven modules are now accepted. No statement or budget changed.
 
-A complementary closed-test route inspects one decision for the conjunction
-of the eleven separation axioms. A stable decision or a late trial alone
-does not force its positive sign; the required exclusion must be proved
-from actual decoded trials. The one-point universal relation already shows
-that rows and abstract signed coverage alone cannot imply separation.
+## Current reviewed core candidate
 
-Next: finish current replay and finite-draft diagnostics, discharge concrete
-trial resources, specialize the same binder to TOP-1's K,l,r,V,W,e, and let
-TOP-3 prove agreement for those very tables with one target assignment
-chosen before the formula. The fixed high-sign connection remains open.
-T13–T17, TOP and the final equivalence are unfinished.
+Align/Install/Ticket turn actual assignment edits, renaming and ordinary
+Reject/Universal rules into all prefix requests. Previous positive,
+negative and designated-instance observations survive the fresh edit.
+The unused-variable case does not require an out-of-range assignment slot.
+Offers supplies actual forks; it does not assume a signed decision.
 
-## Record and sign draft
+Dispatch/PA give fixed Form 10 command and instance lookup. DispatchBook
+uses those definable lookups for the existing book and retains the same
+time, row, assignment and bit code. DispatchSigned.settle scans all fixed
+syntax trees at that same point, after paying the two common steps.
+Its real Layout/Columns/Offers/Good laws remain explicit in the core.
 
-The finite batch is preserved at 8ca0dbaae85da56e9db5b143f30372ff79c77174
-on checkpoints/TOP-2-20261214-1146. RecordCuts now compiles B.Fm to the
-actual FGConsumer.Names signed Raw syntax, using its zero and explicit
-Rows premise for equality. query_iff identifies each bounded matrix;
-rawTests and support consume the actual Available histories for those
-eleven queries. quotientPreserves uses exactly Names.shift from graphInLevel.
+Cells/Loaded connect actual atomic readings to equality/congruence and
+no two-cycle. Seed.actual constructs a nonconstant atomic certificate on
+a genuine failed trial; it is only an atomic subfamily. Square accepts
+one equivalence-respecting Full table and both of its atomic readings.
+No mixture of the old Names and a new Full table is allowed.
 
-LanguageSigns forms one closed conjunction of the eleven separation axioms.
-RecordSigns.common reads its positive and negative statuses on every late
-D.run realization. ofCutoff needs a real negative-sign exclusion on trials
-of the original condition. Neither theorem proves that exclusion. Independent
-review checked that stable decision has not been confused with positive truth.
-These two new modules and the finite descriptor reduction await Actions.
+Picks extracts fixed Term 8 witnesses from positive existentials on one
+trace, preserving already obtained fields. Witnesses keeps K, extracts
+the two limits/stages and graph from one positive root, binds them at
+arity 14, and proves the actual boundary/inside/Premises. Availability
+of that positive root and genuine K/history/action are still open.
 
-## Local pairs and finite record readback
+Alpha matches the original numerical command and its renamed binders,
+including repeated binders, with no time step. Bill bounds both codes.
+Roots retains literal positive roots and arbitrary extra signed trees
+on one quotient. Its five old-Names roots give only SetExt, pair and
+represented-set Minimal, not the required rank or separation family.
 
-The insertion matrix already among the seven tests suffices to construct
-the ordered pairs needed inside either limit carrier. TableSeparation.pairs
-handles both the existence of an empty row and the degenerate alternative.
-In the latter case the last graph argument lies in every row, the other
-singleton arguments coincide with it, and graph functionality identifies
-the output. No foundation or extra global pairing law is assumed.
+Schemes supplies exact arithmetic Runs certificates for original scheme7
+separation and scheme8 replacement. Queries fixes the six actual Five/
+Previous matrices, pairing and optional separation/replacement lists.
+Its realized theorem concerns all operations on one quotient; the Late
+supplier is explicit. CI36 c6d2aec (run49355707902/job151888822121) compiled Dispatch,
+Cells/Loaded, Bill/Roots, Square and Schemes. This patch repairs its six
+root diagnostics and the same downstream name shadowing. Statements and
+default budgets are preserved; DispatchPA retains Ops-only signatures.
+CI37 67fec334 (run49357939504/job151896792203) compiled all remaining
+new code except one boundary rewrite in Witnesses. The source now
+instantiates atUn explicitly at the original arity 14. This preserves
+its statement and all earlier source/target consumers; full CI is pending.
 
-Table.boxOfTests and tablesOfTests remove the global pair input.
-The narrower InputOfTests and componentsOfTests consume TableSeparation.
-The exact a569 Support, Input, construct, atWidth, hidden and components
-signatures are retained: TOP-3 still uses Support.pairs and its complete
-separation scheme for other purposes. The old APIs delegate to the new
-proofs through Support.tests. Fixed raw tests use the smaller path; the
-old raw full-scheme path retains its original output. The earlier tablesAtLimits signatures are preserved
-for TOP-3, which merged checked a569 in 339f97399dddec38fd7bbd2deb31970058727a6c.
+## Isolated joint work and remaining mathematical obligations
 
-LanguageRecord builds the E.atom_record for a finite movement-invariant
-relation on Cell times Fin edge.width. The record retains the query syntax
-and projected parameter block. RecordView.compare uses the same actual
-schedule edge, link, body sign and operation sign. A Decoder and View
-are explicit inputs: the new operation reader has not been identified
-with the actual old PA record decoder. In particular the E.Coded equality
-restriction cannot simply be relabelled as this nonfunctional reader.
+BranchJoint.md is a reviewed but UNCOMPILED cross-branch draft. It calls
+the accepted T3-finite Command/Orbit/Names interfaces to supply the actual
+Layout/Columns/Offers, sign book and original failed-trial Signed family.
+Its alpha bridge and five positive roots use the same table and point.
+Compile it only as BranchJoint.lean on an isolated joint validation branch.
 
-RecordSigns.conflictOfFailure fixes one of the eleven matrices, its
-parameters and its bound before a candidate record is proposed. For every
-record, it gives opposite read/body signs jointly stable on all late runs.
-Readback chooses an actual picked history before y, with a length bound
-allowed to depend on y. ofReadback combines one sufficiently late trial
-with RecordView.compare. The fixed label, picked history and concrete View
-remain to be constructed. This is an exact sufficient input, not an assumed
-unconditional separation proof.
+The separate Full draft uses one graded table, with original scheme
+certificates, actual Age.startAt payment and independent K. T3 graded
+ba4465c010d9b5befa56775d48f6f4419367e67f is not yet accepted; f64db49 is the
+accepted finite baseline. Full pointwise equality is stronger than dynamic
+logical extensionality. The old Names fields must never be imported as
+fields of this Full structure. Same-table pair/empty/infinity, Five/
+Previous and further fixed schemes are under joint validation.
 
-Live queue 75d8f780d686ec4e72a5f242f97893ac175b1058 read: the author directs
-EXPORT to hand remaining TOP-1 work to UG2-c57c after its check. Existing
-TOP-1 ownership remains until that handoff; TOP-2 and TOP-3 are unchanged.
-A direct quotient of the actual typed labels is being investigated using
-the existing invariant and similarity laws. It may remove the raw all-label
-requirements; the shared ranks and fixed high consumer still must be met.
+T1's Heights/HistoryView supply actual full-ambient Stage from calibrated
+ranks and a real graph; finite rank cuts are constructed. Infinite stages,
+history/shift realization and the original common witness are still open.
+A numeric activation grade is not automatically the required rank.
 
-## Typed labels in the original PA context
+TagHeight/TagLimit already exclude the old primitive-level carriers as
+genuine original rank suppliers; do not repeat this obstruction.
+SourceMinimum.md remains uncompiled. Stage.Minimal is represented-set
+foundation, not a PA least-number argument on arbitrary labels.
 
-InterfaceTyped.Laws.reading constructs the quotient of the actual upper
-labels by the supplied similarity test. Its membership relation permits
-different representatives. Four original PA laws suffice: guarded
-reflexivity, Rows.mirror, Rows.compose and the existing a.Invariant. Their
-semantic equations supply the exact TOP3.Reading, including onto and both
-representative-change directions. Two independent reviews checked the
-parent direction in mem_iff and all six original witness slots.
+Continue with actual finite Signed and positive set/rank supply, same-table
+Rows/SetExt, the original common ranks and Motion/act. Then discharge the
+unchanged high and actual T13–T17 consumer. Neither T13–T17 nor the final
+PA equivalence is delivered.
 
-Typed.adjacent supplies those four laws for H6.adjacent at any height term,
-reusing its checked reflexivity and invariant. This does not supply its
-missing ranks or separation instances and does not remove its obstructions.
-
-For context6 a Γ P = P :: Top.raised (a.represented :: Γ) 6, Typed.input_iff
-equates InputOfTests with seven actual PA separation sequents under those
-four laws and the existing domain sequent. Typed.test interprets the
-closed ZF separation axiom by the exact Top.interpret at the original six
-slots. There is no untyped all-label quotient or extra raw closure input.
-Typed.components consumes those tests and the same five Premises. The
-seven sequents and both actual rank histories are still to be supplied.
-
-The finite E record and all local pair/typed changes are in the same next
-candidate. No successful check or unconditional TOP-2 delivery is claimed
-until the corresponding run and original-context inputs are established.
-
-## CI8 diagnostics
-
-Candidate a487cef0b28de1a5cab656a14364b82cf8485926, run 49284713668,
-job 151636267776, compiled the factored LanguageCuts, local pairing,
-TableLow, compatible Interface, InterfaceTyped, InterfaceQuotient,
-InterfacePA, RecordCuts and LanguageRecord. LanguageSigns alone failed:
-the empty-list Iff proof had a tactic parsing issue, and the cons case
-normalized the large separation predicate while splitting membership.
-
-The repair separates the two empty-list branches and factors the cons
-equivalence over an abstract predicate before specializing it. All
-budgets, formula definitions and mathematical statements are unchanged.
-RecordFailure and the joint audit/replays still await this next run.
+Queue fd88136b was read; our row update is 20691b56. IE-FIX owns both
+conversions and COORD the remaining integration rows. Native pull to
+c6d2aec changed no root/task README. Isolated candidate e89963714c86a19cb2b82de666906dd60610dd99
+on integration/TOP-2-matrix-1815 adds four-step original Matrix
+extensionality and its Wire occurrence consumer to pending T3 f08a9b2.
+No T3 source changed. This is distinct from Full and needs exact CI.

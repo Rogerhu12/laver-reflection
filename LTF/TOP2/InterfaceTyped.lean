@@ -191,7 +191,7 @@ theorem sevenOfInput (domain : Proof Δ (Top.domain a)) (input : InputOfTests a 
     Seven a Δ :=
   proveList domain B.ZAx.sep tableMatrices input
 
-private theorem raisedSat (j : Nat) (σ : Fin (8+j) → M)
+theorem raisedSat (j : Nat) (σ : Fin (8+j) → M)
     (ctx : SatCtx σ (Top.raised Γ j)) : SatCtx (env j σ) Γ := by
   induction j with
   | zero => exact ctx
