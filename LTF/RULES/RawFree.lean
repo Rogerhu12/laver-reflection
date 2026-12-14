@@ -200,17 +200,21 @@ theorem absentOfNotFree (h : ¬ Runs B.Raw.free (pair x n) (num 1)) : Absent x n
 
 theorem absentEq (h : Absent x (atom 0 i n)) : x ≠ i ∧ x ≠ n := by
   constructor
-  · rintro rfl
-    exact absentNotFree h (freeEqLeft i n)
-  · rintro rfl
-    exact absentNotFree h (freeEqRight n i)
+  · intro eq
+    subst i
+    exact absentNotFree h (freeEqLeft x n)
+  · intro eq
+    subst n
+    exact absentNotFree h (freeEqRight x i)
 
 theorem absentMem (h : Absent x (atom 1 i n)) : x ≠ i ∧ x ≠ n := by
   constructor
-  · rintro rfl
-    exact absentNotFree h (freeMemLeft i n)
-  · rintro rfl
-    exact absentNotFree h (freeMemRight n i)
+  · intro eq
+    subst i
+    exact absentNotFree h (freeMemLeft x n)
+  · intro eq
+    subst n
+    exact absentNotFree h (freeMemRight x i)
 
 theorem absentNeg (h : Absent x (negCode n)) : Absent x n :=
   absentOfNotFree (fun f => absentNotFree h (freeNeg f))
