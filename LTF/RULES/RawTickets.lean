@@ -78,6 +78,7 @@ private theorem atModus : PAInd.Stable (Good (M := M)) modus := by
 private theorem atGeneralize (x : Nat) :
     PAInd.Stable (Good (M := M)) (B.Internal.«generalize» x) := by
   intro ρ _ _
+  change Fin 4 → M at ρ
   let p : RecT 4 := ⟨.var 0,.var 1,.var 2,.var 3⟩
   exact recordValue ρ (genT x (.var 3) p) (nodeT 4 [.num x,.var 3])
 
@@ -122,6 +123,7 @@ theorem fixed (C : Clause) (member : C ∈ fixedRules) :
   simp only [fixedRules,List.mem_cons,List.mem_append] at member
   rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | left | middle | right
   · intro ρ _ _
+    change Fin 3 → M at ρ
     exact recordValue ρ
       (singleT (nodeT 8 [.var 0]) (packT 0 (.var 1) (.num embedding.body.code)))
       (packT 0 (.var 1) (.num embedding.body.code))

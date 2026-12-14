@@ -36,10 +36,12 @@ theorem trimAdd (archive r c : M) : ∃ out, Update archive r c out := by
     exact dp_or (dp_and (dp_bit (dt_const archive) (dt_var 0))
       (app₁ (lowDefined r) (dt_var 0))) (dp_eq (dt_var 0) (dt_const c))
   obtain ⟨out,reads,_⟩ := Names.code_of defined (S (add archive c)) (by
-    rintro d (⟨hit,_⟩ | rfl)
+    intro d given
+    rcases given with ⟨hit,_⟩ | equal
     · exact lt_trans (lt_of_lt_of_le (Names.bit_lt hit) (le_add_right archive c))
         (lt_succ_self _)
-    · exact lt_of_le_of_lt (le_add_left archive c) (lt_succ_self _))
+    · subst d
+      exact lt_of_le_of_lt (le_add_left archive c) (lt_succ_self _))
   exact ⟨out,reads⟩
 
 def Heads (j cut archive : M) :=

@@ -92,8 +92,8 @@ theorem boundedPrefix (dp : Definable₂ P) (closed : Closed P)
       | apply dt_var
       | apply dt_const
       | apply dp_lt
-      | apply dp_imp
       | apply dp_not
+      | apply dp_imp
       | apply dp_iff
       | apply dp_all
   have eventually (t : M) : Cutoff.Large (F t) := by
