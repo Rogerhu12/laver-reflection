@@ -22,6 +22,19 @@ theorem quantCharge {m : Nat} (h : m < 16) (x a : M) : le (num m) (quant x a) :=
   change le (num m) (mul (pow (num 2) (num 4)) (S (mul (num 2) (pair x (pair a (num 0))))))
   exact le_trans (le_of_lt low) (le_mul_of_pos_right _ (zero_lt_succ _))
 
+private def openSucc (i j r : Nat) : B.Fm :=
+  .all r (B.ZFHelpers.iffF (.mem r j) (B.ZFHelpers.orF (.mem r i) (.eq r i)))
+
+private theorem openSuccCode (i j r : Nat) :
+    (num (openSucc i j r).code : M) = quant (num r) (succTest (num i) (num j) (num r)) := by
+  simp only [openSucc,B.ZFHelpers.iffF,B.ZFHelpers.andF,B.ZFHelpers.orF,
+    B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] <;> rfl
+
+private theorem closedSuccCode :
+    (num (B.succAt 0 1).code : M) = quant (num 7) (succTest (num 0) (num 1) (num 7)) := by
+  have e : B.succAt 0 1 = openSucc 0 1 7 := rfl
+  rw [e,openSuccCode]
+
 variable (g : written L p v d) (hd : lt d H)
   (f : Logic d (Test.top (frame L p d)) (signs L p v hd) (edits T p d).under)
 include g f
@@ -102,12 +115,7 @@ theorem successorGraph (growth : ∀ n, Grows L p d n) (bound : le δ j)
   intro w u x a e b low'
   have a' : Load w (num 0) (beta k) := a
   have l := a'.alt e (fun t => Nat.zero_ne_one (num_inj.mp t))
-  have eq : (num (B.succAt 0 1).code : M) =
-      quant (num 7) (succTest (num 0) (num 1) (num 7)) := by
-    simp only [B.succAt,B.ZFHelpers.iffF,B.ZFHelpers.andF,B.ZFHelpers.orF,
-      B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons]
-    <;> rfl
-  rw [eq] at low' ⊢
+  rw [closedSuccCode] at low' ⊢
   exact succAnswer g hd f low' (fun t => (by decide : (0 : Nat) ≠ 7) (num_inj.mp t))
     (fun t => (by decide : (1 : Nat) ≠ 7) (num_inj.mp t)) l b
 

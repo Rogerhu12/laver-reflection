@@ -23,8 +23,14 @@ private theorem badDef (p : Env.Finite P b) (R : Rows P raw) :
       (fun u x y (_ : M) => ∀ q v a b, Row T h q → ActionAt T q u v →
         lt v s → P.push q x = a → P.push q y = b → ¬ raw v a b) := by
     funext u x y d
-    exact propext ⟨fun k q _ _ _ w ⟨_,rfl⟩ l rfl rfl => k q w l,
-      fun k q w l => k q _ _ _ w ⟨w.small,rfl⟩ l rfl rfl⟩
+    apply propext
+    constructor
+    · intro k q v a b w m l e f
+      rw [← m.2] at l
+      rw [← m.2,← e,← f]
+      exact k q w l
+    intro k q w l
+    exact k q _ _ _ w ⟨w.small,rfl⟩ l rfl rfl
   rw [eq]
   unfold Definable₄
   repeat' first

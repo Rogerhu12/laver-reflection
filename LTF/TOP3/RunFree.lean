@@ -111,7 +111,7 @@ theorem unusedImp (l : flag x a = num 0) (r : flag x b = num 0) :
 theorem unusedAll (l : flag x a = num 0) : flag x (quant i a) = num 0 := by
   unfold quant
   rw [flagStep _ (packNe 4 [i,a]),tag,tag4,firstArg,secondArg,l]
-  split <;> rfl
+  simp only [ite_self]
 
 #print axioms Quiet.eq
 #print axioms Quiet.imp
