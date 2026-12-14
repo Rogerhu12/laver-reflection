@@ -64,15 +64,17 @@ theorem direct (g : Logic d D s R) (t : Transport d D s R)
   | inst x y a u wf safe sub =>
     have ly : lt y d := lt_trans (lt_trans (lt_trans (fst_lt_pair _ _)
       (snd_lt_pair _ _)) (snd_lt_pair _ _)) origin
-    exact g.instanceAt bound (t.rename (varLow (argL bound)) ly
-      (subLow (argL bound)) (argR bound) (instGuard origin) wf safe sub)
+    intro w v path bad
+    exact g.instanceAt (y := y) bound (t.rename (varLow (argL bound)) ly
+      (subLow (argL bound)) (argR bound) (instGuard origin) wf safe sub) path bad
   | dist _ _ _ wf _ fresh =>
     exact g.dist bound (t.raw (varLow (argL bound)) (argL (argR bound)) wf fresh)
   | refl _ => exact g.reflexive bound
   | repl _ _ _ _ wf safe sub =>
     have h := namesSmall (argL bound)
+    intro w v path bad
     exact g.eqSubst bound (t.rename h.1 h.2 (argL (argR bound)) (argR (argR bound))
-      (argL bound) wf safe sub)
+      (argL bound) wf safe sub) path bad
 
 theorem compiled (g : Logic d D s R) (t : Transport d D s R)
     (ok : Register.Built o q) (bound : lt q d) : Valid D s (num 5) q := by
@@ -88,7 +90,8 @@ theorem compiled (g : Logic d D s R) (t : Transport d D s R)
     change lt u d at bound
     have l := varLow (argL bound)
     have m := argL (argR bound)
-    exact g.dist bound (t.compiled ρ x a l m fresh known)
+    intro w v path bad
+    exact g.dist (x := num x) (a := p) (b := r) bound (t.compiled ρ x a l m fresh known) path bad
 
 #print axioms direct
 #print axioms compiled
