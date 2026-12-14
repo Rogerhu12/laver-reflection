@@ -795,3 +795,22 @@ raw rules and signed supports. Its coded consumer proves both atomic
 relations, weakens the large Mask to the fixed output cut and retains
 the exact R-slices. Its truncation boundary may exceed R. The lower raw
 rules remain explicit obligations, not assumed complete Family input.
+
+ProjectedDemands separates the finite old-node bound from the later
+response/query prefix. A distribution alias in the large catalogue is
+projected back to a strict right child in its original old spelling.
+All selected-head raw tails are proved simultaneously in the one actual
+later prefix, and the selected head remains visible in the old maximum.
+
+ResponseRules supplies old window validity from the actual shared
+GlobalFiniteTable and its encoding; a mere source-sign candidate is not
+mistaken for a checked table.
+
+WindowLaws.sameFinite restricts the chosen distribution obligation to its
+actual finite row window; the original same interface is retained.
+FalseAlternative proves that any false universal of the genuine Coded
+maximum has either an actual negative window source or a concrete bounded
+raw counterrequest. Such a request has a false consequent (or true
+antecedent and false target); its implication need not be false before
+raising its head. This avoids interpreting a false universal bit as a
+negative certificate. The ancestor-query window return still needs proof.

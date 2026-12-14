@@ -81,7 +81,7 @@ theorem below (predicate : Definable P)
 /-- Every nonchosen current-degree rule survives. The only remaining
 instance/self inputs concern real aliases of the chosen key inside
 this exact degree's lookup window. -/
-theorem same (predicate : Definable P)
+theorem sameFinite (predicate : Definable P)
     (formed : WF root) (degree : Degree root r)
     (origin : Key.Graph (num 0) rootEnv root chosen)
     (instances : ∀ x y a d e window, Lookup plan r window →
@@ -93,7 +93,9 @@ theorem same (predicate : Definable P)
       lt (pair (atom 4 i a) e) window →
       Assignment.Admissible (names h) e → WF a →
       Key.Graph (num 0) e (atom 4 i a) chosen → Truncate.Read P a e)
-    (distributions : ∀ i a b e, WF a → WF b → Absent i a →
+    (distributions : ∀ i a b e window, Lookup plan r window →
+      lt (pair (DistGeneral.code i a b) e) window →
+      Assignment.Admissible (names h) e → WF a → WF b → Absent i a →
       Key.Graph (num 0) e (atom 4 i (atom 3 a b)) chosen →
       Truncate.Read (WindowPatch.Terminal P h p plan top r chosen)
         (DistGeneral.code i a b) e)
@@ -136,7 +138,7 @@ theorem same (predicate : Definable P)
           (before.2.1 i a b rfl wa wb absent rank) previous)
     · exact (Truncate.implication newPredicate
         (atom 4 i (atom 3 a b)) (atom 3 a (atom 4 i b)) e).mp
-        (distributions i a b e wa wb absent (equal ▸ graph)) head
+        (distributions i a b e window lookup small admitted wa wb absent (equal ▸ graph)) head
   · intro i a shape wf rank head
     subst c
     obtain ⟨key,graph⟩ := Key.total e (atom 4 i a) (num 0)
@@ -145,6 +147,30 @@ theorem same (predicate : Definable P)
     · exact before.2.2 i a rfl wf rank previous
     · exact self i a e window lookup small admitted wf (equal ▸ graph)
 
+
+theorem same (predicate : Definable P)
+    (formed : WF root) (degree : Degree root r)
+    (origin : Key.Graph (num 0) rootEnv root chosen)
+    (instances : ∀ x y a d e window, Lookup plan r window →
+      lt (pair (KeyTruth.instCode x a d) e) window →
+      Assignment.Admissible (names h) e →
+      WF a → Safe x y a → Subst x y a d →
+      Key.Graph (num 0) e (atom 4 x a) chosen → Truncate.Read P d e)
+    (self : ∀ i a e window, Lookup plan r window →
+      lt (pair (atom 4 i a) e) window →
+      Assignment.Admissible (names h) e → WF a →
+      Key.Graph (num 0) e (atom 4 i a) chosen → Truncate.Read P a e)
+    (distributions : ∀ i a b e, WF a → WF b → Absent i a →
+      Key.Graph (num 0) e (atom 4 i (atom 3 a b)) chosen →
+      Truncate.Read (WindowPatch.Terminal P h p plan top r chosen)
+        (DistGeneral.code i a b) e)
+    (old : MajorWindow.Valid P h plan r) :
+    MajorWindow.Valid (WindowPatch.Terminal P h p plan top r chosen) h plan r := by
+  exact sameFinite predicate formed degree origin instances self
+    (fun i a b e _ _ _ _ wa wb absent graph =>
+      distributions i a b e wa wb absent graph) old
+
 #print axioms below
+#print axioms sameFinite
 #print axioms same
 end LTF.RULES.RankTail.WindowLaws
