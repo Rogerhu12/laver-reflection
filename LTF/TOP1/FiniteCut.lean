@@ -94,7 +94,8 @@ theorem finiteCutBound (n : M) : Bounded n := by
       unfold bag
       apply pair_bound
       · exact lt_trans (succ_lt_succ (mul_lt_mul_of_pos_left sb zero_lt_two)) hleft
-      · exact lt_of_le_of_lt (succ_le_of_lt (mul_pos zero_lt_two (two_pow_pos b))) (lt_trans (lt_succ_self _) hleft)
+      · rw [numeral 0]
+        exact lt_of_le_of_lt (succ_le_of_lt (mul_pos zero_lt_two (two_pow_pos b))) (lt_trans (lt_succ_self _) hleft)
 
 theorem boundedRow {Q : M → Prop} (dq : Definable Q) (b : M)
     (small : ∀ z, Q z → lt z b) (typed : ∀ z, Q z → Typed z) :
