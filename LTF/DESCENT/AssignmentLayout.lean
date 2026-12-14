@@ -926,3 +926,70 @@ theorem ClosedInput.prefixBarrier (a : ClosedInput ρ x t b c)
 
 #print axioms ClosedInput.prefixBarrier
 end LTF.DESCENT
+
+
+namespace LTF.DESCENT.World
+open LTF.A.Model LTF.H6
+variable {M X : Type} [Ops M] [IsPA M] (w : World M X) (k : w.NumberOps)
+
+/-- The same barrier is negative on every internal labelled interval.
+No bound on the external omega and no choice of a fresh input is used. -/
+theorem PrefixBarrier.boundedNegative (C : w.NumberCopy k) {t c : M}
+    (h : w.PrefixBarrier k t c) :
+    ∃ j d q e, add (S j) d = t ∧ Binders.Prov j c (S d) q ∧
+      w.NumericSlots k e d ∧ w.reads (Binders.wrapper d q) e ∧
+      ∀ B x, w.mem x (k.number B) →
+        ¬ w.reads q (w.put e (add d (num 3)) x) := by
+  obtain ⟨j,d,q,e,eq,row,slots,yes,none⟩ := h
+  refine ⟨j,d,q,e,eq,row,slots,yes,?_⟩
+  intro B x small
+  obtain ⟨i,_,rfl⟩ := (C.members B x).mp small
+  exact none i
+
+#print axioms PrefixBarrier.boundedNegative
+end LTF.DESCENT.World
+
+namespace LTF.DESCENT.Prepared
+open LTF.A.Model LTF.H6 LTF.TOP3 LTF.TOP3.Offset
+variable {M : Type} [Ops M] [IsPA M] {σ : Fin 6 → M} {z q m s : M}
+  {D : Display} {C : Offset.System D (ext m (ext s σ))}
+  {U : World M C.level.World}
+
+/-- The actual failed host supplies the positive block. If Prepared and
+the conditional top test are realized, an exact one-place obstruction
+follows, rather than a separate assumption of positive matrix truth. -/
+theorem failedTrialBarrier (data : Prepared C U)
+    (need : Need σ z q) (index : AtIndex (σ 3) (cell z q) m s)
+    (rank : Uses (σ 3) m → TopTests C) :
+    ∃ x t b c a, ClosedInput σ x t b c ∧ Given (tail σ) x a ∧
+      U.PrefixBarrier (ambient C U data.rel data.localTests).numbers t c := by
+  have ctx : SatCtx σ (Time.localCtx r.plan) :=
+    (raise_iff _).mp fun _ h => need.1 _ (.tail _ (.tail _ h))
+  obtain ⟨x,a,g,ok⟩ := acceptedOutput σ ctx
+  obtain ⟨t,b,c,input⟩ := g.split
+  have A := ambient C U data.rel data.localTests
+  have yes : U.reads a (num 0) := data.checked index.bound.1 index.bound.2 rank ok
+  exact ⟨x,t,b,c,a,input,g,
+    input.prefixBarrier (hostHere ctx) g U A.numbers
+      (U.numberCopy A.numbers A.insert) yes⟩
+
+/-- Even the one-place obstruction is already at the actual bottom cut.
+Every earlier occupied slot, and a positive but unlabelled choice at
+the next slot, belong to that cut. -/
+theorem barrierAtZero (data : Prepared C U) (k : U.NumberOps) {t c : M}
+    (barrier : U.PrefixBarrier k t c) :
+    ∃ j d p e x, add (S j) d = t ∧ Binders.Prov j c (S d) p ∧
+      U.NumericSlots k e d ∧ (∀ i, lt i d → FromZero C (U.value e (add i (num 3)))) ∧
+      FromZero C x ∧ U.reads p (U.put e (add d (num 3)) x) ∧
+      (∀ n, ¬ U.reads p (U.put e (add d (num 3)) (k.number n))) := by
+  obtain ⟨j,d,p,e,eq,row,slots,yes,none⟩ := barrier
+  obtain ⟨x,hx,read⟩ := (U.readWrapper _ _ _).mp yes
+  refine ⟨j,d,p,e,x,eq,row,slots,?_,data.omegaAtZero hx,read,none⟩
+  intro i hi
+  obtain ⟨n,hn⟩ := slots i hi
+  rw [hn]
+  exact data.omegaAtZero (k.natural n)
+
+#print axioms failedTrialBarrier
+#print axioms barrierAtZero
+end LTF.DESCENT.Prepared
