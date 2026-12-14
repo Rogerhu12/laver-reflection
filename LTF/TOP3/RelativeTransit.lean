@@ -30,8 +30,8 @@ theorem after (J : Tower L R g m) (d : le i m) (e : Trace L (S (S (S n))) C D)
   obtain ⟨h,u⟩ := (J.next d f b c).mp q
   apply (J.next d last (e.keep a) (e.keep c)).mpr
   refine ⟨⟨g.1,h.2.1,?_⟩,sameAfter (A := J.mem k) e (J.enough d) a b c t u⟩
-  obtain ⟨w,v,e,rfl,rfl,_,_⟩ := e.realize a
-  obtain ⟨z',l,r⟩ := Point.splitEnd e
+  obtain ⟨w,v,startToFinish,rfl,rfl,_,_⟩ := e.realize a
+  obtain ⟨z',l,r⟩ := Point.splitEnd startToFinish
   have first := Trace.ofStep l
   have second := Trace.ofStep r
   rw [numeral 0] at second

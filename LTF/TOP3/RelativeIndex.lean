@@ -39,9 +39,9 @@ theorem checked_iff (J : Tower L R g m) :
   have t := e.keep b
   have s := e.start.top
   have z := e.stop.top
-  obtain ⟨i,j,w,h,rfl,rfl⟩ := e.source
-  have l := le_trans (le_add_right _ _) h
-  exact c i j x y ⟨l,w,s,a⟩ ⟨l,w,s,b⟩ ⟨h,w,z,o⟩ ⟨h,w,z,t⟩ u v p
+  obtain ⟨time,row,valid,limit,rfl,rfl⟩ := e.source
+  have initial := le_trans (le_add_right _ _) limit
+  exact c time row x y ⟨initial,valid,s,a⟩ ⟨initial,valid,s,b⟩ ⟨limit,valid,z,o⟩ ⟨limit,valid,z,t⟩ u v p
 
 def check (L : Series T h H l) (P : Slots T h M) (g : M → M)
     (B : M → M → M → M → Prop) (i k n : M) :=
