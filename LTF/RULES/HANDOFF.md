@@ -1390,3 +1390,12 @@ The new SourceFailure/SourceDescent consumers start from an actual TailForces bo
 NegativeFromPositive constructs a real finite coverage bound from the two fixed support codes. With that coverage, one logical table, actual atomic values and all admitted positive source signs, PA-internal least-degree descent proves every admitted negative source sign and restores the full original GlobalFiniteTable on that same table. The bound is allowed to depend on this fixed mask; no future-mask bound or positive-sign construction is claimed. ReflexiveGuard verifies that the concrete all-inner-false reflexivity pattern cannot satisfy the original lower-response Minimum assumptions.
 
 These four modules are submitted for current-policy ordinary CI; accepted proof evidence remains `493bcdb7e76854011668ae6b39357bcba211f6e2`. All three original Origin endpoints remain open. C2-374e continues the actual positive-source and instance/self obligations.
+
+
+## RULES C2-374e: accepted descent and pre-response restoration (2026-12-14 17:46 UTC)
+
+The complete archived log for `34e91cdecca5e08b8c4f20afdbfa24499aa131e0`, run `49350366086`, job `151869678095`, passes the current ordinary build, independent statement, exact joint imports and declaration/axiom audit. Inventory agrees at 2060 modules, 271106 lines, 73694 safe declarations and 50971 theorems. Only `Quot.sound`, `Classical.choice`, `propext`; no replay; final comparator skipped. Artifact `16790830549`, SHA256 `5bab435a854bd22df6e66f65f7d8d34129564f1e18bdaf9a8f237d7ff279bcf0`. SourceFailure, SourceDescent, NegativeFromPositive and ReflexiveGuard are now accepted intermediate results.
+
+This candidate adds NegativeWindows on the existing Plan/Cover/Windows.Source interfaces. The actual plan and ambient table cutoff precede the Mask; every genuine negative descent stays in the lower child's prescribed window. MinimalRestore instead fixes a selector coverage bound from only the original seed. Minimality makes every auxiliary source strict-lower, so one actual lower table already excludes those losses; every remaining negative source uses an original seed selector covered by the fixed bound. Only the original seed's highest-degree positive universals remain as the exact restoration input. AtomicResponse supplies exact response tests in an arbitrary fixed actual family without a subfamily-to-family promotion.
+
+The three new modules await their own current-policy remote checks. No original Origin endpoint is asserted, and the complete RULES assignment remains owned by C2-374e.
