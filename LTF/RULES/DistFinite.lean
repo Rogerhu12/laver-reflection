@@ -26,22 +26,22 @@ abbrev Compatible (p s q e c t : M) := DistConstraints.Compatible p s q e c t
 /-- The existing soundness theorem supplies the internal nonfalsity
 criterion, rather than assuming completion or readback as a premise. -/
 theorem completeLater (c : B.Fm) (θ : Nat → Obj h)
-    (matches : Readback.Matches e θ) (trueC : B.Fm.Holds rel θ c) :
+    (matching : Readback.Matches e θ) (trueC : B.Fm.Holds rel θ c) :
     ∃ bound, ∀ b, le bound b → ∀ p s,
       Free.Mask (names h) (chart selector) b p s →
       ∃ t, Compatible p s q e (num c.code) t :=
-  DistConstraints.completeLater (fun no => (Free.Sound.soundBoth c matches).2 no trueC)
+  DistConstraints.completeLater (fun no => (Free.Sound.soundBoth c matching).2 no trueC)
 
 /-- The same original forcing certificate survives the extra constraint,
 and a compatible completion is explicitly supplied at every challenge. -/
 theorem preserve (c : B.Fm) (θ : Nat → Obj h)
-    (matches : Readback.Matches e θ) (trueC : B.Fm.Holds rel θ c)
+    (matching : Readback.Matches e θ) (trueC : B.Fm.Holds rel θ c)
     (positive : Free.Positive (names h) (chart selector) q e) :
     ∀ b, ∃ p s, Free.Mask (names h) (chart selector) b p s ∧
       (∃ t, Compatible p s q e (num c.code) t) ∧
       ∀ t, Compatible p s q e (num c.code) t → bit t q :=
   DistConstraints.preserve
-    (fun no => (Free.Sound.soundBoth c matches).2 no trueC) positive
+    (fun no => (Free.Sound.soundBoth c matching).2 no trueC) positive
 
 /-- Every admissible coded assignment has the required external reading. -/
 theorem preserveValid (c : B.Fm) (valid : B.Valid (rel (h := h)) c)
