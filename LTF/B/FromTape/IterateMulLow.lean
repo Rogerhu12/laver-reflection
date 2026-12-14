@@ -1,6 +1,7 @@
 import LTF.B.FromTape.IterateBase
 import LTF.B.FromTape.IterateChild
 import LTF.B.FromTape.IterateCycleIndex
+import LTF.B.FromTape.IteratePackedIndex
 
 /-! Compare the two multiplication graphs by using the
 addition comparison at the preceding graph entry. -/
@@ -23,7 +24,7 @@ private theorem ready : Ready stepSource :=
 
 private def operation : Cycle.Operation stepSource stepTarget :=
   Move.internal (u := stepSource) (v := stepTarget)
-    Base.plus sourceSafe targetSafe rfl Child.addition ready rfl
+    Base.plus sourceSafe targetSafe rfl Child.addition ready (PackedIndex.aligned ready)
 
 private theorem names : Cycle.Names (vacuous 21) stepTarget := ⟨by decide,by decide⟩
 

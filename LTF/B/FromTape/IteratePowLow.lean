@@ -21,7 +21,7 @@ private theorem ready : Ready stepSource :=
 
 private def operation : Cycle.Operation stepSource stepTarget :=
   Move.internal (u := stepSource) (v := stepTarget)
-    MulLow.high sourceSafe targetSafe rfl Child.multiplication ready rfl
+    MulLow.high sourceSafe targetSafe rfl Child.multiplication ready (PackedIndex.aligned ready)
 
 private theorem names : Cycle.Names (Base.numeral) stepTarget := ⟨by decide,by decide⟩
 
