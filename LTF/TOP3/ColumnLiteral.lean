@@ -33,23 +33,29 @@ private theorem absentLiteral {i : Nat} {a : Fm} (q : a.free i = false) :
   rw [numCons] at r
   exact r
 
-variable (g : Command.Good c.series (edit p d) (atom c.series d b m) v d)
+section
+variable {read : M → M → Prop}
+variable (g : Command.Good c.series (edit p d) read v d)
   (hd : lt d H)
-include g hd
+  (evidence : ByValue c.series p d v)
+include g hd evidence
 
-theorem literal {i : Nat} {a : Fm} (q : a.free i = false) :
+theorem literalBy {i : Nat} {a : Fm} (q : a.free i = false) :
     Independent c.series p d v (num i) (num a.code) :=
-  fun h => noMention g hd _ _ h (wfLiteral a) (Run.quiet (absentLiteral q))
+  fun h => noMentionBy g hd evidence _ _ h (wfLiteral a) (Run.quiet (absentLiteral q))
 
-theorem indNeg (u : Independent c.series p d v x a) :
+omit evidence in
+theorem indNegBy (u : Independent c.series p d v x a) :
     Independent c.series p d v x (opposite a) :=
   fun h => Relates.flip g hd (carryOff p d x) h h (u (lt_trans (Height.negSmall _) h))
 
-theorem indImp (u : Independent c.series p d v x a) (w : Independent c.series p d v x y) :
+omit evidence in
+theorem indImpBy (u : Independent c.series p d v x a) (w : Independent c.series p d v x y) :
     Independent c.series p d v x (arrow a y) :=
   fun h => Relates.imply g hd (carryOff p d x) h h (u (argL h)) (w (argR h))
 
-theorem indBind (w : M) (u : x ≠ w → Independent c.series p d v x a) :
+omit evidence in
+theorem indBindBy (w : M) (u : x ≠ w → Independent c.series p d v x a) :
     Independent c.series p d v x (quant w a) := by
   intro h
   by_cases e : x = w
@@ -57,14 +63,41 @@ theorem indBind (w : M) (u : x ≠ w → Independent c.series p d v x a) :
     exact underShadow g hd h
   exact underOff g hd h (u e (subLow h))
 
-theorem successor {i z j : Nat} (fresh : z ≠ j)
+theorem successorBy {i z j : Nat} (fresh : z ≠ j)
     (use : z ≠ i → Independent c.series p d v (num z) a) :
     Independent c.series p d v (num z) (enclose i a (num (succAt i j).code)) := by
-  apply indNeg g hd
-  apply indBind g hd
+  apply indNegBy g hd
+  apply indBindBy g hd
   intro n
   have ne : z ≠ i := fun e => n (congrArg num e)
-  exact indImp g hd (use ne) (indNeg g hd (literal g hd (succAt_free ne fresh)))
+  exact indImpBy g hd (use ne) (indNegBy g hd (literalBy g hd evidence (succAt_free ne fresh)))
+
+end
+
+variable (g : Command.Good c.series (edit p d) (atom c.series d b m) v d)
+  (hd : lt d H)
+include g hd
+
+theorem literal {i : Nat} {a : Fm} (q : a.free i = false) :
+    Independent c.series p d v (num i) (num a.code) :=
+  literalBy g hd (byValue g) q
+
+theorem indNeg (u : Independent c.series p d v x a) :
+    Independent c.series p d v x (opposite a) :=
+  indNegBy g hd u
+
+theorem indImp (u : Independent c.series p d v x a) (w : Independent c.series p d v x y) :
+    Independent c.series p d v x (arrow a y) :=
+  indImpBy g hd u w
+
+theorem indBind (w : M) (u : x ≠ w → Independent c.series p d v x a) :
+    Independent c.series p d v x (quant w a) :=
+  indBindBy g hd w u
+
+theorem successor {i z j : Nat} (fresh : z ≠ j)
+    (use : z ≠ i → Independent c.series p d v (num z) a) :
+    Independent c.series p d v (num z) (enclose i a (num (succAt i j).code)) :=
+  successorBy g hd (byValue g) fresh use
 
 #print axioms literal
 #print axioms successor

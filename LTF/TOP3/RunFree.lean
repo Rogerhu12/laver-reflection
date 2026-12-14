@@ -88,6 +88,31 @@ theorem Quiet.all (h : Quiet x (quant i a)) (n : i ≠ x) : Quiet x a := by
   rw [flagStep _ (packNe 4 [i,a]),tag,tag4,firstArg,secondArg,if_neg (Ne.symm n),if_pos rfl] at h
   exact h
 
+theorem unusedEq (li : i ≠ x) (lj : j ≠ x) : flag x (equal i j) = num 0 := by
+  unfold equal
+  rw [flagStep _ (packNe 0 [i,j]),tag,tag0,firstArg,secondArg]
+  simp [onPair,Ne.symm li,Ne.symm lj,num_inj]
+
+theorem unusedMem (li : i ≠ x) (lj : j ≠ x) : flag x (H.pack 1 [i,j]) = num 0 := by
+  rw [flagStep _ (packNe 1 [i,j]),tag,tag1,firstArg,secondArg]
+  simp [onPair,Ne.symm li,Ne.symm lj,num_inj]
+
+theorem unusedNeg (l : flag x a = num 0) : flag x (opposite a) = num 0 := by
+  unfold opposite
+  rw [flagStep _ (packNe 2 [a]),tag,tag2,firstArg]
+  exact l
+
+theorem unusedImp (l : flag x a = num 0) (r : flag x b = num 0) :
+    flag x (arrow a b) = num 0 := by
+  unfold arrow
+  rw [flagStep _ (packNe 3 [a,b]),tag,tag3,firstArg,secondArg,l,r]
+  simp [num_inj]
+
+theorem unusedAll (l : flag x a = num 0) : flag x (quant i a) = num 0 := by
+  unfold quant
+  rw [flagStep _ (packNe 4 [i,a]),tag,tag4,firstArg,secondArg,l]
+  split <;> rfl
+
 #print axioms Quiet.eq
 #print axioms Quiet.imp
 #print axioms Quiet.all

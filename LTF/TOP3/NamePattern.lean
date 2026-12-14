@@ -29,12 +29,25 @@ private theorem unchangedParts (i : Nat) (h : i ≠ 3) :
   rw [Fm.subCA_eq_sub safe]
   simp only [patternAt,Fm.sub,Fm.sub_not_free a i,Fm.sub_not_free b i] <;> rfl
 
+private def openPattern (i v j k r : Nat) : Fm :=
+  let zero := Fm.all r (.neg (.mem r j))
+  let succ := Fm.all r (B.ZFHelpers.iffF (.mem r k)
+    (B.ZFHelpers.orF (.mem r j) (.eq r j)))
+  let base := Fm.all j (.imp zero (.mem j v))
+  let step := Fm.all j (.imp (.mem j v) (.all k (.imp succ (.mem k v))))
+  .all v (.imp base (.imp step (.mem i v)))
+
+private theorem openPatternCode (i v j k r : Nat) :
+    (num (openPattern i v j k r).code : M) = quant (num v)
+      (naturalBody (num i) (num v) (num j) (num k) (num r)) := by
+  simp only [openPattern,B.ZFHelpers.iffF,B.ZFHelpers.andF,B.ZFHelpers.orF,
+    B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] <;> rfl
+
 private theorem patternCode (i v : Nat) :
     (num (patternAt i v).code : M) = quant (num v)
       (naturalBody (num i) (num v) (num 4) (num 5) (num 7)) := by
-  simp only [patternAt,initialPart,successorPart,B.emptyAt,B.succAt,
-    B.ZFHelpers.iffF,B.ZFHelpers.andF,B.ZFHelpers.orF,B.Fm.code,B.node,B.encList,
-    id_eq,B.HeadCheck.numCons] <;> rfl
+  have e : patternAt i v = openPattern i v 4 5 7 := rfl
+  rw [e,openPatternCode]
 
 def setSlot (i : Nat) : Nat := if i = 3 then 8 else 3
 

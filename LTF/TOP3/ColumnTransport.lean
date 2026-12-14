@@ -12,11 +12,13 @@ variable {M : Type} [Ops M] [IsPA M] {s t h H l d b X v i j a u x y : M}
   {T : Table s t} {P : Slots T h M} {L : Series T h H l} {p : Finite P b}
   {m : M → M → M → Prop} {R : M → M → Prop}
 
-variable (g : Command.Good L (edit p d) (atom L d b m) v d)
+section
+variable {read : M → M → Prop}
+variable (g : Command.Good L (edit p d) read v d)
   (hd : lt d H)
 include g hd
 
-theorem positiveOff (h : lt a d) (r : Relates L (slots p d) v (Off d b x) a a) :
+theorem positiveOffBy (h : lt a d) (r : Relates L (slots p d) v (Off d b x) a a) :
     Unchanged (Test.top (Point.frame L (slots p d)))
       ((edit p d).under x) (tests L (slots p d) v hd a) := by
   intro w u _ ch _ yes
@@ -29,6 +31,18 @@ theorem positiveOff (h : lt a d) (r : Relates L (slots p d) v (Off d b x) a a) :
   apply (g.pos hd h u row dst).mpr
   rw [← time] at mu ⊢
   exact (r.2 _ _ _ _ (w.active l row src) mu off).mp hit
+
+end
+
+variable (g : Command.Good L (edit p d) (atom L d b m) v d)
+  (hd : lt d H)
+include g hd
+
+theorem positiveOff (h : lt a d) (r : Relates L (slots p d) v (Off d b x) a a) :
+    Unchanged (Test.top (Point.frame L (slots p d)))
+      ((edit p d).under x) (tests L (slots p d) v hd a) := by
+  intro w u a c f y
+  exact positiveOffBy g hd h r a c f y
 
 theorem negativeRename (hx : lt x d) (hy : lt y d) (ha : lt a d) (hu : lt u d)
     (he : lt (equal x y) d)

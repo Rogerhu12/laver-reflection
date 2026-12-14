@@ -40,23 +40,35 @@ theorem readyDef (c : Chain T h H l X) (p : Finite P b) (d v x : M) :
     | apply dt_var
     | apply dt_const
 
-variable (g : Command.Good c.series (edit p d) (atom c.series d b m) v d)
+section
+variable {read : M → M → Prop}
+variable (g : Command.Good c.series (edit p d) read v d)
   (hd : lt d H)
-include g hd
+  (evidence : ByValue c.series p d v)
+include g hd evidence
 
-theorem ready (z : Nat) (k : M) : Ready c.series p d v (num z) k := by
+theorem readyBy (z : Nat) (k : M) : Ready c.series p d v (num z) k := by
   apply strong_induction_on k (readyDef c p d v (num z))
   intro r prior a u checked
   cases Register.previous checked with
   | seed =>
-    exact ⟨fun n => literal g hd (nm_free 0 0 z (fun e => n (congrArg num e))),
-      fun n => literal g hd (nm_free 0 1 z (fun e => n (congrArg num e)))⟩
+    exact ⟨fun n => literalBy g hd evidence (nm_free 0 0 z (fun e => n (congrArg num e))),
+      fun n => literalBy g hd evidence (nm_free 0 1 z (fun e => n (congrArg num e)))⟩
   | step k a b prev =>
     have ok := prior _ (lt_succ_self k) a b prev
-    exact ⟨fun n => successor g hd (i := 1) (j := 0) (z := z)
+    exact ⟨fun n => successorBy g hd evidence (i := 1) (j := 0) (z := z)
         (fun e => n (congrArg num e)) (fun h => ok.2 (fun e => h (num_inj.mp e))),
-      fun n => successor g hd (i := 0) (j := 1) (z := z)
+      fun n => successorBy g hd evidence (i := 0) (j := 1) (z := z)
         (fun e => n (congrArg num e)) (fun h => ok.1 (fun e => h (num_inj.mp e)))⟩
+
+end
+
+variable (g : Command.Good c.series (edit p d) (atom c.series d b m) v d)
+  (hd : lt d H)
+include g hd
+
+theorem ready (z : Nat) (k : M) : Ready c.series p d v (num z) k :=
+  readyBy g hd (byValue g) z k
 
 #print axioms ready
 end LTF.TOP3.Command.Env

@@ -13,18 +13,20 @@ variable {M : Type} [Ops M] [IsPA M] {s t h H l d b X v i j a u x y : M}
 
 open LTF.TOP3.Run (shape renEq renMem renNeg renImp renAll safeNeg safeImp safeAll fixedName)
 variable {c : Chain T h H l X}
-variable (g : Command.Good c.series (edit p d) (atom c.series d b m) v d)
-  (hd : lt d H)
-include g hd
+section
+variable {read : M → M → Prop}
+variable (g : Command.Good c.series (edit p d) read v d)
+  (hd : lt d H) (evidence : ByValue c.series p d v)
+include g hd evidence
 
-theorem noMention (x a : M) : lt a d → WF a → Quiet x a →
+theorem noMentionBy (x a : M) : lt a d → WF a → Quiet x a →
     Relates c.series (slots p d) v (Off d b x) a a := by
   have r := carryOff p d x
   apply strong_induction_on a (quietDef c p d v x)
   intro z prior h wf q
   cases shape wf with
-  | eq i j => exact eqMatch g h h (distinct d b q.eq.1) (distinct d b q.eq.2)
-  | mem i j => exact memMatch g h h (distinct d b q.mem.1) (distinct d b q.mem.2)
+  | eq i j => exact evidence.eqMatch h h (distinct d b q.eq.1) (distinct d b q.eq.2)
+  | mem i j => exact evidence.memMatch h h (distinct d b q.mem.1) (distinct d b q.mem.2)
   | neg u w =>
     have l := Height.negSmall u
     exact Relates.flip g hd r h h (prior _ l (lt_trans l h) w q.neg)
@@ -40,7 +42,7 @@ theorem noMention (x a : M) : lt a d → WF a → Quiet x a →
     have l := Height.sub i u
     exact underOff g hd h (prior _ l (lt_trans l h) w (q.all e))
 
-theorem substituted (x y a : M) :
+theorem substitutedBy (x y a : M) :
     lt a d → WF a → Safe x y a → ∀ u, replaceAt x y a = u → lt u d →
       Relates c.series (slots p d) v (Rename d b x y) a u := by
   have r := carryRename p d x y
@@ -50,11 +52,11 @@ theorem substituted (x y a : M) :
   | eq i j =>
     rw [renEq] at e
     subst u
-    exact eqMatch g h k (replaced d b x y i) (replaced d b x y j)
+    exact evidence.eqMatch h k (replaced d b x y i) (replaced d b x y j)
   | mem i j =>
     rw [renMem] at e
     subst u
-    exact memMatch g h k (replaced d b x y i) (replaced d b x y j)
+    exact evidence.memMatch h k (replaced d b x y i) (replaced d b x y j)
   | neg t w =>
     rw [renNeg] at e
     subst u
@@ -83,11 +85,26 @@ theorem substituted (x y a : M) :
     · have f := fresh a
       rw [fixedName x y t w f] at e
       subst u
-      have m := noMention g hd x t (lt_trans l h) w f
+      have m := noMentionBy g hd evidence x t (lt_trans l h) w f
       exact (underOff g hd h m).restrict (fun _ _ w => w.1)
     subst u
     exact underRename g hd h k n a
       (prior _ l (lt_trans l h) w ok _ rfl (lt_trans (Height.sub ..) k))
+
+end
+
+variable (g : Command.Good c.series (edit p d) (atom c.series d b m) v d)
+  (hd : lt d H)
+include g hd
+
+theorem noMention (x a : M) : lt a d → WF a → Quiet x a →
+    Relates c.series (slots p d) v (Off d b x) a a :=
+  noMentionBy g hd (byValue g) x a
+
+theorem substituted (x y a : M) :
+    lt a d → WF a → Safe x y a → ∀ u, replaceAt x y a = u → lt u d →
+      Relates c.series (slots p d) v (Rename d b x y) a u :=
+  substitutedBy g hd (byValue g) x y a
 
 #print axioms noMention
 #print axioms substituted
