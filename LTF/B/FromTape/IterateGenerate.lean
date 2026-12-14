@@ -77,7 +77,9 @@ def recover : Tree (imp frame (imp addSteps (samples addition))) := by
   let Γ := query 17 19::query 8 18::Formula.succAt 8 17::Δ
   have u : Seq Γ (query 8 18) := Seq.top.weak
   have v : Seq Γ (query 17 19) := Seq.top
-  have p := (step.inst 18 (by decide)).weak.weak.mp u
+  have firstQuery : Tree (imp (query 8 18) (entryAt 11 8 18)) := sound rfl
+  have p := (step.inst 18 (by decide)).weak.weak.mp
+    ((Seq.mp.liftTree firstQuery).mp u)
   have q : Seq Γ addition := (p.inst 19 (by decide)).mp v
   have a : Seq Γ (witnesses addition) :=
     Seq.witness 17 (Seq.witness 18 (Seq.witness 19

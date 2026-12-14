@@ -32,8 +32,10 @@ fresh variable, the recursive check at depth zero compares them literally. -/
 private theorem insert (a b : Fm)
     (h : LTF.C.Hilbert.Alpha.check 1 (fromB a) (fromB b) = true) (p : M) (hp : Scan.Valid p) :
     ∃ t, Extension Scan.Valid Scan.Has p (Source.impS (num a.code) (num b.code)) t := by
-  have ok := (LTF.C.Hilbert.compile (LTF.C.Hilbert.Alpha.sound 1 (fromB a) (fromB b) h)).property
-  rw [toB, roundtrip, roundtrip] at ok
+  let compiled := LTF.C.Hilbert.compile (LTF.C.Hilbert.Alpha.sound 1 (fromB a) (fromB b) h)
+  have ok : B.check .zf compiled.val (.imp (toB (fromB a)) (toB (fromB b))) = true :=
+    compiled.property
+  rw [roundtrip, roundtrip] at ok
   obtain ⟨t,ext,_⟩ := Scan.appendNum hp (lift_check embedding ok)
   rw [Scan.impNum] at ext
   exact ⟨t,ext⟩

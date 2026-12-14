@@ -1,10 +1,11 @@
 import LTF.B.FromTape.IterateIndices
 import LTF.C.Restriction
+import LTF.C.Alpha
 
 /-! Convert the existential recursion step to the universal one.
 Use the same graph f (name 2) and the same endpoint y (name 0).
-Name 1 is its successor. The two graph lookups in the conclusion
-use the literal binders of ArithGraph.steps in an eight-slot context. -/
+Name 1 is its successor. A final bound-name conversion restores the
+literal graph-query binders of ArithGraph.steps in an eight-slot context. -/
 namespace LTF.B.FromTape.Iterate
 open LTF.C.Hilbert
 open LTF.C.Hilbert.Formula
@@ -141,11 +142,19 @@ private theorem readyAdd : Ready addition :=
 def addSteps := fromB (B.ArithGraph.steps
   (fun _ a b => B.ArithGraph.successor a b) (6 : Fin 8) 0 2).body
 
-theorem addShape : addSteps = steps addition := rfl
+/-- The first query in ArithGraph.steps binds 11, 12, 13, 14,
+whereas query binds 12, 13, 14, 15. Thus literal equality is false. -/
+theorem addSteps_ne_steps : addSteps ≠ steps addition := by decide
+
+/-- Bound-name conversion supplies a Hilbert implication between the
+distinct formulas, while preserving the literal ArithGraph.steps target. -/
+def addShape : Tree (imp (steps addition) addSteps) :=
+  Alpha.sound 32 _ _ (by decide)
 
 def convertAdd : Tree (imp frame (imp (samples addition) addSteps)) := by
-  rw [addShape]
-  exact convertSteps readyAdd
+  have h : Seq [samples addition,frame] (steps addition) :=
+    ((Seq.mp.liftTree (convertSteps readyAdd)).mp Seq.top.weak).mp Seq.top
+  exact ((Seq.mp.liftTree addShape).mp h).intro.intro.proof
 
 def stepTape : B.Tape := (compile convertAdd).val
 
@@ -157,6 +166,7 @@ theorem stepCheck :
 #check convertAdd
 #check stepCheck
 #print axioms convertSteps
+#print axioms addShape
 #print axioms stepCheck
 
 end LTF.B.FromTape.Iterate

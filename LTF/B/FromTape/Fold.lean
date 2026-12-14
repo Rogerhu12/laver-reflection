@@ -52,7 +52,12 @@ private theorem idx_det (h : Runs nextIdx (pair x (pair i u)) v) : v = S i := by
   simp only [Raw.bindTwo, Raw.bindOne, sat_ex, sat_and, satGraph, sat, val_lift, val] at h
   obtain ⟨j,hj,t,ht,e⟩ := h
   have hi : j = i := hdOf (fun _ h => sndOf h) hj
-  exact e.trans (congr (congrArg add hi) (runLit ht))
+  have ht' : t = num 1 := runLit ht
+  change v = add j t at e
+  calc
+    v = add j t := e
+    _ = add i (num 1) := by rw [hi, ht']
+    _ = S i := rfl
 
 private theorem read {P : M → M → Prop} (hs : Stack P i u)
     (ha : Runs a (pair x (pair i u)) v) (hv : lt v (S i)) :

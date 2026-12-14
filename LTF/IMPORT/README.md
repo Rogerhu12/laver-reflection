@@ -39,3 +39,19 @@ The local audit checks the original builders, ordinary branch, recoder
 and independent lower implication. Acceptance requires the closed
 recoder, the complete declaration audit and both kernel replays.
 The live queue records the accepted commit and run.
+
+## Repaired intermediate identity
+
+The original `Iterate.addShape` asserted literal equality between
+`addSteps` and `steps addition`. Their first query uses temporary binding
+names `11,12,13,14` and `12,13,14,15`, respectively. The formulas are
+alpha-equivalent but are different syntax. The regression
+`Iterate.addSteps_ne_steps` records that distinction.
+
+The repaired `addShape` is an actual Hilbert tree from
+`steps addition` to the original `addSteps`, constructed by
+`Alpha.sound`. `convertAdd` consumes that tree by modus ponens; its
+conclusion, `stepTape` and `stepCheck` keep the original target.
+The two later first-query consumers now use their actual binding names
+or the checked `Index.sound` conversion. The syntax regression is
+separate from this internal derivation.
