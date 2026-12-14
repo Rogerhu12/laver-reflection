@@ -10,16 +10,31 @@ open LTF.A.Model LTF.H6
 open LTF.F.Internal
 variable {M : Type} [Ops M] [IsPA M]
 
+/-- This matrix does not use its ambient variables. Keeping the
+scope explicit avoids reducing the coded list length by conversion. -/
+private def sourceAt (n : Nat) : A.Block n :=
+  ⟨0,.imp .bot (.imp .bot .bot)⟩
+
+private theorem sourceAtCode (n : Nat) :
+    (sourceAt n).code = Tag6Accepted.source.code := by
+  simp only [sourceAt,Tag6Accepted.source,A.Block.code,A.Bd.code]
+
+/-- Apply ground completeness while all numerical arguments remain
+symbolic; the concrete formula code is never evaluated. -/
+private theorem fromWitness (b a z : Nat) (witness : A.Outer.Witness b a z) :
+    PA (A.Outer.payload (.num b) (.num a) (.num z)) :=
+  (A.Outer.payload_ground_iff (.num b) (.num a) (.num z)).mpr witness
+
 theorem payloadZero :
     PA (A.Outer.payload (.num Tag6Accepted.source.code) (.num 0) (.num 0)) := by
-  apply (A.Outer.payload_ground_iff _ _ _).mpr
-  change A.Outer.Witness Tag6Accepted.source.code 0 0
-  refine ⟨Tag6Accepted.source,rfl,Fin.elim0,?_,?_⟩
-  · exact A.code_readEnv 0
-  · change False → False → False
-    exact fun first _ => first
+  have witness : A.Outer.Witness Tag6Accepted.source.code 0 0 := by
+    refine ⟨sourceAt (A.Code.length 0),sourceAtCode _,Fin.elim0,?_,?_⟩
+    · exact A.code_readEnv 0
+    · change False → False → False
+      exact fun first _ => first
+  exact fromWitness Tag6Accepted.source.code 0 0 witness
 
-private theorem payloadAt {n : Nat} (ρ : Fin n → M) (b a z : Term n)
+theorem payloadAt {n : Nat} (ρ : Fin n → M) (b a z : Term n)
     (form : val ρ b = num Tag6Accepted.source.code)
     (arguments : val ρ a = num 0) (empty : val ρ z = num 0) :
     sat ρ (A.Outer.payload b a z) := by
@@ -46,9 +61,9 @@ theorem hit {ρ : Fin 5 → M}
     · exact form.trans (num_pair 0 Tag6Accepted.source.body.code)
     · intro j less
       exact (not_lt_zero j less).elim
-  · change sat (ext (num 0) ρ)
-      (A.Outer.payload (.var 5) (.var 4) (.var 0))
-    exact payloadAt (ext (num 0) ρ) _ _ _ form arguments rfl
+  · rw [I.slots,I.payload_slots]
+    exact payloadAt (ext (num 0) ρ) (.var 5) (.var 4) (.var 0)
+      form arguments rfl
 
 /-- The remaining finalAt assumption of Tag6Accepted.countercontext
 is itself impossible at these exact arithmetic input coordinates. -/

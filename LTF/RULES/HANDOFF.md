@@ -1356,3 +1356,14 @@ Parent: `1e3879c9fef138a9d19408cd4ad9e2344c8e8a5a`. The previous remote build re
 `RankTailParentResponses` and `RankTailPinnedParent` retain actual parent witnesses and tables through a bounded persistent choice. They produce a positive response or a negative eventual failure only from an actual cofinal non-root signed support assertion. `SameTrialBlock` and `SameTrialLower` expose the unchanged arithmetic lower target for a coherent replacement reading with explicit, exact block/line/cover inputs.
 
 Validation: submitted for the current ordinary build, statement check, joint-import check, and declaration/axiom audit. Per the current queue policy no kernel replay is requested or run. The last fully accepted RULES checkpoint is still `2b9d3be3c4e43015b341535363ab12fe7644eebb`. All three original `Pieces.Origin (Pieces.Logic.tag 3/4/6)` goals remain open; protected old true bits alone do not discharge the support/response bridge. Ownership remains with C2-374e.
+
+
+## RULES C2-374e: protected distribution and exact original roots (2026-12-14 17:25 UTC)
+
+At `cb323145be1c21523bf89f575d7dd99114b98e5e`, remote Integration run `49345236669`, job `151851145111`, compiled the original-root minimal factory, all three signed essential path modules, MinimalReach, Tag6Accepted, and both SameTrial modules. The archived log had two remaining root failures: an incorrect tuple extraction in PinnedParent, and explicit-scope/large-numeral conversion in Tag6Trial. This batch fixes both structurally with no budget change and updates the downstream AcceptedPriors consumer.
+
+`RankTailActualHead` and `RankTailObservationResponse` give a full response in the same actual family from a true protected head preserved by the same history, without asserting that it is a positive Mask source. `RankTailObservationFresh` supplies a small same-key representative for the fresh distribution antecedent, as well as the right universal target. Consequently the whole protected distribution consequent is unchanged under the actual observation patch. The remaining protected instance/self branches are still separate obligations.
+
+The direct-root PinnedParent consumers now accept the original seed maximum directly. `RankTailMinimalTop` proves that each actual non-root signed assertion lies strictly below that maximum, that maximal-degree assertions have exactly their original signs, and that the full actual mask is precisely the original seed plus its unchanged strict lower slices. Its restoration consumer keeps the same actual table and requires the original seed signs explicitly.
+
+These declarations await ordinary remote build and the current statement/joint-import/declaration/axiom checks. No kernel replay is run. The original three Origin endpoints remain open, and C2-374e retains the entire RULES row.

@@ -18,14 +18,8 @@ def ctx : Context 7 :=
 
 private theorem arithmetic {ρ : Fin 7 → M}
     (form : ρ 6 = num Tag6Accepted.source.code) (arguments : ρ 5 = num 0) :
-    sat ρ (A.Outer.payload (.var 6) (.var 5) (.num 0)) := by
-  rw [A.Outer.payload,I.Lines.ternary]
-  change sat (ext (ρ 6) (ext (ρ 5) (ext (num 0) Fin.elim0)))
-    (A.payloadG (.var 0) (.var 1) (.var 2)).out
-  rw [form,arguments]
-  have actual := sound Tag6Trial.payloadZero (M := M) Fin.elim0
-  rw [A.Outer.payload,I.Lines.ternary] at actual
-  exact actual
+    sat ρ (A.Outer.payload (.var 6) (.var 5) (.num 0)) :=
+  Tag6Trial.payloadAt ρ (.var 6) (.var 5) (.num 0) form arguments rfl
 
 /-- A countermodel to the proposed local transfer from arithmetic truth,
 the original acceptance predicate and the real induction priors. -/
@@ -47,7 +41,9 @@ theorem countermodel {ρ : Fin 6 → M}
     exact whole
   have accepted : sat (ext (num (B.tapeCode SubstFailure.tape)) ρ)
       I.datum.accepted.lift.lift.lift.lift :=
-    (sat_lift ..).mpr (Tag6Accepted.acceptedAt ρ form arguments source)
+    (sat_lift ρ (num (B.tapeCode SubstFailure.tape))
+      I.datum.accepted.lift.lift.lift).mpr
+      (Tag6Accepted.acceptedAt ρ form arguments source)
   have empty : SatCtx (ext (num (B.tapeCode SubstFailure.tape)) ρ) [] := by
     simp [SatCtx]
   refine ⟨(((empty.cons (arithmetic (ρ := ext (num (B.tapeCode SubstFailure.tape)) ρ) form arguments)).cons accepted).cons priors.2).cons
