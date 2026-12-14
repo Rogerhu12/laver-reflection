@@ -1,3 +1,9 @@
+import LTF.TOP2.TagTwins
+import LTF.TOP2.LanguageDiagonal
+import LTF.TOP2.TagBisim
+import LTF.TOP2.TagReading
+import LTF.TOP2.TagProjection
+import LTF.TOP2.TagInput
 import LTF.TOP2.LabelProfiles
 import LTF.TOP2.LanguageProbes
 import LTF.TOP2.TagLevel
@@ -271,3 +277,43 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.ProfileCut.instanceAt
 #check LTF.TOP2.ProfileCut.ten
 #print axioms LTF.TOP2.ProfileCut.ten
+
+/-! Same-world reading from seven concrete tests. -/
+#check LTF.TOP2.TagTwins.edgeAt
+#print axioms LTF.TOP2.TagTwins.edgeAt
+#check LTF.TOP2.Diagonal.required
+#print axioms LTF.TOP2.Diagonal.required
+#check LTF.TOP2.Diagonal.noTen
+#print axioms LTF.TOP2.Diagonal.noTen
+#check LTF.TOP2.TagBisim.complete
+#print axioms LTF.TOP2.TagBisim.complete
+#check LTF.TOP2.TagBisim.represented
+#print axioms LTF.TOP2.TagBisim.represented
+#check LTF.TOP2.TagBisim.reflexive
+#print axioms LTF.TOP2.TagBisim.reflexive
+#check LTF.TOP2.TagBisim.symmetric
+#print axioms LTF.TOP2.TagBisim.symmetric
+#check LTF.TOP2.TagBisim.transitive
+#print axioms LTF.TOP2.TagBisim.transitive
+#check LTF.TOP2.TagBisim.ten
+#print axioms LTF.TOP2.TagBisim.ten
+#check LTF.TOP2.TagReading.laws
+#print axioms LTF.TOP2.TagReading.laws
+#check LTF.TOP2.TagReading.closed
+#print axioms LTF.TOP2.TagReading.closed
+#check LTF.TOP2.TagProjection.ofReading
+#print axioms LTF.TOP2.TagProjection.ofReading
+#check LTF.TOP2.TagProjection.Projects.matrix
+#print axioms LTF.TOP2.TagProjection.Projects.matrix
+#check LTF.TOP2.TagProjection.Projects.support
+#print axioms LTF.TOP2.TagProjection.Projects.support
+#check LTF.TOP2.TagInput.rawSevenMatrices_length
+#print axioms LTF.TOP2.TagInput.rawSevenMatrices_length
+#check LTF.TOP2.TagInput.atTrial
+#print axioms LTF.TOP2.TagInput.atTrial
+#check LTF.TOP2.TagInput.closed
+#print axioms LTF.TOP2.TagInput.closed
+#check LTF.TOP2.TagInput.input
+#print axioms LTF.TOP2.TagInput.input
+#check LTF.TOP2.TagInput.components
+#print axioms LTF.TOP2.TagInput.components

@@ -123,3 +123,10 @@
   Queue CAS lost a race at 710ccf1, then reread 4be9a8d and succeeded
   at ecb441f, changing only the TOP-2 row. Read the new RULES and
   DESCENT records without changing those assignments.
+
+- T2-Q: kept the guard replay and layer build intact. Submitted the
+  independently reviewed range-mask obstruction and the direct
+  extension-based Reading/projection/input. The same-world consumer
+  needs seven concrete tests, with no raw diagonal or G.Level input.
+  The seven tests and original rank premises remain open. Full
+  validation of this exact revision is still required.

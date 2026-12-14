@@ -1,8 +1,8 @@
 # TOP-2: internal language and both satisfaction relations
 
 Owner: T2-Q. Primary branch: integration/TOP-2. Scope: T13–T17.
-This candidate is on integration/TOP-2-levels-1400 so the guard replay
-can finish independently.
+This candidate is on integration/TOP-2-seven-1415. The primary guard
+and preceding layer checks remain on their original branches.
 Status: DOING. No unconditional TOP-2 delivery or final equivalence.
 
 ## Rules, coordination and checked baseline
@@ -442,3 +442,47 @@ other owners and records 017's full check plus the guard repair.
 Issue comment 7701314839 describes the exact Coded obstruction and
 guard scope. Common rank histories and the fixed high consumer remain
 open, and no unconditional T13–T17 or final equivalence is claimed.
+
+## Actual direct seven-test input
+
+This candidate extends a028ef38049b12cbfea53fcea27c943567e06b94,
+run 49304454681, without replacing its pending complete check.
+Guard repair 7ca491e, run 49303399492, has passed build, statement,
+joint import and axiom audit and entered full replay.
+
+TagTwins proves that changing a composite range mask preserves its
+primitive edge, range, numeric and level observations. Diagonal.required
+constructs arbitrarily high such twins with the same low mask bits,
+one a genuine diagonal ordered pair and the other empty. A successful
+extra P must distinguish them. noTen excludes range-mask-insensitive
+P, including the constant probe; it does not exclude arbitrary P.
+
+TagBisim.complete derives the converse matching law from the actual
+extended raw cut. represented defines similarity using the same
+padded edge and component. Taking an internally minimal first
+component of an actual definable failure proves reflexivity, symmetry
+and transitivity. The earlier Eight-to-Ten corollary is retained.
+
+The stronger direct route does not need raw diagonal or G.Level.
+TagReading.laws constructs Typed.Laws from extension and the original
+trial; changing a parent uses matching and the same child class in
+both directions. TagReading.closed supplies R05 using the actual
+component and definable foundation. The exact edge/upper/sim shape
+equalities are explicit.
+
+TagProjection.ofReading maps the actual points into the SAME World
+of the specified Reading. Onto, similarity-as-equality and membership
+at each fixed parent are proved. Projects.rows transfers all four
+row operations. Projects.matrix handles equality, membership,
+quantifiers and every assignment update; actual TagLevel.well
+discharges the W guards. Projects.support transfers the six original
+table translations and recovers insertion via SixSeparation.withRows
+and the numeric empty label.
+
+TagInput.rawSevenMatrices is exactly extended plus those six
+translations. atTrial constructs one Reading and its table support.
+input/components retain Typed.context6 at the original qualified
+query and the same six names. R05 already holds in the eight-slot
+context. The seven tests and the original five Premises including
+both genuine rank histories remain to be supplied. This candidate
+awaits its own complete Actions checks; T13–T17 remain open.

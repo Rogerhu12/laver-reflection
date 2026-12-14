@@ -9,9 +9,9 @@ This layer candidate still requires its own complete Actions check.
    now supplies G.Rows and G.W from the original qualified query.
    These are not the missing ten requests. Range-mask-insensitive P
    already fails diagonal; that exact obstruction is separately drafted.
-2. Test whether actual definable foundation plus extended permits a
-   direct typed quotient without the full four raw bisimulation cuts.
-   Retain the exact existing consumer; no new full scheme is a solution.
+2. Validate TagInput.input/components and supply its actual seven tests:
+   extended plus the six original translations on the same World.
+   No raw diagonal or G.Level input is required by this direct route.
 3. Supply the common representation, actual two rank histories and
    selected high on TOP-1's original K,l,r,V,W,e. Coordinate through
    issue #1 and preserve TOP-1's live ownership.
