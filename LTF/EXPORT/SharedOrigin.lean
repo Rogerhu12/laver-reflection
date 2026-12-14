@@ -495,7 +495,7 @@ private theorem nextEnvironment {n m : Nat} (r d : Nat)
   refine Fin.cases ?_ ?_ i
   · change ibind m σ m = ibind d τ (ValueIndices.nameAt r (d+1) 0)
     rw [nameZero]
-    simp only [ibind,LTF.B.FromTape.Body.Witness.Index.atBinder,if_pos rfl]
+    simp [ibind,LTF.B.FromTape.Body.Witness.Index.atBinder]
   · intro j
     change ibind m σ (ρ j).val =
       ibind d τ (ValueIndices.nameAt r (d+1) (j.val+1))
@@ -522,12 +522,11 @@ private theorem firstFresh (m d : Nat) (σ τ : Nat → Nat) :
     twice m σ m = twice d τ d := by
   have hm : m ≠ m+1 := by omega
   have hd : d ≠ d+1 := by omega
-  simp only [twice,ibind,LTF.B.FromTape.Body.Witness.Index.atBinder,
-    if_neg hm,if_neg hd,if_pos rfl]
+  simp [twice,ibind,LTF.B.FromTape.Body.Witness.Index.atBinder,hm,hd]
 
 private theorem secondFresh (m d : Nat) (σ τ : Nat → Nat) :
     twice m σ (m+1) = twice d τ (d+1) := by
-  simp only [twice,ibind,LTF.B.FromTape.Body.Witness.Index.atBinder,if_pos rfl]
+  simp [twice,ibind,LTF.B.FromTape.Body.Witness.Index.atBinder]
 
 private theorem negAt (σ τ : Nat → Nat) {p q : Formula}
     (h : idx σ p = idx τ q) : idx σ (neg p) = idx τ (neg q) :=
@@ -559,7 +558,7 @@ private theorem naturalAt (m d : Nat) (σ τ : Nat → Nat) :
     idx (ibind m σ) (fromB (B.ArithGraph.natural (Fin.last m)).body) =
       idx (ibind d τ) (Environment.natural d) :=
   LTF.B.FromTape.Body.Witness.Index.naturalIndices m d (ibind m σ) (ibind d τ)
-    (by simp only [ibind,LTF.B.FromTape.Body.Witness.Index.atBinder,if_pos rfl])
+    (by simp [ibind,LTF.B.FromTape.Body.Witness.Index.atBinder])
 
 private theorem eqFresh (m d : Nat) (σ τ : Nat → Nat) :
     idx (twice m σ)

@@ -38,7 +38,7 @@ private theorem emptyAtNormal (x : Nat) (σ : Nat → Nat) :
   change all 0 (neg (mem
     (atBinder (emptyName x) σ (emptyName x))
     (atBinder (emptyName x) σ x))) = _
-  simp only [atBinder,if_pos rfl,if_neg (emptyNameFresh x)]
+  simp [atBinder,emptyNameFresh x]
 
 private def successorForm (x y : Nat) : Formula :=
   all 0 (iff (mem 0 (y+1)) (imp (neg (mem 0 (x+1))) (eq 0 (x+1))))
@@ -53,7 +53,7 @@ private theorem succAtNormal (x y : Nat) (σ : Nat → Nat) :
           (atBinder (successorName x y) σ x)))
         (eq (atBinder (successorName x y) σ (successorName x y))
           (atBinder (successorName x y) σ x)))) = _
-  simp only [successorForm,atBinder,if_pos rfl,if_neg freshX,if_neg freshY]
+  simp [successorForm,atBinder,freshX,freshY]
 
 theorem emptyAtIndices (x y : Nat) (σ τ : Nat → Nat)
     (same : σ x = τ y) :
@@ -86,10 +86,10 @@ theorem nmIndices (k x y : Nat) (σ τ : Nat → Nat)
         (imp (indices (atBinder (1-y) τ) (fromB (LTF.B.nm k (1-y))))
           (neg (indices (atBinder (1-y) τ) (fromB (LTF.B.succAt (1-y) y))))))
     have child := ih (1-x) (1-y) (atBinder (1-x) σ) (atBinder (1-y) τ)
-      (by simp only [atBinder,if_pos rfl])
+      (by simp [atBinder])
     have step := succAtIndices (1-x) x (1-y) y
       (atBinder (1-x) σ) (atBinder (1-y) τ)
-      (by simp only [atBinder,if_pos rfl])
+      (by simp [atBinder])
       (by simp only [atBinder,if_neg (alternateFresh x),if_neg (alternateFresh y),same])
     rw [child,step]
 

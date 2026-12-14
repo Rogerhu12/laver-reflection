@@ -36,7 +36,9 @@ theorem liftFresh (m n : Nat) (σ τ : Nat → Nat) (k : Nat) :
     intro i h
     by_cases last : i = k
     · subst i
-      simp only [under,atBinder,if_pos rfl]
+      change atBinder (m+k) (under m σ k) (m+k) =
+        atBinder (n+k) (under n τ k) (n+k)
+      simp [atBinder]
     · have hi : i < k := by omega
       have hm : m+i ≠ m+k := by omega
       have hn : n+i ≠ n+k := by omega

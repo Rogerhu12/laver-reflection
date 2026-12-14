@@ -66,7 +66,9 @@ theorem orderedPairForm {m n : Nat}
   have ay : σ₂ y.val = τ₂ y'.val :=
     atOld y.castSucc y'.castSucc σ₁ τ₁ (atOld y y' σ τ hy)
   have aa : σ₂ m = τ₂ n :=
-    atOld (Fin.last m) (Fin.last n) σ₁ τ₁ (by simp only [σ₁,τ₁,atNew])
+    atOld (Fin.last m) (Fin.last n) σ₁ τ₁ (by
+      change atBinder m σ m = atBinder n τ n
+      rw [atNew,atNew])
   have ab : σ₂ (m+1) = τ₂ (n+1) := by
     simp only [σ₂,τ₂,atNew]
   unfold LTF.UD1.GraphForm.op
