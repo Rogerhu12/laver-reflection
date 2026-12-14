@@ -30,6 +30,11 @@ noncomputable def edit (p : Finite P b) (d : M) : Edit (slots p d) where
   move := fun _ _ a _ _ => Off.act p a _
 
 omit [IsPA M] in
+private theorem offFalse {n : Nat} : DP (n := n) (M := M) (fun _ => False) := by
+  refine ⟨[],fun _ _ => ⟨.neg (.eq (.num 0) (.num 0)),fun _ => ?_⟩⟩
+  exact ⟨fun h => h rfl,False.elim⟩
+
+omit [IsPA M] in
 theorem dpOff {n : Nat} {i e f : (Fin n → M) → M}
     (hi : DT i) (he : DT e) (hf : DT f) :
     DP (fun a => Off d b (i a) (e a) (f a)) := by
@@ -38,6 +43,7 @@ theorem dpOff {n : Nat} {i e f : (Fin n → M) → M}
     repeat' first
       | apply dpAt
       | apply dp_all
+      | apply offFalse
       | apply dp_imp
       | apply dp_iff
       | apply dp_not

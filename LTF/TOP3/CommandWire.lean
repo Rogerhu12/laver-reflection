@@ -40,10 +40,11 @@ theorem logicalAt (g : Logic d D s R) (t : Transport d D s R)
   have pass : sat ρ (B.prfAt (.var 1) (.var 0)) :=
     (I.Lines.prf ρ (.var 1) (.var 0)).mpr ok
   have l := lt_of_lt_of_le (Wire.checkedLow ok) (belowHost hit)
+  intro w v path bad
   obtain ⟨_,h|h⟩ := Register.source ρ pass q (num 0) i b hi rfl
   · exact direct g t (LA2.Checker.splitLogical h) l
-      (lt_of_lt_of_le (annotation q (pair i b)) (belowHost hit))
-  · exact compiled g t h l
+      (lt_of_lt_of_le (annotation q (pair i b)) (belowHost hit)) path bad
+  · exact compiled g t h l path bad
 
 theorem logical (g : Logic d D s R) (t : Transport d D s R)
     (hi : lt i (num 7)) (hit : Wire.Occurs d q (pair i b))
@@ -73,17 +74,24 @@ theorem origins (g : Logic d D s R) (t : Transport d D s R)
       Valid D s (singleton q o) q := by
     cases tag with
     | logic _ _ _ _ h =>
-      obtain rfl := sameOrigin e
-      exact logical g t h hit ok
-    | zf _ _ z =>
-      obtain rfl := sameOrigin e
-      exact zf q z hit ok
+      have eq := sameOrigin e
+      rw [eq] at hit ok ⊢
+      intro w v path bad
+      exact logical g t h hit ok path bad
+    | zf _ _ a =>
+      have eq := sameOrigin e
+      rw [eq] at hit ok ⊢
+      intro w v path bad
+      exact zf q a hit ok path bad
     | scheme _ _ m =>
-      obtain rfl := sameOrigin e
-      exact scheme q m hit ok
-    | mp .. => exact (notRule (k := 1) (by decide) e).elim
-    | gen .. => exact (notRule (k := 2) (by decide) e).elim
-  exact useHead r z rfl
+      have eq := sameOrigin e
+      rw [eq] at hit ok ⊢
+      intro w v path bad
+      exact scheme q m hit ok path bad
+    | mp _ _ _ _ _ => exact (notRule (k := 1) (by decide) e).elim
+    | gen _ _ _ _ _ => exact (notRule (k := 2) (by decide) e).elim
+  intro w v path bad
+  exact useHead r z rfl path bad
 
 theorem onTape (g : Logic d D s R) (t : Transport d D s R)
     (zf : Origin d D s 7) (scheme : Origin d D s 8)

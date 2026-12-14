@@ -96,6 +96,11 @@ theorem dpDigitAt {k : Nat} {a b f g : (Fin k → M) → M}
     DP (fun e => Digit (a e) (b e) (f e) (g e)) :=
   app₄ (R := Digit) (by unfold Definable₄ Digit S; definable) ua ub uf ug
 
+omit [IsPA M] in
+private theorem listedFalse {n : Nat} : DP (n := n) (M := M) (fun _ => False) := by
+  refine ⟨[],fun _ _ => ⟨.neg (.eq (.num 0) (.num 0)),fun _ => ?_⟩⟩
+  exact ⟨fun h => h rfl,False.elim⟩
+
 theorem expressed {c : Chain T h H l X} {a : M → Sign (Point.frame c.series P)}
     {test : M → M → Prop} (law : Listed c.series P a test)
     (d : Definable₂ test) (ok : Definable₂ P.ok) :
@@ -114,6 +119,7 @@ theorem expressed {c : Chain T h H l X} {a : M → Sign (Point.frame c.series P)
     | apply app₂ d
     | apply app₂ ok
     | apply dp_all
+    | apply listedFalse
     | apply dp_imp
     | apply dp_ex
     | apply dp_not
