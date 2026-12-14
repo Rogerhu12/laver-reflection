@@ -1635,3 +1635,14 @@ ResponseTrap constructs an actual regression for an overstrong intermediate resp
 The independent positiveRoot theorem constructs a genuine persistent certificate for U. Under the explicit Joint hypothesis at V's strict degree, no positive certificate for V can exist: merge its genuine lower body support with the U certificate and consume one actual checked completion. The Joint input remains explicit. This regression does not refute Joint or any original Origin; choosing another same-seed history can make B false. It rules out preserving an arbitrary old history in the desired unrestricted response-to-positive-source step.
 
 ResponseTrap and the corrected RelativeSafe await full remote checks. All three original goals remain open; continuing actual history reselection and the same-trial Matrix consumer.
+
+
+## RULES C2-374e: accepted actual response trap and continuation; negative literal cofactor (2026-12-14 20:40 UTC)
+
+The complete archived log for `f5686c998768a298d8fde5a2869dce565edd13dd`, run `49386426784`, job `151998611289`, accepts FirstUniversal, TopCofactor, ResponseTrap and corrected RelativeSafe. Build, independent statement, exact joint imports and declaration/axiom audit pass at default budgets: 2101 modules, 279340 lines, 74184 safe declarations and 51362 theorems. Only `Quot.sound`, `Classical.choice`, `propext`; no replay; actual comparator skipped. Artifact `16806672938`, SHA256 `f138262f8f57eac600f99c90a2e8f084c0c6d76b42cf0b13f19b93c18a40c0bb`.
+
+MinimumWindow now combines the genuine minimum with the actual safe continuation. One and the same F member and supporting Mask retains the entire old bottom prefix, has no same-key negative source in that window, and makes every original same-key raw tail in the window true, including fresh distribution. All these conclusions are in the actual returned table. This does not produce a modified table or assert extendibility after changing its profile.
+
+NegativeLiteral extends the real top cofactor to the code of not U. Bounded comprehension changes exactly U and not U, keeps all other bits, and preserves the actual checked table. The proof derives the necessary constructor-size bounds, rather than assuming that no affected dependency exists. With actual leaf sources, a genuine LocalForces of not U and a true body in one actual table yields an actual negative U source. The alternative keeps precisely the original not-U cutoff, without pretending that the body has acquired a smaller-cut certificate.
+
+These two additions await remote verification. The next substantive use is to turn actual forced negative literals with a QF body into genuine lower certificates, and to resolve the observed-profile reconstruction. Matrix clock/consumer drafts remain under cross-branch coordination. All three original Origins remain open and owned by C2-374e; no main or shared CI change.
