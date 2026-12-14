@@ -195,7 +195,7 @@ theorem checked :
 /-- This counterexample concerns Source and Checked only. Its arithmetic
 input is true, so it is not a counterexample to the full Time context. -/
 theorem acceptedSmall :
-    sat (High.args (num Tag6Accepted.source.code) (num 0) (num (B.tapeCode tape)))
+    sat (High.args (num Tag6Accepted.source.code : M) (num 0) (num (B.tapeCode tape)))
       I.datum.accepted ∧ lt (peak (num (B.tapeCode tape) : M)) (num 9) :=
   ⟨(High.accepted_iff ..).mpr ⟨_,source,checked⟩,
     lt_of_le_of_lt smallPeak (num_lt.mpr (by decide : 6 < 9))⟩
@@ -208,7 +208,7 @@ theorem noSourcePeak :
 /-- The same actual accepted source also lies below the width-route
 threshold.  As before, its true arithmetic input rules out finalAt. -/
 theorem acceptedBelowSix :
-    sat (High.args (num Tag6Accepted.source.code) (num 0) (num (B.tapeCode tape)))
+    sat (High.args (num Tag6Accepted.source.code : M) (num 0) (num (B.tapeCode tape)))
       I.datum.accepted ∧ lt (peak (num (B.tapeCode tape) : M)) (num 6) :=
   ⟨(High.accepted_iff ..).mpr ⟨_,source,checked⟩,
     lt_of_le_of_lt peakFive (num_lt.mpr (by decide : 5 < 6))⟩

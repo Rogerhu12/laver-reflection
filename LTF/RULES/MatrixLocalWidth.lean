@@ -66,7 +66,7 @@ theorem upgrade (C : Chain T h H l X) (checked : Checked d q)
     (ready : MatrixInput.Ready C.series d) : Ready C.series d := by
   obtain ⟨b,P,raw,rank,p,g,J,U,B,v,book,lines,_⟩ := ready
   have first := C.series.front (num 0) (zero_le _)
-  have low := lt_of_le_of_lt positive first.start
+  have low := lt_of_lt_of_le positive first.start
   have old := Heredity.Expiry.oldPresent g p
     ⟨first.bound (zero_le _),Names.ordDepth _ low low⟩
   refine ⟨b,P,raw,rank,p,g,J,U,B,v,book,lines,?_,?_⟩

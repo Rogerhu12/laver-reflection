@@ -10,7 +10,8 @@ variable {M : Type} [Ops M] [IsPA M] {K i n x : M}
 private theorem firstBlank (h : Blank K (S (num 0)) x) :
     x = pair K (num 3) := by
   obtain ⟨u,v,bu,_,choice⟩ := Stack.more.mp h
-  have equal : u = K := Stack.base.mp bu
+  have equal : u = K :=
+    (Stack.base (B := fun a : M => a = K) (R := Stack.addGuard) (x := u)).mp bu
   rcases choice with ⟨_,shape⟩|⟨bad,_⟩
   · simpa only [equal] using shape
   exact (not_lt_zero _ bad).elim

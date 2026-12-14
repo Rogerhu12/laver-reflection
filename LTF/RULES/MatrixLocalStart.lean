@@ -23,7 +23,8 @@ private theorem oneLower (tag : Nat) (x : M) : le (num 2) (one tag x) := by
     exact succ_le_of_lt (pair_pos ..)
   have step := succ_le_of_lt
     (lt_of_le_of_lt positive (snd_lt_pair (num tag) (pair x (num 0))))
-  simpa only [← numeral 1] using step
+  rw [numeral 1]
+  exact step
 
 private theorem threeLower (tag : Nat) (x y z : M) :
     le (num 2) (three tag x y z) := by
@@ -32,7 +33,8 @@ private theorem threeLower (tag : Nat) (x y z : M) :
     exact succ_le_of_lt (pair_pos ..)
   have step := succ_le_of_lt
     (lt_of_le_of_lt positive (snd_lt_pair (num tag) _))
-  simpa only [← numeral 1] using step
+  rw [numeral 1]
+  exact step
 
 private theorem rowLower {q rule tail : M} (source : le (num 2) rule) :
     le (num 524288) (row q rule tail) := by

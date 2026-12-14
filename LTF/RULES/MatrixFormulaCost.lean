@@ -191,9 +191,9 @@ private theorem offsetReady (n time : M) (small : le time (num 13)) :
   rw [indices]
   exact le_refl _
 
+omit book lines height in
 /-- A concrete additional small-peak case, using the actual formula
 depth instead of the much larger uniform width bound. -/
-omit book lines height in
 theorem smallReady (large : le (num 5) (peak d))
     (small : le (depth a) (num 3)) :
     Stack.Ready (limit d) (S (peak d)) (cost a) := by
