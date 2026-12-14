@@ -1,15 +1,17 @@
 # TOP-2 current obligations
 
-Checked baseline: 7ca491e8007b8678f47b13fb3bd75cc1fd34591b,
+Accepted baseline: 7ca491e8007b8678f47b13fb3bd75cc1fd34591b,
 run 49303399492, evidence 16761089350; comparator skipped.
 
-1. Complete all gates on the exact new rank/table/conflict revision.
-2. Supply the actual entryTest on the common reading, or derive the
-   source table inside the already-given target rank and transport it
-   using the literal existing TOP-3 action tests. Do not invent a new
-   target upper layer or silently assume local separation.
-3. Reduce local separation to explicit simple atomic tests; Five alone
-   has not yet been shown to supply arbitrary coordinate membership.
-4. Resolve the original common representation and fixed high with
-   TOP-1/TOP-3. Fixed-source conflicts concern only that chosen history.
-5. Prove unconditional T13–T17 and the unchanged final equivalence.
+1. Complete all Actions gates on the exact current source/image candidate
+   and its abstract-descriptor specialization repair.
+2. Replace the explicit LocalRows/CellRows input using actual Stage.previous,
+   Five and Minimal on a transitive H inside the already-given target.
+   Prove the real H bound for all subsets of V; no intermediate limit.
+3. Feed the same source/image tables to the original Catalog/Seven consumer
+   at the original internal width and common six names. Preserve every
+   updated assignment and the separate actual V∈W input.
+4. Coordinate the genuine common ranks and Reading with TOP-1, and the
+   unchanged joint transfer/high interface with TOP-3.
+5. Only complete T13–T17 delivery, accepted checks and actual consumer
+   handoff release this row under the live queue's directed-transfer rule.

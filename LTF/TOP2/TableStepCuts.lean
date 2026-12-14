@@ -120,10 +120,19 @@ def ready : Describes 4 (fun _ r v => Table.Ready r (v 1) (v 2) (v 3) (v 0)) :=
 def entries : Describes 4 (fun _ r v => G.Scan r (Table.Step r (v 1) (v 2) (v 3)) (v 0)) :=
   entriesAt 1 2 3 0
 
+/-- Parameter specialization is proved before any concrete descriptor is expanded. -/
+theorem three {P : (A : Type) → (A → A → Prop) → A → A → A → A → Prop}
+    (d : Describes 4 (fun A r v => P A r (v 1) (v 2) (v 3) (v 0)))
+    (h : LTF.B.Valid r (LTF.B.ZAx.sep d.code.body).form) (n V F : α) :
+    G.Slice r (P α r n V F) := by
+  let θ := fun i : Nat => if i = 1 then n else if i = 2 then V else F
+  intro D
+  obtain ⟨S,row⟩ := Describes.slice d h θ D
+  exact ⟨S,fun x => row x⟩
+
 theorem slice (h : LTF.B.Valid r (LTF.B.ZAx.sep entries.code.body).form) (n V F : α) :
     G.Slice r (G.Scan r (Table.Step r n V F)) := by
-  let θ := fun i : Nat => if i = 1 then n else if i = 2 then V else F
-  exact Describes.slice entries h θ
+  exact three entries h n V F
 
 theorem select (h : LTF.B.Valid r (LTF.B.ZAx.sep entries.code.body).form) (box : Table.Box r n V F B) :
     ∃ S, TableDomain r n V F S ∧ ∀ p s, Entry r S p s ↔ Table.Step r n V F p s :=
@@ -141,8 +150,7 @@ namespace StepSeparation
 
 theorem domain (h : StepSeparation r) (n V F : α) :
     G.Row r (fun p => r p F ∧ Table.Ready r n V F p) := by
-  let θ := fun i : Nat => if i = 1 then n else if i = 2 then V else F
-  exact StepCuts.ready.slice (h StepCuts.ready.code.body (.head _)) θ F
+  exact StepCuts.three StepCuts.ready (h StepCuts.ready.code.body (.head _)) n V F F
 
 theorem entries (h : StepSeparation r) (n V F : α) :
     G.Slice r (G.Scan r (Table.Step r n V F)) :=

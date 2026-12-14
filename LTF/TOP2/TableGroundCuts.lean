@@ -63,8 +63,7 @@ namespace GroundSeparation
 
 theorem domain (h : GroundSeparation r) (n V F : α) :
     G.Row r (fun p => r p F ∧ Table.GroundReady r n V F p) := by
-  let θ := fun i : Nat => if i = 1 then n else if i = 2 then V else F
-  exact GroundCuts.ready.slice (h GroundCuts.ready.code.body (.head _)) θ F
+  exact StepCuts.three GroundCuts.ready (h GroundCuts.ready.code.body (.head _)) n V F F
 
 theorem entries (h : GroundSeparation r) :
     LTF.B.Valid r (LTF.B.ZAx.sep StepCuts.entries.code.body).form :=

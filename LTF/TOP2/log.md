@@ -179,3 +179,9 @@
   with only three permitted axioms. Fixed the single remaining root
   name-resolution issue, preserving the implicit B bound parameter.
   The exact new revision still requires every full library gate.
+
+- T2-Q: saved actual source computation inside the target and image trimming,
+  retaining the original PA width, separate V∈W input and all updates.
+  Added a two-index local test criterion without asserting its supply.
+  CI23 exposed deep concrete specialization; factor it at an abstract
+  descriptor with unchanged formulas, default budgets and pending gates.

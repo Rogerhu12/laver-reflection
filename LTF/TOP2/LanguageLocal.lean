@@ -59,6 +59,12 @@ theorem LocalRows.row (rows : LocalRows r W) (p : B.ArithGraph.Scoped m) (θ : N
   exact ⟨fun g => (internal p.body (setAt θ 0 x)).mp g.2,
     fun g => ⟨x.property,(internal p.body (setAt θ 0 x)).mpr g⟩⟩
 
+/-- The finite graph operations used in the formula induction. -/
+structure Basis (K : Kit r) (W : α) : Prop where
+  maps : ∀ {m : Nat}, 0 < m → Rep r W (fun s => H6.FiniteGraph.Maps r s (K.num m) W)
+  same : ∀ {m i j : Nat}, i < m → j < m → Can K W m (fun v => (v i).val = (v j).val)
+  member : ∀ {m i j : Nat}, i < m → j < m → Can K W m (fun v => r (v i).val (v j).val)
+
 private inductive Slot (r : α → α → Prop) (W : α) (m : Nat) :
     (Env r W → α) → Prop where
   | fixed (a : α) : Slot r W m (fun _ => a)
@@ -97,10 +103,11 @@ private theorem isPoint (K : Kit r) (hi : i < m) (a : α) :
   obtain ⟨D,h⟩ := d.rows.two a a
   exact (d.parameter K hi D).congr (fun v => (h _).trans ⟨fun h => h.elim id id,Or.inl⟩)
 
-variable (step : B.Valid r (B.ZAx.sep StepCuts.entries.code.body).form)
-include step
+section
+variable (K : Kit r) (aTest : Basis K W)
+include aTest
 
-private theorem eqTest (K : Kit r) {f g : Env r W → α}
+private theorem eqTest {f g : Env r W → α}
     (a : Slot r W m f) (b : Slot r W m g) : Can K W m (fun v => f v = g v) := by
   cases a with
   | fixed x =>
@@ -110,39 +117,39 @@ private theorem eqTest (K : Kit r) {f g : Env r W → α}
   | atIndex i hi =>
     cases b with
     | fixed y => exact d.isPoint K hi y
-    | atIndex j hj => exact d.same step K hi hj
+    | atIndex j hj => exact aTest.same hi hj
 
 /-- If an ambient parameter is on the left, any successful test
 forces it into W by transitivity, so a fresh coordinate suffices. -/
-private theorem predecessor (K : Kit r) (a : α) (hi : i < m) :
+private theorem predecessor (a : α) (hi : i < m) :
     Can K W m (fun v => r a (v i).val) := by
   have last : m < m+1 := Nat.lt_succ_self m
-  have h := d.conj (d.isPoint K last a) (d.member step K last (Nat.lt_succ_of_lt hi))
-  apply (d.ex step h).congr
+  have h := d.conj (d.isPoint K last a) (aTest.member last (Nat.lt_succ_of_lt hi))
+  apply (d.exOfMaps h (aTest.maps (Nat.zero_lt_succ m))).congr
   intro u
   simp only [bind,if_pos rfl,if_neg (Nat.ne_of_lt hi)]
   constructor
   · exact fun ⟨x,e,hx⟩ => e ▸ hx
   · exact fun hit => ⟨⟨a,d.rank.closed _ (u i).property _ hit⟩,rfl,hit⟩
 
-private theorem memTest (K : Kit r) {f g : Env r W → α}
+private theorem memTest {f g : Env r W → α}
     (a : Slot r W m f) (b : Slot r W m g) : Can K W m (fun v => r (f v) (g v)) := by
   cases a with
   | fixed x =>
     cases b with
     | fixed y => exact d.constant K m (r x y)
-    | atIndex j hj => exact d.predecessor step K x hj
+    | atIndex j hj => exact d.predecessor K aTest x hj
   | atIndex i hi =>
     cases b with
     | fixed y => exact d.parameter K hi y
-    | atIndex j hj => exact d.member step K hi hj
+    | atIndex j hj => exact aTest.member hi hj
 
-private theorem interpret (K : Kit r) (p : B.Fm)
+private theorem interpretWith (p : B.Fm)
     (σ : Env r W → Nat → α) (names : ∀ j, Slot r W m (fun v => σ v j)) :
     Can K W m (fun v => Local r W (σ v) p) := by
   induction p generalizing m σ with
-  | eq i j => exact d.eqTest step K (names i) (names j)
-  | mem i j => exact d.memTest step K (names i) (names j)
+  | eq i j => exact d.eqTest K aTest (names i) (names j)
+  | mem i j => exact d.memTest K aTest (names i) (names j)
   | neg p ih => exact d.neg (ih σ names)
   | imp p q ih jh =>
     apply (d.neg (d.conj (ih σ names) (d.neg (jh σ names)))).congr
@@ -158,7 +165,7 @@ private theorem interpret (K : Kit r) (p : B.Fm)
         exact .atIndex m (Nat.lt_succ_self m)
       · simp only [τ,setAt,ite_eq_right e]
         exact (names j).weaken
-    apply (d.all step (ih (m := m+1) τ more)).congr
+    apply (d.allOfMaps (ih (m := m+1) τ more) (aTest.maps (Nat.zero_lt_succ m))).congr
     intro v
     change (∀ x, Local r W (τ (bind v m x)) p) ↔
       ∀ x : Point r W, Local r W (setAt (σ v) i x.val) p
@@ -171,8 +178,8 @@ private theorem interpret (K : Kit r) (p : B.Fm)
 
 /-- Free parameters retain their original values throughout the binders.
 Only the separated variable and the bound variables range over W. -/
-theorem localRow (p : B.Fm) (θ : Nat → α) :
-    Rep r W (fun x => Local r W (setAt θ 0 x) p) := by
+theorem rowsOfBasis : LocalRows r W := by
+  intro p θ
   let σ := fun v : Env r W => setAt θ 0 (v 0).val
   have names (j : Nat) : Slot r W 1 (fun v => σ v j) := by
     by_cases e : j = 0
@@ -180,8 +187,26 @@ theorem localRow (p : B.Fm) (θ : Nat → α) :
       exact .atIndex 0 (by decide)
     · simp only [σ,setAt,ite_eq_right e]
       exact .fixed (θ j)
-  exact d.finish step (T := fun x => Local r W (setAt θ 0 x) p)
-    (d.interpret step d.kit p σ names)
+  exact d.finishOfMaps (T := fun x => Local r W (setAt θ 0 x) p)
+    (d.interpretWith K aTest p σ names) (aTest.maps (by decide : 0 < 1))
+
+end
+
+variable (step : B.Valid r (B.ZAx.sep StepCuts.entries.code.body).form)
+include step
+
+theorem stepBasis (K : Kit r) : Basis K W :=
+  ⟨fun {_} h => d.allMaps K step h,fun {_ _ _} a b => d.same step K a b,
+    fun {_ _ _} a b => d.member step K a b⟩
+
+private theorem interpret (K : Kit r) (p : B.Fm)
+    (σ : Env r W → Nat → α) (names : ∀ j, Slot r W m (fun v => σ v j)) :
+    Can K W m (fun v => Local r W (σ v) p) :=
+  d.interpretWith K (d.stepBasis step K) p σ names
+
+theorem localRow (p : B.Fm) (θ : Nat → α) :
+    Rep r W (fun x => Local r W (setAt θ 0 x) p) :=
+  d.rowsOfBasis d.kit (d.stepBasis step d.kit) p θ
 
 theorem cut (p : B.Fm) (θ : Nat → α) {F : α} (sub : SubsetOf r F W) :
     G.Row r (fun x => r x F ∧ Local r W (setAt θ 0 x) p) :=
@@ -196,6 +221,7 @@ end Data
 
 #print axioms internal
 #print axioms LocalRows.row
+#print axioms Data.rowsOfBasis
 #print axioms Data.localRow
 #print axioms Data.cut
 #print axioms Data.row

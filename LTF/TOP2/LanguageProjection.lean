@@ -124,6 +124,7 @@ theorem parameter (K : Kit r) (hi : i < m) (D : α) :
     have e := (readCode K u hi y).mp ⟨p,hp,pr⟩
     exact b ((right p _ _ pw pr).mpr (e.symm ▸ hy))
 
+section
 variable (step : B.Valid r (B.ZAx.sep StepCuts.entries.code.body).form)
 include step
 
@@ -147,12 +148,15 @@ theorem member (K : Kit r) (hi : i < m) (hj : j < m) :
   · exact fun h => ⟨codeMaps K v m,_,_,(readCode K v hi _).mpr rfl,
       (readCode K v hj _).mpr rfl,h⟩
 
+end
+
 /-- Quantification over one more member of W is projection by one
 slot. Downward closure is applied only after the map test. -/
-theorem ex (h : Can K W (m+1) P) :
+theorem exOfMaps (h : Can K W (m+1) P)
+    (total : Rep r W (fun s => Maps r s (K.num (m+1)) W)) :
     Can K W m (fun u => ∃ x, P (bind u m x)) := by
   obtain ⟨A,row⟩ := h
-  obtain ⟨B,b⟩ := d.both (d.allMaps K step (Nat.zero_lt_succ m)) (d.mem A)
+  obtain ⟨B,b⟩ := d.both total (d.mem A)
   apply d.fromRep (d.down B)
   intro u
   constructor
@@ -168,9 +172,10 @@ theorem ex (h : Can K W (m+1) P) :
     have t := d.codeIn K v (m+1)
     exact ⟨_,t,(b _).mpr ⟨t,codeMaps K v (m+1),(row v).mpr p⟩,append K u x m⟩
 
-theorem all (h : Can K W (m+1) P) :
+theorem allOfMaps (h : Can K W (m+1) P)
+    (total : Rep r W (fun s => Maps r s (K.num (m+1)) W)) :
     Can K W m (fun u => ∀ x, P (bind u m x)) := by
-  apply (d.neg (d.ex step (d.neg h))).congr
+  apply (d.neg (d.exOfMaps (d.neg h) total)).congr
   intro u
   constructor
   · exact fun no x => Classical.byContradiction fun bad => no ⟨x,bad⟩
@@ -179,10 +184,10 @@ theorem all (h : Can K W (m+1) P) :
 /-- The three unions recover the values of the one-cell graphs and
 possibly the distinguished coordinate 0. Correct that one point by
 a singleton cut. This also covers an empty family of graphs. -/
-theorem finish {T : α → Prop} (h : Can K W 1 (fun v => T (v 0).val)) : Rep r W T := by
+theorem finishOfMaps {T : α → Prop} (h : Can K W 1 (fun v => T (v 0).val))
+    (total : Rep r W (fun s => Maps r s (K.num 1) W)) : Rep r W T := by
   obtain ⟨A,row⟩ := h
-  have flat := d.union (d.union (d.union (d.both (d.allMaps K step (by decide : 0 < 1))
-    (d.mem A))))
+  have flat := d.union (d.union (d.union (d.both total (d.mem A))))
   obtain ⟨D,g⟩ := flat
   have upper (x : α) (hx : r x D) : x = K.num 0 ∨ T x := by
     obtain ⟨_,b,_,⟨p,_,⟨s,_,⟨maps,e⟩,ps⟩,bp⟩,xb⟩ := (g x).mp hx
@@ -218,7 +223,24 @@ theorem finish {T : α → Prop} (h : Can K W 1 (fun v => T (v 0).val)) : Rep r 
     exact ⟨fun a => (upper x a.1).resolve_left a.2,
       fun t => ⟨lower x hx t,fun e => hz (e ▸ t)⟩⟩
 
+variable (step : B.Valid r (B.ZAx.sep StepCuts.entries.code.body).form)
+include step
+
+theorem ex (h : Can K W (m+1) P) :
+    Can K W m (fun u => ∃ x, P (bind u m x)) :=
+  d.exOfMaps h (d.allMaps K step (Nat.zero_lt_succ m))
+
+theorem all (h : Can K W (m+1) P) :
+    Can K W m (fun u => ∀ x, P (bind u m x)) :=
+  d.allOfMaps h (d.allMaps K step (Nat.zero_lt_succ m))
+
+theorem finish {T : α → Prop} (h : Can K W 1 (fun v => T (v 0).val)) : Rep r W T :=
+  d.finishOfMaps (T := T) h (d.allMaps K step (by decide : 0 < 1))
+
 end Data
+#print axioms Data.exOfMaps
+#print axioms Data.allOfMaps
+#print axioms Data.finishOfMaps
 #print axioms Data.parameter
 #print axioms Data.ex
 #print axioms Data.finish

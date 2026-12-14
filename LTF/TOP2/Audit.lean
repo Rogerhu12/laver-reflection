@@ -1,3 +1,16 @@
+import LTF.TOP2.TableInternal
+import LTF.TOP2.TableImage
+import LTF.TOP2.InterfaceSource
+import LTF.TOP2.LanguageInside
+import LTF.TOP2.LanguagePartial
+import LTF.TOP2.LanguageStep
+import LTF.TOP2.LanguagePairs
+import LTF.TOP2.LanguageFlip
+import LTF.TOP2.LanguageProjection
+import LTF.TOP2.LanguageLocal
+import LTF.TOP2.LanguageCells
+import LTF.TOP2.LanguageCellLocal
+import LTF.TOP2.LanguageCellSource
 import LTF.TOP2.TableMaster
 import LTF.TOP2.TableLocal
 import LTF.TOP2.LanguageLocalCore
@@ -17,14 +30,12 @@ import LTF.TOP2.TableGroundCuts
 import LTF.TOP2.InterfaceGrounded
 import LTF.TOP2.LanguageAlgebra
 import LTF.TOP2.LanguageCoordinates
-import LTF.TOP2.LanguageProjection
 import LTF.TOP2.LanguageRange
 import LTF.TOP2.LanguageRankTables
 import LTF.TOP2.LabelWitness
 import LTF.TOP2.LabelRuns
 import LTF.TOP2.LanguageNatural
 import LTF.TOP2.LanguageExtended
-import LTF.TOP2.LanguageLocal
 import LTF.TOP2.TagReading
 import LTF.TOP2.TagProjection
 import LTF.TOP2.TagResult
@@ -42,10 +53,7 @@ import LTF.TOP2.TagRecode
 import LTF.TOP2.TagReads
 import LTF.TOP2.TagRel
 import LTF.TOP2.TagTwins
-import LTF.TOP2.LanguageDiagonal
 import LTF.TOP2.TagBisim
-import LTF.TOP2.TagReading
-import LTF.TOP2.TagProjection
 import LTF.TOP2.TagInput
 import LTF.TOP2.LabelProfiles
 import LTF.TOP2.LanguageProbes
@@ -492,3 +500,41 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.LabelConflict.Fault.noView
 #check LTF.TOP2.LabelConflict.negative
 #print axioms LTF.TOP2.LabelConflict.negative
+
+/-! Source calculation inside the target and actual image trimming. -/
+#check LTF.TOP2.RangeCut.LocalRows.below
+#print axioms LTF.TOP2.RangeCut.LocalRows.below
+#check LTF.TOP2.RangeCut.Data.assignmentOfLocal
+#print axioms LTF.TOP2.RangeCut.Data.assignmentOfLocal
+#check LTF.TOP2.RangeCut.Data.fullOfRow
+#print axioms LTF.TOP2.RangeCut.Data.fullOfRow
+#check LTF.TOP2.RangeCut.inside_maps
+#print axioms LTF.TOP2.RangeCut.inside_maps
+#check LTF.TOP2.RangeCut.inside_partial
+#print axioms LTF.TOP2.RangeCut.inside_partial
+#check LTF.TOP2.RangeCut.inside_collected
+#print axioms LTF.TOP2.RangeCut.inside_collected
+#check LTF.TOP2.RangeCut.stepLower
+#print axioms LTF.TOP2.RangeCut.stepLower
+#check LTF.TOP2.RangeCut.sourceOfLocal
+#print axioms LTF.TOP2.RangeCut.sourceOfLocal
+#check LTF.TOP2.RangeCut.targetOfImage
+#print axioms LTF.TOP2.RangeCut.targetOfImage
+#check LTF.TOP2.RangeCut.tablesByImage
+#print axioms LTF.TOP2.RangeCut.tablesByImage
+#check LTF.TOP2.Interface.hiddenSource
+#print axioms LTF.TOP2.Interface.hiddenSource
+#check LTF.TOP2.RangeCut.Data.diagonalPairs
+#print axioms LTF.TOP2.RangeCut.Data.diagonalPairs
+#check LTF.TOP2.RangeCut.Data.identityGraph
+#print axioms LTF.TOP2.RangeCut.Data.identityGraph
+#check LTF.TOP2.RangeCut.Data.transpose
+#print axioms LTF.TOP2.RangeCut.Data.transpose
+#check LTF.TOP2.RangeCut.CellSeparation.atRank
+#print axioms LTF.TOP2.RangeCut.CellSeparation.atRank
+#check LTF.TOP2.RangeCut.Data.local_iff_cells
+#print axioms LTF.TOP2.RangeCut.Data.local_iff_cells
+#check LTF.TOP2.Interface.source_iff_cells
+#print axioms LTF.TOP2.Interface.source_iff_cells
+#check LTF.TOP2.Interface.hiddenSourceOfCells
+#print axioms LTF.TOP2.Interface.hiddenSourceOfCells
