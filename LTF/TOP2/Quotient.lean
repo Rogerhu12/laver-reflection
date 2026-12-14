@@ -156,15 +156,15 @@ private theorem bindValid {p : B.Fm} (v : B.Valid r p) (k : Nat) :
 
 /-- The closure and the two temporary variables are those of the
 original pure set axiom. No restriction is placed on the other names. -/
-theorem validOfSlices (p : B.Fm)
-    (slices : ∀ θ, G.Slice L.mem (fun X => Holds L.mem (setAt θ 0 X) p)) :
-    B.Valid L.mem (B.ZAx.sep p).form := by
-  change B.Valid L.mem (bindBelow (separation p) (span (separation p)))
+theorem rawValidOfSlices (p : B.Fm)
+    (slices : ∀ θ, G.Slice r (fun X => Holds r (setAt θ 0 X) p)) :
+    B.Valid r (B.ZAx.sep p).form := by
+  change B.Valid r (bindBelow (separation p) (span (separation p)))
   apply bindValid
   intro θ
   let a := span p + 2
   let b := a + 1
-  change ∀ D : L.World, Holds L.mem (setAt θ a D) (exF b
+  change ∀ D : α, Holds r (setAt θ a D) (exF b
     (.all 0 (iffF (.mem 0 b) (andF (.mem 0 a) p))))
   intro D
   obtain ⟨Y,row⟩ := slices θ D
@@ -172,15 +172,15 @@ theorem validOfSlices (p : B.Fm)
   refine ⟨Y,?_⟩
   intro x
   let τ := setAt (setAt θ a D) b Y
-  change Holds L.mem (setAt τ 0 x) (iffF (.mem 0 b) (andF (.mem 0 a) p))
+  change Holds r (setAt τ 0 x) (iffF (.mem 0 b) (andF (.mem 0 a) p))
   rw [B.holds_iffF,B.holds_andF]
   have ha : a ≠ 0 := by unfold a; omega
   have hb : b ≠ 0 := by unfold b; omega
   have hab : a ≠ b := by unfold b; omega
   have d : setAt τ 0 x a = D := by simp [τ,setAt,ha,hab]
   have f : setAt τ 0 x b = Y := by simp [τ,setAt,hb]
-  change L.mem x (setAt τ 0 x b) ↔
-    L.mem x (setAt τ 0 x a) ∧ Holds L.mem (setAt τ 0 x) p
+  change r x (setAt τ 0 x b) ↔
+    r x (setAt τ 0 x a) ∧ Holds r (setAt τ 0 x) p
   rw [d,f]
   refine (row x).trans (and_congr Iff.rfl (B.Fm.holds_congr p ?_))
   intro i hi
@@ -192,6 +192,11 @@ theorem validOfSlices (p : B.Fm)
   have ia : i ≠ a := by unfold a; omega
   have ib : i ≠ b := by unfold b a; omega
   simp only [τ,setAt,ite_eq_right ib,ite_eq_right ia]
+
+theorem validOfSlices (p : B.Fm)
+    (slices : ∀ θ, G.Slice L.mem (fun X => Holds L.mem (setAt θ 0 X) p)) :
+    B.Valid L.mem (B.ZAx.sep p).form :=
+  rawValidOfSlices (r := L.mem) p slices
 
 theorem separationValid (C : G.Comprehension r) (p : B.Fm) :
     B.Valid L.mem (B.ZAx.sep p).form :=

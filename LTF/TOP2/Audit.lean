@@ -1,3 +1,6 @@
+import LTF.TOP2.InterfaceTyped
+import LTF.TOP2.RecordFailure
+import LTF.TOP2.LanguageSigns
 import LTF.TOP2.InterfacePA
 import LTF.TOP2.TableArena
 import LTF.TOP2.QuotientSeparation
@@ -49,3 +52,40 @@ import LTF.TOP2.QuotientReading
 #check LTF.TOP2.tablesAtLimits
 #print axioms LTF.TOP2.Assignments.inLimit
 #print axioms LTF.TOP2.tablesAtLimits
+
+#check LTF.TOP2.Interface.rawTableMatrices_length
+#check LTF.TOP2.Interface.RawPA.fixedComponents
+#print axioms LTF.TOP2.Quotient.levelOfTests
+#print axioms LTF.TOP2.Quotient.quotientSeparationOfTests
+#print axioms LTF.TOP2.Interface.RawPA.fixedComponents
+
+#check LTF.TOP2.RecordCuts.quotientPreserves
+#check LTF.TOP2.RecordCuts.rawTests
+#check LTF.TOP2.RecordSigns.common
+#check LTF.TOP2.RecordSigns.ofCutoff
+#print axioms LTF.TOP2.RecordCuts.correct
+#print axioms LTF.TOP2.RecordCuts.support
+#print axioms LTF.TOP2.RecordSigns.common
+#print axioms LTF.TOP2.RecordSigns.ofCutoff
+
+#check LTF.TOP2.TableSeparation.pairs
+#check LTF.TOP2.tablesOfTests
+#check LTF.TOP2.RecordView.qualified
+#check LTF.TOP2.RecordView.compare
+#check LTF.TOP2.RecordSigns.conflictOfFailure
+#check LTF.TOP2.RecordSigns.ofReadback
+#print axioms LTF.TOP2.TableSeparation.pairs
+#print axioms LTF.TOP2.tablesOfTests
+#print axioms LTF.TOP2.RecordView.qualified
+#print axioms LTF.TOP2.RecordView.compare
+#print axioms LTF.TOP2.RecordSigns.ofReadback
+
+#check LTF.TOP2.Interface.componentsOfTests
+#check LTF.TOP2.Interface.Typed.Laws.reading
+#check LTF.TOP2.Interface.Typed.adjacent
+#check LTF.TOP2.Interface.Typed.input_iff
+#print axioms LTF.TOP2.Interface.componentsOfTests
+#print axioms LTF.TOP2.Interface.Typed.Laws.reading
+#print axioms LTF.TOP2.Interface.Typed.adjacent
+#print axioms LTF.TOP2.Interface.Typed.input_iff
+#print axioms LTF.TOP2.Interface.Typed.components

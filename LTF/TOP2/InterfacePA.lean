@@ -116,6 +116,29 @@ private theorem schemeAt [IsPA M] (σ : Fin 14 → M) (ctx : SatCtx σ Δ)
     ∀ p, B.Valid (edge a (env 6 σ)) (z p).form :=
   fun p => (holds_axiom σ (z p)).mp (soundCtx (proof p) σ ctx)
 
+/-- The finite version uses the same row sequent with eleven fixed
+instances. Their formulas and their free-variable order are independent
+of the arithmetic model and the width. -/
+structure FixedProofs (a : I.Levels) (Δ : Context 14) : Prop where
+  operations : Proof Δ (test a rows.body)
+  separation : ∀ p ∈ rawTableMatrices, Proof Δ (test a (B.ZAx.sep p).form)
+
+private theorem testsAt [IsPA M] (σ : Fin 14 → M) (ctx : SatCtx σ Δ)
+    (z : B.Fm → B.ZAx) (tests : List B.Fm)
+    (proof : ∀ p ∈ tests, Proof Δ (test a (z p).form)) :
+    ∀ p ∈ tests, B.Valid (edge a (env 6 σ)) (z p).form :=
+  fun p hp => (holds_axiom σ (z p)).mp (soundCtx (proof p hp) σ ctx)
+
+theorem fixedRawInput (h : FixedProofs a Δ) : FixedRawInput a Δ := by
+  intro M _ _ σ ctx
+  exact ⟨operationsAt σ ctx rows.body h.operations (fun _ => holds_rows),
+    testsAt σ ctx B.ZAx.sep rawTableMatrices h.separation⟩
+
+theorem fixedComponents (upper : a.upper = Endpoint.Raw.well a.edge)
+    (same : a.sim = Endpoint.Raw.sim a.edge)
+    (h : FixedProofs a Δ) (P : Premises a Δ) : Components a Δ :=
+  componentsOfFixedRaw upper same (fixedRawInput h) P
+
 theorem rawInput (h : Proofs a Δ) : RawInput a Δ := by
   intro M _ _ σ ctx
   exact ⟨operationsAt σ ctx rows.body h.operations (fun _ => holds_rows),
@@ -128,5 +151,6 @@ theorem components (upper : a.upper = Endpoint.Raw.well a.edge)
 
 #print axioms holds_rows
 #print axioms holds_axiom
+#print axioms fixedComponents
 #print axioms components
 end LTF.TOP2.Interface.RawPA

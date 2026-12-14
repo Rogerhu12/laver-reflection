@@ -16,11 +16,11 @@ variable {α : Type} {r : α → α → Prop} {l U : α}
 def Omega (r : α → α → Prop) (w : α) :=
   G.Ordinal r w ∧ ∀ x, r x w ↔ InOmega r x
 
-variable (sep : ∀ p, B.Valid r (B.ZAx.sep p).form)
+variable (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) (cuts : Cuts r)
   (reg : Minimal r) (extn : ∀ {x y}, (∀ z, r z x ↔ r z y) → x = y)
 
-include sep reg extn in
-theorem limitContains (limit : G.Limit r l) {x : α} (n : InOmega r x) :
+include cuts reg extn in
+theorem limitContainsAt (limit : G.Limit r l) {x : α} (n : InOmega r x) :
     r x l := by
   apply (Critical.natural x).mp n l
   · intro z hz
@@ -29,7 +29,7 @@ theorem limitContains (limit : G.Limit r l) {x : α} (n : InOmega r x) :
       exact fun no => limit.2.1 (fun i e => no ⟨i,e⟩)
     obtain ⟨i,hi⟩ := nonempty
     have cl : G.Closed r z := fun u e => (hz u e).elim
-    rcases initial sep reg extn cl (limit.1.down hi) (fun u e => (hz u e).elim) with eq|a
+    rcases initialAt cuts reg extn cl (limit.1.down hi) (fun u e => (hz u e).elim) with eq|a
     · exact eq.symm ▸ hi
     · exact limit.1.1 i hi z a
   · intro i hi v step
@@ -46,18 +46,23 @@ theorem limitContains (limit : G.Limit r l) {x : α} (n : InOmega r x) :
       rcases (step z).mp hz with h|h
       · exact (limit.1.down hi).1 z h y yz
       · exact h ▸ yz
-    rcases initial sep reg extn cl (limit.1.down hj) inside with eq|a
+    rcases initialAt cuts reg extn cl (limit.1.down hj) inside with eq|a
     · exact eq.symm ▸ hj
     · exact limit.1.1 j hj v a
 
 include sep reg extn in
-theorem fromLimit (limit : G.Limit r l) : ∃ w, Omega r w := by
-  obtain ⟨w,f⟩ := separate (sep (natural (m := 1) 0).body) (fun _ => l) l
+theorem limitContains (limit : G.Limit r l) {x : α} (n : InOmega r x) :
+    r x l :=
+  limitContainsAt (Cuts.ofAll sep) reg extn limit n
+
+include cuts reg extn in
+theorem fromLimitAt (limit : G.Limit r l) : ∃ w, Omega r w := by
+  obtain ⟨w,f⟩ := separate (p := (natural (m := 1) 0).body) (cuts .numbers) (fun _ => l) l
   have cut (x) : r x w ↔ r x l ∧ InOmega r x := (f x).trans
     (and_congr Iff.rfl (holds_natural (m := 1) (s := setAt (fun _ => l) 0 x) 0))
   have row (x) : r x w ↔ InOmega r x := (cut x).trans
-    ⟨And.right,fun n => ⟨limitContains sep reg extn limit n,n⟩⟩
-  obtain ⟨D,g⟩ := separate (sep (B.EmbeddingFormula.subset (m := 2) 0 1).body)
+    ⟨And.right,fun n => ⟨limitContainsAt cuts reg extn limit n,n⟩⟩
+  obtain ⟨D,g⟩ := separate (p := (B.EmbeddingFormula.subset (m := 2) 0 1).body) (cuts .contained)
     (fun _ => w) w
   have small (x) : r x D ↔ r x w ∧ H6.Rank.SubsetOf r x w := (g x).trans
     (and_congr Iff.rfl (H6.Rank.subsetAt (m := 2) (s := setAt (fun _ => w) 0 x) 0 1))
@@ -79,6 +84,10 @@ theorem fromLimit (limit : G.Limit r l) : ∃ w, Omega r w := by
   · exact fun x hx => ((small x).mp (all x hx)).2
   · exact fun x hx => limit.1.2.1 x ((cut x).mp hx).1
   · exact fun x y hx hy => limit.1.2.2 x y ((cut x).mp hx).1 ((cut y).mp hy).1
+
+include sep reg extn in
+theorem fromLimit (limit : G.Limit r l) : ∃ w, Omega r w :=
+  fromLimitAt (Cuts.ofAll sep) reg extn limit
 
 #print axioms fromLimit
 end LTF.TOP3.Stage

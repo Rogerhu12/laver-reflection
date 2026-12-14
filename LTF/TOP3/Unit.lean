@@ -56,11 +56,12 @@ def Slice (R : Reading a ρ r) (P : M → Prop) :=
     ∃ d, P d ∧ sat (ext d ρ) a.upper ∧
       ∀ w Z, R.link w Z → (edge a ρ w d ↔ edge a ρ w b ∧ G.Ordinal r Z)
 
-theorem Row.misses (h : Row a ρ P x) (R : Reading a ρ r)
+theorem Row.missesAt (h : Row a ρ P x) (R : Reading a ρ r)
     (down : ∀ b c, P b → edge a ρ c b → P c) (slice : Slice R P)
-    (extn : Extensional r) (reg : Stage.Minimal r) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
+    (extn : Extensional r) (reg : Stage.Minimal r) (cuts : Stage.Cuts r)
+    (ir : ∀ z, ¬ r z z) :
     Guard.Misses r (h.obj R) := by
-  obtain ⟨U,cut,ord⟩ := Stage.ordinalCut sep reg extn (h.closed R down)
+  obtain ⟨U,cut,ord⟩ := Stage.ordinalCutAt cuts reg extn (h.closed R down)
   intro A m
   obtain ⟨b,old,bA⟩ := (h.member R A).mp m
   obtain ⟨d,p,typed,row⟩ := slice b old ((R.typed b).mpr ⟨A,bA⟩)
@@ -82,6 +83,11 @@ theorem Row.misses (h : Row a ρ P x) (R : Reading a ρ r)
       exact ⟨w,(row w Z wZ).mpr ⟨k,o⟩,wZ⟩
   have inside : r U (h.obj R) := eq ▸ (h.member R X).mpr ⟨d,p,dX⟩
   have self := (cut U).mpr ⟨inside,ord⟩
+  exact ir U self
+
+theorem irFromEquality (reg : Stage.Minimal r)
+    (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) (U : α) : ¬ r U U := by
+  intro self
   obtain ⟨D,g⟩ := TOP2.separate (sep (.eq 0 1)) (fun _ => U) U
   have seen (Z) : r Z D ↔ r Z U ∧ Z = U := g Z
   have ud := (seen U).mpr ⟨self,rfl⟩
@@ -89,6 +95,12 @@ theorem Row.misses (h : Row a ρ P x) (R : Reading a ρ r)
   have same := ((seen c).mp f).2
   subst c
   exact minimal U self ud
+
+theorem Row.misses (h : Row a ρ P x) (R : Reading a ρ r)
+    (down : ∀ b c, P b → edge a ρ c b → P c) (slice : Slice R P)
+    (extn : Extensional r) (reg : Stage.Minimal r) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
+    Guard.Misses r (h.obj R) :=
+  h.missesAt R down slice extn reg (Stage.Cuts.ofAll sep) (irFromEquality reg sep)
 
 variable {R : Reading a ρ r} {m : M} {e : α}
 
@@ -146,16 +158,17 @@ theorem Steps.reach (T : Steps R m e) (i : M) (hi : le i m) :
     exact ⟨y,lo below,v⟩
   exact induction_on i d (fun _ => T.start) step hi
 
-theorem Steps.traceOf (T : Steps R m e) {V W : α}
-    (support : Support r) (extn : Extensional r)
-    (put : Critical.Adjoin r) (reg : Stage.Minimal r) :
-    Nonempty (R.Trace m V W e) := by
+theorem Steps.initial (T : Steps R m e) (seed : α) (cuts : Stage.Cuts r)
+    (extn : Extensional r) (reg : Stage.Minimal r) (ir : ∀ z, ¬ r z z) :
+    ∃ Y, R.Indexed m Y ∧ (∀ i, le i m → Entry r e (Y i) (Y (S i))) ∧
+      r (Y (num 0)) (Y (S (num 0))) ∧ G.Closed r (Y (num 0)) ∧
+      Guard.Misses r (Y (num 0)) := by
   have chooseAt (i : M) : ∃ X : α, ∀ x, ∀ u : Row a ρ (T.low i) x,
       u.obj R = X := by
     by_cases hit : ∃ x, Row a ρ (T.low i) x
     · obtain ⟨y,v⟩ := hit
       exact ⟨v.obj R,fun _ u => u.unique v R extn⟩
-    · exact ⟨V,fun x u => (hit ⟨x,u⟩).elim⟩
+    · exact ⟨seed,fun x u => (hit ⟨x,u⟩).elim⟩
   let Y := fun i => Classical.choose (chooseAt i)
   have val {i x} (u : Row a ρ (T.low i) x) : u.obj R = Y i :=
     Classical.choose_spec (chooseAt i) x u
@@ -174,9 +187,18 @@ theorem Steps.traceOf (T : Steps R m e) {V W : α}
   have member : r (u.obj R) (v.obj R) :=
     (v.member R _).mpr ⟨x,old,u.names R⟩
   have cl := u.closed R T.down
-  have missing := u.misses R T.down T.slice extn reg support.separation
+  have missing := u.missesAt R T.down T.slice extn reg cuts ir
   rw [val u,val v] at member
   rw [val u] at cl missing
+  exact ⟨Y,indexed,shift,member,cl,missing⟩
+
+theorem Steps.traceOf (T : Steps R m e) {V W : α}
+    (support : Support r) (extn : Extensional r)
+    (put : Critical.Adjoin r) (reg : Stage.Minimal r) :
+    Nonempty (R.Trace m V W e) := by
+  obtain ⟨Y,indexed,shift,member,cl,missing⟩ :=
+    T.initial V (Stage.Cuts.ofAll support.separation) extn reg
+      (irFromEquality reg support.separation)
   exact ⟨⟨support,extn,put,reg,Y,indexed,shift,member,cl,.inl missing⟩⟩
 
 end LTF.TOP3.Unit

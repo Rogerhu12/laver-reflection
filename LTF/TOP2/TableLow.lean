@@ -32,24 +32,58 @@ theorem Table.boxAtLimit (lim : G.Limit r t) (stage : Stage r t W)
   have inside := Assignments.inLimit lim stage hn hs sep
   exact ⟨w,bound.pair (codes p hp) inside pair,pair⟩
 
+/-- The language is given, so only the range test and five table cuts
+are used in constructing this particular satisfaction set. -/
+theorem fullTableAtLimitOfTests (lim : G.Limit r t) (stage : Stage r t W)
+    (hn : InOmega r n) (lang : Language r n F)
+    (pairs : ∀ x y, ∃ w, Pair r w x y) (sep : TableSeparation r) :
+    ∃ S, FullTable r n W F S :=
+  fullTableOfBox lang (Table.boxAtLimit lim stage hn lang pairs sep.range) (sep.cuts n W F)
+
 theorem fullTableAtLimit (lim : G.Limit r t) (stage : Stage r t W)
     (hn : InOmega r n) (lang : Language r n F)
     (pairs : ∀ x y, ∃ w, Pair r w x y) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
     ∃ S, FullTable r n W F S :=
-  fullTableOfSeparation lang
-    (Table.boxAtLimit lim stage hn lang pairs (sep Assignments.rangeMatrix.body)) sep
+  fullTableAtLimitOfTests lim stage hn lang pairs (TableSeparation.ofAll sep)
 
-/-- Construct the common language once and evaluate it on both
-carriers. Neither an order between the two indices nor an ambient
-power set or a shift is needed for these simultaneous witnesses. -/
+/-- The existing insertion cut constructs each required ordered pair
+inside this limit. Its components are the formula and its assignment. -/
+theorem Table.boxOfTests (lim : G.Limit r t) (stage : Stage r t W)
+    (hn : InOmega r n) (lang : Language r n F) (sep : TableSeparation r) :
+    Table.Box r n W F W := by
+  have codes := lang.2 W ((rankBound lim stage).generated hn)
+  intro p s hp hs
+  exact sep.pairs lim stage (codes p hp) (Assignments.inLimit lim stage hn hs sep.range)
+
+/-- Seven fixed separation matrices suffice for both tables. The two
+carriers share the same language and internal width. Each supplies
+its own bound, independently of the order of their indices. -/
+theorem tablesOfTests (left : G.Limit r l) (src : Stage r l V)
+    (right : G.Limit r t) (tgt : Stage r t W) (hn : InOmega r n)
+    (sep : TableSeparation r) :
+    ∃ F S T, Language r n F ∧ FullTable r n V F S ∧ FullTable r n W F T := by
+  obtain ⟨F,lang⟩ := languageOfSeparation left src hn sep.language
+  obtain ⟨S,source⟩ := fullTableOfBox lang
+    (Table.boxOfTests left src hn lang sep) (sep.cuts n V F)
+  obtain ⟨T,target⟩ := fullTableOfBox lang
+    (Table.boxOfTests right tgt hn lang sep) (sep.cuts n W F)
+  exact ⟨F,S,T,lang,source,target⟩
+
+/-- The version for an ambient relation with a global pairing operation. -/
+theorem tablesAtLimitsOfTests (left : G.Limit r l) (src : Stage r l V)
+    (right : G.Limit r t) (tgt : Stage r t W) (hn : InOmega r n)
+    (pairs : ∀ x y, ∃ w, Pair r w x y) (sep : TableSeparation r) :
+    ∃ F S T, Language r n F ∧ FullTable r n V F S ∧ FullTable r n W F T := by
+  obtain ⟨F,lang⟩ := languageOfSeparation left src hn sep.language
+  obtain ⟨S,source⟩ := fullTableAtLimitOfTests left src hn lang pairs sep
+  obtain ⟨T,target⟩ := fullTableAtLimitOfTests right tgt hn lang pairs sep
+  exact ⟨F,S,T,lang,source,target⟩
+
 theorem tablesAtLimits (left : G.Limit r l) (src : Stage r l V)
     (right : G.Limit r t) (tgt : Stage r t W) (hn : InOmega r n)
     (pairs : ∀ x y, ∃ w, Pair r w x y) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
-    ∃ F S T, Language r n F ∧ FullTable r n V F S ∧ FullTable r n W F T := by
-  obtain ⟨F,lang⟩ := languageOfSeparation left src hn (sep languageMatrix.body)
-  obtain ⟨S,source⟩ := fullTableAtLimit left src hn lang pairs sep
-  obtain ⟨T,target⟩ := fullTableAtLimit right tgt hn lang pairs sep
-  exact ⟨F,S,T,lang,source,target⟩
+    ∃ F S T, Language r n F ∧ FullTable r n V F S ∧ FullTable r n W F T :=
+  tablesAtLimitsOfTests left src right tgt hn pairs (TableSeparation.ofAll sep)
 
 theorem RankBound.containSubset {B : α} (bound : RankBound r A)
     (hb : r B A) (sub : SubsetOf r D B) : r D A := by
@@ -137,7 +171,11 @@ theorem tablesOfTargetPower {P : α} (lim : G.Limit r t) (stage : Stage r t W)
   obtain ⟨T,tgt⟩ := table W (fun _ h => h)
   exact ⟨F,S,T,lang,src,tgt⟩
 
+#print axioms Table.boxOfTests
+#print axioms tablesOfTests
 #print axioms Table.boxAtLimit
+#print axioms fullTableAtLimitOfTests
+#print axioms tablesAtLimitsOfTests
 #print axioms fullTableAtLimit
 #print axioms tablesAtLimits
 #print axioms tablesOfTargetPower
