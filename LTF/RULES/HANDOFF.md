@@ -941,3 +941,14 @@ certificate and actual source windows; the projections alone are not Masks.
 RefutationSafety derives used-negative safety from the actual response.
 All three exact Origin goals remain open; these pending modules require
 remote compilation and full audit/replay before being called accepted.
+
+KeyPrefix proves that restricting the universal-bit assignment to a fixed
+key interval preserves complete Boolean readings below that interval.
+RefutationKeyPrefix transports all seven failure classes and their actual
+leastness. Every larger later assignment is covered by a literal entry
+of the original graph at its bounded restriction; no graph universe is
+reselected after the response Mask or enlarged query is chosen.
+RelativeResponse and PinnedCounter construct genuine nonresponse witnesses
+and extendible counter prefixes inside that same pinned family. They retain
+one actual domain value and least update, with the same finite graph,
+full projections and own-clause preparation through all later extensions.
