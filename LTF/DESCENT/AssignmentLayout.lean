@@ -236,6 +236,121 @@ theorem matrixFromSlots (laws : BoundedReading.MatrixLaws (w.numericReading k))
 #print axioms numericCoded
 #print axioms matrixFromSlots
 
+
+open LTF.I.Translate.Internal (someAt guardAt exAt)
+open LTF.B.ArithGraph (InOmega)
+
+/-- Bound and temporary slots do not overwrite the occupied input. -/
+theorem envHigh {a d e j : M} (ha : Drops a d (num 0))
+    (h : w.NumericEnv k a e) (hj : le d j) (x : X) :
+    w.NumericEnv k a (w.put e (high j) x) := by
+  refine ⟨d,ha,w.layoutOutside k (w.envAt k ha h) ?_⟩
+  intro l hl eq
+  have id : l = j := add_right_cancel eq
+  subst l
+  exact (lt_irrefl _ (lt_of_lt_of_le hl hj))
+
+theorem extendEnv {a d e : M} (ha : Drops a d (num 0))
+    (h : w.NumericEnv k a e) (i : M) :
+    w.NumericEnv k (pair i a) (w.put e (high d) (k.number i)) :=
+  ⟨S d,drops_next i ha,w.layoutExtend k (w.envAt k ha h) ha⟩
+
+theorem readInternalSome (i p e : M) :
+    w.reads (someAt i p) e ↔ ∃ x, w.reads p (w.put e i x) :=
+  w.readEx i p e
+
+theorem readInternalBoth (p q e : M) :
+    w.reads (conj p q) e ↔ w.reads p e ∧ w.reads q e :=
+  w.readAnd p q e
+
+theorem readInternalAll (i p e : M) :
+    w.reads (bin 4 i p) e ↔ ∀ x, w.reads p (w.put e i x) := by
+  change w.holds (Repair.code (Code.each i p)) e ↔ _
+  rw [Repair.allOp,w.allAt]
+  rfl
+
+theorem readInternalImp (p q e : M) :
+    w.reads (bin 3 p q) e ↔ (w.reads p e → w.reads q e) := by
+  change w.holds (Repair.code (Code.arrow p q)) e ↔ _
+  rw [Repair.impOp,w.impAt]
+  rfl
+
+theorem readMembership (i j e : M) :
+    w.reads (bin 1 i j) e ↔ w.mem (w.value e i) (w.value e j) := by
+  change w.holds (Repair.code (Code.member i j)) e ↔ _
+  rw [Repair.memOp,w.memAt]
+
+/-- The bounded guard recovers an actual ambient PA index. This uses
+exhaustive membership in a labelled numeral, not exhaustive omega. -/
+theorem readBoundGuard (C : w.NumberCopy k) (d e v : M) (x : X)
+    (hb : w.value e (high (S d)) = k.number v) :
+    w.reads (guardAt d) (w.put e (high d) x) ↔
+      ∃ i, lt i v ∧ x = k.number i := by
+  have ne : high (S d) ≠ high d := by
+    intro eq
+    have id : S d = d := add_right_cancel eq
+    have h := lt_succ_self d
+    rw [id] at h
+    exact lt_irrefl _ h
+  change w.reads (Binders.conj (Binders.natGuard (add d (num 3)))
+    (Binders.bin 1 (high d) (high (S d)))) (w.put e (high d) x) ↔ _
+  rw [w.readAnd,w.readNat,w.readMembership,w.here,w.other _ _ ne,hb]
+  constructor
+  · rintro ⟨_,h⟩
+    exact (C.members _ _).mp h
+  · rintro ⟨i,hi,rfl⟩
+    exact ⟨k.natural i,(C.members _ _).mpr ⟨i,hi,rfl⟩⟩
+
+theorem claimBoundAll (C : w.NumberCopy k) (d p q a v : M) (P : M → Prop)
+    (ha : Drops a d (num 0))
+    (hp : (w.numericReading k).graph p a (high (S d)) v)
+    (hq : ∀ i, (w.numericReading k).claim q (pair i a) (P i)) :
+    (w.numericReading k).claim (LTF.I.Translate.Internal.allAt d p q) a (∀ i, lt i v → P i) := by
+  intro e he
+  have main (x : X) : w.reads p (w.put e (high (S d)) x) ↔ x = k.number v := by
+    rw [hp _ (w.envHigh k ha he (le_of_lt (lt_succ_self d)) x),w.here]
+  let u := w.put e (high (S d)) (k.number v)
+  have base : w.NumericEnv k a u := w.envHigh k ha he (le_of_lt (lt_succ_self d)) _
+  have bound : w.value u (high (S d)) = k.number v := w.here _ _ _
+  simp only [LTF.I.Translate.Internal.allAt,w.readInternalSome,w.readInternalBoth,
+    w.readInternalAll,w.readInternalImp,main]
+  constructor
+  · rintro ⟨_,rfl,h⟩ i hi
+    have g := (w.readBoundGuard k C d u v (k.number i) bound).mpr ⟨i,hi,rfl⟩
+    exact (hq i _ (w.extendEnv k ha base i)).mp (h _ g)
+  · intro h
+    refine ⟨_,rfl,?_⟩
+    intro x g
+    obtain ⟨i,hi,rfl⟩ := (w.readBoundGuard k C d u v x bound).mp g
+    exact (hq i _ (w.extendEnv k ha base i)).mpr (h i hi)
+
+theorem claimBoundEx (C : w.NumberCopy k) (d p q a v : M) (P : M → Prop)
+    (ha : Drops a d (num 0))
+    (hp : (w.numericReading k).graph p a (high (S d)) v)
+    (hq : ∀ i, (w.numericReading k).claim q (pair i a) (P i)) :
+    (w.numericReading k).claim (exAt d p q) a (∃ i, lt i v ∧ P i) := by
+  intro e he
+  have main (x : X) : w.reads p (w.put e (high (S d)) x) ↔ x = k.number v := by
+    rw [hp _ (w.envHigh k ha he (le_of_lt (lt_succ_self d)) x),w.here]
+  let u := w.put e (high (S d)) (k.number v)
+  have base : w.NumericEnv k a u := w.envHigh k ha he (le_of_lt (lt_succ_self d)) _
+  have bound : w.value u (high (S d)) = k.number v := w.here _ _ _
+  simp only [exAt,w.readInternalSome,w.readInternalBoth,main]
+  constructor
+  · rintro ⟨_,rfl,x,g,h⟩
+    obtain ⟨i,hi,rfl⟩ := (w.readBoundGuard k C d u v x bound).mp g
+    exact ⟨i,hi,(hq i _ (w.extendEnv k ha base i)).mp h⟩
+  · rintro ⟨i,hi,h⟩
+    exact ⟨_,rfl,k.number i,
+      (w.readBoundGuard k C d u v (k.number i) bound).mpr ⟨i,hi,rfl⟩,
+      (hq i _ (w.extendEnv k ha base i)).mpr h⟩
+
+#print axioms envHigh
+#print axioms extendEnv
+#print axioms readBoundGuard
+#print axioms claimBoundAll
+#print axioms claimBoundEx
+
 #print axioms lengthUnique
 #print axioms layoutExtend
 #print axioms layoutTail
