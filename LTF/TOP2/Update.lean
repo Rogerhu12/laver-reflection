@@ -111,8 +111,8 @@ theorem exchange_of_rows (d : G.Rows r)
   obtain ⟨b,hb⟩ := cut old
   obtain ⟨c,hc⟩ := d.two new new
   obtain ⟨t,ht⟩ := d.join b c
-  refine ⟨t,fun w => ?_⟩
-  rw [ht,hb,hc,or_self]
+  exact ⟨t,fun w => (ht w).trans (or_congr (hb w)
+    ((hc w).trans ⟨fun e => e.elim id id,Or.inl⟩))⟩
 
 theorem construct (ext : SetExt r) (src : Maps r s n V) (hi : r i n) (hy : r y V)
     (newPair : ∃ q, Pair r q i y) (put : Exchange r s) :

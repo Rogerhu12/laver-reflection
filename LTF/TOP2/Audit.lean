@@ -2,7 +2,7 @@ import LTF.TOP2.LanguageCompare
 import LTF.TOP2.TableCoding
 import LTF.TOP2.TableShift
 import LTF.TOP2.QuotientPower
-import LTF.TOP2.Interpretation
+import LTF.TOP2.QuotientReading
 
 /-! The literal templates, internal constructions and representation inputs. -/
 #check LTF.TOP2.holds_language
@@ -24,3 +24,7 @@ import LTF.TOP2.Interpretation
 #print axioms LTF.TOP2.TableShift.tables
 #print axioms LTF.TOP2.Quotient.arenaPowers
 #print axioms LTF.TOP2.Interpretation.Realization.reading
+
+#check LTF.TOP2.Interpretation.readingRaw
+#print axioms LTF.TOP2.Interpretation.readingRaw
+#print axioms LTF.TOP2.Interpretation.noFixedReading

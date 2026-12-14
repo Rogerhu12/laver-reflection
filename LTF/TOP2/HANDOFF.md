@@ -10,8 +10,10 @@ consumer, and the H6 rank and table obstructions. Queue claim:
 `28bf2ed1ca4b6da1459caa40718bf0b8791e421d`.
 
 First candidate: `c70f2a6f7d05ba3df1f64d82cd06d45dabcf3c54`, submitted to
-Actions run `49268481857`. Its full build is still pending at this
-checkpoint. No file in the present draft is represented as compiled.
+Actions run `49268481857`. Its build completed with one error in `Update.exchange_of_rows`: a rewrite
+did not reduce a lambda. The proof is now an explicit equivalence chain.
+Language, LanguageRows, LanguageRank and Table compiled in that run. The
+full package audit and replay did not run, and no checked delivery is claimed.
 Compilation and replay use GitHub Actions only. The independent Challenge,
 comparator, default proof budgets, and audit/replay gates are unchanged.
 
@@ -51,6 +53,10 @@ premises remain explicit, and are not asserted constructed for H6.
 
 `Interpretation.Realization.reading` supplies the shared TOP3.Reading
 from the actual raw G.Level, upper/W equation and typed sim/Sim equation.
+`QuotientReading` discharges the upper and sim equations for the actual
+Raw.well/Raw.sim definitions using the existing LV decoders. It separately
+records that the old fixed H5 edge cannot support even a Reading; that
+obstruction is not used as a construction input.
 The unchanged `LTF/TOP3/Reading.lean` is reused from TOP-3 commit
 `18324de1f9215aba2698bf28d1e273443d0eed4e`; its generic interpretation
 proof is not reimplemented. Common interface coordination is in issue #1.
