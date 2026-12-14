@@ -32,8 +32,8 @@ private def canonicalTotal : Tree (imp (N 0) (ex 1 (conj (N 1) (eq 0 1)))) := by
     sound ((naturalChange 1 0 (by decide)).symm)
   have moved : Seq [N 0] ((N 1).change 1 0) := (Seq.mp.liftTree same).mp n
   have data : Seq [N 0] ((conj (N 1) (eq 0 1)).change 1 0) := by
-    simpa only [conj,change,↓reduceIte] using
-      moved.pair (Seq.ax (.refl 0) : Seq [N 0] (eq 0 0))
+    change Seq [N 0] (conj ((N 1).change 1 0) (eq 0 0))
+    exact moved.pair (Seq.ax (.refl 0))
   exact (Atoms.witnessAt 1 0 data (by decide)).intro.proof
 
 private def canonicalUnique : Tree (imp (conj (eq 0 1) (eq 0 2)) (eq 2 1)) := by

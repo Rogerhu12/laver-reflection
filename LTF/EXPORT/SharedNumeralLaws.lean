@@ -162,6 +162,14 @@ def NaturalNames (x : Nat) : Prop :=
   indices (atBinder 0 id) (fromB (LTF.B.X.natFm 0)) =
     indices (atBinder x id) (Environment.natural x)
 
+private instance (k x w : Nat) : Decidable (CopyNames k x w) := by
+  unfold CopyNames
+  infer_instance
+
+private instance (x : Nat) : Decidable (NaturalNames x) := by
+  unfold NaturalNames
+  infer_instance
+
 /-- A single executable syntax check for a numeral leaf. -/
 def check (k x w : Nat) : Bool := decide (CopyNames k x w ∧ NaturalNames x)
 
