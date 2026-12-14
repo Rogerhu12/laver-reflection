@@ -90,6 +90,7 @@ import LTF.DESCENT.PeriodInput
 import LTF.DESCENT.ActualMatrix
 import LTF.DESCENT.Focus
 import LTF.DESCENT.NumberComparison
+import LTF.DESCENT.AssignmentLayout
 
 open Laver.Arith LTF.H6.Pieces.ZF LTF.B.Raw.ZACode
 open LTF.DESCENT

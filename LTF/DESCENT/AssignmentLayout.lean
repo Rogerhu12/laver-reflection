@@ -1,0 +1,150 @@
+import LTF.DESCENT.NumberComparison
+
+/-! The arithmetic assignment and the set-language environment are
+kept distinct. Exact length and the high-slot layout are preserved
+under the two operations needed by the bounded matrix rules. -/
+namespace LTF.DESCENT.World
+open LTF.A.Model LTF.H6
+open LTF.I.Translate.Internal (high)
+variable {M X : Type} [Ops M] [IsPA M]
+
+theorem lengthUnique {a d l : M} (h : Drops a d (num 0)) (r : Drops a l (num 0)) :
+    d = l := by
+  let P := fun j => ∀ a l, Drops a j (num 0) → Drops a l (num 0) → j = l
+  have dp : Definable P := by
+    have dd : Definable₄ (fun x y z (_ : M) => Drops x y z) := by
+      unfold Definable₄ Drops DropClosed mark bit pair S
+      definable
+    unfold Definable P
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · exact app₄ dd (dt_var 1) (dt_var 2) (dt_const _) (dt_const (num 0))
+    apply dp_imp
+    · exact app₄ dd (dt_var 1) (dt_var 0) (dt_const _) (dt_const (num 0))
+    exact dp_eq (dt_var 2) (dt_var 0)
+  have start : P (num 0) := by
+    intro a l h r
+    have bound := drops_budget r
+    rw [add_zero,← drops_zero.mp h] at bound
+    rcases bound with low|eq
+    · exact (not_lt_zero _ low).elim
+    · exact eq.symm
+  have step (j : M) (ih : P j) : P (S j) := by
+    intro a l h r
+    obtain ⟨x,b,_,hb⟩ := get_of_drop h (zero_lt_succ j)
+    have e := drops_zero.mp hb
+    rw [← e] at h r
+    rcases zero_or_succ l with rfl|⟨v,rfl⟩
+    · have pos := pair_pos x b
+      rw [← drops_zero.mp r] at pos
+      exact (not_lt_zero _ pos).elim
+    · exact congrArg S (ih _ _ (drops_cons_iff.mp h) (drops_cons_iff.mp r))
+  exact induction_on d dp start step a l h r
+
+variable (w : World M X) (k : w.NumberOps)
+
+def Layout (a d e : M) : Prop :=
+  ∀ i l n, add l (S i) = d → Gets a i n → w.value e (high l) = k.number n
+
+theorem layoutOfPack {a d e : M} (h : w.PackedDigits e d a) : w.Layout k a d e :=
+  fun _ _ _ level read => PackedDigits.slot w h k level read
+
+theorem layoutOutside {a d e z : M} {x : X} (h : w.Layout k a d e)
+    (out : ∀ l, lt l d → high l ≠ z) :
+    w.Layout k a d (w.put e z x) := by
+  intro i l n level read
+  have lo : lt l d := by
+    rw [← level]
+    exact lt_add_of_pos_right l (zero_lt_succ i)
+  rw [w.other _ _ (out l lo)]
+  exact h i l n level read
+
+theorem layoutExtend {a d e n : M} (h : w.Layout k a d e)
+    (ha : Drops a d (num 0)) :
+    w.Layout k (pair n a) (S d) (w.put e (high d) (k.number n)) := by
+  intro i l v eq read
+  rcases zero_or_succ i with rfl|⟨i,rfl⟩
+  · rw [add_succ,add_zero] at eq
+    have same := succ_inj eq
+    subst l
+    rw [gets_unique read (gets_first n a)]
+    exact w.here _ _ _
+  · rw [add_succ] at eq
+    have level := succ_inj eq
+    have il : lt i d := by
+      rw [← level]
+      exact lt_of_lt_of_le (lt_succ_self i) (le_add_left l (S i))
+    obtain ⟨v',hv'⟩ := get_of_drop ha il
+    rw [gets_unique read (gets_next n hv')]
+    have lo : lt l d := by
+      rw [← level]
+      exact lt_add_of_pos_right l (zero_lt_succ i)
+    have ne : high l ≠ high d := by
+      intro eq
+      have same : l = d := add_right_cancel eq
+      rw [same] at lo
+      exact lt_irrefl _ lo
+    rw [w.other _ _ ne]
+    exact h i l v' level hv'
+
+theorem layoutTail {a d e n : M} (h : w.Layout k (pair n a) (S d) e) :
+    w.Layout k a d e := by
+  intro i l v level read
+  apply h (S i) l v _ (gets_next n read)
+  rw [add_succ,level]
+
+theorem layoutHead {a d e n : M} (h : w.Layout k (pair n a) (S d) e) :
+    w.value e (high d) = k.number n := by
+  apply h (num 0) d n _ (gets_first n a)
+  rw [add_succ,add_zero]
+
+/-- The exact source assignment fixes the occupied high slots, but
+places no condition on scratch slots or unused names. -/
+def NumericEnv (a e : M) : Prop :=
+  ∃ d, Drops a d (num 0) ∧ w.Layout k a d e
+
+def numericReading : LTF.I.Translate.Internal.Reading M where
+  graph p a z v := ∀ e, w.NumericEnv k a e → (w.reads p e ↔ w.value e z = k.number v)
+  claim p a P := ∀ e, w.NumericEnv k a e → (w.reads p e ↔ P)
+  closed p := w.reads p (num 0)
+
+theorem envAt {a d e : M} (h : Drops a d (num 0)) (g : w.NumericEnv k a e) :
+    w.Layout k a d e := by
+  obtain ⟨j,hj,hg⟩ := g
+  rw [lengthUnique h hj]
+  exact hg
+
+open LTF.I.Translate.Internal (bin conj)
+
+theorem graphVar (l i a z v : M) (ha : Drops a (add l (S i)) (num 0))
+    (hv : Gets a i v) :
+    (w.numericReading k).graph (bin 0 (high l) z) a z v := by
+  intro e h
+  change w.reads (Binders.bin 0 (high l) z) e ↔ _
+  rw [w.readEq,(w.envAt k ha h) i l v rfl hv]
+  exact eq_comm
+
+theorem claimBoth {p q a : M} {P Q : Prop}
+    (hp : (w.numericReading k).claim p a P) (hq : (w.numericReading k).claim q a Q) :
+    (w.numericReading k).claim (conj p q) a (P ∧ Q) := by
+  intro e h
+  change w.reads (Binders.conj p q) e ↔ _
+  rw [w.readAnd,hp e h,hq e h]
+
+theorem claimImp {p q a : M} {P Q : Prop}
+    (hp : (w.numericReading k).claim p a P) (hq : (w.numericReading k).claim q a Q) :
+    (w.numericReading k).claim (bin 3 p q) a (P → Q) := by
+  intro e h
+  change w.holds (Repair.code (Code.arrow p q)) e ↔ _
+  rw [Repair.impOp,w.impAt]
+  exact imp_congr (hp e h) (hq e h)
+
+#print axioms lengthUnique
+#print axioms layoutExtend
+#print axioms layoutTail
+#print axioms layoutHead
+#print axioms graphVar
+#print axioms claimBoth
+#print axioms claimImp
+end LTF.DESCENT.World
