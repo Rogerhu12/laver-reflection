@@ -13,7 +13,7 @@ def ig (a b c : Nat) := conj (mem a 7) (conj (mem b 7) (arrow a b c))
 def ug (a b c : Nat) := conj (mem a 6) (conj (mem b 7) (every a b c))
 
 private def grammar := all 50 (all 51 (all 52 (imp (ag 50 51 52) (mem 52 7))))
-private def form : Rule AtomicClause.generated grammar := by
+def form : Rule AtomicClause.generated grammar := by
   let Γ := [ag 50 51 52,AtomicClause.generated]
   have h : Seq Γ AtomicClause.generated := Seq.top.weak
   have d : Seq Γ (ag 50 51 52) := Seq.top

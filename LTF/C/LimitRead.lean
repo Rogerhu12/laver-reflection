@@ -29,10 +29,10 @@ def missing := ex 51 (top 51)
 private def readAt (i j : Nat) := all 50 (all 51 (all 52
   (imp (conj (mem i 6) (mem j 6)) (imp (Coordinate.total 50 6)
     (imp (conj (query 50 i 51) (query 50 j 52)) (iff (value 50 i j) (mem 51 52)))))))
-private def reading (i j : Nat) := all 55 (all 56 (all 57
+def reading (i j : Nat) := all 55 (all 56 (all 57
   (imp (conj (mem i 6) (mem j 6)) (imp (Coordinate.total 55 6)
     (imp (conj (query 55 i 56) (query 55 j 57)) (iff (value 55 i j) (mem 56 57)))))))
-private def readRule : Tree (all 53 (all 54 (reading 53 54))) := by
+def readRule : Tree (all 53 (all 54 (reading 53 54))) := by
   let d := Tree.generalize 20 (Tree.generalize 21 Coordinate.read)
   have h : Seq [] (readAt 53 54) := ((Seq.mp.liftTree d).inst 53 (by decide)).inst 54 (by decide)
   have u := (Seq.mp.liftTree (Alpha.sound 3 (readAt 53 54) (reading 53 54) (by decide +kernel))).mp h

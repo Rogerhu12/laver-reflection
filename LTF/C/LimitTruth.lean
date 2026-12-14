@@ -52,9 +52,9 @@ def evaluations (v r : Nat) := all 10 (imp (maps 10 6 v)
 def clauses (v r : Nat) := conj (AtomicClause.clause v r)
   (conj (Quantified.clauses v r) (Connective.clauses v r))
 
-private def atoms := all 50 (all 51 (all 52 (imp (ag 50 51 52)
+def atoms := all 50 (all 51 (all 52 (imp (ag 50 51 52)
   (iff (query 8 52 10) (value 10 50 51)))))
-private def earlier : Rule (AtomicClause.rule 10 8) atoms := Alpha.sound 4 _ _ (by decide +kernel)
+def earlier : Rule (AtomicClause.rule 10 8) atoms := Alpha.sound 4 _ _ (by decide +kernel)
 private def ctx := [maps 10 6 3,guards,clauses 3 8]
 
 private def binary : Seq ctx (conj (below 10 8) (middle 10 8)) := by

@@ -89,7 +89,7 @@ private def atSource : Rule side (imp (tuple 10 3 31 32) result) := by
       (Seq.pair x.weak (Seq.pair t.first.first z))).mp t.second
   exact d.intro.intro.proof
 
-private def getTuple : Rule Three.facts (imp inDomain (ex 10 (tuple 10 3 31 32))) := by
+def getTuple : Rule Three.facts (imp inDomain (ex 10 (tuple 10 3 31 32))) := by
   let Γ := [inDomain,Three.facts]
   have h : Seq Γ Three.facts := Seq.top.weak
   have p : Seq Γ inDomain := Seq.top

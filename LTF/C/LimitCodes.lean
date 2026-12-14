@@ -26,7 +26,7 @@ private theorem fresh {n : Nat} {Γ : List Formula}
 private def pairs : Seq [] (all 31 (all 32 (ex 30 (op 30 31 32)))) :=
   ⟨.generalize 31 (.generalize 32 SlotPair.pair)⟩
 
-private def atom : Tree (ex 33 (atomic 31 32 33)) := by
+def atom : Tree (ex 33 (atomic 31 32 33)) := by
   have a : Seq [] (ex 13 (op 13 31 32)) := Alpha.convert pairs.spec.spec (by decide)
   have b : Seq [] (ex 14 (neg (all 0 (imp (vacuous 0) (neg (succAt 0 14)))))) :=
     Alpha.convert (Seq.mp.liftTree (SyntaxTags.labelExists 1)) (by decide +kernel)

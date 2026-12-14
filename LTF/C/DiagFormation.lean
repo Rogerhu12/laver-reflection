@@ -1,0 +1,119 @@
+import LTF.C.DiagBuild
+namespace LTF.C.Hilbert.C2.DiagSyntax
+open Formula EntryCanon
+open Geometry (Rule)
+set_option maxRecDepth 8192
+
+def formation : Rule (conj LimitCodes.structureLaws DiagCodes.eqForms)
+    (imp Three.facts (imp codes (conj guards valid))) := by
+  let Γ := [codes,Three.facts,conj LimitCodes.structureLaws DiagCodes.eqForms]
+  have c : Seq Γ codes := Seq.top
+  have s : Seq Γ Three.facts := Seq.top.weak
+  have h : Seq Γ (conj LimitCodes.structureLaws DiagCodes.eqForms) := Seq.top.weak.weak
+  have a := (Seq.mp.liftTree LimitCodes.form).mp h.first.first.first
+  have n := h.first.second.first.first.first
+  have u := h.first.second.first.first.second
+  have i := h.first.second.second.first
+  have e := h.second
+  have x0 := s.second.first
+  have x1 := s.second.second.first
+  have x2 := s.second.second.second.first
+  have g60 : Seq Γ guard60 := Seq.pair x0 (Seq.pair x0 c.first)
+  have f60 : Seq Γ (mem 60 7) := ((((e.inst 20 (by decide)).inst 20 (by decide)).inst 60 (by decide)).mp g60
+  have g61 : Seq Γ guard61 := Seq.pair f60 c.second.first
+  have f61 : Seq Γ (mem 61 7) := ((n.inst 60 (by decide)).inst 61 (by decide)).mp g61
+  have g62 : Seq Γ guard62 := Seq.pair x0 (Seq.pair x2 c.second.second.first)
+  have f62 : Seq Γ (mem 62 7) := ((((a.inst 20 (by decide)).inst 23 (by decide)).inst 62 (by decide)).mp g62
+  have g63 : Seq Γ guard63 := Seq.pair f62 (Seq.pair f61 c.second.second.second.first)
+  have f63 : Seq Γ (mem 63 7) := (((i.inst 62 (by decide)).inst 61 (by decide)).inst 63 (by decide)).mp g63
+  have g64 : Seq Γ guard64 := Seq.pair x0 (Seq.pair f63 c.second.second.second.second.first)
+  have f64 : Seq Γ (mem 64 7) := (((u.inst 20 (by decide)).inst 63 (by decide)).inst 64 (by decide)).mp g64
+  have g65 : Seq Γ guard65 := Seq.pair f64 c.second.second.second.second.second.first
+  have f65 : Seq Γ (mem 65 7) := ((n.inst 64 (by decide)).inst 65 (by decide)).mp g65
+  have g66 : Seq Γ guard66 := Seq.pair x1 (Seq.pair x0 c.second.second.second.second.second.second.first)
+  have f66 : Seq Γ (mem 66 7) := ((((a.inst 21 (by decide)).inst 20 (by decide)).inst 66 (by decide)).mp g66
+  have g67 : Seq Γ guard67 := Seq.pair x2 (Seq.pair x1 c.second.second.second.second.second.second.second.first)
+  have f67 : Seq Γ (mem 67 7) := ((((e.inst 23 (by decide)).inst 21 (by decide)).inst 67 (by decide)).mp g67
+  have g68 : Seq Γ guard68 := Seq.pair x2 (Seq.pair x0 c.second.second.second.second.second.second.second.second.first)
+  have f68 : Seq Γ (mem 68 7) := ((((a.inst 23 (by decide)).inst 20 (by decide)).inst 68 (by decide)).mp g68
+  have g69 : Seq Γ guard69 := Seq.pair f68 (Seq.pair f67 c.second.second.second.second.second.second.second.second.second.first)
+  have f69 : Seq Γ (mem 69 7) := (((i.inst 68 (by decide)).inst 67 (by decide)).inst 69 (by decide)).mp g69
+  have g70 : Seq Γ guard70 := Seq.pair x2 (Seq.pair f69 c.second.second.second.second.second.second.second.second.second.second.first)
+  have f70 : Seq Γ (mem 70 7) := (((u.inst 23 (by decide)).inst 69 (by decide)).inst 70 (by decide)).mp g70
+  have g71 : Seq Γ guard71 := Seq.pair f70 c.second.second.second.second.second.second.second.second.second.second.second.first
+  have f71 : Seq Γ (mem 71 7) := ((n.inst 70 (by decide)).inst 71 (by decide)).mp g71
+  have g72 : Seq Γ guard72 := Seq.pair f66 (Seq.pair f71 c.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f72 : Seq Γ (mem 72 7) := (((i.inst 66 (by decide)).inst 71 (by decide)).inst 72 (by decide)).mp g72
+  have g73 : Seq Γ guard73 := Seq.pair f72 c.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f73 : Seq Γ (mem 73 7) := ((n.inst 72 (by decide)).inst 73 (by decide)).mp g73
+  have g74 : Seq Γ guard74 := Seq.pair f62 (Seq.pair f73 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f74 : Seq Γ (mem 74 7) := (((i.inst 62 (by decide)).inst 73 (by decide)).inst 74 (by decide)).mp g74
+  have g75 : Seq Γ guard75 := Seq.pair x0 (Seq.pair f74 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f75 : Seq Γ (mem 75 7) := (((u.inst 20 (by decide)).inst 74 (by decide)).inst 75 (by decide)).mp g75
+  have g76 : Seq Γ guard76 := Seq.pair f75 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f76 : Seq Γ (mem 76 7) := ((n.inst 75 (by decide)).inst 76 (by decide)).mp g76
+  have g77 : Seq Γ guard77 := Seq.pair f65 (Seq.pair f76 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f77 : Seq Γ (mem 77 7) := (((i.inst 65 (by decide)).inst 76 (by decide)).inst 77 (by decide)).mp g77
+  have g78 : Seq Γ guard78 := Seq.pair f77 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f78 : Seq Γ (mem 78 7) := ((n.inst 77 (by decide)).inst 78 (by decide)).mp g78
+  have g79 : Seq Γ guard79 := Seq.pair f78 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f79 : Seq Γ (mem 79 7) := ((n.inst 78 (by decide)).inst 79 (by decide)).mp g79
+  have g80 : Seq Γ guard80 := Seq.pair f68 (Seq.pair f79 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f80 : Seq Γ (mem 80 7) := (((i.inst 68 (by decide)).inst 79 (by decide)).inst 80 (by decide)).mp g80
+  have g81 : Seq Γ guard81 := Seq.pair x2 (Seq.pair f80 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f81 : Seq Γ (mem 81 7) := (((u.inst 23 (by decide)).inst 80 (by decide)).inst 81 (by decide)).mp g81
+  have g82 : Seq Γ guard82 := Seq.pair f81 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f82 : Seq Γ (mem 82 7) := ((n.inst 81 (by decide)).inst 82 (by decide)).mp g82
+  have g83 : Seq Γ guard83 := Seq.pair x0 (Seq.pair x1 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f83 : Seq Γ (mem 83 7) := ((((a.inst 20 (by decide)).inst 21 (by decide)).inst 83 (by decide)).mp g83
+  have g84 : Seq Γ guard84 := Seq.pair f83 (Seq.pair f61 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f84 : Seq Γ (mem 84 7) := (((i.inst 83 (by decide)).inst 61 (by decide)).inst 84 (by decide)).mp g84
+  have g85 : Seq Γ guard85 := Seq.pair x0 (Seq.pair f84 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f85 : Seq Γ (mem 85 7) := (((u.inst 20 (by decide)).inst 84 (by decide)).inst 85 (by decide)).mp g85
+  have g86 : Seq Γ guard86 := Seq.pair f85 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f86 : Seq Γ (mem 86 7) := ((n.inst 85 (by decide)).inst 86 (by decide)).mp g86
+  have g87 : Seq Γ guard87 := Seq.pair x1 (Seq.pair x2 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f87 : Seq Γ (mem 87 7) := ((((e.inst 21 (by decide)).inst 23 (by decide)).inst 87 (by decide)).mp g87
+  have g88 : Seq Γ guard88 := Seq.pair f66 (Seq.pair f87 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f88 : Seq Γ (mem 88 7) := (((i.inst 66 (by decide)).inst 87 (by decide)).inst 88 (by decide)).mp g88
+  have g89 : Seq Γ guard89 := Seq.pair x1 (Seq.pair f88 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f89 : Seq Γ (mem 89 7) := (((u.inst 21 (by decide)).inst 88 (by decide)).inst 89 (by decide)).mp g89
+  have g90 : Seq Γ guard90 := Seq.pair f89 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f90 : Seq Γ (mem 90 7) := ((n.inst 89 (by decide)).inst 90 (by decide)).mp g90
+  have g91 : Seq Γ guard91 := Seq.pair f68 (Seq.pair f90 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f91 : Seq Γ (mem 91 7) := (((i.inst 68 (by decide)).inst 90 (by decide)).inst 91 (by decide)).mp g91
+  have g92 : Seq Γ guard92 := Seq.pair f91 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f92 : Seq Γ (mem 92 7) := ((n.inst 91 (by decide)).inst 92 (by decide)).mp g92
+  have g93 : Seq Γ guard93 := Seq.pair f83 (Seq.pair f92 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f93 : Seq Γ (mem 93 7) := (((i.inst 83 (by decide)).inst 92 (by decide)).inst 93 (by decide)).mp g93
+  have g94 : Seq Γ guard94 := Seq.pair x0 (Seq.pair f93 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f94 : Seq Γ (mem 94 7) := (((u.inst 20 (by decide)).inst 93 (by decide)).inst 94 (by decide)).mp g94
+  have g95 : Seq Γ guard95 := Seq.pair f94 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f95 : Seq Γ (mem 95 7) := ((n.inst 94 (by decide)).inst 95 (by decide)).mp g95
+  have g96 : Seq Γ guard96 := Seq.pair f86 (Seq.pair f95 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f96 : Seq Γ (mem 96 7) := (((i.inst 86 (by decide)).inst 95 (by decide)).inst 96 (by decide)).mp g96
+  have g97 : Seq Γ guard97 := Seq.pair f96 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f97 : Seq Γ (mem 97 7) := ((n.inst 96 (by decide)).inst 97 (by decide)).mp g97
+  have g98 : Seq Γ guard98 := Seq.pair f97 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f98 : Seq Γ (mem 98 7) := ((n.inst 97 (by decide)).inst 98 (by decide)).mp g98
+  have g99 : Seq Γ guard99 := Seq.pair f66 (Seq.pair f98 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f99 : Seq Γ (mem 99 7) := (((i.inst 66 (by decide)).inst 98 (by decide)).inst 99 (by decide)).mp g99
+  have g100 : Seq Γ guard100 := Seq.pair x1 (Seq.pair f99 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f100 : Seq Γ (mem 100 7) := (((u.inst 21 (by decide)).inst 99 (by decide)).inst 100 (by decide)).mp g100
+  have g101 : Seq Γ guard101 := Seq.pair f100 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f101 : Seq Γ (mem 101 7) := ((n.inst 100 (by decide)).inst 101 (by decide)).mp g101
+  have g102 : Seq Γ guard102 := Seq.pair f101 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
+  have f102 : Seq Γ (mem 102 7) := ((n.inst 101 (by decide)).inst 102 (by decide)).mp g102
+  have g103 : Seq Γ guard103 := Seq.pair x2 (Seq.pair x1 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f103 : Seq Γ (mem 103 7) := ((((a.inst 23 (by decide)).inst 21 (by decide)).inst 103 (by decide)).mp g103
+  have g104 : Seq Γ guard104 := Seq.pair f103 (Seq.pair f102 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f104 : Seq Γ (mem 104 7) := (((i.inst 103 (by decide)).inst 102 (by decide)).inst 104 (by decide)).mp g104
+  have g105 : Seq Γ guard105 := Seq.pair x2 (Seq.pair f104 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
+  have f105 : Seq Γ (mem 105 7) := (((u.inst 23 (by decide)).inst 104 (by decide)).inst 105 (by decide)).mp g105
+  have g106 : Seq Γ guard106 := Seq.pair f105 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second
+  have f106 : Seq Γ (mem 106 7) := ((n.inst 105 (by decide)).inst 106 (by decide)).mp g106
+  have g : Seq Γ guards := (Seq.pair g60 (Seq.pair g61 (Seq.pair g62 (Seq.pair g63 (Seq.pair g64 (Seq.pair g65 (Seq.pair g66 (Seq.pair g67 (Seq.pair g68 (Seq.pair g69 (Seq.pair g70 (Seq.pair g71 (Seq.pair g72 (Seq.pair g73 (Seq.pair g74 (Seq.pair g75 (Seq.pair g76 (Seq.pair g77 (Seq.pair g78 (Seq.pair g79 (Seq.pair g80 (Seq.pair g81 (Seq.pair g82 (Seq.pair g83 (Seq.pair g84 (Seq.pair g85 (Seq.pair g86 (Seq.pair g87 (Seq.pair g88 (Seq.pair g89 (Seq.pair g90 (Seq.pair g91 (Seq.pair g92 (Seq.pair g93 (Seq.pair g94 (Seq.pair g95 (Seq.pair g96 (Seq.pair g97 (Seq.pair g98 (Seq.pair g99 (Seq.pair g100 (Seq.pair g101 (Seq.pair g102 (Seq.pair g103 (Seq.pair g104 (Seq.pair g105 g106))))))))))))))))))))))))))))))))))))))))))))))
+  exact (Seq.pair g (Seq.pair f82 f106)).intro.intro.intro.proof
+
+#print axioms formation
+end LTF.C.Hilbert.C2.DiagSyntax
