@@ -134,7 +134,7 @@ private theorem freeOn (ok : NoFree x A)
         (litRun 1 _) (distinct 0 1 (by decide)) (litRun 0 _)
     · have ev := fd.2 (num 4) i a (num 0) rfl
       subst v
-      have eh := q (ha.resolve_left e.symm)
+      have eh := q (ha.resolve_left (fun hi => e hi.symm))
       subst h
       exact ifPos (ifNeg xx (hdRun (tlRun nn)) e (litRun 1 _))
         (litRun 1 _) (tlRun rr)

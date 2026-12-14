@@ -13,14 +13,26 @@ open WellFormed (Known ofEarlier transfer unfoldKnown)
 variable {M : Type} [Ops M] {B c l i p a b q x : M}
 
 theorem valid_def : Definable (Scan.Valid (M := M)) := by
-  have d := dRuns (M := M) (Raw.TapeAux.good Raw.wf (Raw.ax embedding))
-  unfold Definable Scan.Valid Drops DropClosed mark bit pair S
-  definable
+  unfold Definable Scan.Valid
+  apply dp_all
+  apply dp_all
+  apply dp_imp
+  · unfold Drops DropClosed mark bit pair S
+    definable
+  · apply dp_imp
+    · exact dp_not (dp_eq (dt_var 0) (dt_const (num 0)))
+    · exact app₂ (dRuns (M := M) (Raw.TapeAux.good Raw.wf (Raw.ax embedding)))
+        (dt_var 0) (dt_const (num 1))
 
 theorem has_def : Definable₂ (Scan.Has (M := M)) := by
-  have d := dRuns (M := M) Raw.wf
-  unfold Definable₂ Scan.Has Scan.WF row Drops DropClosed mark bit pair S
-  definable
+  unfold Definable₂ Scan.Has
+  apply dp_and
+  · exact app₂ (dRuns (M := M) Raw.wf) (dt_var 1) (dt_const (num 1))
+  · apply dp_ex
+    apply dp_ex
+    apply dp_ex
+    unfold row Drops DropClosed mark bit pair S
+    definable
 
 variable [IsPA M]
 
