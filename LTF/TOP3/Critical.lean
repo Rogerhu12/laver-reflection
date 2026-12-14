@@ -63,7 +63,7 @@ theorem adjoin (rows : G.Rows r) : Adjoin r := by
   intro a b
   obtain ⟨s,eq⟩ := rows.two b b
   obtain ⟨c,m⟩ := rows.join a s
-  exact ⟨c,fun x => (m x).trans (or_congr Iff.rfl ((eq x).trans (or_self _)))⟩
+  exact ⟨c,fun x => (m x).trans (or_congr Iff.rfl ((eq x).trans ⟨fun h => h.elim id id,Or.inl⟩))⟩
 
 private theorem makePair (put : Adjoin r) (empty : ∀ b, ¬ r b z) (i x : α) :
     ∃ p, Pair r p i x := by

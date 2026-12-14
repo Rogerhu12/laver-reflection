@@ -10,24 +10,35 @@ Challenge, the exact `SUPPLY.Output.implementationLower` consumer and the
 complete audit workflow have been read. The Challenge remains unchanged.
 
 The queue claim is `3489f21f64c7629bb1c2c1f7c3385faa05fc4cd2`.
-Queue progress is `893a6536b6fc80eac9c7834d094f917ecd5f29e0`.
+Queue progress is `11031f1a854fa5cd5aba639f45da1c77bc36e54c`.
 [Issue #1](https://github.com/Rogerhu12/laver-reflection/issues/1)
 coordinates the common representation and the high-sign interface.
 
-Initial candidate `18324de1f9215aba2698bf28d1e273443d0eed4e` entered
-[full run 49270261704](https://github.com/Rogerhu12/laver-reflection/actions/runs/49270261704).
-A shared dependency build exposed a non-matching rewrite in Critical.adjoin.
-This corrective revision replaces it by an explicit equivalence composition
-and moves Reading.snoc / Reading.extend into Reading.lean as requested by
-TOP-2. The next complete check is pending; no checked delivery is claimed. All compilation is through GitHub Actions with the existing
-budgets, whole-project audit and both kernel replays. The generated joint
-import and audit inventories include every submitted module. A passing
-package would still leave the independent final equivalence open.
+The root README was re-read at main
+`c28bca64892ab7a1ceb7cb9462b22888b868ab88`; its blob is
+`e62f246756f7f7c6f9f3c04f5b532c16b1c164e6`.
 
-TOP-2 candidate `c70f2a6f7d05ba3df1f64d82cd06d45dabcf3c54` has been
-read but is not yet integrated; its full run is still pending completion.
-TOP-1's branch was last read at the starting revision, with no new common
-witness declaration published.
+Initial candidate `18324de1f9215aba2698bf28d1e273443d0eed4e` failed
+[full run 49270261704](https://github.com/Rogerhu12/laver-reflection/actions/runs/49270261704)
+only in the adjunction proof's rewrite. The correction
+`579249132ea15240a016bf690c2005255bf6faae` failed
+[run 49274097897](https://github.com/Rogerhu12/laver-reflection/actions/runs/49274097897)
+because the pinned Lean's `or_self` is an equality, while the composition
+requires an equivalence. This revision supplies that equivalence directly.
+Exchange, Reading, Sign and High compiled in those runs; the whole package
+has not yet passed, and neither run reached the audit or kernel replay.
+
+This revision also submits the internal-history and local rank modules
+listed below. Its complete check is pending. All compilation uses GitHub
+Actions with the existing budgets, whole-project audit and both kernel
+replays. Every submitted module is included in the generated joint import
+and audit inventory. A passing package would still leave the independent
+final equivalence open.
+
+TOP-2 is being checked on its own integration branch and has not yet been
+integrated here. Its public table-shift and quotient interfaces are the
+basis of the next transfer batch. TOP-1's branch was last read at the
+starting revision, with no new common witness declaration published.
 
 ## Submitted declarations and limits
 
@@ -57,6 +68,29 @@ witness declaration published.
   `Proof Pieces.selected (.neg (.eq (.num 0) (.num 0)))`. It does not prove
   or refute that exclusion. No consistency of this context is assumed.
 
+- `Reading.History`, `ofName` and `name_iff` read exactly the original
+  T04 list, including its literal final code at the internal index m.
+  `BuildHistory` constructs such lists by PA induction from definable
+  zero and successor rows; it assumes no definable Skolem function.
+- `Check` supplies the definable predicates used by internal induction.
+  `Reading.inductHistory`, `ofAction` and `Critical.fromName` use the
+  same history to remove the separate omega-cut separation premise.
+  The actual embedding action and its band invariant remain inputs.
+- `Separator` proves absoluteness of the fixed ordinal-cut formula and
+  reads its consequence from transfer. It consumes that instance of full
+  transfer and does not prove full transfer from a finite test fragment.
+- `Segments`, `Tower` and `Local` relate the internal stage history to
+  the critical action. The local route replaces global rank-law assumptions
+  by the actual rank-stage recursion, definable bands, the first moved
+  point and its lower ordinal bound. Supplying these from the common
+  representation remains open.
+- `Enumerate` constructs codes for fixed external formulas and finite
+  slot assignments, for extracting consequences of full table agreement.
+  It does not replace the required internal syntax argument.
+- `Boundary` reads the original raw boundary through the same reading.
+  `lowerOfExclusion` checks the exact downstream lower consumer under the
+  seven original proof arguments and the still-open selected exclusion.
+
 These are candidate intermediate proofs, not completion claims.
 The old H6 rank and satisfaction-table obstructions remain in force.
 A new rank construction under another relation cannot by itself discharge
@@ -70,9 +104,11 @@ fixed language and table existence formulas, table and entry shift laws,
 and one comparison separation template. The target assignment is chosen
 before the formula. Full transfer itself is never supplied as an input.
 
-A second critical-sequence route reads the same T04 internal numeral history
-and uses PA induction to eliminate the additional separation row. It must
-retain the exact T12 map and same segment family through internal m.
+The submitted critical-sequence route reads the same T04 internal numeral
+history and uses PA induction to eliminate the additional separation row.
+The next construction must supply its action from the exact T12 map and
+the same segment family through internal m, without adding a new history
+or assuming the critical sequence.
 
 The exact body and high consumer are being connected only with the common
 witnesses and original contexts. The selected-context exclusion in
