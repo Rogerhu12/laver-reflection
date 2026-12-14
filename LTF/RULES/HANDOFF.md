@@ -382,6 +382,16 @@ aliases and supplies an explicit nonvacuous empty-archive completion.
 extend the verified design to actual source pairs at several assignments.
 The lower-degree comparison and insertion are genuine joint constructions.
 They do not infer a global model from separate finite query completions.
+`MultiArchiveMax` now selects one archive before all bounded source-pair
+queries. `MultiArchiveLogical` and `MultiArchiveTable.joint` read all
+actual raw and ticket-certified logical rows in that same archive and
+one finite table. Reverse universal evaluation is confined to the
+bounded source pair; its body remains the same reading outside the table.
+`MultiArchiveCollect` inserts an internal finite batch at one degree,
+under the explicit premise that every requested head's actual body
+updates are true in the starting reading. That premise is not supplied
+by a new recursive certificate.
+
 Consistency of the proposed new recursive support remains open.
 
 These latest sources await remote compilation, audit and both replays at

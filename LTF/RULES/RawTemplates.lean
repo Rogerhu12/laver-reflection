@@ -8,6 +8,7 @@ alone is never used as freshness of arbitrary register contents. -/
 namespace LTF.RULES.RawTemplates
 open Laver.Arith
 open LTF.A.Model LTF.H6
+open LTF.B.HeadCheck
 open LTF.B.Internal
 open LTF.LA2.Checker (WF Absent)
 open Diagonal (atom)

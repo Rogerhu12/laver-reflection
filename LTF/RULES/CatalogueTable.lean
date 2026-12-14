@@ -6,6 +6,7 @@ raw checker in the same actual finite table. The conclusion is a table
 bit, not the unchanged global H6 Good predicate. -/
 namespace LTF.RULES.CatalogueTable
 open LTF.A.Model LTF.H6
+open LTF.B.HeadCheck
 open Diagonal (atom)
 open Choice (chart)
 open Tower (names selector)
