@@ -256,7 +256,7 @@ theorem extendEnv {a d e : M} (ha : Drops a d (num 0))
   ⟨S d,drops_next i ha,w.layoutExtend k (w.envAt k ha h) ha⟩
 
 theorem readInternalSome (i p e : M) :
-    w.reads (someAt i p) e ↔ ∃ x, w.reads p (w.put e i x) :=
+    w.reads (LTF.I.Translate.Internal.someAt i p) e ↔ ∃ x, w.reads p (w.put e i x) :=
   w.readEx i p e
 
 theorem readInternalBoth (p q e : M) :
@@ -294,7 +294,10 @@ theorem readBoundGuard (C : w.NumberCopy k) (d e v : M) (x : X)
     exact lt_irrefl _ h
   change w.reads (Binders.conj (Binders.natGuard (add d (num 3)))
     (Binders.bin 1 (high d) (high (S d)))) (w.put e (high d) x) ↔ _
-  rw [w.readAnd,w.readNat,w.readMembership,w.here,w.other _ _ ne,hb]
+  rw [w.readAnd,w.readNat]
+  change (InOmega w.mem (w.value (w.put e (high d) x) (high d)) ∧
+    w.reads (bin 1 (high d) (high (S d))) (w.put e (high d) x)) ↔ _
+  rw [w.readMembership,w.here,w.other _ _ ne,hb]
   constructor
   · rintro ⟨_,h⟩
     exact (C.members _ _).mp h
