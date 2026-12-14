@@ -1,3 +1,6 @@
+import LTF.TOP2.LanguageHistory
+import LTF.TOP2.InterfaceTag
+import LTF.TOP2.LabelSyntax
 import LTF.TOP2.InterfaceComponent
 import LTF.TOP2.LabelMatrices
 import LTF.TOP2.LanguageSourcePA
@@ -144,3 +147,22 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.LabelMatrices.sat_matrices
 #print axioms LTF.TOP2.LabelMatrices.table
 #print axioms LTF.TOP2.LabelMatrices.observed
+
+#check LTF.TOP2.LabelOperation.internalAt
+#check LTF.TOP2.LabelHistory.recordRequest
+#check LTF.TOP2.LabelHistory.selected
+#check LTF.TOP2.TagTest.defined
+#check LTF.TOP2.TagTest.ten
+#check LTF.TOP2.Interface.Tag.components
+#check LTF.TOP2.LabelSyntax.sat_matrices
+#check LTF.TOP2.LabelSyntax.lookup
+#print axioms LTF.TOP2.LabelHistory.recordRequest
+#print axioms LTF.TOP2.LabelHistory.observed
+#print axioms LTF.TOP2.LabelHistory.selected
+#print axioms LTF.TOP2.TagTest.defined
+#print axioms LTF.TOP2.TagTest.atName
+#print axioms LTF.TOP2.TagTest.ten
+#print axioms LTF.TOP2.Interface.Tag.input
+#print axioms LTF.TOP2.Interface.Tag.components
+#print axioms LTF.TOP2.LabelSyntax.sat_evaluator
+#print axioms LTF.TOP2.LabelSyntax.lookup

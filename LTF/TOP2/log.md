@@ -71,3 +71,16 @@
   Queue update 0792772 succeeded after discarding the stale edit and
   rereading the new 6cb5ce3 tip. Read TOP-3's checked transfer and its
   new internal-cut repair 00f97bb; its actual sources remain open.
+
+- T2-Q, 2026-12-14 13:10 UTC: root verified 28d1cb7 full success,
+  artifact 16752612990 (1293 modules, only three permitted axioms;
+  final comparator skipped). CI12 compiled the original-parameter
+  SourcePA, LabelPA, Padding and Component; fixed its only two remaining
+  LabelMatrices elaboration errors with explicit links/arity.
+  Added the finite Tag consumer, schedule-independent faithful syntax,
+  arbitrary-value bound helper and real equality-history requests.
+  Root and siblings independently reviewed the exact parameter order
+  and the separation between actual operation and matrix-body tables.
+  Reorganized HANDOFF around the current checked dependency and exact
+  remaining source obligations; all earlier commit/run evidence stays
+  available in this log and Git history.

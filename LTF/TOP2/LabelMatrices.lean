@@ -129,7 +129,9 @@ private theorem sat_body (a : I.Levels) (ρ : Fin 8 → M) (p : B.Fm)
   apply and_congr
   · change edge a ρ y (join ρ v (slot (k := 8) (1 : Fin (d+3)))) ↔ _
     rw [join_slot]
-  · exact (reading a ρ).interpret p σ (place d) _ base name
+  · let η := setAt (recover d v) 0 y
+    have linked (i : Nat) : (reading a ρ).link (σ (place d i)) (η i) := name i
+    exact (reading a ρ).interpret (j := (d+3)+1) p σ (place d) η base linked
 
 private def branch (a : I.Levels) (tag : Nat) (p : B.Fm) : Form 11 :=
   let m := span p + 3
@@ -260,7 +262,8 @@ private theorem identify (rows : G.Rows N.mem) (p : B.Fm) (θ : Nat → M) (b y 
     SourcePA.code_inj (a := id) (g := query N p θ b) (h := named N s v)
       (fun {_ _} e => e) h
   let starts := fun g : Query M => ∃ i : Fin g.n, i.val = 0 ∧ g.tail i = N.zero
-  have head : starts (named N s v) := eq ▸ (show starts (query N p θ b) from ⟨0,rfl,rfl⟩)
+  have first : starts (query N p θ b) := ⟨(0 : Fin (span p+3)),rfl,rfl⟩
+  have head : starts (named N s v) := eq ▸ first
   obtain ⟨i,hi,hz⟩ := head
   have e : i = (0 : Fin (span s+3)) := Fin.ext hi
   have zero : v 0 = N.zero := by
