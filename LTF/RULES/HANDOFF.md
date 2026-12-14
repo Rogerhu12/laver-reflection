@@ -1372,3 +1372,12 @@ These declarations await ordinary remote build and the current statement/joint-i
 ## RULES C2-374e: structural compilation correction (2026-12-14 17:30 UTC)
 
 Remote run `49347579425`, job `151859577503`, at `29f77a54883ac914882ce0cae865f21e2a3a023e` compiled ActualHead, ObservationResponse, ObservationFresh, Tag6Trial and AcceptedPriors. The remaining errors were the three implicit cutoff/table binders of the Closed predicate in PinnedParent, and an unavailable convenience parent projection in MinimalTop. This patch binds the actual arguments explicitly and extracts the original parent sign directly from the existing BrokenBody disjunction. All statements and budgets remain unchanged; ordinary full checks are still pending, and all three Origin endpoints remain open.
+
+
+## RULES C2-374e: accepted intermediate checkpoint (2026-12-14 17:36 UTC)
+
+The complete archived Integration log for proof SHA `493bcdb7e76854011668ae6b39357bcba211f6e2`, run `49348505296`, job `151862949325`, has been reviewed. The normal default-budget build, independent statement, exact joint imports and declaration/axiom audit all passed. Git inventory and Lean audit agree on 2056 modules, 270548 source lines, 73666 safe declarations and 50948 theorems. The axiom set is exactly `Quot.sound`, `Classical.choice`, `propext`. No kernel replay ran under the current policy. The real final comparator was skipped, so this is acceptance of the intermediate library only.
+
+Evidence artifact: `16788784442`, SHA256 `fc056971b8d162050ed07bfc10c9fb3ba6cdad4a31816d070ca60cdd53b1c2a6`.
+
+Accepted additions now include the original-seed minimal response factory, unchanged exact support decomposition, signed essential ancestry, actual parent response families, protected-head responses and full protected-distribution preservation, the exact accepted/arithmetic/prior regression with its impossible final trial, and the conditional SameTrial lower interface. They do not inhabit any of the three original Origin goals. No source mark is inferred from arbitrary truth, no body counterexample is inferred from a false positive universal, and no response is promoted from a projection to the full original family. The RULES owner continues the remaining instance/self and coherent-reading construction.
