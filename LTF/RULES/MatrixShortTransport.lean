@@ -104,17 +104,17 @@ theorem layered (two : le (num 2) (peak d)) (a u n : M)
     exact (equalCost (C := C) book g hi (argL low)).later (widthBase _)
   | mem i j =>
     exact (memberCost (C := C) book g hi (argL low)).later (widthBase _)
-  | neg x wf =>
-    have prev := prior x (Height.negSmall _) (Syntax.smallerNeg small) wf
+  | neg x childFormed =>
+    have prev := prior x (Height.negSmall _) (Syntax.smallerNeg small) childFormed
     exact (prev.flip g hi (argL low)).later up
-  | imp x y wf wf' =>
+  | imp x y leftFormed rightFormed =>
     obtain ⟨first,last⟩ := Syntax.smallerArrow small
-    have left := prior x (Height.left ..) first wf
-    have right := prior y (Height.right ..) last wf'
+    have left := prior x (Height.left ..) first leftFormed
+    have right := prior y (Height.right ..) last rightFormed
     exact (left.joined right g hi two (argL low) (argL bound)).later up
-  | all i x wf =>
+  | all i x childFormed =>
     have size := Syntax.smallerAll small
-    have prev := prior x (Height.sub ..) size wf
+    have prev := prior x (Height.sub ..) size childFormed
     have child := belowArrow (Height.sub i x) low
     have childBound := belowArrow (Height.sub i x) bound
     have q : le (add (spanSize (S K)) (peak d)) H :=
