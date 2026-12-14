@@ -66,7 +66,7 @@ theorem makePair (hc : lt (existsC k (quant r (pairBody i j k r))) d)
   obtain ⟨z',hit,loaded⟩ := install z (exLow hc).1 ok
   have pairedNow : paired L p d i j k z' :=
     ⟨_,_,_,(a.stable first).alt hit ik,(b.stable first).alt hit jk,loaded,q⟩
-  exact f.exLater (k := 6) hc next hit fun step =>
+  exact f.exLater (k := 6) hc next hit fun {v'} step =>
     allMembers g hd f (exLow hc).2 ir jr kr pairedNow step
 
 theorem doubleton (hc : lt (pairCode i j k r) d)
@@ -86,8 +86,9 @@ theorem pairs (hc : lt (num B.ZAx.pair.form.code) d) :
     H6.Literal.pairLabelCode
   rw [eq] at hc ⊢
   have ne {a b : Nat} (h : a ≠ b) : (num a : M) ≠ num b := fun e => h (num_inj.mp e)
+  intro u v' path bad
   exact doubleton g hd f hc (ne (by decide)) (ne (by decide)) (ne (by decide))
-    (ne (by decide)) (ne (by decide))
+    (ne (by decide)) (ne (by decide)) path bad
 
 #print axioms pairs
 end LTF.TOP3.Command.Names

@@ -71,7 +71,8 @@ theorem empty (hc : lt (num B.ZAx.empty.form.code) d) :
       existsC (num 0) (quant (num 7) (opposite (holds (num 7) (num 0)))) :=
     H6.Literal.emptyLabelCode
   rw [eq] at hc ⊢
-  exact emptyCode g hd f hc (fun z => (show (0 : Nat) ≠ 7 by decide) (num_inj.mp z))
+  intro u v' path bad
+  exact emptyCode g hd f hc (fun z => (show (0 : Nat) ≠ 7 by decide) (num_inj.mp z)) path bad
 
 #print axioms empty
 end LTF.TOP3.Command.Names

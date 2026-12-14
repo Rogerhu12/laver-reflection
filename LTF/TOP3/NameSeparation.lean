@@ -67,9 +67,10 @@ theorem extensionality (hc : lt (num B.ZAx.ext.form.code) d) :
   have eq : (num B.ZAx.ext.form.code : M) = extCode (num 0) (num 1) (num 2) :=
     H6.Free.extLabel
   rw [eq] at hc ⊢
+  intro u v' path bad
   exact extensional g hd f hc
     (fun z => (show (0 : Nat) ≠ 2 by decide) (num_inj.mp z))
-    (fun z => (show (1 : Nat) ≠ 2 by decide) (num_inj.mp z))
+    (fun z => (show (1 : Nat) ≠ 2 by decide) (num_inj.mp z)) path bad
 
 #print axioms extensionality
 end LTF.TOP3.Command.Names
