@@ -849,3 +849,17 @@ It feeds the actual blocked-improvement theorem into that graph; the
 graph bound contains only the fixed cuts, catalogue and priority data.
 Stabilizing this finite refutation and eliminating its quantified
 constraints remain open; the graph alone does not prove Joint.
+
+RefutationSources extracts the two bounded supports used by the actual
+positive/negative failure leaves. Every certificate for the same graph
+contains these original positions; the entire least-failure certificate
+remains valid after deleting all unused source marks. This retargeting
+claim concerns the finite constraints, not preservation of LocalForces.
+
+ActivationFailure supplies an inhabited atomic-response regression for
+an unrestricted activation shortcut. With a real positive K-shaped
+parent and a genuine all-universal-false extendible prefix, raising a
+lower responding key can activate a higher-degree target whose body
+does not Respond relative to that old prefix. The target is explicitly
+proved higher-degree; this does not refute a same-degree or downward
+activation lemma. The original H6 reading is unchanged.

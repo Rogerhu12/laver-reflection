@@ -105,7 +105,7 @@ theorem Good.realizes
     (enough : le cut actualChallenge)
     (keep : Free.Includes seedP seedS p s)
     (left : RankSlice.Slice p r u) (right : RankSlice.Slice s r v)
-    (bigger : le r boundary) (prefix : le k cut)
+    (bigger : le r boundary) (prefixRoom : le k cut)
     (atDegree : Coded.UniversalAt q chosen)
     (visible : Visible h k chosen) (below : lt q boundary) :
     ∃ fresh, AtomicResponses.Family h r seedP seedS cut fresh ∧
@@ -115,7 +115,7 @@ theorem Good.realizes
       (Checked.lowAt catalog good.2.1) good.1
   refine ⟨fresh,family,good.2.2.realizes atDegree visible below ?_⟩
   intro c e _ _ small
-  exact matching c e (lt_of_lt_of_le small prefix)
+  exact matching c e (lt_of_lt_of_le small prefixRoom)
 
 /-- The obstruction bound precedes the output catalogue and every
 later actual Mask. Unsatisfiability includes all three priority
@@ -138,9 +138,9 @@ theorem blocked
   refine ⟨add bound k,?_⟩
   intro cut later rows catalog challenge p s u v source enough keep left right z good
   have after : le bound cut := le_trans (le_add_right bound k) later
-  have prefix : le k cut := le_trans (le_add_left bound k) later
+  have prefixRoom : le k cut := le_trans (le_add_left bound k) later
   obtain ⟨fresh,family,improved⟩ :=
-    good.realizes catalog source enough keep left right bigger prefix
+    good.realizes catalog source enough keep left right bigger prefixRoom
       atDegree visible below
   exact blocked cut after fresh family improved
 
