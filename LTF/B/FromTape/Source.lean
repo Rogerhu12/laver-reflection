@@ -158,8 +158,7 @@ private theorem read_zf (e : Fin 11 → M) :
     Meets e (zfAxiom references (slot 10)) ↔ ZF (prior e) (V e (slot 10)) := by
   rw [zfAxiom, m_or, read_fixed]
   simp only [two, references, someLt, digit, m_ex, m_and, m_or, m_eq, m_lt,
-    v_tag, List.map_cons, List.map_nil, v_separation, v_replacement]
-  rfl
+    v_tag, List.map_cons, List.map_nil, v_separation, v_replacement] <;> rfl
 
 private theorem m_embed (e : Fin n → M) :
     V e (LaverReflection.embedding (N 0) (N 1)) = embeddingCode :=

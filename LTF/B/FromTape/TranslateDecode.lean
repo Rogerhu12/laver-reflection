@@ -254,8 +254,7 @@ private theorem read_value (e : Fin 11 → M) :
   simp only [valueRule, row₄, LaverReflection.two, three, four, references, someLt, digit, m_ex, m_and,
     m_or, m_no, m_eq, m_lt, LaverReflection.zeroCode, LaverReflection.succCode, v_tag, List.map_cons, List.map_nil,
     v_node, v_num, v_plus, v_inc, v_equal, v_member, v_neg, v_imp, v_all, v_and, v_ex,
-    v_empty, v_succ, v_add, v_mul, v_pow]
-  rfl
+    v_empty, v_succ, v_add, v_mul, v_pow] <;> rfl
 
 private theorem read_matrix (e : Fin 11 → M) :
     Meets e (matrixRule references (slot 10)) ↔
@@ -264,8 +263,7 @@ private theorem read_matrix (e : Fin 11 → M) :
   simp only [matrixRule, row₃, LaverReflection.two, three, four, references, someLt, digit, m_ex,
     m_and, m_or, m_eq, m_lt, v_tag, List.map_cons, List.map_nil,
     v_node, v_num, v_plus, v_inc, v_equal, v_member, v_neg, v_imp, v_all, v_and, v_ex,
-    v_natural]
-  rfl
+    v_natural] <;> rfl
 
 private theorem read_rule (e : Fin 11 → M) :
     Meets e (translationRule references (slot 10)) ↔
@@ -273,8 +271,7 @@ private theorem read_rule (e : Fin 11 → M) :
   rw [translationRule, m_or, m_or, read_value, read_matrix]
   simp only [row₃, three, LaverReflection.two, references, someLt, digit, m_ex, m_and, m_or,
     m_eq, m_lt, v_tag, List.map_cons, List.map_nil, v_cons, v_num, v_inc,
-    v_and, v_ex, v_natural]
-  rfl
+    v_and, v_ex, v_natural] <;> rfl
 
 /-- Preserve the actual row formula and all of its temporary fields.
 The common environment contains the original code of the translation tape. -/
