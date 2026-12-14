@@ -1,0 +1,28 @@
+# Dynamic Matrix candidate — exact scope
+
+The44 Matrix/Rank modules are an intermediate candidate, not T18–T29 delivery. Root read the main domain, table, Book, run/row, denial/clash, choice, Rates, price and selected consumers. Two independent cross-reviews cover the base table and profile reuse/payment. No changed Command.depth, axiom or budget override is introduced.
+
+## One internally coded table
+
+StackLink relates internal guard depths. MatrixDomain.Keeps separates movement of the age from movement of the original assignment. MatrixTable.Lines stores both signs for every internal code below d at its actual structural rank; children read through the same Stack.Link. The DP producer preserves previously written cells. Equations are only claimed at Live and Admits addresses; arbitrary cells are not silently coherent.
+
+MatrixBook uses one real Scale/Readable family for every atomic observation. Equality reads E_(i+1), membership M_i. Its actual Leaves and height bounds are supplied by the same graded hierarchy. MatrixPicked builds the hierarchy, Book, Lines and all-beta0 initial assignment on the same original selected trial. It preserves sigma4=d+323+(sigma7+sigma6), original Synced length and original heights. No new trial-length assumption is added.
+
+MatrixRun makes the choice of reading row irrelevant at the same actual point via Keeps.seen. Sign readings preserve the actual time, assignment, column and age. MatrixOppose proves compressed denial using actual Point compression and Stack recovery. MatrixClash proves disjoint signs by definable PA induction over all internal codes below d, including unchecked children.
+
+## Profile reuse and logical rates
+
+RankAligned identifies both ranks for actual equal constructor/equality records. MatrixTwin and MatrixAligned keep the same Stack.Link and row through partial-bijection binder updates. MatrixReuse changes the initial assignment according to the actual record match and preserves the traced endpoint, time, column, ages and cost. Paired atoms use literal At equivalence; no unproved extensional equality is imported.
+
+MatrixInterval codes the actual Inside interval. Its chosen sign-reading row may differ from the Step witness row, and Keeps.seen proves the required equivalence at the same point. RateCost is lt c d together with the actual Cost predicate. RankMargin proves both ranks fit for every c<d and the extra margin needed by an implication's antecedent, without a WF assumption. The syntax functions and original code tags are unchanged.
+
+MatrixChoice/Resolve decide each code along one continuation, charging actual Command.depth. MatrixRates gives Syntax.Rates at stages(d) for real MP and generalization. MatrixPrice combines these Rates with the existing first-occurrence/profile compression and actual occurrence bookkeeping. It keeps the common origin payment as the assertion that no LostOrigin exists; this hypothesis is not discharged by the compression theorem.
+
+## Exact selected consequence and remaining inputs
+
+MatrixDispute.selectedDispute has only the original selected-context input. It returns its actual High.Source q, Checked d q, eta and Synced, one Equipped hierarchy/Book/Lines and AtIssue. The alternatives are:
+
+- LostOrigin: an actual Wire.Occurs d a o and Checked(singleton a o) a, with a real stages(d)-step interval and that singleton's negative reading at its initial state.
+- LostOutput: the same Book/table and all-beta0 initial assignment, an actual stages(d) prefix followed by the original paid proof interval, and absence of the output's negative sign at their shared intermediate state.
+
+Neither alternative is a contradiction yet. Actual logical/nonlogical origin rejection and the arithmetic negative-source bridge must be proved in this dynamic table. Existing old-name or Full-table results cannot be combined with it without a compatible transfer. The full critical-sequence/common-rank interface and high consumer remain open. CI acceptance remains pending for this exact revision.

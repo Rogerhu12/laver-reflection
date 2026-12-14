@@ -25,3 +25,9 @@ Root reviewed FullMatch, FullAlphabet, FullScheme, FullPrograms, ImageLogic, Squ
 ## Remaining work
 
 Dynamic extensionality/foundation, compatible embedding origins, original arithmetic negative-source transfer, common witness/rank interfaces and fixed high remain open. The separate Age/Stack/Matrix construction retains internally bounded syntax while controlling signed comparisons and time; its origins are not yet all supplied. No final comparator delivery.
+
+## Further selected-tape reduction
+
+FullNumber/FullDigits prove rigidity and equality/membership readings for names already carrying a valid beta representative. They do not make arbitrary new names numerical. FullEmpty/FullPair/FullInfinity pay4/11/17 in this same table. FullZF retains only the actual extensionality/foundation programs at outertag7 after selected union/power exclusion and existing sep/repl. FullTerminal and FullSelected preserve the original embedding program at outertag8 and reduce the actual selected trial to those remaining negative origins or Reached for the actual translated output.
+
+The output row is valid at S(depth q); it is not asserted valid at full H at time S q. Original q previous steps use the same row and full H because of the original critical transition. The trial, table and zero assignment are fixed before the output q. Independent review covered all15 additional files; root read the final selected-tape/terminal consumers. These are candidate proofs awaiting CI.

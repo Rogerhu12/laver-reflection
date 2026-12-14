@@ -1,5 +1,6 @@
 import LTF.TOP3.AgeSupply
 import LTF.TOP3.LookExpiry
+import LTF.TOP3.ExpiryBuild
 
 /-! Instantiate the first auxiliary guard with the actual family of
 names and the series extracted from the selected host. This lemma
@@ -26,7 +27,7 @@ theorem actualStart {σ : Fin 8 → M} (sel : SatCtx σ H6.Pieces.selected) :
     ∃ c : Synced (actual η ok) (S (η 21)) (η 27) (S (σ 4)) (η 29) (η 20),
       Starts c.toChain.series (σ 5) := by
   obtain ⟨η,ok,trial,count,c,pick⟩ := atSelected sel
-  obtain ⟨b,P,raw,rank,p,g⟩ := LayerCode.build (actual η ok) (zero_lt_succ (η 21)) (η 26)
+  obtain ⟨b,P,raw,rank,p,g⟩ := Heredity.LayerCode.build (actual η ok) (zero_lt_succ (η 21)) (η 26)
   exact ⟨η,ok,trial,count,c,b,P,raw,rank,p,g,
     pick (Expiry.finite g p) (Expiry.restrictedRows g p) (Expiry.look g p)⟩
 

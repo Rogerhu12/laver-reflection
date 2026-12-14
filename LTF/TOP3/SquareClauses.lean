@@ -22,6 +22,7 @@ theorem fixedEq (h : lt (equal x y) d) : Fixed α d v (equal x y) := by
   have l := le_of_lt (affordable hd h)
   have f := a.front l
   rw [depthEq,numeral 0] at f
+  change Pos v (equal x y) (addr i j e) ↔ Pos v (equal x y) (addr i j z)
   rw [g.atLeaf h (leaf (k := 0) (by decide) x y) a,
     g.atLeaf h (leaf (k := 0) (by decide) x y) b,α.eqTable,α.eqTable]
   have t := m.reverse a.2.1 f a.2.2.2 b.2.2.2
@@ -33,6 +34,7 @@ theorem fixedMem (h : lt (LTF.H.pack 1 [x,y]) d) : Fixed α d v (LTF.H.pack 1 [x
   have l := le_of_lt (affordable hd h)
   have f := a.front l
   rw [depthMem,numeral 0] at f
+  change Pos v (LTF.H.pack 1 [x,y]) (addr i j e) ↔ Pos v (LTF.H.pack 1 [x,y]) (addr i j z)
   rw [g.atLeaf h (leaf (k := 1) (by decide) x y) a,
     g.atLeaf h (leaf (k := 1) (by decide) x y) b,α.memTable,α.memTable]
   have t := m.reverse a.2.1 f a.2.2.2 b.2.2.2
@@ -43,6 +45,7 @@ theorem fixedNeg (h : lt (opposite a) d) (m : Fixed α d v a) :
     Fixed α d v (opposite a) := by
   have n := negative g hd (lt_trans (Height.negSmall _) h) m
   intro i j e z f t k
+  change Pos v (opposite a) (addr i j e) ↔ Pos v (opposite a) (addr i j z)
   rw [g.atOpp h f,g.atOpp h t]
   rw [depthNeg] at f t
   exact n _ _ _ _ f t k

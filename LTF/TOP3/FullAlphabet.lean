@@ -22,12 +22,23 @@ def alphabet (c : Chain T h H l X) (g : Graded P raw rank m) (p : Env.Finite P b
   eqDisplay := fun w => observedAt c.series _ w
   memDisplay := fun w => observedAt c.series _ w
   self := fun _ o => fullSelf g p (oldOk g o)
-  symm := fun _ _ _ a => Full.rev g a
+  symm := by
+    intro C x y _ _ _ a
+    change Full p raw (C (num 0)) x y at a
+    exact Full.rev g a
   eqCongr := by
     intro C x y u z f _ _ _ _ a b t
+    change Full p raw (C (num 0)) x u at a
+    change Full p raw (C (num 0)) y z at b
+    change Full p raw (C (num 0)) x y at t
+    change Full p raw (C (num 0)) u z
     exact Full.chain g (Full.rev g a) (Full.chain g t b)
   memCongr := by
     intro C x y u z f _ _ _ _ a b t
+    change Full p raw (C (num 0)) x u at a
+    change Full p raw (C (num 0)) y z at b
+    change presentIn p raw (C (num 0)) x y at t
+    change presentIn p raw (C (num 0)) u z
     exact presentCongr g f.base a b t
 
 abbrev Certified (c : Chain T h H l X) (g : Graded P raw rank m) (p : Env.Finite P b)
