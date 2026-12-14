@@ -1493,3 +1493,14 @@ FinitePrefixTests follows the actual counterrequests returned by the same Best r
 fromFalse therefore needs agreement only below bottom, not below the catalogue-node bound or update-box bound. Real negative sources can be retained by an explicit inclusion into the later response Mask. stableSource actually selects a larger continuation of the original AtomicResponses family, retains every old bottom bit, and consumes the whole exit against the positive source's real strict-slice force. It retains two substantive inputs: the proposed Best must agree with that genuine stable prefix, and the old negative sources must be included in its fixed negative seed. Neither is inferred from finite maximality.
 
 This module is submitted for ordinary remote checks. The existence and correct scope of that stable-prefix agreement are still being investigated; no original Origin or whole Joint step is claimed.
+
+
+## RULES C2-374e: accepted prefix exits; unrestricted agreement obstruction (2026-12-14 19:21 UTC)
+
+The full archived log for `7ff95bd68ba468f35d1ddcb934cd8285cc0249dc`, run `49368019880`, job `151932932597`, passes the normal default-budget build, independent statement, exact joint imports and declaration/axiom audit. Git and Lean agree on 2076 modules, 274078 source lines, 73819 safe declarations and 51077 theorems. Only `Quot.sound`, `Classical.choice`, `propext`; no replay, and the actual final comparator was skipped. Artifact `16796408494`, SHA256 `b2721bc98d8acbbe9deb92fa1b19027a5d1d3688294d7f150a72d48f3339e9bf`. SeedExit and FinitePrefixTests are accepted intermediate consumers.
+
+SeedClauses now collects every actual instantiation, distribution and self row owned by an original positive seed, using a finite subcatalogue fixed from that seed and the raw catalogue. SeedPrefix consumes the same actual extension table and only the old bottom observations, then recodes all owned tails into a real valid, satisfied finite block. This is the owned subcatalogue, not the whole raw catalogue, and it still requires the stated agreement.
+
+BlindWindow constructs a real Plan, real empty Mask, actual finite Best, and nonempty actual atomic response family for which unrestricted whole-bottom agreement is impossible. Its formula is universally quantified negated reflexivity: its own degree window is too small to inspect any same-key rule, so finite maximality makes it true, whereas every checked table makes it false. The enlarged bottom contains this otherwise uninspected key. This only refutes the proposed unqualified whole-bottom bridge. It is not a counterexample to Joint, an original Origin, or graded observations with their required window margins. The canonical Plan and the exact closure of actually used observations are being checked next.
+
+These three new modules await their own ordinary remote checks. All three original RULES Origins remain open and owned by C2-374e; no intermediate reduction is counted as completion.
