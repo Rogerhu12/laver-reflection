@@ -140,6 +140,100 @@ theorem claimImp {p q a : M} {P Q : Prop}
   rw [Repair.impOp,w.impAt]
   exact imp_congr (hp e h) (hq e h)
 
+
+/-- The comparison with a numeral is definable at arbitrary slots,
+including scratch names. No range assumption on the ambient omega. -/
+def SlotNumber (e z n : M) : Prop :=
+  ∃ u, Diagonal.Lookup e z u ∧ w.Digit n u
+
+theorem slotNumberDef : Definable₄ (fun e z n (_ : M) => w.SlotNumber e z n) := by
+  unfold Definable₄ SlotNumber
+  apply dp_ex
+  exact dp_and (Assignment.dpLookup (dt_var 1) (dt_var 2) (dt_var 0))
+    (app₂ w.digitDef (dt_var 3) (dt_var 0))
+
+theorem slotNumberEq (e z n : M) :
+    w.SlotNumber e z n ↔ w.value e z = k.number n := by
+  constructor
+  · rintro ⟨u,hu,h⟩
+    exact (w.ofLookup hu).trans (k.value h).symm
+  · intro eq
+    obtain ⟨u,hu⟩ := Diagonal.existsLookup e z
+    obtain ⟨v,hv⟩ := k.total n
+    have same : w.read u = w.read v :=
+      (w.ofLookup hu).symm.trans (eq.trans (k.value hv))
+    obtain ⟨a,b,st,h₀,h₁⟩ := hv
+    exact ⟨u,hu,a,b,st,by simpa only [same] using h₀,by simpa only [same] using h₁⟩
+
+private theorem dropDefined : Definable₄ (fun x y z (_ : M) => Drops x y z) := by
+  unfold Definable₄ Drops DropClosed mark bit pair S
+  definable
+
+private theorem getsDefined : Definable₄ (fun x y z (_ : M) => Gets x y z) := by
+  unfold Definable₄ Gets Drops DropClosed mark bit pair S
+  definable
+
+theorem layoutDef : Definable₄ (fun a d e (_ : M) => w.Layout k a d e) := by
+  unfold Definable₄ Layout
+  simp only [← w.slotNumberEq k]
+  apply dp_all
+  apply dp_all
+  apply dp_all
+  apply dp_imp
+  · unfold S
+    definable
+  apply dp_imp
+  · exact app₄ getsDefined (dt_var 3) (dt_var 2) (dt_var 0) (dt_const (num 0))
+  exact app₄ w.slotNumberDef (dt_var 5) (dt_add (dt_var 1) (dt_const (num 3)))
+    (dt_var 0) (dt_const (num 0))
+
+theorem numericEnvDef : Definable₂ (w.NumericEnv k) := by
+  unfold Definable₂ NumericEnv
+  apply dp_ex
+  exact dp_and
+    (app₄ dropDefined (dt_var 1) (dt_var 0) (dt_const (num 0)) (dt_const (num 0)))
+    (app₄ (w.layoutDef k) (dt_var 1) (dt_var 0) (dt_var 2) (dt_const (num 0)))
+
+theorem numericCoded : LTF.I.Translate.Internal.Coded (w.numericReading k) := by
+  constructor
+  · unfold Definable₄ numericReading
+    simp only [← w.slotNumberEq k]
+    apply dp_all
+    apply dp_imp
+    · exact app₂ (w.numericEnvDef k) (dt_var 2) (dt_var 0)
+    exact dp_iff (app₂ w.readsDef (dt_var 1) (dt_var 0))
+      (app₄ w.slotNumberDef (dt_var 0) (dt_var 3) (dt_var 4) (dt_const (num 0)))
+  · unfold Definable₂ numericReading
+    simp only [iff_true]
+    apply dp_all
+    exact dp_imp (app₂ (w.numericEnvDef k) (dt_var 2) (dt_var 0))
+      (app₂ w.readsDef (dt_var 1) (dt_var 0))
+  · unfold Definable₂ numericReading
+    simp only [iff_false]
+    apply dp_all
+    exact dp_imp (app₂ (w.numericEnvDef k) (dt_var 2) (dt_var 0))
+      (dp_not (app₂ w.readsDef (dt_var 1) (dt_var 0)))
+  · exact app₂ w.readsDef (dt_var 0) (dt_const (num 0))
+
+/-- On the actual tuple, bounded Horn interpretation gives acceptance
+when the occupied slots admit numerical labels. The extra condition
+is explicit: Words alone is not used as a range assertion. -/
+theorem matrixFromSlots (laws : BoundedReading.MatrixLaws (w.numericReading k))
+    {t c p e : M}
+    (row : LTF.I.Translate.PAInd.Derived LTF.I.Translate.program
+      (LTF.I.Translate.PAInd.matrixRow c t p))
+    (slots : w.NumericSlots k e t) (yes : w.reads p e) :
+    LTF.I.Translate.PrefixPA.Accept t c (num 0) := by
+  obtain ⟨a,ha,hLayout⟩ := w.packValues k slots
+  have h := BoundedReading.matrix laws (w.numericCoded k) row a ha
+  have trueAt := (h.2 e ⟨t,ha,hLayout⟩).mp yes
+  exact ⟨a,ha,trueAt⟩
+
+#print axioms slotNumberEq
+#print axioms layoutDef
+#print axioms numericCoded
+#print axioms matrixFromSlots
+
 #print axioms lengthUnique
 #print axioms layoutExtend
 #print axioms layoutTail
