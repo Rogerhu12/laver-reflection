@@ -23,31 +23,31 @@ private def outer : Rule (conj pair union) cap := by
   let p := conj pair union
   have h : Seq [p] p := Seq.top
   have i : Seq [p] (iff (mem 6 203) (imp (neg (eq 6 6)) (eq 6 50))) :=
-    h.first.inst 6 (by decide)
+    h.first.inst 6 (by decide +kernel)
   have j : Seq [p] (iff (mem 50 203) (imp (neg (eq 50 6)) (eq 50 50))) :=
-    h.first.inst 50 (by decide)
+    h.first.inst 50 (by decide +kernel)
   have x := i.second.mp (Seq.intro (Seq.boom (Seq.ax (.refl 6)) Seq.top))
   have y := j.second.mp (Seq.intro (Seq.ax (.refl 50)))
   have a : Seq [p] (iff (mem 110 60) (ex 206 (conj (mem 206 203) (mem 110 206)))) :=
-    h.second.inst 110 (by decide)
+    h.second.inst 110 (by decide +kernel)
   have b : Seq [p] (iff (mem 112 60) (ex 206 (conj (mem 206 203) (mem 112 206)))) :=
-    h.second.inst 112 (by decide)
+    h.second.inst 112 (by decide +kernel)
   have l : Seq [mem 110 6,p] (ex 6 (conj (mem 6 203) (mem 110 6))) :=
     Seq.witness 6 (Seq.pair x.weak Seq.top)
   have r : Seq [mem 112 50,p] (ex 50 (conj (mem 50 203) (mem 112 50))) :=
     Seq.witness 50 (Seq.pair y.weak Seq.top)
-  have s := Seq.gen 110 (a.second.weak.mp (Alpha.convert l (by decide))).intro (fresh (by decide))
-  have t := Seq.gen 112 (b.second.weak.mp (Alpha.convert r (by decide))).intro (fresh (by decide))
+  have s := Seq.gen 110 (a.second.weak.mp (Alpha.convert l (by decide +kernel))).intro (fresh (by decide +kernel))
+  have t := Seq.gen 112 (b.second.weak.mp (Alpha.convert r (by decide +kernel))).intro (fresh (by decide +kernel))
   exact (Seq.pair s t).intro.proof
 
 private def bothBounds : Tree (ex 60 cap) := by
   have a : Seq [] (ex 203 pair) :=
-    Alpha.convert (((Seq.ax .pair).inst 6 (by decide)).inst 50 (by decide)) (by decide)
+    Alpha.convert (((Seq.ax .pair).inst 6 (by decide +kernel)).inst 50 (by decide +kernel)) (by decide +kernel)
   have b : Seq [pair] (ex 60 union) :=
-    Alpha.convert ((Seq.ax .union).inst 203 (by decide)) (by decide)
+    Alpha.convert ((Seq.ax .union).inst 203 (by decide +kernel)) (by decide +kernel)
   have x : Seq [union,pair] cap := (Seq.mp.liftTree outer).mp (Seq.pair Seq.top.weak Seq.top)
-  have d := Seq.obtainEx b (Seq.witness 60 x) (fresh (by decide)) (by decide)
-  exact (Seq.obtainEx a d (fresh (by decide)) (by decide)).proof
+  have d := Seq.obtainEx b (Seq.witness 60 x) (fresh (by decide +kernel)) (by decide +kernel)
+  exact (Seq.obtainEx a d (fresh (by decide +kernel)) (by decide +kernel)).proof
 
 def clean (s : Nat) := all 36 (imp (mem 36 s)
   (ex 37 (ex 38 (conj (mem 37 6) (Ordered.op 36 37 38)))))
@@ -64,7 +64,7 @@ private def bounded : Rule cap (Relation.bounded (rel f)) := by
   have c : Seq [p,cap] cap := Seq.top.weak
   have a : Seq [p,cap] p := Seq.top
   have t := Seq.pair (c.first.spec.mp a.first) (c.second.spec.mp a.second.first)
-  exact (Seq.gen 110 (Seq.gen 112 t.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  exact (Seq.gen 110 (Seq.gen 112 t.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 private def support : Rule (Relation.supported (rel f)) (clean 23) := by
   let b := Relation.body (rel f) 16 114 115
@@ -72,7 +72,7 @@ private def support : Rule (Relation.supported (rel f)) (clean 23) := by
   have u := (Seq.pair h.second.first h.first).intro.proof
   have c := underAll 16 (underImp (mem 16 23) (Stage.liftEx 114 (Stage.liftEx 115 u)))
   have x : Seq [Relation.supported (rel f)] (clean 23) :=
-    Alpha.convert ((Seq.mp.liftTree c).mp Seq.top) (by decide)
+    Alpha.convert ((Seq.mp.liftTree c).mp Seq.top) (by decide +kernel)
   exact x.intro.proof
 
 private def exactRead : Rule (Relation.exactGraph (rel f)) (read f) := by
@@ -90,7 +90,7 @@ private def range : Rule (read f) (rangeOn 23) := by
   have b := underAll 110 (underAll 112
     (Seq.intro (a.first.weak.mp Seq.top).second.first).intro.proof)
   have h : Seq [read f] (rangeOn 23) :=
-    Alpha.convert ((Seq.mp.liftTree b).mp Seq.top) (by decide)
+    Alpha.convert ((Seq.mp.liftTree b).mp Seq.top) (by decide +kernel)
   exact h.intro.proof
 
 private def projectData : Rule (Relation.graph (rel f)) (data f) := by

@@ -50,8 +50,8 @@ private def readSame : Rule readings localSame := by
   have u := link a (link (h.second.first.spec.mp c.first) (Seq.pair b.second b.first))
   have d : Seq [readings] readings := Seq.top
   have r : Seq [mem 106 101,readings] (iff (query 102 106 104) (query 103 106 105)) :=
-    Seq.obtainEx (d.first.spec.weak.mp Seq.top) u (clearSlots (by decide)) (by decide)
-  exact (Seq.gen 106 r.intro (clearSlots (by decide))).intro.proof
+    Seq.obtainEx (d.first.spec.weak.mp Seq.top) u (clearSlots (by decide +kernel)) (by decide +kernel)
+  exact (Seq.gen 106 r.intro (clearSlots (by decide +kernel))).intro.proof
 
 private def context := [ambientResult,padded 104 74 30 84,inputTuple,data]
 
@@ -62,7 +62,7 @@ private def matchTarget : Seq context (ex 105 localResult) := by
   have d : Seq context data := Seq.top.weak.weak.weak
   have k : Seq context parameters := Seq.pair d.first
     (Seq.pair s (Seq.pair p (Seq.pair a.first a.second.first)))
-  apply Seq.obtainEx ((Seq.mp.liftTree trimTuple).mp k) _ (clearSlots (by decide)) (by decide)
+  apply Seq.obtainEx ((Seq.mp.liftTree trimTuple).mp k) _ (clearSlots (by decide +kernel)) (by decide +kernel)
   let body := conj outputTuple (padded 105 75 91 85)
   have t : Seq (body::context) body := Seq.top
   have b : Seq (body::context) readings := Seq.pair d.second.first.weak
@@ -76,9 +76,9 @@ def compareTuples : Rule data localAgreement := by
   have d : Seq Γ data := Seq.top.weak
   have k : Seq Γ extensionData := Seq.pair d.first.first (Seq.pair d.first.second.first Seq.top)
   have z : Seq Γ (ex 105 localResult) := by
-    apply Seq.obtainEx ((Seq.mp.liftTree extendTuple).mp k) _ (clearSlots (by decide)) (by decide)
+    apply Seq.obtainEx ((Seq.mp.liftTree extendTuple).mp k) _ (clearSlots (by decide +kernel)) (by decide +kernel)
     exact Seq.obtainEx (d.second.second.spec.weak.mp Seq.top.first) matchTarget
-      (clearSlots (by decide)) (by decide)
-  exact (Seq.gen 104 z.intro (clearSlots (by decide))).intro.proof
+      (clearSlots (by decide +kernel)) (by decide +kernel)
+  exact (Seq.gen 104 z.intro (clearSlots (by decide +kernel))).intro.proof
 
 end LTF.UG1.Rel

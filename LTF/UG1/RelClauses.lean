@@ -40,22 +40,22 @@ def laws (n f v r : Nat) := all 47 (imp (Tuple.maps 47 n v) (clauses 47 n f v r)
 
 def leftLaws : Rule left (imp (Tuple.maps 104 100 30) (clauses 104 100 101 30 102)) := by
   have h : Seq [left] left := Seq.top
-  have a : Seq [left] (laws 100 101 30 102) := convert h.second (by decide +kernel)
+  have a : Seq [left] (laws 100 101 30 102) := fastConvert h.second (by decide +kernel)
   exact (a.inst 104 (by decide +kernel)).intro.proof
 
 def rightLaws : Rule right (imp (Tuple.maps 105 100 91) (clauses 105 100 101 91 103)) := by
   have h : Seq [right] right := Seq.top
-  have a : Seq [right] (laws 100 101 91 103) := convert h.second (by decide +kernel)
+  have a : Seq [right] (laws 100 101 91 103) := fastConvert h.second (by decide +kernel)
   exact (a.inst 105 (by decide +kernel)).intro.proof
 
 def bigLeftLaws : Rule bigLeft (imp (Tuple.maps 74 70 84) (clauses 74 70 71 84 72)) := by
   have h : Seq [bigLeft] bigLeft := Seq.top
-  have a : Seq [bigLeft] (laws 70 71 84 72) := convert h.second (by decide +kernel)
+  have a : Seq [bigLeft] (laws 70 71 84 72) := fastConvert h.second (by decide +kernel)
   exact (a.inst 74 (by decide +kernel)).intro.proof
 
 def bigRightLaws : Rule bigRight (imp (Tuple.maps 75 70 85) (clauses 75 70 71 85 73)) := by
   have h : Seq [bigRight] bigRight := Seq.top
-  have a : Seq [bigRight] (laws 70 71 85 73) := convert h.second (by decide +kernel)
+  have a : Seq [bigRight] (laws 70 71 85 73) := fastConvert h.second (by decide +kernel)
   exact (a.inst 75 (by decide +kernel)).intro.proof
 
 def grammarHere {Γ : List Formula} (d : Seq Γ comparisonData) : Seq Γ (grammar 70 71) :=
@@ -65,13 +65,13 @@ def pairExists := Tree.generalize 31 (Tree.generalize 32 SlotPair.pair)
 
 def binaryExists (k : Nat) : Tree (all 54 (all 55 (ex 56 (binary k 56 54 55)))) := by
   have a : Seq [] (ex 14 (op 14 54 55)) :=
-    convert (((Seq.mp.liftTree pairExists).inst 54 (by decide)).inst 55 (by decide)) (by decide)
+    fastConvert (((Seq.mp.liftTree pairExists).inst 54 (by decide +kernel)).inst 55 (by decide +kernel)) (by decide +kernel)
   have b : Seq [] (ex 56 (op 56 15 14)) :=
-    convert (((Seq.mp.liftTree pairExists).inst 15 (by decide)).inst 14 (by decide)) (by decide)
+    fastConvert (((Seq.mp.liftTree pairExists).inst 15 (by decide +kernel)).inst 14 (by decide +kernel)) (by decide +kernel)
   have u : Seq [] (ex 15 (SyntaxTags.label k)) := ⟨SyntaxTags.labelExists k⟩
   have z : Seq [] (ex 56 (binary k 56 54 55)) := by
-    apply Seq.obtainEx a _ (clearSlots (by decide)) (by simp [ex,occurs,binary])
-    apply Seq.obtainEx u.weak _ (clearSlots (by decide)) (by simp [ex,occurs,binary,tag,op,
+    apply Seq.obtainEx a _ (clearSlots (by decide +kernel)) (by simp [ex,occurs,binary])
+    apply Seq.obtainEx u.weak _ (clearSlots (by decide +kernel)) (by simp [ex,occurs,binary,tag,op,
       conj,Restriction.unordered,Formula.iff])
     apply Seq.obtainEx b.weak.weak _ _ (by simp [ex,occurs])
     · exact Seq.witness 56 (Seq.witness 14 (Seq.pair Seq.top.weak.weak
@@ -79,9 +79,9 @@ def binaryExists (k : Nat) : Tree (all 54 (all 55 (ex 56 (binary k 56 54 55)))) 
     · intro q hq
       rcases List.mem_cons.mp hq with rfl|m
       · rw [SyntaxTags.label,OpenB.read,← occurs_toB,roundtrip]
-        exact (B.ArithGraph.numeral k (15 : Fin 16)).bounded 56 (by decide)
+        exact (B.ArithGraph.numeral k (15 : Fin 16)).bounded 56 (by decide +kernel)
       · obtain rfl := List.mem_singleton.mp m
-        decide
+        decide +kernel
   exact Tree.generalize 54 (Tree.generalize 55 z.proof)
 
 def chainRead {Γ : List Formula} {p q r : Formula} (a : Seq Γ (iff p q))

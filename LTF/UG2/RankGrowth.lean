@@ -1,4 +1,5 @@
 import LTF.UG2.FiveValues
+import LTF.C.FastAlpha
 import LTF.UG2.Descending
 
 /-! The expansion of every level follows by a first-counterexample
@@ -28,19 +29,19 @@ def minimal := conj (conj (mem 81 D) (bad 81)) smaller
 def possible := ex 81 (conj (mem 81 D) (bad 81))
 
 private def rename {p q : Formula} {Γ : List Formula} (d : Seq Γ p)
-    (ok : Alpha.check 96 p q = true) : Seq Γ q :=
-  (Seq.mp.liftTree (Alpha.sound 96 p q ok)).mp d
+    (ok : FastAlpha.agrees (max p.bound q.bound) p q) : Seq Γ q :=
+  (Seq.mp.liftTree (FastAlpha.convert (max p.bound q.bound) p q ok)).mp d
 
 private def firstBad : Rule (transitive D) (imp possible (ex 81 minimal)) := by
   let p := bad 0
-  have e : p.Names := ⟨by decide,by decide,by decide,by decide,by decide⟩
+  have e : p.Names := ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
   let s := all p.domain (imp (transitive p.domain) (imp p.inhabited p.firstIn))
   have f : Seq [] s := ⟨Tree.omitBind s s.bound (transitiveMinimumProof p e)⟩
   have k : Seq [] (imp (transitive D)
       (imp (ex 0 (conj (mem 0 D) (bad 0)))
         (ex 1 (conj (conj (mem 1 D) (bad 1)) (all 2 (imp (mem 2 1) (neg (bad 2)))))))) :=
-    f.inst D (by decide)
-  exact (rename k (q := imp (transitive D) (imp possible (ex 81 minimal))) (by decide)).proof
+    f.inst D (by decide +kernel)
+  exact (rename k (q := imp (transitive D) (imp possible (ex 81 minimal))) (by decide +kernel)).proof
 
 def data := conj Agreement.total (conj links transport)
 private def assumptions := conj (edge 73 81 84) (conj minimal data)
@@ -52,40 +53,40 @@ private def decrease : Seq ctx (mem 74 84) := by
   have t := h.second.first.second.spec.mp w.second.first
   have e : Seq ctx (ex 84 (growsAt 75 84)) :=
     Seq.raa (Seq.pair w.first.weak Seq.top) t.weak
-  have f : Seq ctx (ex 78 (growsAt 75 78)) := Alpha.convert e (by decide)
-  apply Seq.obtainEx f _ (fresh (by decide)) (by decide)
+  have f : Seq ctx (ex 78 (growsAt 75 78)) := Alpha.convert e (by decide +kernel)
+  apply Seq.obtainEx f _ (fresh (by decide +kernel)) (by decide +kernel)
   have g : Seq (growsAt 75 78::ctx) (growsAt 75 78) := Seq.top
   have a := h.second.second.second.second.spec.spec.spec.spec
   have r := ((a.weak.mp g.first).mp h.first.weak).mp w.second.second.second.weak
   have z : Seq (growsAt 75 78::ctx) (imp (below 74 78) (mem 74 84)) :=
-    r.inst 74 (by decide)
+    r.inst 74 (by decide +kernel)
   have b : Seq (growsAt 75 78::ctx) (imp (mem 76 75) (mem 76 78)) :=
-    g.second.inst 76 (by decide)
+    g.second.inst 76 (by decide +kernel)
   exact z.mp (Seq.gen 76 (Seq.intro
-    (b.weak.mp (w.second.second.first.spec.weak.weak.mp Seq.top))) (fresh (by decide)))
+    (b.weak.mp (w.second.second.first.spec.weak.weak.mp Seq.top))) (fresh (by decide +kernel)))
 
 private def close : Rule assumptions grows := by
   have h : Seq [assumptions] assumptions := Seq.top
   have k := h.second.second.second.first.spec.mp h.second.first.first.second.first
-  have m := Seq.obtainEx (k.spec.weak.mp Seq.top) decrease (fresh (by decide)) (by decide)
-  have d := Seq.gen 74 m.intro (fresh (by decide))
+  have m := Seq.obtainEx (k.spec.weak.mp Seq.top) decrease (fresh (by decide +kernel)) (by decide +kernel)
+  have d := Seq.gen 74 m.intro (fresh (by decide +kernel))
   have t : Seq [assumptions] (all 87 (imp (mem 87 81) (mem 87 84))) :=
-    Alpha.convert d (by decide)
+    Alpha.convert d (by decide +kernel)
   exact (Seq.pair h.first t).intro.proof
 
 private def impossible : Rule data (neg (ex 81 minimal)) := by
   have h : Seq [minimal,data] data := Seq.top.weak
   have a : Seq [minimal,data] minimal := Seq.top
   have z : Seq [minimal,data] (imp (mem 81 D) (ex 85 (value 81 85))) :=
-    h.first.inst 81 (by decide)
-  have v : Seq [minimal,data] (ex 84 (value 81 84)) := Alpha.convert (z.mp a.first.first) (by decide)
+    h.first.inst 81 (by decide +kernel)
+  have v : Seq [minimal,data] (ex 84 (value 81 84)) := Alpha.convert (z.mp a.first.first) (by decide +kernel)
   have g : Seq [minimal,data] (ex 84 grows) := by
-    apply Seq.obtainEx v _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx v _ (fresh (by decide +kernel)) (by decide +kernel)
     have r : Seq [value 81 84,minimal,data] (value 81 84) := Seq.top
     exact Seq.witness 84 ((Seq.mp.liftTree close).mp
       (Seq.pair r.second.first (Seq.pair a.weak h.weak)))
   have t := Seq.deny g a.first.second.second
-  have m := Seq.gen 81 t (fresh (by decide))
+  have m := Seq.gen 81 t (fresh (by decide +kernel))
   exact (Seq.deny m.weak Seq.top).intro.proof
 
 private def overall := conj data (conj (transitive D) Aperture.levels)
@@ -100,7 +101,7 @@ private def allLevels : Rule overall Agreement.sites := by
       Seq.witness 81 (Seq.pair a.first.weak (Seq.pair Seq.top.weak Seq.top))
     exact Seq.raa (j.weak.mp w) n.weak
   have z := Seq.pair a.first (Seq.pair a.second.first (Seq.pair a.second.second d))
-  exact (Seq.gen 81 z.intro (fresh (by decide))).intro.proof
+  exact (Seq.gen 81 z.intro (fresh (by decide +kernel))).intro.proof
 
 def derive : Rule (conj layered (conj Agreement.total transport)) Agreement.sites := by
   let p := conj layered (conj Agreement.total transport)
@@ -108,7 +109,7 @@ def derive : Rule (conj layered (conj Agreement.total transport)) Agreement.site
   have a := (Seq.mp.liftTree Descending.links).mp h.first
   have b := (Seq.mp.liftTree Aperture.trans).mp h.first
   have c := (Seq.mp.liftTree Aperture.basics).mp h.first
-  have t : Seq [p] (transitive D) := Alpha.convert b (by decide)
+  have t : Seq [p] (transitive D) := Alpha.convert b (by decide +kernel)
   have d : Seq [p] data := Seq.pair h.second.first (Seq.pair a h.second.second)
   exact ((Seq.mp.liftTree allLevels).mp (Seq.pair d (Seq.pair t c))).intro.proof
 

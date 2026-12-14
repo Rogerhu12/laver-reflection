@@ -41,18 +41,18 @@ private def direct : Rule (Endpoint.trans 30) (imp (mem 60 30)
   have k : Seq Δ (unordered 60 61 62 19) := Seq.top
   have h : Seq Δ (Endpoint.trans 30) := Seq.top.weak.weak
   have d : Seq Δ (imp (mem 60 30) (all 41 (imp (mem 41 60) (mem 41 30)))) :=
-    h.inst 60 (by decide)
+    h.inst 60 (by decide +kernel)
   have t := d.mp (Seq.top.weak : Seq Δ (mem 60 30))
   have a : Seq Δ (iff (mem 61 60) (imp (neg (eq 61 61)) (eq 61 62))) :=
-    k.inst 61 (by decide)
+    k.inst 61 (by decide +kernel)
   have b : Seq Δ (iff (mem 62 60) (imp (neg (eq 62 61)) (eq 62 62))) :=
-    k.inst 62 (by decide)
-  have x : Seq Δ (mem 61 30) := (t.inst 61 (by decide)).mp
+    k.inst 62 (by decide +kernel)
+  have x : Seq Δ (mem 61 30) := (t.inst 61 (by decide +kernel)).mp
     (a.second.mp (Seq.intro (Seq.boom (Seq.ax (.refl 61)) Seq.top)))
-  have y : Seq Δ (mem 62 30) := (t.inst 62 (by decide)).mp
+  have y : Seq Δ (mem 62 30) := (t.inst 62 (by decide +kernel)).mp
     (b.second.mp (Seq.intro (Seq.ax (.refl 62))))
   have z : Seq Δ (Rel (unordered 60 61 62 19) 30) :=
-    Seq.gen 19 k.spec.weak.intro (fresh (by decide))
+    Seq.gen 19 k.spec.weak.intro (fresh (by decide +kernel))
   exact (Seq.pair (Seq.pair x y) z).intro.intro.intro.proof
 
 private def converse : Rule (Endpoint.trans 30) (imp (mem 60 30)
@@ -61,9 +61,9 @@ private def converse : Rule (Endpoint.trans 30) (imp (mem 60 30)
   have k : Seq Δ (Rel (unordered 60 61 62 19) 30) := Seq.top
   have h : Seq Δ (Endpoint.trans 30) := Seq.top.weak.weak.weak
   have d : Seq Δ (imp (mem 60 30) (all 41 (imp (mem 41 60) (mem 41 30)))) :=
-    h.inst 60 (by decide)
+    h.inst 60 (by decide +kernel)
   have a : Seq Δ (imp (mem 19 60) (mem 19 30)) :=
-    (d.mp Seq.top.weak.weak).inst 19 (by decide)
+    (d.mp Seq.top.weak.weak).inst 19 (by decide +kernel)
   let f := imp (neg (eq 19 61)) (eq 19 62)
   have v : Seq Δ (points 61 62) := Seq.top.weak
   have b : Seq (f::Δ) (mem 19 30) := by
@@ -73,7 +73,7 @@ private def converse : Rule (Endpoint.trans 30) (imp (mem 60 30)
     have t : Seq (neg (mem 19 30)::f::Δ) f := Seq.top.weak
     exact Seq.raa v.second.weak.weak (eqMove (t.mp e) (Seq.top (p := neg (mem 19 30))) rfl)
   have m : Seq Δ (unordered 60 61 62 19) := by
-    apply Seq.gen 19 _ (fresh (by decide))
+    apply Seq.gen 19 _ (fresh (by decide +kernel))
     exact Seq.pair (Seq.intro ((k.spec.weak.mp (a.weak.mp Seq.top)).first.mp Seq.top))
       (Seq.intro ((k.spec.weak.mp b).second.mp Seq.top))
   exact m.intro.intro.intro.intro.proof
@@ -84,8 +84,8 @@ private def unorderedAt : Rule (Endpoint.trans 30)
   have k : Seq Δ (Endpoint.trans 30) := Seq.top.weak
   have a := ((Seq.mp.liftTree direct).mp k).mp Seq.top
   have b := ((Seq.mp.liftTree converse).mp k).mp Seq.top
-  have z := Seq.gen 62 (Seq.pair a b).intro (fresh (by decide))
-  exact (Seq.gen 60 (Seq.gen 61 z (fresh (by decide))) (fresh (by decide))).intro.proof
+  have z := Seq.gen 62 (Seq.pair a b).intro (fresh (by decide +kernel))
+  exact (Seq.gen 60 (Seq.gen 61 z (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 def pairAt (w x y : Nat) := imp (mem w 30) (test (op w x y) x y)
 private def body (w x y : Nat) := conj (unordered 17 x x 19)
@@ -96,18 +96,18 @@ private def facts : Seq root (conj (un 17 64 64) (conj (un 18 64 65)
     (test (unordered 63 17 18 19) 17 18))) := by
   have t := (Seq.mp.liftTree unorderedAt).mp (Seq.top.weak : Seq root (Endpoint.trans 30))
   have x : Seq root (un 17 64 64) :=
-    ((t.inst 17 (by decide)).inst 64 (by decide)).inst 64 (by decide)
+    ((t.inst 17 (by decide +kernel)).inst 64 (by decide +kernel)).inst 64 (by decide +kernel)
   have y : Seq root (un 18 64 65) :=
-    ((t.inst 18 (by decide)).inst 64 (by decide)).inst 65 (by decide)
+    ((t.inst 18 (by decide +kernel)).inst 64 (by decide +kernel)).inst 65 (by decide +kernel)
   have z : Seq root (un 63 17 18) :=
-    ((t.inst 63 (by decide)).inst 17 (by decide)).inst 18 (by decide)
+    ((t.inst 63 (by decide +kernel)).inst 17 (by decide +kernel)).inst 18 (by decide +kernel)
   exact Seq.pair x (Seq.pair y (z.mp Seq.top))
 
 private def toLocal : Seq root (imp (op 63 64 65)
     (conj (points 64 65) (Rel (op 63 64 65) 30))) := by
   apply Seq.intro
-  apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
-  apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+  apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
+  apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
   let b := body 63 64 65
   let Δ := b::ex 18 b::op 63 64 65::root
   have h : Seq Δ b := Seq.top
@@ -125,10 +125,10 @@ private def toGlobal : Seq root (imp (points 64 65) (imp (Rel (op 63 64 65) 30)
   have a : Seq Δ (points 64 65) := Seq.top.weak
   apply Seq.intro
   apply Seq.intro
-  apply unpack k _ (fresh (by decide)) (by decide)
+  apply unpack k _ (fresh (by decide +kernel)) (by decide +kernel)
   let q := conj (mem 17 30) (Rel (ex 18 b) 30)
   have v : Seq (q::Δ) q := Seq.top
-  apply unpack v.second _ (fresh (by decide)) (by decide)
+  apply unpack v.second _ (fresh (by decide +kernel)) (by decide +kernel)
   have w : Seq (conj (mem 18 30) (Rel b 30)::q::Δ) (conj (mem 18 30) (Rel b 30)) := Seq.top
   have t : Seq (conj (mem 18 30) (Rel b 30)::q::Δ) (conj (un 17 64 64)
       (conj (un 18 64 65) (test (unordered 63 17 18 19) 17 18))) :=
@@ -140,7 +140,7 @@ private def toGlobal : Seq root (imp (points 64 65) (imp (Rel (op 63 64 65) 30)
   exact Seq.witness 17 (Seq.witness 18 (Seq.pair x (Seq.pair y z)))
 
 def pairs : Rule (Endpoint.trans 30) (all 63 (all 64 (all 65 (pairAt 63 64 65)))) := by
-  have k := Seq.gen 65 (Seq.pair toLocal toGlobal).intro (fresh (by decide))
-  exact (Seq.gen 63 (Seq.gen 64 k (fresh (by decide))) (fresh (by decide))).intro.proof
+  have k := Seq.gen 65 (Seq.pair toLocal toGlobal).intro (fresh (by decide +kernel))
+  exact (Seq.gen 63 (Seq.gen 64 k (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 end LTF.UG1.Absolute.Local

@@ -1,4 +1,5 @@
 import LTF.UG2.Relation
+import LTF.C.FastAlpha
 import LTF.UG2.Assignment
 import LTF.UG2.TupleAtom
 
@@ -48,8 +49,8 @@ def two (v r : Nat) := conj (clauses 210 211 v r) (clauses 211 210 v r)
 def laws := conj formation (conj (two 3 8) (two 4 9))
 
 private def conv {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
-    (h : Alpha.check 192 p q = true) : Seq Γ q :=
-  (Seq.mp.liftTree (Alpha.sound 192 p q h)).mp d
+    (h : FastAlpha.agrees (max p.bound q.bound) p q) : Seq Γ q :=
+  (Seq.mp.liftTree (FastAlpha.convert (max p.bound q.bound) p q h)).mp d
 
 private def grammar : Rule AtomicClause.lang formation := by
   have h : Seq [AtomicClause.lang] AtomicClause.lang := Seq.top
@@ -77,14 +78,14 @@ private def pairs : Seq [] (all 31 (all 32 (ex 30 (op 30 31 32)))) :=
   ⟨.generalize 31 (.generalize 32 SlotPair.pair)⟩
 
 private def innerPair : Seq [] (ex 14 (op 14 251 252)) :=
-  Alpha.convert ((pairs.inst 251 (by decide)).inst 252 (by decide)) (by decide)
+  Alpha.convert ((pairs.inst 251 (by decide +kernel)).inst 252 (by decide +kernel)) (by decide +kernel)
 private def outerPair : Seq [] (ex 250 (op 250 15 14)) :=
-  Alpha.convert ((pairs.inst 15 (by decide)).inst 14 (by decide)) (by decide)
+  Alpha.convert ((pairs.inst 15 (by decide +kernel)).inst 14 (by decide +kernel)) (by decide +kernel)
 
 private theorem outside (k : Nat) : (label k).occurs 250 = false := by
   change (fromB (LTF.B.nm k 15)).occurs 250 = false
   rw [← occurs_toB,roundtrip]
-  exact LTF.B.nm_free k 15 250 (by decide)
+  exact LTF.B.nm_free k 15 250 (by decide +kernel)
 
 def bin (k : Nat) : Tree (ex 250 (atomTag k)) := by
   let Γ := [label k,op 14 251 252]
@@ -94,14 +95,14 @@ def bin (k : Nat) : Tree (ex 250 (atomTag k)) := by
       (by simp [ex,occurs])
     exact Seq.witness 250 (Seq.witness 14 (Seq.pair Seq.top.weak.weak
       (Seq.witness 15 (Seq.pair Seq.top.weak Seq.top))))
-  have d := Seq.obtainEx (Seq.mp.liftTree (SyntaxTags.labelExists k)) b (fresh (by decide))
+  have d := Seq.obtainEx (Seq.mp.liftTree (SyntaxTags.labelExists k)) b (fresh (by decide +kernel))
     (by simp [atomTag,binary,ex,conj,occurs,op,Restriction.unordered,iff])
-  exact (Seq.obtainEx innerPair d (fresh (by decide)) (by
+  exact (Seq.obtainEx innerPair d (fresh (by decide +kernel)) (by
     simp [atomTag,binary,ex,occurs])).proof
 
 def un : Tree (ex 250 (unary 251 250)) := by
   have h : Seq [] (ex 32 (unary 251 32)) :=
-    (Seq.mp.liftTree (.generalize 31 SyntaxTags.negExists)).inst 251 (by decide)
+    (Seq.mp.liftTree (.generalize 31 SyntaxTags.negExists)).inst 251 (by decide +kernel)
   exact (Alpha.convert h (q := ex 250 (unary 251 250)) (by decide +kernel)).proof
 
 end LTF.UG2.CodeLaws

@@ -31,9 +31,9 @@ private def law (p : Formula) := imp (points 51 52) (checked p 53)
 private def atomLaw : Rule ax (law atom) := by
   let Δ := [points 51 52,ax]
   have h : Seq Δ ax := Seq.top.weak
-  have x := ((Seq.mp.liftTree (binaryAbs 0 (by decide))).mp h).spec.spec.spec.mp
+  have x := ((Seq.mp.liftTree (binaryAbs 0 (by decide +kernel))).mp h).spec.spec.spec.mp
     (Seq.top : Seq Δ (points 51 52))
-  have y := ((Seq.mp.liftTree (binaryAbs 1 (by decide))).mp h).spec.spec.spec.mp
+  have y := ((Seq.mp.liftTree (binaryAbs 1 (by decide +kernel))).mp h).spec.spec.spec.mp
     (Seq.top : Seq Δ (points 51 52))
   let a := binary 0 51 52 53
   let b := binary 1 51 52 53
@@ -68,13 +68,13 @@ private def higher := [points 60 61,ax]
 private def input51 : Seq lower (arg 51) := by
   have h : Seq lower ax := Seq.top.weak
   have x : Seq lower (imp (mem 60 30) (all 41 (imp (mem 41 60) (mem 41 30)))) :=
-    h.first.inst 60 (by decide)
-  exact (x.mp Seq.top).inst 51 (by decide)
+    h.first.inst 60 (by decide +kernel)
+  exact (x.mp Seq.top).inst 51 (by decide +kernel)
 private def input52 : Seq lower (arg 52) := by
   have h : Seq lower ax := Seq.top.weak
   have x : Seq lower (imp (mem 60 30) (all 41 (imp (mem 41 60) (mem 41 30)))) :=
-    h.first.inst 60 (by decide)
-  exact (x.mp Seq.top).inst 52 (by decide)
+    h.first.inst 60 (by decide +kernel)
+  exact (x.mp Seq.top).inst 52 (by decide +kernel)
 
 private def left51 : Seq higher (arg 51) :=
   (input51.intro.intro.weak.weak.mp Seq.top.weak).mp Seq.top.first
@@ -83,13 +83,13 @@ private def left52 : Seq higher (arg 52) :=
 private def right51 : Seq higher (inSet 51) := by
   have h : Seq higher ax := Seq.top.weak
   have x : Seq higher (imp (mem 61 30) (all 41 (imp (mem 41 61) (mem 41 30)))) :=
-    h.first.inst 61 (by decide)
-  exact (x.mp Seq.top.second).inst 51 (by decide)
+    h.first.inst 61 (by decide +kernel)
+  exact (x.mp Seq.top.second).inst 51 (by decide +kernel)
 private def right52 : Seq higher (inSet 52) := by
   have h : Seq higher ax := Seq.top.weak
   have x : Seq higher (imp (mem 61 30) (all 41 (imp (mem 41 61) (mem 41 30)))) :=
-    h.first.inst 61 (by decide)
-  exact (x.mp Seq.top.second).inst 52 (by decide)
+    h.first.inst 61 (by decide +kernel)
+  exact (x.mp Seq.top.second).inst 52 (by decide +kernel)
 
 private def seedAtom : Seq lower (two 60 60 30 atom) := by
   let p := conj (mem 51 60) (conj (mem 52 60) atom)
@@ -99,8 +99,8 @@ private def seedAtom : Seq lower (two 60 60 30 atom) := by
   have x : Seq Δ (arg 51) := input51.weak
   have y : Seq Δ (arg 52) := input52.weak
   have r := ((((Seq.mp.liftTree atomLaw).mp h).mp (Seq.pair (x.mp v.first) (y.mp v.second.first))).first.mp v.second.second).first
-  have s := Seq.gen 53 r.intro (fresh (by decide))
-  exact Seq.gen 51 (Seq.gen 52 s (fresh (by decide))) (fresh (by decide))
+  have s := Seq.gen 53 r.intro (fresh (by decide +kernel))
+  exact Seq.gen 51 (Seq.gen 52 s (fresh (by decide +kernel))) (fresh (by decide +kernel))
 
 private def liftAtom : Seq higher (iff (two 60 60 61 atom) (Rel (two 60 60 61 atom) 30)) := by
   let p := conj (mem 51 60) (conj (mem 52 60) atom)
@@ -143,15 +143,15 @@ private def seedNeg : Seq lower (one 30 30 unary) := by
   let Δ := p::lower
   have h : Seq Δ ax := Seq.top.weak.weak
   have v : Seq Δ p := Seq.top
-  have r := ((((Seq.mp.liftTree (tagAbs 2 (by decide))).mp h).spec.spec.mp v.first).first.mp v.second).first
-  have s := Seq.gen 53 r.intro (fresh (by decide))
-  exact Seq.gen 51 s (fresh (by decide))
+  have r := ((((Seq.mp.liftTree (tagAbs 2 (by decide +kernel))).mp h).spec.spec.mp v.first).first.mp v.second).first
+  have s := Seq.gen 53 r.intro (fresh (by decide +kernel))
+  exact Seq.gen 51 s (fresh (by decide +kernel))
 
 private def liftNeg : Seq higher (iff (one 61 61 unary) (Rel (one 61 61 unary) 30)) := by
   let p := conj (mem 51 61) unary
   let q := one 61 61 unary
   have h : Seq higher ax := Seq.top.weak
-  have d := ((Seq.mp.liftTree (tagAbs 2 (by decide))).mp h).spec.spec
+  have d := ((Seq.mp.liftTree (tagAbs 2 (by decide +kernel))).mp h).spec.spec
   have k : Seq higher (imp q (Rel q 30)) := by
     let Δ := Rel p 30::mem 53 30::mem 51 30::q::higher
     have v : Seq Δ (Rel p 30) := Seq.top
@@ -184,15 +184,15 @@ private def seedImp : Seq lower (two 30 30 30 arrow) := by
   let Δ := p::lower
   have h : Seq Δ ax := Seq.top.weak.weak
   have v : Seq Δ p := Seq.top
-  have r := ((((Seq.mp.liftTree (binaryAbs 3 (by decide))).mp h).spec.spec.spec.mp (Seq.pair v.first v.second.first)).first.mp v.second.second).first
-  have s := Seq.gen 53 r.intro (fresh (by decide))
-  exact Seq.gen 51 (Seq.gen 52 s (fresh (by decide))) (fresh (by decide))
+  have r := ((((Seq.mp.liftTree (binaryAbs 3 (by decide +kernel))).mp h).spec.spec.spec.mp (Seq.pair v.first v.second.first)).first.mp v.second.second).first
+  have s := Seq.gen 53 r.intro (fresh (by decide +kernel))
+  exact Seq.gen 51 (Seq.gen 52 s (fresh (by decide +kernel))) (fresh (by decide +kernel))
 
 private def liftImp : Seq higher (iff (two 61 61 61 arrow) (Rel (two 61 61 61 arrow) 30)) := by
   let p := conj (mem 51 61) (conj (mem 52 61) arrow)
   let q := two 61 61 61 arrow
   have h : Seq higher ax := Seq.top.weak
-  have d := ((Seq.mp.liftTree (binaryAbs 3 (by decide))).mp h).spec.spec.spec
+  have d := ((Seq.mp.liftTree (binaryAbs 3 (by decide +kernel))).mp h).spec.spec.spec
   have k : Seq higher (imp q (Rel q 30)) := by
     let Δ := Rel p 30::mem 53 30::mem 52 30::mem 51 30::q::higher
     have v : Seq Δ (Rel p 30) := Seq.top
@@ -230,15 +230,15 @@ private def seedAll : Seq lower (two 60 30 30 univ) := by
   have h : Seq Δ ax := Seq.top.weak.weak
   have v : Seq Δ p := Seq.top
   have x : Seq Δ (arg 51) := input51.weak
-  have r := ((((Seq.mp.liftTree (binaryAbs 4 (by decide))).mp h).spec.spec.spec.mp (Seq.pair (x.mp v.first) v.second.first)).first.mp v.second.second).first
-  have s := Seq.gen 53 r.intro (fresh (by decide))
-  exact Seq.gen 51 (Seq.gen 52 s (fresh (by decide))) (fresh (by decide))
+  have r := ((((Seq.mp.liftTree (binaryAbs 4 (by decide +kernel))).mp h).spec.spec.spec.mp (Seq.pair (x.mp v.first) v.second.first)).first.mp v.second.second).first
+  have s := Seq.gen 53 r.intro (fresh (by decide +kernel))
+  exact Seq.gen 51 (Seq.gen 52 s (fresh (by decide +kernel))) (fresh (by decide +kernel))
 
 private def liftAll : Seq higher (iff (two 60 61 61 univ) (Rel (two 60 61 61 univ) 30)) := by
   let p := conj (mem 51 60) (conj (mem 52 61) univ)
   let q := two 60 61 61 univ
   have h : Seq higher ax := Seq.top.weak
-  have d := ((Seq.mp.liftTree (binaryAbs 4 (by decide))).mp h).spec.spec.spec
+  have d := ((Seq.mp.liftTree (binaryAbs 4 (by decide +kernel))).mp h).spec.spec.spec
   have k : Seq higher (imp q (Rel q 30)) := by
     let Δ := Rel p 30::mem 53 30::mem 52 30::mem 51 30::q::higher
     have v : Seq Δ (Rel p 30) := Seq.top
@@ -272,7 +272,7 @@ private def liftAll : Seq higher (iff (two 60 61 61 univ) (Rel (two 60 61 61 uni
 
 def generated : Rule (ambient 30) (all 60 (imp (mem 60 30) (grammar 60 30))) := by
   have h := Seq.pair seedAtom (Seq.pair seedNeg (Seq.pair seedImp seedAll))
-  exact (Seq.gen 60 h.intro (fresh (by decide))).intro.proof
+  exact (Seq.gen 60 h.intro (fresh (by decide +kernel))).intro.proof
 
 def grammarAbs : Rule (ambient 30) (all 60 (all 61 (imp (points 60 61)
     (iff (grammar 60 61) (Rel (grammar 60 61) 30))))) := by
@@ -288,7 +288,7 @@ def grammarAbs : Rule (ambient 30) (all 60 (all 61 (imp (points 60 61)
       (Seq.pair (liftNeg.second.weak.mp k.second.first)
         (Seq.pair (liftImp.second.weak.mp k.second.second.first)
           (liftAll.second.weak.mp k.second.second.second))))
-  have v := Seq.gen 61 (Seq.pair f g).intro (fresh (by decide))
-  exact (Seq.gen 60 v (fresh (by decide))).intro.proof
+  have v := Seq.gen 61 (Seq.pair f g).intro (fresh (by decide +kernel))
+  exact (Seq.gen 60 v (fresh (by decide +kernel))).intro.proof
 
 end LTF.UG1.Absolute.Local

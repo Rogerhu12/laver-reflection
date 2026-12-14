@@ -23,7 +23,7 @@ private def attach : Rule (conj (level 60) (piece 46 60 64)) (pieceAt 46 60 64) 
   let p := conj (level 60) (piece 46 60 64)
   have h : Seq [p] p := Seq.top
   have d : Seq [p] (pieceAt 46 60 64) := by
-    apply Seq.obtainEx h.first _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx h.first _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 128 (Seq.pair Seq.top h.second.weak)
   exact d.intro.proof
 
@@ -43,21 +43,21 @@ private def allRead : Seq [] (all 41 (all 46 (all 64 (reading 41 46 64)))) :=
   ⟨.generalize 41 (.generalize 46 (.generalize 64 built))⟩
 
 private def right : Rule (stream 44 45 63) (tests 60 (Focus.source 44 45 63)) :=
-  (((allRead.inst 44 (by decide)).inst 45 (by decide)).inst 63 (by decide)).proof
+  (((allRead.inst 44 (by decide +kernel)).inst 45 (by decide +kernel)).inst 63 (by decide +kernel)).proof
 
 private def middle : Rule (stream 42 43 62) (tests 60 (Focus.source 42 43 62)) :=
-  (((allRead.inst 42 (by decide)).inst 43 (by decide)).inst 62 (by decide)).proof
+  (((allRead.inst 42 (by decide +kernel)).inst 43 (by decide +kernel)).inst 62 (by decide +kernel)).proof
 
 private def inner : Rule (stream 41 43 62) (tests 60 (Focus.source 41 43 62)) :=
-  ((allRead.spec.inst 43 (by decide)).inst 62 (by decide)).proof
+  ((allRead.spec.inst 43 (by decide +kernel)).inst 62 (by decide +kernel)).proof
 
 def other := descent.change 60 61
 def far := (stream 41 42 65).change 60 61
 private def outer : Rule far (tests 61 ((Focus.source 41 42 65).change 60 61)) := by
   have h : Seq [] (reading 41 42 65) :=
-    (allRead.spec.inst 42 (by decide)).inst 65 (by decide)
+    (allRead.spec.inst 42 (by decide +kernel)).inst 65 (by decide +kernel)
   have m : Seq [] (all 60 (reading 41 42 65)) := ⟨.generalize 60 h.proof⟩
-  exact (m.inst 61 (by decide)).proof
+  exact (m.inst 61 (by decide +kernel)).proof
 
 def localLaws := conj (wallet 41) (conj (wallet 42) (wallet 44))
 def bounds := conj (small 42) (conj (small 43) (conj (small 45) (small 46)))
@@ -102,9 +102,9 @@ private def initial : Rule start Source.inputs := by
   have w := h.first.first.second.second
   have l := h.second.first.first
   have f : Seq [start] (imp (level 60) (Focus.sub 60 D)) :=
-    a.second.first.inst 60 (by decide)
+    a.second.first.inst 60 (by decide +kernel)
   have g : Seq [start] (imp (level 61) (Focus.sub 61 D)) :=
-    a.second.first.inst 61 (by decide)
+    a.second.first.inst 61 (by decide +kernel)
   have v := (Seq.mp.liftTree derive).mp h.first
   have y := h.first.second.first.second.first.second.second
   have k : Seq [start] (Source.window 42 43 62 46) :=
@@ -121,9 +121,9 @@ private def left : Rule start CommonSquare.leftViews := by
   have i := h.second.first.second.second
   have v := (Seq.mp.liftTree derive).mp h.first
   have f : Seq [start] (imp (level 60) (Focus.sub 60 D)) :=
-    a.second.first.inst 60 (by decide)
+    a.second.first.inst 60 (by decide +kernel)
   have g : Seq [start] (imp (level 61) (Focus.sub 61 D)) :=
-    a.second.first.inst 61 (by decide)
+    a.second.first.inst 61 (by decide +kernel)
   have q := v.second.second.second
   have x := h.second.second
   have u : Seq [start] (TransferImage.view 43 62 45 66) :=
@@ -142,7 +142,7 @@ def bridge : Rule (conj start moved) CommonSquare.data := by
   have v := (Seq.mp.liftTree derive).mp h.first.first
   have g := h.first.first.second.first.second.second.second.first
   have e : Seq [conj start moved]
-      (imp (level 60) (TransferCell.admissible 60 D 44)) := g.inst 60 (by decide)
+      (imp (level 60) (TransferCell.admissible 60 D 44)) := g.inst 60 (by decide +kernel)
   have z := (e.mp h.first.first.first.second.first.first).second.second.second
   exact (Seq.pair ((Seq.mp.liftTree initial).mp h.first)
     (Seq.pair ((Seq.mp.liftTree left).mp h.first) (Seq.pair v.second.first (Seq.pair h.second.first (Seq.pair h.second.second z))))).intro.proof

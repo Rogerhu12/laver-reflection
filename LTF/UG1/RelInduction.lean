@@ -50,24 +50,24 @@ private def separate : Tree (ex 90 law) := by
   let s := all p.domain (ex p.subset p.defining)
   have a : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
   have b : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset)
-      (conj (mem 0 101) (good 0))))) := a.inst 101 (by decide)
-  exact (convert b (q := ex 90 law) (by decide +kernel)).proof
+      (conj (mem 0 101) (good 0))))) := a.inst 101 (by decide +kernel)
+  exact (fastConvert b (q := ex 90 law) (by decide +kernel)).proof
 
 def grammarSmall : Rule language (grammar 100 101) := by
   have h : Seq [language] language := Seq.top
-  have g : Seq [language] (grammar 100 101) := convert h.first (by decide +kernel)
+  have g : Seq [language] (grammar 100 101) := fastConvert h.first (by decide +kernel)
   exact g.intro.proof
 
 def grammarBig : Rule bigLanguage (grammar 70 71) := by
   have h : Seq [bigLanguage] bigLanguage := Seq.top
-  have g : Seq [bigLanguage] (grammar 70 71) := convert h.first (by decide +kernel)
+  have g : Seq [bigLanguage] (grammar 70 71) := fastConvert h.first (by decide +kernel)
   exact g.intro.proof
 
 private def forms : Seq ctx (grammar 100 101) :=
   (Seq.mp.liftTree grammarSmall).mp dataHere.second.second.second.first.first
-private def firstChild : Seq ctx (lawAt 54) := lawHere.inst 54 (by decide)
-private def secondChild : Seq ctx (lawAt 55) := lawHere.inst 55 (by decide)
-private def parentCode : Seq ctx (lawAt 56) := lawHere.inst 56 (by decide)
+private def firstChild : Seq ctx (lawAt 54) := lawHere.inst 54 (by decide +kernel)
+private def secondChild : Seq ctx (lawAt 55) := lawHere.inst 55 (by decide +kernel)
+private def parentCode : Seq ctx (lawAt 56) := lawHere.inst 56 (by decide +kernel)
 
 private def threeNames {p : Formula} (a : Seq ctx p) : Seq ctx (three p) :=
   Seq.gen 54 (Seq.gen 55 (Seq.gen 56 a (clearSlots (by decide +kernel)))
@@ -114,7 +114,7 @@ private def minimal : Rule language (imp (grammar 100 90)
   have h : Seq [language] language := Seq.top
   have f : Seq [language] (all 90 (imp (grammar 100 90)
       (all 106 (imp (mem 106 101) (mem 106 90))))) :=
-    convert h.second (by decide +kernel)
+    fastConvert h.second (by decide +kernel)
   exact f.spec.intro.proof
 
 def inductionRule (base : Atom) (n : Negation) (i : Implication) (q : Universal) :
@@ -122,11 +122,11 @@ def inductionRule (base : Atom) (n : Negation) (i : Implication) (q : Universal)
   have g : Seq ctx (grammar 100 90) := Seq.pair (atoms base)
     (Seq.pair (negatives n) (Seq.pair (implications i) (binders q)))
   have u := ((Seq.mp.liftTree minimal).mp dataHere.second.second.second.first.first).mp g
-  have e : Seq ctx (lawAt 106) := lawHere.inst 106 (by decide)
+  have e : Seq ctx (lawAt 106) := lawHere.inst 106 (by decide +kernel)
   have d : Seq ctx relative := Seq.gen 106 (Seq.intro
     (e.first.weak.mp (u.spec.weak.mp Seq.top)).second) (clearSlots (by decide +kernel))
   have a : Seq [comparisonData] relative :=
-    Seq.obtainEx (Seq.mp.liftTree separate) d (clearSlots (by decide +kernel)) (by decide)
+    Seq.obtainEx (Seq.mp.liftTree separate) d (clearSlots (by decide +kernel)) (by decide +kernel)
   exact a.intro.proof
 
 end RelSyntax

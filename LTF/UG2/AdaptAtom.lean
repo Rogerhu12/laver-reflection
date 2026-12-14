@@ -75,15 +75,15 @@ private def adapt {r : Nat → Nat → Formula} (hr : r = eq ∨ r = mem)
   have h := basic hr p s v hs hv
   have a : Tree (matrix r s v 224 225 (key i) 223) := by
     simpa [show s ≠ 222 by omega,show v ≠ 222 by omega] using
-      inst hr h 222 (key i) (by decide) hi
+      inst hr h 222 (key i) (by decide +kernel) hi
   have b : Tree (matrix r s v 224 225 (key i) (key j)) := by
     simpa [show s ≠ 223 by omega,show v ≠ 223 by omega,show key i ≠ 223 by omega] using
-      inst hr a 223 (key j) (by decide) hj
+      inst hr a 223 (key j) (by decide +kernel) hj
   have c : Tree (matrix r s v x 225 (key i) (key j)) := by
     simpa [show s ≠ 224 by omega,show v ≠ 224 by omega,show key i ≠ 224 by omega,
-      show key j ≠ 224 by omega] using inst hr b 224 x (by decide) (by omega)
+      show key j ≠ 224 by omega] using inst hr b 224 x (by decide +kernel) (by omega)
   simpa [test,show s ≠ 225 by omega,show v ≠ 225 by omega,show key i ≠ 225 by omega,
-    show key j ≠ 225 by omega,show x ≠ 225 by omega] using inst hr c 225 y (by decide) (by omega)
+    show key j ≠ 225 by omega,show x ≠ 225 by omega] using inst hr c 225 y (by decide +kernel) (by omega)
 
 def equals (s v x y i j : Nat) :
     (s = 210 ∨ s = 211) → (v = 3 ∨ v = 4) → 500 ≤ x → 500 ≤ y → Tree (test eq s v x y i j) :=

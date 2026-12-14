@@ -27,9 +27,9 @@ private def values : Seq row (iff cell (Rel cell 30)) := by
   have c : Seq row (points 22 10) := Seq.pair Seq.top Seq.top.weak
   have k := (Seq.mp.liftTree entries).mp h.first
   have x : Seq row (atEntry 8 22 10) :=
-    ((k.inst 8 (by decide)).inst 22 (by decide)).inst 10 (by decide)
+    ((k.inst 8 (by decide +kernel)).inst 22 (by decide +kernel)).inst 10 (by decide +kernel)
   have y : Seq row (atEntry 9 22 10) :=
-    ((k.inst 9 (by decide)).inst 22 (by decide)).inst 10 (by decide)
+    ((k.inst 9 (by decide +kernel)).inst 22 (by decide +kernel)).inst 10 (by decide +kernel)
   have v := h.second.second.second.second.second
   have a := x.mp v.first
   have b := y.mp v.second
@@ -52,9 +52,9 @@ private def values : Seq row (iff cell (Rel cell 30)) := by
 private def compare : Seq context (iff same (Rel same 30)) := by
   have h : Seq context supports := Seq.top.weak
   have t : Seq context (imp (mem 7 30) (all 41 (imp (mem 41 7) (mem 41 30)))) :=
-    h.first.inst 7 (by decide)
+    h.first.inst 7 (by decide +kernel)
   have s : Seq context (imp (mem 22 7) (mem 22 30)) :=
-    (t.mp h.second.second.second.second.first).inst 22 (by decide)
+    (t.mp h.second.second.second.second.first).inst 22 (by decide +kernel)
   have a := values.intro
   have u : Seq context (imp same (Rel same 30)) := by
     have d : Seq (same::context) same := Seq.top
@@ -74,7 +74,7 @@ def abstain : Rule supports (iff agreement (Rel agreement 30)) := by
   have h : Seq [supports] supports := Seq.top
   have a := (Seq.mp.liftTree mapsAbs).mp h.first
   have b : Seq [supports] (atMap 10 6 3) :=
-    ((a.inst 10 (by decide)).inst 6 (by decide)).inst 3 (by decide)
+    ((a.inst 10 (by decide +kernel)).inst 6 (by decide +kernel)).inst 3 (by decide +kernel)
   have z : Seq [supports] (tuple 30 6 3 10) :=
     ((((Seq.mp.liftTree tupleIn).inst 30 (by decide +kernel)).inst 6 (by decide +kernel)).inst
       3 (by decide +kernel)).inst 10 (by decide +kernel)

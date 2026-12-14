@@ -25,19 +25,19 @@ private def restricted : Rule (conj (agrees 111 108) (describes D 41 111))
   have h : Seq Γ p := Seq.top.weak
   have a : Seq Γ (imp (mem 15 D)
       (all 105 (iff (edge 111 15 105) (edge 108 15 105)))) :=
-    h.first.inst 15 (by decide)
+    h.first.inst 15 (by decide +kernel)
   have b : Seq Γ (iff (edge 111 15 18) (edge 108 15 18)) :=
-    (a.mp Seq.top.first).inst 18 (by decide)
+    (a.mp Seq.top.first).inst 18 (by decide +kernel)
   have d : Seq Γ (iff (memberOfValue 111) (memberOfValue 108)) := by
     apply Seq.pair
     · apply Seq.intro
-      apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+      apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
       exact Seq.witness 18 (Seq.pair (b.first.weak.weak.mp Seq.top.first) Seq.top.second)
     · apply Seq.intro
-      apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+      apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
       exact Seq.witness 18 (Seq.pair (b.second.weak.weak.mp Seq.top.first) Seq.top.second)
   have e := TransferCell.chain (h.second.spec.spec.mp Seq.top) d
-  exact (Seq.gen 15 (Seq.gen 16 e.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  exact (Seq.gen 15 (Seq.gen 16 e.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 def facts := conj layered (conj (valid 73 106) TransferImage.description)
 private def useMap (t : Transfer) : Rule facts FiveValues.info := by
@@ -65,25 +65,25 @@ private def choose (t : Transfer) : Seq state (ex 73 FiveValues.info) := by
   have d := (Seq.mp.liftTree restricted).mp (Seq.pair a.second.first b.second)
   have f : Seq state (imp (conj layered (conj (valid 108 106) (describes D 41 108)))
       (FiveValues.info.change 73 108)) :=
-    (Seq.mp.liftTree (.generalize 73 (useMap t))).inst 108 (by decide)
+    (Seq.mp.liftTree (.generalize 73 (useMap t))).inst 108 (by decide +kernel)
   have y := f.mp (Seq.pair h.first (Seq.pair a.first d))
   let p := all 73 (neg FiveValues.info)
   have z : Seq (p::state) p := Seq.top
-  exact Seq.deny y.weak (z.inst 108 (by decide))
+  exact Seq.deny y.weak (z.inst 108 (by decide +kernel))
 
 private def supply (t : Transfer) : Rule source FiveValues.supply := by
   let Γ := [elt 41,source]
   have h : Seq Γ source := Seq.top.weak
   have u : Seq Γ (iff (elt 41) (conj (Height.clean 41) (ex 111 rep))) :=
-    h.second.second.inst 41 (by decide)
+    h.second.second.inst 41 (by decide +kernel)
   have k := (u.first.mp Seq.top).second
   have d : Seq Γ (ex 73 FiveValues.info) := by
-    apply Seq.obtainEx k _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx k _ (fresh (by decide +kernel)) (by decide +kernel)
     have r : Seq (rep::Γ) (iff (mem 111 Height.pool)
-        (conj (mem 111 84) (eligible 111))) := h.second.first.weak.inst 111 (by decide)
+        (conj (mem 111 84) (eligible 111))) := h.second.first.weak.inst 111 (by decide +kernel)
     have f := (r.first.mp Seq.top.first).second
-    exact (Height.unpack [106,107,108] (choose t) (by decide)).intro.mp f
-  exact (Seq.gen 41 d.intro (fresh (by decide))).intro.proof
+    exact (Height.unpack [106,107,108] (choose t) (by decide +kernel)).intro.mp f
+  exact (Seq.gen 41 d.intro (fresh (by decide +kernel))).intro.proof
 
 def geometric (t : Transfer) : Rule carrierData Geometric.input := by
   have h : Seq [carrierData] carrierData := Seq.top

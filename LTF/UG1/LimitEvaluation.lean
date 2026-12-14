@@ -40,7 +40,7 @@ private def readPairs : Tree readPair := by
       (imp (Coordinate.total 50 6) (imp (Coordinate.name 50 51 52)
         (iff (Coordinate.value 50) (mem 51 52)))))))))) :=
     ⟨Tree.generalize 20 (Tree.generalize 21 Coordinate.read)⟩
-  exact (rename (q := readPair) h (by decide +kernel)).proof
+  exact (fastRename (q := readPair) h (by decide +kernel)).proof
 
 private def row66 : Rule (conditions 50 49) (imp (tuple 50 40 51 52 53)
     (iff (query 49 66 40) matrix)) := by
@@ -59,8 +59,8 @@ private def row66 : Rule (conditions 50 49) (imp (tuple 50 40 51 52 53)
   have k61 : Seq Δ (imp (conj (mem 23 6) (mem 20 6)) (imp (Coordinate.total 40 6)
       (imp (conj (query 40 23 53) (query 40 20 51))
         (iff (atom 23 20 50 49 40) (mem 53 51))))) :=
-    (((((Seq.mp.liftTree readPairs).inst 23 (by decide)).inst 20 (by decide)).inst
-      40 (by decide)).inst 53 (by decide)).inst 51 (by decide)
+    (((((Seq.mp.liftTree readPairs).inst 23 (by decide +kernel)).inst 20 (by decide +kernel)).inst
+      40 (by decide +kernel)).inst 53 (by decide +kernel)).inst 51 (by decide +kernel)
   have a61 := chain (e61.mp m.first) (((k61.mp (Seq.pair i23 i20)).mp m.first.first.second).mp
     (Seq.pair e23 e20))
   have e62 : Seq Δ (imp (maps 40 6 50) (eqn 62 (atom 21 20) 50 49 40)) :=
@@ -68,8 +68,8 @@ private def row66 : Rule (conditions 50 49) (imp (tuple 50 40 51 52 53)
   have k62 : Seq Δ (imp (conj (mem 21 6) (mem 20 6)) (imp (Coordinate.total 40 6)
       (imp (conj (query 40 21 52) (query 40 20 51))
         (iff (atom 21 20 50 49 40) (mem 52 51))))) :=
-    (((((Seq.mp.liftTree readPairs).inst 21 (by decide)).inst 20 (by decide)).inst
-      40 (by decide)).inst 52 (by decide)).inst 51 (by decide)
+    (((((Seq.mp.liftTree readPairs).inst 21 (by decide +kernel)).inst 20 (by decide +kernel)).inst
+      40 (by decide +kernel)).inst 52 (by decide +kernel)).inst 51 (by decide +kernel)
   have a62 := chain (e62.mp m.first) (((k62.mp (Seq.pair i21 i20)).mp m.first.first.second).mp
     (Seq.pair e21 e20))
   have e63 : Seq Δ (imp (maps 40 6 50) (eqn 63 (atom 21 23) 50 49 40)) :=
@@ -77,8 +77,8 @@ private def row66 : Rule (conditions 50 49) (imp (tuple 50 40 51 52 53)
   have k63 : Seq Δ (imp (conj (mem 21 6) (mem 23 6)) (imp (Coordinate.total 40 6)
       (imp (conj (query 40 21 52) (query 40 23 53))
         (iff (atom 21 23 50 49 40) (mem 52 53))))) :=
-    (((((Seq.mp.liftTree readPairs).inst 21 (by decide)).inst 23 (by decide)).inst
-      40 (by decide)).inst 52 (by decide)).inst 53 (by decide)
+    (((((Seq.mp.liftTree readPairs).inst 21 (by decide +kernel)).inst 23 (by decide +kernel)).inst
+      40 (by decide +kernel)).inst 52 (by decide +kernel)).inst 53 (by decide +kernel)
   have a63 := chain (e63.mp m.first) (((k63.mp (Seq.pair i21 i23)).mp m.first.first.second).mp
     (Seq.pair e21 e23))
   have e64 : Seq Δ (imp (maps 40 6 50) (eqn 64 (arr 62 63) 50 49 40)) :=
@@ -104,15 +104,15 @@ private def noWitness : Seq (neg (extend 52 51)::pairCtx) (query 49 67 10) := by
   let Ξ := updated 23 10 40 50::Δ
   have s : Seq Ξ (updated 23 10 40 50) := Seq.top
   have a : Seq Ξ (imp (conj (neg (eq 20 23)) (query 10 20 51)) (query 40 20 51)) :=
-    (s.second.inst 20 (by decide)).inst 51 (by decide)
+    (s.second.inst 20 (by decide +kernel)).inst 51 (by decide +kernel)
   have b : Seq Ξ (imp (conj (neg (eq 21 23)) (query 10 21 52)) (query 40 21 52)) :=
-    (s.second.inst 21 (by decide)).inst 52 (by decide)
+    (s.second.inst 21 (by decide +kernel)).inst 52 (by decide +kernel)
   have r := h.first.second.second.second.second
   have x := a.mp (Seq.pair r.first.weak m.second.first.weak)
   have y := b.mp (Seq.pair r.second.first.weak m.second.second.weak)
   have z : Seq Ξ (imp (mem 23 6) (ex 53 (conj (query 40 23 53) (mem 53 50)))) :=
-    ((Seq.mp.liftTree readSlot).mp s.first).inst 23 (by decide)
-  apply Seq.obtainEx (z.mp h.first.second.second.first.weak) _ (fresh (by decide +kernel)) (by decide)
+    ((Seq.mp.liftTree readSlot).mp s.first).inst 23 (by decide +kernel)
+  apply Seq.obtainEx (z.mp h.first.second.second.first.weak) _ (fresh (by decide +kernel)) (by decide +kernel)
   let Ω := conj (query 40 23 53) (mem 53 50)::Ξ
   have t : Seq Ω (tuple 50 40 51 52 53) := Seq.pair s.first.weak
     (Seq.pair x.weak (Seq.pair y.weak Seq.top.first))
@@ -120,7 +120,7 @@ private def noWitness : Seq (neg (extend 52 51)::pairCtx) (query 49 67 10) := by
   apply (((Seq.mp.liftTree row66).mp h.weak.weak).mp t).second.mp
   apply Seq.intro
   apply Seq.deny _ n.weak.weak
-  exact witnessAt 53 (Seq.pair Seq.top.weak Seq.top) (by decide)
+  exact witnessAt 53 (Seq.pair Seq.top.weak Seq.top) (by decide +kernel)
 
 private def withWitness (supply : Tree supplies) :
     Seq (extend 52 51::pairCtx) (neg (query 49 67 10)) := by
@@ -129,17 +129,17 @@ private def withWitness (supply : Tree supplies) :
   have m : Seq Δ (two 50 10 51 52) := Seq.top.weak
   have e := h.second.second.second.second.second.second.second.second.first.spec.mp m.first
   have t : Seq Δ (imp (mem 51 50) (all 41 (imp (mem 41 51) (mem 41 50)))) :=
-    h.second.first.inst 51 (by decide)
+    h.second.first.inst 51 (by decide +kernel)
   have a : Seq Δ (imp (query 10 20 51) (mem 51 50)) :=
-    (m.first.second.inst 20 (by decide)).inst 51 (by decide)
+    (m.first.second.inst 20 (by decide +kernel)).inst 51 (by decide +kernel)
   have k : Seq Δ (imp (mem 53 51) (mem 53 50)) :=
-    (t.mp (a.mp m.second.first)).inst 53 (by decide)
+    (t.mp (a.mp m.second.first)).inst 53 (by decide +kernel)
   have u := ((Seq.mp.liftTree (writeLast.mp supply)).mp h.first).mp m
   let w := conj (mem 53 51) (imp (mem 52 51) (mem 52 53))
-  have v : Seq Δ (ex 53 w) := rename (Seq.top (p := extend 52 51)) (by decide)
-  apply Seq.obtainEx v _ (fresh (by decide +kernel)) (by decide)
+  have v : Seq Δ (ex 53 w) := fastRename (Seq.top (p := extend 52 51)) (by decide +kernel)
+  apply Seq.obtainEx v _ (fresh (by decide +kernel)) (by decide +kernel)
   have f : Seq (w::Δ) w := Seq.top
-  apply Seq.obtainEx (u.weak.mp (k.weak.mp f.first)) _ (fresh (by decide +kernel)) (by decide)
+  apply Seq.obtainEx (u.weak.mp (k.weak.mp f.first)) _ (fresh (by decide +kernel)) (by decide +kernel)
   let z := conj (updated 23 10 40 50) (tuple 50 40 51 52 53)
   have q : Seq (z::w::Δ) z := Seq.top
   have r := ((Seq.mp.liftTree row66).mp h.weak.weak).mp q.second
@@ -168,7 +168,7 @@ private def rowAt (supply : Tree supplies) : Seq oneCtx (imp (mem 52 50)
   have k : Seq Δ (imp (two 50 40 51 52) (iff (query 49 68 40) (extend 52 51))) :=
     ((Seq.mp.liftTree (Tree.generalize 10 (row68 supply))).inst 40 (by decide +kernel)).mp h
   have y : Seq Δ (extend 52 51) := by
-    apply Seq.obtainEx u _ (fresh (by decide +kernel)) (by decide)
+    apply Seq.obtainEx u _ (fresh (by decide +kernel)) (by decide +kernel)
     let p := conj (updated 21 10 40 50) (two 50 40 51 52)
     have d : Seq (p::Δ) p := Seq.top
     exact (k.weak.mp d.second).first.mp ((e.first.weak.mp Seq.top.weak).spec.mp d.first)
@@ -180,23 +180,23 @@ private def allRows (supply : Tree supplies) :
   have h : Seq Δ (conditions 50 49) := Seq.top.weak.weak
   have m : Seq Δ (one 50 10 51) := Seq.top.weak
   have t : Seq Δ (imp (mem 51 50) (all 41 (imp (mem 41 51) (mem 41 50)))) :=
-    h.second.first.inst 51 (by decide)
+    h.second.first.inst 51 (by decide +kernel)
   have a : Seq Δ (imp (query 10 20 51) (mem 51 50)) :=
-    (m.first.second.inst 20 (by decide)).inst 51 (by decide)
+    (m.first.second.inst 20 (by decide +kernel)).inst 51 (by decide +kernel)
   have b := a.mp m.second
-  have r : Seq Δ (imp (mem 71 51) (mem 71 50)) := (t.mp b).inst 71 (by decide)
+  have r : Seq Δ (imp (mem 71 51) (mem 71 50)) := (t.mp b).inst 71 (by decide +kernel)
   have w := Seq.gen 52 (rowAt supply) (fresh (by decide +kernel))
   have c : Seq Δ (imp (mem 51 50) (imp (query 49 69 10) (extend 51 51))) :=
-    w.weak.inst 51 (by decide)
+    w.weak.inst 51 (by decide +kernel)
   have d : Seq Δ (imp (mem 71 50) (imp (query 49 69 10) (extend 71 51))) :=
-    w.weak.inst 71 (by decide)
+    w.weak.inst 71 (by decide +kernel)
   have p : Seq (mem 71 51::Δ) (extend 71 51) :=
     (d.weak.mp (r.weak.mp Seq.top)).mp Seq.top.weak
   have z : Seq Δ (extend 71 51) := by
     let Ξ := neg (extend 71 51)::Δ
     have n : Seq Ξ (neg (mem 71 51)) := Seq.deny (p.intro.weak.weak.mp Seq.top) Seq.top.weak
     apply Seq.raa _ Seq.top
-    apply Seq.obtainEx ((c.mp b).mp Seq.top).weak _ (fresh (by decide +kernel)) (by decide)
+    apply Seq.obtainEx ((c.mp b).mp Seq.top).weak _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 72 (Seq.pair Seq.top.first (Seq.intro (Seq.boom Seq.top n.weak.weak)))
   exact (Seq.gen 71 z (fresh (by decide +kernel))).intro
 
@@ -213,16 +213,16 @@ private def satisfy (supply : Tree supplies) :
   let Ξ := updated 21 10 40 50::Δ
   have u : Seq Ξ (updated 21 10 40 50) := Seq.top
   have a : Seq Ξ (imp (conj (neg (eq 20 21)) (query 10 20 51)) (query 40 20 51)) :=
-    (u.second.inst 20 (by decide)).inst 51 (by decide)
+    (u.second.inst 20 (by decide +kernel)).inst 51 (by decide +kernel)
   have b := a.mp (Seq.pair h.first.second.second.second.first.weak m.second.weak)
   have t : Seq Ξ (imp (mem 21 6) (ex 53 (conj (query 40 21 53) (mem 53 50)))) :=
-    ((Seq.mp.liftTree readSlot).mp u.first).inst 21 (by decide)
+    ((Seq.mp.liftTree readSlot).mp u.first).inst 21 (by decide +kernel)
   have w : Seq Ξ (imp (conditions 50 49)
       (imp (two 50 40 51 53) (iff (query 49 68 40) (extend 53 51)))) :=
     ((Seq.mp.liftTree (Tree.generalize 10 (Tree.generalize 52
       (row68 supply)))).inst 40 (by decide +kernel)).inst 53 (by decide +kernel)
-  have d : Seq Ξ (extend 53 51) := (Seq.top.weak : Seq Ξ (full 51)).inst 53 (by decide)
-  apply Seq.obtainEx (t.mp h.first.second.first.weak) _ (fresh (by decide +kernel)) (by decide)
+  have d : Seq Ξ (extend 53 51) := (Seq.top.weak : Seq Ξ (full 51)).inst 53 (by decide +kernel)
+  apply Seq.obtainEx (t.mp h.first.second.first.weak) _ (fresh (by decide +kernel)) (by decide +kernel)
   exact ((w.mp h.weak).weak.mp (Seq.pair u.first.weak
     (Seq.pair b.weak Seq.top.first))).second.mp d.weak
 

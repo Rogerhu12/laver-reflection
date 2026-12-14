@@ -21,18 +21,18 @@ private def originalBody : Seq ctx (represents 55 58) := Seq.top.weak.weak.weak
 
 private def guardsHere : Seq ctx guards := by
   have a := hypotheses.second.second.first
-  have k : Seq ctx (succMember 54) := a.inst 54 (by decide)
+  have k : Seq ctx (succMember 54) := a.inst 54 (by decide +kernel)
   have i := k.second.mp (Seq.intro (Seq.boom quantifiedArgs.first.first.weak Seq.top))
   have j := (Seq.mp.liftTree newIndex).mp a
   have p : Seq ctx guardPremise := Seq.pair i (Seq.pair j Seq.top.weak.weak)
   have lang := grammarHere hypotheses
   have g : Seq ctx (imp (conj (mem 54 70) (conj (mem 100 70)
       (imp (neg (binary 0 59 54 100)) guardCode))) (mem 59 71)) :=
-    (lang.first.spec.inst 100 (by decide)).inst 59 (by decide)
+    (lang.first.spec.inst 100 (by decide +kernel)).inst 59 (by decide +kernel)
   have m := g.mp (Seq.pair i (Seq.pair j (Seq.intro p.second.second.weak)))
   have q : Seq ctx arrowPremise := Seq.pair m (Seq.pair originalBody.first Seq.top.weak)
   have u : Seq ctx (imp arrowPremise (mem 60 71)) :=
-    ((lang.second.second.first.inst 59 (by decide)).inst 58 (by decide)).inst 60 (by decide)
+    ((lang.second.second.first.inst 59 (by decide +kernel)).inst 58 (by decide +kernel)).inst 60 (by decide +kernel)
   exact Seq.pair p (Seq.pair q (Seq.pair i (Seq.pair (u.mp q) Seq.top)))
 
 private def allLeft : Seq ctx (leftAt 56 57) := by
@@ -46,15 +46,15 @@ private def allLeft : Seq ctx (leftAt 56 57) := by
   have l := (a.weak.mp p.first).second.second.second.second.spec.spec.spec.mp quantifiedArgs.first.weak
   have r : Seq Γ (imp binderPremise (iff (query 72 57 74) (overBig 74 84 72))) :=
     ((b.weak.mp p.second.first).second.second.second.second.spec.inst 60
-      (by decide)).inst 57 (by decide)
+      (by decide +kernel)).inst 57 (by decide +kernel)
   have smallReading : Seq Γ (iff (query 102 56 104) (overSmall 104 30 102)) :=
-    convert l (by decide +kernel)
+    fastConvert l (by decide +kernel)
   have aux : Seq Γ (padData 104 74 30 84) :=
     Seq.pair h.second.second.first.weak (Seq.pair quantifiedArgs.first.first.weak
       (Seq.pair h.first.first.second.weak p))
   have test := ((Seq.mp.liftTree conditionLeft).mp largeData).mp guardsHere
   have obs : Seq ctx (reading 47 48 30 84 102 72 55 58) :=
-    convert originalBody.second.first (by decide +kernel)
+    fastConvert originalBody.second.first (by decide +kernel)
   have step := (((Seq.mp.liftTree sourceBranch).mp aux).mp test.weak).mp obs.weak
   have y := r.mp guardsHere.second.second.weak
   have z := chainRead smallReading (chainRead step (flipRead y))
@@ -71,15 +71,15 @@ private def allRight : Seq ctx (rightAt 56 57) := by
   have l := (a.weak.mp p.first).second.second.second.second.spec.spec.spec.mp quantifiedArgs.first.weak
   have r : Seq Γ (imp binderPremise (iff (query 73 57 75) (overBig 75 85 73))) :=
     ((b.weak.mp p.second.first).second.second.second.second.spec.inst 60
-      (by decide)).inst 57 (by decide)
+      (by decide +kernel)).inst 57 (by decide +kernel)
   have smallReading : Seq Γ (iff (query 103 56 105) (overSmall 105 91 103)) :=
-    convert l (by decide +kernel)
+    fastConvert l (by decide +kernel)
   have aux : Seq Γ (padData 105 75 91 85) :=
     Seq.pair h.second.second.first.weak (Seq.pair quantifiedArgs.first.first.weak
       (Seq.pair h.first.second.weak p))
   have test := ((Seq.mp.liftTree conditionRight).mp largeData).mp guardsHere
   have obs : Seq ctx (reading 47 48 91 85 103 73 55 58) :=
-    convert originalBody.second.second (by decide +kernel)
+    fastConvert originalBody.second.second (by decide +kernel)
   have step := (((Seq.mp.liftTree targetBranch).mp aux).mp test.weak).mp obs.weak
   have y := r.mp guardsHere.second.second.weak
   have z := chainRead smallReading (chainRead step (flipRead y))
@@ -87,25 +87,25 @@ private def allRight : Seq ctx (rightAt 56 57) := by
 
 def quantifier : Universal := by
   have t : Seq ctx (imp binderPremise (mem 57 71)) :=
-    ((grammarHere hypotheses).second.second.second.spec.inst 60 (by decide)).inst 57 (by decide)
+    ((grammarHere hypotheses).second.second.second.spec.inst 60 (by decide +kernel)).inst 57 (by decide +kernel)
   have v : Seq ctx (represents 56 57) := Seq.pair (t.mp guardsHere.second.second)
     (Seq.pair allLeft allRight)
   let Γ := [allArgs,comparisonData]
   have n : Seq Γ allArgs := Seq.top
-  have a : Seq Γ (ex 58 (represents 55 58)) := convert n.second (by decide +kernel)
+  have a : Seq Γ (ex 58 (represents 55 58)) := fastConvert n.second (by decide +kernel)
   have b : Seq Γ (ex 59 guardCode) :=
-    convert ((Seq.mp.liftTree (binaryExists 1)).spec.inst 100 (by decide)) (by decide)
+    fastConvert ((Seq.mp.liftTree (binaryExists 1)).spec.inst 100 (by decide +kernel)) (by decide +kernel)
   have c : Seq Γ (ex 60 arrowCode) :=
-    convert (((Seq.mp.liftTree (binaryExists 3)).inst 59 (by decide)).inst 58
-      (by decide)) (by decide)
+    fastConvert (((Seq.mp.liftTree (binaryExists 3)).inst 59 (by decide +kernel)).inst 58
+      (by decide +kernel)) (by decide +kernel)
   have d : Seq Γ (ex 57 binderCode) :=
-    convert ((Seq.mp.liftTree (binaryExists 4)).spec.inst 60 (by decide)) (by decide)
+    fastConvert ((Seq.mp.liftTree (binaryExists 4)).spec.inst 60 (by decide +kernel)) (by decide +kernel)
   have z : Seq Γ (good 56) := by
-    apply Seq.obtainEx a _ (clearSlots (by decide +kernel)) (by decide)
-    apply Seq.obtainEx b.weak _ (clearSlots (by decide +kernel)) (by decide)
-    apply Seq.obtainEx c.weak.weak _ (clearSlots (by decide +kernel)) (by decide)
-    apply Seq.obtainEx d.weak.weak.weak _ (clearSlots (by decide +kernel)) (by decide)
-    exact existsAt 57 v (by decide)
+    apply Seq.obtainEx a _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx b.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx c.weak.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx d.weak.weak.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    exact existsAt 57 v (by decide +kernel)
   exact z.intro.intro.proof
 
 end RelSyntax

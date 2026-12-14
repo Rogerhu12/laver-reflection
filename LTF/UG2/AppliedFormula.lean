@@ -1,4 +1,5 @@
 import LTF.UG2.FrameTuple
+import LTF.C.FastAlpha
 import LTF.UG2.FixedFormula
 
 /-! Specialize the fixed-formula rule to the actual restricted graph.
@@ -77,7 +78,7 @@ def raised (p : Formula) (l : allowedNames p = true) (k : freeNames p = true)
       (applied p l k h))))))))⟩
 
 def rename {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
-    (ok : Alpha.check 96 p q = true) : Seq Γ q :=
-  (Seq.mp.liftTree (Alpha.sound 96 p q ok)).mp d
+    (ok : FastAlpha.agrees (max p.bound q.bound) p q) : Seq Γ q :=
+  (Seq.mp.liftTree (FastAlpha.convert (max p.bound q.bound) p q ok)).mp d
 
 end LTF.UG2.AppliedFormula

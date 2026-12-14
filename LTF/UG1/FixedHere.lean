@@ -5,7 +5,7 @@ namespace LTF.UG1.Fixed
 open LTF.C LTF.C.Hilbert LTF.U1
 open LTF.C.Hilbert.Formula
 open LTF.U1.Geometry (seed restricted)
-open LTF.UG1.Limit (rename actual)
+open LTF.UG1.Limit (fastRename actual)
 set_option maxRecDepth 8192
 
 private def ranks (a b : Nat) :=
@@ -16,12 +16,12 @@ private def fromSeed : Rule seed (((context.change 3 84).change 4 85).change 5 8
   have r := h.second.first
   have t := Tree.generalize 1 (Tree.generalize 3 OpenB.transitiveDomain)
   have l : Seq [seed] (imp (ranks 82 84) (Endpoint.trans 84)) :=
-    ((Seq.mp.liftTree t).inst 82 (by decide)).inst 84 (by decide)
+    ((Seq.mp.liftTree t).inst 82 (by decide +kernel)).inst 84 (by decide +kernel)
   have u : Seq [seed] (imp (ranks 83 85) (Endpoint.trans 85)) :=
-    ((Seq.mp.liftTree t).inst 83 (by decide)).inst 85 (by decide)
-  have x := l.mp (rename (Seq.pair r.first r.second.second.second.second.first)
+    ((Seq.mp.liftTree t).inst 83 (by decide +kernel)).inst 85 (by decide +kernel)
+  have x := l.mp (fastRename (Seq.pair r.first r.second.second.second.second.first)
     (by decide +kernel))
-  have y := u.mp (rename (Seq.pair r.second.first r.second.second.second.second.second)
+  have y := u.mp (fastRename (Seq.pair r.second.first r.second.second.second.second.second)
     (by decide +kernel))
   have e := (Seq.mp.liftTree actual).mp h
   exact (Seq.pair x (Seq.pair y e)).intro.proof

@@ -32,20 +32,20 @@ private def decode (e : Bool) : Tree (pairRule e) := by
   have h : Seq Δ k := Seq.top
   have m : Seq Δ i := Seq.top.weak.weak
   have u : Seq Δ (imp (Coordinate.total 10 6) (Coordinate.single 10 6)) :=
-    ((Seq.mp.liftTree Coordinate.unique).inst 10 (by decide)).inst 6 (by decide)
+    ((Seq.mp.liftTree Coordinate.unique).inst 10 (by decide +kernel)).inst 6 (by decide +kernel)
   have a : Seq Δ (imp (mem 56 6) (Coordinate.singleAt 10 56)) :=
-    (u.mp Seq.top.weak).inst 56 (by decide)
+    (u.mp Seq.top.weak).inst 56 (by decide +kernel)
   have b : Seq Δ (imp (mem 57 6) (Coordinate.singleAt 10 57)) :=
-    (u.mp Seq.top.weak).inst 57 (by decide)
+    (u.mp Seq.top.weak).inst 57 (by decide +kernel)
   have x : Seq Δ (imp (query 10 56 45) (imp (query 10 56 58) (eq 45 58))) :=
-    ((a.mp m.first).inst 45 (by decide)).inst 58 (by decide)
+    ((a.mp m.first).inst 45 (by decide +kernel)).inst 58 (by decide +kernel)
   have y : Seq Δ (imp (query 10 57 46) (imp (query 10 57 59) (eq 46 59))) :=
-    ((b.mp m.second).inst 46 (by decide)).inst 59 (by decide)
+    ((b.mp m.second).inst 46 (by decide +kernel)).inst 59 (by decide +kernel)
   let test := ex 45 (ex 46 (pair e))
   have l : Seq Δ (imp test (compareAt e 58 59)) := by
     apply Seq.intro
-    apply Seq.obtainEx Seq.top _ (fresh (by cases e <;> decide)) (by cases e <;> decide)
-    apply Seq.obtainEx Seq.top _ (fresh (by cases e <;> decide)) (by cases e <;> decide)
+    apply Seq.obtainEx Seq.top _ (fresh (by cases e <;> decide +kernel)) (by cases e <;> decide +kernel)
+    apply Seq.obtainEx Seq.top _ (fresh (by cases e <;> decide +kernel)) (by cases e <;> decide +kernel)
     let Θ := pair e::ex 46 (pair e)::test::Δ
     have d : Seq Θ (pair e) := Seq.top
     have f := (x.weak.weak.weak.mp d.first).mp h.first.weak.weak.weak
@@ -54,7 +54,7 @@ private def decode (e : Bool) : Tree (pairRule e) := by
   have r : Seq Δ (imp (compareAt e 58 59) test) := by
     apply Seq.intro
     cases e <;> exact witnessAt 58 (witnessAt 59
-      (Seq.pair h.first.weak (Seq.pair h.second.weak Seq.top)) (by decide)) (by decide)
+      (Seq.pair h.first.weak (Seq.pair h.second.weak Seq.top)) (by decide +kernel)) (by decide +kernel)
   have z : Seq [] (onPair e 56 57 58 59) := by
     cases e <;> exact (Seq.pair l r).intro.intro.intro
   exact Tree.generalize 56 (Tree.generalize 57 (Tree.generalize 58 (Tree.generalize 59 z.proof)))

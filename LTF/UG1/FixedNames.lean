@@ -74,18 +74,18 @@ private def nextFacts (d : Seq Γ (facts ns i)) (s : Seq Γ (succAt i j))
 
 private def successor : Tree (all 60 (ex 65 (succAt 60 65))) := by
   have a : Seq [] (ex 65 (Junk.add 60 60 65)) :=
-    (Seq.mp.liftTree Junk.adjoin).spec.inst 60 (by decide)
+    (Seq.mp.liftTree Junk.adjoin).spec.inst 60 (by decide +kernel)
   let p := Junk.add 60 60 65
   have h : Seq [p] p := Seq.top
   have k : Seq [p] (conj (imp (mem 7 60) (mem 7 65))
-      (imp (mem 7 65) (imp (neg (mem 7 60)) (eq 7 60)))) := h.second.inst 7 (by decide)
+      (imp (mem 7 65) (imp (neg (mem 7 60)) (eq 7 60)))) := h.second.inst 7 (by decide +kernel)
   have t : Seq [p] (imp (imp (neg (mem 7 60)) (eq 7 60)) (mem 7 65)) := by
     let Δ := [neg (mem 7 65),imp (neg (mem 7 60)) (eq 7 60),p]
     have n : Seq Δ (neg (mem 7 65)) := Seq.top
     have l : Seq Δ (imp (neg (mem 7 60)) (eq 7 60)) := Seq.top.weak
     have u := l.mp (Seq.deny (k.first.weak.weak.weak.mp Seq.top) n.weak)
     exact Seq.intro (Seq.raa h.first.weak.weak (eqMove u n rfl))
-  have g := Seq.gen 7 (Seq.pair k.second t) (fresh (by decide))
+  have g := Seq.gen 7 (Seq.pair k.second t) (fresh (by decide +kernel))
   exact Tree.generalize 60 ((Stage.liftEx 65 g.intro.proof).mp a.proof)
 
 private def nat (i : Nat) := Statement.inductiveAtZero.change 0 i
@@ -121,9 +121,9 @@ private def liftMany {p q : Formula} (d : Rule p q) :
   | i::vs => Stage.liftEx i (liftMany d vs)
 
 private def start : Tree (ex 70 (stage 70 [])) := by
-  have z : Seq [] (ex 70 (vacuous 70)) := Limit.rename (Seq.ax .empty) (by decide)
+  have z : Seq [] (ex 70 (vacuous 70)) := Limit.fastRename (Seq.ax .empty) (by decide +kernel)
   have k : Seq [vacuous 70] (imp (vacuous 70) (nat 70)) :=
-    (Seq.mp.liftTree Induction.natBase).inst 70 (by decide)
+    (Seq.mp.liftTree Induction.natBase).inst 70 (by decide +kernel)
   have b : Seq [vacuous 70] (stage 70 []) :=
     Seq.pair (k.mp Seq.top) (Seq.pair (Seq.ax (.refl 60)) (Seq.ax (.refl 60)))
   exact (Stage.liftEx 70 b.intro.proof).mp z.proof
@@ -151,6 +151,6 @@ def stock := Height.block names.reverse (ex 6 record)
 def getNames : Tree stock := by
   have t : Rule (stage 95 (ords 25)) (ex 6 record) :=
     advance (i := 95) (j := 6) (ns := ords 25) (by decide +kernel)
-  exact (liftMany t names.reverse).mp (count 25 (by decide))
+  exact (liftMany t names.reverse).mp (count 25 (by decide +kernel))
 
 end LTF.UG1.Fixed

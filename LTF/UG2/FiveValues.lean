@@ -34,12 +34,12 @@ private def levelsAt (x : Fin 140) := imp (level x) (conj (mem x D)
 private def choose : Rule arguments levels := by
   have h : Seq [arguments] arguments := Seq.top
   have s := h.second.first.second.second
-  have m : Seq [arguments] (levelsAt 60) := s.inst 60 (by decide)
-  have n : Seq [arguments] (levelsAt 61) := s.inst 61 (by decide)
+  have m : Seq [arguments] (levelsAt 60) := s.inst 60 (by decide +kernel)
+  have n : Seq [arguments] (levelsAt 61) := s.inst 61 (by decide +kernel)
   have a := m.mp h.first.first.second.first.first
   have b := n.mp h.first.first.second.second.first.first
-  have d : Seq [arguments] (ex 69 lower) := Alpha.convert a.second.second.second (by decide)
-  have e : Seq [arguments] (ex 70 upper) := Alpha.convert b.second.second.second (by decide)
+  have d : Seq [arguments] (ex 69 lower) := Alpha.convert a.second.second.second (by decide +kernel)
+  have e : Seq [arguments] (ex 70 upper) := Alpha.convert b.second.second.second (by decide +kernel)
   exact (Seq.pair d (Seq.pair e (Seq.pair (Seq.pair a.second.second.first
     b.second.second.first) b.first))).intro.proof
 
@@ -50,22 +50,22 @@ private def pick : Rule arguments (block list values) := by
   have h : Seq [arguments] arguments := Seq.top
   have c := (Seq.mp.liftTree choose).mp h
   have s := h.second.first.first
-  have m : Seq [arguments] (imp (mem 62 D) (ex 85 (value 62 85))) := s.inst 62 (by decide)
-  have n : Seq [arguments] (imp (mem 64 D) (ex 85 (value 64 85))) := s.inst 64 (by decide)
-  have k : Seq [arguments] (imp (mem 65 D) (ex 85 (value 65 85))) := s.inst 65 (by decide)
-  have u : Seq [arguments] (levelsAt 61) := h.second.first.second.second.inst 61 (by decide)
+  have m : Seq [arguments] (imp (mem 62 D) (ex 85 (value 62 85))) := s.inst 62 (by decide +kernel)
+  have n : Seq [arguments] (imp (mem 64 D) (ex 85 (value 64 85))) := s.inst 64 (by decide +kernel)
+  have k : Seq [arguments] (imp (mem 65 D) (ex 85 (value 65 85))) := s.inst 65 (by decide +kernel)
+  have u : Seq [arguments] (levelsAt 61) := h.second.first.second.second.inst 61 (by decide +kernel)
   have t := (u.mp h.first.first.second.second.first.first).second.first
-  have w : Seq [arguments] (imp (mem 62 61) (mem 62 D)) := t.inst 62 (by decide)
+  have w : Seq [arguments] (imp (mem 62 61) (mem 62 D)) := t.inst 62 (by decide +kernel)
   have z := h.first.second.second.second
-  have a : Seq [arguments] (ex 66 (value 62 66)) := Alpha.convert (m.mp (w.mp z.first)) (by decide)
-  have b : Seq [arguments] (ex 67 (value 64 67)) := Alpha.convert (n.mp z.second.second.first) (by decide)
-  have e : Seq [arguments] (ex 68 (value 65 68)) := Alpha.convert (k.mp z.second.second.second) (by decide)
+  have a : Seq [arguments] (ex 66 (value 62 66)) := Alpha.convert (m.mp (w.mp z.first)) (by decide +kernel)
+  have b : Seq [arguments] (ex 67 (value 64 67)) := Alpha.convert (n.mp z.second.second.first) (by decide +kernel)
+  have e : Seq [arguments] (ex 68 (value 65 68)) := Alpha.convert (k.mp z.second.second.second) (by decide +kernel)
   have d : Seq [arguments] (block list values) := by
-    apply Seq.obtainEx a _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx b.weak _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx e.weak.weak _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx c.first.weak.weak.weak _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx c.second.first.weak.weak.weak.weak _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx a _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx b.weak _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx e.weak.weak _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx c.first.weak.weak.weak _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx c.second.first.weak.weak.weak.weak _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 66 (Seq.witness 67 (Seq.witness 68 (Seq.witness 69 (Seq.witness 70
       (Seq.pair Seq.top.weak.weak.weak.weak (Seq.pair Seq.top.weak.weak.weak
         (Seq.pair Seq.top.weak.weak (Seq.pair Seq.top.weak Seq.top))))))))
@@ -95,17 +95,17 @@ private def result := block CommonSquare.slots Geometric.witness
 private def close : Rule arguments result := by
   have h : Seq [values,arguments] arguments := Seq.top.weak
   have w := (Seq.mp.liftTree setup).mp (Seq.pair Seq.top h)
-  have k := Height.unpack list (Geometric.packSlots w CommonSquare.slots) (by decide)
+  have k := Height.unpack list (Geometric.packSlots w CommonSquare.slots) (by decide +kernel)
   exact (k.intro.mp ((Seq.mp.liftTree pick).mp Seq.top)).intro.proof
 
 private def join : Rule (conj choice (ex 73 info)) result := by
   let p := conj choice (ex 73 info)
   have h : Seq [p] p := Seq.top
   have d : Seq [p] result := by
-    apply Seq.obtainEx h.second _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx h.second _ (fresh (by decide +kernel)) (by decide +kernel)
     have a : Seq [selectedSets,info,p] info := Seq.top.weak
     have b := (Seq.mp.liftTree close).mp (Seq.pair Seq.top a)
-    exact (Height.unpack Aperture.slots b (by decide)).intro.mp h.first.weak
+    exact (Height.unpack Aperture.slots b (by decide +kernel)).intro.mp h.first.weak
   exact d.intro.proof
 
 def family : Rule (conj layered supply) Geometric.family := by
@@ -114,10 +114,10 @@ def family : Rule (conj layered supply) Geometric.family := by
   have a := ((Seq.mp.liftTree Aperture.build).mp h.first).spec.spec.mp Seq.top
   have b := h.second.spec.mp Seq.top.weak
   have d := (Seq.mp.liftTree join).mp (Seq.pair a b)
-  have z := Seq.gen 15 (Seq.gen 16 d.intro (fresh (by decide))) (fresh (by decide))
-  have u := Seq.gen 45 (Seq.gen 46 z (fresh (by decide))) (fresh (by decide))
-  have v := Seq.gen 42 (Seq.gen 43 u (fresh (by decide))) (fresh (by decide))
-  exact (Seq.gen 41 v.intro (fresh (by decide))).intro.proof
+  have z := Seq.gen 15 (Seq.gen 16 d.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))
+  have u := Seq.gen 45 (Seq.gen 46 z (fresh (by decide +kernel))) (fresh (by decide +kernel))
+  have v := Seq.gen 42 (Seq.gen 43 u (fresh (by decide +kernel))) (fresh (by decide +kernel))
+  exact (Seq.gen 41 v.intro (fresh (by decide +kernel))).intro.proof
 
 def enough : Rule (conj layered supply) Geometric.input := by
   have h : Seq [conj layered supply] (conj layered supply) := Seq.top

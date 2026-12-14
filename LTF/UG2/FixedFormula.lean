@@ -69,20 +69,20 @@ private def tested (l : legal p) (k : uses p) :
     lookup (b := 500) t.second.first i (k i (List.mem_filter.mpr ⟨a,b⟩))⟩
   have v : Bind Δ p 600 211 4 := ⟨h.first,w.first,fun i a b =>
     lookup (b := 600) w.second.first i (k i (List.mem_filter.mpr ⟨a,b⟩))⟩
-  have a := Bindings.applyAt (s := 210) (t := 211) (Bindings.adequacy p l 500 3 8 (by decide) (.inl rfl))
+  have a := Bindings.applyAt (s := 210) (t := 211) (Bindings.adequacy p l 500 3 8 (by decide +kernel) (.inl rfl))
     (.inl ⟨rfl,rfl⟩) u
-  have b := Bindings.applyAt (s := 211) (t := 210) (Bindings.adequacy p l 600 4 9 (by decide) (.inr rfl))
+  have b := Bindings.applyAt (s := 211) (t := 210) (Bindings.adequacy p l 600 4 9 (by decide +kernel) (.inr rfl))
     (.inr ⟨rfl,rfl⟩) v
   have m : Seq Δ (imp (mem 250 7) (iff (query 8 250 210) (query 9 250 211))) :=
-    w.second.second.inst 250 (by decide)
+    w.second.second.inst 250 (by decide +kernel)
   have f := chain (c.second.first.spec.mp t.first) a
   have g := chain (c.second.second.second.second.spec.mp w.first) b
   exact chain (flip f) (chain (m.mp c.first) g)
 
 private theorem free (p : Formula) {x : Nat} (f : 4 < x) (g : x < 500) :
     (result p).occurs x = false := by
-  have u := Bindings.valuesFree (v := 3) (b := 500) p (by decide) g (by omega)
-  have v := Bindings.valuesFree (v := 4) (b := 600) p (by decide) g (by omega)
+  have u := Bindings.valuesFree (v := 3) (b := 500) p (by decide +kernel) g (by omega)
+  have v := Bindings.valuesFree (v := 4) (b := 600) p (by decide +kernel) g (by omega)
   simp [result,iff,conj,occurs,u,v]
 
 private def strip {a : Formula} (vs : List Nat) (d : Seq (a::Γ) (result p))
@@ -100,7 +100,7 @@ private def agreement (l : legal p) (k : uses p) : Rule context (result p) := by
   have h : Seq [answer,context] context := Seq.top.weak
   have z := (Seq.mp.liftTree CodeLaws.get).mp h.second.second.first
   have d := (Seq.mp.liftTree (CodeSyntax.construct p l)).mp (Seq.pair h.first z)
-  have t := Seq.obtainEx d (tested l k) (fresh (by decide +kernel)) (free p (by decide) (by decide))
+  have t := Seq.obtainEx d (tested l k) (fresh (by decide +kernel)) (free p (by decide +kernel) (by decide +kernel))
   have v := strip [210,211] t (by decide +kernel)
   exact (v.intro.mp ((Seq.mp.liftTree (Δ := [context]) tuples).mp Seq.top)).intro.proof
 

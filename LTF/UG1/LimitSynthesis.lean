@@ -87,55 +87,55 @@ def synthesis : Rule (conj slots constructors) (Height.block names compiled) := 
     (h.second.second.second.second.inst 21 (by decide +kernel)).inst 68 (by decide +kernel)
   have d : Seq Γ60 (Height.block names compiled) := by
     have c61 : Seq Γ60 (ex 61 (node 61 (atom 23 20))) :=
-      rename (f61.mp
+      fastRename (f61.mp
         (Seq.pair s23 s20)) (by decide +kernel)
     apply Seq.obtainEx c61 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ61 := node 61 (atom 23 20)::Γ60
     have n61 : Seq Γ61 (node 61 (atom 23 20)) := Seq.top
     have c62 : Seq Γ61 (ex 62 (node 62 (atom 21 20))) :=
-      rename (f62.weak.mp
+      fastRename (f62.weak.mp
         (Seq.pair s21.weak s20.weak)) (by decide +kernel)
     apply Seq.obtainEx c62 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ62 := node 62 (atom 21 20)::Γ61
     have n62 : Seq Γ62 (node 62 (atom 21 20)) := Seq.top
     have c63 : Seq Γ62 (ex 63 (node 63 (atom 21 23))) :=
-      rename (f63.weak.weak.mp
+      fastRename (f63.weak.weak.mp
         (Seq.pair s21.weak.weak s23.weak.weak)) (by decide +kernel)
     apply Seq.obtainEx c63 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ63 := node 63 (atom 21 23)::Γ62
     have n63 : Seq Γ63 (node 63 (atom 21 23)) := Seq.top
     have c64 : Seq Γ63 (ex 64 (node 64 (arr 62 63))) :=
-      rename (f64.weak.weak.weak.mp
+      fastRename (f64.weak.weak.weak.mp
         (Seq.pair n62.first.weak n63.first)) (by decide +kernel)
     apply Seq.obtainEx c64 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ64 := node 64 (arr 62 63)::Γ63
     have n64 : Seq Γ64 (node 64 (arr 62 63)) := Seq.top
     have c65 : Seq Γ64 (ex 65 (node 65 (notAt 64))) :=
-      rename (f65.weak.weak.weak.weak.mp
+      fastRename (f65.weak.weak.weak.weak.mp
         n64.first) (by decide +kernel)
     apply Seq.obtainEx c65 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ65 := node 65 (notAt 64)::Γ64
     have n65 : Seq Γ65 (node 65 (notAt 64)) := Seq.top
     have c66 : Seq Γ65 (ex 66 (node 66 (arr 61 65))) :=
-      rename (f66.weak.weak.weak.weak.weak.mp
+      fastRename (f66.weak.weak.weak.weak.weak.mp
         (Seq.pair n61.first.weak.weak.weak.weak n65.first)) (by decide +kernel)
     apply Seq.obtainEx c66 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ66 := node 66 (arr 61 65)::Γ65
     have n66 : Seq Γ66 (node 66 (arr 61 65)) := Seq.top
     have c67 : Seq Γ66 (ex 67 (node 67 (univ 23 66))) :=
-      rename (f67.weak.weak.weak.weak.weak.weak.mp
+      fastRename (f67.weak.weak.weak.weak.weak.weak.mp
         (Seq.pair s23.weak.weak.weak.weak.weak.weak n66.first)) (by decide +kernel)
     apply Seq.obtainEx c67 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ67 := node 67 (univ 23 66)::Γ66
     have n67 : Seq Γ67 (node 67 (univ 23 66)) := Seq.top
     have c68 : Seq Γ67 (ex 68 (node 68 (notAt 67))) :=
-      rename (f68.weak.weak.weak.weak.weak.weak.weak.mp
+      fastRename (f68.weak.weak.weak.weak.weak.weak.weak.mp
         n67.first) (by decide +kernel)
     apply Seq.obtainEx c68 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ68 := node 68 (notAt 67)::Γ67
     have n68 : Seq Γ68 (node 68 (notAt 67)) := Seq.top
     have c69 : Seq Γ68 (ex 69 (node 69 (univ 21 68))) :=
-      rename (f69.weak.weak.weak.weak.weak.weak.weak.weak.mp
+      fastRename (f69.weak.weak.weak.weak.weak.weak.weak.weak.mp
         (Seq.pair s21.weak.weak.weak.weak.weak.weak.weak.weak n68.first)) (by decide +kernel)
     apply Seq.obtainEx c69 _ (fresh (by decide +kernel)) (by decide +kernel)
     let Γ69 := node 69 (univ 21 68)::Γ68

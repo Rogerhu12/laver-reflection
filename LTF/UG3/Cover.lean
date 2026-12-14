@@ -85,7 +85,7 @@ def beforeProducts : Rule carrierData (tests D (ex 121 commonLayer)) := by
   let r := IdentityDiagonal.rankData
   have h : Seq [r] (imp (inSquare D) RankSquare.square) := ⟨RankSquare.common⟩
   have t : Seq [r] (imp (inSquare D) (ex 121 commonLayer)) :=
-    (Seq.mp.liftTree (Alpha.sound 3 (imp (inSquare D) RankSquare.square)
+    (Seq.mp.liftTree (Alpha.sound 4 (imp (inSquare D) RankSquare.square)
       (imp (inSquare D) (ex 121 commonLayer)) (by decide +kernel))).mp h
   have u := Seq.gen 16 t (fresh (by decide +kernel))
   have w := Seq.gen 15 u (fresh (by decide +kernel))

@@ -23,22 +23,22 @@ theorem fresh {i : Nat} {Γ : List Formula}
 def power (x y : Nat) := all 55 (iff (mem 55 y) (RankRule.sub 55 x))
 def powerSet : Tree (all 60 (ex 61 (power 60 61))) := by
   have h : Seq [] (ex 61 (power 60 61)) := Alpha.convert
-    ((Seq.ax .power).inst 60 (by decide)) (by decide)
+    ((Seq.ax .power).inst 60 (by decide +kernel)) (by decide +kernel)
   exact Tree.generalize 60 h.proof
 
 def superset : Tree (all 60 (ex 61 (cover 60 61))) := by
   have d : Seq [power 60 61] (power 60 61) := Seq.top
-  have k := Seq.gen 55 d.spec.second (fresh (by decide))
+  have k := Seq.gen 55 d.spec.second (fresh (by decide +kernel))
   exact Tree.generalize 60 ((Stage.liftEx 61 k.intro.proof).mp powerSet.specSelf)
 
 def caps := conj (cover 60 61) (cover 61 62)
 private def supply : Tree (ex 61 (ex 62 caps)) := by
   have n : Seq [] (all 60 (ex 61 (cover 60 61))) := ⟨superset⟩
-  have m : Seq [] (all 60 (ex 62 (cover 60 62))) := Alpha.convert n (by decide)
-  have e : Seq [] (ex 62 (cover 61 62)) := m.inst 61 (by decide)
+  have m : Seq [] (all 60 (ex 62 (cover 60 62))) := Alpha.convert n (by decide +kernel)
+  have e : Seq [] (ex 62 (cover 61 62)) := m.inst 61 (by decide +kernel)
   have d : Seq [] (ex 61 (ex 62 caps)) := by
-    apply Seq.obtainEx n.spec _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx e.weak _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx n.spec _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx e.weak _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 61 (Seq.witness 62 (Seq.pair Seq.top.weak Seq.top))
   exact d.proof
 
@@ -46,7 +46,7 @@ def canon : Tree (iff (query 23 110 112) (edge 23 110 112)) := by
   have d : Seq [] (all 20 (all 21 (all 22
       (iff (query 20 21 22) (edge 20 21 22))))) :=
     ⟨.generalize 20 (.generalize 21 (.generalize 22 EntryCanon.canonical))⟩
-  exact (((d.inst 23 (by decide)).inst 110 (by decide)).inst 112 (by decide)).proof
+  exact (((d.inst 23 (by decide +kernel)).inst 110 (by decide +kernel)).inst 112 (by decide +kernel)).proof
 
 private def matching : Tree (imp (op 16 114 115) (imp (op 16 110 112)
     (conj (eq 114 110) (eq 115 112)))) := by
@@ -54,14 +54,14 @@ private def matching : Tree (imp (op 16 114 115) (imp (op 16 110 112)
       (imp (op 30 31 32) (imp (op 30 33 34) (conj (eq 31 33) (eq 32 34))))))))) :=
     ⟨.generalize 30 (.generalize 31 (.generalize 32
       (.generalize 33 (.generalize 34 Ordered.inject))))⟩
-  exact (((((d.inst 16 (by decide)).inst 114 (by decide)).inst 115
-    (by decide)).inst 110 (by decide)).inst 112 (by decide)).proof
+  exact (((((d.inst 16 (by decide +kernel)).inst 114 (by decide +kernel)).inst 115
+    (by decide +kernel)).inst 110 (by decide +kernel)).inst 112 (by decide +kernel)).proof
 
 private def pair : Tree (ex 16 (op 16 110 112)) := by
   have d : Seq [] (all 31 (all 32 (ex 30 (op 30 31 32)))) :=
     ⟨.generalize 31 (.generalize 32 SlotPair.pair)⟩
   have h : Seq [] (ex 16 (op 16 110 112)) :=
-    Alpha.convert ((d.inst 110 (by decide)).inst 112 (by decide)) (by decide)
+    Alpha.convert ((d.inst 110 (by decide +kernel)).inst 112 (by decide +kernel)) (by decide +kernel)
   exact h.proof
 
 def inside : Tree (imp caps (imp (conj (mem 110 60) (mem 112 60))
@@ -69,7 +69,7 @@ def inside : Tree (imp caps (imp (conj (mem 110 60) (mem 112 60))
   have d : Seq [] (all 34 (all 37 (all 38 (imp caps
       (imp (conj (mem 37 60) (mem 38 60)) (imp (op 34 37 38) (mem 34 62))))))) :=
     ⟨.generalize 34 (.generalize 37 (.generalize 38 PairEnvelope.boundPair))⟩
-  exact (((d.inst 16 (by decide)).inst 110 (by decide)).inst 112 (by decide)).proof
+  exact (((d.inst 16 (by decide +kernel)).inst 110 (by decide +kernel)).inst 112 (by decide +kernel)).proof
 
 variable (p : Nat → Nat → Formula)
 
@@ -131,14 +131,14 @@ private def readAt (s : Slots p) : Seq (ctx p) (iff (edge 23 110 112) (p 110 112
   have a : Seq (ctx p) (iff (query 23 110 112) (edge 23 110 112)) := Seq.mp.liftTree canon
   apply Seq.pair
   · apply Seq.intro
-    apply Seq.obtainEx (a.second.weak.mp Seq.top) _ ((fresh s.clear16).cons (by decide)) s.noPair
+    apply Seq.obtainEx (a.second.weak.mp Seq.top) _ ((fresh s.clear16).cons (by decide +kernel)) s.noPair
     let Γ := conj (mem 16 23) (op 16 110 112)::edge 23 110 112::ctx p
     have w : Seq Γ (conj (mem 16 23) (op 16 110 112)) := Seq.top
     exact ((Seq.mp.liftTree (decode s)).mp w.second).mp
       (d.spec.first.weak.weak.mp w.first).second
   · apply Seq.intro
     apply a.first.weak.mp
-    apply Seq.obtainEx (Seq.mp.liftTree pair) _ ((fresh s.clear16).cons s.noPair) (by decide)
+    apply Seq.obtainEx (Seq.mp.liftTree pair) _ ((fresh s.clear16).cons s.noPair) (by decide +kernel)
     let Γ := op 16 110 112::p 110 112::ctx p
     have w : Seq Γ (op 16 110 112) := Seq.top
     have z := (((Seq.mp.liftTree inside).mp c.weak.weak).mp

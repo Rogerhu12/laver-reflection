@@ -12,7 +12,7 @@ open LTF.C.Hilbert.Formula
 open LTF.U1.Geometry (restricted inclusion)
 open EntryCanon (query)
 open LTF.UG1.Stage (stage)
-open Limit (fresh rename)
+open Limit (fresh fastRename)
 set_option maxRecDepth 16384
 
 namespace Include
@@ -30,12 +30,12 @@ private def prepare : Rule restricted basis := by
   have h : Seq [restricted] restricted := Seq.top
   have k := h.first.first.second.second.second.first.second.second.second.first
   have f : Seq [restricted] (AtomicClause.maps 86 84 85) :=
-    rename h.first.first.second.second.first.first (by decide +kernel)
+    fastRename h.first.first.second.second.first.first (by decide +kernel)
   have u := Tree.generalize 30 (Tree.generalize 33 (Tree.generalize 34
     (Tree.generalize 31 (Tree.generalize 32 Tuple.domain))))
   have v : Seq [restricted] (imp (AtomicClause.maps 86 84 85) source) :=
-    (((((Seq.mp.liftTree u).inst 86 (by decide)).inst 84 (by decide)).inst 85
-      (by decide)).inst 70 (by decide)).inst 71 (by decide)
+    (((((Seq.mp.liftTree u).inst 86 (by decide +kernel)).inst 84 (by decide +kernel)).inst 85
+      (by decide +kernel)).inst 70 (by decide +kernel)).inst 71 (by decide +kernel)
   have a := (Seq.mp.liftTree atCritical).mp h
   have b := (Seq.mp.liftTree LTF.UG1.Stage.transfer).mp h
   have c := (Seq.mp.liftTree byFixes).mp h
@@ -48,12 +48,12 @@ private def beginning : Rule basis (all 28 (imp (mem 28 82)
   have y : Seq Γ (conj (stage 89 70) (stage 28 71)) := Seq.top
   have t := h.second.second.second
   have r : Seq Γ (imp (pair 89 70 28 71) (query 86 70 71)) :=
-    (((t.first.inst 89 (by decide)).inst 70 (by decide)).inst 28 (by decide)).inst 71 (by decide)
+    (((t.first.inst 89 (by decide +kernel)).inst 70 (by decide +kernel)).inst 28 (by decide +kernel)).inst 71 (by decide +kernel)
   have q := r.mp (Seq.pair h.first (Seq.pair y.first
     (Seq.pair Seq.top.weak.weak (Seq.pair y.second Seq.top.weak))))
   have d := h.second.first.mp q
   have p : Seq Γ (imp (conj (mem 70 84) (stage 89 70)) (pointwise 70)) :=
-    h.second.second.first.inst 70 (by decide)
+    h.second.second.first.inst 70 (by decide +kernel)
   have z : Seq Γ (imp (conj (mem 70 84) (conj (query 86 70 71) (pointwise 70))) (raw 70 71)) :=
     (t.second.inst 70 (by decide +kernel)).inst 71 (by decide +kernel)
   have a := z.mp (Seq.pair d (Seq.pair q (p.mp (Seq.pair d y.first))))
@@ -70,14 +70,14 @@ private def shift : Rule transfer (imp triple (imp (levels 27 26) (levels 26 28)
   have m : Seq Γ (levels 27 26) := Seq.top.weak
   have l : Seq Γ (conj (stage 26 70) (stage 28 71)) := Seq.top
   have a : Seq Γ (imp (mem 27 82) (ex 61 (conj (mem 61 84) (stage 27 61)))) :=
-    h.first.inst 27 (by decide)
-  have v : Seq Γ (ex 69 (conj (mem 69 84) (stage 27 69))) := rename (a.mp d.first) (by decide +kernel)
+    h.first.inst 27 (by decide +kernel)
+  have v : Seq Γ (ex 69 (conj (mem 69 84) (stage 27 69))) := fastRename (a.mp d.first) (by decide +kernel)
   have y : Seq Γ (imp (pair 27 69 26 70) (query 86 69 70)) :=
-    (((h.second.first.inst 27 (by decide)).inst 69 (by decide)).inst 26
-      (by decide)).inst 70 (by decide)
+    (((h.second.first.inst 27 (by decide +kernel)).inst 69 (by decide +kernel)).inst 26
+      (by decide +kernel)).inst 70 (by decide +kernel)
   have z : Seq Γ (imp (pair 26 70 28 71) (query 86 70 71)) :=
-    (((h.second.first.inst 26 (by decide)).inst 70 (by decide)).inst 28
-      (by decide)).inst 71 (by decide)
+    (((h.second.first.inst 26 (by decide +kernel)).inst 70 (by decide +kernel)).inst 28
+      (by decide +kernel)).inst 71 (by decide +kernel)
   have q := z.mp (Seq.pair d.second.first (Seq.pair l.first
     (Seq.pair d.second.second.first (Seq.pair l.second d.second.second.second.second))))
   have k : Seq Γ (imp (conj (stage 27 69) (stage 26 70)) (raw 69 70)) :=
@@ -110,12 +110,12 @@ private def initial : Seq [ingredients] (Induction.base (test 0)) := by
   have h : Seq Γ ingredients := Seq.top.weak.weak.weak
   have i := h.first.second.first
   have e : Seq Γ (imp (vacuous 88) (imp (vacuous 4) (eq 88 4))) :=
-    (Seq.mp.liftTree (Tree.generalize 8 emptyUnique)).inst 88 (by decide)
+    (Seq.mp.liftTree (Tree.generalize 8 emptyUnique)).inst 88 (by decide +kernel)
   have x : Seq Γ (query 87 4 89) :=
-    eqMove ((e.mp i.first.first).mp Seq.top.weak.weak) i.first.second (by decide)
-  have u : Seq Γ (imp (mem 4 93) (Coordinate.singleAt 87 4)) := i.second.inst 4 (by decide)
+    eqMove ((e.mp i.first.first).mp Seq.top.weak.weak) i.first.second (by decide +kernel)
+  have u : Seq Γ (imp (mem 4 93) (Coordinate.singleAt 87 4)) := i.second.inst 4 (by decide +kernel)
   have v : Seq Γ (imp (query 87 4 89) (imp (query 87 4 26) (eq 89 26))) :=
-    ((u.mp Seq.top.weak).inst 89 (by decide)).inst 26 (by decide)
+    ((u.mp Seq.top.weak).inst 89 (by decide +kernel)).inst 26 (by decide +kernel)
   have z := (Seq.mp.liftTree beginning).mp h.second.first
   exact eqMove ((v.mp x).mp Seq.top) z (by decide +kernel)
 
@@ -139,12 +139,12 @@ private def advance : Seq [ingredients] (Induction.step (test 0)) := by
   have f := h.first.second.second
   have r : Seq Γ (imp (succAt 4 5) (imp (mem 5 93)
       (conj (mem 4 93) (all 26 (imp (query 87 5 26) (ex 27 link)))))) :=
-    (f.first.inst 4 (by decide)).inst 5 (by decide)
+    (f.first.inst 4 (by decide +kernel)).inst 5 (by decide +kernel)
   have s := (r.mp Seq.top.weak.weak.weak.weak).mp Seq.top.weak.weak.weak
   have a : Seq Γ (imp (query 87 5 26) (mem 26 82)) :=
-    (f.second.inst 5 (by decide)).inst 26 (by decide)
+    (f.second.inst 5 (by decide +kernel)).inst 26 (by decide +kernel)
   have b : Seq Γ (imp (query 87 4 27) (mem 27 82)) :=
-    (f.second.inst 4 (by decide)).inst 27 (by decide)
+    (f.second.inst 4 (by decide +kernel)).inst 27 (by decide +kernel)
   have y : Seq Γ (imp (query 87 4 27)
       (all 28 (imp (mem 28 82) (imp (query 86 27 28) (levels 27 28))))) :=
     (k.mp s.first).inst 27 (by decide +kernel)
@@ -183,21 +183,21 @@ private def endTest : Rule restricted (levels 27 90) := by
   have k := s.first
   have r := (Seq.mp.liftTree Limit.prepare).mp s
   have x : Seq Γ (iff (mem 80 81) (imp (neg (mem 80 80)) (eq 80 80))) :=
-    k.second.second.first.inst 80 (by decide)
+    k.second.second.first.inst 80 (by decide +kernel)
   have y : Seq Γ (iff (mem 80 93) (imp (neg (mem 80 81)) (eq 80 81))) :=
-    k.second.second.second.first.inst 80 (by decide)
+    k.second.second.second.first.inst 80 (by decide +kernel)
   have one := x.second.mp (Seq.intro (Seq.ax (.refl 80)))
   have two := y.second.mp (Seq.intro (Seq.boom one.weak Seq.top))
   have z : Seq Γ (imp (succAt 0 80) (Statement.inductiveAtZero.change 0 80)) :=
-    (((Seq.mp.liftTree Induction.natStep).inst 0 (by decide)).mp k.first).inst 80 (by decide)
+    (((Seq.mp.liftTree Induction.natStep).inst 0 (by decide +kernel)).mp k.first).inst 80 (by decide +kernel)
   have a : Seq Γ (iff (query 87 80 27) (Descent.edge 87 80 27)) :=
-    (((Seq.mp.liftTree canonical).inst 87 (by decide)).inst 80 (by decide)).inst 27 (by decide)
+    (((Seq.mp.liftTree canonical).inst 87 (by decide +kernel)).inst 80 (by decide +kernel)).inst 27 (by decide +kernel)
   have b : Seq Γ (iff (query 87 81 90) (Descent.edge 87 81 90)) :=
-    (((Seq.mp.liftTree canonical).inst 87 (by decide)).inst 81 (by decide)).inst 90 (by decide)
+    (((Seq.mp.liftTree canonical).inst 87 (by decide +kernel)).inst 81 (by decide +kernel)).inst 90 (by decide +kernel)
   have c : Seq Γ (iff (query 86 27 90) (Descent.edge 86 27 90)) :=
-    (((Seq.mp.liftTree canonical).inst 86 (by decide)).inst 27 (by decide)).inst 90 (by decide)
+    (((Seq.mp.liftTree canonical).inst 86 (by decide +kernel)).inst 27 (by decide +kernel)).inst 90 (by decide +kernel)
   have range : Seq Γ (imp (query 87 81 90) (mem 90 82)) :=
-    (r.second.second.second.inst 81 (by decide)).inst 90 (by decide)
+    (r.second.second.second.inst 81 (by decide +kernel)).inst 90 (by decide +kernel)
   have t : Seq Γ (imp (Statement.inductiveAtZero.change 0 80) (test 80)) :=
     ((Seq.mp.liftTree allTests).mp h).inst 80 (by decide +kernel)
   have u : Seq Γ (imp (query 87 80 27)

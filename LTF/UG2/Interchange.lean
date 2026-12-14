@@ -24,8 +24,8 @@ private def readAt : Rule (conj (acts 41 46 47) comparison) (acts 44 45 47) := b
   let p := conj (acts 41 46 47) comparison
   have h : Seq [p] p := Seq.top
   have d : Seq [p] (tests D (iff (cell 47) (query 44 45))) := by
-    apply Seq.gen 15 _ (fresh (by decide))
-    apply Seq.gen 16 _ (fresh (by decide))
+    apply Seq.gen 15 _ (fresh (by decide +kernel))
+    apply Seq.gen 16 _ (fresh (by decide +kernel))
     apply Seq.intro
     have w : Seq [inSquare D,p] (inSquare D) := Seq.top
     have a := h.first.second.spec.spec.weak.mp w
@@ -49,15 +49,15 @@ private def prod : Seq state productsAt := by
   have a : Seq state args := Seq.top.weak.weak.weak
   have b : Seq state triangle := Seq.top.weak.weak
   have l := h.second.first
-  have x : Seq state (actLaw 41 42) := (l.inst 41 (by decide)).inst 42 (by decide)
-  have y : Seq state (actLaw 41 43) := (l.inst 41 (by decide)).inst 43 (by decide)
-  have z : Seq state (actLaw 42 43) := (l.inst 42 (by decide)).inst 43 (by decide)
+  have x : Seq state (actLaw 41 42) := (l.inst 41 (by decide +kernel)).inst 42 (by decide +kernel)
+  have y : Seq state (actLaw 41 43) := (l.inst 41 (by decide +kernel)).inst 43 (by decide +kernel)
+  have z : Seq state (actLaw 42 43) := (l.inst 42 (by decide +kernel)).inst 43 (by decide +kernel)
   have u : Seq state (iff (mul 41 42 44) (acts 41 42 44)) :=
-    (x.mp (Seq.pair a.first a.second.first)).inst 44 (by decide)
+    (x.mp (Seq.pair a.first a.second.first)).inst 44 (by decide +kernel)
   have v : Seq state (iff (mul 41 43 45) (acts 41 43 45)) :=
-    (y.mp (Seq.pair a.first a.second.second)).inst 45 (by decide)
+    (y.mp (Seq.pair a.first a.second.second)).inst 45 (by decide +kernel)
   have w : Seq state (iff (mul 42 43 46) (acts 42 43 46)) :=
-    (z.mp a.second).inst 46 (by decide)
+    (z.mp a.second).inst 46 (by decide +kernel)
   exact Seq.pair (u.first.mp b.first)
     (Seq.pair (v.first.mp b.second.first) (w.first.mp b.second.second))
 
@@ -66,15 +66,15 @@ private def outputs : Seq state (conj (elt 44) (conj (elt 45) (elt 46))) := by
   have a : Seq state args := Seq.top.weak.weak.weak
   have b : Seq state triangle := Seq.top.weak.weak
   have t := h.second.second
-  have x : Seq state (typeLaw 41 42) := (t.inst 41 (by decide)).inst 42 (by decide)
-  have y : Seq state (typeLaw 41 43) := (t.inst 41 (by decide)).inst 43 (by decide)
-  have z : Seq state (typeLaw 42 43) := (t.inst 42 (by decide)).inst 43 (by decide)
+  have x : Seq state (typeLaw 41 42) := (t.inst 41 (by decide +kernel)).inst 42 (by decide +kernel)
+  have y : Seq state (typeLaw 41 43) := (t.inst 41 (by decide +kernel)).inst 43 (by decide +kernel)
+  have z : Seq state (typeLaw 42 43) := (t.inst 42 (by decide +kernel)).inst 43 (by decide +kernel)
   have u : Seq state (imp (mul 41 42 44) (elt 44)) :=
-    (x.mp (Seq.pair a.first a.second.first)).inst 44 (by decide)
+    (x.mp (Seq.pair a.first a.second.first)).inst 44 (by decide +kernel)
   have v : Seq state (imp (mul 41 43 45) (elt 45)) :=
-    (y.mp (Seq.pair a.first a.second.second)).inst 45 (by decide)
+    (y.mp (Seq.pair a.first a.second.second)).inst 45 (by decide +kernel)
   have w : Seq state (imp (mul 42 43 46) (elt 46)) :=
-    (z.mp a.second).inst 46 (by decide)
+    (z.mp a.second).inst 46 (by decide +kernel)
   exact Seq.pair (u.mp b.first) (Seq.pair (v.mp b.second.first) (w.mp b.second.second))
 
 private def resolve : Seq state (mul 44 45 47) := by
@@ -82,22 +82,22 @@ private def resolve : Seq state (mul 44 45 47) := by
   have a : Seq state args := Seq.top.weak.weak.weak
   have t := outputs
   have l := h.second.first
-  have x : Seq state (actLaw 41 46) := (l.inst 41 (by decide)).inst 46 (by decide)
-  have y : Seq state (actLaw 44 45) := (l.inst 44 (by decide)).inst 45 (by decide)
+  have x : Seq state (actLaw 41 46) := (l.inst 41 (by decide +kernel)).inst 46 (by decide +kernel)
+  have y : Seq state (actLaw 44 45) := (l.inst 44 (by decide +kernel)).inst 45 (by decide +kernel)
   have u : Seq state (iff (mul 41 46 47) (acts 41 46 47)) :=
-    (x.mp (Seq.pair a.first t.second.second)).inst 47 (by decide)
+    (x.mp (Seq.pair a.first t.second.second)).inst 47 (by decide +kernel)
   have v : Seq state (iff (mul 44 45 47) (acts 44 45 47)) :=
-    (y.mp (Seq.pair t.first t.second.first)).inst 47 (by decide)
+    (y.mp (Seq.pair t.first t.second.first)).inst 47 (by decide +kernel)
   have k := (((h.first.spec.spec.spec.mp a).mp Seq.top).spec.spec.spec.mp prod)
   exact v.second.mp ((Seq.mp.liftTree readAt).mp (Seq.pair (u.first.mp Seq.top.weak) k))
 
 private def branch : Rule core (Distribution.forProducts (imp (neg (eq 41 I))
     (mul 44 45 47))) := by
-  have a := Seq.gen 47 resolve.intro.intro (fresh (by decide))
-  have b := Seq.gen 46 a.intro (fresh (by decide))
-  have c := Seq.gen 44 (Seq.gen 45 b (fresh (by decide))) (fresh (by decide))
-  have d := Seq.gen 43 c.intro (fresh (by decide))
-  exact (Seq.gen 41 (Seq.gen 42 d (fresh (by decide))) (fresh (by decide))).intro.proof
+  have a := Seq.gen 47 resolve.intro.intro (fresh (by decide +kernel))
+  have b := Seq.gen 46 a.intro (fresh (by decide +kernel))
+  have c := Seq.gen 44 (Seq.gen 45 b (fresh (by decide +kernel))) (fresh (by decide +kernel))
+  have d := Seq.gen 43 c.intro (fresh (by decide +kernel))
+  exact (Seq.gen 41 (Seq.gen 42 d (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 private def src := conj IdProduct.base (conj law nonidentity)
 private def complete : Rule src Stage.ld := by
@@ -106,7 +106,7 @@ private def complete : Rule src Stage.ld := by
   have a : Seq Γ args := Seq.top.weak.weak
   have b : Seq Γ triangle := Seq.top.weak
   have t : Seq Γ typed := Alpha.convert
-    ((Seq.mp.liftTree Distribution.outputs).mp h.first.first).second (by decide)
+    ((Seq.mp.liftTree Distribution.outputs).mp h.first.first).second (by decide +kernel)
   have x := (Seq.mp.liftTree idProduct).mp h.first
   have y := (Seq.mp.liftTree branch).mp (Seq.pair h.second.second (Seq.pair h.second.first t))
   have u := ((x.spec.spec.spec.mp a).spec.spec.spec.mp b).spec.mp Seq.top
@@ -114,11 +114,11 @@ private def complete : Rule src Stage.ld := by
   have n : Seq (neg (mul 44 45 47)::Γ) (neg (eq 41 I)) :=
     Seq.deny (u.weak.weak.mp Seq.top) Seq.top.weak
   have r : Seq Γ (mul 44 45 47) := Seq.raa (v.weak.mp n) Seq.top
-  have k := Seq.gen 47 r.intro (fresh (by decide))
-  have m := Seq.gen 46 k.intro (fresh (by decide))
-  have z := Seq.gen 44 (Seq.gen 45 m (fresh (by decide))) (fresh (by decide))
-  have f := Seq.gen 43 z.intro (fresh (by decide))
-  exact (Seq.gen 41 (Seq.gen 42 f (fresh (by decide))) (fresh (by decide))).intro.proof
+  have k := Seq.gen 47 r.intro (fresh (by decide +kernel))
+  have m := Seq.gen 46 k.intro (fresh (by decide +kernel))
+  have z := Seq.gen 44 (Seq.gen 45 m (fresh (by decide +kernel))) (fresh (by decide +kernel))
+  have f := Seq.gen 43 z.intro (fresh (by decide +kernel))
+  exact (Seq.gen 41 (Seq.gen 42 f (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 def fromComparison (t : Rule ready Stage.total)
     (left : Rule ready (all 41 (imp (elt 41) (mul I 41 41))))

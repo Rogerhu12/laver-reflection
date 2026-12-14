@@ -26,12 +26,12 @@ private def exactAt : Rule (given 64 67)
   have t := h.second.second
   have g : Seq Γ (imp (conj (mem 64 D) (mem 79 D))
       (iff (edge 41 64 79) (ex 18 (conj (edge 73 64 18) (mem 79 18))))) :=
-    (h.second.first.inst 64 (by decide)).inst 79 (by decide)
+    (h.second.first.inst 64 (by decide +kernel)).inst 79 (by decide +kernel)
   have b := g.mp (Seq.pair t.first (h.first.spec.mp Seq.top))
   have d : Seq Γ (iff (edge 41 64 79) (mem 79 67)) := by
     apply Seq.pair
     · apply Seq.intro
-      apply Seq.obtainEx (b.first.weak.mp Seq.top) _ (fresh (by decide)) (by decide)
+      apply Seq.obtainEx (b.first.weak.mp Seq.top) _ (fresh (by decide +kernel)) (by decide +kernel)
       let Δ := conj (edge 73 64 18) (mem 79 18)::edge 41 64 79::Γ
       have w : Seq Δ (conj (edge 73 64 18) (mem 79 18)) := Seq.top
       exact eqMove (t.second.second.spec.weak.weak.mp w.first) w.second rfl
@@ -39,7 +39,7 @@ private def exactAt : Rule (given 64 67)
       apply b.second.weak.mp
       have w : Seq (mem 79 67::Γ) (ex 67 (conj (edge 73 64 67) (mem 79 67))) :=
         Seq.witness 67 (Seq.pair t.second.first.weak Seq.top)
-      exact Alpha.convert w (by decide)
+      exact Alpha.convert w (by decide +kernel)
   exact d.intro.intro.proof
 
 def visible : Rule (given 64 67) (iff (probe 41 64) (cell 67)) := by
@@ -48,16 +48,16 @@ def visible : Rule (given 64 67) (iff (probe 41 64) (cell 67)) := by
   have d : Seq [p] (iff (probe 41 64) (cell 67)) := by
     apply Seq.pair
     · apply Seq.intro
-      apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+      apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
       let Γ := [conj item (edge 41 64 79),probe 41 64,p]
       have t : Seq Γ (conj item (edge 41 64 79)) := Seq.top
       have u := (h.weak.weak.mp t.first).first.mp t.second
-      exact Alpha.convert (Seq.witness 79 (Seq.pair u t.first)) (by decide)
+      exact Alpha.convert (Seq.witness 79 (Seq.pair u t.first)) (by decide +kernel)
     · apply Seq.intro
       let Γ := [cell 67,p]
       have w : Seq Γ (ex 79 (conj (mem 79 67) item)) :=
-        Alpha.convert (Seq.top : Seq Γ (cell 67)) (by decide)
-      apply Seq.obtainEx w _ (fresh (by decide)) (by decide)
+        Alpha.convert (Seq.top : Seq Γ (cell 67)) (by decide +kernel)
+      apply Seq.obtainEx w _ (fresh (by decide +kernel)) (by decide +kernel)
       have t : Seq (conj (mem 79 67) item::Γ) (conj (mem 79 67) item) := Seq.top
       have u := (h.weak.weak.mp t.second).second.mp t.first
       exact Seq.witness 79 (Seq.pair t.second u)
@@ -81,20 +81,20 @@ private def compare : Rule (view 46 64 47 67) (same 60 47 67) := by
   have t := (Seq.mp.liftTree visible).mp
     (Seq.pair (h.second.first.spec.spec.mp w) h.second.second)
   have a := TransferCell.chain (r.spec.spec.mp w) t
-  exact (Seq.gen 15 (Seq.gen 16 a.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  exact (Seq.gen 15 (Seq.gen 16 a.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 private def general : Seq [] (all 46 (all 64 (all 47 (all 67
     (imp (view 46 64 47 67) (same 60 47 67)))))) :=
   ⟨.generalize 46 (.generalize 64 (.generalize 47 (.generalize 67 compare)))⟩
 
 def small : Rule (view 43 62 45 66) (same 60 45 66) :=
-  ((((general.inst 43 (by decide)).inst 62 (by decide)).inst 45
-    (by decide)).inst 66 (by decide)).proof
+  ((((general.inst 43 (by decide +kernel)).inst 62 (by decide +kernel)).inst 45
+    (by decide +kernel)).inst 66 (by decide +kernel)).proof
 
 def largeView := (view 42 65 44 68).change 60 61
 def large : Rule largeView (same 61 44 68) := by
   have k : Seq [] (imp (view 42 65 44 68) (same 60 44 68)) :=
-    (((general.inst 42 (by decide)).inst 65 (by decide)).inst 44 (by decide)).inst 68 (by decide)
-  exact ((Seq.mp.liftTree (Δ := []) (.generalize 60 k.proof)).inst 61 (by decide)).proof
+    (((general.inst 42 (by decide +kernel)).inst 65 (by decide +kernel)).inst 44 (by decide +kernel)).inst 68 (by decide +kernel)
+  exact ((Seq.mp.liftTree (Δ := []) (.generalize 60 k.proof)).inst 61 (by decide +kernel)).proof
 
 end LTF.UG2.TransferImage

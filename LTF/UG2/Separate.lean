@@ -84,6 +84,6 @@ def matrixSep (r : Nat → Nat → Formula) (k : (Relation.matrix r 0).occurs 23
   have hd : 62 < (Relation.matrix r 0).domain := by
     simp only [Relation.matrix,domain,ex,bound]
     omega
-  exact atNames _ 62 23 (by decide) (by decide) (by decide) hd (by omega) k
+  exact atNames _ 62 23 (by decide +kernel) (by decide +kernel) (by decide +kernel) hd (by omega) k
 
 end LTF.UG2.Separate

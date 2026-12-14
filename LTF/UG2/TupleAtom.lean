@@ -28,22 +28,22 @@ private def single : Seq ctx (conj (imp (query 210 222 220) (eq 220 224))
     (Tree.generalize 31 (Tree.generalize 32 Tuple.domain))))
   have g : Seq ctx (all 31 (all 32 (imp (maps 210 6 3)
       (imp (query 210 31 32) (mem 31 6))))) :=
-    (((Seq.mp.liftTree t).inst 210 (by decide)).inst 6 (by decide)).inst 3 (by decide)
+    (((Seq.mp.liftTree t).inst 210 (by decide +kernel)).inst 6 (by decide +kernel)).inst 3 (by decide +kernel)
   have l : Seq ctx (imp (maps 210 6 3) (imp (query 210 222 224) (mem 222 6))) :=
-    (g.inst 222 (by decide)).inst 224 (by decide)
+    (g.inst 222 (by decide +kernel)).inst 224 (by decide +kernel)
   have r : Seq ctx (imp (maps 210 6 3) (imp (query 210 223 225) (mem 223 6))) :=
-    (g.inst 223 (by decide)).inst 225 (by decide)
+    (g.inst 223 (by decide +kernel)).inst 225 (by decide +kernel)
   have v : Seq ctx (imp (Coordinate.total 210 6) (Coordinate.single 210 6)) :=
-    ((Seq.mp.liftTree Coordinate.unique).inst 210 (by decide)).inst 6 (by decide)
+    ((Seq.mp.liftTree Coordinate.unique).inst 210 (by decide +kernel)).inst 6 (by decide +kernel)
   have h := v.mp m.first.second
-  have a : Seq ctx (imp (mem 222 6) (Coordinate.singleAt 210 222)) := h.inst 222 (by decide)
-  have b : Seq ctx (imp (mem 223 6) (Coordinate.singleAt 210 223)) := h.inst 223 (by decide)
+  have a : Seq ctx (imp (mem 222 6) (Coordinate.singleAt 210 222)) := h.inst 222 (by decide +kernel)
+  have b : Seq ctx (imp (mem 223 6) (Coordinate.singleAt 210 223)) := h.inst 223 (by decide +kernel)
   have x : Seq ctx (query 210 222 224) := Seq.top.weak
   have y : Seq ctx (query 210 223 225) := Seq.top
   have i : Seq ctx (imp (query 210 222 220) (imp (query 210 222 224) (eq 220 224))) :=
-    ((a.mp ((l.mp m).mp x)).inst 220 (by decide)).inst 224 (by decide)
+    ((a.mp ((l.mp m).mp x)).inst 220 (by decide +kernel)).inst 224 (by decide +kernel)
   have j : Seq ctx (imp (query 210 223 221) (imp (query 210 223 225) (eq 221 225))) :=
-    ((b.mp ((r.mp m).mp y)).inst 221 (by decide)).inst 225 (by decide)
+    ((b.mp ((r.mp m).mp y)).inst 221 (by decide +kernel)).inst 225 (by decide +kernel)
   exact Seq.pair (Seq.intro ((i.weak.mp Seq.top).mp x.weak))
     (Seq.intro ((j.weak.mp Seq.top).mp y.weak))
 
@@ -57,8 +57,8 @@ def equals : Tree (test eq) := by
   have d : Seq ctx (iff (atom eq 210 222 223) (eq 224 225)) := by
     apply Seq.pair
     · apply Seq.intro
-      apply Seq.obtainEx Seq.top _ (clearSlots (by decide)) (by decide)
-      apply Seq.obtainEx Seq.top _ (clearSlots (by decide)) (by decide)
+      apply Seq.obtainEx Seq.top _ (clearSlots (by decide +kernel)) (by decide +kernel)
+      apply Seq.obtainEx Seq.top _ (clearSlots (by decide +kernel)) (by decide +kernel)
       let Δ := p::ex 221 p::atom eq 210 222 223::ctx
       have v : Seq Δ p := Seq.top
       have a := single.first.weak.weak.weak.mp v.first
@@ -66,8 +66,8 @@ def equals : Tree (test eq) := by
       have u : Seq Δ (eq 224 221) := eqMove a v.second.second rfl
       exact eqMove b u rfl
     · apply Seq.intro
-      apply existsAt 224 _ (by decide)
-      apply existsAt 225 _ (by decide)
+      apply existsAt 224 _ (by decide +kernel)
+      apply existsAt 225 _ (by decide +kernel)
       let Γ := eq 224 225::ctx
       have q : Seq Γ (query 210 222 224) := Seq.top.weak.weak
       have w : Seq Γ (query 210 223 225) := Seq.top.weak
@@ -79,8 +79,8 @@ def contains : Tree (test mem) := by
   have d : Seq ctx (iff (atom mem 210 222 223) (mem 224 225)) := by
     apply Seq.pair
     · apply Seq.intro
-      apply Seq.obtainEx Seq.top _ (clearSlots (by decide)) (by decide)
-      apply Seq.obtainEx Seq.top _ (clearSlots (by decide)) (by decide)
+      apply Seq.obtainEx Seq.top _ (clearSlots (by decide +kernel)) (by decide +kernel)
+      apply Seq.obtainEx Seq.top _ (clearSlots (by decide +kernel)) (by decide +kernel)
       let Δ := p::ex 221 p::atom mem 210 222 223::ctx
       have v : Seq Δ p := Seq.top
       have a := single.first.weak.weak.weak.mp v.first
@@ -88,8 +88,8 @@ def contains : Tree (test mem) := by
       have u : Seq Δ (mem 224 221) := eqMove a v.second.second rfl
       exact eqMove b u rfl
     · apply Seq.intro
-      apply existsAt 224 _ (by decide)
-      apply existsAt 225 _ (by decide)
+      apply existsAt 224 _ (by decide +kernel)
+      apply existsAt 225 _ (by decide +kernel)
       let Γ := mem 224 225::ctx
       have q : Seq Γ (query 210 222 224) := Seq.top.weak.weak
       have w : Seq Γ (query 210 223 225) := Seq.top.weak

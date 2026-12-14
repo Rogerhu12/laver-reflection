@@ -41,7 +41,7 @@ private def negLeft : Seq negCtx (leftAt 56 57) := by
     p.second.first
   have k : Seq Γ (imp (conj (mem 107 71) negTag)
       (iff (query 72 57 74) (neg (query 72 107 74)))) :=
-    (b.second.second.first.inst 107 (by decide)).inst 57 (by decide)
+    (b.second.second.first.inst 107 (by decide +kernel)).inst 57 (by decide +kernel)
   have e := g.second.first.spec.spec.mp p
   have a := l.second.second.first.spec.spec.mp n.first
   have w := k.mp (Seq.pair g.first Seq.top.weak)
@@ -59,7 +59,7 @@ private def negRight : Seq negCtx (rightAt 56 57) := by
     p.second.first
   have k : Seq Γ (imp (conj (mem 107 71) negTag)
       (iff (query 73 57 75) (neg (query 73 107 75)))) :=
-    (b.second.second.first.inst 107 (by decide)).inst 57 (by decide)
+    (b.second.second.first.inst 107 (by decide +kernel)).inst 57 (by decide +kernel)
   have e := g.second.second.spec.spec.mp p
   have a := l.second.second.first.spec.spec.mp n.first
   have w := k.mp (Seq.pair g.first Seq.top.weak)
@@ -70,18 +70,18 @@ def negation : Negation := by
   let Γ := [negArgs,comparisonData]
   have n : Seq Γ negArgs := Seq.top
   have a : Seq Γ (ex 57 negTag) :=
-    convert ((Seq.mp.liftTree (Tree.generalize 31 SyntaxTags.negExists)).inst 107
-      (by decide)) (by decide)
+    fastConvert ((Seq.mp.liftTree (Tree.generalize 31 SyntaxTags.negExists)).inst 107
+      (by decide +kernel)) (by decide +kernel)
   have h : Seq negCtx comparisonData := Seq.top.weak.weak.weak
   have g : Seq negCtx (represents 54 107) := Seq.top.weak
   have t : Seq negCtx (imp (conj (mem 107 71) negTag) (mem 57 71)) :=
-    ((grammarHere h).second.first.inst 107 (by decide)).inst 57 (by decide)
+    ((grammarHere h).second.first.inst 107 (by decide +kernel)).inst 57 (by decide +kernel)
   have v : Seq negCtx (represents 56 57) := Seq.pair (t.mp (Seq.pair g.first Seq.top))
     (Seq.pair negLeft negRight)
   have z : Seq Γ (good 56) := by
-    apply Seq.obtainEx n.second _ (clearSlots (by decide +kernel)) (by decide)
-    apply Seq.obtainEx a.weak _ (clearSlots (by decide +kernel)) (by decide)
-    exact existsAt 57 v (by decide)
+    apply Seq.obtainEx n.second _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx a.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    exact existsAt 57 v (by decide +kernel)
   exact z.intro.intro.proof
 
 private def impArgs := conj (arrow 101) (conj (good 54) (good 55))
@@ -106,7 +106,7 @@ private def impLeft : Seq impCtx (leftAt 56 57) := by
     p.second.first
   have k : Seq Γ (imp guard
       (iff (query 72 57 74) (imp (query 72 58 74) (query 72 59 74)))) :=
-    ((b.second.second.second.first.inst 58 (by decide)).inst 59 (by decide)).inst 57 (by decide)
+    ((b.second.second.second.first.inst 58 (by decide +kernel)).inst 59 (by decide +kernel)).inst 57 (by decide +kernel)
   have e := impIff (f.second.first.spec.spec.mp p) (g.second.first.spec.spec.mp p)
   have a := l.second.second.second.first.spec.spec.spec.mp n.first
   have z := chainRead a (chainRead e (flipRead (k.mp formed.weak)))
@@ -124,7 +124,7 @@ private def impRight : Seq impCtx (rightAt 56 57) := by
     p.second.first
   have k : Seq Γ (imp guard
       (iff (query 73 57 75) (imp (query 73 58 75) (query 73 59 75)))) :=
-    ((b.second.second.second.first.inst 58 (by decide)).inst 59 (by decide)).inst 57 (by decide)
+    ((b.second.second.second.first.inst 58 (by decide +kernel)).inst 59 (by decide +kernel)).inst 57 (by decide +kernel)
   have e := impIff (f.second.second.spec.spec.mp p) (g.second.second.spec.spec.mp p)
   have a := l.second.second.second.first.spec.spec.spec.mp n.first
   have z := chainRead a (chainRead e (flipRead (k.mp formed.weak)))
@@ -133,20 +133,20 @@ private def impRight : Seq impCtx (rightAt 56 57) := by
 def implication : Implication := by
   let Γ := [impArgs,comparisonData]
   have n : Seq Γ impArgs := Seq.top
-  have a : Seq Γ (ex 58 (represents 54 58)) := convert n.second.first (by decide +kernel)
-  have b : Seq Γ (ex 59 (represents 55 59)) := convert n.second.second (by decide +kernel)
+  have a : Seq Γ (ex 58 (represents 54 58)) := fastConvert n.second.first (by decide +kernel)
+  have b : Seq Γ (ex 59 (represents 55 59)) := fastConvert n.second.second (by decide +kernel)
   have e : Seq Γ (ex 57 impTag) :=
-    convert (((Seq.mp.liftTree (binaryExists 3)).inst 58 (by decide)).inst 59
-      (by decide)) (by decide)
+    fastConvert (((Seq.mp.liftTree (binaryExists 3)).inst 58 (by decide +kernel)).inst 59
+      (by decide +kernel)) (by decide +kernel)
   have h : Seq impCtx comparisonData := Seq.top.weak.weak.weak.weak
   have t : Seq impCtx (imp guard (mem 57 71)) :=
-    (((grammarHere h).second.second.first.inst 58 (by decide)).inst 59 (by decide)).inst 57 (by decide)
+    (((grammarHere h).second.second.first.inst 58 (by decide +kernel)).inst 59 (by decide +kernel)).inst 57 (by decide +kernel)
   have v : Seq impCtx (represents 56 57) := Seq.pair (t.mp formed) (Seq.pair impLeft impRight)
   have z : Seq Γ (good 56) := by
-    apply Seq.obtainEx a _ (clearSlots (by decide +kernel)) (by decide)
-    apply Seq.obtainEx b.weak _ (clearSlots (by decide +kernel)) (by decide)
-    apply Seq.obtainEx e.weak.weak _ (clearSlots (by decide +kernel)) (by decide)
-    exact existsAt 57 v (by decide)
+    apply Seq.obtainEx a _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx b.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx e.weak.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    exact existsAt 57 v (by decide +kernel)
   exact z.intro.intro.proof
 
 end RelSyntax

@@ -16,7 +16,7 @@ set_option maxRecDepth 16384
 
 open Local (entries points test atEntry wit unpack mapsAbs atMap)
 open LTF.UG1.Rel.RelSyntax (lookup off update quantify)
-open LTF.UG1.Rel (convert)
+open LTF.UG1.Rel (fastConvert)
 
 def here (p : Formula) := Fixed.Rel p 30
 def basis (u : Nat) := conj (Local.ambient u) (Envelope.allCuts u)
@@ -57,24 +57,24 @@ def fromQuery {f i j : Nat} (h : Seq Γ (atEntry f i j)) (m : Seq Γ (mem f 30))
 
 def map47 : Seq ctx (iff (Tuple.maps 47 100 70) (here (Tuple.maps 47 100 70))) := by
   have r : Seq ctx (atMap 47 100 70) :=
-    ((((Seq.mp.liftTree mapsAbs).mp trans).inst 47 (by decide)).inst 100 (by decide)).inst 70 (by decide)
+    ((((Seq.mp.liftTree mapsAbs).mp trans).inst 47 (by decide +kernel)).inst 100 (by decide +kernel)).inst 70 (by decide +kernel)
   exact (r.mp Seq.top).mp outer.second.first
 
 def mapsIn : Rule base (imp (Tuple.maps 47 100 70) (mem 47 30)) := by
   have h : Seq [base] base := Seq.top
   have t : Seq [base] (tuple 30 100 70 47) :=
-    ((((Seq.mp.liftTree tupleIn).inst 30 (by decide)).inst 100 (by decide)).inst 70
-      (by decide)).inst 47 (by decide)
+    ((((Seq.mp.liftTree tupleIn).inst 30 (by decide +kernel)).inst 100 (by decide +kernel)).inst 70
+      (by decide +kernel)).inst 47 (by decide +kernel)
   exact (((t.mp h.first.second).mp h.second.first).mp h.second.second.second.first).intro.proof
 
 private def value (a : Formula) := conj (query 47 54 45) (conj (query 47 55 46) a)
 private def readX : Seq ctx (test (query 47 54 45) 54 45) := by
   have r : Seq ctx (atEntry 47 54 45) :=
-    ((rules.inst 47 (by decide)).inst 54 (by decide)).inst 45 (by decide)
+    ((rules.inst 47 (by decide +kernel)).inst 54 (by decide +kernel)).inst 45 (by decide +kernel)
   exact r.mp Seq.top
 private def readY : Seq ctx (test (query 47 55 46) 55 46) := by
   have r : Seq ctx (atEntry 47 55 46) :=
-    ((rules.inst 47 (by decide)).inst 55 (by decide)).inst 46 (by decide)
+    ((rules.inst 47 (by decide +kernel)).inst 55 (by decide +kernel)).inst 46 (by decide +kernel)
   exact r.mp Seq.top
 
 private def changeSeq (h : p = q) (d : Seq Γ p) : Seq Γ q := by
@@ -94,10 +94,10 @@ def atomicValue (a : Formula) (ha : here a = a) : Seq ctx (imp (points 54 55)
         have n := readY.first.weak.weak.weak.weak.mp g.second.first
         have k : Seq (z::ex 46 z::lookup 47 a::Δ) (here a) := changeSeq ha.symm g.second.second
         exact wit m.first.second (wit n.first.second (Seq.pair m.second (Seq.pair n.second k)))
-      · have f : Fresh 46 Δ := clearSlots (by decide)
+      · have f : Fresh 46 Δ := clearSlots (by decide +kernel)
         exact (f.cons (by simp [lookup,ex,occurs])).cons (by simp [ex,occurs])
       · simp [here,lookup,Fixed.Rel,ex,occurs]
-    · have f : Fresh 45 Δ := clearSlots (by decide)
+    · have f : Fresh 45 Δ := clearSlots (by decide +kernel)
       exact f.cons (by simp [lookup,ex,occurs])
     · simp [here,lookup,Fixed.Rel,ex,occurs]
   have r : Seq (here (lookup 47 a)::Δ) (lookup 47 a) := by
@@ -113,11 +113,11 @@ def atomicValue (a : Formula) (ha : here a = a) : Seq ctx (imp (points 54 55)
           w.first)).mp w.second.second.first
         have z : Seq (q::p::here (lookup 47 a)::Δ) a := changeSeq ha w.second.second.second
         exact Seq.witness 45 (Seq.witness 46 (Seq.pair x (Seq.pair y z)))
-      · have f : Fresh 46 Δ := clearSlots (by decide)
+      · have f : Fresh 46 Δ := clearSlots (by decide +kernel)
         exact (f.cons (by simp [here,lookup,Fixed.Rel,ex,occurs])).cons
           (by simp [p,here,conj,Fixed.Rel,ex,occurs])
       · simp [lookup,ex,occurs]
-    · have f : Fresh 45 Δ := clearSlots (by decide)
+    · have f : Fresh 45 Δ := clearSlots (by decide +kernel)
       exact f.cons (by simp [here,lookup,Fixed.Rel,ex,occurs])
     · simp [lookup,ex,occurs]
   exact (Seq.pair l.intro r.intro).intro

@@ -23,15 +23,15 @@ private def leftChoice : Rule (conj (sub 60 121) (conj atBoth (bounds 41)))
   let p := conj (sub 60 121) (conj atBoth (bounds 41))
   have h : Seq [p] p := Seq.top
   have k := h.second.second
-  have m : Seq [p] (imp (level 60) (sub 60 D)) := k.second.first.inst 60 (by decide)
+  have m : Seq [p] (imp (level 60) (sub 60 D)) := k.second.first.inst 60 (by decide +kernel)
   have f : Seq [p] (imp (level 60) (TransferCell.atLevel 60 D 41)) :=
-    k.second.second.second.inst 60 (by decide)
-  have d : Seq [p] (sub 60 60) := Seq.gen 84 (Seq.self _) (fresh (by decide))
+    k.second.second.second.inst 60 (by decide +kernel)
+  have d : Seq [p] (sub 60 60) := Seq.gen 84 (Seq.self _) (fresh (by decide +kernel))
   have r : Seq [p] (common 41 60) := Seq.pair h.second.first.first (Seq.pair (m.mp k.first)
     (Seq.pair h.first (Seq.pair d (f.mp k.first))))
   let n := all 80 (neg (common 41 80))
   have w : Seq [n,p] n := Seq.top
-  exact (Seq.deny r.weak (w.inst 60 (by decide))).intro.proof
+  exact (Seq.deny r.weak (w.inst 60 (by decide +kernel))).intro.proof
 
 private def rightChoice : Rule (conj (sub 121 60) (conj atBoth (bounds 41)))
     (ex 80 (common 41 80)) := by
@@ -39,15 +39,15 @@ private def rightChoice : Rule (conj (sub 121 60) (conj atBoth (bounds 41)))
   have h : Seq [p] p := Seq.top
   have k := h.second.second
   have l := h.second.first.second
-  have m : Seq [p] (imp (level 121) (sub 121 D)) := k.second.first.inst 121 (by decide)
+  have m : Seq [p] (imp (level 121) (sub 121 D)) := k.second.first.inst 121 (by decide +kernel)
   have f : Seq [p] (imp (level 121) (TransferCell.atLevel 121 D 41)) :=
-    k.second.second.second.inst 121 (by decide)
-  have d : Seq [p] (sub 121 121) := Seq.gen 84 (Seq.self _) (fresh (by decide))
+    k.second.second.second.inst 121 (by decide +kernel)
+  have d : Seq [p] (sub 121 121) := Seq.gen 84 (Seq.self _) (fresh (by decide +kernel))
   have r : Seq [p] (common 41 121) := Seq.pair l.first (Seq.pair (m.mp l.second)
     (Seq.pair d (Seq.pair h.first (f.mp l.second))))
   let n := all 80 (neg (common 41 80))
   have w : Seq [n,p] n := Seq.top
-  exact (Seq.deny r.weak (w.inst 121 (by decide))).intro.proof
+  exact (Seq.deny r.weak (w.inst 121 (by decide +kernel))).intro.proof
 
 private def choose : Rule (conj atBoth (bounds 41)) (ex 80 (common 41 80)) := by
   let p := conj atBoth (bounds 41)
@@ -71,8 +71,8 @@ def matchAll : Rule (conj (bounds 41) (small 46)) (tests 60 (Focus.matching 41 4
   have w : Seq Γ atBoth := Seq.pair Seq.top.weak.weak (Seq.pair Seq.top d)
   have v := (Seq.mp.liftTree choose).mp (Seq.pair w h.first)
   have k := Seq.pair (h.second.spec.spec.mp a) v
-  have t := Seq.gen 121 (Seq.gen 122 k.intro.intro (fresh (by decide))) (fresh (by decide))
-  exact (Seq.gen 15 (Seq.gen 16 t.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  have t := Seq.gen 121 (Seq.gen 122 k.intro.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))
+  exact (Seq.gen 15 (Seq.gen 16 t.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 def context (x y t : Nat) := conj (bounds x) (conj (small y) (pieceAt y 60 t))
 def allSources : Rule (context 41 46 64) (tests 60 (Focus.source 41 46 64)) := by
@@ -80,11 +80,11 @@ def allSources : Rule (context 41 46 64) (tests 60 (Focus.source 41 46 64)) := b
   have h : Seq [p] p := Seq.top
   have a := (Seq.mp.liftTree matchAll).mp (Seq.pair h.first h.second.first)
   have b : Seq [p] (imp (pieceAt 46 60 64) (mem 64 D)) :=
-    (h.second.first.inst 60 (by decide)).inst 64 (by decide)
+    (h.second.first.inst 60 (by decide +kernel)).inst 64 (by decide +kernel)
   have v : Seq [inSquare 60,p] (Focus.source 41 46 64) :=
     Seq.pair h.second.second.weak (Seq.pair Seq.top
       (Seq.pair (b.mp h.second.second).weak (a.spec.spec.weak.mp Seq.top)))
-  exact (Seq.gen 15 (Seq.gen 16 v.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  exact (Seq.gen 15 (Seq.gen 16 v.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 def universal : Tree (all 41 (all 46 (all 64 (imp (context 41 46 64)
     (tests 60 (Focus.source 41 46 64)))))) :=

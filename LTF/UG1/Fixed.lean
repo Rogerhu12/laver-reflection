@@ -46,18 +46,18 @@ private def domain : Rule context (imp graphs MemberTest.base) := by
   let Δ := [graphs,context]
   have h : Seq Δ context := Seq.top.weak
   have g : Seq Δ graphs := Seq.top
-  have m : Seq Δ (maps 5 3 4) := Limit.rename h.second.second.first (by decide +kernel)
+  have m : Seq Δ (maps 5 3 4) := Limit.fastRename h.second.second.first (by decide +kernel)
   have t := Tree.generalize 30 (Tree.generalize 33 (Tree.generalize 34
     (Tree.generalize 31 (Tree.generalize 32 Tuple.domain))))
   have r : Seq Δ (all 31 (all 32 (imp (maps 5 3 4)
       (imp (query 5 31 32) (mem 31 3))))) :=
-    (((Seq.mp.liftTree t).inst 5 (by decide)).inst 3 (by decide)).inst 4 (by decide)
+    (((Seq.mp.liftTree t).inst 5 (by decide +kernel)).inst 3 (by decide +kernel)).inst 4 (by decide +kernel)
   have v : Seq Δ (all 51 (all 52 (imp (maps 5 3 4)
-      (imp (query 5 51 52) (mem 51 3))))) := Limit.rename r (by decide +kernel)
+      (imp (query 5 51 52) (mem 51 3))))) := Limit.fastRename r (by decide +kernel)
   have a : Seq Δ (imp (maps 5 3 4) (imp (query 5 31 41) (mem 31 3))) :=
-    r.spec.inst 41 (by decide)
+    r.spec.inst 41 (by decide +kernel)
   have b : Seq Δ (imp (maps 5 3 4) (imp (query 5 32 42) (mem 32 3))) :=
-    (v.inst 32 (by decide)).inst 42 (by decide)
+    (v.inst 32 (by decide +kernel)).inst 42 (by decide +kernel)
   have d := Seq.pair ((a.mp m).mp g.first) ((b.mp m).mp g.second)
   exact (Seq.pair m (Seq.pair g d)).intro.intro.proof
 
@@ -65,13 +65,13 @@ private def assign : Rule fixed (imp inDomain (ex 10 pairRow)) := by
   let Δ := [inDomain,fixed]
   have d : Seq Δ inDomain := Seq.top
   have s : Seq Δ fixed := Seq.top.weak
-  have x : Seq Δ (mem 70 6) := typed (i := 100) s (by decide)
-  have y : Seq Δ (mem 71 6) := typed (i := 101) s (by decide)
+  have x : Seq Δ (mem 70 6) := typed (i := 100) s (by decide +kernel)
+  have y : Seq Δ (mem 71 6) := typed (i := 101) s (by decide +kernel)
   have n : Seq Δ (neg (eq 70 71)) :=
-    separated (i := 100) (j := 101) s (by decide) (by decide) (by decide)
+    separated (i := 100) (j := 101) s (by decide +kernel) (by decide +kernel) (by decide +kernel)
   have u : Seq Δ (imp (mem 31 3) (ex 40 (maps 40 6 3))) :=
-    ((Seq.mp.liftTree fillProof).inst 3 (by decide)).inst 31 (by decide)
-  have f : Seq Δ (ex 54 (maps 54 6 3)) := Limit.rename (u.mp d.first) (by decide +kernel)
+    ((Seq.mp.liftTree fillProof).inst 3 (by decide +kernel)).inst 31 (by decide +kernel)
+  have f : Seq Δ (ex 54 (maps 54 6 3)) := Limit.fastRename (u.mp d.first) (by decide +kernel)
   have a : Seq Δ (imp (maps 54 6 3) (imp (mem 70 6) (imp (mem 31 3)
       (ex 40 (conj (updated 70 54 40 3) (query 40 70 31)))))) :=
     useAt [54,3,70,31] (Seq.mp.liftTree writeProof) (by decide +kernel)
@@ -79,22 +79,22 @@ private def assign : Rule fixed (imp inDomain (ex 10 pairRow)) := by
       (ex 40 (conj (updated 71 55 40 3) (query 40 71 32)))))) :=
     useAt [55,3,71,32] (Seq.mp.liftTree writeProof) (by decide +kernel)
   have k : Seq Δ (ex 40 (namedRow 40 3 31 32)) := by
-    apply Seq.obtainEx f _ (fresh (by decide +kernel)) (by decide)
+    apply Seq.obtainEx f _ (fresh (by decide +kernel)) (by decide +kernel)
     let h := conj (updated 70 54 55 3) (query 55 70 31)
     have v : Seq (maps 54 6 3::Δ) (ex 55 h) :=
-      Limit.rename (((a.weak.mp Seq.top).mp x.weak).mp d.first.weak) (by decide +kernel)
-    apply Seq.obtainEx v _ (fresh (by decide +kernel)) (by decide)
+      Limit.fastRename (((a.weak.mp Seq.top).mp x.weak).mp d.first.weak) (by decide +kernel)
+    apply Seq.obtainEx v _ (fresh (by decide +kernel)) (by decide +kernel)
     have g : Seq (h::maps 54 6 3::Δ) h := Seq.top
     apply Seq.obtainEx (((b.weak.weak.mp g.first.first).mp y.weak.weak).mp d.second.weak.weak)
-      _ (fresh (by decide +kernel)) (by decide)
+      _ (fresh (by decide +kernel)) (by decide +kernel)
     let j := conj (updated 71 55 40 3) (query 40 71 32)
     let Θ := j::h::maps 54 6 3::Δ
     have m : Seq Θ j := Seq.top
     have l : Seq Θ (imp (conj (neg (eq 70 71)) (query 55 70 31)) (query 40 70 31)) :=
-      (m.first.second.inst 70 (by decide)).inst 31 (by decide)
+      (m.first.second.inst 70 (by decide +kernel)).inst 31 (by decide +kernel)
     have q := l.mp (Seq.pair n.weak.weak.weak g.second.weak)
     exact Seq.witness 40 (Seq.pair m.first.first (Seq.pair q m.second))
-  have v : Seq Δ (ex 10 pairRow) := Limit.rename k (by decide +kernel)
+  have v : Seq Δ (ex 10 pairRow) := Limit.fastRename k (by decide +kernel)
   exact v.intro.intro.proof
 
 private def atValues (p : Formula) (v x y : Nat) :=
@@ -121,8 +121,8 @@ private def reading (d : Code [100,101] p) (ok : endOK p = true) :
   have b : Seq matched pairRow := Seq.top.weak
   have c : Seq matched fixed := Seq.top.weak.weak
   have h : Seq matched MemberTest.base := Seq.top.weak.weak.weak
-  have x := typed (i := 100) c (by decide)
-  have y := typed (i := 101) c (by decide)
+  have x := typed (i := 100) c (by decide +kernel)
+  have y := typed (i := 101) c (by decide +kernel)
   have t := Tree.generalize 20 (Tree.generalize 21 Coordinate.move)
   have k : Seq matched (imp (Coordinate.total 10 6) (imp (Coordinate.total 5 3)
       (imp Coordinate.moves (imp (conj (mem 70 6) (mem 71 6))
@@ -131,7 +131,7 @@ private def reading (d : Code [100,101] p) (ok : endOK p = true) :
   have n := (((((((k.mp b.first.first.second).mp h.first.first.second).mp a.second.first).mp
     (Seq.pair x y)).mp h.second.second).mp b.second).mp h.second.first)
   have z : Seq matched (imp (mem 53 7) (iff (query 8 53 10) (query 9 53 11))) :=
-    a.second.second.inst 53 (by decide)
+    a.second.second.inst 53 (by decide +kernel)
   apply Seq.obtainEx ((Seq.mp.liftTree d).mp c) _ (fresh (by decide +kernel)) ok.1.1.1.1.2
   let Δ := coded [100,101] p 53::matched
   have w : Seq Δ (coded [100,101] p 53) := Seq.top
@@ -178,7 +178,7 @@ private def onRecord (d : Code [100,101] p) (ok : endOK p = true) :
   have m : Seq Δ MemberTest.base := Seq.top.weak
   have t : Seq Δ context := Seq.top.weak.weak
   have s : Seq Δ AtomicClause.tested := t.second.second.second
-  have n : Seq Δ AtomicClause.num := Limit.rename h.first (by decide +kernel)
+  have n : Seq Δ AtomicClause.num := Limit.fastRename h.first (by decide +kernel)
   have k := inside d ok
   simp only [endOK,Bool.and_eq_true] at ok
   have y := hide [7,8,9] k (by decide +kernel) ok.1.2

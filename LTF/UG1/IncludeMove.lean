@@ -164,7 +164,8 @@ private def checked : Tree general :=
 
 private def selected : Tree trial := by
   have d : Seq [] expected :=
-    ⟨(Alpha.sound 192 general expected (by decide +kernel)).mp checked⟩
+    ⟨(FastAlpha.convert (max general.bound expected.bound) general expected
+      (by decide +kernel)).mp checked⟩
   exact d.spec.spec.spec.spec.spec.spec.spec.proof
 
 def transport : Rule restricted (imp graphs readings) := by

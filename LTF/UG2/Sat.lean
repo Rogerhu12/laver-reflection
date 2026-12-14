@@ -28,7 +28,7 @@ def unused (x : Nat) := 201 < x ∧ x ≠ 220 ∧ x ≠ 221 ∧ (x < 300 ∨ 500
 def ports (s t : Nat) := (s = 210 ∧ t = 211) ∨ (s = 211 ∧ t = 210)
 
 theorem limit {i : Nat} (h : i ∈ names) : key i < 500 := by
-  have f : names.all (fun j => decide (key j < 500)) = true := by decide
+  have f : names.all (fun j => decide (key j < 500)) = true := by decide +kernel
   exact of_decide_eq_true (List.all_eq_true.mp f i h)
 
 theorem keyLow {i : Nat} : 300 ≤ key i := by unfold key; omega
@@ -87,10 +87,10 @@ theorem absent {x : Nat} (u : unused x) (p : Formula) (h : legal p)
     have m := mapFree w e (show x ≠ v by omega)
     have k := queryFree w (show x ≠ r by omega) ne e
     simp [CodeRecord.item,occurs,iff,conj,m,k,d]
-  have a := port (s := 210) (t := 211) (v := 3) (r := 8) (by decide) (by decide)
-  have b := port (s := 211) (t := 210) (v := 3) (r := 8) (by decide) (by decide)
-  have d := port (s := 210) (t := 211) (v := 4) (r := 9) (by decide) (by decide)
-  have e := port (s := 211) (t := 210) (v := 4) (r := 9) (by decide) (by decide)
+  have a := port (s := 210) (t := 211) (v := 3) (r := 8) (by decide +kernel) (by decide +kernel)
+  have b := port (s := 211) (t := 210) (v := 3) (r := 8) (by decide +kernel) (by decide +kernel)
+  have d := port (s := 210) (t := 211) (v := 4) (r := 9) (by decide +kernel) (by decide +kernel)
+  have e := port (s := 211) (t := 210) (v := 4) (r := 9) (by decide +kernel) (by decide +kernel)
   simp [cert,record,occurs,conj,a,b,d,e,ne,show x ≠ 7 by omega]
 
 end LTF.UG2.Sat

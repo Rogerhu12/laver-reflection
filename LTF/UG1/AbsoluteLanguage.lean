@@ -27,10 +27,10 @@ private def narrow : Rule (base 30)
   have h : Seq Δ (base 30) := Seq.top.weak
   have k : Seq Δ (imp (mem 64 30)
       (all 33 (imp (all 34 (imp (mem 34 33) (mem 34 64))) (mem 33 30)))) :=
-    h.second.first.inst 64 (by decide)
+    h.second.first.inst 64 (by decide +kernel)
   have s : Seq Δ (imp (sub 65 64) (mem 65 30)) :=
-    Alpha.convert ((k.mp Seq.top).inst 65 (by decide)) (by decide)
-  exact (Seq.gen 64 (Seq.gen 65 s.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+    Alpha.convert ((k.mp Seq.top).inst 65 (by decide +kernel)) (by decide +kernel)
+  exact (Seq.gen 64 (Seq.gen 65 s.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 private def contained : Seq ax (imp (pack 60 61) (mem 61 30)) := by
   have h : Seq ax (base 30) := Seq.top.weak
@@ -39,19 +39,19 @@ private def contained : Seq ax (imp (pack 60 61) (mem 61 30)) := by
   have n : Seq ax (imp (conj (Endpoint.trans 67) (omega 67)) (all 6
       (conj (imp (natAt 6) (conj (mem 6 67) (Rel (natAt 6) 67)))
         (imp (mem 6 67) (imp (Rel (natAt 6) 67) (natAt 6)))))) :=
-    (Seq.mp.liftTree w).inst 67 (by decide)
+    (Seq.mp.liftTree w).inst 67 (by decide +kernel)
   have y : Seq ax (imp (ambient 67) (all 60 (imp (mem 60 67) (grammar 60 67)))) :=
     (Seq.mp.liftTree g).inst 67 (by decide +kernel)
   have s : Seq ax (imp (mem 67 30) (imp (sub 61 67) (mem 61 30))) :=
-    (((Seq.mp.liftTree narrow).mp h).inst 67 (by decide)).inst 61 (by decide)
+    (((Seq.mp.liftTree narrow).mp h).inst 67 (by decide +kernel)).inst 61 (by decide +kernel)
   apply Seq.intro
-  apply Seq.obtainEx h.second.second.weak _ (fresh (by decide +kernel)) (by decide)
+  apply Seq.obtainEx h.second.second.weak _ (fresh (by decide +kernel)) (by decide +kernel)
   let Δ := small::pack 60 61::ax
   have x : Seq Δ small := Seq.top
   have v : Seq Δ (pack 60 61) := Seq.top.weak
   have t := n.weak.weak.mp (Seq.pair x.second.first x.second.second.first)
   have r : Seq Δ (imp (natAt 60) (conj (mem 60 67) (Rel (natAt 60) 67))) :=
-    (t.inst 60 (by decide)).first
+    (t.inst 60 (by decide +kernel)).first
   have j := (y.weak.weak.mp x.second).spec.mp (r.mp Seq.top.weak.weak).first
   have f : Seq Δ (imp (grammar 60 67) (sub 61 67)) := v.second.inst 67 (by decide +kernel)
   exact (s.weak.weak.mp x.first).mp (f.mp j)
@@ -59,7 +59,7 @@ private def contained : Seq ax (imp (pack 60 61) (mem 61 30)) := by
 private def inside : Seq ax (mem 60 30) := by
   have h : Seq ax (base 30) := Seq.top.weak
   have t := (Seq.mp.liftTree natural).mp (Seq.pair h.first.first h.first.second.first)
-  have r : Seq ax (checked (natAt 60) 60) := t.inst 60 (by decide)
+  have r : Seq ax (checked (natAt 60) 60) := t.inst 60 (by decide +kernel)
   exact (r.first.mp Seq.top).first
 
 private def move (x : Nat) :=
@@ -68,7 +68,7 @@ private def move (x : Nat) :=
 private def allTests : Seq ax (all 61 (move 61)) := by
   have h : Seq ax (base 30) := Seq.top.weak
   have k := ((Seq.mp.liftTree grammarAbs).mp h.first).spec.spec
-  apply Seq.gen 61 _ (fresh (by decide))
+  apply Seq.gen 61 _ (fresh (by decide +kernel))
   exact Seq.intro (k.weak.mp (Seq.pair inside.weak Seq.top))
 
 private def forward : Seq ax (imp (pack 60 61)
@@ -98,11 +98,11 @@ private def reverse : Seq ax (imp (mem 61 30) (imp (Rel (pack 60 61) 30) (pack 6
   have r : Seq Δ (move 63) := allTests.weak.weak.inst 63 (by decide +kernel)
   have s : Seq Δ (imp (sub 63 61) (mem 63 30)) := by
     have l : Seq Δ (imp (mem 61 30) (imp (sub 63 61) (mem 63 30))) :=
-      (((Seq.mp.liftTree narrow).mp k).inst 61 (by decide)).inst 63 (by decide)
+      (((Seq.mp.liftTree narrow).mp k).inst 61 (by decide +kernel)).inst 63 (by decide +kernel)
     exact l.mp m
   have t : Seq Δ (imp (mem 61 30) (all 41 (imp (mem 41 61) (mem 41 30)))) :=
-    k.first.first.inst 61 (by decide)
-  have e : Seq Δ (imp (mem 66 61) (mem 66 30)) := (t.mp m).inst 66 (by decide)
+    k.first.first.inst 61 (by decide +kernel)
+  have e : Seq Δ (imp (mem 66 61) (mem 66 30)) := (t.mp m).inst 66 (by decide +kernel)
   have g : Seq Δ (imp (mem 63 30) (imp (Rel (grammar 60 63) 30)
       (Rel (sub 61 63) 30))) := h.second.inst 63 (by decide +kernel)
   apply Seq.intro
@@ -110,7 +110,7 @@ private def reverse : Seq ax (imp (mem 61 30) (imp (Rel (pack 60 61) 30) (pack 6
   apply Seq.pair z
   apply Seq.gen 62 _ (fresh (by decide +kernel))
   apply Seq.intro
-  apply Seq.obtainEx (Seq.mp.liftTree meet) _ (fresh (by decide +kernel)) (by decide)
+  apply Seq.obtainEx (Seq.mp.liftTree meet) _ (fresh (by decide +kernel)) (by decide +kernel)
   let Θ := intersection::grammar 60 62::Δ
   have i : Seq Θ intersection := Seq.top
   have d := (Seq.mp.liftTree parts).mp i
@@ -123,15 +123,15 @@ private def reverse : Seq ax (imp (mem 61 30) (imp (Rel (pack 60 61) 30) (pack 6
 
 private def packet : Rule (base 30)
     (all 60 (all 61 (imp (natAt 60) (checked (pack 60 61) 61)))) := by
-  have d := Seq.gen 61 (Seq.pair forward reverse).intro (fresh (by decide))
-  exact (Seq.gen 60 d (fresh (by decide))).intro.proof
+  have d := Seq.gen 61 (Seq.pair forward reverse).intro (fresh (by decide +kernel))
+  exact (Seq.gen 60 d (fresh (by decide +kernel))).intro.proof
 
 def language : Rule (base 30)
     (all 6 (all 7 (imp (natAt 6) (checked AtomicClause.lang 7)))) := by
   have h : Seq [base 30] (all 60 (all 61 (imp (natAt 60) (checked (pack 60 61) 61)))) :=
     ⟨packet⟩
   have a : Seq [base 30] (all 6 (all 7 (imp (natAt 6) (checked AtomicClause.lang 7)))) :=
-    (Seq.mp.liftTree (Alpha.sound 112 _ _ (by decide +kernel))).mp h
+    Limit.fastRename h (by decide +kernel)
   exact a.intro.proof
 
 end LTF.UG1.Absolute.Local

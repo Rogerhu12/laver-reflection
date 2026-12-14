@@ -32,10 +32,10 @@ private def entries : Seq Γ (all 21 (all 22 (all 20
   Seq.mp.liftTree (.generalize 21 (.generalize 22 (.generalize 20 EntryCanon.canonical)))
 
 private def prevH : Seq Γ (iff (query H 2 13) (edge H 2 13)) :=
-  (((entries (Γ := Γ)).inst 2 (by decide)).inst 13 (by decide)).spec
+  (((entries (Γ := Γ)).inst 2 (by decide +kernel)).inst 13 (by decide +kernel)).spec
 
 private def prevG : Seq Γ (iff (query G 2 14) (edge G 2 14)) :=
-  (((entries (Γ := Γ)).inst 2 (by decide)).inst 14 (by decide)).inst G (by decide)
+  (((entries (Γ := Γ)).inst 2 (by decide +kernel)).inst 14 (by decide +kernel)).inst G (by decide +kernel)
 
 private def totalH : Seq [input] (RankRule.total H 13) := by
   have a : Seq [input] input := Seq.top
@@ -43,7 +43,7 @@ private def totalH : Seq [input] (RankRule.total H 13) := by
     Alpha.convert a.second.first.second.first (by decide +kernel)
   apply Seq.gen 2 _ (fresh (by decide +kernel))
   apply Seq.intro
-  apply Seq.obtainEx (b.spec.weak.mp Seq.top) _ (fresh (by decide +kernel)) (by decide)
+  apply Seq.obtainEx (b.spec.weak.mp Seq.top) _ (fresh (by decide +kernel)) (by decide +kernel)
   exact Seq.witness 13 (prevH.first.mp Seq.top)
 
 private def totalG : Seq [input] (RankRule.total G 14) := by
@@ -52,7 +52,7 @@ private def totalG : Seq [input] (RankRule.total G 14) := by
     Alpha.convert a.second.second.second.first (by decide +kernel)
   apply Seq.gen 2 _ (fresh (by decide +kernel))
   apply Seq.intro
-  apply Seq.obtainEx (b.spec.weak.mp Seq.top) _ (fresh (by decide +kernel)) (by decide)
+  apply Seq.obtainEx (b.spec.weak.mp Seq.top) _ (fresh (by decide +kernel)) (by decide +kernel)
   exact Seq.witness 14 (prevG.first.mp Seq.top)
 
 private def compare : Seq [input] RankRule.conclusion := by
@@ -76,20 +76,20 @@ private def descend : Seq [input] (imp (lower H 13) (lower G 14)) := by
     Alpha.convert compare (by decide +kernel)
   apply Seq.intro
   have l : Seq [lower H 13,input] (lower H 13) := Seq.top
-  apply Seq.obtainEx l _ (fresh (by decide +kernel)) (by decide)
+  apply Seq.obtainEx l _ (fresh (by decide +kernel)) (by decide +kernel)
   have r : Seq [ex 13 (data H 13),lower H 13,input] (ex 13 (data H 13)) := Seq.top
-  apply Seq.obtainEx r _ (fresh (by decide +kernel)) (by decide)
+  apply Seq.obtainEx r _ (fresh (by decide +kernel)) (by decide +kernel)
   let Δ := [data H 13,ex 13 (data H 13),lower H 13,input]
   have u : Seq Δ (data H 13) := Seq.top
   have v : Seq Δ (ex 14 (edge G 2 14)) := totalG.spec.weak.weak.weak.mp u.first
-  apply Seq.obtainEx v _ (fresh (by decide +kernel)) (by decide)
+  apply Seq.obtainEx v _ (fresh (by decide +kernel)) (by decide +kernel)
   let Θ := edge G 2 14::Δ
   have h : Seq Δ (edge H 2 13) := prevH.first.mp u.second.first
   have g : Seq Θ (edge G 2 14) := Seq.top
   have e : Seq Θ (eq 13 14) :=
     (((a.spec.weak.weak.weak.mp u.first).spec.mp h).spec.weak.mp g)
   have t : Seq Θ (sub 15 14) :=
-    ((Seq.ax (.eqChange 13 14 (sub 15 13) (by decide))).mp e).mp u.second.second.weak
+    ((Seq.ax (.eqChange 13 14 (sub 15 13) (by decide +kernel))).mp e).mp u.second.second.weak
   exact Seq.witness 2 (Seq.witness 14
     (Seq.pair u.first.weak (Seq.pair (prevG.second.mp g) t)))
 
@@ -122,9 +122,9 @@ private def bothWays : Rule (basis 90 91 92 52 53) (eq 91 92) := by
       53 (by decide +kernel)).inst 52 (by decide +kernel)
   have b := Seq.pair a.first (Seq.pair a.second.second a.second.first)
   have c := Seq.gen 15 (Seq.pair (u.mp a) (v.mp b)) (fresh (by decide +kernel))
-  have e : Seq Δ (all 2 (iff (mem 2 91) (mem 2 92))) := Alpha.convert c (by decide)
+  have e : Seq Δ (all 2 (iff (mem 2 91) (mem 2 92))) := Alpha.convert c (by decide +kernel)
   have f : Seq Δ (imp (all 2 (iff (mem 2 91) (mem 2 92))) (eq 91 92)) :=
-    ((Seq.ax .ext).inst 91 (by decide)).inst 92 (by decide)
+    ((Seq.ax .ext).inst 91 (by decide +kernel)).inst 92 (by decide +kernel)
   exact (f.mp e).intro.proof
 
 def unique : Rule (conj (transitive 90) (conj (stage 90 91) (stage 90 92))) (eq 91 92) := by
@@ -134,8 +134,8 @@ def unique : Rule (conj (transitive 90) (conj (stage 90 91) (stage 90 92))) (eq 
     (Seq.mp.liftTree (Alpha.sound 64 (stage 90 92) (ex 53 (core 90 92 53))
       (by decide +kernel))).mp a.second.second
   have t : Seq [p] (eq 91 92) := by
-    apply Seq.obtainEx a.second.first _ (fresh (by decide +kernel)) (by decide)
-    apply Seq.obtainEx g.weak _ (fresh (by decide +kernel)) (by decide)
+    apply Seq.obtainEx a.second.first _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx g.weak _ (fresh (by decide +kernel)) (by decide +kernel)
     exact (Seq.mp.liftTree bothWays).mp
       (Seq.pair a.first.weak.weak (Seq.pair Seq.top.weak Seq.top))
   exact t.intro.proof

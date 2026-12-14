@@ -23,19 +23,19 @@ private def bounds : Seq proofContext members := by
   have v : Seq proofContext data := Seq.top
   have k := (Seq.mp.liftTree Limit.actual).mp h.first.first
   have m : Seq proofContext (AtomicClause.maps 86 84 85) :=
-    Limit.rename k.first (by decide +kernel)
+    Limit.fastRename k.first (by decide +kernel)
   have t := Tree.generalize 30 (Tree.generalize 33 (Tree.generalize 34
     (Tree.generalize 31 (Tree.generalize 32 Tuple.domain))))
-  have s := (((Seq.mp.liftTree (Δ := proofContext) t).inst 86 (by decide)).inst
-    84 (by decide)).inst 85 (by decide)
+  have s := (((Seq.mp.liftTree (Δ := proofContext) t).inst 86 (by decide +kernel)).inst
+    84 (by decide +kernel)).inst 85 (by decide +kernel)
   have a : Seq proofContext (imp (AtomicClause.maps 86 84 85) (imp (query 86 60 62)
-      (mem 60 84))) := (s.inst 60 (by decide)).inst 62 (by decide)
+      (mem 60 84))) := (s.inst 60 (by decide +kernel)).inst 62 (by decide +kernel)
   have b : Seq proofContext (imp (AtomicClause.maps 86 84 85) (imp (query 86 61 63)
-      (mem 61 84))) := (s.inst 61 (by decide)).inst 63 (by decide)
+      (mem 61 84))) := (s.inst 61 (by decide +kernel)).inst 63 (by decide +kernel)
   have x : Seq proofContext (imp (query 86 60 62) (mem 62 85)) :=
-    (m.second.inst 60 (by decide)).inst 62 (by decide)
+    (m.second.inst 60 (by decide +kernel)).inst 62 (by decide +kernel)
   have y : Seq proofContext (imp (query 86 61 63) (mem 63 85)) :=
-    (m.second.inst 61 (by decide)).inst 63 (by decide)
+    (m.second.inst 61 (by decide +kernel)).inst 63 (by decide +kernel)
   exact Seq.pair (Seq.pair ((a.mp m).mp v.first) ((b.mp m).mp v.second.first))
     (Seq.pair (x.mp v.first) (y.mp v.second.first))
 

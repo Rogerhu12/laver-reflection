@@ -36,25 +36,25 @@ private def allPairs := Tree.generalize 31 (Tree.generalize 32 SlotPair.pair)
 
 private def makeBinary (n : Nat) (small : n = 1 ∨ n = 3 ∨ n = 4) : Tree (ex 53 (binary n)) := by
   have a : Seq [] (pair 51 52 14) :=
-    rename (((Seq.mp.liftTree allPairs).inst 51 (by decide)).inst 52 (by decide)) (by decide)
+    fastRename (((Seq.mp.liftTree allPairs).inst 51 (by decide +kernel)).inst 52 (by decide +kernel)) (by decide +kernel)
   have b : Seq [] (pair 15 14 53) :=
-    rename (((Seq.mp.liftTree allPairs).inst 15 (by decide)).inst 14 (by decide)) (by decide)
+    fastRename (((Seq.mp.liftTree allPairs).inst 15 (by decide +kernel)).inst 14 (by decide +kernel)) (by decide +kernel)
   have z : Seq [] (ex 53 (binary n)) := by
-    apply Seq.obtainEx a _ (fresh (by decide)) (by rcases small with rfl|rfl|rfl <;> decide)
-    apply Seq.obtainEx (Seq.mp.liftTree (SyntaxTags.labelExists n)) _ (fresh (by decide))
-      (by rcases small with rfl|rfl|rfl <;> decide)
-    apply Seq.obtainEx b.weak.weak _ (fresh (by rcases small with rfl|rfl|rfl <;> decide))
-      (by rcases small with rfl|rfl|rfl <;> decide)
+    apply Seq.obtainEx a _ (fresh (by decide +kernel)) (by rcases small with rfl|rfl|rfl <;> decide +kernel)
+    apply Seq.obtainEx (Seq.mp.liftTree (SyntaxTags.labelExists n)) _ (fresh (by decide +kernel))
+      (by rcases small with rfl|rfl|rfl <;> decide +kernel)
+    apply Seq.obtainEx b.weak.weak _ (fresh (by rcases small with rfl|rfl|rfl <;> decide +kernel))
+      (by rcases small with rfl|rfl|rfl <;> decide +kernel)
     exact Seq.witness 53 (Seq.witness 14 (Seq.pair Seq.top.weak.weak
       (Seq.witness 15 (Seq.pair Seq.top.weak Seq.top))))
   exact z.proof
 
 private def makeUnary : Tree (ex 53 unary) := by
   have a : Seq [] (pair 15 51 53) :=
-    rename (((Seq.mp.liftTree allPairs).inst 15 (by decide)).inst 51 (by decide)) (by decide)
+    fastRename (((Seq.mp.liftTree allPairs).inst 15 (by decide +kernel)).inst 51 (by decide +kernel)) (by decide +kernel)
   have u : Seq [] (ex 53 unary) := by
-    apply Seq.obtainEx (Seq.mp.liftTree (SyntaxTags.labelExists 2)) _ (fresh (by decide)) (by decide)
-    apply Seq.obtainEx a.weak _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx (Seq.mp.liftTree (SyntaxTags.labelExists 2)) _ (fresh (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx a.weak _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 53 (Seq.witness 15 (Seq.pair Seq.top.weak Seq.top))
   exact u.proof
 
@@ -84,7 +84,7 @@ private def grammar : Rule lang formed := by
   have h : Seq [lang] lang := Seq.top
   let raw := all 51 (all 52 (all 53 (imp (conj (mem 51 6) (conj (mem 52 6)
     (imp (neg (binary 0)) (binary 1)))) (mem 53 7))))
-  have r : Seq [lang] raw := rename h.first.first (by decide +kernel)
+  have r : Seq [lang] raw := fastRename h.first.first (by decide +kernel)
   have a : Seq [lang] (ruleA (mem 53 7)) := by
     apply Seq.gen 51 _ (fresh (by decide +kernel))
     apply Seq.gen 52 _ (fresh (by decide +kernel))
@@ -94,11 +94,11 @@ private def grammar : Rule lang formed := by
     exact r.spec.spec.spec.weak.mp
       (Seq.pair y.first (Seq.pair y.second.first (Seq.intro y.second.second.weak)))
   have i : Seq [lang] (ruleI (mem 53 7)) :=
-    rename h.first.second.second.first (by decide +kernel)
+    fastRename h.first.second.second.first (by decide +kernel)
   have n : Seq [lang] (ruleN (mem 53 7)) :=
-    rename h.first.second.first (by decide +kernel)
+    fastRename h.first.second.first (by decide +kernel)
   have q : Seq [lang] (ruleQ (mem 53 7)) :=
-    rename h.first.second.second.second (by decide +kernel)
+    fastRename h.first.second.second.second (by decide +kernel)
   exact (Seq.pair a (Seq.pair i (Seq.pair n q))).intro.proof
 
 private def rows3 : Rule sat₀ (rows 3 8) := by
@@ -106,16 +106,16 @@ private def rows3 : Rule sat₀ (rows 3 8) := by
   have h : Seq Γ sat₀ := Seq.top.weak
   have s : Seq Γ (maps 10 6 3) := Seq.top
   have u : Seq Γ (OpenB.read (B.EmbeddingFormula.mapsTo (10 : Fin 11) 6 3)) :=
-    rename s (by decide +kernel)
+    fastRename s (by decide +kernel)
   have m := h.second.spec.mp u
   have a : Seq Γ (ruleA (eqn 53 (atom 51 52) 3 8 10)) :=
-    rename m.second.first (by decide +kernel)
+    fastRename m.second.first (by decide +kernel)
   have i : Seq Γ (ruleI (eqn 53 (arr 51 52) 3 8 10)) :=
-    rename m.second.second.second.first (by decide +kernel)
+    fastRename m.second.second.second.first (by decide +kernel)
   have n : Seq Γ (ruleN (eqn 53 (notAt 51) 3 8 10)) :=
-    rename m.second.second.first (by decide +kernel)
+    fastRename m.second.second.first (by decide +kernel)
   have q : Seq Γ (ruleQ (eqn 53 (univ 51 52) 3 8 10)) :=
-    rename m.second.second.second.second (by decide +kernel)
+    fastRename m.second.second.second.second (by decide +kernel)
   have t := Seq.pair a (Seq.pair i (Seq.pair n q))
   exact (Seq.gen 10 t.intro (fresh (by decide +kernel))).intro.proof
 
@@ -124,16 +124,16 @@ private def rows4 : Rule sat₁ (rows 4 9) := by
   have h : Seq Γ sat₁ := Seq.top.weak
   have s : Seq Γ (maps 10 6 4) := Seq.top
   have u : Seq Γ (OpenB.read (B.EmbeddingFormula.mapsTo (10 : Fin 11) 6 4)) :=
-    rename s (by decide +kernel)
+    fastRename s (by decide +kernel)
   have m := h.second.spec.mp u
   have a : Seq Γ (ruleA (eqn 53 (atom 51 52) 4 9 10)) :=
-    rename m.second.first (by decide +kernel)
+    fastRename m.second.first (by decide +kernel)
   have i : Seq Γ (ruleI (eqn 53 (arr 51 52) 4 9 10)) :=
-    rename m.second.second.second.first (by decide +kernel)
+    fastRename m.second.second.second.first (by decide +kernel)
   have n : Seq Γ (ruleN (eqn 53 (notAt 51) 4 9 10)) :=
-    rename m.second.second.first (by decide +kernel)
+    fastRename m.second.second.first (by decide +kernel)
   have q : Seq Γ (ruleQ (eqn 53 (univ 51 52) 4 9 10)) :=
-    rename m.second.second.second.second (by decide +kernel)
+    fastRename m.second.second.second.second (by decide +kernel)
   have t := Seq.pair a (Seq.pair i (Seq.pair n q))
   exact (Seq.gen 10 t.intro (fresh (by decide +kernel))).intro.proof
 
@@ -156,8 +156,8 @@ private def buildA : Rule tests makeA := by
     apply Seq.gen 10 _ (fresh (by decide +kernel))
     exact Seq.intro ((h.second.second.spec.weak.mp Seq.top).first.spec.spec.spec.mp g.weak)
   have v : Seq [conj (mem 51 6) (mem 52 6),tests] (ex 53 (node 53 (atom 51 52))) :=
-    Seq.obtainEx (Seq.mp.liftTree (makeBinary 1 (by decide)))
-      (Seq.witness 53 (Seq.pair m (Seq.pair a b))) (fresh (by decide +kernel)) (by decide)
+    Seq.obtainEx (Seq.mp.liftTree (makeBinary 1 (by decide +kernel)))
+      (Seq.witness 53 (Seq.pair m (Seq.pair a b))) (fresh (by decide +kernel)) (by decide +kernel)
   exact (Seq.gen 51 (Seq.gen 52 v.intro (fresh (by decide +kernel)))
     (fresh (by decide +kernel))).intro.proof
 
@@ -174,8 +174,8 @@ private def buildI : Rule tests makeI := by
     apply Seq.gen 10 _ (fresh (by decide +kernel))
     exact Seq.intro ((h.second.second.spec.weak.mp Seq.top).second.first.spec.spec.spec.mp g.weak)
   have v : Seq [conj (mem 51 7) (mem 52 7),tests] (ex 53 (node 53 (arr 51 52))) :=
-    Seq.obtainEx (Seq.mp.liftTree (makeBinary 3 (by decide)))
-      (Seq.witness 53 (Seq.pair m (Seq.pair a b))) (fresh (by decide +kernel)) (by decide)
+    Seq.obtainEx (Seq.mp.liftTree (makeBinary 3 (by decide +kernel)))
+      (Seq.witness 53 (Seq.pair m (Seq.pair a b))) (fresh (by decide +kernel)) (by decide +kernel)
   exact (Seq.gen 51 (Seq.gen 52 v.intro (fresh (by decide +kernel)))
     (fresh (by decide +kernel))).intro.proof
 
@@ -193,7 +193,7 @@ private def buildN : Rule tests makeN := by
     exact Seq.intro ((h.second.second.spec.weak.mp Seq.top).second.second.first.spec.spec.mp g.weak)
   have v : Seq [mem 51 7,tests] (ex 53 (node 53 (notAt 51))) :=
     Seq.obtainEx (Seq.mp.liftTree makeUnary)
-      (Seq.witness 53 (Seq.pair m (Seq.pair a b))) (fresh (by decide +kernel)) (by decide)
+      (Seq.witness 53 (Seq.pair m (Seq.pair a b))) (fresh (by decide +kernel)) (by decide +kernel)
   exact (Seq.gen 51 v.intro
     (fresh (by decide +kernel))).intro.proof
 
@@ -210,8 +210,8 @@ private def buildQ : Rule tests makeQ := by
     apply Seq.gen 10 _ (fresh (by decide +kernel))
     exact Seq.intro ((h.second.second.spec.weak.mp Seq.top).second.second.second.spec.spec.spec.mp g.weak)
   have v : Seq [conj (mem 51 6) (mem 52 7),tests] (ex 53 (node 53 (univ 51 52))) :=
-    Seq.obtainEx (Seq.mp.liftTree (makeBinary 4 (by decide)))
-      (Seq.witness 53 (Seq.pair m (Seq.pair a b))) (fresh (by decide +kernel)) (by decide)
+    Seq.obtainEx (Seq.mp.liftTree (makeBinary 4 (by decide +kernel)))
+      (Seq.witness 53 (Seq.pair m (Seq.pair a b))) (fresh (by decide +kernel)) (by decide +kernel)
   exact (Seq.gen 51 (Seq.gen 52 v.intro (fresh (by decide +kernel)))
     (fresh (by decide +kernel))).intro.proof
 

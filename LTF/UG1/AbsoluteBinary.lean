@@ -17,39 +17,39 @@ open LTF.UG1.Rel.RelSyntax (binary three lookup atomRule arrowRule allRule quant
 def readAt (i : Nat) := iff (query 86 i 47) (here (query 86 i 47))
 def at54 : Seq ctx (imp (mem 54 30) (readAt 54)) := by
   have h : Seq ctx (atEntry 86 54 47) :=
-    ((rules.inst 86 (by decide)).inst 54 (by decide)).inst 47 (by decide)
+    ((rules.inst 86 (by decide +kernel)).inst 54 (by decide +kernel)).inst 47 (by decide +kernel)
   exact Seq.intro (fromQuery h.weak outer.second.second.second.second.weak Seq.top Seq.top.weak)
 
 def at55 : Seq ctx (imp (mem 55 30) (readAt 55)) := by
   have h : Seq ctx (atEntry 86 55 47) :=
-    ((rules.inst 86 (by decide)).inst 55 (by decide)).inst 47 (by decide)
+    ((rules.inst 86 (by decide +kernel)).inst 55 (by decide +kernel)).inst 47 (by decide +kernel)
   exact Seq.intro (fromQuery h.weak outer.second.second.second.second.weak Seq.top Seq.top.weak)
 
 def at56 : Seq ctx (imp (mem 56 30) (readAt 56)) := by
   have h : Seq ctx (atEntry 86 56 47) :=
-    ((rules.inst 86 (by decide)).inst 56 (by decide)).inst 47 (by decide)
+    ((rules.inst 86 (by decide +kernel)).inst 56 (by decide +kernel)).inst 47 (by decide +kernel)
   exact Seq.intro (fromQuery h.weak outer.second.second.second.second.weak Seq.top Seq.top.weak)
 
 def domain (i j : Nat) := imp (mem i j) (mem i 30)
 def in54of100 : Seq ctx (domain 54 100) := by
   have a : Seq ctx (imp (mem 100 30) (all 41 (imp (mem 41 100) (mem 41 30)))) :=
-    trans.inst 100 (by decide)
-  exact (a.mp outer.second.first).inst 54 (by decide)
+    trans.inst 100 (by decide +kernel)
+  exact (a.mp outer.second.first).inst 54 (by decide +kernel)
 
 def in55of100 : Seq ctx (domain 55 100) := by
   have a : Seq ctx (imp (mem 100 30) (all 41 (imp (mem 41 100) (mem 41 30)))) :=
-    trans.inst 100 (by decide)
-  exact (a.mp outer.second.first).inst 55 (by decide)
+    trans.inst 100 (by decide +kernel)
+  exact (a.mp outer.second.first).inst 55 (by decide +kernel)
 
 def in54of101 : Seq ctx (domain 54 101) := by
   have a : Seq ctx (imp (mem 101 30) (all 41 (imp (mem 41 101) (mem 41 30)))) :=
-    trans.inst 101 (by decide)
-  exact (a.mp outer.second.second.first).inst 54 (by decide)
+    trans.inst 101 (by decide +kernel)
+  exact (a.mp outer.second.second.first).inst 54 (by decide +kernel)
 
 def in55of101 : Seq ctx (domain 55 101) := by
   have a : Seq ctx (imp (mem 101 30) (all 41 (imp (mem 41 101) (mem 41 30)))) :=
-    trans.inst 101 (by decide)
-  exact (a.mp outer.second.second.first).inst 55 (by decide)
+    trans.inst 101 (by decide +kernel)
+  exact (a.mp outer.second.second.first).inst 55 (by decide +kernel)
 
 private def triple (g : Formula) := conj
   (imp g (conj (points 54 55) (conj (mem 56 30) (here g))))
@@ -73,7 +73,7 @@ private def verify {i j k : Nat} (a : Seq ctx (domain 54 i)) (b : Seq ctx (domai
 private def marked (k : Nat) (h : k ≤ 4) : Seq ctx (known k) := by
   have f := (Seq.mp.liftTree (Local.binaryAbs k h)).mp outer.first.first
   have t : Seq ctx (all 54 (all 55 (all 56 (known k)))) :=
-    LTF.UG1.Rel.convert f (by
+    LTF.UG1.Rel.fastConvert f (by
       have b : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 := by omega
       rcases b with rfl|rfl|rfl|rfl|rfl <;> decide +kernel)
   exact t.spec.spec.spec
@@ -85,14 +85,14 @@ private def close {g p : Formula} (a : Seq ctx (triple g))
     Seq ctx (iff (clause g p) (here (clause g p))) := by
   let c := clause g p
   have l : Seq (c::ctx) (here c) := by
-    apply Seq.gen 54 _ ((clearSlots (n := 54) (Γ := ctx) (by decide)).cons
+    apply Seq.gen 54 _ ((clearSlots (n := 54) (Γ := ctx) (by decide +kernel)).cons
       (by simp [c,clause,three,occurs]))
     apply Seq.intro
-    apply Seq.gen 55 _ ((clearSlots (n := 55) (Γ := ctx) (by decide)).cons
-      (by simp [c,clause,three,occurs]) |>.cons (by decide))
+    apply Seq.gen 55 _ ((clearSlots (n := 55) (Γ := ctx) (by decide +kernel)).cons
+      (by simp [c,clause,three,occurs]) |>.cons (by decide +kernel))
     apply Seq.intro
-    apply Seq.gen 56 _ (((clearSlots (n := 56) (Γ := ctx) (by decide)).cons
-      (by simp [c,clause,three,occurs]) |>.cons (by decide)) |>.cons (by decide))
+    apply Seq.gen 56 _ (((clearSlots (n := 56) (Γ := ctx) (by decide +kernel)).cons
+      (by simp [c,clause,three,occurs]) |>.cons (by decide +kernel)) |>.cons (by decide +kernel))
     apply Seq.intro
     apply Seq.intro
     let Δ := here g::mem 56 30::mem 55 30::mem 54 30::c::ctx
@@ -103,11 +103,11 @@ private def close {g p : Formula} (a : Seq ctx (triple g))
       (b.weak.weak.weak.weak.weak.mp v)
     exact e.first.mp (h.spec.spec.spec.mp z)
   have r : Seq (here c::ctx) c := by
-    apply Seq.gen 54 _ ((clearSlots (n := 54) (Γ := ctx) (by decide)).cons
+    apply Seq.gen 54 _ ((clearSlots (n := 54) (Γ := ctx) (by decide +kernel)).cons
       (by simp [c,clause,three,occurs,here,Fixed.Rel]))
-    apply Seq.gen 55 _ ((clearSlots (n := 55) (Γ := ctx) (by decide)).cons
+    apply Seq.gen 55 _ ((clearSlots (n := 55) (Γ := ctx) (by decide +kernel)).cons
       (by simp [c,clause,three,occurs,here,Fixed.Rel]))
-    apply Seq.gen 56 _ ((clearSlots (n := 56) (Γ := ctx) (by decide)).cons
+    apply Seq.gen 56 _ ((clearSlots (n := 56) (Γ := ctx) (by decide +kernel)).cons
       (by simp [c,clause,three,occurs,here,Fixed.Rel]))
     apply Seq.intro
     have k : Seq (g::here c::ctx) (here c) := Seq.top.weak
@@ -120,19 +120,19 @@ private def close {g p : Formula} (a : Seq ctx (triple g))
 
 def equalValue : Seq ctx (iff (atomRule 47 100 86 0 (eq 45 46))
     (here (atomRule 47 100 86 0 (eq 45 46)))) :=
-  close (verify in54of100 in55of100 (marked 0 (by decide))) (atomicValue (eq 45 46) rfl)
+  close (verify in54of100 in55of100 (marked 0 (by decide +kernel))) (atomicValue (eq 45 46) rfl)
 
 def memberValue : Seq ctx (iff (atomRule 47 100 86 1 (mem 45 46))
     (here (atomRule 47 100 86 1 (mem 45 46)))) :=
-  close (verify in54of100 in55of100 (marked 1 (by decide))) (atomicValue (mem 45 46) rfl)
+  close (verify in54of100 in55of100 (marked 1 (by decide +kernel))) (atomicValue (mem 45 46) rfl)
 
 def arrowValue : Seq ctx (iff (arrowRule 47 101 86) (here (arrowRule 47 101 86))) := by
   have v : Seq (points 54 55::ctx) (points 54 55) := Seq.top
-  exact close (verify in54of101 in55of101 (marked 3 (by decide)))
+  exact close (verify in54of101 in55of101 (marked 3 (by decide +kernel)))
     (Seq.intro (conditional (at54.weak.mp v.first) (at55.weak.mp v.second)))
 
 def quantifiedValue : Seq ctx (iff (allRule 47 100 101 70 86)
     (here (allRule 47 100 101 70 86))) :=
-  close (verify in54of100 in55of101 (marked 4 (by decide))) (Seq.intro (allValue.weak.mp Seq.top.second))
+  close (verify in54of100 in55of101 (marked 4 (by decide +kernel))) (Seq.intro (allValue.weak.mp Seq.top.second))
 
 end LTF.UG1.Absolute.Truth

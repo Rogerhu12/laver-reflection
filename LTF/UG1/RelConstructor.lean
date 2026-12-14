@@ -48,16 +48,16 @@ private def openFirst (k : Kind) : Rule (shape k 56 54 55) (ex 60 (detail k 60 5
   have h : Seq [shape k 56 54 55] (shape k 56 54 55) := Seq.top
   have d : Seq [shape k 56 54 55] (ex 60 (detail k 60 54 55)) := by
     cases k
-    case negative => exact existsAt 54 (Seq.pair (Seq.ax (.refl 54)) h) (by decide)
-    all_goals exact convert h (by decide)
+    case negative => exact existsAt 54 (Seq.pair (Seq.ax (.refl 54)) h) (by decide +kernel)
+    all_goals exact fastConvert h (by decide +kernel)
   exact d.intro.proof
 
 private def openSecond (k : Kind) : Rule (shape k 56 57 58) (ex 61 (detail k 61 57 58)) := by
   have h : Seq [shape k 56 57 58] (shape k 56 57 58) := Seq.top
   have d : Seq [shape k 56 57 58] (ex 61 (detail k 61 57 58)) := by
     cases k
-    case negative => exact existsAt 57 (Seq.pair (Seq.ax (.refl 57)) h) (by decide)
-    all_goals exact convert h (by decide)
+    case negative => exact existsAt 57 (Seq.pair (Seq.ax (.refl 57)) h) (by decide +kernel)
+    all_goals exact fastConvert h (by decide +kernel)
   exact d.intro.proof
 
 private def common (k l : Kind) := ex 15 (conj (number k.index 15) (number l.index 15))
@@ -69,27 +69,27 @@ private def compareTags (k l : Kind) : Rule (tag k.index 56 60) (imp (tag l.inde
   have y : Seq Γ (tag l.index 56 61) := Seq.top
   let p := conj (number k.index 15) (op 56 15 60)
   let q := conj (number l.index 16) (op 56 16 61)
-  have a : Seq Γ (ex 16 q) := convert y (by cases l <;> decide)
+  have a : Seq Γ (ex 16 q) := fastConvert y (by cases l <;> decide +kernel)
   have u : Seq Γ (imp (op 56 15 60) (imp (op 56 16 61)
       (conj (eq 15 16) (eq 60 61)))) :=
-    (((((Seq.mp.liftTree inject).inst 56 (by decide)).inst 15 (by decide)).inst 60
-      (by decide)).inst 16 (by decide)).inst 61 (by decide)
+    (((((Seq.mp.liftTree inject).inst 56 (by decide +kernel)).inst 15 (by decide +kernel)).inst 60
+      (by decide +kernel)).inst 16 (by decide +kernel)).inst 61 (by decide +kernel)
   have z : Seq Γ (conj (eq 60 61) (common k l)) := by
-    apply Seq.obtainEx x _ (clearSlots (by cases k <;> cases l <;> decide)) (by simp [conj,common,ex,occurs])
-    apply Seq.obtainEx a.weak _ (clearSlots (by cases k <;> cases l <;> decide))
-      (by cases k <;> cases l <;> decide)
+    apply Seq.obtainEx x _ (clearSlots (by cases k <;> cases l <;> decide +kernel)) (by simp [conj,common,ex,occurs])
+    apply Seq.obtainEx a.weak _ (clearSlots (by cases k <;> cases l <;> decide +kernel))
+      (by cases k <;> cases l <;> decide +kernel)
     have f : Seq (q::p::Γ) p := Seq.top.weak
     have g : Seq (q::p::Γ) q := Seq.top
     have e := (u.weak.weak.mp f.second).mp g.second
     have w : Seq (q::p::Γ) (number l.index 15) := by
-      cases l <;> exact back e.first g.first (by decide)
+      cases l <;> exact back e.first g.first (by decide +kernel)
     exact Seq.pair e.second (Seq.witness 15 (Seq.pair f.first w))
   exact z.intro.intro.proof
 
 private def excluded {k l : Kind} (h : k ≠ l) : Tree (neg (common k l)) := by
   have a : k.index ≠ l.index := by
-    cases k <;> cases l <;> first | exact False.elim (h rfl) | decide
-  have u := different k.index l.index (by cases k <;> decide) (by cases l <;> decide) a
+    cases k <;> cases l <;> first | exact False.elim (h rfl) | decide +kernel
+  have u := different k.index l.index (by cases k <;> decide +kernel) (by cases l <;> decide +kernel) a
   let p := conj (number k.index 15) (number l.index 15)
   have g : Seq [p] p := Seq.top
   have v := Seq.deny g.second ((Seq.mp.liftTree u).mp g.first)
@@ -103,9 +103,9 @@ private def pairArguments : Rule (op 60 54 55) (imp (op 61 57 58)
   have b : Seq Γ (eq 60 61) := Seq.top
   have u : Seq Γ (imp (op 61 57 58) (imp (op 61 54 55)
       (conj (eq 57 54) (eq 58 55)))) :=
-    (((((Seq.mp.liftTree inject).inst 61 (by decide)).inst 57 (by decide)).inst 58
-      (by decide)).inst 54 (by decide)).inst 55 (by decide)
-  exact ((u.mp Seq.top.weak).mp (eqMove b a (by decide))).intro.intro.intro.proof
+    (((((Seq.mp.liftTree inject).inst 61 (by decide +kernel)).inst 57 (by decide +kernel)).inst 58
+      (by decide +kernel)).inst 54 (by decide +kernel)).inst 55 (by decide +kernel)
+  exact ((u.mp Seq.top.weak).mp (eqMove b a (by decide +kernel))).intro.intro.intro.proof
 
 private def carry (k : Kind) : Rule (argument k 60 54 55)
     (imp (argument k 61 57 58) (imp (eq 60 61)
@@ -120,7 +120,7 @@ private def carry (k : Kind) : Rule (argument k 60 54 55)
       have b : Seq Γ (eq 61 57) := Seq.top.weak.weak
       have x : Seq Γ (eq 61 54) := eqMove e a rfl
       have y : Seq Γ (eq 57 54) := eqMove b x rfl
-      exact eqMove y v (by decide)
+      exact eqMove y v (by decide +kernel)
     else by
       have a : Seq Γ (op 60 54 55) := by
         have x : Seq Γ (argument k 60 54 55) := Seq.top.weak.weak.weak
@@ -129,7 +129,7 @@ private def carry (k : Kind) : Rule (argument k 60 54 55)
         have x : Seq Γ (argument k 61 57 58) := Seq.top.weak.weak
         simpa [argument,h] using x
       have w := (((Seq.mp.liftTree pairArguments).mp a).mp b).mp e
-      cases k <;> exact eqMove w.second (eqMove w.first v (by decide)) (by decide)
+      cases k <;> exact eqMove w.second (eqMove w.first v (by decide +kernel)) (by decide +kernel)
   exact d.intro.intro.intro.intro.proof
 
 def respect (k l : Kind) : Rule (shape k 56 54 55) (imp (shape l 56 57 58)
@@ -139,9 +139,9 @@ def respect (k l : Kind) : Rule (shape k 56 54 55) (imp (shape l 56 57 58)
   have b : Seq Γ (shape l 56 57 58) := Seq.top.weak
   have d : Seq Γ (literal k 47 54 55) := by
     apply Seq.obtainEx ((Seq.mp.liftTree (openFirst k)).mp a) _
-      (clearSlots (by cases k <;> cases l <;> decide)) (by cases k <;> decide)
+      (clearSlots (by cases k <;> cases l <;> decide +kernel)) (by cases k <;> decide +kernel)
     apply Seq.obtainEx ((Seq.mp.liftTree (openSecond l)).mp b.weak) _
-      (clearSlots (by cases k <;> cases l <;> decide)) (by cases k <;> decide)
+      (clearSlots (by cases k <;> cases l <;> decide +kernel)) (by cases k <;> decide +kernel)
     let Δ := detail l 61 57 58::detail k 60 54 55::Γ
     have x : Seq Δ (detail k 60 54 55) := Seq.top.weak
     have y : Seq Δ (detail l 61 57 58) := Seq.top

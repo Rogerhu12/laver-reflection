@@ -58,9 +58,9 @@ private def equality : Tree (all 86 (all 87 (imp (sub 86 87) (imp (sub 87 86) (e
   have u : Seq Γ (sub 86 87) := Seq.top.weak
   have v : Seq Γ (sub 87 86) := Seq.top
   have h : Seq Γ (imp (all 2 (iff (mem 2 86) (mem 2 87))) (eq 86 87)) :=
-    ((Seq.ax .ext).inst 86 (by decide)).inst 87 (by decide)
-  have a := Seq.gen 0 (Seq.pair u.spec v.spec) (clearSlots (by decide))
-  exact Tree.generalize 86 (Tree.generalize 87 (h.mp (Alpha.convert a (by decide))).intro.intro.proof)
+    ((Seq.ax .ext).inst 86 (by decide +kernel)).inst 87 (by decide +kernel)
+  have a := Seq.gen 0 (Seq.pair u.spec v.spec) (clearSlots (by decide +kernel))
+  exact Tree.generalize 86 (Tree.generalize 87 (h.mp (Alpha.convert a (by decide +kernel))).intro.intro.proof)
 
 private def stable (m : Monotone) : Seq (second::build) (fixed 80 81) := by
   let Γ := second::build
@@ -83,9 +83,9 @@ private def stable (m : Monotone) : Seq (second::build) (fixed 80 81) := by
       (by decide +kernel)).inst 85 (by decide +kernel))
   have w := r.mp (Seq.pair b (Seq.pair x y))
   have l : Seq Γ (imp (sub 82 80) (imp (sub 80 82) (eq 82 80))) :=
-    ((Seq.mp.liftTree equality).inst 82 (by decide)).inst 80 (by decide)
+    ((Seq.mp.liftTree equality).inst 82 (by decide +kernel)).inst 80 (by decide +kernel)
   have g : Seq Γ (imp (sub 83 81) (imp (sub 81 83) (eq 83 81))) :=
-    ((Seq.mp.liftTree equality).inst 83 (by decide)).inst 81 (by decide)
+    ((Seq.mp.liftTree equality).inst 83 (by decide +kernel)).inst 81 (by decide +kernel)
   have c : Seq Γ (advance 80 81 80 83) := eqMove ((l.mp k.first).mp w.first) a (by decide +kernel)
   exact eqMove ((g.mp w.second).mp k.second) c (by decide +kernel)
 
@@ -93,22 +93,26 @@ def align {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
     (e : Alpha.check 112 p q = true) : Seq Γ q :=
   (Seq.mp.liftTree (Alpha.sound 112 p q e)).mp d
 
+def fastAlign {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
+    (e : FastAlpha.agrees (max p.bound q.bound) p q) : Seq Γ q :=
+  (Seq.mp.liftTree (FastAlpha.convert (max p.bound q.bound) p q e)).mp d
+
 private def consecutive (s : Supply) : Rule context
     (conj (Height.block [82,83] first) (Height.block [84,85] second)) := by
   let t := Tree.generalize 86 (Tree.generalize 87 s)
   have h : Seq [context] context := Seq.top
   have f82 : Seq [context] (imp context (ex 88 (step 80 81 88))) :=
     ((Seq.mp.liftTree t).inst 80 (by decide +kernel)).inst 81 (by decide +kernel)
-  have v82 : Seq [context] (ex 82 (step 80 81 82)) := align (f82.mp h) (by decide +kernel)
+  have v82 : Seq [context] (ex 82 (step 80 81 82)) := fastAlign (f82.mp h) (by decide +kernel)
   have f83 : Seq [context] (imp context (ex 88 (step 81 80 88))) :=
     ((Seq.mp.liftTree t).inst 81 (by decide +kernel)).inst 80 (by decide +kernel)
-  have v83 : Seq [context] (ex 83 (step 81 80 83)) := align (f83.mp h) (by decide +kernel)
+  have v83 : Seq [context] (ex 83 (step 81 80 83)) := fastAlign (f83.mp h) (by decide +kernel)
   have f84 : Seq [context] (imp context (ex 88 (step 82 83 88))) :=
     ((Seq.mp.liftTree t).inst 82 (by decide +kernel)).inst 83 (by decide +kernel)
-  have v84 : Seq [context] (ex 84 (step 82 83 84)) := align (f84.mp h) (by decide +kernel)
+  have v84 : Seq [context] (ex 84 (step 82 83 84)) := fastAlign (f84.mp h) (by decide +kernel)
   have f85 : Seq [context] (imp context (ex 88 (step 83 82 88))) :=
     ((Seq.mp.liftTree t).inst 83 (by decide +kernel)).inst 82 (by decide +kernel)
-  have v85 : Seq [context] (ex 85 (step 83 82 85)) := align (f85.mp h) (by decide +kernel)
+  have v85 : Seq [context] (ex 85 (step 83 82 85)) := fastAlign (f85.mp h) (by decide +kernel)
   have p : Seq [context] (Height.block [82,83] first) := by
     apply Seq.obtainEx v82 _ (clearSlots (by decide +kernel)) (by decide +kernel)
     apply Seq.obtainEx v83.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)

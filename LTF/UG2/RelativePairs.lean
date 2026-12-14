@@ -56,14 +56,14 @@ def single : Rule singleTest (iff once (rel 101 once)) := by
   let Δ := [rel 101 once,singleTest]
   have f : Seq Δ singleTest := Seq.top.weak
   have t : Seq Δ (imp (mem 8 101) (all 41 (imp (mem 41 8) (mem 41 101)))) :=
-    f.first.inst 8 (by decide)
-  have a : Seq Δ (imp (mem 10 8) (mem 10 101)) := (t.mp f.second.first).inst 10 (by decide)
+    f.first.inst 8 (by decide +kernel)
+  have a : Seq Δ (imp (mem 10 8) (mem 10 101)) := (t.mp f.second.first).inst 10 (by decide +kernel)
   have b : Seq Δ (imp (eq 10 15) (mem 10 101)) := by
     have e : Seq (eq 10 15::Δ) (eq 10 15) := Seq.top
     exact Seq.intro (Seq.raa f.second.second.weak.weak
       (eqMove e.weak (Seq.top : Seq (neg (mem 10 101)::eq 10 15::Δ) (neg (mem 10 101))) rfl))
   have u : Seq Δ (all 10 (imp (mem 10 101) (iff (mem 10 8) (eq 10 15)))) := Seq.top
-  have v := Seq.gen 10 (unrestrict a b u.spec) (clearSlots (by decide))
+  have v := Seq.gen 10 (unrestrict a b u.spec) (clearSlots (by decide +kernel))
   have r : Seq [singleTest] (imp once (rel 101 once)) :=
     Seq.mp.liftTree (restrict 10 (iff (mem 10 8) (eq 10 15)))
   exact (Seq.pair r v.intro).intro.proof
@@ -76,8 +76,8 @@ def double : Rule (pairTest 9 15 16) (iff twice (rel 101 twice)) := by
   let Δ := [rel 101 twice,pairTest 9 15 16]
   have f : Seq Δ (pairTest 9 15 16) := Seq.top.weak
   have t : Seq Δ (imp (mem 9 101) (all 41 (imp (mem 41 9) (mem 41 101)))) :=
-    f.first.inst 9 (by decide)
-  have a : Seq Δ (imp (mem 11 9) (mem 11 101)) := (t.mp f.second.first).inst 11 (by decide)
+    f.first.inst 9 (by decide +kernel)
+  have a : Seq Δ (imp (mem 11 9) (mem 11 101)) := (t.mp f.second.first).inst 11 (by decide +kernel)
   have b : Seq Δ (imp someEq (mem 11 101)) := by
     let Ω := neg (mem 11 101)::someEq::Δ
     have n : Seq Ω (neg (mem 11 101)) := Seq.top
@@ -87,7 +87,7 @@ def double : Rule (pairTest 9 15 16) (iff twice (rel 101 twice)) := by
       exact Seq.deny f.second.second.first.weak.weak.weak (eqMove z n.weak rfl)
     exact Seq.intro (Seq.raa f.second.second.second.weak.weak (eqMove (k.mp e) n rfl))
   have u : Seq Δ (all 11 (imp (mem 11 101) (iff (mem 11 9) someEq))) := Seq.top
-  have v := Seq.gen 11 (unrestrict a b u.spec) (clearSlots (by decide))
+  have v := Seq.gen 11 (unrestrict a b u.spec) (clearSlots (by decide +kernel))
   have r : Seq [pairTest 9 15 16] (imp twice (rel 101 twice)) :=
     Seq.mp.liftTree (restrict 11 (iff (mem 11 9) someEq))
   exact (Seq.pair r v.intro).intro.proof
@@ -96,9 +96,9 @@ private def outside : Rule (pairTest 100 8 9) (iff outer (rel 101 outer)) := by
   have h := Tree.generalize 9 (Tree.generalize 15 (Tree.generalize 16 double))
   have z : Seq [] (imp (pairTest 100 8 9)
       (iff (unordered 100 8 9 11) (rel 101 (unordered 100 8 9 11)))) :=
-    (((Seq.mp.liftTree h).inst 100 (by decide)).inst 8 (by decide)).inst 9 (by decide)
+    (((Seq.mp.liftTree h).inst 100 (by decide +kernel)).inst 8 (by decide +kernel)).inst 9 (by decide +kernel)
   exact (Alpha.convert z (q := imp (pairTest 100 8 9) (iff outer (rel 101 outer)))
-    (by decide)).proof
+    (by decide +kernel)).proof
 
 private def given := conj (Endpoint.trans 101) (conj (mem 100 101) (Height.inSquare 101))
 private def law := conj (iff once (rel 101 once)) (conj (iff twice (rel 101 twice))
@@ -114,20 +114,20 @@ private def pair := Lift.ordered 100 15 16
 
 private def forward : Seq [pair,given] (relEx 8 smallBody) := by
   have h : Seq [pair,given] given := Seq.top.weak
-  apply Seq.obtainEx Seq.top _ (clearSlots (by decide)) (by decide)
+  apply Seq.obtainEx Seq.top _ (clearSlots (by decide +kernel)) (by decide +kernel)
   have m : Seq [body,pair,given] body := Seq.top
-  apply Seq.obtainEx m.second _ (clearSlots (by decide)) (by decide)
+  apply Seq.obtainEx m.second _ (clearSlots (by decide +kernel)) (by decide +kernel)
   let Δ := [inside,body,pair,given]
   have p : Seq Δ inside := Seq.top
   have v : Seq Δ (imp (mem 100 101) (all 41 (imp (mem 41 100) (mem 41 101)))) :=
-    h.first.weak.weak.inst 100 (by decide)
+    h.first.weak.weak.inst 100 (by decide +kernel)
   have w := v.mp h.second.first.weak.weak
-  have x : Seq Δ (imp (mem 8 100) (mem 8 101)) := w.inst 8 (by decide)
-  have y : Seq Δ (imp (mem 9 100) (mem 9 101)) := w.inst 9 (by decide)
+  have x : Seq Δ (imp (mem 8 100) (mem 8 101)) := w.inst 8 (by decide +kernel)
+  have y : Seq Δ (imp (mem 9 100) (mem 9 101)) := w.inst 9 (by decide +kernel)
   have l : Seq Δ (iff (mem 8 100) (imp (neg (eq 8 8)) (eq 8 9))) :=
-    p.second.inst 8 (by decide)
+    p.second.inst 8 (by decide +kernel)
   have r : Seq Δ (iff (mem 9 100) (imp (neg (eq 9 8)) (eq 9 9))) :=
-    p.second.inst 9 (by decide)
+    p.second.inst 9 (by decide +kernel)
   have a := x.mp (l.second.mp (Seq.intro (Seq.boom (Seq.ax (.refl 8)) Seq.top)))
   have b := y.mp (r.second.mp (Seq.intro (Seq.ax (.refl 9))))
   have k := reduce h.weak.weak a b
@@ -138,9 +138,9 @@ private def backward : Seq [relEx 8 smallBody,given] pair := by
   let Γ := [relEx 8 smallBody,given]
   have h : Seq Γ given := Seq.top.weak
   have z : Seq Γ (relEx 8 smallBody) := Seq.top
-  apply Seq.obtainEx (eliminate z) _ (clearSlots (by decide)) (by decide)
+  apply Seq.obtainEx (eliminate z) _ (clearSlots (by decide +kernel)) (by decide +kernel)
   have a : Seq (conj (mem 8 101) smallBody::Γ) (conj (mem 8 101) smallBody) := Seq.top
-  apply Seq.obtainEx (eliminate a.second.second) _ (clearSlots (by decide)) (by decide)
+  apply Seq.obtainEx (eliminate a.second.second) _ (clearSlots (by decide +kernel)) (by decide +kernel)
   let Δ := conj (mem 9 101) small::conj (mem 8 101) smallBody::Γ
   have b : Seq Δ (conj (mem 9 101) small) := Seq.top
   have k := reduce h.weak.weak a.first.weak b.first

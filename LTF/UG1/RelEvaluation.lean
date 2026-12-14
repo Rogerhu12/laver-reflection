@@ -35,8 +35,8 @@ private def fromToken (k l : Kind) : Rule (shape k 56 54 55)
   have u := (Seq.mp.liftTree (respect k l)).mp h
   let p := conj (shape l 56 57 58) (literal l 47 57 58)
   have z : Seq Γ (literal k 47 54 55) := by
-    apply Seq.obtainEx t _ (clearSlots (by cases k <;> cases l <;> decide)) (by cases k <;> decide)
-    apply Seq.obtainEx Seq.top _ (clearSlots (by cases k <;> cases l <;> decide)) (by cases k <;> decide)
+    apply Seq.obtainEx t _ (clearSlots (by cases k <;> cases l <;> decide +kernel)) (by cases k <;> decide +kernel)
+    apply Seq.obtainEx Seq.top _ (clearSlots (by cases k <;> cases l <;> decide +kernel)) (by cases k <;> decide +kernel)
     have a : Seq (p::ex 58 p::Γ) p := Seq.top
     exact (u.weak.weak.mp a.first).mp a.second
   exact z.intro.intro.proof
@@ -47,9 +47,9 @@ private def introduce (k : Kind) : Rule (shape k 56 54 55)
   have a : Seq Γ (shape k 56 54 55) := Seq.top.weak
   have b : Seq Γ (literal k 47 54 55) := Seq.top
   have e : Seq Γ (ex 58 (conj (shape k 56 54 58) (literal k 47 54 58))) := by
-    cases k <;> exact existsAt 55 (Seq.pair a b) (by decide)
+    cases k <;> exact existsAt 55 (Seq.pair a b) (by decide +kernel)
   have t : Seq Γ (token k 56 47) := by
-    cases k <;> exact existsAt 54 e (by decide)
+    cases k <;> exact existsAt 54 e (by decide +kernel)
   have z : Seq Γ (value 56 47) := by
     cases k
     · exact leftIn t

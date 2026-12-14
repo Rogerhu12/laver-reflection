@@ -26,15 +26,15 @@ def piecesSmall := all 41 (CommonLevel.small 41)
 
 def traceLaw : Rule localMaps tracesLocal := by
   have r : Rule (ex 73 Agreement.mapData) (wallet 41) :=
-    forgetOne 73 (by decide) Agreement.fromMap
+    forgetOne 73 (by decide +kernel) Agreement.fromMap
   exact underAll 41 (underImp (elt 41) r)
 
 private def allSmall : Rule piecesSmall Window.bounds := by
   have h : Seq [piecesSmall] piecesSmall := Seq.top
-  have b : Seq [piecesSmall] (CommonLevel.small 42) := h.inst 42 (by decide)
-  have c : Seq [piecesSmall] (CommonLevel.small 43) := h.inst 43 (by decide)
-  have d : Seq [piecesSmall] (CommonLevel.small 45) := h.inst 45 (by decide)
-  have e : Seq [piecesSmall] (CommonLevel.small 46) := h.inst 46 (by decide)
+  have b : Seq [piecesSmall] (CommonLevel.small 42) := h.inst 42 (by decide +kernel)
+  have c : Seq [piecesSmall] (CommonLevel.small 43) := h.inst 43 (by decide +kernel)
+  have d : Seq [piecesSmall] (CommonLevel.small 45) := h.inst 45 (by decide +kernel)
+  have e : Seq [piecesSmall] (CommonLevel.small 46) := h.inst 46 (by decide +kernel)
   exact (Seq.pair b (Seq.pair c (Seq.pair d e))).intro.proof
 
 def conditions := conj tracesLocal (conj piecesSmall
@@ -55,13 +55,13 @@ private def bind : Rule externalData
   have k : Seq Γ Window.start := Seq.pair j (Seq.pair h.second.first a.second.second)
   have d := (Seq.mp.liftTree Window.bridge).mp (Seq.pair k h.second.second)
   exact (Height.unpack CommonSquare.slots (packSlots d CommonSquare.slots)
-    (by decide)).intro.intro.proof
+    (by decide +kernel)).intro.intro.proof
 
 private def tested : Rule (conj externalData point) CommonSquare.witnesses := by
   let p := conj externalData point
   have h : Seq [inSquare D,p] p := Seq.top.weak
   have d := ((Seq.mp.liftTree bind).mp h.first).mp (h.second.spec.spec.mp Seq.top)
-  exact (Seq.gen 15 (Seq.gen 16 d.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  exact (Seq.gen 15 (Seq.gen 16 d.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 private def ctx := [Interchange.productsAt,neg (eq 41 I),Distribution.args,conditions]
 
@@ -72,14 +72,14 @@ private def lawAt : Seq ctx Window.localLaws := by
   have m := h.second.second
   have b : Seq ctx (imp (conj (elt 41) (elt 42))
       (all 112 (iff (mul 41 42 112) (acts 41 42 112)))) :=
-    (m.first.inst 41 (by decide)).inst 42 (by decide)
+    (m.first.inst 41 (by decide +kernel)).inst 42 (by decide +kernel)
   have l := Seq.pair a.first a.second.first
-  have f : Seq ctx (iff (mul 41 42 44) (acts 41 42 44)) := (b.mp l).inst 44 (by decide)
+  have f : Seq ctx (iff (mul 41 42 44) (acts 41 42 44)) := (b.mp l).inst 44 (by decide +kernel)
   have c : Seq ctx (imp (mul 41 42 44) (elt 44)) :=
-    (m.second.first.spec.spec.mp l).inst 44 (by decide)
+    (m.second.first.spec.spec.mp l).inst 44 (by decide +kernel)
   have u := c.mp (f.second.mp t.first)
-  have r : Seq ctx (imp (elt 42) (wallet 42)) := h.first.inst 42 (by decide)
-  have s : Seq ctx (imp (elt 44) (wallet 44)) := h.first.inst 44 (by decide)
+  have r : Seq ctx (imp (elt 42) (wallet 42)) := h.first.inst 42 (by decide +kernel)
+  have s : Seq ctx (imp (elt 44) (wallet 44)) := h.first.inst 44 (by decide +kernel)
   exact Seq.pair (h.first.spec.mp a.first) (Seq.pair (r.mp a.second.first) (s.mp u))
 
 def needed : Rule conditions CommonSquare.demand := by
@@ -90,10 +90,10 @@ def needed : Rule conditions CommonSquare.demand := by
   have b := (Seq.mp.liftTree allSmall).mp h.second.first
   have u := Seq.pair lawAt (Seq.pair b (Seq.top : Seq ctx Interchange.productsAt))
   have k := (Seq.mp.liftTree tested).mp (Seq.pair u p)
-  have f := Seq.gen 46 k.intro (fresh (by decide))
-  have g := Seq.gen 44 (Seq.gen 45 f (fresh (by decide))) (fresh (by decide))
-  have j := Seq.gen 43 g.intro.intro (fresh (by decide))
-  exact (Seq.gen 41 (Seq.gen 42 j (fresh (by decide))) (fresh (by decide))).intro.proof
+  have f := Seq.gen 46 k.intro (fresh (by decide +kernel))
+  have g := Seq.gen 44 (Seq.gen 45 f (fresh (by decide +kernel))) (fresh (by decide +kernel))
+  have j := Seq.gen 43 g.intro.intro (fresh (by decide +kernel))
+  exact (Seq.gen 41 (Seq.gen 42 j (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 def connect : Rule (conj ready (conj Stage.total input)) CommonSquare.demand := by
   let p := conj ready (conj Stage.total input)

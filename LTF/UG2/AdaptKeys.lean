@@ -58,7 +58,7 @@ private def prepare (s t v : Nat) (hs : (s = 210 ∧ t = 211) ∨ (s = 211 ∧ t
     (hv : v = 3 ∨ v = 4) : Tree (all 244 (all 245 (step s t v 244 245))) := by
   have a := Tree.generalize 211 (Tree.generalize 212 Assignment.update)
   have b : Seq [] (step 210 213 50 244 245) :=
-    ((Seq.mp.liftTree a).inst 244 (by decide)).inst 245 (by decide)
+    ((Seq.mp.liftTree a).inst 244 (by decide +kernel)).inst 245 (by decide +kernel)
   have c := Tree.generalize 210 (Tree.generalize 50 b.proof)
   by_cases e : s = 210
   · have f : t = 211 := by omega
@@ -66,14 +66,14 @@ private def prepare (s t v : Nat) (hs : (s = 210 ∧ t = 211) ∨ (s = 211 ∧ t
     by_cases d : v = 3
     · subst v
       have m : Seq [] (step 210 213 3 244 245) :=
-        ((Seq.mp.liftTree c).inst 210 (by decide)).inst 3 (by decide)
-      have n : Seq [] (step 210 211 3 244 245) := Alpha.convert m (by decide)
+        ((Seq.mp.liftTree c).inst 210 (by decide +kernel)).inst 3 (by decide +kernel)
+      have n : Seq [] (step 210 211 3 244 245) := Alpha.convert m (by decide +kernel)
       exact Tree.generalize 244 (Tree.generalize 245 n.proof)
     · have j : v = 4 := by omega
       subst v
       have m : Seq [] (step 210 213 4 244 245) :=
-        ((Seq.mp.liftTree c).inst 210 (by decide)).inst 4 (by decide)
-      have n : Seq [] (step 210 211 4 244 245) := Alpha.convert m (by decide)
+        ((Seq.mp.liftTree c).inst 210 (by decide +kernel)).inst 4 (by decide +kernel)
+      have n : Seq [] (step 210 211 4 244 245) := Alpha.convert m (by decide +kernel)
       exact Tree.generalize 244 (Tree.generalize 245 n.proof)
   · have f : t = 210 := by omega
     have g : s = 211 := by omega
@@ -81,14 +81,14 @@ private def prepare (s t v : Nat) (hs : (s = 210 ∧ t = 211) ∨ (s = 211 ∧ t
     by_cases d : v = 3
     · subst v
       have m : Seq [] (step 211 213 3 244 245) :=
-        ((Seq.mp.liftTree c).inst 211 (by decide)).inst 3 (by decide)
-      have n : Seq [] (step 211 210 3 244 245) := Alpha.convert m (by decide)
+        ((Seq.mp.liftTree c).inst 211 (by decide +kernel)).inst 3 (by decide +kernel)
+      have n : Seq [] (step 211 210 3 244 245) := Alpha.convert m (by decide +kernel)
       exact Tree.generalize 244 (Tree.generalize 245 n.proof)
     · have j : v = 4 := by omega
       subst v
       have m : Seq [] (step 211 213 4 244 245) :=
-        ((Seq.mp.liftTree c).inst 211 (by decide)).inst 4 (by decide)
-      have n : Seq [] (step 211 210 4 244 245) := Alpha.convert m (by decide)
+        ((Seq.mp.liftTree c).inst 211 (by decide +kernel)).inst 4 (by decide +kernel)
+      have n : Seq [] (step 211 210 4 244 245) := Alpha.convert m (by decide +kernel)
       exact Tree.generalize 244 (Tree.generalize 245 n.proof)
 
 private theorem replaceStep {s t v i x : Nat}
@@ -104,12 +104,12 @@ private theorem replaceStep {s t v i x : Nat}
   have i5 : key i ≠ 245 := by omega
   have s' : s = 210 ∨ s = 211 := by omega
   have t' : t = 210 ∨ t = 211 := by omega
-  have a4 : 200 ≤ 244 := by decide
-  have a5 : 200 ≤ 245 := by decide
+  have a4 : 200 ≤ 244 := by decide +kernel
+  have a5 : 200 ≤ 245 := by decide +kernel
   simp [step, Assignment.off, ex, conj, change, moveQuery a4, moveQuery a5,
-    s4, s5, t4, t5, v4, v5, i5, fixed s' hv (a:=244) (by decide),
-    fixed s' hv (a:=245) (by decide), fixed t' hv (a:=244) (by decide),
-    fixed t' hv (a:=245) (by decide)]
+    s4, s5, t4, t5, v4, v5, i5, fixed s' hv (a:=244) (by decide +kernel),
+    fixed s' hv (a:=245) (by decide +kernel), fixed t' hv (a:=244) (by decide +kernel),
+    fixed t' hv (a:=245) (by decide +kernel)]
 
 def update (s t v x i : Nat) :
     ((s = 210 ∧ t = 211) ∨ (s = 211 ∧ t = 210)) → (v = 3 ∨ v = 4) →
@@ -136,31 +136,31 @@ private def rangeAt (t v k : Nat) := imp (mem k 6) (ex 245 (point t v k 245))
 private def readAt (t v : Nat) (ht : t = 210 ∨ t = 211) (hv : v = 3 ∨ v = 4) :
     Tree (imp (maps t v) (all 244 (rangeAt t v 244))) := by
   have a : Seq [] (imp (maps 210 50) (all 244 (rangeAt 210 50 244))) :=
-    Alpha.convert (Seq.mp.liftTree Assignment.value) (by decide)
+    Alpha.convert (Seq.mp.liftTree Assignment.value) (by decide +kernel)
   have b := Tree.generalize 210 (Tree.generalize 50 a.proof)
   by_cases e : t = 210
   · subst t
     by_cases d : v = 3
     · subst v
       have m : Seq [] (imp (maps 210 3) (all 244 (rangeAt 210 3 244))) :=
-        ((Seq.mp.liftTree b).inst 210 (by decide)).inst 3 (by decide)
+        ((Seq.mp.liftTree b).inst 210 (by decide +kernel)).inst 3 (by decide +kernel)
       exact m.proof
     · have j : v = 4 := by omega
       subst v
       have m : Seq [] (imp (maps 210 4) (all 244 (rangeAt 210 4 244))) :=
-        ((Seq.mp.liftTree b).inst 210 (by decide)).inst 4 (by decide)
+        ((Seq.mp.liftTree b).inst 210 (by decide +kernel)).inst 4 (by decide +kernel)
       exact m.proof
   · have f : t = 211 := by omega
     subst t
     by_cases d : v = 3
     · subst v
       have m : Seq [] (imp (maps 211 3) (all 244 (rangeAt 211 3 244))) :=
-        ((Seq.mp.liftTree b).inst 211 (by decide)).inst 3 (by decide)
+        ((Seq.mp.liftTree b).inst 211 (by decide +kernel)).inst 3 (by decide +kernel)
       exact m.proof
     · have j : v = 4 := by omega
       subst v
       have m : Seq [] (imp (maps 211 4) (all 244 (rangeAt 211 4 244))) :=
-        ((Seq.mp.liftTree b).inst 211 (by decide)).inst 4 (by decide)
+        ((Seq.mp.liftTree b).inst 211 (by decide +kernel)).inst 4 (by decide +kernel)
       exact m.proof
 
 def value (t v x i : Nat) : (t = 210 ∨ t = 211) → (v = 3 ∨ v = 4) →
@@ -177,7 +177,7 @@ def value (t v x i : Nat) : (t = 210 ∨ t = 211) → (v = 3 ∨ v = 4) →
   have m : Seq [maps t v] (rangeAt t v (key i)) := by
     have t4 : t ≠ 244 := by omega
     have v4 : v ≠ 244 := by omega
-    simpa [rangeAt, point, conj, ex, change, t4, v4, moveQuery (a:=244) (by decide)]
+    simpa [rangeAt, point, conj, ex, change, t4, v4, moveQuery (a:=244) (by decide +kernel)]
       using a.inst (key i) (ChangeName.high (by omega))
   let Γ := [mem (key i) 6,maps t v]
   have d : Seq Γ (ex x (point t v (key i) x)) := by
@@ -187,7 +187,7 @@ def value (t v x i : Nat) : (t = 210 ∨ t = 211) → (v = 3 ∨ v = 4) →
       simp [Fresh, Γ, n, occurs] <;> omega
     have f : (ex x (point t v (key i) x)).occurs 245 = false := by
       have q : (query t (key i) x).occurs 245 = false :=
-        quietQuery (by decide) (by omega) (by omega) (by omega)
+        quietQuery (by decide +kernel) (by omega) (by omega) (by omega)
       simp [point, conj, ex, occurs, q] <;> omega
     apply Seq.obtainEx (m.weak.mp Seq.top) _ r f
     let Δ := point t v (key i) 245 :: Γ
@@ -199,7 +199,7 @@ def value (t v x i : Nat) : (t = 210 ∨ t = 211) → (v = 3 ∨ v = 4) →
       have ix : key i ≠ x := by omega
       have vx : v ≠ x := by omega
       have o : (neg (point t v (key i) x)).allowed x 245 = true := by
-        simp [point, conj, allowed, allowQuery (b:=245) (by decide)]
+        simp [point, conj, allowed, allowQuery (b:=245) (by decide +kernel)]
       simpa [point, conj, change, tx, ix, vx, moveQuery (a:=x) (by omega)]
         using y.inst 245 o
     exact Seq.deny z.weak w
@@ -220,7 +220,7 @@ def off (s t x i j : Nat) : ((s = 210 ∧ t = 211) ∨ (s = 211 ∧ t = 210)) �
     have s0 : s ≠ 200 := by omega
     have t0 : t ≠ 200 := by omega
     have j0 : 201 ≠ key j := by omega
-    simpa [conj, change, i0, s0, t0, moveQuery (a:=200) (by decide)] using
+    simpa [conj, change, i0, s0, t0, moveQuery (a:=200) (by decide +kernel)] using
       h.inst (key j) (by
         simp [conj, allowed, allowQuery (b:=key j) (by omega), j0] <;> omega)
   have r : Seq Γ (imp (conj (neg (eq (key j) (key i))) (query s (key j) x))
@@ -229,7 +229,7 @@ def off (s t x i j : Nat) : ((s = 210 ∧ t = 211) ∨ (s = 211 ∧ t = 210)) �
     have j1 : key j ≠ 201 := by omega
     have s1 : s ≠ 201 := by omega
     have t1 : t ≠ 201 := by omega
-    simpa [conj, change, i1, j1, s1, t1, moveQuery (a:=201) (by decide)] using
+    simpa [conj, change, i1, j1, s1, t1, moveQuery (a:=201) (by decide +kernel)] using
       m.inst x (by simp [conj, allowed, allowQuery (b:=x) (by omega)])
   exact r.intro.proof
 

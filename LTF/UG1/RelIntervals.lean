@@ -49,7 +49,7 @@ private def lower : Tree (ex 80 floorLaw) := by
   have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
   have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
     h.inst 67 (by decide +kernel)
-  exact (convert m (q := ex 80 floorLaw) (by decide +kernel)).proof
+  exact (fastConvert m (q := ex 80 floorLaw) (by decide +kernel)).proof
 
 private def upper : Tree (ex 81 ceilLaw) := by
   let p := ceilTest
@@ -57,12 +57,12 @@ private def upper : Tree (ex 81 ceilLaw) := by
   have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
   have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
     h.inst 67 (by decide +kernel)
-  exact (convert m (q := ex 81 ceilLaw) (by decide +kernel)).proof
+  exact (fastConvert m (q := ex 81 ceilLaw) (by decide +kernel)).proof
 
 def limitsExist : Tree (Height.block [67,80,81] limitData) := by
   have d : Seq [] (Height.block [67,80,81] limitData) := by
-    apply Seq.obtainEx (Seq.mp.liftTree bounded) _ (clearSlots (by decide)) (by decide)
-    apply Seq.obtainEx (Seq.mp.liftTree lower) _ (clearSlots (by decide)) (by decide +kernel)
+    apply Seq.obtainEx (Seq.mp.liftTree bounded) _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx (Seq.mp.liftTree lower) _ (clearSlots (by decide +kernel)) (by decide +kernel)
     apply Seq.obtainEx (Seq.mp.liftTree upper) _ (clearSlots (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 67 (Seq.witness 80 (Seq.witness 81
       (Seq.pair Seq.top.weak.weak (Seq.pair Seq.top.weak Seq.top))))

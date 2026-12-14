@@ -22,15 +22,15 @@ def meet : Tree (ex 63 intersection) := by
   let s := all p.domain (ex p.subset p.defining)
   have a : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
   have b : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset)
-      (conj (mem 0 61) (mem 0 62))))) := a.inst 61 (by decide)
-  exact (Alpha.convert b (q := ex 63 intersection) (by decide)).proof
+      (conj (mem 0 61) (mem 0 62))))) := a.inst 61 (by decide +kernel)
+  exact (Alpha.convert b (q := ex 63 intersection) (by decide +kernel)).proof
 
 def parts : Rule intersection (conj (sub 63 61) (sub 63 62)) := by
   have k : Seq [intersection] intersection := Seq.top
   have x : Seq [mem 66 63,intersection] (conj (mem 66 61) (mem 66 62)) :=
     k.spec.first.weak.mp Seq.top
-  exact (Seq.pair (Seq.gen 66 x.first.intro (fresh (by decide)))
-    (Seq.gen 66 x.second.intro (fresh (by decide)))).intro.proof
+  exact (Seq.pair (Seq.gen 66 x.first.intro (fresh (by decide +kernel)))
+    (Seq.gen 66 x.second.intro (fresh (by decide +kernel)))).intro.proof
 
 private def hypothesis := conj (grammar 60 61) (conj (grammar 60 62) intersection)
 
@@ -40,7 +40,7 @@ private def closeAtom : Seq [hypothesis] (two 60 60 63 atom) := by
   have h : Seq Δ hypothesis := Seq.top.weak
   have v : Seq Δ p := Seq.top
   have t : Seq Δ (iff (mem 53 63) (conj (mem 53 61) (mem 53 62))) :=
-    h.second.second.inst 53 (by decide)
+    h.second.second.inst 53 (by decide +kernel)
   have l := h.first.first.spec.spec.spec.mp
     (Seq.pair v.first (Seq.pair v.second.first v.second.second))
   have r := h.second.first.first.spec.spec.spec.mp
@@ -54,9 +54,9 @@ private def closeNeg : Seq [hypothesis] (one 63 63 unary) := by
   have h : Seq Δ hypothesis := Seq.top.weak
   have v : Seq Δ p := Seq.top
   have t : Seq Δ (iff (mem 53 63) (conj (mem 53 61) (mem 53 62))) :=
-    h.second.second.inst 53 (by decide)
+    h.second.second.inst 53 (by decide +kernel)
   have x : Seq Δ (iff (mem 51 63) (conj (mem 51 61) (mem 51 62))) :=
-    h.second.second.inst 51 (by decide)
+    h.second.second.inst 51 (by decide +kernel)
   have i := x.first.mp v.first
   have l := h.first.second.first.spec.spec.mp
     (Seq.pair i.first v.second)
@@ -71,12 +71,12 @@ private def closeImp : Seq [hypothesis] (two 63 63 63 arrow) := by
   have h : Seq Δ hypothesis := Seq.top.weak
   have v : Seq Δ p := Seq.top
   have t : Seq Δ (iff (mem 53 63) (conj (mem 53 61) (mem 53 62))) :=
-    h.second.second.inst 53 (by decide)
+    h.second.second.inst 53 (by decide +kernel)
   have x : Seq Δ (iff (mem 51 63) (conj (mem 51 61) (mem 51 62))) :=
-    h.second.second.inst 51 (by decide)
+    h.second.second.inst 51 (by decide +kernel)
   have i := x.first.mp v.first
   have y : Seq Δ (iff (mem 52 63) (conj (mem 52 61) (mem 52 62))) :=
-    h.second.second.inst 52 (by decide)
+    h.second.second.inst 52 (by decide +kernel)
   have j := y.first.mp v.second.first
   have l := h.first.second.second.first.spec.spec.spec.mp
     (Seq.pair i.first (Seq.pair j.first v.second.second))
@@ -91,9 +91,9 @@ private def closeAll : Seq [hypothesis] (two 60 63 63 univ) := by
   have h : Seq Δ hypothesis := Seq.top.weak
   have v : Seq Δ p := Seq.top
   have t : Seq Δ (iff (mem 53 63) (conj (mem 53 61) (mem 53 62))) :=
-    h.second.second.inst 53 (by decide)
+    h.second.second.inst 53 (by decide +kernel)
   have y : Seq Δ (iff (mem 52 63) (conj (mem 52 61) (mem 52 62))) :=
-    h.second.second.inst 52 (by decide)
+    h.second.second.inst 52 (by decide +kernel)
   have j := y.first.mp v.second.first
   have l := h.first.second.second.second.spec.spec.spec.mp
     (Seq.pair v.first (Seq.pair j.first v.second.second))

@@ -13,7 +13,7 @@ open Junk (clearSlots)
 set_option maxRecDepth 16384
 
 open OpenB (read)
-open LTF.UG1.Rel (convert)
+open LTF.UG1.Rel (fastConvert)
 
 def tarski := Include.truth
 
@@ -26,7 +26,8 @@ private def verified : Tree transferAt := by
     (Tree.generalize 86 transfer)))
   let p := all 100 (all 101 (all 70 (all 86 (imp base (iff normalized (here normalized))))))
   let q := all 102 (all 103 (all 60 (all 104 transferAt)))
-  have a : Seq [] q := ⟨(Alpha.sound 144 p q (by decide +kernel)).mp u⟩
+  have a : Seq [] q :=
+    ⟨(FastAlpha.convert (max p.bound q.bound) p q (by decide +kernel)).mp u⟩
   exact a.spec.spec.spec.spec.proof
 
 def absolute : Rule (basis 30) (all 60 (all 104 (imp (mem 102 30) (imp (mem 103 30)
@@ -48,7 +49,7 @@ private def boundedAt : Tree containment := by
   let u := Tree.generalize 31 (Tree.generalize 100 (Tree.generalize 30
     (Tree.generalize 101 (Tree.generalize 102 contains))))
   have t : Seq [] (all 30 (all 102 (all 60 (all 103 (all 104 containment))))) :=
-    convert (Seq.mp.liftTree u) (by decide +kernel)
+    fastConvert (Seq.mp.liftTree u) (by decide +kernel)
   exact t.spec.spec.spec.spec.spec.proof
 
 def contained : Rule (closure 30) (all 60 (all 104 (imp (mem 102 30)
@@ -56,7 +57,7 @@ def contained : Rule (closure 30) (all 60 (all 104 (imp (mem 102 30)
   let Γ := [tarski 60 104,mem 60 30,mem 103 30,mem 102 30,closure 30]
   have h : Seq Γ (closure 30) := Seq.top.weak.weak.weak.weak
   have d : Seq Γ (tarski 60 104) := Seq.top
-  have v : Seq Γ bounded := convert d.first (by decide +kernel)
+  have v : Seq Γ bounded := fastConvert d.first (by decide +kernel)
   have t := (((Seq.mp.liftTree boundedAt).mp h).mp (Seq.pair Seq.top.weak.weak.weak
     (Seq.pair Seq.top.weak Seq.top.weak.weak))).mp v
   have x := Seq.gen 104 t.intro.intro.intro.intro (clearSlots (by decide +kernel))

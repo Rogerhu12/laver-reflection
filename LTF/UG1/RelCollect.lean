@@ -23,7 +23,7 @@ def collect : Tree (ex 88 law) := by
   have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
   have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
     h.inst 67 (by decide +kernel)
-  exact (align m (q := ex 88 law) (by decide +kernel)).proof
+  exact (fastAlign m (q := ex 88 law) (by decide +kernel)).proof
 
 def cleanResult : Rule law (clean 88) := by
   let Γ := [mem 0 88,law]
@@ -31,8 +31,8 @@ def cleanResult : Rule law (clean 88) := by
   have k := (h.spec.first.mp Seq.top).second
   let p := conj (cell 30 0 54 55) (value 54 55)
   have z : Seq Γ (carrier 30 0) := by
-    apply Seq.obtainEx k _ (clearSlots (by decide +kernel)) (by decide)
-    apply Seq.obtainEx Seq.top _ (clearSlots (by decide +kernel)) (by decide)
+    apply Seq.obtainEx k _ (clearSlots (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx Seq.top _ (clearSlots (by decide +kernel)) (by decide +kernel)
     have a : Seq (p::ex 55 p::Γ) p := Seq.top
     exact Seq.witness 54 (Seq.witness 55 a.first)
   exact (Seq.gen 0 z.intro (clearSlots (by decide +kernel))).intro.proof
@@ -43,8 +43,8 @@ private def checkValue : Rule law (imp (query 88 56 47) (value 56 47)) := by
   have d : Seq Γ (lawAt 16) := h.inst 16 (by decide +kernel)
   have u : Seq Γ (imp (op 16 54 55) (imp (op 16 56 47)
       (conj (eq 54 56) (eq 55 47)))) :=
-    (((((Seq.mp.liftTree inject).inst 16 (by decide)).inst 54 (by decide)).inst 55
-      (by decide)).inst 56 (by decide)).inst 47 (by decide)
+    (((((Seq.mp.liftTree inject).inst 16 (by decide +kernel)).inst 54 (by decide +kernel)).inst 55
+      (by decide +kernel)).inst 56 (by decide +kernel)).inst 47 (by decide +kernel)
   have z : Seq Γ (value 56 47) := by
     apply Seq.obtainEx Seq.top _ (clearSlots (by decide +kernel)) (by decide +kernel)
     let a := conj (mem 16 88) (op 16 56 47)
@@ -66,18 +66,18 @@ def readAt : Rule (bounds 30 67) (imp law (imp (Tuple.maps 47 100 30) (imp (mem 
   have t : Seq Γ (Tuple.maps 47 100 30) := Seq.top.weak
   have m : Seq Γ (mem 56 101) := Seq.top
   have b : Seq Γ (bounds 30 67) := Seq.top.weak.weak.weak
-  have f : Seq Γ (imp (carrier 30 16) (mem 16 67)) := b.inst 16 (by decide)
+  have f : Seq Γ (imp (carrier 30 16) (mem 16 67)) := b.inst 16 (by decide +kernel)
   have d : Seq Γ (lawAt 16) := h.inst 16 (by decide +kernel)
   have u : Seq Γ (ex 16 (op 16 56 47)) :=
-    convert (((Seq.mp.liftTree RelSyntax.pairExists).inst 56 (by decide)).inst 47 (by decide))
-      (by decide)
+    fastConvert (((Seq.mp.liftTree RelSyntax.pairExists).inst 56 (by decide +kernel)).inst 47 (by decide +kernel))
+      (by decide +kernel)
   have z : Seq (value 56 47::Γ) (query 88 56 47) := by
-    apply Seq.obtainEx u.weak _ (clearSlots (by decide +kernel)) (by decide)
+    apply Seq.obtainEx u.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
     let Δ := op 16 56 47::value 56 47::Γ
     have c : Seq Δ (cell 30 16 56 47) := Seq.pair m.weak.weak (Seq.pair t.weak.weak Seq.top)
-    have a : Seq Δ (carrier 30 16) := convert (Seq.witness 56 (Seq.witness 47 c)) (by decide)
+    have a : Seq Δ (carrier 30 16) := fastConvert (Seq.witness 56 (Seq.witness 47 c)) (by decide +kernel)
     have v : Seq Δ (value 56 47) := Seq.top.weak
-    have k : Seq Δ (keep 16) := align (Seq.witness 56 (Seq.witness 47 (Seq.pair c v)))
+    have k : Seq Δ (keep 16) := fastAlign (Seq.witness 56 (Seq.witness 47 (Seq.pair c v)))
       (by decide +kernel)
     have l := d.second.weak.weak.mp (Seq.pair (f.weak.weak.mp a) k)
     exact Seq.witness 16 (Seq.pair l Seq.top)

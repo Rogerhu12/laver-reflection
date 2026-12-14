@@ -1,4 +1,5 @@
 import LTF.U1.Boundary
+import LTF.C.FastAlpha
 
 /-! G02. The tested predicate combines nonemptiness and absence of a
 last member. The two transfer directions concern the same embedding. -/
@@ -16,6 +17,10 @@ theorem fresh {i : Nat} {Γ : List Formula}
 def rename {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
     (e : Alpha.check 72 p q = true) : Seq Γ q :=
   (Seq.mp.liftTree (Alpha.sound 72 p q e)).mp d
+
+def fastRename {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
+    (e : FastAlpha.agrees (max p.bound q.bound) p q) : Seq Γ q :=
+  (Seq.mp.liftTree (FastAlpha.convert (max p.bound q.bound) p q e)).mp d
 
 def witnessAt {Γ : List Formula} {p : Formula} {i : Nat} (v : Nat)
     (h : Seq Γ (p.change i v)) (ok : p.allowed i v = true) : Seq Γ (ex i p) := by

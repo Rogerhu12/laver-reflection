@@ -40,13 +40,13 @@ private def forward : Seq base (imp low high) := by
   have w := (Seq.mp.liftTree projectUpdate).mp a
   have z : Seq Γ (imp (guardValue 48) (query 72 58 48)) := by
     apply Seq.intro
-    apply Seq.obtainEx (w.weak.mp (Seq.pair m.weak Seq.top)) _ (clearSlots (by decide)) (by decide)
+    apply Seq.obtainEx (w.weak.mp (Seq.pair m.weak Seq.top)) _ (clearSlots (by decide +kernel)) (by decide +kernel)
     let p := conj (smallStep 104 30) (padded 47 48 30 84)
     have h : Seq (p::guardValue 48::Γ) p := Seq.top
     have t := r.spec.spec.weak.weak.mp (Seq.pair h.first.first h.second)
     exact t.first.mp (l.spec.weak.weak.mp h.first)
   have k := (e.spec.mp m).second.mp z
-  exact (Seq.gen 48 k.intro (clearSlots (by decide))).intro
+  exact (Seq.gen 48 k.intro (clearSlots (by decide +kernel))).intro
 
 private def reverse : Seq base (imp high low) := by
   let c := smallStep 104 30
@@ -58,13 +58,13 @@ private def reverse : Seq base (imp high low) := by
   have a : Seq Γ args := Seq.top.weak.weak.weak.weak
   have w := ((Seq.mp.liftTree extendUpdate).mp a).mp m
   have z : Seq Γ (query 102 55 47) := by
-    apply Seq.obtainEx w _ (clearSlots (by decide)) (by decide)
+    apply Seq.obtainEx w _ (clearSlots (by decide +kernel)) (by decide +kernel)
     let p := conj (largeStep 74 84) (padded 47 48 30 84)
     have h : Seq (p::Γ) p := Seq.top
     have t := r.spec.spec.weak.mp (Seq.pair m.first.weak h.second)
     have y := (e.spec.weak.mp h.first.first).first.mp (l.spec.weak.mp h.first.first)
     exact t.second.mp (y.mp h.first.second)
-  exact (Seq.gen 47 z.intro (clearSlots (by decide))).intro
+  exact (Seq.gen 47 z.intro (clearSlots (by decide +kernel))).intro
 
 def sourceBranch : Tree (branch 104 74 30 84 102 72) :=
   (Seq.pair forward reverse).intro.intro.intro.proof
@@ -73,8 +73,8 @@ def targetBranch : Tree (branch 105 75 91 85 103 73) := by
   let t := Tree.generalize 104 (Tree.generalize 74 (Tree.generalize 30
     (Tree.generalize 84 (Tree.generalize 102 (Tree.generalize 72 sourceBranch)))))
   have h : Seq [] (branch 105 75 91 85 103 73) :=
-    ((((((Seq.mp.liftTree t).inst 105 (by decide)).inst 75 (by decide)).inst 91 (by decide)).inst
-      85 (by decide)).inst 103 (by decide)).inst 73 (by decide)
+    ((((((Seq.mp.liftTree t).inst 105 (by decide +kernel)).inst 75 (by decide +kernel)).inst 91 (by decide +kernel)).inst
+      85 (by decide +kernel)).inst 103 (by decide +kernel)).inst 73 (by decide +kernel)
   exact h.proof
 
 def guardCode := binary 1 59 54 100
@@ -95,10 +95,10 @@ private def evaluate : Rule guards (imp (equations 84 72) (condition 74 84 72)) 
   have g : Seq Γ guards := Seq.top.weak.weak
   have m := e.mp p.first
   have l : Seq Γ (imp guardPremise (iff (query 72 59 48) (guardValue 48))) :=
-    (m.first.spec.inst 100 (by decide)).inst 59 (by decide)
+    (m.first.spec.inst 100 (by decide +kernel)).inst 59 (by decide +kernel)
   have r : Seq Γ (imp arrowPremise
       (iff (query 72 60 48) (imp (query 72 59 48) (query 72 58 48)))) :=
-    ((m.second.inst 59 (by decide)).inst 58 (by decide)).inst 60 (by decide)
+    ((m.second.inst 59 (by decide +kernel)).inst 58 (by decide +kernel)).inst 60 (by decide +kernel)
   have a := l.mp g.first
   have b := r.mp g.second.first
   have x := Seq.intro (Seq.intro ((b.first.weak.weak.mp Seq.top.weak).mp
@@ -106,7 +106,7 @@ private def evaluate : Rule guards (imp (equations 84 72) (condition 74 84 72)) 
   have f : Seq (imp (guardValue 48) (query 72 58 48)::Γ)
       (imp (guardValue 48) (query 72 58 48)) := Seq.top
   have y := Seq.intro (b.second.weak.mp (Seq.intro (f.weak.mp (a.first.weak.weak.mp Seq.top))))
-  exact (Seq.gen 48 (Seq.pair x y).intro (clearSlots (by decide))).intro.intro.proof
+  exact (Seq.gen 48 (Seq.pair x y).intro (clearSlots (by decide +kernel))).intro.intro.proof
 
 def conditionLeft : Rule bigLeft (imp guards (condition 74 84 72)) := by
   have h : Seq [bigLeft] bigLeft := Seq.top
@@ -114,7 +114,7 @@ def conditionLeft : Rule bigLeft (imp guards (condition 74 84 72)) := by
   have k := a.weak.mp Seq.top
   have l := Seq.gen 74 (Seq.pair k.second.first k.second.second.second.first).intro
     (clearSlots (by decide +kernel))
-  have b : Seq [bigLeft] (equations 84 72) := l.inst 48 (by decide)
+  have b : Seq [bigLeft] (equations 84 72) := l.inst 48 (by decide +kernel)
   exact (((Seq.mp.liftTree evaluate).mp Seq.top).mp b.weak).intro.intro.proof
 
 def conditionRight : Rule bigRight (imp guards (condition 75 85 73)) := by
@@ -123,10 +123,10 @@ def conditionRight : Rule bigRight (imp guards (condition 75 85 73)) := by
   have k := a.weak.mp Seq.top
   have l := Seq.gen 75 (Seq.pair k.second.first k.second.second.second.first).intro
     (clearSlots (by decide +kernel))
-  have b : Seq [bigRight] (equations 85 73) := l.inst 48 (by decide)
+  have b : Seq [bigRight] (equations 85 73) := l.inst 48 (by decide +kernel)
   let u := Tree.generalize 74 (Tree.generalize 84 (Tree.generalize 72 evaluate))
   have c : Seq [bigRight] (imp guards (imp (equations 85 73) (condition 75 85 73))) :=
-    (((Seq.mp.liftTree u).inst 75 (by decide)).inst 85 (by decide)).inst 73 (by decide)
+    (((Seq.mp.liftTree u).inst 75 (by decide +kernel)).inst 85 (by decide +kernel)).inst 73 (by decide +kernel)
   exact ((c.weak.mp Seq.top).mp b.weak).intro.intro.proof
 
 end RelSyntax

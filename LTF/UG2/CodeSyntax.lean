@@ -78,7 +78,7 @@ private def negative (l : legal p) (d : Rule base (ex 250 (cert p 250))) :
   have w : Seq [cert p 251,base] (cert p 251) := Seq.top
   have x := ((Seq.mp.liftTree CodeRecord.negative).mp h.second).mp w.first
   have y : Seq [cert p 251,base] (ex 250 (cert (neg p) 250)) := by
-    have f := absent (x := 250) (c := 251) (by unfold Sat.unused; decide) p l (by decide)
+    have f := absent (x := 250) (c := 251) (by unfold Sat.unused; decide) p l (by decide +kernel)
     apply Seq.obtainEx x _ ((fresh (i := 250) (Γ := [base]) (by decide +kernel)).cons f)
       (by simp [ex,occurs])
     have t : Seq [record 250 CodeRecord.n,cert p 251,base] (record 250 CodeRecord.n) := Seq.top
@@ -100,8 +100,8 @@ private def arrow (l : legal p) (m : legal q)
   have j : Seq Δ (cert q 252) := Seq.top
   have x := ((Seq.mp.liftTree CodeRecord.arrow).mp h.second).mp (Seq.pair w.first j.first)
   have y : Seq Δ (ex 250 (cert (imp p q) 250)) := by
-    have f := absent (x := 250) (c := 251) (by unfold Sat.unused; decide) p l (by decide)
-    have k := absent (x := 250) (c := 252) (by unfold Sat.unused; decide) q m (by decide)
+    have f := absent (x := 250) (c := 251) (by unfold Sat.unused; decide) p l (by decide +kernel)
+    have k := absent (x := 250) (c := 252) (by unfold Sat.unused; decide) q m (by decide +kernel)
     apply Seq.obtainEx x _ (((fresh (i := 250) (Γ := [base]) (by decide +kernel)).cons f).cons k)
       (by simp [ex,occurs])
     have t : Seq (record 250 CodeRecord.i::Δ) (record 250 CodeRecord.i) := Seq.top
@@ -112,7 +112,7 @@ private def arrow (l : legal p) (m : legal q)
     have g := combineImp t.second.second.second.second w.weak.second.second.second.second
       j.weak.second.second.second.second
     exact Seq.witness 250 (Seq.pair t.first (Seq.pair a (Seq.pair b (Seq.pair c g))))
-  have f := absent (x := 252) (c := 251) (by unfold Sat.unused; decide) p l (by decide)
+  have f := absent (x := 252) (c := 251) (by unfold Sat.unused; decide) p l (by decide +kernel)
   have z := Seq.obtainEx (eliminate m (.inr rfl) e).weak y
     ((fresh (i := 252) (Γ := [base]) (by decide +kernel)).cons f) (CodeMove.clear l' (.inr rfl))
   exact (Seq.obtainEx (eliminate l (.inl rfl) d) z (fresh (by decide +kernel))
@@ -139,7 +139,7 @@ private def quantify (i : Nat) (hi : i ∈ Alphabet.names) (l : legal p)
   have b := (Seq.mp.liftTree (Alphabet.memKey i hi)).mp h.first
   have x := ((Seq.mp.liftTree (CodeAtoms.quantify i)).mp h.second).mp (Seq.pair b w.first)
   have y : Seq Δ (ex 250 (cert (all i p) 250)) := by
-    have f := absent (x := 250) (c := 252) (by unfold Sat.unused; decide) p l (by decide)
+    have f := absent (x := 250) (c := 252) (by unfold Sat.unused; decide) p l (by decide +kernel)
     apply Seq.obtainEx x _ ((fresh (i := 250) (Γ := [base]) (by decide +kernel)).cons f)
       (by simp [ex,occurs])
     have t : Seq (record 250 (CodeRecord.a (key i))::Δ) (record 250 (CodeRecord.a (key i))) :=

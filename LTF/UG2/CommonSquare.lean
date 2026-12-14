@@ -79,17 +79,17 @@ private def transfer : Rule data TransferCell.image := by
   exact (Seq.pair (r.mp src.first) (k.mp src.second)).intro.proof
 
 private def restrictRight : Rule (pieceAt 45 60 63) (piece 45 60 63) :=
-  forgetOne 128 (by decide)
+  forgetOne 128 (by decide +kernel)
     (Seq.top (Γ := []) (p := conj (layer 128 60) (piece 45 60 63))).second.intro.proof
 
 private def fit : Rule (conj (sub 61 70) (Source.fits 60)) (TransferCell.fits 60 70) := by
   let c := conj (sub 61 70) (Source.fits 60)
   let Γ := [Lift.ordered 79 15 16,inSquare 60,c]
   have h : Seq Γ c := Seq.top.weak.weak
-  have j : Seq Γ (imp (mem 79 61) (mem 79 70)) := h.first.inst 79 (by decide)
+  have j : Seq Γ (imp (mem 79 61) (mem 79 70)) := h.first.inst 79 (by decide +kernel)
   have g := j.mp ((h.second.spec.spec.mp Seq.top.weak).spec.mp Seq.top)
-  have w := Seq.gen 79 g.intro (fresh (by decide))
-  exact (Seq.gen 15 (Seq.gen 16 w.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  have w := Seq.gen 79 g.intro (fresh (by decide +kernel))
+  exact (Seq.gen 15 (Seq.gen 16 w.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 private def wider : Rule data (TransferCell.admissible 60 70 68) := by
   have h : Seq [data] data := Seq.top
@@ -97,28 +97,28 @@ private def wider : Rule data (TransferCell.admissible 60 70 68) := by
   have a := r.second.second.first
   have k := r.second.first
   have s := (Seq.mp.liftTree TransferImage.large).mp h.second.first.second.first
-  have b : Seq [data] (imp (mem 60 61) (mem 60 70)) := k.inst 60 (by decide)
+  have b : Seq [data] (imp (mem 60 61) (mem 60 70)) := k.inst 60 (by decide +kernel)
   have d : Seq [data] (sub 60 70) := Seq.gen 84
-    (Seq.intro (k.spec.weak.mp (a.second.spec.weak.mp Seq.top))) (fresh (by decide))
+    (Seq.intro (k.spec.weak.mp (a.second.spec.weak.mp Seq.top))) (fresh (by decide +kernel))
   have f := (Seq.mp.liftTree fit).mp
     (Seq.pair k h.first.second.second.second.second.second.first)
   have e : Seq [data] (TransferCell.expands 60 68) := by
     have q : Seq [data] (imp (conj (mem 60 61) (mem 87 61))
         (iff (edge 44 60 87) (edge 68 60 87))) :=
-      (s.inst 60 (by decide)).inst 87 (by decide)
-    have t : Seq [data] (imp (mem 87 60) (mem 87 61)) := a.second.inst 87 (by decide)
+      (s.inst 60 (by decide +kernel)).inst 87 (by decide +kernel)
+    have t : Seq [data] (imp (mem 87 60) (mem 87 61)) := a.second.inst 87 (by decide +kernel)
     have g := (q.weak.mp (Seq.pair a.first.weak (t.weak.mp Seq.top))).first
     have v := h.second.second.second.second.second
-    exact Seq.gen 87 (Seq.intro (g.mp (v.spec.weak.mp Seq.top))) (fresh (by decide))
+    exact Seq.gen 87 (Seq.intro (g.mp (v.spec.weak.mp Seq.top))) (fresh (by decide +kernel))
   exact (Seq.pair (b.mp a.first) (Seq.pair d (Seq.pair f e))).intro.proof
 
 private def bounds : Rule data (conj (inSquare 69) TransferCell.scope) := by
   have h : Seq [data] data := Seq.top
   have r := h.second.second.second.first
   have a := h.second.second.first.second.first
-  have u : Seq [data] (imp (mem 15 60) (mem 15 69)) := r.first.inst 15 (by decide)
-  have v : Seq [data] (imp (mem 16 60) (mem 16 69)) := r.first.inst 16 (by decide)
-  have k : Seq [data] (imp (mem 63 61) (mem 63 70)) := r.second.first.inst 63 (by decide)
+  have u : Seq [data] (imp (mem 15 60) (mem 15 69)) := r.first.inst 15 (by decide +kernel)
+  have v : Seq [data] (imp (mem 16 60) (mem 16 69)) := r.first.inst 16 (by decide +kernel)
+  have k : Seq [data] (imp (mem 63 61) (mem 63 70)) := r.second.first.inst 63 (by decide +kernel)
   have b := r.second.second
   have d := Seq.pair (u.mp a.first) (v.mp a.second)
   exact (Seq.pair d (Seq.pair ((Seq.mp.liftTree wider).mp h)
@@ -136,7 +136,7 @@ private def conditions : Rule data TransferCell.conditions := by
   have b := h.second.second.second.first.second.second.second.second
   have v : Seq [data] TransferCell.view := Seq.pair b (Seq.pair f y)
   have m : Seq [data] (all 81 (imp (mem 81 60) (mem 81 D))) :=
-    Alpha.convert h.first.first.first (by decide)
+    Alpha.convert h.first.first.first (by decide +kernel)
   have p : Seq [data] TransferCell.pieces :=
     Seq.pair ((Seq.mp.liftTree restrictRight).mp r.first) (Seq.pair m x)
   have g := (Seq.mp.liftTree transfer).mp h
@@ -158,7 +158,7 @@ def demand := all 41 (all 42 (all 43 (imp Distribution.args (imp (neg (eq 41 I))
 
 private def close : Rule (Height.block slots data) result := by
   have h : Seq [data] result := ⟨compare⟩
-  exact (Height.unpack slots h (by decide)).intro.proof
+  exact (Height.unpack slots h (by decide +kernel)).intro.proof
 
 def pointwise : Rule witnesses Interchange.comparison :=
   underAll 15 (underAll 16 (underImp (inSquare D) close))

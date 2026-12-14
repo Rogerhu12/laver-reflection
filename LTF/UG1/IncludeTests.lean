@@ -23,14 +23,14 @@ def localTests := conj (Local.checked (truth 60 104) 104)
   (conj (Local.checked (truth 61 105) 105) (imp synced (iff (agree 60) (Rel (agree 60) 30))))
 
 private def convert {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
-    (u : Alpha.check 144 p q = true) : Seq Γ q :=
-  (Seq.mp.liftTree (Alpha.sound 144 p q u)).mp d
+    (u : FastAlpha.agrees (max p.bound q.bound) p q) : Seq Γ q :=
+  (Seq.mp.liftTree (FastAlpha.convert (max p.bound q.bound) p q u)).mp d
 
 def numbers : Rule frame (Local.checked natTest 102) := by
   have h : Seq [frame] frame := Seq.top
   have a := h.first.second.first.first
   have t : Seq [frame] (Local.checked natTest 102) :=
-    ((Seq.mp.liftTree Local.natural).mp (Seq.pair a.first a.second.first)).inst 102 (by decide)
+    ((Seq.mp.liftTree Local.natural).mp (Seq.pair a.first a.second.first)).inst 102 (by decide +kernel)
   exact t.intro.proof
 
 def codes : Rule frame (imp natTest (Local.checked lang 103)) := by

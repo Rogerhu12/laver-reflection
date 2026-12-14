@@ -30,25 +30,25 @@ private def compareAt : Seq readCtx (iff (query 102 106 104) (query 103 106 104)
   have u := (Seq.mp.liftTree fixedTuple).mp t
   have l := c.second.first.spec.spec.mp (Seq.pair m p)
   have r : Seq readCtx (RelSyntax.reading 104 75 91 85 103 73 106 107) :=
-    convert c.second.second (by decide +kernel)
+    fastConvert c.second.second (by decide +kernel)
   have e := a.second.second.spec.mp c.first
   exact RelSyntax.chainRead l (RelSyntax.chainRead e (RelSyntax.flipRead (r.spec.spec.mp u)))
 
 private def compareAll : Seq ctx (same 106 101 102 104 103 104) := by
   have h : Seq ctx data := Seq.top.weak.weak.weak
   have t := Seq.obtainEx (h.second.first.spec.weak.mp Seq.top) compareAt
-    (clearSlots (by decide)) (by decide)
-  exact Seq.gen 106 t.intro (clearSlots (by decide))
+    (clearSlots (by decide +kernel)) (by decide +kernel)
+  exact Seq.gen 106 t.intro (clearSlots (by decide +kernel))
 
 private def assignments : Rule data agrees := by
   let Γ := [inputTuple,data]
   have h : Seq Γ data := Seq.top.weak
   have d : Seq Γ extensionData := Seq.pair h.first.first (Seq.pair h.first.second.first Seq.top)
   have z : Seq Γ (same 106 101 102 104 103 104) := by
-    apply Seq.obtainEx ((Seq.mp.liftTree extendTuple).mp d) _ (clearSlots (by decide)) (by decide)
+    apply Seq.obtainEx ((Seq.mp.liftTree extendTuple).mp d) _ (clearSlots (by decide +kernel)) (by decide +kernel)
     exact Seq.obtainEx (h.second.second.spec.weak.mp Seq.top.first) compareAll
-      (clearSlots (by decide)) (by decide)
-  exact (Seq.gen 104 z.intro (clearSlots (by decide))).intro.proof
+      (clearSlots (by decide +kernel)) (by decide +kernel)
+  exact (Seq.gen 104 z.intro (clearSlots (by decide +kernel))).intro.proof
 
 def target := all 37 (imp (mem 37 91) (mem 37 85))
 def given := conj original (conj inside (conj target (conj image fixes)))
@@ -76,7 +76,7 @@ private def atLength : Seq allCtx response := by
   have b : Seq allCtx large := Seq.pair a.first (Seq.pair a.second.first a.second.second.first)
   have d : Seq allCtx comparisonData := Seq.pair (Seq.pair h.second.first h.second.second.first)
     (Seq.pair n (Seq.pair i (Seq.pair s b)))
-  have t : Seq allCtx (Coordinate.total 86 84) := convert h.first.first.first.second (by decide)
+  have t : Seq allCtx (Coordinate.total 86 84) := fastConvert h.first.first.first.second (by decide +kernel)
   have p := h.second.second.second
   have c : Seq allCtx conditions := Seq.pair i (Seq.pair h.second.first
     (Seq.pair p.first (Seq.pair t (Seq.pair p.second ((Seq.mp.liftTree lower).mp h)))))
@@ -99,7 +99,7 @@ def byFixation : Rule given raw := by
   have k := ((Seq.mp.liftTree each).mp h).weak.mp Seq.top
   have e : Seq [natural,given] (ex 70 (succAt 100 70)) :=
     Alpha.convert ((Seq.mp.liftTree (Tree.generalize 60 Levels.successor)).inst 100
-      (by decide)) (by decide)
+      (by decide +kernel)) (by decide +kernel)
   have z : Seq [natural,given] response :=
     Seq.obtainEx e (k.weak.mp Seq.top) (clearSlots (by decide +kernel)) (by decide +kernel)
   exact (Seq.gen 100 z.intro (clearSlots (by decide +kernel))).intro.proof

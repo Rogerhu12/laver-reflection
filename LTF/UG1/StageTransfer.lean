@@ -44,7 +44,8 @@ private def checked : Tree general :=
 
 private def selected : Tree trial := by
   have d : Seq [] expected :=
-    ⟨(Alpha.sound 144 general expected (by decide +kernel)).mp checked⟩
+    ⟨(FastAlpha.convert (max general.bound expected.bound) general expected
+      (by decide +kernel)).mp checked⟩
   exact d.spec.spec.spec.spec.spec.spec.spec.proof
 
 def compare : Rule restricted (imp graphs readings) := by
@@ -55,7 +56,7 @@ def domainTest := all 69 (imp (mem 69 82) (transitive 69))
 def trans : Rule restricted domainTest := by
   have h : Seq [restricted] restricted := Seq.top
   have t : Seq [restricted] domainTest :=
-    Alpha.convert h.first.first.second.first.first.first.second.first (by decide)
+    Alpha.convert h.first.first.second.first.first.first.second.first (by decide +kernel)
   exact t.intro.proof
 
 def equality := Tree.generalize 90 (Tree.generalize 91 (Tree.generalize 92 unique))
@@ -69,23 +70,23 @@ private def localize : Rule restricted (imp origin info) := by
   have t : Seq Γ origin := Seq.top.weak
   have d : Seq Γ found := Seq.top
   have r : Seq Γ (imp (mem 60 82) (transitive 60)) :=
-    ((Seq.mp.liftTree trans).mp h).inst 60 (by decide)
+    ((Seq.mp.liftTree trans).mp h).inst 60 (by decide +kernel)
   have k : Seq Γ (imp (conj (transitive 60) (conj (stage 60 66) (stage 60 61))) (eq 66 61)) :=
-    (((Seq.mp.liftTree equality).inst 60 (by decide)).inst 66 (by decide)).inst 61 (by decide)
+    (((Seq.mp.liftTree equality).inst 60 (by decide +kernel)).inst 66 (by decide +kernel)).inst 61 (by decide +kernel)
   have s : Seq Γ (stage 60 66) := by
-    apply Seq.obtainEx d.second _ (fresh (by decide +kernel)) (by decide)
+    apply Seq.obtainEx d.second _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 52 Seq.top.second
   have e := k.mp (Seq.pair (r.mp t.first) (Seq.pair s t.second))
-  have a : Seq Γ (localStage 84 60 61) := eqMove e d.second (by decide)
+  have a : Seq Γ (localStage 84 60 61) := eqMove e d.second (by decide +kernel)
   have u : Seq Γ (imp (closedUnder 84)
       (imp (localStage 84 60 61) (Fixed.Rel (stage 60 61) 84))) :=
-    (Seq.mp.liftTree (Tree.generalize 30 Compare.enter)).inst 84 (by decide)
+    (Seq.mp.liftTree (Tree.generalize 30 Compare.enter)).inst 84 (by decide +kernel)
   have b := (u.mp ((Seq.mp.liftTree bothClosed).mp h).first).mp a
   have g : Seq [origin,restricted] source :=
     ((Seq.mp.liftTree getSmall).mp Seq.top.weak).mp Seq.top.first
-  have x : Seq [origin,restricted] (ex 66 found) := Limit.rename g (by decide +kernel)
+  have x : Seq [origin,restricted] (ex 66 found) := Limit.fastRename g (by decide +kernel)
   have w : Seq [origin,restricted] info :=
-    Seq.obtainEx x (Seq.pair (eqMove e d.first rfl) b) (fresh (by decide +kernel)) (by decide)
+    Seq.obtainEx x (Seq.pair (eqMove e d.first rfl) b) (fresh (by decide +kernel)) (by decide +kernel)
   exact w.intro.intro.proof
 
 def total := Coordinate.total 86 84
@@ -94,8 +95,8 @@ def rangeBound := all 36 (all 37 (imp (query 86 36 37) (mem 37 85)))
 def maps : Rule restricted (conj total rangeBound) := by
   have h : Seq [restricted] restricted := Seq.top
   have m := h.first.first.second.second.first.first
-  have a : Seq [restricted] total := Limit.rename m.first.second (by decide +kernel)
-  have b : Seq [restricted] rangeBound := Alpha.convert m.second (by decide)
+  have a : Seq [restricted] total := Limit.fastRename m.first.second (by decide +kernel)
+  have b : Seq [restricted] rangeBound := Alpha.convert m.second (by decide +kernel)
   exact (Seq.pair a b).intro.proof
 
 def atTarget : Rule restricted (imp graphs
@@ -106,14 +107,14 @@ def atTarget : Rule restricted (imp graphs
   have y := (((Seq.mp.liftTree compare).mp h).mp g).first.mp Seq.top
   have r := ((Seq.mp.liftTree maps).mp h).second
   have i : Seq Γ (imp (query 86 60 62) (mem 62 85)) :=
-    (r.inst 60 (by decide)).inst 62 (by decide)
+    (r.inst 60 (by decide +kernel)).inst 62 (by decide +kernel)
   have j : Seq Γ (imp (query 86 61 64) (mem 64 85)) :=
-    (r.inst 61 (by decide)).inst 64 (by decide)
+    (r.inst 61 (by decide +kernel)).inst 64 (by decide +kernel)
   have u : Seq Γ (imp (closedUnder 85) (imp (conj (mem 62 85) (mem 64 85))
       (imp (Fixed.Rel (stage 62 64) 85) (stage 62 64)))) :=
     (((Seq.mp.liftTree (Tree.generalize 30 (Tree.generalize 60
-      (Tree.generalize 61 Compare.leave)))).inst 85 (by decide)).inst 62
-        (by decide)).inst 64 (by decide)
+      (Tree.generalize 61 Compare.leave)))).inst 85 (by decide +kernel)).inst 62
+        (by decide +kernel)).inst 64 (by decide +kernel)
   have a := (u.mp ((Seq.mp.liftTree bothClosed).mp h).second).mp
     (Seq.pair (i.mp g.first) (j.mp g.second))
   exact (a.mp y).intro.intro.intro.proof
@@ -129,21 +130,21 @@ def conclude : Rule restricted (imp inputs (query 86 61 63)) := by
   have q := d.second.second
   have z : Seq Γ (imp (mem 61 84) (ex 37 (conj (query 86 61 37)
       (all 38 (imp (query 86 61 38) (eq 37 38)))))) :=
-    ((Seq.mp.liftTree maps).mp h).first.inst 61 (by decide)
+    ((Seq.mp.liftTree maps).mp h).first.inst 61 (by decide +kernel)
   have v : Seq Γ (ex 37 (query 86 61 37)) := by
-    apply Seq.obtainEx (z.mp u.first) _ (fresh (by decide +kernel)) (by decide)
+    apply Seq.obtainEx (z.mp u.first) _ (fresh (by decide +kernel)) (by decide +kernel)
     exact Seq.witness 37 Seq.top.first
-  have w : Seq Γ (ex 64 (query 86 61 64)) := Alpha.convert v (by decide)
+  have w : Seq Γ (ex 64 (query 86 61 64)) := Alpha.convert v (by decide +kernel)
   have t : Seq Γ (imp (mem 62 82) (transitive 62)) :=
-    ((Seq.mp.liftTree trans).mp h).inst 62 (by decide)
+    ((Seq.mp.liftTree trans).mp h).inst 62 (by decide +kernel)
   have k : Seq Γ (imp (conj (transitive 62) (conj (stage 62 64) (stage 62 63))) (eq 64 63)) :=
-    (((Seq.mp.liftTree equality).inst 62 (by decide)).inst 64 (by decide)).inst 63 (by decide)
+    (((Seq.mp.liftTree equality).inst 62 (by decide +kernel)).inst 64 (by decide +kernel)).inst 63 (by decide +kernel)
   have x : Seq Γ (query 86 61 63) := by
-    apply Seq.obtainEx w _ (fresh (by decide +kernel)) (by decide)
+    apply Seq.obtainEx w _ (fresh (by decide +kernel)) (by decide +kernel)
     have g := (((Seq.mp.liftTree atTarget).mp h.weak).mp
       (Seq.pair q.second.second.weak Seq.top)).mp u.second.weak
     have e := k.weak.mp (Seq.pair (t.mp q.first).weak (Seq.pair g q.second.first.weak))
-    exact eqMove e (Seq.top (p := query 86 61 64)) (by decide)
+    exact eqMove e (Seq.top (p := query 86 61 64)) (by decide +kernel)
   exact x.intro.intro.proof
 
 end Image

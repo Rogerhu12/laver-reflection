@@ -56,19 +56,19 @@ def replaceGraph : Rule view (iff (probe 44 63) (probe 68 63)) := by
   have h : Seq [view] view := Seq.top
   have v : Seq [view] (imp (conj (mem 63 61) (mem 79 61))
       (iff (edge 44 63 79) (edge 68 63 79))) :=
-    (h.second.second.inst 63 (by decide)).inst 79 (by decide)
+    (h.second.second.inst 63 (by decide +kernel)).inst 79 (by decide +kernel)
   have q : Seq [Lift.ordered 79 15 16,view] (iff (edge 44 63 79) (edge 68 63 79)) :=
     v.weak.mp (Seq.pair h.first.weak (h.second.first.spec.weak.mp Seq.top))
   have d : Seq [view] (iff (probe 44 63) (probe 68 63)) := by
     apply Seq.pair
     · apply Seq.intro
-      apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+      apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
       let Γ := [conj (Lift.ordered 79 15 16) (edge 44 63 79),probe 44 63,view]
       have t : Seq Γ (conj (Lift.ordered 79 15 16) (edge 44 63 79)) := Seq.top
       exact Seq.witness 79 (Seq.pair t.first
         ((q.intro.weak.weak.mp t.first).first.mp t.second))
     · apply Seq.intro
-      apply Seq.obtainEx Seq.top _ (fresh (by decide)) (by decide)
+      apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
       let Γ := [conj (Lift.ordered 79 15 16) (edge 68 63 79),probe 68 63,view]
       have t : Seq Γ (conj (Lift.ordered 79 15 16) (edge 68 63 79)) := Seq.top
       exact Seq.witness 79 (Seq.pair t.first
@@ -83,14 +83,14 @@ Neither the whole of f(B) nor its rank is identified with that restriction. -/
 def replaceInput : Rule pieces (same 60 66 63) := by
   have h : Seq [pieces] pieces := Seq.top
   have d : Seq [pieces] (same 60 66 63) := by
-    apply Seq.gen 15 _ (fresh (by decide))
-    apply Seq.gen 16 _ (fresh (by decide))
+    apply Seq.gen 15 _ (fresh (by decide +kernel))
+    apply Seq.gen 16 _ (fresh (by decide +kernel))
     apply Seq.intro
     have t : Seq [inSquare 60,pieces] (inSquare 60) := Seq.top
     have u : Seq [pieces] (imp (mem 15 60) (mem 15 D)) :=
-      h.second.first.inst 15 (by decide)
+      h.second.first.inst 15 (by decide +kernel)
     have v : Seq [pieces] (imp (mem 16 60) (mem 16 D)) :=
-      h.second.first.inst 16 (by decide)
+      h.second.first.inst 16 (by decide +kernel)
     have a := h.first.second.spec.spec.weak.mp
       (Seq.pair (u.weak.mp t.first) (v.weak.mp t.second))
     have b := h.second.second.spec.spec.weak.mp t
@@ -111,10 +111,10 @@ private def useImage : Rule (conj image (conj scope (same 60 66 63)))
   have f : Seq [s] (imp (admissible 60 70 68) (all 82 (all 83
       (imp (conj (mem 82 70) (mem 83 70)) (imp (same 60 82 83)
         (tests 60 (iff (probe 68 82) (probe 68 83)))))))) :=
-    h.first.second.inst 60 (by decide)
+    h.first.second.inst 60 (by decide +kernel)
   have g : Seq [s] (imp (conj (mem 66 70) (mem 63 70)) (imp (same 60 66 63)
       (tests 60 (iff (probe 68 66) (probe 68 63))))) :=
-    ((f.mp h.second.first.first).inst 66 (by decide)).inst 63 (by decide)
+    ((f.mp h.second.first.first).inst 66 (by decide +kernel)).inst 63 (by decide +kernel)
   exact ((g.mp h.second.first.second).mp h.second.second).intro.proof
 
 def conditions := conj (inSquare 60) (conj (inSquare 69)

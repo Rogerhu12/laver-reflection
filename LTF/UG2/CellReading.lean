@@ -32,19 +32,19 @@ def target := Height.block Distribution.names Distribution.data
 single argument for all four corners and both comparisons. -/
 private def fill : Rule packed target := by
   have h : Seq [packed] target := by
-    apply place 92 _ (by decide)
-    apply place 77 _ (by decide)
-    apply place 77 _ (by decide)
-    apply place 78 _ (by decide)
-    apply place 78 _ (by decide)
-    apply place 78 _ (by decide)
-    apply place 78 _ (by decide)
-    apply place 78 _ (by decide)
-    apply place D _ (by decide)
-    apply place 78 _ (by decide)
-    apply place 78 _ (by decide)
-    apply place 78 _ (by decide)
-    apply place 78 _ (by decide)
+    apply place 92 _ (by decide +kernel)
+    apply place 77 _ (by decide +kernel)
+    apply place 77 _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
+    apply place D _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
+    apply place 78 _ (by decide +kernel)
     exact (Seq.top : Seq [packed] packed)
   exact h.intro.proof
 
@@ -63,9 +63,9 @@ private def assemble : Rule datum target := by
   have s := h.second.second.second.first
   have t := h.second.second.second.second
   have x : Seq [datum] (iff (edge 92 78 78) (conj (mem 78 D) (eq 78 78))) :=
-    (m.inst 78 (by decide)).inst 78 (by decide)
+    (m.inst 78 (by decide +kernel)).inst 78 (by decide +kernel)
   have j : Seq [datum] (iff (edge 92 77 77) (conj (mem 77 D) (eq 77 77))) :=
-    (m.inst 77 (by decide)).inst 77 (by decide)
+    (m.inst 77 (by decide +kernel)).inst 77 (by decide +kernel)
   have u := x.second.mp (Seq.pair s.first (Seq.ax (.refl 78)))
   have v := j.second.mp (Seq.pair t.first (Seq.ax (.refl 77)))
   have z : Seq [datum] facts :=
@@ -103,11 +103,11 @@ def pointwise : Rule (conj available (tests D Distribution.query)) Distribution.
     have q := h.second.spec.spec.mp w
     have c := h.first.second.first.spec.spec.mp w
     have b := h.first.second.second.spec
-    apply Seq.obtainEx c _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx c _ (fresh (by decide +kernel)) (by decide +kernel)
     have u : Seq [Small.code,inSquare D,src] Small.code := Seq.top
-    apply Seq.obtainEx (b.weak.mp u.first) _ (fresh (by decide)) (by decide)
+    apply Seq.obtainEx (b.weak.mp u.first) _ (fresh (by decide +kernel)) (by decide +kernel)
     exact (Seq.mp.liftTree assemble).mp (Seq.pair h.first.first.weak.weak
       (Seq.pair w.weak.weak (Seq.pair q.weak.weak (Seq.pair u.weak Seq.top))))
-  exact (Seq.gen 15 (Seq.gen 16 d.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  exact (Seq.gen 15 (Seq.gen 16 d.intro (fresh (by decide +kernel))) (fresh (by decide +kernel))).intro.proof
 
 end LTF.UG2.CellReading
