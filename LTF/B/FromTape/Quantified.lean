@@ -4,6 +4,7 @@ import LTF.B.FromTape.Numerals
 
 namespace LTF.B.FromTape
 open LTF.A.Model
+open LTF.B.HeadCheck (numCons)
 open Source (negS impS allS)
 open WellFormed (fromForm)
 open Syntax (Formed)

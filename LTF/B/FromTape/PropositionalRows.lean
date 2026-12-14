@@ -38,10 +38,13 @@ def Leaves (B c l : M) :=
 theorem matched_def : Definable₂ (Matched (M := M)) := by
   have dd := Translate.derives_def (M := M)
   have db := LTF.B.FromTape.derives_def (M := M)
-  unfold Definable₂ Matched Both H.pack
-  simp only [List.foldr]
-  unfold pair S
-  definable
+  unfold Definable₂ Matched Both
+  apply dp_ex
+  apply dp_and
+  · exact app₁ dd (dPair (dt_const (num 4)) (dPair (dt_var 1) (dPair (dt_const (num 0)) (dPair (dt_var 0) (dt_const (num 0))))))
+  · exact dp_and
+      (app₂ db (dt_var 2) (dt_var 0))
+      (app₂ db (dt_var 0) (dt_var 2))
 
 variable [IsPA M]
 
@@ -73,10 +76,15 @@ theorem matrixOfLeaves (ok : Checked B c l) (leaf : Leaves B c l)
     have dd := H.digit_def B c
     have dm := matched_def (M := M)
     have dw := Syntax.formed_def (M := M)
-    unfold P H.pack
-    simp only [List.foldr]
-    unfold pair S
-    definable
+    unfold Definable P
+    apply dp_imp
+    · exact dp_lt (dt_var 0) (dt_const l)
+    · apply dp_all
+      apply dp_all
+      apply dp_imp
+      · exact app₂ dd (dt_var 2) (dPair (dt_const (num 1)) (dPair (dt_const (num 0)) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0))))))
+      · exact dp_imp (app₁ dw (dt_var 0))
+          (app₂ dm (dt_var 1) (dt_var 0))
   obtain ⟨j,hj,dj⟩ := e
   suffices t : P j from t hj a f dj hf
   apply strong_induction_on j dp

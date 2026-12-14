@@ -18,19 +18,46 @@ private def Good (r : M) : Prop :=
 private theorem good_def : Definable (Good (M := M)) := by
   have dw := Syntax.formed_def (M := M)
   have dd := derives_def (M := M)
-  unfold Definable Good Value Matrix Block H.pack
-  simp only [List.foldr]
-  repeat' first
-    | apply dt_var
-    | apply dt_const
-    | apply dt_pair
-    | apply dp_eq
-    | apply dp_and
-    | apply dp_all
-    | apply dp_ex
-    | apply dp_imp
-    | apply app₁ dd
-    | apply app₁ dw
+  unfold Definable Good
+  apply dp_and
+  · apply dp_all
+    apply dp_all
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · exact dp_eq (dt_var 4) (dPair (dt_const (num 0)) (dPair (dt_var 3) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0)))))))
+    · unfold Value
+      apply dp_all
+      apply dp_all
+      apply dp_ex
+      exact dp_and
+        (app₁ dw (dt_var 0))
+        (app₁ dd (dPair (dt_const (num 3)) (dPair (dt_var 5) (dPair (dt_var 6) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0)))))))))
+  · apply dp_and
+    · apply dp_all
+      apply dp_all
+      apply dp_all
+      apply dp_imp
+      · exact dp_eq (dt_var 3) (dPair (dt_const (num 1)) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0))))))
+      · unfold Matrix
+        apply dp_ex
+        exact dp_and
+          (app₁ dw (dt_var 0))
+          (app₁ dd (dPair (dt_const (num 4)) (dPair (dt_var 2) (dPair (dt_var 3) (dPair (dt_var 0) (dt_const (num 0)))))))
+    · apply dp_all
+      apply dp_all
+      apply dp_all
+      apply dp_imp
+      · exact dp_eq (dt_var 3) (dPair (dt_const (num 2)) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0))))))
+      · unfold Block
+        apply dp_ex
+        apply dp_ex
+        apply dp_ex
+        exact dp_and
+          (dp_eq (dt_var 4) (dPair (dt_var 2) (dt_var 1)))
+          (dp_and
+            (app₁ dw (dt_var 0))
+            (app₁ dd (dPair (dt_const (num 5)) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 5) (dPair (dt_var 0) (dt_const (num 0)))))))))
 
 variable [IsPA M]
 
