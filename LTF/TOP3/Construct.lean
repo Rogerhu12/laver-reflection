@@ -112,22 +112,51 @@ def RawCuts {M : Type} [Ops M] (a : I.Levels) (ρ : Fin 8 → M) :=
   ∀ p q, q = (TOP2.Quotient.matrix p).body →
     B.Valid (Rows.edge a ρ) (B.ZAx.sep q).form
 
+section Semantic
+variable {M α : Type} [Ops M] {ρ : Fin 8 → M} {r : α → α → Prop}
+
 /-- Work with the W determined by the raw copy equation and with
 the endpoint K of a list of the specified PA length. No truth table,
 iteration graph, or chain of externally chosen numerals is an input. -/
+def Reading.Choices [IsPA M] (R : Reading a ρ r) :=
+  ∀ W, (∀ x, r x W ↔ R.Copied x) →
+    ∀ h K, R.History h (ρ 0) K →
+    ∃ (V e ω : α) (rank stage succ : α → α),
+      G.RankLaws r ω rank stage succ ∧
+      (∀ x, r x ω ↔ B.ArithGraph.InOmega r x) ∧
+      G.Segment r ω rank stage succ V ∧
+      G.Segment r ω rank stage succ W ∧ r V W ∧
+      H6.FiniteGraph.Maps r e V W ∧ R.Action K (rank V) e ∧
+      Staged.Action r V W e
+
+theorem Reading.ofChoices [IsPA M] (R : Reading a ρ r)
+    (rep : sat ρ a.represented) (get : R.Choices)
+    (rows : G.Rows r) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form)
+    (reg : ∀ X, (∃ Z, r Z X) → ∃ Y, r Y X ∧ ∀ Z, r Z Y → ¬ r Z X) :
+    sat ρ (hide 8 6 (Top.body a)) := by
+  obtain ⟨W,hW⟩ := R.represented rep
+  have row := R.boundaryAt hW
+  obtain ⟨z,hz⟩ := TOP2.separate (sep (.neg (.eq 0 0))) (fun _ => W) W
+  have empty : ∀ u, ¬ r u z := fun u hu => ((hz u).mp hu).2 rfl
+  obtain ⟨h,K,hist⟩ := R.adjoinHistory (ρ 0) ⟨z,empty⟩ (Critical.adjoin rows)
+  obtain ⟨V,e,ω,rank,stage,succ,laws,om,src,dst,edge,maps,act,shift⟩ := get W row h K hist
+  have move : Staged.Data r V W e :=
+    ⟨fun {x y} h => laws.ext x y h,sep,reg,rows.op,shift⟩
+  exact R.fromSegments rep laws om src dst edge row maps hist act move
+
+private theorem useQuotient [IsPA M] (D : TOP2.Interpretation.Realization a ρ)
+    (rep : sat ρ a.represented) (cuts : RawCuts a ρ) (get : D.reading.Choices) :
+    sat ρ (hide 8 6 (Top.body a)) := by
+  apply D.reading.ofChoices rep get (TOP2.Quotient.rowsOfSeparation D.level cuts.1)
+  · intro p
+    exact TOP2.Quotient.quotientSeparationAt D.level p _ rfl (cuts.2 p _ rfl)
+  · exact TOP2.Quotient.foundationOfSeparation D.level (cuts.2 (.mem 0 1) _ rfl)
+
+end Semantic
+
 def SegmentInput (a : I.Levels) (Γ : Context 8) :=
   ∀ (M : Type) [Ops M] [IsPA M] (ρ : Fin 8 → M), SatCtx ρ Γ →
-    ∃ D : TOP2.Interpretation.Realization a ρ, RawCuts a ρ ∧
-      ∀ W, (∀ x, D.level.mem x W ↔ D.reading.Copied x) →
-      ∀ h K, D.reading.History h (ρ 0) K →
-      ∃ (V e ω : D.level.World) (rank stage succ : D.level.World → D.level.World),
-        G.RankLaws D.level.mem ω rank stage succ ∧
-        (∀ x, D.level.mem x ω ↔ B.ArithGraph.InOmega D.level.mem x) ∧
-        G.Segment D.level.mem ω rank stage succ V ∧
-        G.Segment D.level.mem ω rank stage succ W ∧ D.level.mem V W ∧
-        H6.FiniteGraph.Maps D.level.mem e V W ∧
-        D.reading.Action K (rank V) e ∧
-        Staged.Action D.level.mem V W e
+    ∃ D : TOP2.Interpretation.Realization a ρ, RawCuts a ρ ∧ D.reading.Choices
 
 /-- T28 in the original eight variables, with the representation
 hypothesis retained in its original position. -/
@@ -135,20 +164,8 @@ theorem realizeSegments (input : SegmentInput a (a.represented :: Γ)) :
     Proof (a.represented :: Γ) (hide 8 6 (Top.body a)) := by
   apply I.consequence
   intro M _ _ ρ ctx
-  have rep : sat ρ a.represented := ctx _ (.head _)
   obtain ⟨D,cuts,get⟩ := input M ρ ctx
-  obtain ⟨W,hW⟩ := D.reading.represented rep
-  have row := D.reading.boundaryAt hW
-  have rows := TOP2.Quotient.rowsOfSeparation D.level cuts.1
-  have sep (p : B.Fm) := TOP2.Quotient.quotientSeparationAt D.level p _ rfl (cuts.2 p _ rfl)
-  obtain ⟨z,hz⟩ := TOP2.separate (sep (.neg (.eq 0 0))) (fun _ => W) W
-  have empty : ∀ u, ¬ D.level.mem u z := fun u hu => ((hz u).mp hu).2 rfl
-  obtain ⟨h,K,hist⟩ := D.reading.adjoinHistory (ρ 0) ⟨z,empty⟩ (Critical.adjoin rows)
-  obtain ⟨V,e,ω,rank,stage,succ,laws,om,src,dst,edge,maps,act,shift⟩ := get W row h K hist
-  have foundation := TOP2.Quotient.foundationOfSeparation D.level (cuts.2 (.mem 0 1) _ rfl)
-  have move : Staged.Data D.level.mem V W e :=
-    ⟨fun {_ _} h => D.level.extensional h,sep,foundation,rows.op,shift⟩
-  exact D.reading.fromSegments rep laws om src dst edge row maps hist act move
+  exact useQuotient D (ctx _ (.head _)) cuts get
 
 theorem segmentConstruction (input : SegmentInput a (a.represented :: Γ)) :
     Top.Construction a (a.represented :: Γ) :=

@@ -68,22 +68,21 @@ theorem slots {θ : Nat → α} {R : Reading a (env 6 σ) r}
     (names : ∀ i, R.link (σ (index 6 i)) (θ i))
     (total : sat σ (domain a j)) (image : sat σ (rel 6 j 2 1)) :
     ∃ h : α → α, h (θ 3) = θ 4 ∧ ∀ x, r x (θ 4) → Move R j x (h x) := by
-  rw [atRel] at image
+  have img := (atRel 6 σ j 2 1).mp image
   have pick (x : α) : ∃ y, (x = θ 3 → y = θ 4) ∧ (r x (θ 4) → Move R j x y) := by
     by_cases eq : x = θ 3
     · subst x
-      exact ⟨θ 4,fun _ => rfl,fun _ => ⟨σ 2,σ 1,names 3,names 4,image⟩⟩
+      exact ⟨θ 4,fun _ => rfl,fun _ => ⟨σ 2,σ 1,names 3,names 4,img⟩⟩
     by_cases hx : r x (θ 4)
     · obtain ⟨d,hd⟩ := R.onto x
       have typed : sat (ext d σ) (un 7 a.upper 0) := by
-        rw [atUn]
-        exact (R.typed d).mpr ⟨x,hd⟩
+        exact (atUn 7 (ext d σ) a.upper 0).mpr ((R.typed d).mpr ⟨x,hd⟩)
       have member := (R.member (j := 7) (ext d σ) 0 2 rfl hd (names 4)).mpr hx
       have get : sat (ext d σ) (.ex (.and (un 8 a.upper 0) (rel 8 j 1 0))) :=
         total d typed member
       rw [sat_ex] at get
       obtain ⟨b,valid⟩ := get
-      rw [sat_and,atUn,atRel] at valid
+      rw [sat_and,atUn 8,atRel 8] at valid
       obtain ⟨y,hy⟩ := (R.typed b).mp valid.1
       exact ⟨y,fun e => (eq e).elim,fun _ => ⟨d,b,hd,hy,valid.2⟩⟩
     · exact ⟨x,fun e => (eq e).elim,fun m => (hx m).elim⟩
@@ -115,7 +114,7 @@ private theorem readBlock {T : Nat → α} {v : Nat → M}
   have all (i : Nat) : R.link (τ (f i)) (U i) := by
     rw [coord]
     exact link _
-  refine (R.interpret p.body τ f U base all).trans (B.Fm.holds_congr p.body ?_)
+  refine (R.interpret (j := 14) p.body τ f U base all).trans (B.Fm.holds_congr p.body ?_)
   intro i hi
   have low : i < m := by
     apply Nat.lt_of_not_ge

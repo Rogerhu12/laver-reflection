@@ -63,6 +63,8 @@ private theorem test_iff (n : Nat) (p : σ) (v : Fin 5 → α)
     (t : A.Tag (n+1)) (eq : v 0 = t.val) :
     holds A.edge A.cut A.test n p v test ↔ Exact A n t := by
   have diff : (0 : Fin 5) ≠ 1 := by decide
+  have old (z : α) : put v 1 z 0 = t.val := by
+    simp only [put,ite_eq_right diff,eq]
   change (∀ z, A.cut (n+1) z → (A.edge z (put v 1 z 0) ↔
     A.cut n z ∧ holds A.edge A.cut A.test n p (put v 1 z) rawGood)) ↔ _
   constructor
@@ -70,13 +72,13 @@ private theorem test_iff (n : Nat) (p : σ) (v : Fin 5 → α)
     have f := d z.val z.property
     have q := good_iff A n p (put v 1 z.val)
       (show A.cut (n+1) (put v 1 z.val 1) by rw [put_same]; exact z.property)
-    rw [q] at f
-    simpa only [put,if_pos rfl,if_neg diff,eq] using f
+    rw [q,old] at f
+    exact f
   · intro d z hz
     have q := good_iff A n p (put v 1 z)
       (show A.cut (n+1) (put v 1 z 1) by rw [put_same]; exact hz)
-    rw [q]
-    simpa only [put,if_pos rfl,if_neg diff,eq] using d ⟨z,hz⟩
+    rw [q,old]
+    exact d ⟨z,hz⟩
 
 theorem nextExact {n : Nat} (t : A.Tag (n+1)) (e : Exact A n t) :
     Exact A (n+1) (push A (n+1) t) := by

@@ -91,7 +91,7 @@ theorem viaTV (tv : G.TV r (G.Incl r X)) (closed : G.Closed r X)
     apply G.Pure.both
     · unfold G.Ordinal G.Closed
       g_pure
-    · exact G.Pure.neg (G.Pure.mem G.Var.root (G.Var.param ⟨a,h⟩))
+    · exact G.Pure.neg (G.Pure.mem G.Var.root (G.Var.param (i := G.Incl r X) (Γ := α) ⟨a,h⟩))
   have py : P Y := ⟨ord,fun ya => irr ((cut Y).mpr ⟨closed a h Y ya,ord⟩)⟩
   obtain ⟨b,hb⟩ := tv P pure ⟨Y,py⟩
   exact ⟨b.val,b.property,hb⟩
@@ -118,8 +118,8 @@ theorem inside (K : Kit r) (maps : Maps r e V W) (tables : Tables r e V W)
   have related : ∀ i, Entry r e (θ i).val (η i).val := by
     intro i
     by_cases d : i = 0
-    · simpa only [θ,η,if_pos d] using xy
-    · simpa only [θ,η,if_neg d] using bc
+    · simpa only [θ,η,↓reduceIte, d] using xy
+    · simpa only [θ,η,↓reduceIte, d] using bc
   have lhs : Holds (Inside r V) θ memberTest.body :=
     member_read.mpr ⟨xb,(Separator.absOrd src (θ 0)).mpr ord⟩
   obtain ⟨a,o⟩ := member_read.mp

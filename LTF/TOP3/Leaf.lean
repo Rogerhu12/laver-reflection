@@ -31,7 +31,7 @@ private theorem yes (hf : Runs f x y) (hg : Runs g x y)
     (ha : Runs a x z) : Runs (.ite f g a b) x z := by
   unfold Runs
   rw [Raw.A.graph]
-  simp only [Raw.bindTwo,Raw.bindOne,Raw.branch,sat_ex,sat_and,satGraph,sat,
+  simp only [Raw.bindTwo,Raw.bindOne,Raw.branch,sat_ex,sat_and,satGraph,satUnion,sat,
     val_lift,val]
   exact ⟨_,hf,_,hg,.inl ⟨rfl,ha⟩⟩
 

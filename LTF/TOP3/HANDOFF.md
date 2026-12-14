@@ -26,6 +26,14 @@ GitHub Actions with existing budgets. No new axioms, placeholders,
 checking exclusions or budget overrides are introduced.
 TOP-1 was last read at c28bca6, with no new common witness interface.
 
+The first joint candidate 339f97399dddec38fd7bbd2deb31970058727a6c failed
+run 49282811865 at five new modules. This revision makes the Guard and
+TestPA indices explicit, keeps the Bounds update reducible, unfolds
+Leaf's literal union decoder, and factors Construct's quotient assembly
+into typed lemmas at the unchanged default budget. The five core
+transfer modules compiled in that run; whole-revision acceptance still
+requires a successful audit and both replays.
+
 ## Reading and internal histories
 
 Reading.interpret and part read the actual fixed templates, including
