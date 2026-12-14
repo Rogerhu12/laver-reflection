@@ -142,7 +142,7 @@ theorem Minimum.answer
   let cut := add selected.historyCut target
   have above : le selected.historyCut cut := le_add_right selected.historyCut target
   obtain ⟨table,good,history,continued⟩ :=
-    selected.stable.extend defined closed cut above
+    selected.stable.extend defined closed cut
   have targetRoom : le target cut := le_add_left selected.historyCut target
   have requestedRoom : le requested cut :=
     le_trans (le_add_right requested (pair requested requested)) targetRoom
