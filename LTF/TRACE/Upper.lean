@@ -32,6 +32,14 @@ theorem independentUpper (writer : A.Period.Tape input) :
 example : B.UpperInput := input
 example : input = Direct.withTail segment PERIOD.readout := rfl
 
+/-- The joined consumer and the direct consumer use the same pure ZF tape. -/
+theorem joinedInput : input = PERIOD.joinedUpper geometry := rfl
+
+example : Laver.Arith.PA (.imp I.reflection Laver.Arith.ltSentence) :=
+  PERIOD.joinedConsumer geometry
+
+#print axioms joinedInput
+
 #check input
 #check proofCode
 #check implementationUpper
