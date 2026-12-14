@@ -654,3 +654,13 @@ equivalent to all three original MajorWindow.Valid families. Neither
 result supplies the open preservation of simultaneous conditional
 demands under repeated cofactoring. The complete Joint step and Origins
 remain open; these sources are not yet remotely accepted.
+
+## Actual table-to-key-code extraction
+
+RankTailTableCode constructs a bounded universal-key code from one
+actual coherent GlobalFiniteTable. It proves, by internal Boolean
+induction, agreement on every well-formed admitted query in the same
+prefix. Actual equality and membership are explicit TableAtoms inputs;
+checked-table membership alone does not imply them on unmarked atoms.
+The key bound can be chosen before the table. The corresponding real
+atomic support construction is being supplied separately.
