@@ -139,9 +139,11 @@ private theorem valueRules (c : B.Internal.Clause) (hc : c ∈ program) :
   rcases List.mem_append.mp hc with ht | hf
   · simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals change Fin 10 → M at γ
     all_goals exact (term_iff valueInv _ _ _ _ _).mpr trivial
   · simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hf
     rcases hf with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals change Fin 10 → M at γ
     · exact (matrix_iff valueInv _ _ _).mpr (primitiveValue head ⟨_,_,rfl⟩)
     · exact (matrix_iff valueInv _ _ _).mpr (primitiveValue head ⟨_,_,rfl⟩)
     · exact (matrix_iff valueInv _ _ _).mpr

@@ -208,45 +208,88 @@ theorem uniqueDefined : Defined (uniqueInv (M := M)) where
   block := dp_eq (dt_const _) (dt_const _)
   answer := dp_eq (dt_const _) (dt_const _)
 
+private theorem uniqueValueEval (γ : Fin 10 → M) (t d j z p : I.Program.T) :
+    val γ (value t d j z p) =
+      termRow (val γ t) (val γ d) (val γ j) (val γ z) (val γ p) := rfl
+
+private theorem uniqueExEval (γ : Fin 10 → M) (i p : I.Program.T) :
+    val γ (I.Program.exF i p) = someAt (val γ i) (val γ p) := rfl
+
+private theorem uniqueAndEval (γ : Fin 10 → M) (p q : I.Program.T) :
+    val γ (I.Program.andF p q) = conj (val γ p) (val γ q) := rfl
+
+private theorem uniqueLocEval (γ : Fin 10 → M) (i : Nat) (x p : I.Program.T) :
+    val γ (localize i x p) = loc i (val γ x) (val γ p) := rfl
+
+private theorem uniqueBinaryValue (tag : Nat) (g : B.ArithGraph.Ternary) (γ : Fin 10 → M) :
+    val γ (binary tag g).head =
+      termRow (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+        (opAt g (γ 3) (γ 4) (γ 5) (γ 6)) := by
+  simp only [binary,I.Program.two,uniqueValueEval,uniqueExEval,uniqueAndEval,uniqueLocEval] <;> rfl
+
+private theorem uniqueBinary (o : Op) (g : B.ArithGraph.Ternary)
+    (template : o.template = (g (j := 3) 0 1 2).body) :
+    Stable (Good (uniqueInv (M := M))) (binary o.tag g) := by
+  intro γ l r
+  change Fin 10 → M at γ
+  rw [uniqueBinaryValue]
+  unfold opAt
+  rw [← template]
+  change Good uniqueInv (termRow (node o.tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+    (operation o (γ 3) (γ 4) (γ 5) (γ 6)))
+  exact (term_iff uniqueInv _ _ _ _ _).mpr
+    (opUnique o ((term_iff uniqueInv _ _ _ _ _).mp l)
+      ((term_iff uniqueInv _ _ _ _ _).mp r))
+
+private theorem uniqueTerms (c : B.Internal.Clause) (hc : c ∈ terms) :
+    Stable (Good (uniqueInv (M := M))) c := by
+  simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl
+  · intro γ l r
+    change Fin 10 → M at γ
+    exact (term_iff uniqueInv _ _ _ _ _).mpr (varUnique (γ 0) (γ 1) (γ 2) (γ 3))
+  · intro γ l r
+    change Fin 10 → M at γ
+    exact (term_iff uniqueInv _ _ _ _ _).mpr (zeroUnique (γ 6) (γ 2) (γ 3))
+  · intro γ l r
+    change Fin 10 → M at γ
+    exact (term_iff uniqueInv _ _ _ _ _).mpr
+      (succUnique ((term_iff uniqueInv _ _ _ _ _).mp l))
+  · exact uniqueBinary .plus B.ArithGraph.addition rfl
+  · exact uniqueBinary .times B.ArithGraph.multiplication rfl
+  · exact uniqueBinary .power B.ArithGraph.exponentiation rfl
+
+private theorem uniqueFormulas (c : B.Internal.Clause) (hc : c ∈ formulas) :
+    Stable (Good (uniqueInv (M := M))) c := by
+  simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hc
+  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals
+    intro γ l r
+    change Fin 10 → M at γ
+  · exact (matrix_iff uniqueInv _ _ _).mpr
+      (relationUnique 0 ((term_iff uniqueInv _ _ _ _ _).mp l)
+        ((term_iff uniqueInv _ _ _ _ _).mp r))
+  · exact (matrix_iff uniqueInv _ _ _).mpr
+      (relationUnique 1 ((term_iff uniqueInv _ _ _ _ _).mp l)
+        ((term_iff uniqueInv _ _ _ _ _).mp r))
+  · exact (matrix_iff uniqueInv _ _ _).mpr
+      (impUnique ((matrix_iff uniqueInv _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
+  · exact (matrix_iff uniqueInv _ _ _).mpr
+      (bothUnique ((matrix_iff uniqueInv _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
+  · exact (matrix_iff uniqueInv _ _ _).mpr (botUnique (γ 2))
+  · exact (matrix_iff uniqueInv _ _ _).mpr
+      (allUnique ((term_iff uniqueInv _ _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
+  · exact (matrix_iff uniqueInv _ _ _).mpr
+      (exUnique ((term_iff uniqueInv _ _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
+  · exact (block_iff uniqueInv _ _ _ _).mpr rfl
+  · exact (block_iff uniqueInv _ _ _ _).mpr rfl
+  · exact (answer_iff uniqueInv _ _).mpr rfl
+
 theorem uniqueRules (c : B.Internal.Clause) (hc : c ∈ program) :
     Stable (Good (uniqueInv (M := M))) c := by
-  intro γ l r
-  rcases List.mem_append.mp hc with ht | hf
-  · simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl | rfl
-    · exact (term_iff uniqueInv _ _ _ _ _).mpr (varUnique (γ 0) (γ 1) (γ 2) (γ 3))
-    · exact (term_iff uniqueInv _ _ _ _ _).mpr (zeroUnique (γ 6) (γ 2) (γ 3))
-    · exact (term_iff uniqueInv _ _ _ _ _).mpr
-        (succUnique ((term_iff uniqueInv _ _ _ _ _).mp l))
-    · exact (term_iff uniqueInv _ _ _ _ _).mpr
-        (opUnique .plus ((term_iff uniqueInv _ _ _ _ _).mp l)
-          ((term_iff uniqueInv _ _ _ _ _).mp r))
-    · exact (term_iff uniqueInv _ _ _ _ _).mpr
-        (opUnique .times ((term_iff uniqueInv _ _ _ _ _).mp l)
-          ((term_iff uniqueInv _ _ _ _ _).mp r))
-    · exact (term_iff uniqueInv _ _ _ _ _).mpr
-        (opUnique .power ((term_iff uniqueInv _ _ _ _ _).mp l)
-          ((term_iff uniqueInv _ _ _ _ _).mp r))
-  · simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hf
-    rcases hf with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact (matrix_iff uniqueInv _ _ _).mpr
-        (relationUnique 0 ((term_iff uniqueInv _ _ _ _ _).mp l)
-          ((term_iff uniqueInv _ _ _ _ _).mp r))
-    · exact (matrix_iff uniqueInv _ _ _).mpr
-        (relationUnique 1 ((term_iff uniqueInv _ _ _ _ _).mp l)
-          ((term_iff uniqueInv _ _ _ _ _).mp r))
-    · exact (matrix_iff uniqueInv _ _ _).mpr
-        (impUnique ((matrix_iff uniqueInv _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
-    · exact (matrix_iff uniqueInv _ _ _).mpr
-        (bothUnique ((matrix_iff uniqueInv _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
-    · exact (matrix_iff uniqueInv _ _ _).mpr (botUnique (γ 2))
-    · exact (matrix_iff uniqueInv _ _ _).mpr
-        (allUnique ((term_iff uniqueInv _ _ _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
-    · exact (matrix_iff uniqueInv _ _ _).mpr
-        (exUnique ((term_iff uniqueInv _ _ _ _ _).mp l) ((matrix_iff uniqueInv _ _ _).mp r))
-    · exact (block_iff uniqueInv _ _ _ _).mpr rfl
-    · exact (block_iff uniqueInv _ _ _ _).mpr rfl
-    · exact (answer_iff uniqueInv _ _).mpr rfl
+  rcases List.mem_append.mp hc with terms | formulas
+  · exact uniqueTerms c terms
+  · exact uniqueFormulas c formulas
 
 theorem termInjective {t u d j z p : M}
     (h : Derived program (termRow t d j z p))

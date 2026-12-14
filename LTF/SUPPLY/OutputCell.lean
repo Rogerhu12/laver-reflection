@@ -111,9 +111,11 @@ private theorem checkedRules (c : B.Internal.Clause) (hc : c ∈ program) :
   rcases List.mem_append.mp hc with ht | hf
   · simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals change Fin 10 → M at γ
     all_goals exact (term_iff cellInv _ _ _ _ _).mpr trivial
   · simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hf
     rcases hf with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    all_goals change Fin 10 → M at γ
     · exact (matrix_iff cellInv _ _ _).mpr (eqCanonical l.1 r.1)
     · exact (matrix_iff cellInv _ _ _).mpr (ltCanonical l.1 r.1)
     · exact (matrix_iff cellInv _ _ _).mpr

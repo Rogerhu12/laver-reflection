@@ -206,7 +206,7 @@ private def SignedStable (c : Clause) :=
     Good invariant (val γ c.head)
 
 private theorem stableBinary (tag : Nat) (g : B.ArithGraph.Ternary)
-    (h : ∀ {a b d j p q},
+    (h : ∀ {a b d j p q : M},
       Derived program (termRow a d (S (S j)) (high j) p) →
       Derived program (termRow b d (S (S j)) (high (S j)) q) →
       TermSound a d (S (S j)) (high j) p →

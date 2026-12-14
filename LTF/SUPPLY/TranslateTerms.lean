@@ -166,7 +166,7 @@ private theorem evalLoc (e : Fin 10 → M) (i : Nat) (x p : T) :
 private theorem evalNum (e : Fin 10 → M) (k : Nat) : val e (.num k) = num k := rfl
 
 private theorem stableBinary (tag : Nat) (g : B.ArithGraph.Ternary)
-    (h : ∀ {a b d j p q}, TermSound a d (S (S j)) (high j) p →
+    (h : ∀ {a b d j p q : M}, TermSound a d (S (S j)) (high j) p →
       TermSound b d (S (S j)) (high (S j)) q →
       ∀ z, TermSound (node tag a b) d j z (opAt g j z p q)) :
     Stable (Good (invariant (M := M))) (binary tag g) := by
