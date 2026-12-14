@@ -302,3 +302,11 @@
   job151900820030, evidence16795056084; 1437/53274/36094, three allowed
   axioms, no replay, comparator skipped. Full log and real ledger checked.
   Actual finite joint4891cf6/run49359481080 remains pending.
+
+- T2-Q: submit ten independently reviewed same-history and original-context
+  modules. Two replacement matrices construct the actual Cartesian square;
+  one upper graph gives both stages and V∈W. Any positive branch address
+  gives Late, so original leftLimit supplies all seven scheduled table tests
+  without retained fails or an extra Late input. The original four rank/
+  limit sequents remain to be constructed; exact CI is pending. Read T3's
+  cafe4213 acceptance and the latest queue acceptance changes.

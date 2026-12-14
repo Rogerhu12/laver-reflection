@@ -16,3 +16,9 @@ Final comparator skipped; no unconditional delivery.
 5. Connect accepted agreesFromStage/tableProofFromStage/transferFromStage to the actual common witnesses, original e and already-chosen full tables.
 6. Preserve the original fails antecedent, independent cutoff k/count K, all internal widths and seven origins. The unchanged high and actual lower consumer remain open.
 7. Complete all T13–T17 obligations and actual consumer before directed transfer. No skipped final comparator or green conditional library constitutes completion.
+
+Current ten-module candidate adds actual Cartesian rows/common-history
+consumers and leftLimit -> same-program Late -> original InputOfTests.
+This removes a separate late-supply assumption from the table consumer;
+it does not construct the original rank/limit sequents. Validate the exact
+new candidate and then connect those genuine witnesses on that same program.

@@ -1,3 +1,13 @@
+import LTF.TOP2.BranchPrograms
+import LTF.TOP2.BranchReplacement
+import LTF.TOP2.InterfaceAsymm
+import LTF.TOP2.BranchProducts
+import LTF.TOP2.BranchTables
+import LTF.TOP2.BranchHistory
+import LTF.TOP2.BranchRecover
+import LTF.TOP2.BranchCommon
+import LTF.TOP2.BranchK
+import LTF.TOP2.LanguageLive
 import LTF.TOP2.BranchAlign
 import LTF.TOP2.LanguageDispatch
 import LTF.TOP2.LanguageDispatchPA
@@ -811,3 +821,33 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Branch.Bill.replRun
 #check LTF.TOP2.Branch.Bill.realized
 #print axioms LTF.TOP2.Branch.Bill.realized
+
+/-! Same-history and original-context table consumers. -/
+#check LTF.TOP2.Branch.Bill.squareOf
+#print axioms LTF.TOP2.Branch.Bill.squareOf
+#check LTF.TOP2.Branch.Bill.rowsOf
+#print axioms LTF.TOP2.Branch.Bill.rowsOf
+#check LTF.TOP2.Branch.Bill.operations
+#print axioms LTF.TOP2.Branch.Bill.operations
+#check LTF.TOP2.Branch.Bill.tripleAt
+#print axioms LTF.TOP2.Branch.Bill.tripleAt
+#check LTF.TOP2.Branch.Bill.components
+#print axioms LTF.TOP2.Branch.Bill.components
+#check LTF.TOP2.Branch.Common.stages
+#print axioms LTF.TOP2.Branch.Common.stages
+#check LTF.TOP2.Branch.Common.eightAt
+#print axioms LTF.TOP2.Branch.Common.eightAt
+#check LTF.TOP2.Branch.Common.readAt
+#print axioms LTF.TOP2.Branch.Common.readAt
+#check LTF.TOP2.Branch.Common.fields
+#print axioms LTF.TOP2.Branch.Common.fields
+#check LTF.TOP2.Branch.Common.fromProgram
+#print axioms LTF.TOP2.Branch.Common.fromProgram
+#check LTF.TOP2.Branch.lateOfSignal
+#print axioms LTF.TOP2.Branch.lateOfSignal
+#check LTF.TOP2.Branch.lateOfLimit
+#print axioms LTF.TOP2.Branch.lateOfLimit
+#check LTF.TOP2.Branch.inputOfLimit
+#print axioms LTF.TOP2.Branch.inputOfLimit
+#check LTF.TOP2.Branch.tablesOfLimits
+#print axioms LTF.TOP2.Branch.tablesOfLimits
