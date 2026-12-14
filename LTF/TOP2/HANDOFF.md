@@ -59,3 +59,13 @@ four-step path, RateCost and default budget are unchanged. Root and an
 independent reviewer checked repaired blob822a7c6e65bba9b132ca741324766e83a235ff73.
 The exact combined tree still needs build/statement/joint/audit. Foundation
 and later origin statements were blocked and are not claimed compiled.
+
+## Second exact Matrix build
+
+118c804e98b37718cf77337e5caa0ce1657de3e8,
+run49371895289/job151946665755, compiled the repaired Ext and the positive
+root/Block chain. Its sole next root is BranchSingleton line31: unqualified
+Fits resolves to the matrix-series predicate. Qualify the intended
+Names.Fits. All later unknown-Single diagnostics depend on that declaration.
+No formula, bound, path or clock is changed; Foundation remains unaccepted
+until the exact combined tree passes.

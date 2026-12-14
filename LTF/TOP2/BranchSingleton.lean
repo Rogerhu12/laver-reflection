@@ -28,7 +28,7 @@ variable {M : Type} [Ops M] [IsPA M] {s t h b i j k r x y z q n m v l H X K B d 
 structure Single (w : StateAt c.series (Env.slots (finite g p) d) K (S (peak d)))
     (i y : M) : Prop where
   arg : atOld w.1 i y
-  fit : Fits (w.1.col (num 0)) (S K)
+  fit : Names.Fits (w.1.col (num 0)) (S K)
   pair : Pairing (Relative.Block.term (S K)) (Relative.Block.term (S K)) y
 
 theorem Single.edit (a : Single w i y)

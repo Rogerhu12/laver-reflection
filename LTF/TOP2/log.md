@@ -323,3 +323,8 @@
   factored concrete extRate specialization through a variable code. No
   budgets or mathematical statements changed. Foundation/Origin remain
   unaccepted until their own exact combined validation succeeds.
+
+- T2-Q: Matrix118c804 compiled Ext and the positive-root/Block chain.
+  CI isolated BranchSingleton.fit namespace resolution; qualify Names.Fits
+  in that one field. Later Single diagnostics are downstream. No budget,
+  formula or premise changes; complete exact validation remains required.
