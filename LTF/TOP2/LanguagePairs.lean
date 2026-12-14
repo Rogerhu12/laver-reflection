@@ -145,7 +145,8 @@ theorem identityGraph {n : α} (sub : SubsetOf r n W) :
       have a := G.op_unique (r := r) (p := p) (x := i) (y := y) (a := x) (b := x) h g
       have b := G.op_unique (r := r) (p := p) (x := i) (y := y) (a := u) (b := v) h j
       exact ⟨b.1.symm ▸ un,a.2.trans a.1.symm⟩
-    · rintro ⟨hi,rfl⟩
+    · rintro ⟨hi,eq⟩
+      subst y
       obtain ⟨p,h⟩ := d.rows.op i i
       have iw := sub i hi
       exact ⟨p,(row p).mpr ⟨d.rank.pair iw iw h,⟨i,h⟩,i,i,hi,h⟩,h⟩
@@ -154,7 +155,8 @@ theorem identityGraph {n : α} (sub : SubsetOf r n W) :
     exact ((row p).mp hp).2.2
   · exact fun i hi => ⟨i,(read i i).mpr ⟨hi,rfl⟩,fun y hy => ((read i y).mp hy).2.symm⟩
   · intro i y h
-    obtain ⟨hi,rfl⟩ := (read i y).mp h
+    obtain ⟨hi,eq⟩ := (read i y).mp h
+    subst y
     exact sub i hi
 
 

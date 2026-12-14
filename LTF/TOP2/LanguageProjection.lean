@@ -22,6 +22,16 @@ def Can (K : Kit r) (W : α) (m : Nat) (P : Env r W → Prop) :=
 def bind (v : Env r W) (m : Nat) (x : Point r W) : Env r W :=
   fun k => if k = m then x else v k
 
+theorem bindHere (v : Env r W) (m : Nat) (x : Point r W) :
+    bind v m x m = x := by
+  unfold bind
+  exact if_pos (show m = m from rfl)
+
+theorem bindEarlier (hi : i < m) (v : Env r W) (x : Point r W) :
+    bind v m x i = v i := by
+  unfold bind
+  exact if_neg (Nat.ne_of_lt hi)
+
 variable {K : Kit r} {P Q : Env r W → Prop}
 theorem Can.congr (h : Can K W m P) (e : ∀ v, P v ↔ Q v) : Can K W m Q := by
   obtain ⟨A,a⟩ := h
@@ -40,7 +50,7 @@ private theorem restore (K : Kit r) (u v : Env r W)
   have agree (i : Nat) (hi : i < m+1) : (bind u m (v m) i).val = (v i).val := by
     by_cases e : i = m
     · subst i
-      simp only [bind,if_pos rfl]
+      exact congrArg Subtype.val (bindHere u m (v m))
     have low : i < m := by omega
     obtain ⟨p,hp,pair⟩ := (readCode K u low _).mpr rfl
     have atV := (readCode K v hi (u i).val).mp ⟨p,small p hp,pair⟩
@@ -53,7 +63,7 @@ private theorem restore (K : Kit r) (u v : Env r W)
       change K.put (K.graph s j) (K.pair (K.num j) (s j)) =
         K.put (K.graph t j) (K.pair (K.num j) (t j))
       rw [ih (by omega),e j (by omega)]
-  exact ext (fun i => (bind u m (v m) i).val) (fun i => (v i).val) agree _ le_rfl
+  exact ext (fun i => (bind u m (v m) i).val) (fun i => (v i).val) agree (m+1) (Nat.le_refl _)
 
 namespace Data
 variable (d : Data r W)
@@ -203,7 +213,9 @@ theorem finishOfMaps {T : α → Prop} (h : Can K W 1 (fun v => T (v 0).val))
     · subst b
       exact .inl (((one x).mp xb).elim id id)
     · subst b
-      exact ((two x).mp xb).imp id (fun e' => e'.symm ▸ (row u).mp e)
+      rcases (two x).mp xb with eq|eq
+      · exact .inl eq
+      · exact .inr (eq.symm ▸ (row u).mp e)
   have lower (x : α) (hx : r x W) (t : T x) : r x D := by
     let u : Env r W := fun _ => ⟨x,hx⟩
     let s := code K u 1

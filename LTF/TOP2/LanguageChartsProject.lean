@@ -82,7 +82,7 @@ theorem restore {u : Env r V} (h : C.Code m v s) (g : C.Code (m+1) u t)
       intro ne
       exact (g.atTag hi _).mp (sub _ ((h.atTag e _).mpr ne)) rfl
     · subst i
-      simp only [bind,if_pos rfl]
+      exact (bindHere v m (u m)).symm
   intro a
   refine (g a).trans ⟨?_,?_⟩
   · rintro ⟨i,hi,x,e,ne⟩

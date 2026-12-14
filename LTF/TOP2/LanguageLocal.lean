@@ -127,7 +127,7 @@ private theorem predecessor (a : α) (hi : i < m) :
   have h := d.conj (d.isPoint K last a) (aTest.member last (Nat.lt_succ_of_lt hi))
   apply (d.exOfMaps h (aTest.maps (Nat.zero_lt_succ m))).congr
   intro u
-  simp only [bind,if_pos rfl,if_neg (Nat.ne_of_lt hi)]
+  simp only [bindHere,bindEarlier hi]
   constructor
   · exact fun ⟨x,e,hx⟩ => e ▸ hx
   · exact fun hit => ⟨⟨a,d.rank.closed _ (u i).property _ hit⟩,rfl,hit⟩
@@ -172,7 +172,7 @@ private theorem interpretWith (p : B.Fm)
     apply forall_congr'
     intro x
     have same : σ (bind v m x) = σ v := funext fun j => (names j).old v x
-    have atLast : bind v m x m = x := by simp only [bind,if_pos rfl]
+    have atLast : bind v m x m = x := bindHere v m x
     exact Iff.of_eq (congrArg (fun θ => Local r W θ p) (show τ (bind v m x) =
       setAt (σ v) i x.val by unfold τ; rw [same,atLast]))
 

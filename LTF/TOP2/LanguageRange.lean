@@ -78,8 +78,8 @@ private theorem twoSlots (K : Kit r) {p a b : Nat} (hp : p < 7) (ha : a < 7) (hb
       (d.same step K (by decide : 7 < 8) (Nat.lt_succ_of_lt hb)))
   apply (d.all step test).congr
   intro v
-  simp only [bind,if_pos rfl,if_neg (Nat.ne_of_lt hp),
-    if_neg (Nat.ne_of_lt ha),if_neg (Nat.ne_of_lt hb)]
+  simp only [bindHere,bindEarlier hp,
+    bindEarlier ha,bindEarlier hb]
   exact d.localDouble (v p) (v a) (v b)
 
 private theorem badSlots (K : Kit r) (s : α) :

@@ -134,7 +134,7 @@ theorem oneOfFree (K : Kit r) (asymm : ∀ x y, r x y → ¬ r y x) (hs : r s W)
         · exact (free j i h.1 hi ji).elim
         · exact (asymm i s hi (h.1 ▸ ji)).elim
     · intro x
-      rw [atOne]
+      rw [atOne (r := r) K x]
       constructor
       · rintro rfl
         obtain ⟨j,hj⟩ := inhabited

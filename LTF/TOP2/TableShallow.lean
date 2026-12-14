@@ -124,7 +124,7 @@ private theorem shortGraph (K : Kit r) (hs : r s W) :
 
 private theorem subsetOne (K : Kit r) {x : α} (sub : SubsetOf r x (K.num 1)) :
     r x (K.num 2) := by
-  rw [atTwo]
+  rw [atTwo (r := r) K x]
   by_cases zero : r K.zero x
   · exact .inr (d.extn fun u => ⟨sub u,fun h => ((atOne K u).mp h).symm ▸ zero⟩)
   · exact .inl (d.extn fun u => ⟨fun h =>
@@ -148,7 +148,7 @@ private theorem rulesOfShallow (K : Kit r) (asymm : ∀ x y, r x y → ¬ r y x)
       · exact (lo j a.1 ji).elim
       · exact (lo j a.1 ji).elim
       · exact (asymm i s hi (a.1 ▸ ji)).elim
-  · rw [atOne]
+  · rw [atOne (r := r) K x]
     constructor
     · intro eq
       subst x

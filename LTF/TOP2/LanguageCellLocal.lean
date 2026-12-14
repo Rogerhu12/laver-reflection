@@ -33,7 +33,7 @@ theorem sameOfCells (K : Kit r) (hi : i < m) (hj : j < m) :
   have right := d.distinctMember cells K last (Nat.lt_succ_of_lt hj) (Nat.ne_of_lt hj).symm
   apply (d.allOfMaps (d.equiv left right) (d.mapsOfCells cells K (m+1))).congr
   intro u
-  simp only [bind,if_pos rfl,if_neg (Nat.ne_of_lt hi),if_neg (Nat.ne_of_lt hj)]
+  simp only [bindHere,bindEarlier hi,bindEarlier hj]
   constructor
   · intro eq
     apply d.extn
@@ -55,7 +55,7 @@ theorem memberOfCells (K : Kit r) (hi : i < m) (hj : j < m) :
   have right := d.distinctMember cells K last (Nat.lt_succ_of_lt hj) (Nat.ne_of_lt hj).symm
   apply (d.exOfMaps (d.conj left right) (d.mapsOfCells cells K (m+1))).congr
   intro u
-  simp only [bind,if_pos rfl,if_neg (Nat.ne_of_lt hi),if_neg (Nat.ne_of_lt hj)]
+  simp only [bindHere,bindEarlier hi,bindEarlier hj]
   exact ⟨fun ⟨x,e,h⟩ => e ▸ h,fun h => ⟨u i,rfl,h⟩⟩
 
 theorem cellBasis (K : Kit r) : Basis K W :=

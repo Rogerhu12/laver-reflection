@@ -43,7 +43,7 @@ private theorem boundedTruth (sub : SubsetOf r W X) (p : B.Fm) (σ θ : Nat → 
         setAt σ (i+i) x (j+j) = setAt θ i x j := by
       by_cases e : j = i
       · subst j
-        simp only [setAt,if_pos rfl]
+        simp only [setAt,if_pos rfl,ite_true]
       · have ne : j+j ≠ i+i := by omega
         simp only [setAt,if_neg ne,if_neg e,slots]
     have get (x : α) := ih _ _ (atOne x) (atSlot x)
@@ -51,7 +51,7 @@ private theorem boundedTruth (sub : SubsetOf r W X) (p : B.Fm) (σ θ : Nat → 
         Local r X (setAt σ (i+i) x) (.mem (i+i) 1) ↔ r x W := by
       change r (setAt σ (i+i) x (i+i)) (setAt σ (i+i) x 1) ↔ _
       rw [atOne]
-      simp only [setAt,if_pos rfl]
+      simp only [setAt,if_pos rfl,ite_true]
     change (∀ x : Point r X, Local r X (setAt σ (i+i) x.val) (.mem (i+i) 1) →
       Local r X (setAt σ (i+i) x.val) (restrictTo p)) ↔
         ∀ x : Point r W, Local r W (setAt θ i x.val) p

@@ -58,7 +58,7 @@ private theorem predecessor (a : α) (hi : i < m) :
   have test := (C.pointTest last a).conj (C.element last (Nat.lt_succ_of_lt hi))
   apply test.ex.congr
   intro v
-  simp only [bind,if_pos rfl,if_neg (Nat.ne_of_lt hi)]
+  simp only [bindHere,bindEarlier hi]
   exact ⟨fun ⟨x,e,h⟩ => e ▸ h,fun h => ⟨⟨a,C.closed _ (v i).property _ h⟩,rfl,h⟩⟩
 
 private theorem memberTest {f g : Env r V → α} (a : Coordinate m f) (b : Coordinate m g) :
@@ -96,7 +96,7 @@ private theorem formula (p : B.Fm) (σ : Env r V → Nat → α)
     apply forall_congr'
     intro x
     have old : σ (bind v m x) = σ v := funext fun j => (slots j).old v x
-    have last : bind v m x m = x := by simp only [bind,if_pos rfl]
+    have last : bind v m x m = x := bindHere v m x
     have env : τ (bind v m x) = setAt (σ v) i x.val := by
       unfold τ
       rw [old,last]

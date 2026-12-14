@@ -195,3 +195,9 @@
 - T2-Q: keep the fixed descriptors folded while elaborating separation.
   Their ordinary definitions, exact bodies, evaluation laws and old
   interfaces are unchanged. Default budgets and every gate remain.
+
+- T2-Q: CI26 compiled the fixed descriptors and grounded interfaces.
+  Repair substitution direction, explicit numeral rewrite arguments,
+  and finite-graph bind simplification, preserving all statements.
+  The same direct-dependent simplifications are made explicit; the
+  complete candidate still needs all gates and both replays.

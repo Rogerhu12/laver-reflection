@@ -125,15 +125,14 @@ one bounded table is asserted to cover an unbounded run.
 
 ## Verification and remaining work
 
-Run 49318520730 compiled the original bounded observations, Diagonal,
-Bisim, actual Sim and numeric/extended facts. Later repairs fixed the
-four exact elaboration/name issues. Run 49324141183 additionally compiled
-TableReliable, Grounded, Master, Conflict, Height and Limit. Run
-49325700856 at dfa280017e113be17e5a2f9ebb8098b9abde8402 failed only at
-TableStepCuts parameter specialization with default recursion depth.
-Run 49329422549 compiled TableImage but hit the same inference issue.
-The current repair gives r and the predicate explicitly at abstract
-specialization calls. No formula, axiom, budget or gate changes.
+Run 49332878104 compiled TableStepCuts, TableGroundCuts, Coordinates,
+InterfaceReliable and InterfaceGrounded. Keeping the ordinary fixed
+descriptors irreducible to elaboration solved the deep sep/span traversal
+without changing their bodies. The remaining failures were a substituted
+variable name, an uninstantiated atOne rewrite, and three finite-graph
+elaborations. The current repair fixes these and the identical bind
+simplification in direct dependents. All formulas and budgets remain.
+The complete later candidate still needs every library gate and replay.
 
 ## Stage tests now construct the local rows
 
@@ -174,7 +173,3 @@ Forward and the common representation have not been supplied.
 Common K,l,r,V,W,e and their actual reading remain with TOP-1.
 The fixed high and transfer remain with TOP-3. T13–T17 and the unchanged
 final PA equivalence are still open.
-
-CI25 still failed when sep's span traversal unfolded the descriptors.
-This revision marks only ready/entries as irreducible to elaboration;
-the ordinary definitions and their exact bodies remain unchanged.
