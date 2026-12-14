@@ -171,3 +171,7 @@ OffsetSlice.slice's large separation formula. This revision holds that
 formula as an opaque local variable with an equality and supplies the
 formula argument explicitly. Its separation and inclusion hypotheses
 are unchanged; no recursion or heartbeat budget is raised.
+
+The b498ade run passed OffsetSlice; OffsetReflect then exposed two
+ambiguous opened names. The literal Code.formula and Compile.slot are
+now fully qualified in tagged. All mathematical inputs are unchanged.

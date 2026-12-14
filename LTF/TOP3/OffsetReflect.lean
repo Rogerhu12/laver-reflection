@@ -26,7 +26,7 @@ def Responds {α : Type} (r : α → α → Prop) (U : α) (p : B.Fm) :=
 
 def tagged (p : B.Fm) :=
   andF (TOP2.Quotient.Code.good (m := 3) 1).body
-    (andF (TOP2.Quotient.Code.good (m := 3) 2).body (formula p (slot (span p))).body)
+    (andF (TOP2.Quotient.Code.good (m := 3) 2).body (TOP2.Quotient.Code.formula p (TOP2.Quotient.Compile.slot (span p))).body)
 
 def seek (p : B.Fm) := exF 1 (exF 2 (tagged p))
 
