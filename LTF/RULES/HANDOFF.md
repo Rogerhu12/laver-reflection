@@ -1212,3 +1212,24 @@ a truly visible right universal child. A new failure has an old false/new
 true antecedent and an unchanged false target. ObservationKey instead
 shows that changed low instantiation/self conclusions must have genuinely
 invisible key classes. Their response argument remains open.
+
+## Actual d10f9d8 build repair
+
+Archived Integration 49333345332/job 151808286441 reported two roots:
+CofinalBatch omitted the defining import for Coded.codeBitBelow; ImageHistory
+flattened the image witness and its outer conjunction in familyAfter.
+The exact import and explicit nested witness repair those errors without
+changing statements. ActualMinimum, BoundedResponse and other independent
+new modules compiled in this run. Full acceptance remains 2b9d3be.
+
+Tag6Boundary separately inverts the original raw replacement lane and
+excludes original Negative without claiming original Positive. Tag6Context
+constructs both original below premises for an actual singleton tape and
+provides a countercontext conditional on the unchanged Time.localCtx.
+It does not assert that the required accepted translation/trial exists.
+
+SyntaxCut prunes an actual Mask at a fixed universal-syntax bound while
+retaining every atom and the actual selector/Next data. SyntaxResponses
+proves that every original table has such a representation, preserving
+the entire finite table family and all extendible histories. Assignment
+and selector value bounds are not inferred from the syntax bound.

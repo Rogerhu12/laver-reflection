@@ -76,7 +76,7 @@ theorem familyAfter (defined : Definable₃ Eval)
     ∃ table, Family h F Eval cut table ∧
       ExtendibleTables.Prefix k old table := by
   obtain ⟨table,_,after,matching⟩ := encodeAfter defined room history
-  exact ⟨table,original,z,source,reading,after,matching⟩
+  exact ⟨table,⟨original,z,source,reading,after⟩,matching⟩
 
 #print axioms encodeAfter
 #print axioms familyAfter

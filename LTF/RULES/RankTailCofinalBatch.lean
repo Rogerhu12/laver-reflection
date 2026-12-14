@@ -1,5 +1,6 @@
 import LTF.RULES.RankTailOwnResponses
 import LTF.RULES.RankTailCodedCandidate
+import LTF.RULES.RankTailWindowRecode
 import LTF.RULES.BitOrder
 
 /-! Maximize finite sets of own clauses which coexist cofinally on
