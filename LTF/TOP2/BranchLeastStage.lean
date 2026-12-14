@@ -47,7 +47,7 @@ theorem withColumn (rows : G.Rows r) (trans : G.Closed r t) (irr : ¬ r t t)
     (pay graph.body (.tail _ (.tail _ (.head _)))) Z
   obtain ⟨p,one⟩ := rows.two t t
   obtain ⟨D,add⟩ := rows.join t p
-  have succ : B.IsSucc r t D := fun i =>
+  have succ : LTF.B.IsSucc r t D := fun i =>
     (add i).trans (or_congr Iff.rfl ((one i).trans ⟨fun e => e.elim id id,Or.inl⟩))
   have total (i : α) (hi : r i D) : ∃ X, Entry r H i X := by
     rcases (succ i).mp hi with low|rfl

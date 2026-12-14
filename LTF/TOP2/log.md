@@ -335,3 +335,7 @@
   LTF.B.Valid/ZAx in BranchColumns' two annotations shadowed by a set B.
   Statements and proofs unchanged. Resume workers from preserved objects
   after another metadata refresh; native host offline, remote work continues.
+
+- T2-Q: Columns compiled. CI44 isolated one remaining local-B shadow in
+  LeastStage's successor annotation. Fully qualify IsSucc; no statement
+  changes. Queue c8eb0ba6 preserves f99 acceptance and actual open inputs.

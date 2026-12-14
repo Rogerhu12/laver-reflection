@@ -206,3 +206,9 @@ still require the new exact run. No budget or dependency definition changed.
 A second environment refresh stopped transient workers; saved Git sources
 and DRAFTS preserved all returned work. Three new reviewers resumed exact
 objects. Native host is now offline; cloud Git/Actions work continues.
+
+CI44 d47c8a0/run49369004631/job151936417019 compiled Columns. The sole
+remaining root is the same local B shadowing IsSucc inside LeastStage;
+its later rcases failure is downstream. Qualify LTF.B.IsSucc, preserving
+all formulas and proofs. Queue c8eb0ba6 records the accepted f99 core and
+exact open rank inputs. This repaired six-module candidate still needs CI.
