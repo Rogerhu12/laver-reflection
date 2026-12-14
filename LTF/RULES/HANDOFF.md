@@ -1484,3 +1484,12 @@ This is a strict weakening of the required bridge, not a proof that the selected
 SeedExit now consumes the actual canonical distribution goals. It starts the finite descent at the false right universal of a failed distribution tail, retains the original parent assignment, syntax cut S(body), and strict table ceiling, then uses the genuine fresh distribution edge to return to the positive parent. The parent head need not be false in Best. excludeOnHigher consumes the parent's own TailForces through the actual onHigher theorem, so one strict-top table pays every original seed parent of degree at most top. AllRows, Goals.fromBest, and the same-table tail consumers cover the entire original finite goal code and every real alias without promoting any goal bit to a source marker.
 
 Only the original catalogue nodes must agree with the candidate reading; no updated body query needs such an agreement. This candidate awaits its own current-policy remote checks. Existence of the required retained observations remains open, as do the three original Origins.
+
+
+## RULES C2-374e: actual counterrequests preserve only the old bottom prefix (2026-12-14 19:04 UTC)
+
+FinitePrefixTests follows the actual counterrequests returned by the same Best rather than the entire rectangular catalogue. Every direct tail and fresh distribution guard is below its original whole request, then below that request's own window and the fixed bottom prefix. The large table is encoded once as an auxiliary reading solely to reuse the accepted actual-table transports; no change to the old candidate or reselection of the table occurs.
+
+fromFalse therefore needs agreement only below bottom, not below the catalogue-node bound or update-box bound. Real negative sources can be retained by an explicit inclusion into the later response Mask. stableSource actually selects a larger continuation of the original AtomicResponses family, retains every old bottom bit, and consumes the whole exit against the positive source's real strict-slice force. It retains two substantive inputs: the proposed Best must agree with that genuine stable prefix, and the old negative sources must be included in its fixed negative seed. Neither is inferred from finite maximality.
+
+This module is submitted for ordinary remote checks. The existence and correct scope of that stable-prefix agreement are still being investigated; no original Origin or whole Joint step is claimed.
