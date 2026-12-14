@@ -138,7 +138,7 @@ theorem tapeCheck : B.check .zf tape
     (.imp (toB source) (B.ArithGraph.addition (31 : Fin 33) 0 32).body) = true := by
   have h : B.check .zf (compile convert).val
       (.imp (toB source) (toB Assemble.implementation)) = true := (compile convert).property
-  simpa only [Assemble.implementation,roundtrip] using h
+  simpa only [tape,Assemble.implementation,roundtrip] using h
 
 open LTF.A.Model
 
