@@ -23,7 +23,7 @@ structure Facts {n : Nat} (r d : Nat) (t : Term n) (z w : Nat) where
 
 def argument (r d i : Nat) := if i < d then d-1-i else r
 
-def variable {n : Nat} (r d : Nat) (i : Fin n) (z w : Nat)
+def variableFacts {n : Nat} (r d : Nat) (i : Fin n) (z w : Nat)
     (names : Variable.Names (argument r d i.val) z w) :
     Facts r d (.var i) z w where
   comparison := Variable.comparison (Environment.context r d) (argument r d i.val) z
@@ -133,7 +133,7 @@ def ready {n : Nat} (r d : Nat) : Term n → Nat → Nat → Bool
 def ofReady {n : Nat} (r d : Nat) (t : Term n) (z w : Nat)
     (checked : ready r d t z w = true) : Facts r d t z w := by
   induction t generalizing z w with
-  | var i => exact variable r d i z w (Variable.namesOfCheck checked)
+  | var i => exact variableFacts r d i z w (Variable.namesOfCheck checked)
   | num k => exact numeral r d k z w checked
   | add t u ih jh =>
     obtain ⟨children,here⟩ := Bool.and_eq_true_iff.mp checked

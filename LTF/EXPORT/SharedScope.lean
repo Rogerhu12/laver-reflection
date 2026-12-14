@@ -231,8 +231,9 @@ theorem matrixOutside {n : Nat} (p : LTF.A.Bd n) (r d v : Nat)
     · simp [Shared.matrix,Shared.univ,LTF.B.ZFHelpers.exF,Fm.free,outer]
     have value := termOutside t r d (d+1) v parameter outer above
     by_cases inner : v = d
-    · simp [Shared.matrix,Shared.univ,LTF.B.ZFHelpers.exF,LTF.B.ZFHelpers.andF,
-        Fm.free,value,inner]
+    · subst v
+      simp [Shared.matrix,Shared.univ,LTF.B.ZFHelpers.exF,LTF.B.ZFHelpers.andF,
+        Fm.free,value]
     · have tail := ih (d+1) (by omega)
       have guard := restrictOutside d v inner outer
       simp [Shared.matrix,Shared.univ,LTF.B.ZFHelpers.exF,LTF.B.ZFHelpers.andF,
@@ -242,8 +243,9 @@ theorem matrixOutside {n : Nat} (p : LTF.A.Bd n) (r d v : Nat)
     · simp [Shared.matrix,Shared.exist,LTF.B.ZFHelpers.exF,Fm.free,outer]
     have value := termOutside t r d (d+1) v parameter outer above
     by_cases inner : v = d
-    · simp [Shared.matrix,Shared.exist,LTF.B.ZFHelpers.exF,LTF.B.ZFHelpers.andF,
-        Fm.free,value,inner]
+    · subst v
+      simp [Shared.matrix,Shared.exist,LTF.B.ZFHelpers.exF,LTF.B.ZFHelpers.andF,
+        Fm.free,value]
     · have tail := ih (d+1) (by omega)
       have guard := restrictOutside d v inner outer
       simp [Shared.matrix,Shared.exist,LTF.B.ZFHelpers.exF,LTF.B.ZFHelpers.andF,

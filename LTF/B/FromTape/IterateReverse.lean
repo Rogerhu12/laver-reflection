@@ -48,13 +48,26 @@ def recoverValues : Arrow (Formula.succAt 0 1) (imp total values) := by
   have z := Seq.obtainEx x q (fresh (by decide)) (by decide)
   exact (Seq.gen 9 z.intro (fresh (by decide))).intro.intro.proof
 
+private def compose {p q r : Formula} (a : Arrow p q) (b : Arrow q r) : Arrow p r := by
+  have h : Seq [p] q := (Seq.mp.liftTree a).mp Seq.top
+  exact ((Seq.mp.liftTree b).mp h).intro.proof
+
+private def recoverOldFunction :
+    Arrow (conj oldPairs values) (Body.Witness.oldFunction 8 2 1) :=
+  sound rfl
+
+private def recoverFunctionNames :
+    Arrow (Body.Witness.newFunction 8 2 1) (Body.Witness.newFunction 4 2 1) :=
+  sound rfl
+
+private def recoveredFunction :
+    Arrow (conj oldPairs values) (Body.Witness.newFunction 4 2 1) :=
+  compose recoverOldFunction
+    (compose (Body.Witness.functionTo 8 2 1 (by decide)) recoverFunctionNames)
+
 def recoverFunction : Arrow (conj oldPairs values) (fromB (functionAt 4 2 1)) := by
-  have d : Arrow (conj oldPairs values)
-      (fromB (B.EmbeddingFormula.functionOn (2 : Fin 8) 1).body) := sound rfl
-  have u : Arrow (fromB (functionAt 8 2 1)) (fromB (functionAt 4 2 1)) := sound rfl
-  have h : Seq [conj oldPairs values] (conj oldPairs values) := Seq.top
-  have k := (Seq.mp.liftTree (Body.Witness.function (2 : Fin 8) 1)).mp ((Seq.mp.liftTree d).mp h)
-  exact ((Seq.mp.liftTree u).mp k).intro.proof
+  rw [Body.Witness.independentFunction]
+  exact recoveredFunction
 
 private def lastNatural : Arrow frame (imp Range.start (imp addSteps
     (imp finalValue (nat 32)))) := by
@@ -112,17 +125,25 @@ private def opened : Arrow evidence conclusion := by
   have start := g.second.second.second.second.second.first
   exact (Seq.obtainEx start out (fresh (by decide)) (by decide)).intro.proof
 
-private def close : Arrow normalized conclusion := by
-  have h : Seq [normalized] normalized := Seq.top
-  have d := (Seq.mp.liftTree Generate.successorDomain).mp h.second.first
+private def closeAtSuccessor :
+    Seq [Formula.succAt 0 1,graph,normalized] conclusion := by
   let Δ := [Formula.succAt 0 1,graph,normalized]
+  have h : Seq Δ normalized := Seq.top.weak.weak
   have s : Seq Δ (Formula.succAt 0 1) := Seq.top
   have g : Seq Δ graph := Seq.top.weak
-  have a : Seq Δ evidence := h.first.weak.weak.pair
-    (s.pair (h.second.first.weak.weak.pair g))
-  have k := (Seq.mp.liftTree opened).mp a
-  have r := Seq.obtainEx d.weak k (fresh (by decide)) (by decide)
-  exact (Seq.obtainEx h.second.second r (fresh (by decide)) (by decide)).intro.proof
+  have a : Seq Δ evidence := h.first.pair (s.pair (h.second.first.pair g))
+  exact (Seq.mp.liftTree opened).mp a
+
+private def closeAtGraph : Seq [graph,normalized] conclusion := by
+  have h : Seq [graph,normalized] normalized := Seq.top.weak
+  have d : Seq [graph,normalized] (ex 1 (Formula.succAt 0 1)) :=
+    (Seq.mp.liftTree Generate.successorDomain).mp h.second.first
+  exact Seq.obtainEx d closeAtSuccessor (fresh (by decide)) (by decide)
+
+private def close : Arrow normalized conclusion := by
+  have h : Seq [normalized] normalized := Seq.top
+  exact (Seq.obtainEx h.second.second closeAtGraph
+    (fresh (by decide)) (by decide)).intro.proof
 
 def result : Arrow implementation conclusion := by
   have d : Arrow implementation normalized := sound rfl

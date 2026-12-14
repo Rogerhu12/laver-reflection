@@ -26,10 +26,10 @@ def formalTerm {n : Nat} (r d : Nat) : Term n → Nat → Fm
       (formalTerm r d t (z+1)) (formalTerm r d u (z+2))
 
 def formalValue {n : Nat} (r d : Nat) (t : Term n) (z : Nat) :
-    LTF.C.Hilbert.Formula := LTF.C.Hilbert.Formula.fromB (formalTerm r d t z)
+    LTF.C.Hilbert.Formula := LTF.C.Hilbert.fromB (formalTerm r d t z)
 
 def sharedValue {n : Nat} (r d : Nat) (t : Term n) (z : Nat) :
-    LTF.C.Hilbert.Formula := LTF.C.Hilbert.Formula.fromB (term r d (LTF.A.encodeTerm t) z)
+    LTF.C.Hilbert.Formula := LTF.C.Hilbert.fromB (term r d (LTF.A.encodeTerm t) z)
 
 #check formalTerm
 #check formalValue

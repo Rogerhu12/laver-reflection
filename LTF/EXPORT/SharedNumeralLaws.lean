@@ -177,7 +177,7 @@ def natural (k x : Nat) (names : NaturalNames x) :
       (indices (atBinder 0 id) (oldNatural 0))) =
       all 0 (imp (indices (atBinder x id) (formal k x))
         (indices (atBinder x id) (Environment.natural x)))
-    exact congrArg (all 0) (congrArg₂ imp f names)
+    exact congrArg (all 0) (congrArg2 imp f names)
   exact (Tree.mp (sound e) (Tree.generalize 0 (canonicalNatural k).1)).specSelf
 
 def strongExistence (k x : Nat) (names : NaturalNames x) :

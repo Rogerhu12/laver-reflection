@@ -1,3 +1,4 @@
+import LTF.EXPORT.Assembly
 import LTF.EXPORT.Interface
 import LTF.TRACE.Upper
 import LTF.EXPORT.Outputs
@@ -80,5 +81,52 @@ example : B.check .zf TRACE.input.tape (B.X.upper B.embedding B.sigmaHat) = true
 example (translation : ∀ (M : Type) [A.Model.Ops M] [A.Model.IsPA M],
     FixedTranslation (M := M)) : A.Period.Uniform :=
   uniformFrom TRACE.input translation
+
+
+/-! The completed consumer tests have no writer, bridge or recoding
+hypothesis. In particular, the original two-slot PA writer is retained. -/
+example : A.Period.Uniform := LTF.EXPORT.uniform
+example : PA (.all (.all A.Period.writer)) := LTF.EXPORT.uniform
+example : A.Period.Tape TRACE.input := LTF.EXPORT.tape
+example : PA (.imp LaverReflection.RFN LaverReflection.LT) := LTF.EXPORT.upper
+example : OutputConstruction := LTF.EXPORT.outputConstruction
+
+example {M : Type} [A.Model.Ops M] [A.Model.IsPA M] :
+    Translation.FixedBodyBridge (M := M) := LTF.EXPORT.fixedBodyBridge
+
+example {M : Type} [A.Model.Ops M] [A.Model.IsPA M] :
+    FixedTranslation (M := M) := LTF.EXPORT.fixedTranslation
+
+open A.Model in
+example {M : Type} [Ops M] [IsPA M] (k u : M)
+    (h : sat (ext u (ext k Fin.elim0))
+      (A.Outer.instanceGraph A.Outer.fixed (A.Outer.single (.var 1)) (.var 0))) :
+    ∃ e v, sat (outputEnv k u e v) I.Direct.independent.translate ∧
+      sat (outputEnv k u e v) I.Direct.independent.proof :=
+  LTF.EXPORT.checkedOutput k u h
+
+open A.Model in
+example {M : Type} [Ops M] (k u e v : M) :
+    outputEnv k u e v 0 = v ∧ outputEnv k u e v 1 = u ∧
+      outputEnv k u e v 2 = e ∧ outputEnv k u e v 3 = pair k (num 0) ∧
+      outputEnv k u e v 4 = val Fin.elim0 (A.Outer.fixed : Laver.Arith.Term 0) :=
+  ⟨rfl,rfl,rfl,rfl,rfl⟩
+
+#check LTF.EXPORT.fixedBodyChecked
+#check LTF.EXPORT.fixedBodyBridge
+#check LTF.EXPORT.fixedTranslation
+#check LTF.EXPORT.outputConstruction
+#check LTF.EXPORT.checkedOutput
+#check LTF.EXPORT.uniform
+#check LTF.EXPORT.tape
+#check LTF.EXPORT.upper
+#print axioms LTF.EXPORT.fixedBodyChecked
+#print axioms LTF.EXPORT.fixedBodyBridge
+#print axioms LTF.EXPORT.fixedTranslation
+#print axioms LTF.EXPORT.outputConstruction
+#print axioms LTF.EXPORT.checkedOutput
+#print axioms LTF.EXPORT.uniform
+#print axioms LTF.EXPORT.tape
+#print axioms LTF.EXPORT.upper
 
 end LTF.EXPORT.Audit

@@ -82,7 +82,7 @@ theorem formalTermLift {n : Nat} (t : Laver.Arith.Term n) (r d z : Nat) :
 
 theorem formalValueLift {n : Nat} (t : Laver.Arith.Term n) (r d z : Nat) :
     formalValue r (d+1) t.lift z = formalValue r d t z :=
-  congrArg LTF.C.Hilbert.Formula.fromB (formalTermLift t r d z)
+  congrArg LTF.C.Hilbert.fromB (formalTermLift t r d z)
 
 #print axioms formalTermLift
 

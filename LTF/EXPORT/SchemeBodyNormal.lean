@@ -51,8 +51,8 @@ theorem read {p : Z} (source : Reify.Exact p) (normal : Exact p)
     fromB (source i).val = (normal i name).val := by
   have codes : (toB (normal i name).val).code = (source i).val.code :=
     (code_toB _).trans ((normal i name).property.trans (source i).property.symm)
-  have syntax := LTF.B.Fm.code_inj.mp codes
-  have h := congrArg fromB syntax
+  have formulaEquality := LTF.B.Fm.code_inj.mp codes
+  have h := congrArg fromB formulaEquality
   simpa only [OpenB.back] using h.symm
 
 #print axioms read

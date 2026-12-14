@@ -140,6 +140,23 @@ def NumeralTicket (k a b : M) : Prop :=
   sat (ext b (ext a (ext k Fin.elim0)))
     (Horn.prov numeralRules (ticket (.var 2) (.var 1) (.var 0)))
 
+/-- Read only the small pack constructor while the fixed body code
+remains an abstract parameter. -/
+private theorem numeralParts (cs : List Clause) (e : Unary) (k d q : M)
+    (h : sat (ext q (ext d (ext k Fin.elim0)))
+      (Numeral.graph cs e (.var 2) (.var 0))) :
+    ∃ a b,
+      sat (ext b (ext a (ext q (ext d (ext k Fin.elim0)))))
+        (Horn.prov cs (ticket (.var 4) (.var 1) (.var 0))) ∧
+      q = Logical.packCode (num 0) a (num e.body.code) := by
+  simp only [Numeral.graph,Numeral.bindB,Numeral.matrix,sat_ex,sat_and] at h
+  obtain ⟨a,b,number,equation⟩ := h
+  refine ⟨a,b,number,?_⟩
+  change q = val (ext b (ext a (ext q (ext d (ext k Fin.elim0)))))
+    (packT 0 (.var 1) (.num e.body.code)) at equation
+  rw [Logical.valPack] at equation
+  exact equation
+
 theorem generated (input : UpperInput) (ground : Catalogue.GroundRows M)
     (scheme : SchemeRows M) (k : M) :
     ∃ d q a b,
@@ -157,8 +174,7 @@ theorem generated (input : UpperInput) (ground : Catalogue.GroundRows M)
   have stable := Catalogue.stable input ground scheme (Logical.logicalRows (M := M))
   have built : Built q := fromFixed definableEvidence evidenceZero stable readEvidence
     (ext q (ext d (ext k Fin.elim0))) (.var 1) (.var 0) accepted
-  simp only [Numeral.graph,Numeral.bindB,Numeral.matrix,sat_ex,sat_and] at number
-  obtain ⟨a,b,ticketIn,eqn⟩ := number
+  obtain ⟨a,b,ticketIn,eqn⟩ := numeralParts (Replay.catalogue input) sigmaHat k d q number
   let ρ := ext b (ext a (ext q (ext d (ext k (M := M) Fin.elim0))))
   have evidence := hornElim definableEvidence evidenceZero stable ρ
     (ticket (.var 4) (.var 1) (.var 0)) ticketIn

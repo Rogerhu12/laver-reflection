@@ -63,7 +63,11 @@ private theorem literalImplies {p q : LTF.B.Fm}
 private theorem literalConj {p q r : LTF.B.Fm}
     (tree : Tree (imp (conj (fromB p) (fromB q)) (fromB r))) :
     Implies (andCode (num p.code) (num q.code) : M) (num r.code) := by
-  simpa only [formulaConj,formulaCode,roundtrip] using treeImplies (M := M) tree
+  have h := treeImplies (M := M) tree
+  change Implies (num (toB (conj (fromB p) (fromB q))).code : M)
+    (num (toB (fromB r)).code) at h
+  simp only [Formula.conj,toB,roundtrip,Logical.codeNot,Logical.codeArrow] at h
+  exact h
 
 theorem zero0 : Implies (emptyCode (num 0) : M) (code 0) :=
   SchemeNumeralAtoms.zero0.trans (literalImplies zero0Tree)

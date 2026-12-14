@@ -28,7 +28,7 @@ theorem shiftedFresh : shifted.free 0 = false := by
   by_cases hi : i = 0
   · subst i
     have impossible : Shared.parameter = 0 := by
-      simpa only [LTF.B.Fm.setAt,if_pos rfl,id_eq] using changed
+      simpa only [LTF.B.Fm.setAt,if_pos rfl,id_eq,↓reduceIte] using changed
     exact (by decide : Shared.parameter ≠ 0) impossible
   · have unused : source.free i = false := LTF.B.sigmaHat.closed i hi
     rw [unused] at free
