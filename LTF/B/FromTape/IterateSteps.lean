@@ -20,7 +20,7 @@ def point (i : Nat) :=
   ex 10 (conj (entryAt 11 i 10) (all 11 (imp (query i 11) (eq 10 11))))
 
 def values := all 9 (imp (interval 9) (point 9))
-def frame := conj (nat 0) (conj (succAt 0 1) values)
+def frame := conj (nat 0) (conj (Formula.succAt 0 1) values)
 
 /-- Both graph presentations have this same second conjunct. -/
 def fromFunction : Tree (imp (fromB (B.EmbeddingFormula.functionOn (2 : Fin 9) 1).body)
@@ -49,8 +49,8 @@ private def following : Tree (imp (point 9) (imp (query 9 19) (imp (query 9 11) 
   specialize 21 11 (specialize 18 19 (specialize 8 9 comparison (by decide))
     (by decide)) (by decide)
 
-def edge := conj (mem 8 0) (conj (succAt 8 9) (conj (query 8 10) (query 9 11)))
-def observed := conj (succAt 8 17) (conj (query 8 18) (query 17 19))
+def edge := conj (mem 8 0) (conj (Formula.succAt 8 9) (conj (query 8 10) (query 9 11)))
+def observed := conj (Formula.succAt 8 17) (conj (query 8 18) (query 17 19))
 
 def matchValues : Tree (imp (conj frame edge)
     (imp observed (conj (eq 18 10) (eq 19 11)))) := by
@@ -69,12 +69,12 @@ def matchValues : Tree (imp (conj frame edge)
   have r := (((Seq.mp.liftTree following).mp b).mp v).mp t.second.second.second
   exact (l.pair r).intro.intro.proof
 
-def row (p : Formula) := conj (succAt 8 17) (conj (query 8 18) (conj (query 17 19) p))
+def row (p : Formula) := conj (Formula.succAt 8 17) (conj (query 8 18) (conj (query 17 19) p))
 def witnesses (p : Formula) := ex 17 (ex 18 (ex 19 (row p)))
 def samples (p : Formula) := all 8 (imp (mem 8 0) (witnesses p))
 def target (p : Formula) := (p.change 18 10).change 19 11
 def steps (p : Formula) :=
-  all 8 (imp (mem 8 0) (all 9 (imp (succAt 8 9)
+  all 8 (imp (mem 8 0) (all 9 (imp (Formula.succAt 8 9)
     (all 10 (imp (query 8 10) (all 11 (imp (query 9 11) (target p))))))))
 
 /-- Exactly the variable conditions needed for the two substitutions
@@ -113,16 +113,16 @@ def convertSteps (h : Ready p) : Tree (imp frame (imp (samples p) (steps p))) :=
   have s : Seq Δ (samples p) := Seq.top.weak
   have f : Seq Δ frame := Seq.top.weak.weak
   have w := (Seq.mp.liftTree (convertRow h)).mp (s.spec.mp m)
-  let Λ := [query 9 11,query 8 10,succAt 8 9] ++ Δ
-  have a : Seq Λ (succAt 8 9) := Seq.top.weak.weak
+  let Λ := [query 9 11,query 8 10,Formula.succAt 8 9] ++ Δ
+  have a : Seq Λ (Formula.succAt 8 9) := Seq.top.weak.weak
   have b : Seq Λ (query 8 10) := Seq.top.weak
   have c : Seq Λ (query 9 11) := Seq.top
   have e : Seq Λ edge := m.weak.weak.weak.pair (a.pair (b.pair c))
   have t := w.weak.weak.weak.mp (f.weak.weak.weak.pair e)
-  have k : Fresh 11 (query 8 10::succAt 8 9::Δ) :=
+  have k : Fresh 11 (query 8 10::Formula.succAt 8 9::Δ) :=
     (((((fresh (i := 11) (Δ := [frame]) (by decide)).cons h.newB).cons (by decide)).cons
       (by decide)).cons (by decide))
-  have j : Fresh 10 (succAt 8 9::Δ) :=
+  have j : Fresh 10 (Formula.succAt 8 9::Δ) :=
     (((fresh (i := 10) (Δ := [frame]) (by decide)).cons h.newA).cons (by decide)).cons (by decide)
   have i : Fresh 9 Δ :=
     ((fresh (i := 9) (Δ := [frame]) (by decide)).cons h.newJ).cons (by decide)
@@ -133,7 +133,7 @@ def convertSteps (h : Ready p) : Tree (imp frame (imp (samples p) (steps p))) :=
     (fresh (i := 8) (Δ := [frame]) (by decide)).cons (by simp [samples,occurs])
   exact (Seq.gen 8 z.intro g).intro.intro.proof
 
-def addition := succAt 18 19
+def addition := Formula.succAt 18 19
 
 private theorem readyAdd : Ready addition :=
   ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩

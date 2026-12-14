@@ -18,7 +18,7 @@ def initial (b : Formula) := ex 21 (conj b (query 3 21))
 def beginAt (b : Formula) := conj (vacuous 3) (initial b)
 def startAt (b : Formula) := ex 3 (ex 21 (conj (vacuous 3) (conj (query 3 21) b)))
 
-def payload (a p : Formula) := conj (succAt 0 1) (conj (fromB (functionAt 4 2 1))
+def payload (a p : Formula) := conj (Formula.succAt 0 1) (conj (fromB (functionAt 4 2 1))
   (conj (vacuous 3) (conj (initial a) (conj finalValue (samples p)))))
 
 def original (a p : Formula) := ex 1 (ex 2 (ex 3 (payload a p)))
@@ -135,10 +135,10 @@ def forward (z : SeedData a b) (op : Operation p q) (n : Names b q) :
   exact ((Seq.mp.liftTree w).mp (Seq.top.weak.pair h)).intro.intro.proof
 
 private def rewind (z : SeedData a b) (op : Operation p q) (n : Names b q) :
-    Arrow (nat 0) (imp (succAt 0 1) (imp (graph b q) (original a p))) := by
-  let Δ := [graph b q,succAt 0 1,nat 0]
+    Arrow (nat 0) (imp (Formula.succAt 0 1) (imp (graph b q) (original a p))) := by
+  let Δ := [graph b q,Formula.succAt 0 1,nat 0]
   have g : Seq Δ (graph b q) := Seq.top
-  have d : Seq Δ (succAt 0 1) := Seq.top.weak
+  have d : Seq Δ (Formula.succAt 0 1) := Seq.top.weak
   have y : Seq Δ (nat 0) := Seq.top.weak.weak
   have e := ((Seq.mp.liftTree Reverse.recoverPairs).mp d).mp g.first
   have v := ((Seq.mp.liftTree Reverse.recoverValues).mp d).mp g.second.first
@@ -152,7 +152,7 @@ private def rewind (z : SeedData a b) (op : Operation p q) (n : Names b q) :
     d.weak.pair (t.weak.pair (c.first.pair (c.second.pair (u.weak.pair l.weak))))
   have s := Seq.witness 1 (Seq.witness 2 (Seq.witness 3 w))
   have k : Fresh 3 Δ :=
-    (fresh (i := 3) (Δ := [succAt 0 1,nat 0]) (by decide)).cons n.third
+    (fresh (i := 3) (Δ := [Formula.succAt 0 1,nat 0]) (by decide)).cons n.third
   exact (Seq.obtainEx h s k (by simp [ex,occurs])).intro.intro.intro.proof
 
 def reverse (z : SeedData a b) (op : Operation p q) (n : Names b q) :
@@ -161,7 +161,7 @@ def reverse (z : SeedData a b) (op : Operation p q) (n : Names b q) :
   have g : Seq Δ (implementation b q) := Seq.top
   have d := (Seq.mp.liftTree Generate.successorDomain).mp g.second.first
   have h := (Seq.mp.liftTree (rewind z op n)).mp g.second.first
-  have w : Seq (succAt 0 1::graph b q::Δ) (original a p) :=
+  have w : Seq (Formula.succAt 0 1::graph b q::Δ) (original a p) :=
     (h.weak.weak.mp Seq.top).mp Seq.top.weak
   have u : Fresh 1 (graph b q::Δ) := by
     simp [Fresh,Δ,implementation,conj,ex,occurs,n.first,

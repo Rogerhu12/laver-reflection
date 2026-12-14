@@ -48,22 +48,22 @@ def base : Tree (imp (conj values start) (Induction.base (good 0))) := by
   have w := Seq.gen 18 r.intro (fresh (by decide))
   exact (Seq.gen 4 w.intro.intro (fresh (by decide))).intro.proof
 
-def controls := conj (nat 20) (conj (succAt 20 1)
+def controls := conj (nat 20) (conj (Formula.succAt 20 1)
   (conj values (addSteps.change 0 20)))
 
 private def fromPoint : Tree (imp (entryAt 11 4 10) (query 4 10)) := sound rfl
 
-private def propagate : Tree (imp (nat 10) (imp (succAt 10 18) (nat 18))) := by
+private def propagate : Tree (imp (nat 10) (imp (Formula.succAt 10 18) (nat 18))) := by
   have h : Seq [] (Induction.step LTF.C.Statement.inductiveAtZero) :=
     Seq.mp.liftTree Induction.natStep
   have n : Seq [nat 10] (nat 10) := Seq.top
   exact (((h.inst 10 (by decide)).weak.mp n).inst 18 (by decide)).intro.proof
 
 def step : Tree (imp controls (Induction.onNaturals (good 0))) := by
-  let Δ := [query 5 18,interval 5,succAt 4 5,good 4,nat 4,controls]
+  let Δ := [query 5 18,interval 5,Formula.succAt 4 5,good 4,nat 4,controls]
   have v : Seq Δ (query 5 18) := Seq.top
   have m : Seq Δ (interval 5) := Seq.top.weak
-  have s : Seq Δ (succAt 4 5) := Seq.top.weak.weak
+  have s : Seq Δ (Formula.succAt 4 5) := Seq.top.weak.weak
   have ih : Seq Δ (good 4) := Seq.top.weak.weak.weak
   have h : Seq Δ controls := Seq.top.weak.weak.weak.weak.weak
   have e := ((((Seq.mp.liftTree previousIndex).mp h.first).mp h.second.first).mp s).mp m
@@ -74,14 +74,14 @@ def step : Tree (imp controls (Induction.onNaturals (good 0))) := by
   have n : Seq (b::Δ) (nat 10) := ((ih.mp e.second).inst 10 (by decide)).weak.mp q
   have r := (h.second.second.second.inst 4 (by decide)).mp e.first
   have t := ((r.inst 5 (by decide)).mp s).spec.weak.mp q
-  have u : Seq (b::Δ) (succAt 10 18) := (t.inst 18 (by decide)).mp v.weak
+  have u : Seq (b::Δ) (Formula.succAt 10 18) := (t.inst 18 (by decide)).mp v.weak
   have k := ((Seq.mp.liftTree propagate).mp n).mp u
   have w := Seq.obtainEx p k (fresh (by decide)) (by decide)
   have o := Seq.gen 18 w.intro (fresh (by decide))
   have g := Seq.gen 5 o.intro.intro (fresh (by decide))
   exact (Seq.gen 4 g.intro.intro (fresh (by decide))).intro.proof
 
-private def earlier : Tree (imp (nat 20) (imp (succAt 20 1)
+private def earlier : Tree (imp (nat 20) (imp (Formula.succAt 20 1)
     (all 9 (imp (interval 9) (nat 9))))) :=
   specialize 0 20 intervalNatural (by decide)
 

@@ -8,7 +8,7 @@ open LTF.C.Hilbert.Formula
 open Body.Witness.Index (sound)
 
 private def weak := conj (ex 4 (conj (mem 4 6) (vacuous 4)))
-  (all 4 (imp (mem 4 6) (ex 5 (conj (mem 5 6) (succAt 4 5)))))
+  (all 4 (imp (mem 4 6) (ex 5 (conj (mem 5 6) (Formula.succAt 4 5)))))
 
 private def infinity : Tree (ex 6 weak) :=
   Tree.mp (show Tree (imp FixedZF.infiniteForm (ex 6 weak)) from sound rfl)
@@ -17,27 +17,27 @@ private def infinity : Tree (ex 6 weak) :=
 private def useInductive : Tree (imp Natural.original (all 6 (imp weak (mem 0 6)))) :=
   sound rfl
 
-private def smaller : Tree (imp (nat 0) (ex 5 (succAt 0 5))) := by
+private def smaller : Tree (imp (nat 0) (ex 5 (Formula.succAt 0 5))) := by
   let Δ := [weak,nat 0]
   have w : Seq Δ weak := Seq.top
   have n : Seq Δ (nat 0) := Seq.top.weak
   have g := (Seq.mp.liftTree Natural.towardsOriginal).mp n
   have m := ((Seq.mp.liftTree useInductive).mp g).spec.mp w
-  let cell := conj (mem 5 6) (succAt 0 5)
+  let cell := conj (mem 5 6) (Formula.succAt 0 5)
   have e : Seq Δ (ex 5 cell) := (w.second.inst 0 (by decide)).mp m
   have h : Seq (cell::Δ) cell := Seq.top
   have a := Seq.obtainEx e (Seq.witness 5 h.second) (fresh (by decide)) (by decide)
   exact (Seq.obtainEx (Seq.mp.liftTree infinity) a (fresh (by decide)) (by decide)).intro.proof
 
 private def generated (i : Nat)
-    (r : Tree (imp (ex 5 (succAt 0 5)) (ex i (succAt 0 i)))) :
-    Tree (imp (nat 0) (ex i (succAt 0 i))) := by
-  have h : Seq [nat 0] (ex 5 (succAt 0 5)) := (Seq.mp.liftTree smaller).mp Seq.top
+    (r : Tree (imp (ex 5 (Formula.succAt 0 5)) (ex i (Formula.succAt 0 i)))) :
+    Tree (imp (nat 0) (ex i (Formula.succAt 0 i))) := by
+  have h : Seq [nat 0] (ex 5 (Formula.succAt 0 5)) := (Seq.mp.liftTree smaller).mp Seq.top
   exact ((Seq.mp.liftTree r).mp h).intro.proof
 
-def successorDomain : Tree (imp (nat 0) (ex 1 (succAt 0 1))) := generated 1 (sound rfl)
+def successorDomain : Tree (imp (nat 0) (ex 1 (Formula.succAt 0 1))) := generated 1 (sound rfl)
 
-def next : Tree (imp (nat 8) (ex 17 (succAt 8 17))) :=
+def next : Tree (imp (nat 8) (ex 17 (Formula.succAt 8 17))) :=
   specialize 0 8 (generated 17 (sound rfl)) (by decide)
 
 def firstValue : Tree (imp (point 8) (ex 18 (query 8 18))) := by
@@ -54,8 +54,8 @@ def secondValue : Tree (imp (point 17) (ex 19 (query 17 19))) :=
   Tree.mp (show Tree (imp (imp (point 17) (ex 18 (query 17 18)))
     (imp (point 17) (ex 19 (query 17 19)))) from sound rfl) u
 
-def inDomain : Tree (imp (nat 0) (imp (succAt 0 1) (imp (mem 8 0)
-    (imp (succAt 8 17) (conj (interval 8) (interval 17)))))) :=
+def inDomain : Tree (imp (nat 0) (imp (Formula.succAt 0 1) (imp (mem 8 0)
+    (imp (Formula.succAt 8 17) (conj (interval 8) (interval 17)))))) :=
   specialize 9 17 indices (by decide)
 
 def recover : Tree (imp frame (imp addSteps (samples addition))) := by
@@ -66,7 +66,7 @@ def recover : Tree (imp frame (imp addSteps (samples addition))) := by
   have b : Seq Δ (Induction.result (below 0)) := Seq.mp.liftTree memberBound
   have n : Seq Δ (nat 8) := ((b.spec.mp h.first).spec.mp m).first
   have j := (Seq.mp.liftTree next).mp n
-  have g : Seq (succAt 8 17::Δ) (succAt 8 17) := Seq.top
+  have g : Seq (Formula.succAt 8 17::Δ) (Formula.succAt 8 17) := Seq.top
   have t := (((Seq.mp.liftTree inDomain).mp h.first).mp h.second.first).mp m
   have e := t.weak.mp g
   have l := (Seq.mp.liftTree firstValue).mp
@@ -74,7 +74,7 @@ def recover : Tree (imp frame (imp addSteps (samples addition))) := by
   have r := (Seq.mp.liftTree secondValue).mp
     ((h.second.second.inst 17 (by decide)).weak.mp e.second)
   have step := ((s.spec.mp m).inst 17 (by decide)).weak.mp g
-  let Γ := query 17 19::query 8 18::succAt 8 17::Δ
+  let Γ := query 17 19::query 8 18::Formula.succAt 8 17::Δ
   have u : Seq Γ (query 8 18) := Seq.top.weak
   have v : Seq Γ (query 17 19) := Seq.top
   have p := (step.inst 18 (by decide)).weak.weak.mp u

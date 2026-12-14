@@ -11,12 +11,12 @@ open Body.Witness.Index (sound)
 open Body.Witness (Arrow functionAt)
 open Assemble (ordered pairs oldPairs total finalValue graph normalized implementation)
 
-def recoverPairs : Arrow (succAt 0 1) (imp pairs oldPairs) := by
-  let Δ := [mem 8 2,pairs,succAt 0 1]
+def recoverPairs : Arrow (Formula.succAt 0 1) (imp pairs oldPairs) := by
+  let Δ := [mem 8 2,pairs,Formula.succAt 0 1]
   let cell := conj (leq 9 0) (conj (nat 10) ordered)
   have m : Seq Δ (mem 8 2) := Seq.top
   have f : Seq Δ pairs := Seq.top.weak
-  have s : Seq Δ (succAt 0 1) := Seq.top.weak.weak
+  have s : Seq Δ (Formula.succAt 0 1) := Seq.top.weak.weak
   have d : Seq Δ (iff (interval 9) (leq 9 0)) := s.inst 9 (by decide)
   have h : Seq (cell::ex 10 cell::Δ) cell := Seq.top
   have u := Seq.witness 9 (Seq.witness 10
@@ -33,12 +33,12 @@ private def reverseEq : Arrow (eq 11 10) (eq 10 11) := by
   have k : Seq [eq 11 10] (imp (eq 11 11) (eq 10 11)) := g.inst 11 (by decide)
   exact (k.mp (Seq.ax (.refl 11))).intro.proof
 
-def recoverValues : Arrow (succAt 0 1) (imp total values) := by
-  let Δ := [interval 9,total,succAt 0 1]
+def recoverValues : Arrow (Formula.succAt 0 1) (imp total values) := by
+  let Δ := [interval 9,total,Formula.succAt 0 1]
   let b := conj (entryAt 11 9 10) (all 11 (imp (query 9 11) (eq 11 10)))
   have m : Seq Δ (interval 9) := Seq.top
   have h : Seq Δ total := Seq.top.weak
-  have s : Seq Δ (succAt 0 1) := Seq.top.weak.weak
+  have s : Seq Δ (Formula.succAt 0 1) := Seq.top.weak.weak
   have d : Seq Δ (iff (interval 9) (leq 9 0)) := s.inst 9 (by decide)
   have x : Seq Δ (ex 10 b) := h.spec.mp (d.first.mp m)
   have c : Seq (b::Δ) b := Seq.top
@@ -69,7 +69,7 @@ private def lastNatural : Arrow frame (imp Range.start (imp addSteps
   have v : Seq Δ (Range.outputs 0) := (u.inst 0 (by decide)).mp m
   exact ((v.inst 32 (by decide)).mp y).intro.intro.intro.intro.proof
 
-private def succ : Arrow (succAt 0 1) (Body.Witness.successor 0 1 4) := sound rfl
+private def succ : Arrow (Formula.succAt 0 1) (Body.Witness.successor 0 1 4) := sound rfl
 private def zero : Arrow (vacuous 3) (all 4 (neg (mem 4 3))) := sound rfl
 private def seed : Arrow (ex 21 (Range.first 21))
     (ex 4 (conj (eq 31 4) (entryAt 5 3 4))) := sound rfl
@@ -77,7 +77,7 @@ private def last : Arrow finalValue (entryAt 4 0 32) := sound rfl
 private def tail : Arrow (samples addition) (fromB rawStep) := sound rfl
 
 def conclusion := conj (fromB rawAdd) (nat 32)
-private def evidence := conj (nat 31) (conj (succAt 0 1) (conj (nat 0) graph))
+private def evidence := conj (nat 31) (conj (Formula.succAt 0 1) (conj (nat 0) graph))
 
 private def opened : Arrow evidence conclusion := by
   let cell := conj (vacuous 3) (conj (query 3 21) (eq 31 21))
@@ -115,8 +115,8 @@ private def opened : Arrow evidence conclusion := by
 private def close : Arrow normalized conclusion := by
   have h : Seq [normalized] normalized := Seq.top
   have d := (Seq.mp.liftTree Generate.successorDomain).mp h.second.first
-  let Δ := [succAt 0 1,graph,normalized]
-  have s : Seq Δ (succAt 0 1) := Seq.top
+  let Δ := [Formula.succAt 0 1,graph,normalized]
+  have s : Seq Δ (Formula.succAt 0 1) := Seq.top
   have g : Seq Δ graph := Seq.top.weak
   have a : Seq Δ evidence := h.first.weak.weak.pair
     (s.pair (h.second.first.weak.weak.pair g))

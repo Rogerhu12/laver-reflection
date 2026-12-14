@@ -22,7 +22,11 @@ theorem witness (h : le u v) : ∃ t, v = add u t := by
 private theorem reach (x d k : M) (h : ∀ u : M, ∃ v, Runs f u v) :
     ∃ y, Reach f x d k y := by
   have dr := reach_def f x d
-  apply induction_on (P := fun i => ∃ y, Reach f x d i y) k (by definable)
+  have dp : Definable (fun i : M => ∃ y, Reach f x d i y) := by
+    change DP (fun e : Fin 1 → M => ∃ y, Reach f x d (e 0) y)
+    apply dp_ex
+    exact app₂ dr (dt_var 1) (dt_var 0)
+  apply induction_on (P := fun i => ∃ y, Reach f x d i y) k dp
   · exact ⟨d, fun _ hs => hs.1⟩
   · rintro i ⟨y,hy⟩
     obtain ⟨z,hz⟩ := h (pair x (pair i y))

@@ -49,16 +49,16 @@ def base : Tree (imp (conj values start) (Induction.base (good 0))) := by
   have w := Seq.gen 18 r.intro (fresh (by decide))
   exact (Seq.gen 4 w.intro.intro (fresh (by decide))).intro.proof
 
-def controls := conj (nat 20) (conj (succAt 20 1)
+def controls := conj (nat 20) (conj (Formula.succAt 20 1)
   (conj values (conj (nat 31) (propagation.change 0 20))))
 
 private def fromPoint : Tree (imp (entryAt 11 4 10) (query 4 10)) := sound rfl
 
 def step : Tree (imp controls (Induction.onNaturals (good 0))) := by
-  let Δ := [query 5 18,interval 5,succAt 4 5,good 4,nat 4,controls]
+  let Δ := [query 5 18,interval 5,Formula.succAt 4 5,good 4,nat 4,controls]
   have v : Seq Δ (query 5 18) := Seq.top
   have m : Seq Δ (interval 5) := Seq.top.weak
-  have s : Seq Δ (succAt 4 5) := Seq.top.weak.weak
+  have s : Seq Δ (Formula.succAt 4 5) := Seq.top.weak.weak
   have ih : Seq Δ (good 4) := Seq.top.weak.weak.weak
   have h : Seq Δ controls := Seq.top.weak.weak.weak.weak.weak
   have e := ((((Seq.mp.liftTree previousIndex).mp h.first).mp h.second.first).mp s).mp m
@@ -77,7 +77,7 @@ def step : Tree (imp controls (Induction.onNaturals (good 0))) := by
   have g := Seq.gen 5 o.intro.intro (fresh (by decide))
   exact (Seq.gen 4 g.intro.intro (fresh (by decide))).intro.proof
 
-private def earlier : Tree (imp (nat 20) (imp (succAt 20 1)
+private def earlier : Tree (imp (nat 20) (imp (Formula.succAt 20 1)
     (all 9 (imp (interval 9) (nat 9))))) :=
   specialize 0 20 intervalNatural (by decide)
 
@@ -108,9 +108,9 @@ def allValues : Arrow frame (imp start (imp (nat 31) (imp propagation (all 9 (go
 
 def operands := conj (nat 10) (nat 31)
 def atEach : Arrow frame (imp (all 9 (good 9)) (imp (nat 31) (law operands))) := by
-  let Δ := [query 9 11,query 8 10,succAt 8 9,mem 8 0,nat 31,all 9 (good 9),frame]
+  let Δ := [query 9 11,query 8 10,Formula.succAt 8 9,mem 8 0,nat 31,all 9 (good 9),frame]
   have a : Seq Δ (query 8 10) := Seq.top.weak
-  have j : Seq Δ (succAt 8 9) := Seq.top.weak.weak
+  have j : Seq Δ (Formula.succAt 8 9) := Seq.top.weak.weak
   have m : Seq Δ (mem 8 0) := Seq.top.weak.weak.weak
   have x : Seq Δ (nat 31) := Seq.top.weak.weak.weak.weak
   have g : Seq Δ (all 9 (good 9)) := Seq.top.weak.weak.weak.weak.weak

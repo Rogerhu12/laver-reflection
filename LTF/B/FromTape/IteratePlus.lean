@@ -52,7 +52,7 @@ theorem source_code : (toB source).code = sourceCode := by
 private def firstGuard : Arrow xArg (nat 31) :=
   specialize 0 31 Natural.towardsFormal (by decide)
 
-private def successor : Arrow (Body.Witness.successor 0 1 4) (succAt 0 1) := sound rfl
+private def successor : Arrow (Body.Witness.successor 0 1 4) (Formula.succAt 0 1) := sound rfl
 
 def getFunction : Arrow (fromB (functionAt 4 2 1)) values := by
   have d : Arrow (fromB (functionAt 4 2 1)) (fromB (functionAt 9 2 1)) := sound rfl

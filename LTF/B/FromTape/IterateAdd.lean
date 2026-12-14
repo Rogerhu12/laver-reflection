@@ -80,7 +80,7 @@ private def matchFunction : Arrow (fromB (functionAt 4 2 1)) values := by
   have a : Arrow (fromB (functionAt 4 2 1)) (fromB (functionAt 9 2 1)) := sound rfl
   exact chain a (chain (Body.Witness.functionBack (2 : Fin 9) 1) fromFunction)
 
-private def matchSucc : Arrow (Body.Witness.successor 0 1 4) (succAt 0 1) := sound rfl
+private def matchSucc : Arrow (Body.Witness.successor 0 1 4) (Formula.succAt 0 1) := sound rfl
 
 def enhance : Arrow (conj Natural.original (fromB rawBody))
     (conj (fromB rawBody) addSteps) := by

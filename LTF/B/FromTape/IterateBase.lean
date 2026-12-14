@@ -18,16 +18,16 @@ private def naturalZero : Arrow (vacuous 21) (nat 21) := by
 def zero : Cycle.SeedData (vacuous 21) (vacuous 21) :=
   ⟨same _,same _,naturalZero⟩
 
-def one := ex 22 (conj (vacuous 22) (succAt 22 21))
-def numeral := neg (all 22 (imp (vacuous 22) (neg (succAt 22 21))))
+def one := ex 22 (conj (vacuous 22) (Formula.succAt 22 21))
+def numeral := neg (all 22 (imp (vacuous 22) (neg (Formula.succAt 22 21))))
 
 private def contract : Arrow one numeral := by
-  let t := imp (vacuous 22) (neg (succAt 22 21))
+  let t := imp (vacuous 22) (neg (Formula.succAt 22 21))
   have d : Seq [t] (neg (neg t)) := Seq.deny Seq.top.weak Seq.top
   exact negate (under 22 d.intro.proof)
 
 private def naturalOne : Arrow one (nat 21) := by
-  let b := conj (vacuous 22) (succAt 22 21)
+  let b := conj (vacuous 22) (Formula.succAt 22 21)
   have h : Seq [one] (ex 22 b) := Seq.top
   have a : Seq [b,one] b := Seq.top
   have z : Seq [b,one] (Induction.base LTF.C.Statement.inductiveAtZero) :=

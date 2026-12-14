@@ -18,14 +18,14 @@ def pairs := all 8 (imp (mem 8 2)
 
 private def recorded : Tree (imp (ex 8 (conj (mem 8 2) ordered)) (query 9 10)) := sound rfl
 
-def strengthen : Tree (imp (succAt 0 1)
+def strengthen : Tree (imp (Formula.succAt 0 1)
     (imp (all 9 (Range.good 9)) (imp oldPairs pairs))) := by
-  let Δ := [mem 8 2,oldPairs,all 9 (Range.good 9),succAt 0 1]
+  let Δ := [mem 8 2,oldPairs,all 9 (Range.good 9),Formula.succAt 0 1]
   let cell := conj (interval 9) ordered
   have m : Seq Δ (mem 8 2) := Seq.top
   have f : Seq Δ oldPairs := Seq.top.weak
   have n : Seq Δ (all 9 (Range.good 9)) := Seq.top.weak.weak
-  have s : Seq Δ (succAt 0 1) := Seq.top.weak.weak.weak
+  have s : Seq Δ (Formula.succAt 0 1) := Seq.top.weak.weak.weak
   have d : Seq Δ (iff (interval 9) (leq 9 0)) := s.inst 9 (by decide)
   have h : Seq (cell::ex 10 cell::Δ) cell := Seq.top
   have e := (Seq.mp.liftTree recorded).mp (Seq.witness 8 (m.weak.weak.pair h.second))

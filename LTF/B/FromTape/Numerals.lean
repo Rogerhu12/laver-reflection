@@ -61,11 +61,16 @@ private def State (P : M → M → Prop) (B c l m n : M) : Prop :=
 
 private theorem state_def (dp : Definable₂ P) (B c l m : M) :
     Definable (State P B c l m) := by
-  have d := reach_def update m start
-  have d₀ := slot_def dp B c l (num 0)
-  have d₁ := slot_def dp B c l (num 1)
-  unfold Definable State pair S
-  definable
+  change DP (fun e : Fin 1 → M =>
+    ∃ u v, Reach update m start (e 0) (pair u v) ∧
+      Slot P B c l (num 0) (e 0) u ∧ Slot P B c l (num 1) (e 0) v)
+  apply dp_ex
+  apply dp_ex
+  exact dp_and
+    (app₂ (reach_def update m start) (dt_var 2) (dPair (dt_var 1) (dt_var 0)))
+    (dp_and
+      (app₂ (slot_def dp B c l (num 0)) (dt_var 2) (dt_var 1))
+      (app₂ (slot_def dp B c l (num 1)) (dt_var 2) (dt_var 0)))
 
 variable [IsPA M]
 

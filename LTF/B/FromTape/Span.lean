@@ -34,7 +34,7 @@ variable [IsPA M]
 
 private theorem nonempty (ok : Source.Checked B c l)
     (ha : H.Seen B c l 0 [a,h]) : h ≠ num 0 := by
-  let P := fun r => ∀ p i, r = H.pack 0 [p,i] → i ≠ num 0
+  let P : M → Prop := fun r => ∀ p i : M, r = H.pack 0 [p,i] → i ≠ num 0
   have dp : Definable P := by
     unfold Definable P H.pack
     simp only [List.foldr]

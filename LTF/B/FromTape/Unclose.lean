@@ -48,12 +48,14 @@ private theorem bindOne (a i b : M) (hb : Peels a b) :
 
 theorem closable (ha : Formed a) : ∃ u, Runs closeA a u ∧ Peels a u := by
   obtain ⟨n,d⟩ := Scan.total Raw.span a
-  let P := fun i => ∃ b, Reach bindStep a a i b ∧ Peels a b
+  let P : M → Prop := fun i => ∃ b, Reach bindStep a a i b ∧ Peels a b
   have dp : Definable P := by
-    have dr := reach_def bindStep a a
-    have dc := peels_def a
-    unfold P
-    definable
+    change DP (fun e : Fin 1 → M =>
+      ∃ b, Reach bindStep a a (e 0) b ∧ Peels a b)
+    apply dp_ex
+    exact dp_and
+      (app₂ (reach_def bindStep a a) (dt_var 1) (dt_var 0))
+      (app₁ (peels_def a) (dt_var 0))
   suffices h : P n by
     obtain ⟨u,hu,peel⟩ := h
     exact ⟨u,Scan.primRun (Scan.idRun a) d hu,peel⟩

@@ -16,10 +16,10 @@ private def base : Tree (Induction.base (transitive 0)) := by
   have k : Seq [mem 8 4,vacuous 4] (inclusion 8 4) := Seq.boom Seq.top n.weak
   exact Tree.generalize 4 (Seq.gen 8 k.intro (fresh (by decide))).intro.proof
 
-private def enlarge : Tree (imp (succAt 4 5) (inclusion 4 5)) := by
-  have s : Seq [succAt 4 5] (succAt 4 5) := Seq.top
-  have t : Seq [succAt 4 5] (iff (mem 9 5) (leq 9 4)) := s.inst 9 (by decide)
-  have u : Seq [mem 9 4,succAt 4 5] (leq 9 4) := Seq.intro (Seq.boom Seq.top.weak Seq.top)
+private def enlarge : Tree (imp (Formula.succAt 4 5) (inclusion 4 5)) := by
+  have s : Seq [Formula.succAt 4 5] (Formula.succAt 4 5) := Seq.top
+  have t : Seq [Formula.succAt 4 5] (iff (mem 9 5) (leq 9 4)) := s.inst 9 (by decide)
+  have u : Seq [mem 9 4,Formula.succAt 4 5] (leq 9 4) := Seq.intro (Seq.boom Seq.top.weak Seq.top)
   exact (Seq.gen 9 (t.second.weak.mp u).intro (fresh (by decide))).intro.proof
 
 private def compose : Tree (imp (inclusion 4 5) (imp (inclusion 8 4) (inclusion 8 5))) := by
@@ -30,9 +30,9 @@ private def compose : Tree (imp (inclusion 4 5) (imp (inclusion 8 4) (inclusion 
   exact (Seq.gen 9 k.intro (fresh (by decide))).intro.intro.proof
 
 private def step : Tree (Induction.step (transitive 0)) := by
-  let Δ := [mem 8 5,succAt 4 5,transitive 4]
+  let Δ := [mem 8 5,Formula.succAt 4 5,transitive 4]
   have m : Seq Δ (mem 8 5) := Seq.top
-  have s : Seq Δ (succAt 4 5) := Seq.top.weak
+  have s : Seq Δ (Formula.succAt 4 5) := Seq.top.weak
   have h : Seq Δ (transitive 4) := Seq.top.weak.weak
   have t : Seq Δ (iff (mem 8 5) (leq 8 4)) := s.inst 8 (by decide)
   have u := (Seq.mp.liftTree enlarge).mp s
@@ -50,12 +50,12 @@ def naturalTransitive : Tree (Induction.result (transitive 0)) :=
     ⟨by decide,by decide,by decide,by decide⟩
   Tree.mp (Tree.mp (Induction.unrestricted _ h) base) step
 
-def previousIndex : Tree (imp (nat 20) (imp (succAt 20 1)
-    (imp (succAt 4 5) (imp (interval 5) (conj (mem 4 20) (interval 4)))))) := by
-  let Δ := [interval 5,succAt 4 5,succAt 20 1,nat 20]
+def previousIndex : Tree (imp (nat 20) (imp (Formula.succAt 20 1)
+    (imp (Formula.succAt 4 5) (imp (interval 5) (conj (mem 4 20) (interval 4)))))) := by
+  let Δ := [interval 5,Formula.succAt 4 5,Formula.succAt 20 1,nat 20]
   have m : Seq Δ (interval 5) := Seq.top
-  have a : Seq Δ (succAt 4 5) := Seq.top.weak
-  have s : Seq Δ (succAt 20 1) := Seq.top.weak.weak
+  have a : Seq Δ (Formula.succAt 4 5) := Seq.top.weak
+  have s : Seq Δ (Formula.succAt 20 1) := Seq.top.weak.weak
   have n : Seq Δ (nat 20) := Seq.top.weak.weak.weak
   have t : Seq Δ (Induction.result (transitive 0)) := Seq.mp.liftTree naturalTransitive
   have u : Seq Δ (transitive 20) := (t.inst 20 (by decide)).mp n
@@ -71,10 +71,10 @@ def previousIndex : Tree (imp (nat 20) (imp (succAt 20 1)
   have v := c.second.mp (Seq.intro (Seq.boom k.weak Seq.top))
   exact (k.pair v).intro.intro.intro.intro.proof
 
-def intervalNatural : Tree (imp (nat 0) (imp (succAt 0 1)
+def intervalNatural : Tree (imp (nat 0) (imp (Formula.succAt 0 1)
     (all 9 (imp (interval 9) (nat 9))))) := by
-  let Δ := [succAt 0 1,nat 0]
-  have s : Seq Δ (succAt 0 1) := Seq.top
+  let Δ := [Formula.succAt 0 1,nat 0]
+  have s : Seq Δ (Formula.succAt 0 1) := Seq.top
   have n : Seq Δ (nat 0) := Seq.top.weak
   have a : Seq Δ (Induction.step LTF.C.Statement.inductiveAtZero) :=
     Seq.mp.liftTree Induction.natStep

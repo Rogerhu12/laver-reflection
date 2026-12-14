@@ -106,6 +106,10 @@ private theorem read_fixed (e : Fin n → M) (q : T) :
 private theorem v_num (e : Fin n → M) (k : Nat) : V e (N k) = num k := rfl
 private theorem v_plus (e : Fin n → M) (x y : T) :
     V e (plus x y) = add (V e x) (V e y) := rfl
+private theorem v_times (e : Fin n → M) (x y : T) :
+    V e (LaverReflection.times x y) = mul (V e x) (V e y) := rfl
+private theorem v_power (e : Fin n → M) (x y : T) :
+    V e (LaverReflection.power x y) = pow (V e x) (V e y) := rfl
 private theorem v_inc (e : Fin n → M) (x : T) : V e (inc x) = S (V e x) := rfl
 private theorem v_cons (e : Fin n → M) (x y : T) :
     V e (LaverReflection.cons x y) = pair (V e x) (V e y) := rfl
@@ -158,7 +162,8 @@ private theorem read_zf (e : Fin 11 → M) :
     Meets e (zfAxiom references (slot 10)) ↔ ZF (prior e) (V e (slot 10)) := by
   rw [zfAxiom, m_or, read_fixed]
   simp only [two, references, someLt, digit, m_ex, m_and, m_or, m_eq, m_lt,
-    v_tag, List.map_cons, List.map_nil, v_separation, v_replacement] <;> rfl
+    v_plus, v_times, v_power, v_inc, v_num, v_cons, v_tag, List.map_cons, List.map_nil,
+    v_separation, v_replacement] <;> rfl
 
 private theorem m_embed (e : Fin n → M) :
     V e (LaverReflection.embedding (N 0) (N 1)) = embeddingCode :=
