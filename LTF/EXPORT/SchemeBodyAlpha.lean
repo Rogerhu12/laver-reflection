@@ -6,7 +6,7 @@ namespace LTF.EXPORT.SchemeBody.Index
 open LTF.C.Hilbert
 open LTF.C.Hilbert.Formula
 
-private theorem unused (p : Formula) (z i : Nat) (h : p.bound ≤ z) :
+theorem unused (p : Formula) (z i : Nat) (h : p.bound ≤ z) :
     p.occurs z = false ∧ p.allowed z i = true ∧ p.change z i = p := by
   induction p with
   | eq x y | mem x y =>
@@ -32,7 +32,7 @@ private theorem back (a i z : Nat) (h : a < z) :
     (if (if a = i then z else a) = z then i else (if a = i then z else a)) = a := by
   by_cases e : a = i <;> simp [e,Nat.ne_of_lt h]
 
-private theorem reversible (p : Formula) (i z : Nat) (h : p.bound ≤ z) :
+theorem reversible (p : Formula) (i z : Nat) (h : p.bound ≤ z) :
     p.allowed i z = true ∧ (p.change i z).allowed z i = true ∧
       (p.change i z).change z i = p := by
   induction p with
