@@ -23,12 +23,12 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-Latest accepted checkpoint: `49b95e8580032adcf7fb6e49922355f096ffe86b`.
-[Integration 49406546050](https://github.com/Rogerhu12/laver-reflection/actions/runs/49406546050/job/152070127350)
-was checked in its actual archive: all four default gates passed. Exact project: 2140 modules, 285581 lines, 74660 safe declarations, 51747 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
-[Evidence 16816465114](https://github.com/Rogerhu12/laver-reflection/actions/runs/49406546050/artifacts/16816465114)
-has ZIP SHA256 `b46261be96d58758b89d9d019f30201ccfdd4a96123cc9590653f86f0069dd99`.
-The actual height-zero QF small counter, unrestricted negative-alias consumer, finite-prefix counter descent, and edited false-below-patch transport are accepted.
+Latest accepted checkpoint: `88e1e37998bd9be0bc6c8fe30c4a97a06092cb68`.
+[Integration 49408841096](https://github.com/Rogerhu12/laver-reflection/actions/runs/49408841096/job/152078263949)
+was checked in its actual archive: all four default gates passed. Exact project: 2143 modules, 285971 lines, 74670 safe declarations, 51756 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
+[Evidence 16815049831](https://github.com/Rogerhu12/laver-reflection/actions/runs/49408841096/artifacts/16815049831)
+has ZIP SHA256 `cb7526fe91df31e422322c254e7ae4b2ca8adbf5e0fe471cdd8298ae699c97cc`.
+The actual QF truth seed is collected before the response mask and coded maximum; its real same-mask target source survives the patch at every target degree.
 
 Historical sections retain their contemporaneous limits, not the current acceptance record.
 
@@ -1837,3 +1837,14 @@ Three new proof modules await this commit's own remote verification; the accepte
 - `RankTailQuantifierFreeCandidate` instead installs the already proved finite `collectTrue` diagram before choosing the actual mask and original coded maximum. `prepareCandidate` merges the truth seed with the original persistent seed, returns an actual response with `TrueCover`, and retains every original mark. `quantifierFreeTargetOfCoverAtZero` proves that the target is a literal source of that same actual response and is therefore kept by the original window patch, even when its degree is above the raised degree. This does not enlarge a later response family or posit an arbitrary prefix extension.
 
 Scope: height zero, internally certified QF target bodies, arbitrary WF fresh guards, and the same original candidate/window/source data. The general mixed-body branch, higher names, and all three original `Origin` sequents remain open. No source completion, bestness, truth coverage, or total counter oracle is added as an axiom.
+
+
+## 2026-12-14 22:32 UTC — actual negative diagram and original interpretation
+
+The preceding truth-before-candidate batch is accepted at `88e1e37998bd9be0bc6c8fe30c4a97a06092cb68`; the following additions await their own remote run.
+
+- `RankTailQuantifierFreeNegative` chooses one actual permitted height-zero counter from failure of full-domain `AllValues`, fixes its actual update and atomic support before any challenge, and constructs the real pure negative universal singleton by `negativeLower`. The selector replacement keeps every atomic comparison used by the internal Hull 16 body. There is no Joint premise.
+- `RankTailQuantifierFreeNegativeBatch` internally codes all admitted false QF-body universals in the source prefix and merges their actual ranked singletons by PA point-index induction. It reuses the existing positive collection to produce a joint two-sign diagram and an actual same-challenge mask extension that retains all old marks. Its table-read theorem consumes a real supplied joint table; no table existence is assumed during collection.
+- `RankTailQuantifierFreeOriginal` returns these values to the unchanged original `Free` interpretation. Its atomic forcing uses only original Boolean `Compatible` tables. For all heights, internally QF formulas satisfy original Positive iff actual Value and Negative iff its negation; QF-body universal Positive iff truth at every actual domain update. At height zero, the real selector counter proves the original universal Negative iff failure of those full-domain responses. This is an exact original-reading bridge for this fragment, not an adoption of the revised RankTail interpretation.
+
+All three general original `Origin` obligations, arbitrary mixed bodies, and the separate original-context/all-lines age repair remain open.
