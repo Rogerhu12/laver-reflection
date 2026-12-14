@@ -12,7 +12,7 @@ must itself be retained.
 namespace LTF.TOP3.Offset.Family
 open Laver.Arith LTF.A.Model
 open LTF.L1
-open LTF.L1.Rows (edge un atUn)
+open LTF.L1.Rows (un atUn)
 open LTF.G (W Sim Reads)
 variable {M : Type} [Ops M] (A : Family M) (t : M)
 
@@ -104,15 +104,15 @@ def padded (a : I.Levels) (u : Form 9) : I.Levels :=
 
 theorem padded_edge {u : Form 9}
     (cut : ∀ x, sat (ext x ρ) u ↔ A.cut t x)
-    (mem : ∀ x y, edge a ρ x y ↔ A.edge x y) :
-    edge (padded a u) ρ = A.pad t := by
+    (mem : ∀ x y, LTF.L1.Rows.edge a ρ x y ↔ A.edge x y) :
+    LTF.L1.Rows.edge (padded a u) ρ = A.pad t := by
   funext x y
   apply propext
   change sat (ext x (ext y ρ)) (.imp (.neg (.and (un 2 u 0) (.and (un 2 u 1) a.edge)))
     (.and (.eq (.var 0) (.var 1)) (.neg (un 2 u 0)))) ↔ _
   rw [sat,sat,← Classical.or_iff_not_imp_left,sat_and,sat_and,sat_and]
   simp only [atUn 2]
-  change (sat (ext x ρ) u ∧ sat (ext y ρ) u ∧ edge a ρ x y) ∨
+  change (sat (ext x ρ) u ∧ sat (ext y ρ) u ∧ LTF.L1.Rows.edge a ρ x y) ∨
     (x = y ∧ ¬ sat (ext x ρ) u) ↔ _
   exact or_congr (and_congr (cut x) (and_congr (cut y) (mem x y)))
     (and_congr Iff.rfl (not_congr (cut x)))
@@ -120,19 +120,19 @@ theorem padded_edge {u : Form 9}
 /-- A single fixed formula for the padded edge, and the original two
 raw decoders. No semantic assumption about representatives is needed. -/
 structure Guard (a : I.Levels) (ρ : Fin 8 → M) : Prop where
-  raw : edge a ρ = A.pad t
+  raw : LTF.L1.Rows.edge a ρ = A.pad t
   upper : a.upper = Endpoint.Raw.well a.edge
   sim : a.sim = Endpoint.Raw.sim a.edge
 
 theorem guardOfRaw {u : Form 9}
     (cut : ∀ x, sat (ext x ρ) u ↔ A.cut t x)
-    (mem : ∀ x y, edge a ρ x y ↔ A.edge x y) :
+    (mem : ∀ x y, LTF.L1.Rows.edge a ρ x y ↔ A.edge x y) :
     A.Guard t (padded a u) ρ :=
   ⟨A.padded_edge t cut mem,rfl,rfl⟩
 
 theorem onCut (g : A.Guard t a ρ)
     (down : ∀ w x, A.cut t x → A.edge w x → A.cut t w)
-    {x : M} (hx : A.cut t x) (w : M) : edge a ρ w x ↔ A.edge w x := by
+    {x : M} (hx : A.cut t x) (w : M) : LTF.L1.Rows.edge a ρ w x ↔ A.edge w x := by
   rw [g.raw]
   exact ⟨fun k => k.elim (fun e => e.2.2) (fun ⟨e,n⟩ => (n (e.symm ▸ hx)).elim),
     fun e => .inl ⟨down w x hx e,hx,e⟩⟩
@@ -141,7 +141,7 @@ theorem typed (g : A.Guard t a ρ) (x : M) :
     sat (ext x ρ) a.upper ↔ ∃ h : A.cut t x, W (A.rel t) ⟨x,h⟩ := by
   rw [g.upper]
   refine (LV.wellAt a.edge ρ x).trans ?_
-  change W (edge a ρ) x ↔ _
+  change W (LTF.L1.Rows.edge a ρ) x ↔ _
   rw [g.raw]
   constructor
   · intro w
@@ -155,7 +155,7 @@ theorem equality (g : A.Guard t a ρ) (x y : A.Tag t) :
     sat (ext x.val (ext y.val ρ)) a.sim ↔ Sim (A.rel t) x y := by
   rw [g.sim]
   refine (LV.simAt a.edge ρ x.val y.val).trans ?_
-  change Sim (edge a ρ) x.val y.val ↔ _
+  change Sim (LTF.L1.Rows.edge a ρ) x.val y.val ↔ _
   rw [g.raw]
   exact A.similar t x y
 
@@ -176,13 +176,13 @@ def reading (L : G.Level (A.rel t)) (g : A.Guard t a ρ) :
     rintro d b X Y ⟨h,p,rfl⟩ ⟨k,q,rfl⟩
     constructor
     · rintro ⟨w,e,l,f,c⟩
-      change edge a ρ w b at e
+      change LTF.L1.Rows.edge a ρ w b at e
       rw [g.raw] at e
       exact L.mem_cls.mpr ⟨⟨w,l⟩,f,(A.follow t l e).2,c⟩
     · intro e
       obtain ⟨w,f,pair,c⟩ := L.mem_cls.mp e
       refine ⟨w.val,?_,w.property,f,c⟩
-      change edge a ρ w.val b
+      change LTF.L1.Rows.edge a ρ w.val b
       rw [g.raw]
       exact .inl ⟨w.property,k,pair⟩
 

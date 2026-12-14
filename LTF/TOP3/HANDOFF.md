@@ -3,7 +3,7 @@
 Owner: T3-R. Assignment: T18–T29. Branch: integration/TOP-3.
 TOP-3 remains DOING. No complete T18–T29 delivery is claimed.
 This internal-construction candidate is checked on integration/TOP-3-internal.
-The preceding transfer candidate continues its own complete run on integration/TOP-3.
+The transfer revision 56b7eb9 has passed its complete check on integration/TOP-3.
 
 ## Read revision and checked base
 
@@ -14,27 +14,30 @@ have been read. The Challenge and comparison configuration are unchanged.
 [Issue #1](https://github.com/Rogerhu12/laver-reflection/issues/1)
 coordinates the common representation and the original high consumer.
 
-b331b2478fec78dca2a2e2df20344dd438bef225 passed
-[run 49277555488](https://github.com/Rogerhu12/laver-reflection/actions/runs/49277555488):
-1272 modules, 49083 safe declarations, 33131 theorems; whole build,
+56b7eb952cd0fcbb38378e8cea29256597e226d3 passed
+[run 49284464064](https://github.com/Rogerhu12/laver-reflection/actions/runs/49284464064)
+and [evidence 16753090624](https://github.com/Rogerhu12/laver-reflection/actions/runs/49284464064/artifacts/16753090624):
+1325 modules, 50519 safe declarations, 34206 theorems; whole build,
 independent statement, exact joint import, axiom audit, full replay and
 fresh replay all succeeded. Only propext, Quot.sound and Classical.choice
 occur. The final comparator was skipped; the final equivalence is absent.
 
-This candidate combines that checked TOP-3 revision with TOP-2
-a569c9052ff8600d06154c571d9d10093c9a0b8e and the modules below.
+This candidate retains the checked TOP-3 revision and its TOP-2 dependency
+a569c9052ff8600d06154c571d9d10093c9a0b8e, adding the internal-index modules below.
 Its joint check is required before acceptance. Compilation is through
 GitHub Actions with existing budgets. No new axioms, placeholders,
 checking exclusions or budget overrides are introduced.
-TOP-1 was last read at c28bca6, with no new common witness interface.
+Main and integration/TOP were read again on 14 December 2026 at 12:49 UTC;
+both remain c28bca6, so the root README is unchanged. TOP-1 has no new
+common witness interface. The compatible TOP-2 seven-test candidate is
+not yet integrated; its complete check remains a prerequisite.
 
-The first joint candidate 339f97399dddec38fd7bbd2deb31970058727a6c failed
-run 49282811865 at five new modules. This revision makes the Guard and
-TestPA indices explicit, keeps the Bounds update reducible, unfolds
-Leaf's literal union decoder, and factors Construct's quotient assembly
-into typed lemmas at the unchanged default budget. The five core
-transfer modules compiled in that run; whole-revision acceptance still
-requires a successful audit and both replays.
+The first internal-index candidate 68ba5716a6d4544fbbfe23593510c00ebe173700
+failed run 49283802644. This revision brings in the Unit, Chart and
+Construct fixes already verified at 56b7eb9 and qualifies the two
+different Holds/edge names in the new Offset modules. The OffsetRows
+arithmetic predicate is assembled explicitly. No theorem statement,
+semantic input or resource budget is strengthened by these repairs.
 
 ## Reading and internal histories
 

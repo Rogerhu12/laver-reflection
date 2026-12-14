@@ -26,8 +26,10 @@ theorem Orbit.rowAt (O : A.Orbit m t) (D : A.Presents L R)
   have d : Definable P := by
     have dc := A.dc
     have dr : Definable₂ B := rowDef a ρ A.dc
-    unfold P S
-    definable
+    unfold Definable P
+    apply dp_ex
+    exact dp_and (app₂ dc (dt_add (dt_var 1) (dt_const (num 1))) (dt_var 0))
+      (app₂ dr (dt_var 1) (dt_var 0))
   refine through i d (O.toFilters.start D) ?_
   intro j lo ih
   obtain ⟨x,old,u⟩ := ih

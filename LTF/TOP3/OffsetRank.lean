@@ -11,7 +11,6 @@ natural numbers. The two graph witnesses are constructed by separation.
 -/
 namespace LTF.TOP3.Offset.Family
 open LTF.A.Model
-open LTF.B.Fm (Holds)
 open LTF.B.ArithGraph
 open LTF.TOP3.Stage (Omega ContainsOmega)
 variable {α : Type} {r : α → α → Prop} {θ : Nat → α}
@@ -22,10 +21,10 @@ def bounding : Scoped 3 :=
   conj (B.EmbeddingFormula.ordinal 1)
     (conj (B.EmbeddingFormula.rankStage 1 2) (B.EmbeddingFormula.subset 0 2))
 
-theorem readAtOrdinal : Holds r θ atOrdinal.body ↔ H6.Rank.Stage r (θ 0) (θ 1) :=
+theorem readAtOrdinal : LTF.B.Fm.Holds r θ atOrdinal.body ↔ H6.Rank.Stage r (θ 0) (θ 1) :=
   H6.Rank.stageAt (m := 3) (s := θ) 0 1
 
-theorem readBounding : Holds r θ bounding.body ↔
+theorem readBounding : LTF.B.Fm.Holds r θ bounding.body ↔
     G.Ordinal r (θ 1) ∧ H6.Rank.Stage r (θ 1) (θ 2) ∧ H6.Rank.SubsetOf r (θ 0) (θ 2) := by
   rw [bounding,holds_conj,TOP2.holds_ordinal,holds_conj,H6.Rank.stageAt,H6.Rank.subsetAt]
   <;> rfl
@@ -38,12 +37,12 @@ def naturals : Scoped 3 :=
   conj (B.EmbeddingFormula.ordinal 1)
     (univ (equivF (mem (fresh 3) (u (1 : Fin 3))) (natural (fresh 3))))
 
-theorem readShelter : Holds r θ shelter.body ↔
+theorem readShelter : LTF.B.Fm.Holds r θ shelter.body ↔
     G.Ordinal r (θ 1) ∧ H6.Rank.Stage r (θ 1) (θ 2) ∧ r (θ 0) (θ 2) := by
   rw [shelter,holds_conj,TOP2.holds_ordinal,holds_conj,H6.Rank.stageAt,holds_mem]
   <;> rfl
 
-theorem readNaturals : Holds r θ naturals.body ↔ Omega r (θ 1) := by
+theorem readNaturals : LTF.B.Fm.Holds r θ naturals.body ↔ Omega r (θ 1) := by
   simp only [naturals,holds_conj,TOP2.holds_ordinal,holds_univ,
     holds_equiv,holds_mem,holds_natural,read_new,read_old,Omega]
   <;> rfl

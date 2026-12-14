@@ -14,7 +14,7 @@ applying the original output law to the same name as in T03.
 -/
 namespace LTF.TOP3.Offset.Family
 open LTF.A.Model
-open LTF.B.Fm (Holds setAt)
+open LTF.B.Fm (setAt)
 open LTF.TOP2.Quotient (matrix holds_matrix)
 open LTF.TOP3.Unit (Row Slice)
 variable {M : Type} [Ops M] {a : I.Levels} {ρ : Fin 8 → M}
@@ -87,7 +87,7 @@ theorem Presents.starts (D : A.Presents L R) {W : L.World}
 
 private theorem decode (L : G.Level (A.rel t)) (x : A.Tag t)
     (hx : G.W (A.rel t) x) (w : A.Tag t) :
-    Holds (A.rel t) (setAt (fun _ => x) 0 w) (matrix ordinalTest).body ↔
+    LTF.B.Fm.Holds (A.rel t) (setAt (fun _ => x) 0 w) (matrix ordinalTest).body ↔
       L.Pull (G.Ordinal L.mem) w := by
   let θ := fun _ : Nat => L.cls x hx
   have names : TOP2.Quotient.Names L (fun _ => x) θ := fun _ => ⟨hx,rfl⟩

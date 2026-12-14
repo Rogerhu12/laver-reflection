@@ -58,7 +58,7 @@ theorem highCuts (p : A.Recipe m) : G.Comprehension (A.rel (top m)) :=
 
 section Separation
 open LTF.B.ZFHelpers
-open LTF.B.Fm (Holds setAt)
+open LTF.B.Fm (setAt)
 variable {α Γ : Type} {r : α → α → Prop}
 
 private theorem bindRaw {p : B.Fm} (v : B.Valid r p) (k : Nat) :
@@ -75,14 +75,14 @@ private theorem bindRaw {p : B.Fm} (v : B.Valid r p) (k : Nat) :
 /-- The closure and the two temporary variables are those of the
 original pure set axiom. No restriction is placed on the other names. -/
 private theorem validOfSlices (p : B.Fm)
-    (slices : ∀ θ, G.Slice r (fun X => Holds r (setAt θ 0 X) p)) :
+    (slices : ∀ θ, G.Slice r (fun X => LTF.B.Fm.Holds r (setAt θ 0 X) p)) :
     B.Valid r (B.ZAx.sep p).form := by
   change B.Valid r (bindBelow (separation p) (span (separation p)))
   apply bindRaw
   intro θ
   let a := span p + 2
   let b := a + 1
-  change ∀ D : α, Holds r (setAt θ a D) (exF b
+  change ∀ D : α, LTF.B.Fm.Holds r (setAt θ a D) (exF b
     (.all 0 (iffF (.mem 0 b) (andF (.mem 0 a) p))))
   intro D
   obtain ⟨Y,row⟩ := slices θ D
@@ -90,7 +90,7 @@ private theorem validOfSlices (p : B.Fm)
   refine ⟨Y,?_⟩
   intro x
   let τ := setAt (setAt θ a D) b Y
-  change Holds r (setAt τ 0 x) (iffF (.mem 0 b) (andF (.mem 0 a) p))
+  change LTF.B.Fm.Holds r (setAt τ 0 x) (iffF (.mem 0 b) (andF (.mem 0 a) p))
   rw [B.holds_iffF,B.holds_andF]
   have ha : a ≠ 0 := by unfold a; omega
   have hb : b ≠ 0 := by unfold b; omega
@@ -98,7 +98,7 @@ private theorem validOfSlices (p : B.Fm)
   have d : setAt τ 0 x a = D := by simp [τ,setAt,ha,hab]
   have f : setAt τ 0 x b = Y := by simp [τ,setAt,hb]
   change r x (setAt τ 0 x b) ↔
-    r x (setAt τ 0 x a) ∧ Holds r (setAt τ 0 x) p
+    r x (setAt τ 0 x a) ∧ LTF.B.Fm.Holds r (setAt τ 0 x) p
   rw [d,f]
   refine (row x).trans (and_congr Iff.rfl (B.Fm.holds_congr p ?_))
   intro i hi
@@ -114,14 +114,14 @@ private theorem validOfSlices (p : B.Fm)
 
 private theorem pureHolds (r : α → α → Prop) (p : B.Fm) (v : Γ → Nat → α)
     (hv : ∀ i, G.Var id (fun z => v z i)) :
-    Pure r id (fun z => Holds r (v z) p) := by
+    Pure r id (fun z => LTF.B.Fm.Holds r (v z) p) := by
   induction p generalizing Γ with
   | eq x y => exact Pure.eq (hv x) (hv y)
   | mem x y => exact Pure.mem (hv x) (hv y)
   | neg p ih => exact .neg (ih v hv)
   | imp p q ih jh => exact .imp (ih v hv) (jh v hv)
   | all x p ih =>
-    change Pure r id (fun z => ∀ u, Holds r (setAt (v z) x u) p)
+    change Pure r id (fun z => ∀ u, LTF.B.Fm.Holds r (setAt (v z) x u) p)
     apply Pure.all
     apply ih (fun z : α × Γ => setAt (v z.2) x z.1)
     intro i

@@ -34,7 +34,7 @@ structure Rises (t : M) : Prop where
   first : ∀ x, A.cut (num 0) x → A.cut (S (num 0)) x
   advance : ∀ i, lt i t → A.Moves i nested (num 0) (fun _ => num 0)
 
-open LTF.B.Fm (Holds setAt)
+open LTF.B.Fm (setAt)
 open LTF.B.ZFHelpers (span)
 open LTF.G.TwoLevels (eval put)
 open LTF.TOP2.Quotient.Compile (slot atSlot distinct finite)
@@ -42,14 +42,14 @@ variable {d : Nat}
 
 theorem readFinite (i : M) (p : B.Fm) (bound : span p ≤ d) (v : Fin (d+1) → M)
     (θ : Nat → A.Tag i) (agree : ∀ k, k ≤ d → v (slot d k) = (θ k).val) :
-    eval A.edge (A.cut i) v (finite d p) ↔ Holds (A.rel i) θ p := by
+    eval A.edge (A.cut i) v (finite d p) ↔ LTF.B.Fm.Holds (A.rel i) θ p := by
   induction p generalizing v θ with
   | eq k l =>
-    rw [finite,eval,Holds,agree k (by simp only [span] at bound; omega),
+    rw [finite,eval,LTF.B.Fm.Holds,agree k (by simp only [span] at bound; omega),
       agree l (by simp only [span] at bound; omega)]
     exact ⟨fun e => Subtype.ext e,fun e => congrArg Subtype.val e⟩
   | mem k l =>
-    rw [finite,eval,Holds,agree k (by simp only [span] at bound; omega),
+    rw [finite,eval,LTF.B.Fm.Holds,agree k (by simp only [span] at bound; omega),
       agree l (by simp only [span] at bound; omega)]
     <;> rfl
   | neg p ih => exact not_congr (ih bound v θ agree)
@@ -57,7 +57,7 @@ theorem readFinite (i : M) (p : B.Fm) (bound : span p ≤ d) (v : Fin (d+1) → 
     simp only [span] at bound
     exact imp_congr (ih (by omega) v θ agree) (jh (by omega) v θ agree)
   | all k p ih =>
-    rw [finite,eval,Holds]
+    rw [finite,eval,LTF.B.Fm.Holds]
     simp only [span] at bound
     have h (x : A.Tag i) (l : Nat) (hl : l ≤ d) :
         put v (slot d k) x.val (slot d l) = (setAt θ k x l).val := by

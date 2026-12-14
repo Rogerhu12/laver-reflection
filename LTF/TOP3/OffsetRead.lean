@@ -10,7 +10,7 @@ The final formula is evaluated on the two actual subtypes.
 -/
 namespace LTF.TOP3.Offset.Family
 open LTF.A.Model
-open LTF.B.Fm (Holds setAt)
+open LTF.B.Fm (setAt)
 open LTF.B.ZFHelpers (span)
 open LTF.G.TwoLevels (Frm eval put)
 open LTF.TOP2.Quotient.Compile (slot atSlot distinct finite)
@@ -59,7 +59,7 @@ theorem carry (up : A.Rises t) (f : Frm n)
 theorem holdsBetween (up : A.Rises t) {p : B.Fm} (g : A.Inclusions t p)
     (ij : le i j) (jt : le j t) (θ : Nat → A.Tag i) (η : Nat → A.Tag j)
     (eq : ∀ k, (θ k).val = (η k).val) :
-    Holds (A.rel i) θ p ↔ Holds (A.rel j) η p := by
+    LTF.B.Fm.Holds (A.rel i) θ p ↔ LTF.B.Fm.Holds (A.rel j) η p := by
   let v := fun k : Fin (span p+1) => (θ k.val).val
   have same (k) (hk : k ≤ span p) : v (slot (span p) k) = (θ k).val := by
     unfold v

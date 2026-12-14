@@ -149,8 +149,14 @@ private theorem useQuotient [IsPA M] (D : TOP2.Interpretation.Realization a ρ)
     sat ρ (hide 8 6 (Top.body a)) := by
   apply D.reading.ofChoices rep get (TOP2.Quotient.rowsOfSeparation D.level cuts.1)
   · intro p
-    exact TOP2.Quotient.quotientSeparationAt D.level p _ rfl (cuts.2 p _ rfl)
-  · exact TOP2.Quotient.foundationOfSeparation D.level (cuts.2 (.mem 0 1) _ rfl)
+    obtain ⟨q,hq⟩ := (show ∃ q : B.Fm, q = (TOP2.Quotient.matrix p).body from ⟨_,rfl⟩)
+    exact TOP2.Quotient.quotientSeparationAt D.level p q hq (cuts.2 p q hq)
+  · intro X ne
+    let p := B.Fm.mem 0 1
+    obtain ⟨q,hq⟩ := (show ∃ q : B.Fm, q = (TOP2.Quotient.matrix p).body from ⟨_,rfl⟩)
+    have slice := TOP2.Quotient.pullOfSeparationAt D.level p q hq (cuts.2 p q hq)
+      (fun _ => X)
+    exact D.level.foundation X slice ne
 
 end Semantic
 

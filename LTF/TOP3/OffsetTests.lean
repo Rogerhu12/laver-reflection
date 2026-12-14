@@ -12,7 +12,6 @@ inclusion and the raw shift therefore agree on that particular test.
 -/
 namespace LTF.TOP3.Offset.Family
 open LTF.A.Model
-open LTF.B.Fm (Holds)
 open LTF.B.ZFHelpers (span)
 open LTF.B.ArithGraph
 open LTF.B.EmbeddingFormula (language tarski)
@@ -53,8 +52,8 @@ def inc (x : A.Tag i) : A.Tag (S i) := ⟨x.val,g.rise _ x.property⟩
 def jump (x : A.Tag i) : A.Tag (S i) := ⟨A.h x.val,(g.low x.val).mp x.property⟩
 
 theorem compareAt {p : B.Fm} (test : A.Pass i p) (θ : Nat → A.Tag i) :
-    (Holds (A.rel i) θ p ↔ Holds (A.rel (S i)) (g.inc ∘ θ) p) ∧
-    (Holds (A.rel (S i)) (g.inc ∘ θ) p ↔ Holds (A.rel (S i)) (g.jump ∘ θ) p) := by
+    (LTF.B.Fm.Holds (A.rel i) θ p ↔ LTF.B.Fm.Holds (A.rel (S i)) (g.inc ∘ θ) p) ∧
+    (LTF.B.Fm.Holds (A.rel (S i)) (g.inc ∘ θ) p ↔ LTF.B.Fm.Holds (A.rel (S i)) (g.jump ∘ θ) p) := by
   let d := span p
   let v : Fin (d+1) → M := fun j => (θ j.val).val
   have old (k : Nat) (hk : k ≤ d) : v (TOP2.Quotient.Compile.slot d k) = (θ k).val := by
@@ -113,7 +112,7 @@ theorem action : ∃ f, g.Acts L f := by
 theorem transfer {p : B.Fm} (test : A.Pass i (mirror p))
     {f : L.World → L.World} (move : g.Acts L f)
     (θ : Nat → L.World) (old : ∀ j, g.Reached L (θ j)) :
-    Holds L.mem θ p ↔ Holds L.mem (f ∘ θ) p := by
+    LTF.B.Fm.Holds L.mem θ p ↔ LTF.B.Fm.Holds L.mem (f ∘ θ) p := by
   let u : Nat → A.Tag i := fun j => Classical.choose (old j)
   have name (j : Nat) : ∃ a, L.cls (g.inc (u j)) a = θ j := Classical.choose_spec (old j)
   have moved : Names L (g.jump ∘ u) (f ∘ θ) := by
