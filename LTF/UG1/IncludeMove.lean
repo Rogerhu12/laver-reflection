@@ -1,3 +1,4 @@
+import LTF.TRACE.NormalizationCompose
 import LTF.UG1.IncludeDefs
 import LTF.UG1.Fixed
 import LTF.UG1.FixedHere
@@ -230,339 +231,192 @@ private theorem graphNames :
     FastAlpha.norm 263 oldNames Coordinate.graphs = FastAlpha.norm 263 newNames graphs := by
   decide +kernel
 
-private def sourcePart (p : Formula) := ((Rel p 3).change 100 31).change 101 32
-private def targetPart (p : Formula) := ((Rel p 4).change 100 41).change 101 42
+private theorem normalize_eq_norm (p : Formula)
+    (ρ : List (Nat × Nat)) (n : Nat) :
+    normalize ρ n p = FastAlpha.norm n (fun i => lookup i ρ) p := by
+  induction p generalizing ρ n with
+  | eq i j | mem i j => rfl
+  | neg p ih => exact congrArg Formula.neg (ih ρ n)
+  | imp p q ih jh =>
+    change Formula.imp (normalize ρ n p) (normalize ρ n q) =
+      Formula.imp (FastAlpha.norm n (fun i => lookup i ρ) p)
+        (FastAlpha.norm n (fun i => lookup i ρ) q)
+    rw [ih ρ n, jh ρ n]
+  | all i p ih =>
+    change Formula.all n (normalize ((i,n)::ρ) (n+1) p) =
+      Formula.all n (FastAlpha.norm (n+1)
+        (fun j => if j = i then n else lookup j ρ) p)
+    exact congrArg (Formula.all n) (ih ((i,n)::ρ) (n+1))
 
-private def oldArity := updateName oldNames 102 263
-private def newArity := updateName newNames 102 263
-private def oldLanguage := updateName oldArity 103 264
-private def newLanguage := updateName newArity 103 264
-private def oldLeftTruth := updateName oldLanguage 104 265
-private def newLeftTruth := updateName newLanguage 104 265
-private def oldBothTruth := updateName oldLeftTruth 105 266
-private def newBothTruth := updateName newLeftTruth 105 266
-private def oldAssignment := updateName oldBothTruth 106 267
-private def newAssignment := updateName newBothTruth 106 267
+private def freeNames (xs : List Nat) : Formula → Bool
+  | eq i j | mem i j => decide (i ∈ xs) && decide (j ∈ xs)
+  | neg p => freeNames xs p
+  | imp p q => freeNames xs p && freeNames xs q
+  | all i p => freeNames (i::xs) p
 
-private theorem sourceLowBoundNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart (first lowSat)) =
-      FastAlpha.norm 267 newBothTruth (Rel (first (truth 60 104)) 84) := by
+private theorem freeNames_sound (p : Formula) (xs : List Nat)
+    (h : freeNames xs p = true) :
+    ∀ i, p.occurs i = true → i ∈ xs := by
+  induction p generalizing xs with
+  | eq j k | mem j k =>
+    intro i hi
+    have hs : j ∈ xs ∧ k ∈ xs := by simpa [freeNames] using h
+    have he : i = j ∨ i = k := by simpa [Formula.occurs] using hi
+    rcases he with rfl | rfl
+    · exact hs.1
+    · exact hs.2
+  | neg p ih => exact ih xs h
+  | imp p q ih jh =>
+    intro i hi
+    have hs : freeNames xs p = true ∧ freeNames xs q = true :=
+      Bool.and_eq_true_iff.mp h
+    have he : p.occurs i = true ∨ q.occurs i = true := by
+      simpa [Formula.occurs] using hi
+    exact he.elim (ih xs hs.1 i) (jh xs hs.2 i)
+  | all j p ih =>
+    intro i hi
+    have he : i ≠ j ∧ p.occurs i = true := by
+      simpa [Formula.occurs] using hi
+    exact (List.mem_cons.mp (ih (j::xs) h i he.2)).resolve_left he.1
+
+private theorem rawNames : freeNames [100,101] (raw 100 101) = true := by
   decide +kernel
 
-private theorem sourceLowGuardNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (guard (second lowSat))) =
-      FastAlpha.norm 268 newAssignment (Rel (guard (second (truth 60 104))) 84) := by
+private theorem rawSupport :
+    ∀ i, (raw 100 101).occurs i = true → i = 100 ∨ i = 101 := by
+  intro i hi
+  have h := freeNames_sound (raw 100 101) [100,101] rawNames i hi
+  simpa only [List.mem_cons, List.mem_singleton] using h
+
+private theorem rawBelow :
+    ∀ i, (raw 100 101).occurs i = true → i < 102 := by
+  intro i hi
+  rcases rawSupport i hi with rfl | rfl <;> decide
+
+private theorem sentenceNorm :
+    sentence = FastAlpha.norm 102 id (raw 100 101) :=
+  normalize_eq_norm (raw 100 101) [] 102
+
+private def replaceNames (ρ : Nat → Nat) (x y i : Nat) :=
+  if i = x then ρ y else ρ i
+
+private def atPair (ρ : Nat → Nat) (x y : Nat) : Nat → Nat :=
+  replaceNames (replaceNames ρ 101 y) 100 x
+
+private theorem normChanges (p : Formula) (n : Nat) (ρ : Nat → Nat)
+    (x y : Nat) (hx : p.allowed 100 x = true)
+    (hy : (p.change 100 x).allowed 101 y = true) :
+    FastAlpha.norm n ρ ((p.change 100 x).change 101 y) =
+      FastAlpha.norm n (atPair ρ x y) p :=
+  (FastAlpha.norm_change (p.change 100 x) n ρ 101 y hy).trans
+    (FastAlpha.norm_change p n (replaceNames ρ 101 y) 100 x hx)
+
+private theorem readingAvoid (v z : Nat) (hz : z < 102) :
+    FastAlpha.avoidsBinder z (Rel sentence v) = true := by
+  rw [FastAlpha.avoidsBinder_rel, sentenceNorm]
+  exact FastAlpha.avoidsBinder_norm (raw 100 101) 102 z id hz
+
+private theorem normalReading (n : Nat) (ρ : Nat → Nat) (v x y : Nat)
+    (hv : v < 102) (hx : x < 102) (hy : y < 102) :
+    FastAlpha.norm n ρ (((Rel sentence v).change 100 x).change 101 y) =
+      Rel (FastAlpha.norm n (atPair ρ x y) (raw 100 101)) (atPair ρ x y v) := by
+  have firstSafe : (Rel sentence v).allowed 100 x = true :=
+    FastAlpha.allowed_of_avoidsBinder (Rel sentence v) 100 x (readingAvoid v x hx)
+  have secondSafe : ((Rel sentence v).change 100 x).allowed 101 y = true := by
+    apply FastAlpha.allowed_of_avoidsBinder
+    rw [FastAlpha.avoidsBinder_change]
+    exact readingAvoid v y hy
+  calc
+    FastAlpha.norm n ρ (((Rel sentence v).change 100 x).change 101 y) =
+        FastAlpha.norm n (atPair ρ x y) (Rel sentence v) :=
+      normChanges (Rel sentence v) n ρ x y firstSafe secondSafe
+    _ = Rel (FastAlpha.norm n (atPair ρ x y) (raw 100 101)) (atPair ρ x y v) := by
+      rw [sentenceNorm]
+      exact FastAlpha.norm_rel_norm (raw 100 101) 102 n id (atPair ρ x y) v hv rawBelow
+
+private theorem rawSafe60 : FastAlpha.avoidsBinder 60 (raw 100 101) = true := by
+  decide +kernel
+private theorem rawSafe61 : FastAlpha.avoidsBinder 61 (raw 100 101) = true := by
+  decide +kernel
+private theorem rawSafe62 : FastAlpha.avoidsBinder 62 (raw 100 101) = true := by
+  decide +kernel
+private theorem rawSafe63 : FastAlpha.avoidsBinder 63 (raw 100 101) = true := by
+  decide +kernel
+private theorem rawSafe84 : FastAlpha.avoidsBinder 84 (raw 100 101) = true := by
+  decide +kernel
+private theorem rawSafe85 : FastAlpha.avoidsBinder 85 (raw 100 101) = true := by
   decide +kernel
 
-private theorem sourceLowEqNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (first (rows (second lowSat)))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (rows (second (truth 60 104)))) 84) := by
+private theorem sourceRawChange :
+    ((raw 100 101).change 100 60).change 101 61 = raw 60 61 := by
   decide +kernel
 
-private theorem sourceLowMemNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (first (second (rows (second lowSat))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (rows (second (truth 60 104))))) 84) := by
+private theorem targetRawChange :
+    ((raw 100 101).change 100 62).change 101 63 = raw 62 63 := by
   decide +kernel
 
-private theorem sourceLowNegNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (first (second (second (rows (second lowSat)))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (second (rows (second (truth 60 104)))))) 84) := by
-  decide +kernel
+private theorem literalReading (n : Nat) (ρ : Nat → Nat) (v x y : Nat)
+    (hv : FastAlpha.avoidsBinder v (raw 100 101) = true)
+    (hx : FastAlpha.avoidsBinder x (raw 100 101) = true)
+    (hy : FastAlpha.avoidsBinder y (raw 100 101) = true)
+    (hxy : ((raw 100 101).change 100 x).change 101 y = raw x y) :
+    FastAlpha.norm n ρ (Rel (raw x y) v) =
+      Rel (FastAlpha.norm n (atPair ρ x y) (raw 100 101)) (ρ v) := by
+  have domainSafe : FastAlpha.avoidsBinder v (raw x y) = true := by
+    rw [← hxy, FastAlpha.avoidsBinder_change, FastAlpha.avoidsBinder_change]
+    exact hv
+  have firstSafe : (raw 100 101).allowed 100 x = true :=
+    FastAlpha.allowed_of_avoidsBinder (raw 100 101) 100 x hx
+  have secondSafe : ((raw 100 101).change 100 x).allowed 101 y = true := by
+    apply FastAlpha.allowed_of_avoidsBinder
+    rw [FastAlpha.avoidsBinder_change]
+    exact hy
+  have names : FastAlpha.norm n ρ (raw x y) =
+      FastAlpha.norm n (atPair ρ x y) (raw 100 101) :=
+    (congrArg (FastAlpha.norm n ρ) hxy.symm).trans
+      (normChanges (raw 100 101) n ρ x y firstSafe secondSafe)
+  exact (FastAlpha.norm_rel (raw x y) n ρ v domainSafe).trans
+    (congrArg (fun p => Rel p (ρ v)) names)
 
-private theorem sourceLowImpNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (first (second (second (second (rows (second lowSat))))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (second (second (rows (second (truth 60 104))))))) 84) := by
-  decide +kernel
-
-private theorem sourceLowAllNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (second (second (second (second (rows (second lowSat))))))) =
-      FastAlpha.norm 268 newAssignment (Rel (second (second (second (second (rows (second (truth 60 104))))))) 84) := by
-  decide +kernel
-
-private theorem sourceLowClausesNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (rows (second lowSat))) =
-      FastAlpha.norm 268 newAssignment (Rel (rows (second (truth 60 104))) 84) :=
-  congrFormula conj sourceLowEqNames (congrFormula conj sourceLowMemNames
-    (congrFormula conj sourceLowNegNames
-      (congrFormula conj sourceLowImpNames sourceLowAllNames)))
-
-private theorem sourceLowRowsNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart (second lowSat)) =
-      FastAlpha.norm 267 newBothTruth (Rel (second (truth 60 104)) 84) :=
-  congrArg (fun p => all 267 (imp (mem 267 256) p))
-    (congrFormula imp sourceLowGuardNames sourceLowClausesNames)
-
-private theorem sourceLowNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart lowSat) =
-      FastAlpha.norm 267 newBothTruth (Rel (truth 60 104) 84) :=
-  congrFormula conj sourceLowBoundNames sourceLowRowsNames
-
-private theorem sourceHighBoundNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart (first highSat)) =
-      FastAlpha.norm 267 newBothTruth (Rel (first (truth 61 105)) 84) := by
-  decide +kernel
-
-private theorem sourceHighGuardNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (guard (second highSat))) =
-      FastAlpha.norm 268 newAssignment (Rel (guard (second (truth 61 105))) 84) := by
-  decide +kernel
-
-private theorem sourceHighEqNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (first (rows (second highSat)))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (rows (second (truth 61 105)))) 84) := by
-  decide +kernel
-
-private theorem sourceHighMemNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (first (second (rows (second highSat))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (rows (second (truth 61 105))))) 84) := by
-  decide +kernel
-
-private theorem sourceHighNegNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (first (second (second (rows (second highSat)))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (second (rows (second (truth 61 105)))))) 84) := by
-  decide +kernel
-
-private theorem sourceHighImpNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (first (second (second (second (rows (second highSat))))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (second (second (rows (second (truth 61 105))))))) 84) := by
-  decide +kernel
-
-private theorem sourceHighAllNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (second (second (second (second (rows (second highSat))))))) =
-      FastAlpha.norm 268 newAssignment (Rel (second (second (second (second (rows (second (truth 61 105))))))) 84) := by
-  decide +kernel
-
-private theorem sourceHighClausesNames :
-    FastAlpha.norm 268 oldAssignment (sourcePart (rows (second highSat))) =
-      FastAlpha.norm 268 newAssignment (Rel (rows (second (truth 61 105))) 84) :=
-  congrFormula conj sourceHighEqNames (congrFormula conj sourceHighMemNames
-    (congrFormula conj sourceHighNegNames
-      (congrFormula conj sourceHighImpNames sourceHighAllNames)))
-
-private theorem sourceHighRowsNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart (second highSat)) =
-      FastAlpha.norm 267 newBothTruth (Rel (second (truth 61 105)) 84) :=
-  congrArg (fun p => all 267 (imp (mem 267 256) p))
-    (congrFormula imp sourceHighGuardNames sourceHighClausesNames)
-
-private theorem sourceHighNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart highSat) =
-      FastAlpha.norm 267 newBothTruth (Rel (truth 61 105) 84) :=
-  congrFormula conj sourceHighBoundNames sourceHighRowsNames
-
-private theorem targetLowBoundNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart (first lowSat)) =
-      FastAlpha.norm 267 newBothTruth (Rel (first (truth 62 104)) 85) := by
-  decide +kernel
-
-private theorem targetLowGuardNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (guard (second lowSat))) =
-      FastAlpha.norm 268 newAssignment (Rel (guard (second (truth 62 104))) 85) := by
-  decide +kernel
-
-private theorem targetLowEqNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (first (rows (second lowSat)))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (rows (second (truth 62 104)))) 85) := by
-  decide +kernel
-
-private theorem targetLowMemNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (first (second (rows (second lowSat))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (rows (second (truth 62 104))))) 85) := by
-  decide +kernel
-
-private theorem targetLowNegNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (first (second (second (rows (second lowSat)))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (second (rows (second (truth 62 104)))))) 85) := by
-  decide +kernel
-
-private theorem targetLowImpNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (first (second (second (second (rows (second lowSat))))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (second (second (rows (second (truth 62 104))))))) 85) := by
-  decide +kernel
-
-private theorem targetLowAllNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (second (second (second (second (rows (second lowSat))))))) =
-      FastAlpha.norm 268 newAssignment (Rel (second (second (second (second (rows (second (truth 62 104))))))) 85) := by
-  decide +kernel
-
-private theorem targetLowClausesNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (rows (second lowSat))) =
-      FastAlpha.norm 268 newAssignment (Rel (rows (second (truth 62 104))) 85) :=
-  congrFormula conj targetLowEqNames (congrFormula conj targetLowMemNames
-    (congrFormula conj targetLowNegNames
-      (congrFormula conj targetLowImpNames targetLowAllNames)))
-
-private theorem targetLowRowsNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart (second lowSat)) =
-      FastAlpha.norm 267 newBothTruth (Rel (second (truth 62 104)) 85) :=
-  congrArg (fun p => all 267 (imp (mem 267 257) p))
-    (congrFormula imp targetLowGuardNames targetLowClausesNames)
-
-private theorem targetLowNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart lowSat) =
-      FastAlpha.norm 267 newBothTruth (Rel (truth 62 104) 85) :=
-  congrFormula conj targetLowBoundNames targetLowRowsNames
-
-private theorem targetHighBoundNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart (first highSat)) =
-      FastAlpha.norm 267 newBothTruth (Rel (first (truth 63 105)) 85) := by
-  decide +kernel
-
-private theorem targetHighGuardNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (guard (second highSat))) =
-      FastAlpha.norm 268 newAssignment (Rel (guard (second (truth 63 105))) 85) := by
-  decide +kernel
-
-private theorem targetHighEqNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (first (rows (second highSat)))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (rows (second (truth 63 105)))) 85) := by
-  decide +kernel
-
-private theorem targetHighMemNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (first (second (rows (second highSat))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (rows (second (truth 63 105))))) 85) := by
-  decide +kernel
-
-private theorem targetHighNegNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (first (second (second (rows (second highSat)))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (second (rows (second (truth 63 105)))))) 85) := by
-  decide +kernel
-
-private theorem targetHighImpNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (first (second (second (second (rows (second highSat))))))) =
-      FastAlpha.norm 268 newAssignment (Rel (first (second (second (second (rows (second (truth 63 105))))))) 85) := by
-  decide +kernel
-
-private theorem targetHighAllNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (second (second (second (second (rows (second highSat))))))) =
-      FastAlpha.norm 268 newAssignment (Rel (second (second (second (second (rows (second (truth 63 105))))))) 85) := by
-  decide +kernel
-
-private theorem targetHighClausesNames :
-    FastAlpha.norm 268 oldAssignment (targetPart (rows (second highSat))) =
-      FastAlpha.norm 268 newAssignment (Rel (rows (second (truth 63 105))) 85) :=
-  congrFormula conj targetHighEqNames (congrFormula conj targetHighMemNames
-    (congrFormula conj targetHighNegNames
-      (congrFormula conj targetHighImpNames targetHighAllNames)))
-
-private theorem targetHighRowsNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart (second highSat)) =
-      FastAlpha.norm 267 newBothTruth (Rel (second (truth 63 105)) 85) :=
-  congrArg (fun p => all 267 (imp (mem 267 257) p))
-    (congrFormula imp targetHighGuardNames targetHighClausesNames)
-
-private theorem targetHighNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart highSat) =
-      FastAlpha.norm 267 newBothTruth (Rel (truth 63 105) 85) :=
-  congrFormula conj targetHighBoundNames targetHighRowsNames
-
-private theorem sourceNaturalNames :
-    FastAlpha.norm 264 oldArity (sourcePart normNatural) =
-      FastAlpha.norm 264 newArity (Rel natTest 84) := by
-  decide +kernel
-
-private theorem sourceLanguageNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart (normalize ρ 106 lang)) =
-      FastAlpha.norm 267 newBothTruth (Rel lang 84) := by
-  decide +kernel
-
-private theorem sourceAgreementNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart (normalize ρ 106 (agree 100))) =
-      FastAlpha.norm 267 newBothTruth (Rel (agree 60) 84) := by
-  decide +kernel
-
-private theorem sourceEvidenceNames :
-    FastAlpha.norm 267 oldBothTruth (sourcePart normEvidence) =
-      FastAlpha.norm 267 newBothTruth (Rel (evidence 60 61) 84) :=
-  congrFormula conj sourceLanguageNames
-    (congrFormula conj sourceLowNames
-      (congrFormula conj sourceHighNames sourceAgreementNames))
-
-private theorem sourceBind105Names :
-    FastAlpha.norm 266 oldLeftTruth (sourcePart bind105) =
-      FastAlpha.norm 266 newLeftTruth (Rel (ex 105 (evidence 60 61)) 84) :=
-  congrArg (fun p => neg (all 266 (imp (mem 266 256) (neg p))))
-    sourceEvidenceNames
-
-private theorem sourceBind104Names :
-    FastAlpha.norm 265 oldLanguage (sourcePart bind104) =
-      FastAlpha.norm 265 newLanguage (Rel (ex 104 (ex 105 (evidence 60 61))) 84) :=
-  congrArg (fun p => neg (all 265 (imp (mem 265 256) (neg p))))
-    sourceBind105Names
-
-private theorem sourceBind103Names :
-    FastAlpha.norm 264 oldArity (sourcePart bind103) =
-      FastAlpha.norm 264 newArity (Rel (ex 103 (ex 104 (ex 105 (evidence 60 61)))) 84) :=
-  congrArg (fun p => neg (all 264 (imp (mem 264 256) (neg p))))
-    sourceBind104Names
-
-private theorem sourceRawBodyNames :
-    FastAlpha.norm 264 oldArity (sourcePart rawBody) =
-      FastAlpha.norm 264 newArity
-        (Rel (imp natTest (ex 103 (ex 104 (ex 105 (evidence 60 61))))) 84) :=
-  congrFormula imp sourceNaturalNames sourceBind103Names
+private theorem sameRawNames (n : Nat) (ρ σ : Nat → Nat)
+    (hx : ρ 100 = σ 100) (hy : ρ 101 = σ 101) :
+    FastAlpha.norm n ρ (raw 100 101) =
+      FastAlpha.norm n σ (raw 100 101) := by
+  apply FastAlpha.norm_congr
+  intro i hi
+  rcases rawSupport i hi with rfl | rfl
+  · exact hx
+  · exact hy
 
 private theorem sourceNames :
     FastAlpha.norm 263 oldNames sourceReading =
       FastAlpha.norm 263 newNames (Rel (raw 60 61) 84) := by
-  change FastAlpha.norm 263 oldNames (sourcePart sentence) =
-    FastAlpha.norm 263 newNames (Rel (raw 60 61) 84)
-  rw [sentenceShape]
-  exact congrArg (fun p => all 263 (imp (mem 263 256) p)) sourceRawBodyNames
-
-private theorem targetNaturalNames :
-    FastAlpha.norm 264 oldArity (targetPart normNatural) =
-      FastAlpha.norm 264 newArity (Rel natTest 85) := by
-  decide +kernel
-
-private theorem targetLanguageNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart (normalize ρ 106 lang)) =
-      FastAlpha.norm 267 newBothTruth (Rel lang 85) := by
-  decide +kernel
-
-private theorem targetAgreementNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart (normalize ρ 106 (agree 100))) =
-      FastAlpha.norm 267 newBothTruth (Rel (agree 62) 85) := by
-  decide +kernel
-
-private theorem targetEvidenceNames :
-    FastAlpha.norm 267 oldBothTruth (targetPart normEvidence) =
-      FastAlpha.norm 267 newBothTruth (Rel (evidence 62 63) 85) :=
-  congrFormula conj targetLanguageNames
-    (congrFormula conj targetLowNames
-      (congrFormula conj targetHighNames targetAgreementNames))
-
-private theorem targetBind105Names :
-    FastAlpha.norm 266 oldLeftTruth (targetPart bind105) =
-      FastAlpha.norm 266 newLeftTruth (Rel (ex 105 (evidence 62 63)) 85) :=
-  congrArg (fun p => neg (all 266 (imp (mem 266 257) (neg p))))
-    targetEvidenceNames
-
-private theorem targetBind104Names :
-    FastAlpha.norm 265 oldLanguage (targetPart bind104) =
-      FastAlpha.norm 265 newLanguage (Rel (ex 104 (ex 105 (evidence 62 63))) 85) :=
-  congrArg (fun p => neg (all 265 (imp (mem 265 257) (neg p))))
-    targetBind105Names
-
-private theorem targetBind103Names :
-    FastAlpha.norm 264 oldArity (targetPart bind103) =
-      FastAlpha.norm 264 newArity (Rel (ex 103 (ex 104 (ex 105 (evidence 62 63)))) 85) :=
-  congrArg (fun p => neg (all 264 (imp (mem 264 257) (neg p))))
-    targetBind104Names
-
-private theorem targetRawBodyNames :
-    FastAlpha.norm 264 oldArity (targetPart rawBody) =
-      FastAlpha.norm 264 newArity
-        (Rel (imp natTest (ex 103 (ex 104 (ex 105 (evidence 62 63))))) 85) :=
-  congrFormula imp targetNaturalNames targetBind103Names
+  have a : FastAlpha.norm 263 oldNames sourceReading =
+      Rel (FastAlpha.norm 263 (atPair oldNames 31 32) (raw 100 101)) 256 :=
+    normalReading 263 oldNames 3 31 32 (by decide) (by decide) (by decide)
+  have b : FastAlpha.norm 263 newNames (Rel (raw 60 61) 84) =
+      Rel (FastAlpha.norm 263 (atPair newNames 60 61) (raw 100 101)) 256 :=
+    literalReading 263 newNames 84 60 61 rawSafe84 rawSafe60 rawSafe61 sourceRawChange
+  have e : FastAlpha.norm 263 (atPair oldNames 31 32) (raw 100 101) =
+      FastAlpha.norm 263 (atPair newNames 60 61) (raw 100 101) :=
+    sameRawNames 263 (atPair oldNames 31 32) (atPair newNames 60 61)
+      (by decide +kernel) (by decide +kernel)
+  exact a.trans ((congrArg (fun p => Rel p 256) e).trans b.symm)
 
 private theorem targetNames :
     FastAlpha.norm 263 oldNames targetReading =
       FastAlpha.norm 263 newNames (Rel (raw 62 63) 85) := by
-  change FastAlpha.norm 263 oldNames (targetPart sentence) =
-    FastAlpha.norm 263 newNames (Rel (raw 62 63) 85)
-  rw [sentenceShape]
-  exact congrArg (fun p => all 263 (imp (mem 263 257) p)) targetRawBodyNames
+  have a : FastAlpha.norm 263 oldNames targetReading =
+      Rel (FastAlpha.norm 263 (atPair oldNames 41 42) (raw 100 101)) 257 :=
+    normalReading 263 oldNames 4 41 42 (by decide) (by decide) (by decide)
+  have b : FastAlpha.norm 263 newNames (Rel (raw 62 63) 85) =
+      Rel (FastAlpha.norm 263 (atPair newNames 62 63) (raw 100 101)) 257 :=
+    literalReading 263 newNames 85 62 63 rawSafe85 rawSafe62 rawSafe63 targetRawChange
+  have e : FastAlpha.norm 263 (atPair oldNames 41 42) (raw 100 101) =
+      FastAlpha.norm 263 (atPair newNames 62 63) (raw 100 101) :=
+    sameRawNames 263 (atPair oldNames 41 42) (atPair newNames 62 63)
+      (by decide +kernel) (by decide +kernel)
+  exact a.trans ((congrArg (fun p => Rel p 257) e).trans b.symm)
 
 private theorem bodyNames :
     FastAlpha.norm 263 oldNames (Fixed.target sentence) =
