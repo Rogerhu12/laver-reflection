@@ -1,5 +1,4 @@
 import LTF.TOP2.InterfaceQuotient
-import LTF.TOP2.QuotientPower
 
 /-!
 # Raw row obligations as PA sequents in the original context
@@ -79,8 +78,8 @@ def reading (a : I.Levels) (ρ : Fin 8 → M) : Reading (raw a) ρ (edge a ρ) w
       exact h
     · exact fun h => ⟨_,h,rfl⟩
 
-/-- The template uses all six slots in introduction order. In the
-power-set formula the free slot 4 therefore denotes the PA name σ 1. -/
+/-- Use the six original slots in introduction order. The raw row
+and separation tests below bind every free variable. -/
 def test (a : I.Levels) (p : B.Fm) : Form 14 :=
   Top.interpret (raw a) 6 (index 6) p
 
@@ -99,28 +98,18 @@ theorem holds_axiom (σ : Fin 14 → M) (z : B.ZAx) :
     contradiction
   · exact fun h => h _
 
-theorem holds_targetPower (σ : Fin 14 → M) :
-    sat σ (test a (Quotient.powerAt (m := 6) 4).body) ↔
-      G.Row (edge a (env 6 σ))
-        (fun z => H6.Rank.SubsetOf (edge a (env 6 σ)) z (σ 1)) := by
-  rw [holds_test,Quotient.holds_powerAt]
-  <;> rfl
-
 /-- Every premise is a sequent at Δ. Separation is one sequent per
-fixed external matrix. The target power test mentions only the raw
-label of W, before n, the language, or either table is introduced. -/
+fixed external matrix. No power of either limit is needed. -/
 structure Proofs (a : I.Levels) (Δ : Context 14) : Prop where
   operations : Proof Δ (test a rows.body)
   separation : ∀ p, Proof Δ (test a (B.ZAx.sep p).form)
-  subsets : Proof Δ (test a (Quotient.powerAt (m := 6) 4).body)
 
 theorem rawInput (h : Proofs a Δ) : RawInput a Δ := by
   intro M _ _ σ ctx
   have ops := holds_rows.mp ((holds_test σ rows.body).mp (soundCtx h.operations σ ctx))
   have sep (p : B.Fm) : B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form :=
     (holds_axiom σ (.sep p)).mp (soundCtx (h.separation p) σ ctx)
-  have power := (holds_targetPower σ).mp (soundCtx h.subsets σ ctx)
-  exact ⟨ops,sep,.inl power⟩
+  exact ⟨ops,sep⟩
 
 theorem components (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge)
@@ -129,6 +118,5 @@ theorem components (upper : a.upper = Endpoint.Raw.well a.edge)
 
 #print axioms holds_rows
 #print axioms holds_axiom
-#print axioms holds_targetPower
 #print axioms components
 end LTF.TOP2.Interface.RawPA

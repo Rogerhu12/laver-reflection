@@ -1,5 +1,4 @@
-import LTF.TOP2.LanguageCompare
-import LTF.TOP2.TableShift
+import LTF.TOP2.TableLow
 import LTF.TOP3.Reading
 
 /-!
@@ -15,10 +14,9 @@ open Laver.Arith LTF.A.Model
 open LTF.L1
 open LTF.L1.Rows (env atUn pop)
 open LTF.D.Internal.Supply (hide)
-open LTF.B.ArithGraph (Entry Pair InOmega)
-open LTF.B.EmbeddingFormula (language tarski limit rankStage mapsTo)
-open LTF.H6.Rank (Stage SubsetOf)
-open LTF.H6.FiniteGraph (Maps)
+open LTF.B.ArithGraph (Pair InOmega)
+open LTF.B.EmbeddingFormula (language tarski limit rankStage)
+open LTF.H6.Rank (Stage)
 open LTF.TOP3 (Reading)
 open LTF.TOP3.Reading (index snoc)
 
@@ -41,65 +39,35 @@ structure Premises (a : I.Levels) (Δ : Context 14) : Prop where
   labels : Proof Δ (Top.domain a)
   left : Proof Δ (Top.leftLimit a)
   right : Proof Δ (Top.rightLimit a)
-  order : Proof Δ (Top.ordered a)
   source : Proof Δ (Top.sourceRank a)
   target : Proof Δ (Top.targetRank a)
-  maps : Proof Δ (Top.functionGraph a)
 
-/-- Ambient powers suffice on their own. With regularity, comparison
-of the two histories allows a single power of W or the fixed tests
-of an action on W. -/
-structure Support (r : α → α → Prop) (V W e : α) : Prop where
-  extensional : Update.SetExt r
+/-- The limit ranks supply the bounds. Only ordered pairing and the
+literal separation scheme are used outside the rank histories. -/
+structure Support (r : α → α → Prop) : Prop where
+  pairs : ∀ x y, ∃ w, Pair r w x y
   separation : ∀ p, B.Valid r (B.ZAx.sep p).form
-  construction :
-    (G.Rows r ∧ ∀ B, G.Row r (fun s => SubsetOf r s B)) ∨
-    ((∀ D, (∃ i, r i D) → ∃ i, r i D ∧ ∀ j, r j i → ¬ r j D) ∧
-      ((G.Rows r ∧ ∃ P, Assignments.Power r W P) ∨
-        ((∀ x y, ∃ w, Pair r w x y) ∧
-          ∃ h : α → α, TableShift.Tests r W h ∧
-            (∀ x, r x V → Entry r e x (h x)) ∧ h V = W)))
 
 /-- All representation inputs are supplied at the original six names,
-before the width binder. None is a language or table existence assertion. -/
+before the width binder. No language, table, or power row is requested. -/
 def Input (a : I.Levels) (Δ : Context 14) :=
   ∀ (M : Type) [Ops M] [IsPA M] (σ : Fin 14 → M), SatCtx σ Δ →
-    ∃ (α : Type) (r : α → α → Prop) (R : Reading a (env 6 σ) r),
-      ∀ θ : Nat → α, (∀ i, R.link (σ (index 6 i)) (θ i)) →
-        Support r (θ 3) (θ 4) (θ 5)
+    ∃ (α : Type) (r : α → α → Prop), Nonempty (Reading a (env 6 σ) r) ∧ Support r
 
 structure Histories (r : α → α → Prop) (θ : Nat → α) : Prop where
   left : G.Limit r (θ 1)
   right : G.Limit r (θ 2)
-  order : r (θ 1) (θ 2)
   source : Stage r (θ 1) (θ 3)
   target : Stage r (θ 2) (θ 4)
-  maps : Maps r (θ 5) (θ 3) (θ 4)
 
 /-- One simultaneous triple for the actual source and target. -/
 def Triple (r : α → α → Prop) (n V W F S T : α) :=
   Language r n F ∧ FullTable r n V F S ∧ FullTable r n W F T
 
 theorem construct {θ : Nat → α} (H : Histories r θ)
-    (C : Support r (θ 3) (θ 4) (θ 5)) {n : α} (hn : InOmega r n) :
-    ∃ F S T, Triple r n (θ 3) (θ 4) F S T := by
-  rcases C.construction with ⟨rows,powers⟩ | ⟨reg,bound⟩
-  · obtain ⟨F,lang⟩ := languageOfSeparation H.left H.source hn (C.separation _)
-    have table (V : α) : ∃ S, FullTable r n V F S := by
-      have tuples := Assignments.ofRows C.extensional rows powers
-        (mapsSliceOfSeparation (C.separation _) n V)
-      exact fullTableOfRows lang rows tuples (tableCutsOfSeparation C.separation n V F)
-    obtain ⟨S,src⟩ := table (θ 3)
-    obtain ⟨T,dst⟩ := table (θ 4)
-    exact ⟨F,S,T,lang,src,dst⟩
-  · have inside := rankMember H.right.1.1 H.order H.source H.target (C.separation _) reg
-    rcases bound with ⟨rows,P,power⟩ | ⟨pairs,h,tests,act,image⟩
-    · have sub := (rankBound H.right H.target).closed (θ 3) inside
-      exact tablesOfTargetPower H.right H.target sub hn rows power C.separation
-    · obtain ⟨_,_,F,S,_,_,_,_,_,lang,src,dst,_⟩ :=
-        TableShift.tables H.left H.source H.right H.target inside hn pairs
-          C.separation C.extensional tests H.maps act image
-      exact ⟨F,S,h S,lang,src,dst⟩
+    (C : Support r) {n : α} (hn : InOmega r n) :
+    ∃ F S T, Triple r n (θ 3) (θ 4) F S T :=
+  tablesAtLimits H.left H.source H.right H.target hn C.pairs C.separation
 
 section Models
 variable {M : Type} [Ops M] {ρ : Fin 8 → M}
@@ -125,7 +93,7 @@ theorem labels (σ : Fin 14 → M) (R : Reading a (env 6 σ) r)
     (R.typed _).mp (typed (index 6 i) (by change 6-1-i < 6; omega))
   exact ⟨fun i => Classical.choose (name i),fun i => Classical.choose_spec (name i)⟩
 
-/-- The six original fields are read in exactly the context in which
+/-- The original rank fields are read in exactly the context in which
 they were proved. No assignment extension changes their values. -/
 theorem histories [IsPA M] (P : Premises a Δ) (σ : Fin 14 → M) (ctx : SatCtx σ Δ)
     (R : Reading a (env 6 σ) r) (θ : Nat → α)
@@ -133,13 +101,11 @@ theorem histories [IsPA M] (P : Premises a Δ) (σ : Fin 14 → M) (ctx : SatCtx
   have read (p : B.ArithGraph.Scoped 6) :
       sat σ (Top.part a 6 p) ↔ B.Fm.Holds r θ p.body :=
     R.part p σ θ rfl names
-  refine ⟨?_,?_,?_,?_,?_,?_⟩
+  refine ⟨?_,?_,?_,?_⟩
   · exact (holds_limit (r := r) (θ := θ) (m := 6) 1).mp ((read (limit 1)).mp (soundCtx P.left σ ctx))
   · exact (holds_limit (r := r) (θ := θ) (m := 6) 2).mp ((read (limit 2)).mp (soundCtx P.right σ ctx))
-  · exact (R.member (j := 6) σ 4 3 rfl (names 1) (names 2)).mp (soundCtx P.order σ ctx)
   · exact (H6.Rank.stageAt ..).mp ((read (rankStage 1 3)).mp (soundCtx P.source σ ctx))
   · exact (H6.Rank.stageAt ..).mp ((read (rankStage 2 4)).mp (soundCtx P.target σ ctx))
-  · exact (H6.FiniteGraph.holds_maps ..).mp ((read (mapsTo 5 3 4)).mp (soundCtx P.maps σ ctx))
 
 /-- Introduce F then S then T. The three typing tests and all three
 set-language formulas below use this one extension of the assignment. -/
@@ -177,7 +143,7 @@ theorem put (R : Reading a ρ r) (σ : Fin 15 → M) (θ : Nat → α)
 
 theorem atWidth (R : Reading a ρ r) (σ : Fin 14 → M) (θ : Nat → α)
     (base : env 6 σ = ρ) (names : ∀ i, R.link (σ (index 6 i)) (θ i))
-    (H : Histories r θ) (C : Support r (θ 3) (θ 4) (θ 5))
+    (H : Histories r θ) (C : Support r)
     (d : M) (width : sat (ext d σ) (Top.width a)) :
     sat (ext d σ) (hide 15 3 (cut a)) := by
   rw [Top.width,sat_and] at width
@@ -219,12 +185,12 @@ theorem hidden (input : Input a Δ) (P : Premises a Δ) :
   have rest : SatCtx τ (raiseCtx Δ) := fun _ h => ctx _ (.tail _ h)
   rw [e] at rest
   have prior := (raise_iff _).mp rest
-  obtain ⟨A,r,R,supply⟩ := input M σ prior
+  obtain ⟨A,r,⟨R⟩,supply⟩ := input M σ prior
   obtain ⟨θ,names⟩ := labels σ R (soundCtx P.labels σ prior)
   have H := histories P σ prior R θ names
   have w : sat τ (Top.width a) := ctx _ (.head _)
   rw [e] at w ⊢
-  exact atWidth R σ θ rfl names H (supply θ names) (τ 0) w
+  exact atWidth R σ θ rfl names H supply (τ 0) w
 
 structure Components (a : I.Levels) (Δ : Context 14) : Prop where
   choose : Proof (widths a Δ) (hide 15 3 (cut a))

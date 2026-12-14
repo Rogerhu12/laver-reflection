@@ -83,18 +83,6 @@ separation matrix. `TableArena` derives the four TableShift tests from
 the actual raw arena action and its range representation. The raw arena
 premises and the connection to the fixed high sign remain open inputs.
 
-## Remaining obligations
-
-1. Fix every Actions diagnostic and record exact successful checks.
-2. Check the internal PA binder and specialize its exact Input to the
-   supplied raw representation, discharging every construction resource.
-3. Obtain the actual TOP-1 interpretation and limit-rank witnesses for the
-   same K, l, r, V, W, e. Discharge the raw closure/naming/action inputs.
-4. Let TOP-3 use these very relations and one transported assignment chosen
-   before the formula, then check the fixed high-sign consumer.
-
-T13–T17, the H6 consumer and the final equivalence remain open.
-
 ## Third build and narrowed input
 
 Candidate `de86b0aee1769c28c33bb09d88dad01a5dd071ee`, run `49273560579`,
@@ -133,3 +121,39 @@ separation instance, and one subset collection for the named target W.
 The auxiliary raw reading is used only for those input formulas. The
 output uses the original upper domain and quotient similarity throughout.
 This module and the complete downstream audit/replay still await checks.
+
+## Direct construction at each limit
+
+Candidate `bc5d76731e91ce7a45bab6d206d0caa688e5812e` is submitted to run
+`49275590894`. It has not yet completed the full checks.
+
+The next draft removes the extra power/action input. `Assignments.inLimit`
+proves that every graph from an arbitrary internal natural n into a limit
+stage W belongs to W. Its literal rangeMatrix separates the indices i
+for which one B in W contains every graph value below i. The empty case
+and both successor cases make this cut inductive: at a domain index use
+the unique value and RankBound.common; outside the domain keep the old
+bound. The literal InOmega test yields the bound at n. assignmentsInStage
+then puts the graph itself in W. The proof and its exact matrix were
+independently checked against the definitions by the audit reviewer.
+
+`Table.boxAtLimit` uses W as its own entry bound. `tablesAtLimits` chooses
+one language and two full tables from just two limit stages, pairing and
+literal separation. `Interface.Premises` now retains only domain, both
+limits and both rank-stage sequents. `Interface.Support` contains pairing
+and separation; `Interface.RawPA.Proofs` contains raw rows and separation.
+The older power and action lemmas remain available for their separate
+uses. No pre-existing satisfaction relation or external syntax recursion
+is assumed. These new reductions still await Actions verification.
+
+## Remaining obligations
+
+1. Fix every Actions diagnostic and record exact successful checks.
+2. Supply the raw row and separation PA derivations for the actual common
+   representation, then specialize Interface.RawPA.components.
+3. Obtain TOP-1's same K, l, r, V, W, e and both limit-rank witnesses.
+   No new TOP-1 delivery is recorded at the latest queue check.
+4. Let TOP-3 use these very tables and one transported assignment chosen
+   before the formula, then connect the fixed high-sign consumer.
+
+T13–T17, the H6 consumer and the final equivalence remain open.

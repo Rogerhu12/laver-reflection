@@ -5,18 +5,16 @@ import LTF.TOP2.QuotientSeparation
 /-!
 # The table input on the supplied raw edge
 
-For the power-set construction, a subset of a quotient class can have
-members represented far outside the chosen raw representative. Separate
-the desired labels inside that representative. Extensionality in the
-quotient identifies this raw subset with the requested class.
+For the table construction it suffices to construct the quotient,
+its ordered pairs, and the quotient separation scheme on the raw edge.
 
-Alternatively the graph and its action on the boundary can supply the
-target table. Both methods use the same six names before binding a width.
+An independent power-set lemma is also useful for stronger operations.
+A quotient subset can be represented outside the chosen raw set, so
+first trim that set to the labels whose classes are desired.
 -/
 namespace LTF.TOP2
 open LTF.B.Fm (Holds setAt)
 open LTF.B.ZFHelpers (exF iffF)
-open LTF.B.ArithGraph (Entry)
 open LTF.H6.Rank (SubsetOf)
 variable {α : Type} {r : α → α → Prop}
 
@@ -91,71 +89,37 @@ namespace Interface
 open Laver.Arith LTF.A.Model
 open LTF.L1
 open LTF.L1.Rows (env edge)
-open LTF.TOP3.Reading (index)
 open Interpretation (Realization)
 variable {a : I.Levels} {Δ : Context 14}
 
-/-- The action needs only the four ambient formula tests and the
-restriction graph carried by these very labels. -/
-def Action (r : α → α → Prop) (V W e : α) :=
-  ∃ h : α → α, TableShift.Tests r W h ∧
-    (∀ x, r x V → Entry r e x (h x)) ∧ h V = W
+theorem supportOfRaw (L : G.Level r) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
+    Support L.mem :=
+  ⟨(Quotient.rowsOfSeparation L (sep _)).op,fun p => Quotient.quotientSeparation L p sep⟩
 
-/-- One raw power row at the actual name of W suffices. The alternative
-uses the action at the same labels. Both precede the width binder. -/
-def Bound (L : G.Level r) (x : Nat → α) :=
-  G.Row r (fun z => SubsetOf r z (x 4)) ∨
-  ∀ θ : Nat → L.World, (∀ i, ∃ h : G.W r (x i), L.cls (x i) h = θ i) →
-    Action L.mem (θ 3) (θ 4) (θ 5)
-
-theorem supportOfRaw (L : G.Level r) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form)
-    {x : Nat → α} (bound : Bound L x) {θ : Nat → L.World}
-    (names : ∀ i, ∃ h : G.W r (x i), L.cls (x i) h = θ i) :
-    Support L.mem (θ 3) (θ 4) (θ 5) := by
-  have rows := Quotient.rowsOfSeparation L (sep _)
-  refine ⟨fun {_ _} h => L.extensional h,fun p => Quotient.quotientSeparation L p sep,
-    .inr ⟨Quotient.foundationOfSeparation L (sep _),?_⟩⟩
-  rcases bound with power | action
-  · obtain ⟨hy,eq⟩ := names 4
-    have p := Quotient.powerOfRepresentative L hy power
-      (fun X => Quotient.pullOfSeparation L (.mem 0 1) sep (fun _ => X))
-    rw [eq] at p
-    exact .inl ⟨rows,p⟩
-  · exact .inr ⟨rows.op,action θ names⟩
-
-/-- Quotient realization on the original fourteen-slot assignment,
-with no need to postulate any additional labels or any quotient cuts. -/
+/-- The quotient at the original fourteen-slot assignment needs no
+new labels, power set, action or quotient separation assumption. -/
 def Realized (a : I.Levels) (Δ : Context 14) :=
   ∀ (M : Type) [Ops M] [IsPA M] (σ : Fin 14 → M), SatCtx σ Δ →
-    ∃ D : Realization a (env 6 σ),
-      (∀ p, B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form) ∧
-      Bound D.level (fun i => σ (index 6 i))
+    Realization a (env 6 σ) ∧ ∀ p, B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form
 
 theorem inputOfRealized (supply : Realized a Δ) : Input a Δ := by
   intro M _ _ σ ctx
-  obtain ⟨D,sep,bound⟩ := supply M σ ctx
-  refine ⟨D.level.World,D.level.mem,D.reading,?_⟩
-  intro θ links
-  apply supportOfRaw D.level sep bound
-  intro i
-  obtain ⟨h,eq⟩ := links i
-  exact ⟨(D.upper _).mp h,eq⟩
+  obtain ⟨D,sep⟩ := supply M σ ctx
+  exact ⟨D.level.World,D.level.mem,⟨D.reading⟩,supportOfRaw D.level sep⟩
 
 /-- With the literal well-foundedness and similarity tests, even the
 level and its link relation are constructed from raw rows and separation. -/
 def RawInput (a : I.Levels) (Δ : Context 14) :=
   ∀ (M : Type) [Ops M] [IsPA M] (σ : Fin 14 → M), SatCtx σ Δ →
-    ∃ (rows : G.Rows (edge a (env 6 σ)))
-      (sep : ∀ p, B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form),
-      Bound (Quotient.levelOfSeparation rows sep) (fun i => σ (index 6 i))
+    G.Rows (edge a (env 6 σ)) ∧ ∀ p, B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form
 
 theorem inputOfRaw (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge) (supply : RawInput a Δ) : Input a Δ := by
   apply inputOfRealized
   intro M _ _ σ ctx
-  obtain ⟨rows,sep,bound⟩ := supply M σ ctx
+  obtain ⟨rows,sep⟩ := supply M σ ctx
   exact ⟨Interpretation.realizeRaw a (env 6 σ)
-    (Quotient.levelOfSeparation rows sep) upper same,sep,bound⟩
+    (Quotient.levelOfSeparation rows sep) upper same,sep⟩
 
 theorem componentsOfRaw (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge)

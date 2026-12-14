@@ -1,19 +1,55 @@
 import LTF.TOP2.TableBound
 import LTF.TOP2.LanguageCuts
+import LTF.TOP2.LanguageAssignments
 
 /-!
-# Source witnesses inside the target limit
+# Satisfaction at each limit and bounds for the source witnesses
 
-The language, the source satisfaction set and the set of *all* source
-assignments are elements of the same enclosing limit level. The bound
-is uniform in the assignment. No Tarski–Vaught hypothesis for these
-three objects, external finiteness or global power-set axiom is needed.
+Each limit supplies the pair bound for its own satisfaction relation.
+Two such limits use a common syntax at the same internal width.
+
+When the source level belongs to the target level, the language, the
+source satisfaction set and the set of all source assignments belong
+to that same target. The bound is uniform in the assignment.
 -/
 namespace LTF.TOP2
 open LTF.B.ArithGraph (Pair InOmega)
 open LTF.H6.FiniteGraph (Maps)
 open LTF.H6.Rank (Stage SubsetOf)
 variable {α : Type} {r : α → α → Prop} {A D F S V W l t n : α}
+
+/-- The carrier itself bounds the ordered pairs needed for its own
+table. The separated table is an ambient subset of the carrier. -/
+theorem Table.boxAtLimit (lim : G.Limit r t) (stage : Stage r t W)
+    (hn : InOmega r n) (lang : Language r n F)
+    (pairs : ∀ x y, ∃ w, Pair r w x y)
+    (sep : B.Valid r (B.ZAx.sep Assignments.rangeMatrix.body).form) :
+    Table.Box r n W F W := by
+  have bound := rankBound lim stage
+  have codes := lang.2 W (bound.generated hn)
+  intro p s hp hs
+  obtain ⟨w,pair⟩ := pairs p s
+  have inside := Assignments.inLimit lim stage hn hs sep
+  exact ⟨w,bound.pair (codes p hp) inside pair,pair⟩
+
+theorem fullTableAtLimit (lim : G.Limit r t) (stage : Stage r t W)
+    (hn : InOmega r n) (lang : Language r n F)
+    (pairs : ∀ x y, ∃ w, Pair r w x y) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
+    ∃ S, FullTable r n W F S :=
+  fullTableOfSeparation lang
+    (Table.boxAtLimit lim stage hn lang pairs (sep Assignments.rangeMatrix.body)) sep
+
+/-- Construct the common language once and evaluate it on both
+carriers. Neither an order between the two indices nor an ambient
+power set or a shift is needed for these simultaneous witnesses. -/
+theorem tablesAtLimits (left : G.Limit r l) (src : Stage r l V)
+    (right : G.Limit r t) (tgt : Stage r t W) (hn : InOmega r n)
+    (pairs : ∀ x y, ∃ w, Pair r w x y) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
+    ∃ F S T, Language r n F ∧ FullTable r n V F S ∧ FullTable r n W F T := by
+  obtain ⟨F,lang⟩ := languageOfSeparation left src hn (sep languageMatrix.body)
+  obtain ⟨S,source⟩ := fullTableAtLimit left src hn lang pairs sep
+  obtain ⟨T,target⟩ := fullTableAtLimit right tgt hn lang pairs sep
+  exact ⟨F,S,T,lang,source,target⟩
 
 theorem RankBound.containSubset {B : α} (bound : RankBound r A)
     (hb : r B A) (sub : SubsetOf r D B) : r D A := by
@@ -101,6 +137,9 @@ theorem tablesOfTargetPower {P : α} (lim : G.Limit r t) (stage : Stage r t W)
   obtain ⟨T,tgt⟩ := table W (fun _ h => h)
   exact ⟨F,S,T,lang,src,tgt⟩
 
+#print axioms Table.boxAtLimit
+#print axioms fullTableAtLimit
+#print axioms tablesAtLimits
 #print axioms tablesOfTargetPower
 #print axioms TableDomain.inStage
 #print axioms sourceWithinTarget

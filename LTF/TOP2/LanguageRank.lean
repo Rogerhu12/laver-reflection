@@ -110,6 +110,21 @@ theorem rankBound (lim : G.Limit r l) (stage : Stage r l V) : RankBound r V := b
     exact ⟨C,put C (fun _ h => h),stageClosed rules ec (lim.1.2.1 k hk),
       (rules k C ec x).mpr ⟨i,A,ik,ea,s⟩,(rules k C ec y).mpr ⟨j,B,jk,eb,t⟩,put⟩
 
+/-- Apply the internal natural-number test to any inductive object.
+In particular D may be a separation inside a limit level. -/
+theorem naturalMember {D : α} (hn : InOmega r n)
+    (empty : ∀ z, B.IsNum r 0 z → r z D)
+    (step : ∀ z, r z D → ∀ v, B.IsSucc r z v → r v D) : r n D := by
+  let f := fun (s z : α) => setAt (setAt (fun _ => n) 3 s) 4 z
+  change (∀ s : α,
+    (∀ z : α, Holds r (f s z) (B.emptyAt 4) → r z s) →
+    (∀ z : α, r z s → ∀ v : α, Holds r (setAt (f s z) 5 v) (B.succAt 4 5) → r v s) →
+    r n s) at hn
+  apply hn D
+  · exact fun z hz => empty z ((B.holds_emptyAt (r := r) (s := f D z) 4).mp hz)
+  · exact fun z hz v hv => step z hz v
+      ((B.holds_succAt (r := r) (s := setAt (f D z) 5 v) 4 5).mp hv)
+
 namespace RankBound
 variable (h : RankBound r V)
 include h
@@ -124,16 +139,8 @@ theorem successor (x : α) (hx : r x V) (v : α) (step : B.IsSucc r x v) : r v V
 
 /-- Apply the natural-number test to V itself. There is no restriction
 to numerals obtainable by an external finite recursion. -/
-theorem natural (hn : InOmega r n) : r n V := by
-  let f := fun (s z : α) => setAt (setAt (fun _ => n) 3 s) 4 z
-  change (∀ s : α,
-    (∀ z : α, Holds r (f s z) (B.emptyAt 4) → r z s) →
-    (∀ z : α, r z s → ∀ v : α, Holds r (setAt (f s z) 5 v) (B.succAt 4 5) → r v s) →
-    r n s) at hn
-  apply hn V
-  · exact fun z hz => h.empty z ((B.holds_emptyAt (r := r) (s := f V z) 4).mp hz)
-  · exact fun z hz v hv => h.successor z hz v
-      ((B.holds_succAt (r := r) (s := setAt (f V z) 5 v) 4 5).mp hv)
+theorem natural (hn : InOmega r n) : r n V :=
+  naturalMember hn h.empty h.successor
 
 theorem numeral {k : Nat} {z : α} (hz : B.IsNum r k z) : r z V := by
   induction k generalizing z with

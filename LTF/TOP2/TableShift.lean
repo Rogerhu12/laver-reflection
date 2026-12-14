@@ -92,19 +92,6 @@ theorem holds_diagonal {θ : Nat → α} :
   simp only [diagonal,holds_conj,holds_entry,holds_univ,holds_arr,holds_mem,read_old,read_new]
   <;> rfl
 
-private theorem inductiveMember {D : α} (hn : InOmega r n)
-    (empty : ∀ z, B.IsNum r 0 z → r z D)
-    (step : ∀ z, r z D → ∀ v, B.IsSucc r z v → r v D) : r n D := by
-  let f := fun (s z : α) => setAt (setAt (fun _ => n) 3 s) 4 z
-  change (∀ s : α,
-    (∀ z : α, Holds r (f s z) (B.emptyAt 4) → r z s) →
-    (∀ z : α, r z s → ∀ v : α, Holds r (setAt (f s z) 5 v) (B.succAt 4 5) → r v s) →
-    r n s) at hn
-  apply hn D
-  · exact fun z hz => empty z ((B.holds_emptyAt (r := r) (s := f D z) 4).mp hz)
-  · exact fun z hz v hv => step z hz v
-      ((B.holds_succAt (r := r) (s := setAt (f D z) 5 v) 4 5).mp hv)
-
 /-- The fixed-point induction uses the internal natural test itself.
 There is no recursion on a standard index representing n. -/
 theorem fixedWidth (tests : Tests r W h) (ext : Update.SetExt r)
@@ -139,7 +126,7 @@ theorem fixedWidth (tests : Tests r W h) (ext : Update.SetExt r)
     · exact below i prior
     · subst i
       exact xx
-  obtain ⟨nv,nn,names⟩ := (cut n).mp (inductiveMember hn empty step)
+  obtain ⟨nv,nn,names⟩ := (cut n).mp (naturalMember hn empty step)
   exact ⟨fixed n nv nn,fun i hi => fixed i (bound.closed n nv i hi) (names i hi)⟩
 
 /-- Source and target tables on the identical internal width and
