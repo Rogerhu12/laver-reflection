@@ -191,3 +191,7 @@
   Added original PA Components and joint widths, retaining all updates
   and uniqueness for an already chosen target. Exact CI remains pending;
   actual Catalog/Forward arithmetic supply remains open.
+
+- T2-Q: keep the fixed descriptors folded while elaborating separation.
+  Their ordinary definitions, exact bodies, evaluation laws and old
+  interfaces are unchanged. Default budgets and every gate remain.

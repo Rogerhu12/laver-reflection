@@ -174,3 +174,7 @@ Forward and the common representation have not been supplied.
 Common K,l,r,V,W,e and their actual reading remain with TOP-1.
 The fixed high and transfer remain with TOP-3. T13–T17 and the unchanged
 final PA equivalence are still open.
+
+CI25 still failed when sep's span traversal unfolded the descriptors.
+This revision marks only ready/entries as irreducible to elaboration;
+the ordinary definitions and their exact bodies remain unchanged.

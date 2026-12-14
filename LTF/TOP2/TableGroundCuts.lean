@@ -46,7 +46,7 @@ def readyAt (n V F p : Fin m) :
   apply Describes.all
   exact .imp (CutSyntax.uses c u (fresh j)) (child (u (ρ n)) (u (ρ V)) (u (ρ F)) (fresh j))
 
-def ready : Describes 4 (fun _ r v => Table.GroundReady r (v 1) (v 2) (v 3) (v 0)) :=
+@[irreducible] def ready : Describes 4 (fun _ r v => Table.GroundReady r (v 1) (v 2) (v 3) (v 0)) :=
   readyAt 1 2 3 0
 
 end GroundCuts

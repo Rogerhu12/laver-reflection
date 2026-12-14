@@ -114,10 +114,10 @@ def entriesAt (n V F w : Fin m) :
   exact .both (step (u₂ n) (u₂ V) (u₂ F) (u (fresh m)) (fresh (m+1)))
     (.pair (u₂ w) (u (fresh m)) (fresh (m+1)))
 
-def ready : Describes 4 (fun _ r v => Table.Ready r (v 1) (v 2) (v 3) (v 0)) :=
+@[irreducible] def ready : Describes 4 (fun _ r v => Table.Ready r (v 1) (v 2) (v 3) (v 0)) :=
   readyAt 1 2 3 0
 
-def entries : Describes 4 (fun _ r v => G.Scan r (Table.Step r (v 1) (v 2) (v 3)) (v 0)) :=
+@[irreducible] def entries : Describes 4 (fun _ r v => G.Scan r (Table.Step r (v 1) (v 2) (v 3)) (v 0)) :=
   entriesAt 1 2 3 0
 
 /-- Parameter specialization is proved before any concrete descriptor is expanded. -/
