@@ -33,4 +33,8 @@ The residual formula requires the readings and the implication from the
 constructed data to the local product. Open work includes qualification
 and transfer of the truncated right factor, interpolation, right unit,
 distribution, orbit and diagonal data. The segment tape is not closed.
-The new Lean files await verification. No PA derivation is claimed here.
+[Build 49184964114](https://github.com/Rogerhu12/laver-reflection/actions/runs/49184964114)
+passed for `6449ef85f1d873a5e982642e61a22f7a899fef68`. This branch
+checks the conditional construction above. The joint proof follows
+`integration/TRACE` from JOIN, using the guarded C2 consumer there.
+No PA derivation is claimed here.
