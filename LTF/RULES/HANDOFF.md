@@ -23,24 +23,21 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-`88f96f30f614b6daa1ed2ab53086cb389321d2b4` is the latest fully accepted checkpoint:
-[Integration 49304730454](https://github.com/Rogerhu12/laver-reflection/actions/runs/49304730454/job/151706034016).
-Build, independent statement, joint imports, declaration audit, complete
-replay and fresh replay all passed. The exact inventory contains
-1954 modules, 254599 source lines, 72487 safe declarations
-and 50084 theorems. Only propext, Classical.choice and Quot.sound occur.
-[Evidence 16766426916](https://github.com/Rogerhu12/laver-reflection/actions/runs/49304730454/artifacts/16766426916)
-has ZIP SHA256 `f8bc7b36b0be352a7b16130bc2ccd438af542d6b4b3afe75471d27152784a2a8`.
-The comparator was skipped and no exact Origin is closed.
+`2b9d3be3c4e43015b341535363ab12fe7644eebb` is the latest fully accepted checkpoint.
+[Integration 49321466693](https://github.com/Rogerhu12/laver-reflection/actions/runs/49321466693/job/151765631672)
+was read in full at 16:17 UTC. Build, statement, joint imports, audit,
+full replay and fresh replay passed. Inventories agree: 1994 modules,
+260416 source lines, 72884 safe declarations and 50351 theorems.
+Only propext, Classical.choice and Quot.sound occur.
+[Evidence 16779600534](https://github.com/Rogerhu12/laver-reflection/actions/runs/49321466693/artifacts/16779600534)
+has ZIP SHA256 `9dcdf406a3f913633a12431739feaa066dc36d7301d6f21de56c7c4c0f5f4fdd`.
+Comparator skipped; all three original Origin goals remain open.
 
-The current remote revision is `2b9d3be3c4e43015b341535363ab12fe7644eebb`,
-[Integration 49321466693](https://github.com/Rogerhu12/laver-reflection/actions/runs/49321466693/job/151765631672).
-Its complete archived log was not yet readable at 16:00 UTC. Later
-commits in this handoff await their own remote run. Historical pending
-or uncompiled labels below describe the named construction when first
-written; this exact-SHA verification record and the archived inventories
-control current acceptance. Workflow, shared H6 definitions and default
-proof budgets are unchanged.
+Later image, own-batch, paired-repair, finite-response and observation
+proofs await their own remote check. Historical pending/uncompiled labels
+below describe their construction at that time; this exact-SHA record
+and archived inventories control acceptance. Workflow, shared definitions
+and default proof budgets are unchanged.
 
 ## Established obstruction, with exact scope
 
@@ -1209,3 +1206,9 @@ The exact old Origin context is also being re-examined. Even a completed
 new recursive reading is not automatically the old Good reading; its
 line, height and block consumers must be supplied if shared definitions
 need repair. All three original Origin goals remain open.
+
+ObservationTarget proves that a protected visible distribution major has
+a truly visible right universal child. A new failure has an old false/new
+true antecedent and an unchanged false target. ObservationKey instead
+shows that changed low instantiation/self conclusions must have genuinely
+invisible key classes. Their response argument remains open.
