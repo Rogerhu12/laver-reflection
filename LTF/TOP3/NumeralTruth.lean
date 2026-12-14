@@ -115,7 +115,8 @@ theorem bounded (p : BForm n) (σ : Fin n → M) :
       (Sat r (extendVal z (N.obj ∘ σ)) (.lt (.var 0) t.lift) →
         ¬ Sat r (extendVal z (N.obj ∘ σ)) p.toForm)) ↔
       (¬ ∀ i, ¬ ¬ (sat (ext i σ) (.lt (.var 0) t.lift) → ¬ sat (ext i σ) p.toForm))
-    simp only [not_not]
+    have nn (P : Prop) : (¬ ¬ P) ↔ P := ⟨Classical.byContradiction,fun p u => u p⟩
+    simp only [nn]
     exact not_congr (N.guarded σ t (.neg p.toForm) (fun τ => not_congr (ih τ)))
 
 theorem absolute (cover : ∀ z, InOmega r z → ∃ i, z = N.obj i)
