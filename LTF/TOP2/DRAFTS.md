@@ -46,3 +46,20 @@ Earlier Full draft objects are at362f877 LTF/TOP2/DRAFTS.md.
 
 Full source checkpoint:362f877; Matrix source checkpoint:8af2b2e.
 These object mappings do not constitute theorem acceptance.
+
+## Additive Full commands and three nested limits: reviewed, uncompiled
+
+- BranchJointExtra.lean: 759e9e94fa84b04cd1dcf502c132fecbd58f7d98
+- BranchFullBlocks.lean: 2f8b7c3eb4750e621a95b570d01f78213f0ba4d9
+- BranchFullOrdinal.lean: ef764d54db0240b5bc9d8797e7709bd02c8e96a2
+- BranchFullRise.lean: 46ee152b9b72482d81fe91f37ae84a9299248311
+- BranchFullChain.lean: 4080cabc689754198d4c1a52da252c92e3d8897f
+- LanguageBlocks.lean: d5b34ff35d3ab0384e4b0a0bf1e17c679d86acb0
+- LanguageNested.lean: 745b0428cb97e7e6324e4363571c4878a93a7202
+
+## Path commands under current review, not included in this source tree
+
+- LanguagePathLow.lean: 039d7d674d193b5878463c582e19450c3bb0123c
+- LanguagePathMove.lean: 2d52feb3b3cbd0c384365734b4c4d36f877bf881
+- LanguagePathFound.lean: eebd2351148a1c3c0c4a2d797f2b1c48ef754b5e
+- LanguagePathCommand.lean: d7b58a6208331702f7762671e431892725ab0fa9

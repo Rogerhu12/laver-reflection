@@ -4,14 +4,14 @@ Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
 
 ## Accepted evidence and rules
 
-Accepted proof: f99a02102bada76d91b90dafb1cdfa46c8da4101.
-Run49363391400, job151916342026, artifact16795912475 passed default build,
+Accepted proof: 3977fc641362ac0181458e053bf6da372d17fcf4.
+Run49370220663, job151940713967, artifact16797543972 passed default build,
 independent statement, exact all-module joint imports and declaration/axiom
-audit: 1447 modules, 53404 safe declarations, 36197 theorems; only propext,
+audit: 1453 modules, 53528 safe declarations, 36300 theorems; only propext,
 Classical.choice and Quot.sound. Root read the full archived log and real
-ledger. Digest102df6275ad38b9415082a1dd271a4f7f305e9961ab3667d5ca3e2c85dc9e3b6.
+ledger. Digest6da6189e7bea74fb2dd01063e864c3cb6b07332e4fc88affe6c97beff7b29839.
 No replay; final comparator SKIPPED. No full TOP-2 delivery.
-Public receipt: issue1 comment7710127474.
+Prior f99a021 acceptance and receipt comment7710127474 remain in the log.
 
 Native public partial clone/pull resumed. Main read/pulled at
 bbd3d1db31f505b567e38660caf3bd06e0637cff; root README blob
@@ -178,7 +178,7 @@ are pending combined validation. DRAFTS.md preserves all draft object SHAs.
 The diagonal graph proves existential truth only; the original e remains
 counter-selected. Genuine common upper Stage, action/high and delivery open.
 
-## Current six-module candidate
+## Accepted six-module refinement
 
 Uniform moves each EXACT k,u certificate to any other base with arbitrarily
 late covers, paying the receiver's own bound, hence equality of the full
@@ -190,7 +190,7 @@ arbitrary one-sided pair-relation Bound and LocalExt only on its last column,
 using exactly three fixed separations. Intersection of all pre-fixed
 relations and one trim give the fixed point without prior history or
 foundation. The true Bound and last-column LocalExt remain unsupplied.
-These six reviewed modules still require exact current-policy validation.
+All six modules passed the exact current-policy gates at3977fc6.
 
 Matrix8af2b2e/run49366261370 now uses accepted cafe4213 fixes, preserves all
 other owner's source, and tests the exact original Foundation-rate limitation
@@ -212,3 +212,20 @@ remaining root is the same local B shadowing IsSucc inside LeastStage;
 its later rcases failure is downstream. Qualify LTF.B.IsSucc, preserving
 all formulas and proofs. Queue c8eb0ba6 records the accepted f99 core and
 exact open rank inputs. This repaired six-module candidate still needs CI.
+
+## Next local rank consequences
+
+Submit independently reviewed BranchLeastWell and BranchLeastOrdinal:
+deleting any represented falling set from a bound proves G.W in the least
+columns; local extensionality and the actual rank bound then identify closed
+ordinal initial segments and contain every internal natural in each limit.
+These are conditional consequences of the actual Bound/LocalExt inputs,
+which remain open. The two new modules require their own exact validation.
+
+The seven additive Full command/nested-limit source objects returned by the
+current reviewers are saved in DRAFTS.md. They preserve one new stream
+through program reassociation and charge the three original ordinal-block
+limits. Their isolated Full dependency is still building; no acceptance yet.
+Matrix8af2b2e failed only in BranchMatrixExt: local B namespace shadow and
+concrete-code reduction. The reviewed abstract-code repair preserves every
+formula, clock and default budget; its next exact combined run is required.

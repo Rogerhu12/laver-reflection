@@ -1,3 +1,5 @@
+import LTF.TOP2.BranchLeastWell
+import LTF.TOP2.BranchLeastOrdinal
 import LTF.TOP2.LanguageUniform
 import LTF.TOP2.LanguageFixed
 import LTF.TOP2.BranchDiagonal
@@ -872,3 +874,9 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Branch.InductiveRank.withColumn
 #check LTF.TOP2.Branch.InductiveRank.stage
 #print axioms LTF.TOP2.Branch.InductiveRank.stage
+
+#print axioms LTF.TOP2.Branch.InductiveRank.well
+#print axioms LTF.TOP2.Branch.InductiveRank.indexes
+#print axioms LTF.TOP2.Branch.InductiveRank.localAt
+#print axioms LTF.TOP2.Branch.InductiveRank.Local.initial
+#print axioms LTF.TOP2.Branch.InductiveRank.Local.contains

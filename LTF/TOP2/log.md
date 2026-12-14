@@ -339,3 +339,12 @@
 - T2-Q: Columns compiled. CI44 isolated one remaining local-B shadow in
   LeastStage's successor annotation. Fully qualify IsSucc; no statement
   changes. Queue c8eb0ba6 preserves f99 acceptance and actual open inputs.
+
+- T2-Q: exact3977fc6 accepted all applicable gates, run49370220663,
+  job151940713967, artifact16797543972:1453/53528/36300, only three allowed
+  axioms. Root read archived log and real ledger; no replay, comparator
+  skipped. Submit two reviewed local least-column foundation/ordinal
+  consequences, retaining actual Bound and LocalExt as unsupplied inputs.
+  Preserve finite4891cf6 and Full362f877 running jobs. Matrix8af reached our
+  code after accepted T3 dependencies; its sole root is Ext qualification
+  and concrete specialization, being repaired without budget changes.
