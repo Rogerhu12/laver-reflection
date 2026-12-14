@@ -29,7 +29,7 @@ theorem towerLow (n : M) : le n (tower n) := by
   have f := towerDef (M := M)
   have d : Definable A := by
     unfold Definable A le
-    exact dp_all (dp_imp (app₂ f (dt_var 1) (dt_var 0))
+    exact dp_all (dp_imp (app₂ (R := fun n y : M => tower n = y) f (dt_var 1) (dt_var 0))
       (dp_or (dp_lt (dt_var 1) (dt_var 0)) (dp_eq (dt_var 1) (dt_var 0))))
   suffices A n from this _ rfl
   apply induction_on n d

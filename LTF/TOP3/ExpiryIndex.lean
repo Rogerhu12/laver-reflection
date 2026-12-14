@@ -15,7 +15,7 @@ open Matrix
 variable {r : M}
 
 abbrev Core (P : Slots T h M) (raw : M → M → M → Prop) (b e : M) :=
-  Written P raw (fun _ => num 0) b e
+  Matrix.Written P raw (fun _ => num 0) b e
 
 def Indexed (P : Slots T h M) (rank : M → M) (m r : M) :=
   ∀ ⦃u x⦄, P.ok u x → get (S m) r x = rank x

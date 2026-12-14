@@ -36,7 +36,9 @@ private theorem unchanged (a b x n : M) : iter branch a x n = iter branch b x n 
   have p : Definable P := by
     unfold Definable P
     apply dp_ex
-    exact dp_and (app₂ f (dt_var 1) (dt_var 0)) (app₂ g (dt_var 1) (dt_var 0))
+    exact dp_and
+      (app₂ (R := fun i t => iter branch a x i = t) f (dt_var 1) (dt_var 0))
+      (app₂ (R := fun i t => iter branch b x i = t) g (dt_var 1) (dt_var 0))
   suffices P n by
     obtain ⟨_,h,k⟩ := this
     exact h.trans k.symm
@@ -82,7 +84,7 @@ theorem visitDef (a : DT x) (b : DT y) (c : DT z) (d : DT w) :
     funext e
     rw [atHd] <;> rfl
   rw [h]
-  exact app₂ f (dt_pair (dt_pair a c) b) d
+  exact app₂ (R := fun i j : M => eval path.hd i = j) f (dt_pair (dt_pair a c) b) d
 
 theorem root (c p : M) : visit c (num 0) p = c := by
   rw [visit,initial,hdPair]

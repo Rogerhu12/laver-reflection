@@ -15,16 +15,15 @@ variable {M : Type} [Ops M] [IsPA M] {s t h H l n r m i k j x y z a b u v : M}
 
 variable {A : Look P raw} {X : M}
 
-open H6.Names (mem)
-open Names (Ok Depth Bounded beta omega Pairing)
+open Names (Ok Depth beta omega Pairing)
 open Heredity (Original)
 variable {rank : M → M} {B : M → Prop}
 
 structure Shell (B : M → Prop) (x : M) : Prop where
-  below : ∀ {u}, Depth u u x → Bounded u x
-  child : ∀ {z}, mem z x → B z
+  below : ∀ {u}, Depth u u x → Names.Bounded u x
+  child : ∀ {z}, H6.Names.mem z x → B z
 
-theorem Shell.member (x' : Shell B x) (a : Ok s u x) (r : mem z x) :
+theorem Shell.member (x' : Shell B x) (a : Ok s u x) (r : H6.Names.mem z x) :
     Ok s u z := ⟨a.1,x'.below a.2 z r⟩
 
 theorem Shell.pair (a : B x) (b : B y) (r : Pairing x y z) : Shell B z where
@@ -41,7 +40,7 @@ variable {J : Scale L R A m}
 theorem fixShell (o : Original P raw rank) (pos : lt (num 0) h)
     (r : Rigid J i B) (l : le h u) (a : Ok s u x) (d : Shell B x) (w : Row T h j)
     (k : lt (T.action j u) s) : P.push j x = x := by
-  have fixed {z} (e : mem z x) : Names.push s t j z = z :=
+  have fixed {z} (e : H6.Names.mem z x) : Names.push s t j z = z :=
     (o.step (d.member a e) w k).symm.trans (r.fixed l (d.member a e) (d.child e) w k)
   rw [o.step a w k]
   have f := Names.action pos a w k
@@ -60,7 +59,7 @@ theorem fixShell (o : Original P raw rank) (pos : lt (num 0) h)
 theorem nonmember (o : Original P raw rank) (pos : lt (num 0) h)
     (r : Rigid J i B) (d : le i m)
     (f : Seen L (S (spanSize i)) C) (a : Ok s (C (num 0)) x)
-    (b : Ok s (C (num 0)) y) (x' : B x) (y' : Shell B y) (v : ¬ mem x y) :
+    (b : Ok s (C (num 0)) y) (x' : B x) (y' : Shell B y) (v : ¬ H6.Names.mem x y) :
     (J.mem i).deny.holds (x,y) C := by
   intro j w k t
   have g := f.front (J.forbid d)
@@ -79,7 +78,7 @@ theorem subset (o : Original P raw rank) (pos : lt (num 0) h)
     (r : Rigid J i B) (d : le (S i) m)
     (f : Seen L (spanSize (S i)) C) (a : Ok s (C (num 0)) x)
     (b : Ok s (C (num 0)) y) (x' : Shell B x) (y' : Shell B y)
-    (p : (J.level (S i)).holds (x,y) C) (t : mem z x) : mem z y := by
+    (p : (J.level (S i)).holds (x,y) C) (t : H6.Names.mem z x) : H6.Names.mem z y := by
   have q := (o.first.mpr a).1
   have w := (o.first.mpr b).1
   have hi := J.low d

@@ -26,7 +26,7 @@ theorem onPair : Graph P j (pair x y) z ↔ z = pair (P.push j x) (P.push j y) :
     · exact (q ⟨_,_,rfl⟩).elim
   exact fun t => .inl ⟨_,_,_,_,rfl,rfl,rfl,t⟩
 
-theorem total (P : Slots T h M) (j z : M) : ∃! w, Graph P j z w := by
+theorem total (P : Slots T h M) (j z : M) : ∃ w, Graph P j z w ∧ ∀ v, Graph P j z v → v = w := by
   by_cases v : ∃ x y, z = pair x y
   · obtain ⟨x,y,rfl⟩ := v
     exact ⟨_,onPair.mpr rfl,fun _ t => onPair.mp t⟩
@@ -36,11 +36,11 @@ theorem total (P : Slots T h M) (j z : M) : ∃! w, Graph P j z w := by
   rfl
 
 noncomputable def pushed (P : Slots T h M) (j z : M) : M :=
-  Classical.choose (total P j z).exists
+  Classical.choose (total P j z)
 
 theorem pushed_iff : pushed P j z = y ↔ Graph P j z y := by
-  have k : Graph P j z (pushed P j z) := Classical.choose_spec (total P j z).exists
-  exact ⟨fun h => h ▸ k,fun w => (total P j z).unique k w⟩
+  have k := Classical.choose_spec (total P j z)
+  exact ⟨by rintro rfl; exact k.1,fun w => (k.2 y w).symm⟩
 
 theorem pushPair (P : Slots T h M) (j x y : M) :
     pushed P j (pair x y) = pair (P.push j x) (P.push j y) :=

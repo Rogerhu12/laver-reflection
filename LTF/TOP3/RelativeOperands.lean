@@ -14,15 +14,14 @@ variable {M : Type} [Ops M] [IsPA M] {s t h H l n r m i k j x y z a b u v : M}
 
 variable {A : Look P raw} {X : M}
 
-open H6.Names (mem)
-open Names (Ok Depth Bounded beta omega Pairing)
+open Names (Ok Depth beta omega Pairing)
 open Heredity (Original)
 variable {rank : M → M} {B : M → Prop}
 
 open Names.Recursion (TableOf)
 variable {op : M → M}
 
-theorem orderedShell (a : B x) (b : B y) (p : G.OP mem x y z) :
+theorem orderedShell (a : B x) (b : B y) (p : G.OP H6.Names.mem x y z) :
     Shell (Shell B) z := by
   obtain ⟨u,v,d,e,q⟩ := p
   exact Shell.pair (Shell.pair a a d) (Shell.pair a b e) q
@@ -58,7 +57,7 @@ theorem tables (J : Scale L R A m) (o : Original P raw rank)
 theorem member (o : Original P raw rank) (r : Rigid J i B)
     (f : Seen L (spanSize i) C) (a : Ok s (C (num 0)) x)
     (b : Ok s (C (num 0)) y) (x' : B x) (y' : Shell B y)
-    (d : (J.mem i).holds (x,y) C) : mem x y := by
+    (d : (J.mem i).holds (x,y) C) : H6.Names.mem x y := by
   obtain ⟨z,t,k⟩ := d
   obtain ⟨z',e⟩ := (o.entry b z).mp t
   have w := r.literal f a z' x' (y'.child e) k
@@ -68,7 +67,7 @@ theorem read (J : Scale L R A m) (o : Original P raw rank)
     (pos : lt (num 0) h) (d : le i m) (low : le (num 2) i)
     (f : Seen L (spanSize i) C) (a : Ok s (C (num 0)) x)
     (b : Ok s (C (num 0)) y) (g : TableOf op k y)
-    (p : G.OP mem (beta n) (beta j) x)
+    (p : G.OP H6.Names.mem (beta n) (beta j) x)
     (t : (J.mem i).holds (x,y) C) : j = op n := by
   have e := (ordered J o pos d low).member o f a b
     (orderedShell (B := Numbers) ⟨n,rfl⟩ ⟨j,rfl⟩ p) (tableShell g) t
@@ -79,7 +78,7 @@ theorem inverse (o : Original P raw rank) (r : Rigid J i B)
     (z' : P.ok (C (num 0)) z)
     (a : Ok s (C (num 0)) x) (b : Ok s (C (num 0)) y)
     (x' : B x) (y' : Shell B y) (p : (J.level i).holds (z,x) C)
-    (t : (J.mem i).holds (z,y) C) : mem x y := by
+    (t : (J.mem i).holds (z,y) C) : H6.Names.mem x y := by
   obtain ⟨v,q,h⟩ := t
   obtain ⟨u,k⟩ := (o.entry b v).mp q
   have eq := r.unique o d e z' a u x' (y'.child k) p h
