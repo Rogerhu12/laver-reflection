@@ -1466,3 +1466,12 @@ The complete archived log for `2938ea7f5790bb547ef1cd86c5342ae70fad7221`, run `4
 PositiveBoundary, FiniteNegativeTests and FiniteExit are now accepted intermediate results. This small extension makes the endpoint ceiling explicit in FiniteExit.fromFalse: the target's degree is bounded by the original parent's ceiling, so a false proper right child can be consumed on the original parent's strict slice table. The target degree and original table ceiling are no longer forced equal. No stronger matching or satisfiability claim is introduced.
 
 The same maximum's reading still needs an actual match on the full bounded query box; the new exit argument does not supply this. All three original Origin endpoints remain open, and C2-374e retains the entire RULES assignment. A complementary same-trial Matrix logical-line draft has been sent to T3 for testing on its exact accepted dependencies; it is not included in this branch or acceptance claim.
+
+
+## RULES C2-374e: finite exits in the actual table (2026-12-14 18:52 UTC)
+
+The original-parent-ceiling extension at `6487b1bceeb0e5ace1a6b2a3699c80e8652b8fd0` passed all four ordinary checks in run `49362541699`, job `151913310515`. The complete archived log and actual ledger agree on 2073 modules, 273299 source lines, 73802 safe declarations and 51062 theorems; the three permitted axioms only. No replay; actual comparator skipped. Artifact `16795428308`, SHA256 `004df037015b169a9ac0b6cc7f8b309a1fc2d9066821d77a77d9a35b57301302`.
+
+FiniteTableTests removes full update-box agreement from the exit consumer. Direct endpoints use only the original catalogue tail reading and the actual table's value-key coherence. Negative endpoints use their real selector and strict-slice body force with no proposed-reading match. Each fresh distribution edge uses only its original catalogue guard, transports the actual Boolean implication and right body at the same named value, and keeps the same least update. PA-internal induction then replays the whole test in that one table. The remaining agreement is confined to the original finite observation nodes; the larger points box needs only an actual GlobalFiniteTable.
+
+This is a strict weakening of the required bridge, not a proof that the selected Best has a matching extension. The current source is submitted for its own default-budget remote build and audit. All three original Origins remain open and owned by C2-374e.
