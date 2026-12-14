@@ -49,11 +49,12 @@ private theorem binaryVerified (tag : Nat) (op : B.ArithGraph.Ternary)
   let U := verified J
   have a := (term_iff U (γ 0) (γ 2) (S (S (γ 3))) (high (γ 3)) (γ 5)).mp l
   have b := (term_iff U (γ 1) (γ 2) (S (S (γ 3))) (high (S (γ 3))) (γ 6)).mp m
-  rw [headBinary tag op γ]
-  exact (term_iff U (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+  have out := (term_iff U (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
     (opAt op (γ 3) (γ 4) (γ 5) (γ 6))).mpr
     (run (x := γ 0) (y := γ 1) (d := γ 2) (j := γ 3) (z := γ 4)
       (p := γ 5) (q := γ 6) a b)
+  have eq := congrArg (I.Translate.PAInd.Good U) (headBinary tag op γ).symm
+  exact Eq.mp eq out
 
 private theorem termsVerified (K : Kernels J.chain.series J.base r J.high)
     (c : B.Internal.Clause) (hc : c ∈ terms) : Stable (I.Translate.PAInd.Good (verified J)) c := by

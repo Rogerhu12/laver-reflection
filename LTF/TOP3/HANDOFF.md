@@ -1,16 +1,16 @@
 # T3-R — TOP-3 / T18–T29
 
-Main and integration/TOP instructions last checked at c28bca64892ab7a1ceb7cb9462b22888b868ab88, 2026-12-14 15:44 UTC. No change. Next check by 16:44 UTC.
+Instructions read 2026-12-14 16:40 UTC: main c28bca64892ab7a1ceb7cb9462b22888b868ab88; queue 01b031f6227d9d70b8960e55a6641ed0595ed8ee. New policy forbids leanchecker and both replays. Owner's shared CI cd67a7dbc6cc1e9e7207b50da5941861110fd779 is retained via 3611c9b5 on finite and 26a38d72 on graded. Keep default build, statement, exact imports, declaration/axiom audit and actual comparator. Next check by 17:40 UTC.
 
 ## Fixed consumer
 Preserve the full internal-width language and both full tables, one target assignment fixed before formula, original K,l,r,V,W,e, original PA-internal m+1 critical sequence, heights and contexts.
 The exact endpoint is SUPPLY.Output.implementationLower inst dist subst unions powers sep repl high : PA (.imp ltSentence I.reflection).
 Its seven origin families and high are unchanged. An extra conditional Display does not discharge T29.
 
-TOP-1 owns common representation/ranks, TOP-2 owns full tables, and T3-R works only in LTF/TOP3. Do not push main. Final means unconditional LaverReflection.pa_equivalence in src/Solution/LaverReflectionSolution.lean on main, checked with build, independent statement, exact all-module import, declaration/type and axiom audit, full replay, fresh replay and an actually executed independent comparator, all at one SHA. Only propext, Quot.sound and Classical.choice are allowed. Lean runs only in Actions, at default budgets; no changed comparator or weakened target.
+TOP-1 owns common representation/ranks, TOP-2 owns full tables, and T3-R works only in LTF/TOP3. Do not push main. Final means unconditional LaverReflection.pa_equivalence in src/Solution/LaverReflectionSolution.lean on main, checked with build, independent statement, exact all-module import, declaration/type and axiom audit and an actually executed independent comparator, all at one SHA. Only propext, Quot.sound and Classical.choice are allowed. Lean runs only in Actions, at default budgets; no changed comparator or weakened target.
 
 ## Accepted intermediate libraries
-Root reviewed each complete job log. All six library gates, including both replays, passed; only the three allowed axioms occurred. All final comparators were skipped.
+Root reviewed each complete job log. Historical gates and both then-required replays passed, with only the three allowed axioms. Final comparators were skipped.
 - Original trial dd447365a05bb9b0b8b0480ba1c2eaaa317db932: run 49296102664, job 151675810184, artifact 16760136322; 1333 modules / 50727 safe declarations / 34351 theorems.
 - Finite/numeral 6ef3e84b45b529d1fb6448ffbf111b2583d702ab: run 49306955362, job 151713867353, artifact 16762429894; 1371 / 51703 / 34899; fresh replay ended 14:39:45 UTC.
 - Original game 30f4c19eee4067298cfb83c2c6a6384b96b44316: run 49311614390, job 151730407207, artifact 16768866641; 1380 / 51454 / 34946; fresh replay ended 15:08:18 UTC.
@@ -19,7 +19,7 @@ Root reviewed each complete job log. All six library gates, including both repla
 ## Branches and current checks
 
 integration/TOP-3 retains 30f4c19 plus evidence-only e1b87cf5835701db7d8db9dd44a2fe9639acfecc. integration/TOP-3-internal retains 6ef3e84 plus 42c695b585b2f3ce26b39818f4b90742bae8311b. integration/TOP-3-host retains accepted 584e9a7.
-Joint branch integration/TOP-3-finite preserves accepted Stage/Unit. Parent fa73951346d41ac1d86274be636f18ea4a03dae3 failed run 49336231881/job 151818705049 only at NameCompiler. This revision adds small syntax-head evaluation lemmas to avoid the final deep unfolding, at default budgets. Prior activation, separation, collision and kernel roots compiled. Full joint acceptance is pending.
+Joint branch integration/TOP-3-finite preserves accepted Stage/Unit. Parent 1c9f5d51b01ffab6d7f0de7f6c4a7174081430b3 failed run 49336922149/job 151821137246 only at NameCompiler. This revision uses explicit equality transport for the evaluated rule head, at default budgets. Prior activation, separation, collision and kernel roots compiled. Full joint acceptance is pending.
 
 ## Original scope and payment
 Host selection uses original singleton sigma1, not host sigma5. E0 append preserves checking/references and recounts. Command keeps the internal tape, register ticket and equality-code bound; Orbit/Fiber keep full truncations. Finite reconstruction retains explicit Family/Fits, Rows, catalog, table, ranks and forward inputs. LabelMinimum is not Stage.Minimal.
@@ -48,9 +48,9 @@ RelativeLiteral/Apart give old-component readings and delayed literal distinctio
 Extensional equality across layers, its arithmetic bridge, compatible replacement and embedding origins, common ranks and fixed high remain open. Further equality constructions must preserve original height/count and pass both the empty-alias singleton and moved-cut tests. No T18–T29 completion.
 
 ## Reviewed drafts, not accepted
-Tower11 tree 408df7380f7b156661e49180be69c5e1263fec34 needs Pay 132221c5d498b2172a5d66dd12686aa5dce67929 and Levels 38ea36288c1779008cdf9c1dd0b6e96abe2ec72a, not Laws/Law. It keeps old-old literal equality, requires 2*m<H, and pays five steps per level with both endpoint grades bounded. The readable PA producer and original-budget instantiation remain open.
+Tower11 uses only the reviewed Pay/Levels dependencies; discarded Laws/Law are excluded. It keeps old-old literal equality, requires 2*m<H, and pays five steps per level with both endpoint grades bounded. The readable PA producer and original-budget instantiation remain open.
 Late4 tree 478799a15c3291668be3b783d5473e77d7cade8d gives an actual same-Synced K-height walk of S(m) steps when m+K<H, excluding the proposed late-anchor bound; arbitrary exponential iteration is not formalized. ExpiryRoom proves a gap-based allowance decrease, not an H/2 bound. OrbitTwin gives two simultaneous images, not low-grade representatives. PeakHalf/PeakRow give a same-table row fixing below U and sending U to the last unsaturated coordinate. None has full CI yet.
 
 ## Coordination
 Owner update 7704919700 is read; complete the owned assignment before directed transfer. Public issue #1 records 7704191562, 7704613753 and 7705243001 and 7705612612 (current table, activation and raw-separation scope). TOP-2's primitive carriers remain withdrawn as ranks; their later candidate is not imported without review. Edit only T3-R's queue row by fresh CAS.
-The executor retry at 15:44 UTC failed. Authorized small-text API work continues; Lean is confined to Actions. Never accept partial/failed CI or a skipped final comparator as completion.
+The executor retry at 16:38 UTC failed. Authorized small-text API work continues; Lean is confined to Actions. Never accept partial/failed CI or a skipped final comparator as completion.
