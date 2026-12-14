@@ -48,7 +48,7 @@ private theorem impUnder (p : Under C x a) (q : Under C b y) :
 theorem Bi.neg (p : Bi C a x) : Bi C (negS a) (negS x) :=
   ⟨Under.turn p.2,Under.turn p.1⟩
 theorem Bi.imp (p : Bi C a x) (q : Bi C b y) : Bi C (impS a b) (impS x y) :=
-  ⟨impUnder p.2 q.1,impUnder q.2 p.1⟩
+  ⟨impUnder p.2 q.1,impUnder p.1 q.2⟩
 theorem Bi.conj (p : Bi C a x) (q : Bi C b y) : Bi C (andS a b) (andS x y) :=
   (p.imp q.neg).neg
 

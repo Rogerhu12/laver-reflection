@@ -118,7 +118,9 @@ private theorem step₂ (e : Fin 10 → M)
     m_or, m_eq, m_lt]
   refine ⟨num 0,instanceCode,independentOutput,rfl,S (num 0),matrixCode,rfl,
     Or.inr ⟨num 0,f,rfl,h,?_⟩⟩
-  conv_rhs => rw [v_ex, v_and, v_natural, v_inc]
+  conv =>
+      rhs
+      rw [v_ex, v_and, v_natural, v_inc]
   exact outputCode
 
 variable [IsPA M]

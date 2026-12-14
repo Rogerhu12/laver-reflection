@@ -69,8 +69,8 @@ theorem formed (ρ : Nat → M) (p : Fm) : Formed (render ρ p) := by
   | all i a ha => exact Syntax.all _ ha
 
 theorem renderNum (p : Fm) : render (M := M) num p = num p.code := by
-  induction p <;> simp only [render,equal,member,negS,impS,allS,H.pack,List.foldr,
-    Fm.code,B.node,encList,id_eq,numCons,*]
+  induction p <;> simp_all only [render,equal,member,negS,impS,allS,H.pack,List.foldr,
+    Fm.code,B.node,encList,id_eq,HeadCheck.numCons]
 
 private theorem first {j : Nat} (h : lt (H.pack j [x,y]) t) : lt x t :=
   lt_trans (lt_trans (fst_lt_pair _ _) (snd_lt_pair _ _)) h
@@ -129,7 +129,7 @@ private theorem reserve (h : Separated d (.all d p) ρ) (ok : layered (d+1) p = 
   have ej : j ≠ d := by omega
   by_cases e : i = d
   · subst i
-    simpa only [put,if_pos rfl,if_neg ej] using (fresh u).symm
+    simpa [put,ej] using (fresh u).symm
   · simpa only [put,if_neg e,if_neg ej] using h j (.inr u) (by omega) i ij
 
 theorem equivalence (ok : layered d p = true) (h : Separated d p ρ) (g : Separated d p σ)

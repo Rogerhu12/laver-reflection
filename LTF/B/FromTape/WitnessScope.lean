@@ -33,6 +33,7 @@ private def scopeKit (v : Nat) : Reify.Builder.{0} where
     change f.code = B.node 2 [Body.read (p i 0)] at e
     have h := congrArg B.unNode e
     cases f <;> simp [Fm.code] at h
+    rw [Fm.free]
     exact a i _ h
   arr := by
     intro p q a b i f e

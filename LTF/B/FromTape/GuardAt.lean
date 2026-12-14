@@ -22,9 +22,24 @@ def strong (x : M) :=
 
 variable [IsPA M]
 
+private theorem testNames (x i : M) {b b' c c' d d' : M}
+    (hb : b = b') (hc : c = c') (hd : d = d') :
+    test x i b c d = test x i b' c' d' := by
+  cases hb
+  cases hc
+  cases hd
+  rfl
+
 theorem fixedCode : (guard : M) = fixed (num 0) := by
-  unfold fixed
-  rw [numeral 3,numeral 2,numeral 1] <;> rfl
+  change test (num 0 : M) (num 1) (S (num 1))
+    (S (S (num 1))) (S (S (S (num 1)))) =
+      test (num 0) (num 1) (num 2) (num 3) (num 4)
+  have h2 : S (num 1 : M) = num 2 := (numeral 1).symm
+  have h3 : S (S (num 1 : M)) = num 3 :=
+    (congrArg S h2).trans (numeral 2).symm
+  have h4 : S (S (S (num 1 : M))) = num 4 :=
+    (congrArg S h3).trans (numeral 3).symm
+  exact testNames (num 0) (num 1) h2 h3 h4
 
 theorem strongCode : (core : M) = strong (num 0) := by
   have h : (B.ArithGraph.natural (m := 1) 0).body = X.natFm 0 := by
