@@ -1,3 +1,4 @@
+import LTF.TOP2.InterfaceTyped
 import LTF.TOP2.RecordFailure
 import LTF.TOP2.LanguageSigns
 import LTF.TOP2.InterfacePA
@@ -78,3 +79,13 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.RecordView.qualified
 #print axioms LTF.TOP2.RecordView.compare
 #print axioms LTF.TOP2.RecordSigns.ofReadback
+
+#check LTF.TOP2.Interface.componentsOfTests
+#check LTF.TOP2.Interface.Typed.Laws.reading
+#check LTF.TOP2.Interface.Typed.adjacent
+#check LTF.TOP2.Interface.Typed.input_iff
+#print axioms LTF.TOP2.Interface.componentsOfTests
+#print axioms LTF.TOP2.Interface.Typed.Laws.reading
+#print axioms LTF.TOP2.Interface.Typed.adjacent
+#print axioms LTF.TOP2.Interface.Typed.input_iff
+#print axioms LTF.TOP2.Interface.Typed.components

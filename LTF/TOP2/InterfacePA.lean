@@ -124,14 +124,15 @@ structure FixedProofs (a : I.Levels) (Δ : Context 14) : Prop where
   separation : ∀ p ∈ rawTableMatrices, Proof Δ (test a (B.ZAx.sep p).form)
 
 private theorem testsAt [IsPA M] (σ : Fin 14 → M) (ctx : SatCtx σ Δ)
-    (tests : List B.Fm) (proof : ∀ p ∈ tests, Proof Δ (test a (B.ZAx.sep p).form)) :
-    ∀ p ∈ tests, B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form :=
-  fun p hp => (holds_axiom σ (.sep p)).mp (soundCtx (proof p hp) σ ctx)
+    (z : B.Fm → B.ZAx) (tests : List B.Fm)
+    (proof : ∀ p ∈ tests, Proof Δ (test a (z p).form)) :
+    ∀ p ∈ tests, B.Valid (edge a (env 6 σ)) (z p).form :=
+  fun p hp => (holds_axiom σ (z p)).mp (soundCtx (proof p hp) σ ctx)
 
 theorem fixedRawInput (h : FixedProofs a Δ) : FixedRawInput a Δ := by
   intro M _ _ σ ctx
   exact ⟨operationsAt σ ctx rows.body h.operations (fun _ => holds_rows),
-    testsAt σ ctx rawTableMatrices h.separation⟩
+    testsAt σ ctx B.ZAx.sep rawTableMatrices h.separation⟩
 
 theorem fixedComponents (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge)

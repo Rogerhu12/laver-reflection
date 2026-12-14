@@ -185,35 +185,66 @@ def Five.formulas (q : Five) : List B.Fm :=
   [q.overlap.code.body,q.doneAt.code.body,q.entries.code.body,
     q.insert.code.body,q.extend.code.body]
 
-/-- Slot zero in each matrix denotes the element being separated. -/
-theorem Five.cuts (q : Five)
+/-- Slot zero denotes the element being separated. Apply the
+separation assumption to the actual code before filling any slots. -/
+private theorem testSlice {P : Predicate m} (d : Describes m P)
+    {ps : List B.Fm} (sep : ∀ p ∈ ps, B.Valid r (B.ZAx.sep p).form)
+    (hd : d.code.body ∈ ps) (θ : Nat → α) :
+    G.Slice r (fun x => P α r (fun i => B.Fm.setAt θ 0 x i)) :=
+  d.slice (sep d.code.body hd) θ
+
+private theorem Five.overlapRow (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F D S E T : α) :
+    G.Row r (fun p => r p F ∧ Table.Overlap r n V D S E T p) := by
+  let θ := fun i : Nat => match i with
+    | 1 => n
+    | 2 => V
+    | 3 => D
+    | 4 => S
+    | 5 => E
+    | _ => T
+  exact testSlice q.overlap sep (.head _) θ F
+
+private theorem Five.domainRow (q : Five)
     (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F : α) :
-    TableCuts r n V F := by
-  let base := fun i : Nat => match i with
+    G.Row r (fun p => r p F ∧ Table.Done r n V F p) := by
+  let θ := fun i : Nat => match i with
     | 1 => n
     | 2 => V
     | _ => F
-  refine ⟨?_,?_,?_,?_,?_⟩
-  · intro D S E T
-    let θ := fun i : Nat => match i with
-      | 1 => n
-      | 2 => V
-      | 3 => D
-      | 4 => S
-      | 5 => E
-      | _ => T
-    exact q.overlap.slice (sep _ (.head _)) θ F
-  · exact q.doneAt.slice (sep _ (.tail _ (.head _))) base F
-  · exact q.entries.slice (sep _ (.tail _ (.tail _ (.head _)))) base
-  · intro D p
-    let θ := fun i : Nat => if i = 1 then D else p
-    exact q.insert.slice (sep _ (.tail _ (.tail _ (.tail _ (.head _))))) θ F
-  · intro S p
-    let θ := fun i : Nat => match i with
-      | 4 => S
-      | 5 => p
-      | _ => base i
-    exact q.extend.slice (sep _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) θ
+  exact testSlice q.doneAt sep (.tail _ (.head _)) θ F
+
+private theorem Five.entrySlice (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F : α) :
+    G.Slice r (G.Scan r (Table.Collected r n V F)) := by
+  let θ := fun i : Nat => match i with
+    | 1 => n
+    | 2 => V
+    | _ => F
+  exact testSlice q.entries sep (.tail _ (.tail _ (.head _))) θ
+
+theorem Five.insertSlice (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (D p : α) :
+    G.Slice r (fun x => r x D ∨ x = p) := by
+  let θ := fun i : Nat => if i = 1 then D else p
+  exact testSlice q.insert sep (.tail _ (.tail _ (.tail _ (.head _)))) θ
+
+private theorem Five.extendSlice (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F S p : α) :
+    G.Slice r (G.Scan r (Table.Extension r n V F S p)) := by
+  let θ := fun i : Nat => match i with
+    | 1 => n
+    | 2 => V
+    | 3 => F
+    | 4 => S
+    | _ => p
+  exact testSlice q.extend sep (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) θ
+
+theorem Five.cuts (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F : α) :
+    TableCuts r n V F :=
+  ⟨q.overlapRow sep n V F,q.domainRow sep n V F,q.entrySlice sep n V F,
+    fun D p => q.insertSlice sep D p F,q.extendSlice sep n V F⟩
 
 end CutSyntax
 

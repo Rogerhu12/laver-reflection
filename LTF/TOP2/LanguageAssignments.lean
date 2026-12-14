@@ -116,20 +116,17 @@ theorem ofAll (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) : TableSeparation r :=
 
 theorem language (sep : TableSeparation r) :
     B.Valid r (B.ZAx.sep languageMatrix.body).form :=
-  sep _ (.head _)
+  sep languageMatrix.body (.head _)
 
 theorem range (sep : TableSeparation r) :
     B.Valid r (B.ZAx.sep Assignments.rangeMatrix.body).form :=
-  sep _ (.tail _ (.head _))
+  sep Assignments.rangeMatrix.body (.tail _ (.head _))
 
 /-- Use the insertion test on arbitrary bounds, even before the
 language and the two satisfaction relations have been chosen. -/
 theorem insert (sep : TableSeparation r) (D x : α) :
-    G.Slice r (fun y => r y D ∨ y = x) := by
-  let η := fun i : Nat => if i = 1 then D else x
-  have valid : B.Valid r (B.ZAx.sep CutSyntax.compiled.insert.code.body).form :=
-    sep _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))
-  exact CutSyntax.compiled.insert.slice valid η
+    G.Slice r (fun y => r y D ∨ y = x) :=
+  CutSyntax.compiled.insertSlice (fun p h => sep p (.tail _ (.tail _ h))) D x
 
 private theorem singletonOfEntry {H i C : α} (e : Entry r H i C) :
     ∃ A, Doubleton r A i i := by

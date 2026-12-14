@@ -8,7 +8,8 @@ No complete TOP delivery or final equivalence is claimed.
 Latest main README read: c28bca64892ab7a1ceb7cb9462b22888b868ab88, fetched
 again at 2026-12-14 11:29 UTC, unchanged. Read root README, live queue,
 tasks/next/H6.md, tasks/next/L1.md, the exact consumer and H6 obstructions.
-Claim: 28bf2ed1ca4b6da1459caa40718bf0b8791e421d. Queue update: b7f87c8.
+Claim: 28bf2ed1ca4b6da1459caa40718bf0b8791e421d. Queue update:
+86a6ee9e3652022dc1ffe1fce55896b9e1f06a8d, exact-tip update. Issue comment 7698431100.
 Issue #1 coordinates the shared witnesses. Queue note 95a5a2a is read:
 a new representation must account for the fixed high sign and lower consumer.
 
@@ -27,8 +28,12 @@ entry-point replay. Evidence artifact: 16749191370. The final comparator
 was skipped because the final solution is absent. This is a fully checked
 conditional table construction, not a completed TOP obligation.
 The next finite/record candidate 3d05a39331b23d59f64b8497a0ec74e8a70da532
-is in run 49279364973 on integration/TOP-2-records-1149. Its build is pending.
-This checkpoint adds independently reviewed, still unverified refinements.
+failed run 49279364973 on integration/TOP-2-records-1149 only at
+LanguageCuts.Five.cuts: default whnf timeout at lines 188 and 207, then the
+expected missing-constant cascade. The five cut proofs are now factored
+individually, using testSlice before filling any argument slots. Budgets
+are unchanged. The next combined candidate returns to integration/TOP-2.
+All changes after a569 await a successful combined check.
 
 At approximately 11:41 UTC the shared temporary filesystem filled, followed
 by an execution-host disconnect. All proof drafts had verified Git blobs.
@@ -165,8 +170,12 @@ singleton arguments coincide with it, and graph functionality identifies
 the output. No foundation or extra global pairing law is assumed.
 
 Table.boxOfTests and tablesOfTests remove the global pair input.
-Interface.Support is now exactly TableSeparation; Interface.construct uses
-the narrower theorem. The earlier tablesAtLimits signatures are preserved
+The narrower InputOfTests and componentsOfTests consume TableSeparation.
+The exact a569 Support, Input, construct, atWidth, hidden and components
+signatures are retained: TOP-3 still uses Support.pairs and its complete
+separation scheme for other purposes. The old APIs delegate to the new
+proofs through Support.tests. Fixed raw tests use the smaller path; the
+old raw full-scheme path retains its original output. The earlier tablesAtLimits signatures are preserved
 for TOP-3, which merged checked a569 in 339f97399dddec38fd7bbd2deb31970058727a6c.
 
 LanguageRecord builds the E.atom_record for a finite movement-invariant
@@ -192,3 +201,29 @@ TOP-1 ownership remains until that handoff; TOP-2 and TOP-3 are unchanged.
 A direct quotient of the actual typed labels is being investigated using
 the existing invariant and similarity laws. It may remove the raw all-label
 requirements; the shared ranks and fixed high consumer still must be met.
+
+## Typed labels in the original PA context
+
+InterfaceTyped.Laws.reading constructs the quotient of the actual upper
+labels by the supplied similarity test. Its membership relation permits
+different representatives. Four original PA laws suffice: guarded
+reflexivity, Rows.mirror, Rows.compose and the existing a.Invariant. Their
+semantic equations supply the exact TOP3.Reading, including onto and both
+representative-change directions. Two independent reviews checked the
+parent direction in mem_iff and all six original witness slots.
+
+Typed.adjacent supplies those four laws for H6.adjacent at any height term,
+reusing its checked reflexivity and invariant. This does not supply its
+missing ranks or separation instances and does not remove its obstructions.
+
+For context6 a Γ P = P :: Top.raised (a.represented :: Γ) 6, Typed.input_iff
+equates InputOfTests with seven actual PA separation sequents under those
+four laws and the existing domain sequent. Typed.test interprets the
+closed ZF separation axiom by the exact Top.interpret at the original six
+slots. There is no untyped all-label quotient or extra raw closure input.
+Typed.components consumes those tests and the same five Premises. The
+seven sequents and both actual rank histories are still to be supplied.
+
+The finite E record and all local pair/typed changes are in the same next
+candidate. No successful check or unconditional TOP-2 delivery is claimed
+until the corresponding run and original-context inputs are established.

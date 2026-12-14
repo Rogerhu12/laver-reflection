@@ -168,7 +168,7 @@ theorem level (rows : G.Rows N.mem) (records : TableRecords N) : G.Level N.mem :
   Quotient.levelOfTests (tests := tableMatrices) rows (rawTests N rows records)
 
 theorem support (L : G.Level N.mem) (records : TableRecords N) :
-    Interface.Support L.mem :=
+    TableSeparation L.mem :=
   Interface.supportOfTests L (rawTests N L.toRows records)
 
 #print axioms correct

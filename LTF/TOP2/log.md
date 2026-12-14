@@ -23,3 +23,11 @@
   pairing proof, narrower seven-test support, finite E record, and exact
   simultaneous conflict/readback argument. These changes await CI.
   Read the directed TOP-1 handoff at queue 75d8f78; assignments unchanged.
+
+- T2-Q, 2026-12-14 12:19 UTC: CI7 failed at LanguageCuts.Five.cuts default
+  whnf budget; split the five proofs without changing limits. Preserved
+  the exact a569 full-support API used by TOP-3 and added the narrow
+  seven-test path. Constructed the quotient directly from typed-label
+  congruence, with the exact seven PA sequents characterized in the
+  original six-witness context. Root and both reviewers checked the
+  semantic direction, original slots and explicit residual assumptions.

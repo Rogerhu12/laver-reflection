@@ -105,12 +105,12 @@ def RawTableSeparation (r : α → α → Prop) :=
   ∀ p ∈ rawTableMatrices, B.Valid r (B.ZAx.sep p).form
 
 theorem supportOfTests (L : G.Level r) (sep : RawTableSeparation r) :
-    Support L.mem :=
+    TableSeparation L.mem :=
   Quotient.quotientSeparationOfTests L (tests := tableMatrices) sep
 
 theorem supportOfRaw (L : G.Level r) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
     Support L.mem :=
-  supportOfTests L (fun p _ => sep p)
+  ⟨Quotient.orderedPairs L,fun p => Quotient.quotientSeparation L p sep⟩
 
 /-- The quotient at the original fourteen-slot assignment needs no
 new labels, power set, action or quotient separation assumption. -/
@@ -130,7 +130,7 @@ def FixedRawInput (a : I.Levels) (Δ : Context 14) :=
     G.Rows (edge a (env 6 σ)) ∧ RawTableSeparation (edge a (env 6 σ))
 
 theorem inputOfFixedRaw (upper : a.upper = Endpoint.Raw.well a.edge)
-    (same : a.sim = Endpoint.Raw.sim a.edge) (supply : FixedRawInput a Δ) : Input a Δ := by
+    (same : a.sim = Endpoint.Raw.sim a.edge) (supply : FixedRawInput a Δ) : InputOfTests a Δ := by
   intro M _ _ σ ctx
   obtain ⟨rows,sep⟩ := supply M σ ctx
   let L := Quotient.levelOfTests (tests := tableMatrices) rows sep
@@ -140,19 +140,21 @@ theorem inputOfFixedRaw (upper : a.upper = Endpoint.Raw.well a.edge)
 theorem componentsOfFixedRaw (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge)
     (supply : FixedRawInput a Δ) (P : Premises a Δ) : Components a Δ :=
-  components (inputOfFixedRaw upper same supply) P
+  componentsOfTests (inputOfFixedRaw upper same supply) P
 
-/-- A supplier of the entire scheme may specialize to these fixed tests. -/
+/-- With the literal well-foundedness and similarity tests, even the
+level and its link relation are constructed from raw rows and separation. -/
 def RawInput (a : I.Levels) (Δ : Context 14) :=
   ∀ (M : Type) [Ops M] [IsPA M] (σ : Fin 14 → M), SatCtx σ Δ →
     G.Rows (edge a (env 6 σ)) ∧ ∀ p, B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form
 
 theorem inputOfRaw (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge) (supply : RawInput a Δ) : Input a Δ := by
-  apply inputOfFixedRaw upper same
+  apply inputOfRealized
   intro M _ _ σ ctx
   obtain ⟨rows,sep⟩ := supply M σ ctx
-  exact ⟨rows,fun p _ => sep p⟩
+  exact ⟨Interpretation.realizeRaw a (env 6 σ)
+    (Quotient.levelOfSeparation rows sep) upper same,sep⟩
 
 theorem componentsOfRaw (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge)
