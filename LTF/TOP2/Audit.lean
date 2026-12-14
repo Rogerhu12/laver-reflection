@@ -1,3 +1,9 @@
+import LTF.TOP2.LanguageUniform
+import LTF.TOP2.LanguageFixed
+import LTF.TOP2.BranchDiagonal
+import LTF.TOP2.BranchInductive
+import LTF.TOP2.BranchColumns
+import LTF.TOP2.BranchLeastStage
 import LTF.TOP2.BranchPrograms
 import LTF.TOP2.BranchReplacement
 import LTF.TOP2.InterfaceAsymm
@@ -851,3 +857,18 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Branch.inputOfLimit
 #check LTF.TOP2.Branch.tablesOfLimits
 #print axioms LTF.TOP2.Branch.tablesOfLimits
+
+#check LTF.TOP2.Branch.Bill.sameSignal
+#print axioms LTF.TOP2.Branch.Bill.sameSignal
+#check LTF.TOP2.Branch.Bill.together
+#print axioms LTF.TOP2.Branch.Bill.together
+#check LTF.TOP2.Branch.Fixed.atNames
+#print axioms LTF.TOP2.Branch.Fixed.atNames
+#check LTF.TOP2.Branch.FullInput.upperIff
+#print axioms LTF.TOP2.Branch.FullInput.upperIff
+#check LTF.TOP2.Branch.InductiveRank.fixed
+#print axioms LTF.TOP2.Branch.InductiveRank.fixed
+#check LTF.TOP2.Branch.InductiveRank.withColumn
+#print axioms LTF.TOP2.Branch.InductiveRank.withColumn
+#check LTF.TOP2.Branch.InductiveRank.stage
+#print axioms LTF.TOP2.Branch.InductiveRank.stage

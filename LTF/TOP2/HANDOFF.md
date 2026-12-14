@@ -177,3 +177,21 @@ Actual same-table cover/copies/boxes, independent-K payment and upperCut
 are pending combined validation. DRAFTS.md preserves all draft object SHAs.
 The diagonal graph proves existential truth only; the original e remains
 counter-selected. Genuine common upper Stage, action/high and delivery open.
+
+## Current six-module candidate
+
+Uniform moves each EXACT k,u certificate to any other base with arbitrarily
+late covers, paying the receiver's own bound, hence equality of the full
+same-program signal. Fixed evaluates the five counter-name terms once at
+zero before inserting original K; every old rank/graph formula is preserved.
+Diagonal builds an identity graph only for truth of the common existential.
+Inductive/Columns/LeastStage construct the original ambient Stage from an
+arbitrary one-sided pair-relation Bound and LocalExt only on its last column,
+using exactly three fixed separations. Intersection of all pre-fixed
+relations and one trim give the fixed point without prior history or
+foundation. The true Bound and last-column LocalExt remain unsupplied.
+These six reviewed modules still require exact current-policy validation.
+
+Matrix8af2b2e/run49366261370 now uses accepted cafe4213 fixes, preserves all
+other owner's source, and tests the exact original Foundation-rate limitation
+on a real Route. Full362f877/run49364226252 and finite4891cf6 remain separate.

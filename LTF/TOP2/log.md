@@ -323,3 +323,10 @@
   axioms, no replay, comparator skipped. Full log and real ledger checked.
   Full362f877/run49364226252 separately validates one-table rows and the
   exact common upper-stage test. Original counter-selected e preserved.
+
+- T2-Q: submit six reviewed modules: exact cross-base certificate transport,
+  fixed five names before original K, identity-only existential proof,
+  and genuine full-ambient Stage from a one-sided relation bound plus last
+  column LocalExt through three cuts. Bound/LocalExt are open inputs.
+  Matrix8af2b2e now tests its original Foundation limitation on real Route,
+  incorporating the accepted owner cafe4213 repairs without T3 edits.

@@ -21,3 +21,7 @@ Public receipt: issue1 comment7710127474.
 6. Finish actual same-witness T13–T17, action/transfer/high, preserving
    original fails, independent K and all internal widths. Final actual
    comparator execution is required; conditional libraries aren't delivery.
+
+Current six-module candidate builds Stage from actual Bound and LocalExt;
+construct those two objects on the same Full quotient, and validate the
+exact candidate. No prior history or induction is now an extra Stage input.
