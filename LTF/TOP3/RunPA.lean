@@ -18,26 +18,6 @@ namespace Reading
 variable {M : Type} [Ops M] {α : Type} {r : α → α → Prop}
   {a : I.Levels} {ρ : Fin 8 → M} {j : Nat} (R : Reading a ρ r)
 
-def snoc (j : Nat) (θ : Nat → α) (x : α) (i : Nat) := if i < j then θ i else x
-
-theorem extend {σ : Fin (8+j) → M} {θ : Nat → α} {d : M} {x : α}
-    (h : ∀ i, R.link (σ (index j i)) (θ i)) (e : R.link d x) :
-    ∀ i, R.link (ext d σ (index (j+1) i)) (snoc j θ x i) := by
-  intro i
-  by_cases lt : i < j
-  · have eq : index (j+1) i = (index j i).succ := by
-      apply Fin.ext
-      change j+1-1-i = j-1-i+1
-      omega
-    rw [eq,snoc,if_pos lt]
-    exact h i
-  · have eq : index (j+1) i = 0 := by
-      apply Fin.ext
-      change j+1-1-i = 0
-      omega
-    rw [eq,snoc,if_neg lt]
-    exact e
-
 theorem runAt (σ : Fin 14 → M) (θ : Nat → α) (base : env 6 σ = ρ)
     (names : ∀ i, R.link (σ (index 6 i)) (θ i))
     (run : Critical.Sem r (θ 0) (θ 1) (θ 5)) :

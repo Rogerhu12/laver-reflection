@@ -14,10 +14,12 @@ Queue progress is `893a6536b6fc80eac9c7834d094f917ecd5f29e0`.
 [Issue #1](https://github.com/Rogerhu12/laver-reflection/issues/1)
 coordinates the common representation and the high-sign interface.
 
-Candidate `18324de1f9215aba2698bf28d1e273443d0eed4e` is frozen for
+Initial candidate `18324de1f9215aba2698bf28d1e273443d0eed4e` entered
 [full run 49270261704](https://github.com/Rogerhu12/laver-reflection/actions/runs/49270261704).
-It is not yet claimed checked. Earlier runs were superseded while assembling
-this batch. All compilation is through GitHub Actions with the existing
+A shared dependency build exposed a non-matching rewrite in Critical.adjoin.
+This corrective revision replaces it by an explicit equivalence composition
+and moves Reading.snoc / Reading.extend into Reading.lean as requested by
+TOP-2. The next complete check is pending; no checked delivery is claimed. All compilation is through GitHub Actions with the existing
 budgets, whole-project audit and both kernel replays. The generated joint
 import and audit inventories include every submitted module. A passing
 package would still leave the independent final equivalence open.
