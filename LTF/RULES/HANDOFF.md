@@ -768,3 +768,12 @@ continuation response at every derived head. Every direct consequent and
 negative-source exclusion is supplied for this one simultaneous family.
 Conditions newly made true by a change still require further work; they
 are not identified with old true conditions.
+
+ResponseDrop consumes the actual window candidate and bounded auxiliary
+negative exclusion. If a retained positive parent's raw instantiation
+or WF-self target is false after the change, it constructs the actual
+lookup and update and extracts a concrete raw bad clause of strictly
+smaller major degree in that degree's prescribed window. Its result
+includes the raw clause and true-head/false-tail evidence; distribution
+is an explicit possible outcome which still needs the joint condition
+argument. No global lower-rule validity is supplied as an assumption.
