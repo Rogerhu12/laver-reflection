@@ -78,6 +78,28 @@ theorem positiveBody (source : Live h p s)
     weakenBound (mask.clip positiveSlice negativeSlice) (le_add_right b (S x)),
     RankPersistent.closed positiveSlice negativeSlice,forced⟩
 
+/-- A fixed raw query has a uniform code bound on every support
+entry which can affect its local force. This bound is independent of
+the assignment and of the sizes of the discarded source certificates.
+It is a raw-code bound, not the smaller structural parent degree. -/
+theorem localRankBound (source : Live h p s) (forced : LocalForces p s c e P) :
+    ∃ u v, RankedLive h (S c) u v ∧ LocalForces u v c e P := by
+  obtain ⟨u,_,left⟩ := Stable.slice p (S c) e
+  obtain ⟨v,_,right⟩ := Stable.slice s (S c) e
+  have live : Live h u v := source.mono (Stable.slicesInclude left right)
+  have closed : RankPersistent.Closed (S c) u v := by
+    intro q f hit
+    have small : lt q (S c) :=
+      hit.elim (fun yes => ((left q f).mp yes).2.1)
+        (fun no => ((right q f).mp no).2.1)
+    have wf : LTF.LA2.Checker.WF q := source.formed
+      (hit.imp (fun yes => ((left q f).mp yes).2.2)
+        (fun no => ((right q f).mp no).2.2))
+    obtain ⟨r,degree⟩ := KeyDegree.total q
+    exact ⟨wf,r,degree,lt_of_le_of_lt (KeyDegree.nonincrease wf degree) small⟩
+  exact ⟨u,v,rankedFromClosed live closed,forced.localize left right⟩
+
+#print axioms localRankBound
 #print axioms LocalForces.localize
 #print axioms extractLocal
 #print axioms positiveBody

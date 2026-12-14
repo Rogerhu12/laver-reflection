@@ -94,20 +94,20 @@ independent completion would not suffice for these conclusions. -/
 theorem negativeOfNeg (forced : Forces p s (negCode c) e True) :
     Forces p s c e False := by
   intro t table
-  obtain ⟨u,full,matching⟩ := table.extend (S (negCode c))
+  obtain ⟨u,full,matching⟩ := Compatible.extend table (S (negCode c))
   exact iff_of_false
-    (fun yes => (full.original.neg (lt_succ_self _)).mp
+    (fun yes => ((Compatible.original full).neg (lt_succ_self _)).mp
       ((forced u full).mpr trivial) ((matching c (lt_succ_self c)).mp yes)) id
 
 theorem positiveOfNeg (forced : Forces p s (negCode c) e False) :
     Forces p s c e True := by
   intro t table
   apply iff_of_true
-  · obtain ⟨u,full,matching⟩ := table.extend (S (negCode c))
+  · obtain ⟨u,full,matching⟩ := Compatible.extend table (S (negCode c))
     apply (matching c (lt_succ_self c)).mpr
     apply Classical.byContradiction
     intro no
-    exact (forced u full).mp ((full.original.neg (lt_succ_self _)).mpr no)
+    exact (forced u full).mp (((Compatible.original full).neg (lt_succ_self _)).mpr no)
   · trivial
 
 theorem sides (forced : Forces p s (atom 3 a b) e False) :
@@ -115,17 +115,17 @@ theorem sides (forced : Forces p s (atom 3 a b) e False) :
   constructor
   · intro t table
     apply iff_of_true
-    · obtain ⟨u,full,matching⟩ := table.extend (S (atom 3 a b))
+    · obtain ⟨u,full,matching⟩ := Compatible.extend table (S (atom 3 a b))
       apply (matching a (lt_succ_self a)).mpr
       apply Classical.byContradiction
       intro no
       exact (forced u full).mp
-        ((full.original.imp (lt_succ_self _)).mpr (fun yes => (no yes).elim))
+        (((Compatible.original full).imp (lt_succ_self _)).mpr (fun yes => (no yes).elim))
     · trivial
   · intro t table
-    obtain ⟨u,full,matching⟩ := table.extend (S (atom 3 a b))
+    obtain ⟨u,full,matching⟩ := Compatible.extend table (S (atom 3 a b))
     exact iff_of_false (fun yes => (forced u full).mp
-      ((full.original.imp (lt_succ_self _)).mpr
+      (((Compatible.original full).imp (lt_succ_self _)).mpr
         (fun _ => (matching b (lt_succ_self b)).mp yes))) id
 
 #print axioms compatibleDefined

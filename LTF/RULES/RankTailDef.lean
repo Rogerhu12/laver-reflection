@@ -191,7 +191,7 @@ theorem maskUniform (h : M) :
 
 theorem maskDef (h : M) (db : DT b) (dp : DT p) (ds : DT s) :
     DP (fun ρ => Mask h (b ρ) (p ρ) (s ρ)) :=
-  app₄ (maskUniform h) db dp ds (dt_const (num 0))
+  app₄ (R := fun b p s (_ : M) => Mask h b p s) (maskUniform h) db dp ds (dt_const (num 0))
 
 #print axioms familyDef
 #print axioms tailTrueDef
