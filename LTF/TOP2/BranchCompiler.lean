@@ -39,7 +39,7 @@ theorem respect (p : Fm) (k : M) (u : M → Prop) (θ η : Nat → M)
     Node p k u θ ↔ Node p k u η := by
   have e := congrAddress p h
   cases p with
-  | eq .. | mem .. => rfl
+  | eq i j | mem i j => rfl
   | neg q => simp only [Node,e,congrAddress q h]
   | imp q r =>
     have b := congrAddress q (θ := θ) (η := η)
@@ -77,7 +77,7 @@ theorem atNode (σ : Fin n → M) (p : Fm) (k u : Term n) (θ : Nat → Term n) 
     sat σ (nodeF p k u θ) ↔
       Node p (val σ k) (bit (val σ u)) (fun i => val σ (θ i)) := by
   cases p with
-  | eq .. | mem .. => simp only [nodeF,sat,Node,eq_self]
+  | eq i j | mem i j => simp only [nodeF,sat,Node,eq_self]
   | neg q | imp q r => simp only [nodeF,sat,sat_iff,sat_digit,atPos,Node]
   | all i q =>
     simp only [nodeF,sat,sat_and,sat_digit,val_lift,atBound]
@@ -104,7 +104,7 @@ def signedF : Fm → Form 10
 theorem atSigned (σ : Fin 10 → M) (p : Fm) :
     sat σ (signedF p) ↔ Signed (σ 0) (bit (σ 1)) p := by
   induction p with
-  | eq .. | mem .. => simp only [signedF,sat,Signed,eq_self]
+  | eq i j | mem i j => simp only [signedF,sat,Signed,eq_self]
   | neg q ih | all i q ih => simp only [signedF,sat_and,ih,atEvery,Node,Signed]
   | imp q r ih jh => simp only [signedF,sat_and,ih,jh,atEvery,Node,Signed]
 

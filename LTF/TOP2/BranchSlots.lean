@@ -29,7 +29,10 @@ variable {M : Type} [Ops M] [IsPA M]
 at each name, including a name larger than the old cutoff. -/
 theorem sameInstance (h : address (.all i p) θ = address (.all j q) η) (x : M) :
     address p (setAt θ i x) = address q (setAt η j x) := by
-  rw [address,address] at h
+  change atom 2 (num (Fm.all i p).code)
+      (SourcePA.block (fun k : Fin (span (.all i p)) => θ k.val)) =
+    atom 2 (num (Fm.all j q).code)
+      (SourcePA.block (fun k : Fin (span (.all j q)) => η k.val)) at h
   obtain ⟨_,e,b⟩ := components.mp h
   have eq : Fm.all i p = Fm.all j q := Fm.code_inj.mp (num_inj.mp e)
   cases eq

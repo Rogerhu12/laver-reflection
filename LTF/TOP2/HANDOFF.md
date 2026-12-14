@@ -17,8 +17,8 @@ This is an accepted intermediate library, not unconditional delivery.
 Native public partial clone and main pull have resumed. Latest native
 main read: bbd3d1db31f505b567e38660caf3bd06e0637cff; README
 61f174c854d21996a2683b92fbf62fa7159f4b80. Its diff confirms the shared
-no-replay policy already adopted on this branch. Current queue c165b272
-records the accepted library. T1-R owns TOP-1, T3-R TOP-3 and D-R DESCENT.
+no-replay policy already adopted on this branch. Queue b3604440 was read after the native pull; its RULES update
+preserves the same four current gates. Our row records accepted f8fe215. T1-R owns TOP-1, T3-R TOP-3 and D-R DESCENT.
 
 Use Actions for Lean compilation and audits. Do not run leanchecker
 locally or in CI, or restart a superseded workflow. Keep the Challenge,
@@ -158,8 +158,14 @@ Checked opens that same trial into the original 33-slot tuple η,
 Checked.Spec and the original table. PA induction proves
 K=η32 < H=η27 ≤ η21, below each column head for every i≤S K.
 Thus the same reserve lies below the heads throughout the actual run.
-These eleven independently reviewed modules are submitted for their
-own build/audit; they are not part of accepted f8fe215.
+Candidate b073a0885e987b1001644988e15cedc5c7fd03fa, run 49351757314,
+job 151874645490, compiled eight of these eleven modules. Compiler's
+three tactical constructor alternatives and Slots.sameInstance's
+address unfolding were the only root diagnostics; both are repaired
+without changing a statement or budget. The dependent Finite module
+and complete candidate still need their own current gates. Accepted
+proof baseline remains f8fe215. Native pull to b073a088 was checked:
+no root/task README changes in 3123d217..b073a088.
 
 ## Established exclusions and remaining supply
 

@@ -264,3 +264,10 @@
   witness installation, and independent-cutoff checked trial bounds.
   The new code needs its own gates; accepted proof baseline remains
   f8fe215. Actual Signed/rank/StageRows positive supply remains open.
+
+- T2-Q: CI34 built Price/PriceSigns, Position/Codes/Fresh/Bound,
+  Demand and Checked. Repair only Compiler's three tactical pattern
+  binders and Slots.sameInstance's explicit atom shape. The exact
+  candidate still requires all current gates; f8fe215 remains accepted.
+  Native pull b073a088 introduced no README changes; queue b3604440's
+  RULES acceptance update read. No kernel replay or local Lean run.
