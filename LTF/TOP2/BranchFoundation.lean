@@ -68,7 +68,7 @@ private theorem readyBox (pos : lt (num 1) h) (large : lt (spanSize (S K)) H)
   obtain ⟨z,alt,assigned⟩ := installOld (x := y) u.1 low
     ⟨u.1.front.bound (zero_le _),box.mono mono mono⟩
   refine ⟨(z,u.2),y,⟨alt,rfl⟩,assigned,?_,pair⟩
-  change Fits (z.col (num 0)) _
+  change Names.Fits (z.col (num 0)) _
   rw [← alt.2.1]
   exact fit.mono (le_trans (le_of_lt (lt_succ_self _)) mono)
 

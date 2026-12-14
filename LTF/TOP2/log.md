@@ -328,3 +328,7 @@
   CI isolated BranchSingleton.fit namespace resolution; qualify Names.Fits
   in that one field. Later Single diagnostics are downstream. No budget,
   formula or premise changes; complete exact validation remains required.
+
+- T2-Q: Matrixbd91 compiled Singleton. Qualify the sole next Fits annotation
+  in Foundation, exactly as required by the established name-width type.
+  Root read full archived diagnostic; no budget or theorem changes.

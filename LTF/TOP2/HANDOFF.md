@@ -69,3 +69,11 @@ Fits resolves to the matrix-series predicate. Qualify the intended
 Names.Fits. All later unknown-Single diagnostics depend on that declaration.
 No formula, bound, path or clock is changed; Foundation remains unaccepted
 until the exact combined tree passes.
+
+## Next exact Matrix root
+
+bd91f3898b7a9737efdb0d00b5c9040e939a5efd,
+run49372979856/job151950537115, compiled Singleton. Its only next root is
+BranchFoundation line71, the identical unqualified Fits in a change
+annotation. Qualify Names.Fits. No formula, bound, proof or rate changes;
+the exact Foundation and Route statements remain pending full validation.
