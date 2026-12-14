@@ -14,7 +14,7 @@ theorem circuitNamed (ρ : Fin 9 → M)
     have casesPrev : 1-v = 0 ∨ 1-v = 1 := by omega
     rcases casesPrev with e | e
     · simpa only [e,Circuit.prev,↓reduceIte,val] using ha
-    · simpa only [e,Circuit.prev,↓reduceIte,val] using hb
+    · simpa only [e,Circuit.prev,Nat.one_ne_zero,↓reduceIte,val] using hb
   change Named (num v) (val ρ (B.Internal.packT (1-v)
     (Circuit.prev (1-v)) (.num (B.succAt (1-v) v).code)))
   rw [valPack]

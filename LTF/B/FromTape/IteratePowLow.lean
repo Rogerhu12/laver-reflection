@@ -1,0 +1,56 @@
+import LTF.B.FromTape.IterateMulLow
+
+/-! Compare the two exponentiation graphs by using the
+multiplication comparison at the preceding graph entry. -/
+namespace LTF.B.FromTape.Iterate.PowLow
+open LTF.C.Hilbert
+open LTF.C.Hilbert.Formula
+open Move (Safe child small)
+open Low (guard strong)
+
+private def stepSource := fromB (GraphTemplate.mulZ 18 31 19 40)
+private def stepTarget := fromB (B.ArithGraph.multiplication (10 : Fin 40) 31 11).body
+
+private theorem sourceSafe : Safe child MulLow.rawHigh :=
+  ⟨by decide,by decide,by decide⟩
+private theorem targetSafe : Safe child MulLow.targetHigh :=
+  ⟨by decide,by decide,by decide⟩
+
+private theorem ready : Ready stepSource :=
+  ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+
+private def operation : Cycle.Operation stepSource stepTarget :=
+  Move.internal (u := stepSource) (v := stepTarget)
+    MulLow.high sourceSafe targetSafe rfl rfl ready rfl
+
+private theorem names : Cycle.Names (Base.numeral) stepTarget := ⟨by decide,by decide⟩
+
+def rawHigh := fromB (GraphTemplate.powZ 31 0 32 40)
+def targetHigh := fromB (B.ArithGraph.exponentiation (31 : Fin 40) 0 32).body
+
+def high : Move.High rawHigh targetHigh :=
+  Move.recurse (u := rawHigh) (v := targetHigh) Base.unit operation names rfl rfl
+
+def raw := fromB GraphTemplate.power
+def target := fromB (B.ArithGraph.exponentiation (j := 3) 0 1 2).body
+
+private theorem lowSource : Safe small rawHigh :=
+  ⟨by decide,by decide,by decide⟩
+private theorem lowTarget : Safe small targetHigh :=
+  ⟨by decide,by decide,by decide⟩
+
+def comparison : Move.Small raw target :=
+  Move.external (u := raw) (v := target) high lowSource lowTarget rfl rfl
+
+def forward : Tree (imp guard (imp raw target)) := comparison.forward
+def reverse : Tree (imp guard (imp target raw)) := Move.converse comparison
+def natural : Tree (imp guard (imp raw (strong 2))) := comparison.natural
+
+#check forward
+#check reverse
+#check natural
+#print axioms forward
+#print axioms reverse
+#print axioms natural
+
+end LTF.B.FromTape.Iterate.PowLow

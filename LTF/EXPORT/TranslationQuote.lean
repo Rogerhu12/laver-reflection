@@ -6,7 +6,7 @@ namespace LTF.EXPORT.Translation.Quote
 open LTF.A.Model
 open LTF.B (Fm)
 open LTF.B.FromTape
-open LTF.B.FromTape.Translate (Graph)
+open LTF.B.FromTape.Translate
 open LTF.EXPORT.Logical
 variable {M : Type} [Ops M] [IsPA M]
 

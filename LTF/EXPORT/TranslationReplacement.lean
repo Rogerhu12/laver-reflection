@@ -10,16 +10,16 @@ namespace Under
 
 /-- Exchange the two actual object-language hypotheses. -/
 theorem exchange (ab : Under C a b) : Under a C b := by
-  have hc : Local [C,a] C := .hyp ab.1
-  have ha : Local [C,a] a := .weak _ (.hyp ab.2.1)
+  have hc : Local [C,a] C := Local.hyp ab.1
+  have ha : Local [C,a] a := Local.weak _ (Local.hyp ab.2.1)
   have ax : Local [C,a] (arrow C (arrow a b)) :=
-    .leaf (ab.1.arrow (ab.2.1.arrow ab.2.2.1)) ab.2.2.2
+    Local.leaf (ab.1.arrow (ab.2.1.arrow ab.2.2.1)) ab.2.2.2
   have hb : Local [C,a] b :=
     (ax.app hc (ab.2.1.arrow ab.2.2.1)).app ha ab.2.2.1
   exact ofLocal ab.2.1 ab.1 ab.2.2.1 hb
 
 theorem hypothesis (wC : Formed C) (wa : Formed a) : Under C a C :=
-  ofLocal wC wa wC (.weak _ (.hyp wC))
+  ofLocal wC wa wC (Local.weak _ (Local.hyp wC))
 
 end Under
 

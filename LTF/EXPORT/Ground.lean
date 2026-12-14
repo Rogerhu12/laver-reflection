@@ -45,7 +45,7 @@ theorem origin (zf : ZFAxioms (M := M)) {o : Origin} {a : Fm}
   | dist x p q =>
     cases fresh : p.free x with
     | false =>
-      simp only [Origin.read,fresh,if_false,Option.some.injEq] at h
+      simp [Origin.read,fresh] at h
       subst a
       simp only [codeArrow,codeAll]
       exact builtDist (num x) (literalFormed p) (literalFormed q)

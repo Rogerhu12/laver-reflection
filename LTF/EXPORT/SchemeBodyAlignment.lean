@@ -1,5 +1,6 @@
 import LTF.EXPORT.SchemeBodyElementary
 import LTF.EXPORT.SchemeBodyAlpha
+import LTF.EXPORT.SchemeBodyNormal
 
 /-! Alignment at the concrete E body. In the intermediate formula,
 3 is used both for omega and for the source universe in disjoint
@@ -20,28 +21,24 @@ private def j5 := inc j4
 private def j6 := inc j5
 private def j7 := inc j6
 
+private def name (x : T) : Normal.Name x := ⟨SchemeCode.read (x 0),rfl⟩
+
 private def rightOmega :=
-  let p : Reify.Exact (LaverReflection.omegaZ j1) := Reify.syntaxKit.omegaSet (a := j1) ()
-  fromB (p j4).val
+  (Normal.kit.omegaSet (a := j1) (name j1) j4 (name j4)).val
 
 private def rightLimit (a : T) :=
-  let p : Reify.Exact (LaverReflection.limitZ a) := Reify.syntaxKit.lim (a := a) ()
-  fromB (p j4).val
+  (Normal.kit.lim (a := a) (name a) j4 (name j4)).val
 
 private def rightStage (l v : T) :=
-  let p : Reify.Exact (LaverReflection.level l v) :=
-    Reify.syntaxKit.stage (l := l) (v := v) () ()
-  fromB (p j7).val
+  (Normal.kit.stage (l := l) (v := v) (name l) (name v) j7 (name j7)).val
 
 private def rightCritical :=
-  let p : Reify.Exact (LaverReflection.critical j6 j2 (N 0)) :=
-    Reify.syntaxKit.crit (e := j6) (l := j2) (m := N 0) () () ()
-  fromB (p j7).val
+  (Normal.kit.crit (e := j6) (l := j2) (m := N 0)
+    (name j6) (name j2) (Normal.numeral 0) j7 (name j7)).val
 
 private def rightElement :=
-  let p : Reify.Exact (LaverReflection.elementary j6 j4 j5) :=
-    Reify.syntaxKit.elem (e := j6) (v := j4) (w := j5) () () ()
-  fromB (p j7).val
+  (Normal.kit.elem (e := j6) (v := j4) (w := j5)
+    (name j6) (name j4) (name j5) j7 (name j7)).val
 
 private def rightData := conj (rightStage j2 j4) (conj (rightStage j3 j5)
   (conj rightElement rightCritical))
@@ -49,7 +46,57 @@ private def rightData := conj (rightStage j2 j4) (conj (rightStage j3 j5)
 private def rightHeights := conj rightOmega (conj (rightLimit j2) (conj (rightLimit j3)
     (conj (mem 1 2) (conj (mem 2 3) (ex 4 (ex 5 (ex 6 rightData)))))))
 
-private theorem exactRight : fromB Reify.matrix = ex 1 (ex 2 (ex 3 rightHeights)) := rfl
+private theorem exactRight : fromB Reify.matrix = ex 1 (ex 2 (ex 3 rightHeights)) :=
+  Normal.read Reify.tailFormula (Normal.kit.tail (m := N 0) (Normal.numeral 0))
+    (N 1) (Normal.numeral 1)
+
+private def omegaNormal (n w : Nat) :=
+  (Normal.kit.omegaSet (a := N w) (Normal.numeral w) (N n) (Normal.numeral n)).val
+
+private def limitNormal (a n : Nat) :=
+  (Normal.kit.lim (a := N a) (Normal.numeral a) (N n) (Normal.numeral n)).val
+
+private def levelNormal (n a v : Nat) :=
+  (Normal.kit.stage (l := N a) (v := N v) (Normal.numeral a)
+    (Normal.numeral v) (N n) (Normal.numeral n)).val
+
+private def criticalNormal (n e l m : Nat) :=
+  (Normal.kit.crit (e := N e) (l := N l) (m := N m) (Normal.numeral e)
+    (Normal.numeral l) (Normal.numeral m) (N n) (Normal.numeral n)).val
+
+private def elementNormal (n e v w : Nat) :=
+  (Normal.kit.elem (e := N e) (v := N v) (w := N w) (Normal.numeral e)
+    (Normal.numeral v) (Normal.numeral w) (N n) (Normal.numeral n)).val
+
+private theorem readOmegaNormal (n w : Nat) :
+    fromB (omegaAt n w) = omegaNormal n w :=
+  Normal.read (Reify.syntaxKit.omegaSet (a := N w) ())
+    (Normal.kit.omegaSet (a := N w) (Normal.numeral w)) (N n) (Normal.numeral n)
+
+private theorem readLimitNormal (a n : Nat) :
+    fromB (limitAt a n) = limitNormal a n :=
+  Normal.read (Reify.syntaxKit.lim (a := N a) ())
+    (Normal.kit.lim (a := N a) (Normal.numeral a)) (N n) (Normal.numeral n)
+
+private theorem readLevelNormal (n a v : Nat) :
+    fromB (levelAt n a v) = levelNormal n a v :=
+  Normal.read (Reify.syntaxKit.stage (l := N a) (v := N v) () ())
+    (Normal.kit.stage (l := N a) (v := N v) (Normal.numeral a) (Normal.numeral v))
+      (N n) (Normal.numeral n)
+
+private theorem readCriticalNormal (n e l m : Nat) :
+    fromB (criticalAt n e l m) = criticalNormal n e l m :=
+  Normal.read (Reify.syntaxKit.crit (e := N e) (l := N l) (m := N m) () () ())
+    (Normal.kit.crit (e := N e) (l := N l) (m := N m)
+      (Normal.numeral e) (Normal.numeral l) (Normal.numeral m))
+    (N n) (Normal.numeral n)
+
+private theorem readElementNormal (n e v w : Nat) :
+    fromB (elementaryAt n e v w) = elementNormal n e v w :=
+  Normal.read (Reify.syntaxKit.elem (e := N e) (v := N v) (w := N w) () () ())
+    (Normal.kit.elem (e := N e) (v := N v) (w := N w)
+      (Normal.numeral e) (Normal.numeral v) (Normal.numeral w))
+    (N n) (Normal.numeral n)
 
 private def leftH := atBinder 2 (atBinder 1 (atBinder 3 id))
 private def rightH := atBinder 3 (atBinder 2 (atBinder 1 id))
@@ -67,22 +114,22 @@ private theorem closed3 {σ τ : Nat → Nat} (i j k a b c : Nat) {p q : Formula
     indices σ (ex i (ex j (ex k p))) = indices τ (ex a (ex b (ex c q))) := by
   simp only [ex,Index.indices,h]
 
-private theorem omegaSame : indices leftH (fromB (omegaAt 4 3)) = indices rightH rightOmega := rfl
+private theorem omegaSame : indices leftH (omegaNormal 4 3) = indices rightH rightOmega := rfl
 
 private theorem lowSame :
-    indices leftH (fromB (limitAt 1 3)) = indices rightH (rightLimit j2) := rfl
+    indices leftH (limitNormal 1 3) = indices rightH (rightLimit j2) := rfl
 
 private theorem highSame :
-    indices leftH (fromB (limitAt 2 3)) = indices rightH (rightLimit j3) := rfl
+    indices leftH (limitNormal 2 3) = indices rightH (rightLimit j3) := rfl
 
 private theorem domainSame :
-    indices leftD (fromB (levelAt 6 1 3)) = indices rightD (rightStage j2 j4) := rfl
+    indices leftD (levelNormal 6 1 3) = indices rightD (rightStage j2 j4) := rfl
 
 private theorem targetSame :
-    indices leftD (fromB (levelAt 6 2 4)) = indices rightD (rightStage j3 j5) := rfl
+    indices leftD (levelNormal 6 2 4) = indices rightD (rightStage j3 j5) := rfl
 
 private theorem chainSame :
-    indices leftD (fromB (criticalAt 6 5 1 0)) = indices rightD rightCritical := rfl
+    indices leftD (criticalNormal 6 5 1 0) = indices rightD rightCritical := rfl
 
 /- Share the four subgoals under the arity and the three relations.
 Otherwise normalizing the two truth clauses, language, agreement and
@@ -109,7 +156,7 @@ private def relations (p : Formula) : Formula :=
   | .all _ (.imp _ b) => unpack (unpack (unpack b))
   | _ => p
 
-private def leftElement := fromB (elementaryAt 6 5 3 4)
+private def leftElement := elementNormal 6 5 3 4
 
 private def leftN := atBinder 6 leftD
 private def rightN := atBinder 7 rightD
@@ -143,18 +190,27 @@ private theorem allImp {σ τ : Nat → Nat} (i j : Nat) {p q r s : Formula}
   simp only [Index.indices,a,b]
 
 private theorem elementSame :
-    indices leftD (fromB (elementaryAt 6 5 3 4)) = indices rightD rightElement := by
+    indices leftD (elementNormal 6 5 3 4) = indices rightD rightElement := by
   have h : indices leftT leftR = indices rightT rightR :=
     joined languageSame (joined truthSame (joined upperTruthSame agreementSame))
   have r : indices leftN (ex 7 (ex 8 (ex 9 leftR))) =
       indices rightN (ex 8 (ex 9 (ex 10 rightR))) := closed3 7 8 9 8 9 10 h
   exact joined functionSame (allImp (σ := leftD) (τ := rightD) 6 7 guardSame r)
 
-private theorem dataSame : indices leftD structures = indices rightD rightData :=
-  joined domainSame (joined targetSame (joined elementSame chainSame))
+private theorem dataSame : indices leftD structures = indices rightD rightData := by
+  change indices leftD (conj (fromB (levelAt 6 1 3))
+    (conj (fromB (levelAt 6 2 4))
+      (conj (fromB (elementaryAt 6 5 3 4)) (fromB (criticalAt 6 5 1 0))))) = _
+  rw [readLevelNormal,readLevelNormal,readElementNormal,readCriticalNormal]
+  exact joined domainSame (joined targetSame (joined elementSame chainSame))
 
 theorem identical : indices id aligned = indices id (fromB Reify.matrix) := by
   rw [exactRight]
+  change indices id (ex 3 (ex 1 (ex 2
+    (conj (fromB (omegaAt 4 3)) (conj (fromB (limitAt 1 3))
+      (conj (fromB (limitAt 2 3)) (conj (mem 3 1)
+        (conj (mem 1 2) (ex 3 (ex 4 (ex 5 structures))))))))))) = _
+  rw [readOmegaNormal,readLimitNormal,readLimitNormal]
   have h : indices leftH (ex 3 (ex 4 (ex 5 structures))) =
       indices rightH (ex 4 (ex 5 (ex 6 rightData))) :=
     closed3 3 4 5 4 5 6 dataSame
@@ -178,9 +234,10 @@ def directBack : Tree (imp (fromB Reify.body) (fromB B.embedding.body)) := by
 def tape : B.Tape := (compile directBack).val
 
 theorem tapeCheck : B.check .zf tape (.imp Reify.body B.embedding.body) = true := by
-  have h := (compile directBack).property
-  rw [toB,roundtrip,roundtrip] at h
-  exact h
+  have h : B.check .zf tape
+      (toB (imp (fromB Reify.body) (fromB B.embedding.body))) = true :=
+    (compile directBack).property
+  simpa only [toB,roundtrip] using h
 
 #check tapeCheck
 #print axioms identical

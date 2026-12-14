@@ -53,12 +53,19 @@ theorem nextNamed {z f : M} (h : Named (S z) f) :
       (successorAbsent _ _ _ _ e (Ne.symm hv))
 
 private theorem namedDef : Definable₂ (Named (M := M)) := by
-  have dp : DP (fun e : Fin 2 → M =>
-      sat e (namedAt (.var 0) (.var 1))) := by
-    apply Cutoff.dp_sat
-    intro i
-    exact dt_var i
-  simpa only [satNamedAt,val] using dp
+  change DP (fun e : Fin 2 → M =>
+    Formed (e 1) ∧ Self (e 1) ∧
+      ∀ y, y ≠ e 0 → Certificate (absentRow (e 1) y))
+  apply dp_and
+  · exact app₁ formedDefinable (dt_var 1)
+  · apply dp_and
+    · exact app₁ selfDefinable (dt_var 1)
+    · apply dp_all
+      exact dp_imp
+        (dp_not (dp_eq (dt_var 0) (dt_var 1)))
+        (app₁ certificateDefinable
+          (dt_pair (dt_const (num 1))
+            (dt_pair (dt_var 2) (dt_pair (dt_var 0) (dt_const (num 0))))))
 
 private def NamedValueWritten (d t : M) :=
   ∀ z, (¬ lt z d) → ∃ f, Written (LTF.H.pack 0 [d,t,z,f]) ∧ Named z f

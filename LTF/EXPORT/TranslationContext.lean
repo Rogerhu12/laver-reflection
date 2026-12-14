@@ -15,7 +15,7 @@ def Both (C a b : M) := Under C a b ∧ Under C b a
 namespace Under
 
 theorem toLocal (h : Under C a b) : Local [C] (arrow a b) :=
-  (.leaf (h.1.arrow (h.2.1.arrow h.2.2.1)) h.2.2.2).app (.hyp h.1)
+  (Local.leaf (h.1.arrow (h.2.1.arrow h.2.2.1)) h.2.2.2).app (Local.hyp h.1)
     (h.2.1.arrow h.2.2.1)
 
 theorem ofLocal (wC : Formed C) (wa : Formed a) (wb : Formed b)
@@ -24,34 +24,34 @@ theorem ofLocal (wC : Formed C) (wa : Formed a) (wb : Formed b)
 
 theorem ofImplies (wC : Formed C) (h : Implies a b) : Under C a b := by
   have p : Local [a,C] b :=
-    (.leaf (h.1.arrow h.2.1) h.2.2).app (.hyp h.1) h.2.1
+    (Local.leaf (h.1.arrow h.2.1) h.2.2).app (Local.hyp h.1) h.2.1
   exact ofLocal wC h.1 h.2.1 p
 
 theorem refl (wC : Formed C) (wa : Formed a) : Under C a a :=
   ofImplies wC (Implies.refl wa)
 
 theorem trans (ab : Under C a b) (bc : Under C b c) : Under C a c := by
-  have p : Local [a,C] b := (.weak _ ab.toLocal).app (.hyp ab.2.1) ab.2.2.1
-  have q : Local [a,C] c := (.weak _ bc.toLocal).app p bc.2.2.1
+  have p : Local [a,C] b := (Local.weak _ ab.toLocal).app (Local.hyp ab.2.1) ab.2.2.1
+  have q : Local [a,C] c := (Local.weak _ bc.toLocal).app p bc.2.2.1
   exact ofLocal ab.1 ab.2.1 bc.2.2.1 q
 
 theorem toConj (ab : Under C a b) : Implies (andCode C a) b := by
   have w := ab.1.conj ab.2.1
-  have h : Local [andCode C a] (andCode C a) := .hyp w
+  have h : Local [andCode C a] (andCode C a) := Local.hyp w
   have hc : Local [andCode C a] C := Local.first ab.1 ab.2.1 h
   have ha : Local [andCode C a] a := Local.second ab.1 ab.2.1 h
   have rule : Local [andCode C a] (arrow C (arrow a b)) :=
-    .leaf (ab.1.arrow (ab.2.1.arrow ab.2.2.1)) ab.2.2.2
+    Local.leaf (ab.1.arrow (ab.2.1.arrow ab.2.2.1)) ab.2.2.2
   have out : Local [andCode C a] b :=
     (rule.app hc (ab.2.1.arrow ab.2.2.1)).app ha ab.2.2.1
   exact ⟨w,ab.2.2.1,(Local.discharge w out).closed⟩
 
 theorem ofConj (wC : Formed C) (wa : Formed a)
     (h : Implies (andCode C a) b) : Under C a b := by
-  have hc : Local [a,C] C := .weak _ (.hyp wC)
-  have ha : Local [a,C] a := .hyp wa
+  have hc : Local [a,C] C := Local.weak _ (Local.hyp wC)
+  have ha : Local [a,C] a := Local.hyp wa
   have hb : Local [a,C] b :=
-    (.leaf (h.1.arrow h.2.1) h.2.2).app (hc.combine ha) h.2.1
+    (Local.leaf (h.1.arrow h.2.1) h.2.2).app (hc.combine ha) h.2.1
   exact ofLocal wC wa h.2.1 hb
 
 theorem turn (ab : Under C a b) : Under C (notCode b) (notCode a) := by
@@ -63,11 +63,11 @@ theorem imp (ca : Under C c a) (bd : Under C b d) :
     Under C (arrow a b) (arrow c d) := by
   have wab := ca.2.2.1.arrow bd.2.1
   have hca : Local [c,arrow a b,C] a :=
-    (.weak _ (.weak _ ca.toLocal)).app (.hyp ca.2.1) ca.2.2.1
-  have hab : Local [c,arrow a b,C] (arrow a b) := .weak _ (.hyp wab)
+    (Local.weak _ (Local.weak _ ca.toLocal)).app (Local.hyp ca.2.1) ca.2.2.1
+  have hab : Local [c,arrow a b,C] (arrow a b) := Local.weak _ (Local.hyp wab)
   have hb : Local [c,arrow a b,C] b := hab.app hca bd.2.1
   have hd : Local [c,arrow a b,C] d :=
-    (.weak _ (.weak _ bd.toLocal)).app hb bd.2.2.1
+    (Local.weak _ (Local.weak _ bd.toLocal)).app hb bd.2.2.1
   exact ofLocal ca.1 wab (ca.2.1.arrow bd.2.2.1)
     (Local.discharge ca.2.1 hd)
 
@@ -91,11 +91,11 @@ theorem «exists» (x : M) (ab : Under C a b) (self : Self b) (fresh : Absent C 
 
 theorem frame (dc : Implies D C) (ab : Under C a b) : Under D a b := by
   have hc : Local [a,D] C :=
-    (.leaf (dc.1.arrow dc.2.1) dc.2.2).app (.weak _ (.hyp dc.1)) dc.2.1
+    (Local.leaf (dc.1.arrow dc.2.1) dc.2.2).app (Local.weak _ (Local.hyp dc.1)) dc.2.1
   have rule : Local [a,D] (arrow C (arrow a b)) :=
-    .leaf (ab.1.arrow (ab.2.1.arrow ab.2.2.1)) ab.2.2.2
+    Local.leaf (ab.1.arrow (ab.2.1.arrow ab.2.2.1)) ab.2.2.2
   have hb : Local [a,D] b :=
-    (rule.app hc (ab.2.1.arrow ab.2.2.1)).app (.hyp ab.2.1) ab.2.2.1
+    (rule.app hc (ab.2.1.arrow ab.2.2.1)).app (Local.hyp ab.2.1) ab.2.2.1
   exact ofLocal dc.1 ab.2.1 ab.2.2.1 hb
 
 end Under
