@@ -55,7 +55,7 @@ theorem fullTerminal (tbl : Certified c g p v d) (logic : Legal c g p v hi)
     intro u m hit ok w v' step bad
     exact useOrigin _ _ hit ok (.inr ⟨m,rfl,instanceRun ok⟩) step bad
   have tr := Env.Square.transport (α := alphabet c g p) tbl hi
-  obtain ⟨n,bound,valid⟩ := Wire.withOutput logic.calculus.rules (paid logic tr zf emb)
+  obtain ⟨n,bound,valid⟩ := Wire.withOutput logic.calculus.rules (LTF.TOP3.Command.paid logic tr zf emb)
     (Segment.suffix (drops_start _)) proof
   intro x ok
   exact LTF.TOP3.Command.Good.output tbl hi (Wire.checkedLow proof) bound len valid ok

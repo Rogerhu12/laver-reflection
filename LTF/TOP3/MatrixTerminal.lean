@@ -51,13 +51,14 @@ theorem selectedTerminal {σ : Fin 8 → M} (sel : SatCtx σ H6.Pieces.selected)
     rw [eq]
     exact lt_succ.mpr (le_add_right ..)
   have hi := height t (Syntax.selectedPeak sel) high
+  have realHi := le_trans hi (actualHeight ok cnt)
   have hp := lt_of_lt_of_le (num_lt.mpr (by decide : 0 < 9)) (Syntax.selectedPeak sel)
   refine ⟨q,h,t,fromSource (selectedHost σ sel) h,η,ok,old,cnt,c,pos,hi,
     b,P,r,z,p,g,J,U,B,v,book,lines,?_⟩
-  have lost := lostNonlogical c.toChain book lines hi (High.excludesLiterals σ sel)
-  rcases positiveOrOrigin c.toChain (Heredity.Expiry.finite g p) book lines hi hp t run with o|yes
+  have lost := lostNonlogical c.toChain book lines realHi (High.excludesLiterals σ sel)
+  rcases positiveOrOrigin c.toChain (Heredity.Expiry.finite g p) book lines realHi hp t run with o|yes
   · exact .inl (lost o)
-  rcases dispute c.toChain (Heredity.Expiry.finite g p) book lines hi t run with o|no
+  rcases dispute c.toChain (Heredity.Expiry.finite g p) book lines realHi t run with o|no
   · exact .inl (lost o)
   exact .inr ⟨no,yes⟩
 

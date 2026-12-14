@@ -39,6 +39,11 @@ theorem atIssue (C : Chain T h H l X) (ok : Checked d c)
   exact ⟨b,P,r,t,p,g,J,U,B,v,book,lines,
     dispute C (Heredity.Expiry.finite g p) book lines hi ok run⟩
 
+theorem actualHeight {η : Fin 33 → M} {a : M}
+    (ok : sat η D.Internal.Supply.slots.checked) (count : η 32 = a) : le (S a) (η 27) := by
+  rw [← count]
+  exact succ_le_of_lt (LTF.TOP3.Command.checked η ok).1
+
 theorem selectedDispute {σ : Fin 8 → M} (sel : SatCtx σ H6.Pieces.selected) :
     ∃ q, High.Source (σ 7) (σ 6) q ∧ Checked (σ 5) q ∧
     ∃ η : Fin 33 → M, ∃ ok : sat η D.Internal.Supply.slots.checked,
@@ -54,7 +59,8 @@ theorem selectedDispute {σ : Fin 8 → M} (sel : SatCtx σ H6.Pieces.selected) 
     rw [eq]
     exact lt_succ.mpr (le_add_right ..)
   have width := height tape (Syntax.selectedPeak sel) high
-  exact ⟨q,src,tape,η,ok,old,cnt,c,hi,width,atIssue c.toChain tape width data⟩
+  exact ⟨q,src,tape,η,ok,old,cnt,c,hi,width,atIssue c.toChain tape
+    (le_trans width (actualHeight ok cnt)) data⟩
 
 #print axioms atIssue
 #print axioms selectedDispute

@@ -1,0 +1,38 @@
+# Matrix candidate source objects
+
+Uncompiled exact snapshot; see HANDOFF for boundaries.
+
+- BranchMatrixExt.lean: 3798138e5c7c9f43680a5e22a0f545430ba06df8
+- BranchOrigin.lean: c8e6e93de973403324e76a8b0f808672c63bf41f
+- BranchQuantifier.lean: c456f47b1fa7370c1b4d6112107a85a3524e2e52
+- BranchEmpty.lean: e3fc50805603a191daae549bd4a5138118077523
+- BranchGuard.lean: 7319f30d3792cd4911348a6edda00471a187117a
+- BranchCouple.lean: 03b2218bf10d168629be6f0539e7b8fd06a5a571
+- BranchPair.lean: 545983907eac19bc9ac87d5840d8a15d9b3a6c48
+- BranchDigit.lean: 890df36637ec4edb674d580cb7a0cce4266f0153
+- BranchSuccessor.lean: 8d938ff40f05f20febdf51e91fee2ec8ff93f592
+- BranchInfinity.lean: 23899da3b831769f6d697149c019b3fcbf957739
+- BranchFixed.lean: 26a46c4dde741ebbcfa0577ff66e4c826882bc46
+- BranchBlock.lean: 0885a711483fa1bcaf69701a4d3b8c50eafa259d
+- BranchBlockStep.lean: 418a8981c2e03cae6e646745fbdf8a94daa0706c
+- BranchBlockRead.lean: e434c062e04f44f6fa51b818b8b131b9fa273248
+- BranchIntersects.lean: 7a275947916ab538b24663be68266d5798784b16
+- BranchSingleton.lean: a479fd8d555d12cd0b9ccb330c97d4a03feff18b
+- BranchFoundation.lean: a676d3d172e29168e55bd1f22f7307f4ecfae8ed
+- BranchFoundationRoute.lean: 1d03ee6b0ed5f842a95fba282de24b95b515a707
+
+## Other drafts, NOT included in this Matrix source tree
+
+- BranchCompare.lean: 865100b083aea271a1695b2178b934f317673325
+- BranchSigns.lean: 38f4d1a6860c73f63c0153b905850787172dd1e2
+- LanguageUniform.lean: 1284f351aa553a753f9cdb79a6f548f2a9383c77
+- LanguageFixed.lean: efd61917b97a52422307f1c3bde20bf1a14415e3
+- LanguageChosen.lean: 70e0677cfc2088f26a4cf61adb7bfa8d6703f827
+- BranchInductive.lean: d3fcedf61d3f2d36eb9322e868cf99838ab43291
+- BranchColumns.lean: 893682968f60bf1dc21d296ad342a4653bc63c01
+- BranchLeastStage.lean: 633d099adb7c08877c2ee514cc5c2e18b4985988
+- LanguageLeastRank.lean: 939742bff315f23b472909b47c6a475500ffe68a
+- LanguageBase.lean: 0f365c4be6cbfdb333d4c90f4abccdf1dcdb6dbf
+
+LanguageLeastRank is a new path; do not replace the existing LanguageLeast.
+Earlier Full draft objects are at362f877 LTF/TOP2/DRAFTS.md.

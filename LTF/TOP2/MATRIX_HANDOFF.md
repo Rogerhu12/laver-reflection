@@ -1,9 +1,48 @@
-# T2-Q isolated Matrix extensionality validation
+# TOP-2 isolated dynamic Matrix validation
 
-Base f08a9b299c03a3ff05af909e9525f929338d2a18 is a pending T3 candidate. All owner source files are preserved. Primary TOP2 remains integration/TOP-2; no new public assignment is claimed.
+Owner T2-Q. No new public row. T13–T17 remains open. Only TOP2 proof edits.
+Actions only; NO local Lean or kernel replay anywhere. Preserve default
+budgets, original Challenge/comparator and all current gates.
 
-BranchMatrixExt proposes four-step RateCost for the literal ZAx.ext command on one Matrix/Book/Lines. BranchOrigin connects it to actual Wire.Occurs/Checked/fixed.ext at unchanged stages(d). The compressed physical trace and original full stack retain the same final membership signs. No enlarged host/count or added proof input.
+## Bases and actual earlier failure
 
-Reviewed but not compiled. This exact joint revision requires default build, independent statement, exact all-module imports and declaration/axiom audit. Only propext, Classical.choice and Quot.sound. No kernel replay locally or in CI. Actual final comparator is required for final completion.
+e89963714c86a19cb2b82de666906dd60610dd99/run49357621162/job151895677538 failed
+at untouched T3 MatrixSigns, MatrixDispute and FullTerminal. Ext/Origin
+were blocked. Root read the full archived log. The accepted owner commit
+cafe4213b06d40937b00b0eaeeaade3fbbb8eef8 repairs exactly those roots; its
+patch was read. This tree preserves every non-TOP2 file from cafe4213.
+TOP2 core is accepted f99a02102bada76d91b90dafb1cdfa46c8da4101,
+run49363391400/artifact16795912475:1447/53404/36197, three allowed axioms,
+no replay, final comparator skipped. This does not validate new Matrix files.
 
-Do not import superseded BranchAge together with this file. Dynamic Matrix extensionality is distinct from Full pointwise extensionality. Other nonlogical origins, arithmetic sign conflict, common ranks and fixed high remain open. No T13–T17 or T18–T29 delivery.
+## Exact additions and limitation
+
+Ext costs4, Empty1, Pair3, Infinity5 actual physical/stack steps. Infinity
+handles every internal numeral on the same Book/table. BranchFixed consumes
+original Wire occurrences and H6.Pieces.selected, excluding only those four
+ZF literals. Foundation, sep/repl, embedding or LostOutput/PositiveOutput
+remain, retaining the actual original eta and count.
+
+The seven Block/Intersects/Singleton/Foundation/Route files concern THIS
+dynamic interpretation. First-infinite-block offsets beyond the finite
+observation index have identical chain-length observations. PA induction
+over the actual readable Book gives J.mem n (omega+a,omega+a) for n<a
+with the real Fits conditions. Its singleton has no dynamic minimal member.
+Four physical/stack steps make K+1 fit, admit that singleton, and refute
+every moved candidate. Book.foundationNegative gives the literal original
+Foundation Negative at the endpoint, with original g,p,c,Book,Lines,hi,
+1<h and code<d. foundationInterval trims an EXISTING original Route to
+4+stages(d), leaving a negative start for stages(d). notFoundationRate
+therefore refutes RateCost(stages(d)) on that same Book/table/Route, taking
+the code bound from the alleged rate.
+
+No selected Foundation occurrence is asserted. This is not a full selected
+countercontext or a disproof of the original goal, and concerns neither
+Full nor all possible interpretations. Exact combined CI remains required.
+Root and two peers reviewed the original Route/code/name boundaries.
+Simply adding a fixed delay does not address this finite-comparison defect.
+A finer initial comparison or a different interpretation is under study.
+
+Native main9220719 and TOP2 01645ee pulls at18:34 had empty README diffs.
+Queue ownership/conversion updates read. Full362f877/run49364226252 has
+a separate validation scope and continues genuine common upper-stage work.
