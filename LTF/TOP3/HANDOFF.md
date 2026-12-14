@@ -163,3 +163,8 @@ arbitrary-B construction preserving C0 and the version adding masked
 aliases on C0 cannot share a claim that the original bottom relation
 is preserved. The actual finite tests and the fixed selected-context
 exclusion remain open.
+
+The first actual-trial/host check at 2b745c0 failed only on a missing
+local IsPA binder in TrialBand.chainAt and two unqualified B.encList
+references in Padded. This follow-up supplies that binder and qualifies
+the existing code; no statement or checking budget is changed.

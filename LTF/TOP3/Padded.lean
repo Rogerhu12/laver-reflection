@@ -64,7 +64,7 @@ theorem tapeOk {p : B.Tape} {q : B.Fm} (hp : B.check B.TE p q = true) :
 theorem numeralSingle (m : Nat) (q : B.Fm) :
     (num (B.tapeCode (B.single (.scheme m) q)) : M) = single (num m) (num q.code) := by
   simp only [B.single,B.tapeCode,B.Line.code,B.Rule.code,B.Origin.code,B.node,
-    encList,id_eq,numCons]
+    B.encList,id_eq,numCons]
   <;> rfl
 
 theorem tailOk (m : Nat) :
@@ -77,7 +77,7 @@ private theorem dropsAppend (p w : B.Tape) :
   induction p with
   | nil => exact drops_start _
   | cons l p ih =>
-    rw [List.cons_append,B.tapeCode,encList,numCons,List.length_cons,numeral p.length]
+    rw [List.cons_append,B.tapeCode,B.encList,numCons,List.length_cons,numeral p.length]
     exact drops_next _ ih
 
 def padded (b a : M) (p : B.Tape) :=

@@ -14,7 +14,7 @@ open LTF.E.Coded.PAQuery (Act Digit HeadM sat_action sat_read sat_fixes sat_adja
 open LTF.D.Internal.Supply (slots trial5 trial4 trial3 trial pad chain moved radix)
 variable {R : Type} [Ops R] {n : Nat}
 
-private theorem chainAt (ρ : Fin n → R) (len H s t a X : Term n)
+private theorem chainAt [IsPA R] (ρ : Fin n → R) (len H s t a X : Term n)
     (h : sat ρ (chain len H s t a X)) (i : R) (hi : lt i (val ρ len)) :
     ∃ u v, HeadM (val ρ s) (val ρ H) (val ρ X) i u ∧
       HeadM (val ρ s) (val ρ H) (val ρ X) (S i) v ∧
