@@ -96,12 +96,12 @@ theorem stepAt (hp : r p F) {c : Clause α} (v : c.Valid r n F p) (s : α) :
     rw [w.unique v]
     exact h
 
-variable (read : ∀ p s, Entry r S p s ↔ Step r n V F p s)
-include read
+variable (readStep : ∀ p s, Entry r S p s ↔ Step r n V F p s)
+include readStep
 
 theorem step_iff (hp : r p F) {c : Clause α} (v : c.Valid r n F p)
     (hs : Maps r s n V) : Entry r S p s ↔ c.fromChildren r n V F s :=
-  (read p s).trans ((stepAt hp v s).trans (and_iff_right hs))
+  (readStep p s).trans ((stepAt hp v s).trans (and_iff_right hs))
 
 theorem Ready.agree (h : Ready r n V F p) (hp : r p F)
     (g : Partial r n V F E T) (he : r p E) : Same r n V S T p := by
@@ -110,13 +110,13 @@ theorem Ready.agree (h : Ready r n V F p) (hp : r p F)
   intro s hs
   have value := c.fromChildren_iff hs
     (fun a u => (known a u).entry g (v.child u) (down a u))
-  exact (step_iff read hp v hs).trans (value.trans (rule s hs).symm)
+  exact (step_iff readStep hp v hs).trans (value.trans (rule s hs).symm)
 
 theorem Covered.read (h : Covered r n V F p) (hp : r p F)
     (s : α) (hs : Maps r s n V) : Collected r n V F p s ↔ Entry r S p s := by
   obtain ⟨E,T,g,he⟩ := h
   have cover : Covered r n V F p := ⟨E,T,g,he⟩
-  exact (cover.entry g.1 hp he s hs).trans (Ready.agree read cover.ready hp g.1 he s hs).symm
+  exact (cover.entry g.1 hp he s hs).trans (Ready.agree readStep cover.ready hp g.1 he s hs).symm
 
 /-- A single table suffices simultaneously for all the ready codes.
 In particular it includes inputs whose two children were certified
@@ -132,21 +132,21 @@ theorem reliableStepOn (cover : ∀ p, r p D → r p F ∧ Ready r n V F p)
     have known (a : α) (u : c.Uses a) := ready.child v u
     refine ⟨down p hd c v,?_⟩
     intro s hs
-    exact (step_iff read hp v hs).trans
-      (c.fromChildren_iff hs (fun a u => Covered.read read (known a u) (v.child u)))
+    exact (step_iff readStep hp v hs).trans
+      (c.fromChildren_iff hs (fun a u => Covered.read readStep (known a u) (v.child u)))
   · intro p hd
     obtain ⟨hp,ready⟩ := cover p hd
-    refine ⟨?_,fun _ _ g _ he => Ready.agree read ready hp g he⟩
+    refine ⟨?_,fun _ _ g _ he => Ready.agree readStep ready hp g he⟩
     obtain ⟨c,v,_⟩ := ready
     exact ⟨c,v⟩
 
 theorem reliableStep (row : ∀ p, r p D ↔ r p F ∧ Ready r n V F p) :
     Reliable r n V F D S := by
-  apply reliableStepOn read (fun p => (row p).mp)
+  apply reliableStepOn readStep (fun p => (row p).mp)
   intro p hd c v a u
   exact (row a).mpr ⟨v.child u,(((row p).mp hd).2.child v u).ready⟩
 
-omit read in
+omit readStep in
 theorem generatedFrom (sub : ∀ a, r a D → r a F)
     (step : ∀ p, ∀ c : Clause α, c.Valid r n F p → (∀ a, c.Uses a → r a D) → r p D) :
     Generated r n D := by
@@ -169,7 +169,7 @@ theorem generatedFrom (sub : ∀ a, r a D → r a F)
     intro x u
     exact (show x = a from u).symm ▸ ha
 
-omit read in
+omit readStep in
 theorem Reliable.generated (h : Reliable r n V F D S) (gen : Generated r n F)
     (row : ∀ p, r p D ↔ r p F ∧ Ready r n V F p) : Generated r n D := by
   have sub (a : α) (ha : r a D) := ((row a).mp ha).1
@@ -187,9 +187,9 @@ theorem fullTableOfStep (lang : Language r n F) (box : Table.Box r n V F B)
     (entries : G.Slice r (G.Scan r (Table.Step r n V F))) :
     ∃ S, FullTable r n V F S := by
   obtain ⟨D,row⟩ := domain
-  obtain ⟨S,typed,read⟩ := box.select (R := Table.Step r n V F)
+  obtain ⟨S,typed,readStep⟩ := box.select (R := Table.Step r n V F)
     (fun _ _ h => ⟨h.1,h.2.1⟩) entries
-  have cert := Table.reliableStep read row
+  have cert := Table.reliableStep readStep row
   exact ⟨S,cert.1.complete lang.1 typed (lang.2 D (cert.generated lang.1 row))⟩
 
 #print axioms Table.stepAt

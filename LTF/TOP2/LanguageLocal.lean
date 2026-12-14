@@ -42,6 +42,23 @@ theorem internal (p : B.Fm) (θ : Nat → Point r W) :
     rw [e]
     exact ih _
 
+/-- Bounded first-order separation with unrestricted ambient parameters. -/
+def LocalRows (r : α → α → Prop) (W : α) :=
+  ∀ (p : B.Fm) (θ : Nat → α), Rep r W (fun x => Local r W (setAt θ 0 x) p)
+
+theorem LocalRows.row (rows : LocalRows r W) (p : B.ArithGraph.Scoped m) (θ : Nat → Point r W) :
+    ∃ F, SubsetOf r F W ∧ ∀ x : Point r W,
+      r x.val F ↔ Holds (Inside r W) (setAt θ 0 x) p.body := by
+  obtain ⟨F,h⟩ := rows p.body (fun j => (θ j).val)
+  refine ⟨F,fun x hx => ((h x).mp hx).1,fun x => (h x.val).trans ?_⟩
+  have e : setAt (fun j => (θ j).val) 0 x.val = fun j => (setAt θ 0 x j).val := by
+    funext j
+    by_cases a : j = 0 <;> simp [setAt,a]
+  change (r x.val W ∧ Local r W (setAt (fun j => (θ j).val) 0 x.val) p.body) ↔ _
+  rw [e]
+  exact ⟨fun g => (internal p.body (setAt θ 0 x)).mp g.2,
+    fun g => ⟨x.property,(internal p.body (setAt θ 0 x)).mpr g⟩⟩
+
 private inductive Slot (r : α → α → Prop) (W : α) (m : Nat) :
     (Env r W → α) → Prop where
   | fixed (a : α) : Slot r W m (fun _ => a)
@@ -78,7 +95,7 @@ private theorem constant (K : Kit r) (m : Nat) (P : Prop) : Can K W m (fun _ => 
 private theorem isPoint (K : Kit r) (hi : i < m) (a : α) :
     Can K W m (fun v => (v i).val = a) := by
   obtain ⟨D,h⟩ := d.rows.two a a
-  exact (d.parameter K hi D).congr (fun v => (h _).trans or_self)
+  exact (d.parameter K hi D).congr (fun v => (h _).trans ⟨fun h => h.elim id id,Or.inl⟩)
 
 variable (step : B.Valid r (B.ZAx.sep StepCuts.entries.code.body).form)
 include step
@@ -172,20 +189,13 @@ theorem cut (p : B.Fm) (θ : Nat → α) {F : α} (sub : SubsetOf r F W) :
 
 theorem row (p : B.ArithGraph.Scoped m) (θ : Nat → Point r W) :
     ∃ F, SubsetOf r F W ∧ ∀ x : Point r W,
-      r x.val F ↔ Holds (Inside r W) (setAt θ 0 x) p.body := by
-  obtain ⟨F,h⟩ := d.localRow step p.body (fun j => (θ j).val)
-  refine ⟨F,fun x hx => ((h x).mp hx).1,fun x => (h x.val).trans ?_⟩
-  have e : setAt (fun j => (θ j).val) 0 x.val = fun j => (setAt θ 0 x j).val := by
-    funext j
-    by_cases a : j = 0 <;> simp [setAt,a]
-  change (r x.val W ∧ Local r W (setAt (fun j => (θ j).val) 0 x.val) p.body) ↔ _
-  rw [e]
-  exact ⟨fun g => (internal p.body (setAt θ 0 x)).mp g.2,
-    fun g => ⟨x.property,(internal p.body (setAt θ 0 x)).mpr g⟩⟩
+      r x.val F ↔ Holds (Inside r W) (setAt θ 0 x) p.body :=
+  LocalRows.row (d.localRow step) p θ
 
 end Data
 
 #print axioms internal
+#print axioms LocalRows.row
 #print axioms Data.localRow
 #print axioms Data.cut
 #print axioms Data.row

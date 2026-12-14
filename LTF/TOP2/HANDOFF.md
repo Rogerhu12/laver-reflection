@@ -688,3 +688,52 @@ after rereading raced tip 592e6c3 and its TOP-3/DESCENT updates. Public
 main/root README were unchanged at 14:18 UTC, c28bca64892ab7a1ceb7cb9462b22888b868ab88.
 Native retry at 15:05 UTC still returned exec-server 502. Remote Git
 and Actions work continues; no local Lean compilation is used.
+
+## Local least language, a single entry test, and fixed conflicts
+
+Run 49318520730 at 3602dcf compiled the original bounded witnesses,
+same-run observations, corrected Diagonal/Bisim, actual Sim laws and
+numeric/extended facts. It failed on the TableReliable section-variable
+name read, one or_self-as-Iff use, and two TagHeight elaborations.
+This revision repairs those exact errors. The same invalid or_self use
+in Coordinates and Local is also corrected; no formula is changed.
+
+LanguageLeast constructs a TRUE least language from local separation:
+for each code test constructor closure on every transitive piece A in W.
+To compare with an arbitrary ambient generated G, take A from the
+actual rank.common and form A∩G with two difference cuts. The stage
+subset rule puts this intersection in W. languageOfLocal exposes this
+proof; the earlier language d step hn API remains as a wrapper.
+
+TableMaster uses Done (an arbitrary partial calculation), not Covered.
+Its exact detector is nonmembership in the separated Step table at
+the code of ¬(p→p), with one fixed actual assignment. A real represented
+F∩(D∪{p}) supplies each extension. Empty assignment space is handled
+separately. No head-test cut or grounded-domain cut is assumed.
+TableLocal first bounds every original assignment in W, then separates
+overlap and the detector using fixed local formulas. Competing domains
+and tables stay arbitrary external parameters.
+
+InterfaceLocal now constructs one F and both full tables from Rows,
+SetExt, five shared Stage tests and a single entry matrix. Containment
+is derivable from the subsets test using an actual singleton graph, so
+Support.ofReduced also gives a five-matrix standalone input. LanguageStage
+identifies the remaining input with the EXACT entryTest PA sequent at
+the original six parameters, before the width and three witnesses.
+local_iff is an equivalence only for LocalInput, not for all possible
+ways of constructing tables. No original entry sequent is yet supplied.
+
+LabelConflict fixes p, parameters, the original descriptor, one input
+and opposite signs BEFORE either bound. Origin separately records the
+real geometric descriptor and its bottom-cell reading; the two scene
+tables remain additional parameters. The original scheduled runs carry
+the registered history, link, read/body signs and negative test together.
+Fault.noAvailable and noView exclude precisely that registered old
+source presentation/comparison, rather than every possible reading.
+
+Main/root README checked unchanged at 15:19 UTC: c28bca64892ab7a1ceb7cb9462b22888b868ab88.
+Read queue f9011aa and its new accepted TOP-3 Command/Orbit/Fiber and
+original-game checks. Native retry at 15:30 UTC again returned 502.
+This exact candidate still needs all Actions gates. Accepted baseline
+is 7ca491e. Common ranks, actual remaining inputs and fixed high remain
+open; no unconditional T13–T17 or final equivalence is claimed.

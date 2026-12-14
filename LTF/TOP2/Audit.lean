@@ -1,3 +1,12 @@
+import LTF.TOP2.TableMaster
+import LTF.TOP2.TableLocal
+import LTF.TOP2.LanguageLocalCore
+import LTF.TOP2.LanguageLocalTerms
+import LTF.TOP2.LanguageLeast
+import LTF.TOP2.InterfaceLocal
+import LTF.TOP2.TableContainment
+import LTF.TOP2.LanguageStage
+import LTF.TOP2.LabelConflict
 import LTF.TOP2.LanguageCuts
 import LTF.TOP2.TableReliable
 import LTF.TOP2.TableStepCuts
@@ -457,3 +466,29 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Scan.diagonalValid
 #check LTF.TOP2.Scan.extended_iff
 #print axioms LTF.TOP2.Scan.extended_iff
+
+/-! One entry test and fixed original-source conflicts. -/
+#check LTF.TOP2.Table.Master.detects
+#print axioms LTF.TOP2.Table.Master.detects
+#check LTF.TOP2.Table.Master.complete
+#print axioms LTF.TOP2.Table.Master.complete
+#check LTF.TOP2.RangeCut.Data.languageOfLocal
+#print axioms LTF.TOP2.RangeCut.Data.languageOfLocal
+#check LTF.TOP2.RangeCut.compatible
+#print axioms LTF.TOP2.RangeCut.compatible
+#check LTF.TOP2.RangeCut.fullTable
+#print axioms LTF.TOP2.RangeCut.fullTable
+#check LTF.TOP2.RangeCut.tablesOfLocal
+#print axioms LTF.TOP2.RangeCut.tablesOfLocal
+#check LTF.TOP2.RangeCut.containment
+#print axioms LTF.TOP2.RangeCut.containment
+#check LTF.TOP2.Interface.local_iff
+#print axioms LTF.TOP2.Interface.local_iff
+#check LTF.TOP2.Interface.componentsOfEntry
+#print axioms LTF.TOP2.Interface.componentsOfEntry
+#check LTF.TOP2.LabelConflict.Fault.noAvailable
+#print axioms LTF.TOP2.LabelConflict.Fault.noAvailable
+#check LTF.TOP2.LabelConflict.Fault.noView
+#print axioms LTF.TOP2.LabelConflict.Fault.noView
+#check LTF.TOP2.LabelConflict.negative
+#print axioms LTF.TOP2.LabelConflict.negative

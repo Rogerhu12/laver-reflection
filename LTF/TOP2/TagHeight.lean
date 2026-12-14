@@ -70,8 +70,11 @@ private theorem boundDef (v : Tag U) :
     LabelProfiles.binary (Guard.guarded f (Intersections.combine f reader T)).edge ρ
   have dL : Definable₂ L := by
     let c := pair p (TagFresh.tail (num 0 : M))
-    exact app₂ (LabelProfiles.binary (Guard.guarded f reader).edge ρ) (dt_var 0)
+    have lifted := app₂ (n := 2) (R := GuardCut.edge f reader ρ)
+      (f := fun e => e 0) (g := fun e => pair c (pair (num 2) (e 1)))
+      (LabelProfiles.binary (Guard.guarded f reader).edge ρ) (dt_var 0)
       (dt_pair (dt_const c) (dt_pair (dt_const (num 2)) (dt_var 1)))
+    exact lifted
   let D := fun k => ∀ x, U x → E x v.val → ∃ y, U y ∧ S y x ∧ L y k
   have dD : Definable D := by
     exact dp_all (R := fun e : Fin 1 → M => fun x =>
@@ -159,7 +162,7 @@ theorem noRank (zero : U (pair (num 0) (num 0))) (rows : G.Rows s)
   obtain ⟨i,_,low⟩ := (read x).mp hit
   have zy := H.edge ((read z).mpr ⟨num 0,rfl,lt_of_le_of_lt (zero_le i) low⟩)
   have eq : π z = a := ((two (π z)).mp zy).elim id id
-  subst a
+  rw [← eq] at za
   exact empty (π z) za
 
 #print axioms numeric

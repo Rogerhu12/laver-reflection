@@ -70,7 +70,7 @@ noncomputable def kit (d : Data r W) : Kit r :=
     intro a b
     obtain ⟨s,one⟩ := d.rows.two b b
     obtain ⟨c,row⟩ := d.rows.join a s
-    exact ⟨c,fun x => (row x).trans (or_congr Iff.rfl ((one x).trans or_self))⟩)
+    exact ⟨c,fun x => (row x).trans (or_congr Iff.rfl ((one x).trans ⟨fun h => h.elim id id,Or.inl⟩))⟩)
 
 variable (d : Data r W)
 include d

@@ -168,3 +168,9 @@
   Applied only diagnosed Diagonal/Bisim proof-expression repairs.
   Every statement, default budget and gate remains; exact CI pending.
   Queue 35ea930 records the accepted baseline and pending rank proof.
+
+- T2-Q: read full CI21 logs and applied the four root diagnostic fixes,
+  including the same or_self mismatch in two blocked dependents.
+  Saved local least language, the one-entry full-table construction,
+  unchanged PA choice and fixed original-source conflict consumers.
+  All original quantifiers/gates remain; this exact candidate is pending.

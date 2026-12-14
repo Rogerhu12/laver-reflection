@@ -121,7 +121,7 @@ theorem mem (D : α) : Rep r W (fun x => r x D) := by
 
 theorem single (p : α) : Rep r W (fun x => x = p) := by
   obtain ⟨A,a⟩ := d.rows.two p p
-  exact (d.mem A).congr (fun x _ => (a x).trans or_self)
+  exact (d.mem A).congr (fun x _ => (a x).trans ⟨fun h => h.elim id id,Or.inl⟩)
 
 theorem sub (D : α) : Rep r W (fun x => SubsetOf r x D) := by
   obtain ⟨A,a⟩ := separate (p := (B.EmbeddingFormula.subset (m := 2) 0 1).body)
