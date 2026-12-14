@@ -952,3 +952,10 @@ RelativeResponse and PinnedCounter construct genuine nonresponse witnesses
 and extendible counter prefixes inside that same pinned family. They retain
 one actual domain value and least update, with the same finite graph,
 full projections and own-clause preparation through all later extensions.
+
+PinnedFirstCut consumes one member of the actual pinned family. It derives
+the encoded reading, selected own-clause truth and used-negative exclusion
+from that same response, then applies the actual first cut. The output is
+a literal Used-0 source of the original graph, retained in the full fixed
+projection, at a degree strictly above q and below r. No old-reading,
+independent safety or old-clause completion premise remains in this step.
