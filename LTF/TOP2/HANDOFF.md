@@ -4,14 +4,12 @@ Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
 
 ## Accepted evidence and current rules
 
-Accepted proof: 235c5dd48e33b60f4bea6da29ac3f3256cc0108b.
-Run 49353932279, job 151882446426, artifact 16789588980 passed the
-default-budget build, independent statement, exact all-module joint
-imports and declaration/axiom audit: 1419 modules, 52873 safe declarations,
-35863 theorems. Only propext, Classical.choice and Quot.sound.
-Artifact SHA256: 4a7b09cc1d7664aab493b9ff907ac6cc483d8e5a7998f34bac3f879d03c39a59.
-The complete archived log, job steps, inventory and artifact were checked.
-Prior accepted Stage/motion/prefix library remains f8fe215728f2b394680b652b3740095d7883a757.
+Accepted proof: d165dd5d49c7afe99feb422063e23a9f17e05517.
+Run49359072843, job151900820030, artifact16795056084 passed default build,
+independent statement, exact imports and declaration/axiom audit:
+1437 modules, 53274 safe declarations, 36094 theorems; only propext,
+Classical.choice and Quot.sound. Full archived log and real ledger checked.
+Artifact SHA256: 80e459f050012be80227ceeb2f360cbad90463e363d60f8a438e3ebf8884fbe5.
 No kernel replay ran. Final comparator skipped: the solution is absent.
 This accepts an intermediate library, not unconditional delivery.
 
@@ -159,7 +157,7 @@ default budgets are preserved; DispatchPA retains Ops-only signatures.
 CI37 67fec334 (run49357939504/job151896792203) compiled all remaining
 new code except one boundary rewrite in Witnesses. The source now
 instantiates atUn explicitly at the original arity 14. This preserves
-its statement and all earlier source/target consumers; full CI is pending.
+its statement and earlier consumers. CI38 accepted all eighteen modules.
 
 ## Isolated joint work and remaining mathematical obligations
 
@@ -198,3 +196,8 @@ c6d2aec changed no root/task README. Isolated candidate e89963714c86a19cb2b82de6
 on integration/TOP-2-matrix-1815 adds four-step original Matrix
 extensionality and its Wire occurrence consumer to pending T3 f08a9b2.
 No T3 source changed. This is distinct from Full and needs exact CI.
+
+Finite joint4891cf6144d1d2aa6578127e0679d15a3c10ff5a/run49359481080 is
+pending on accepted T3 f64db49 plus the full accepted TOP2 subtree.
+Only TOP2 changes; no coordinator row. Its actual trial supplier remains
+unverified until the complete combined gates pass.

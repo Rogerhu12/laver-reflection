@@ -297,3 +297,8 @@
   extraction, alpha conversion, atomic supply and six fixed separation
   matrices. Its sole root diagnostic was Witnesses.boundary's inferred
   arity. Apply the exact Rows.atUn 6 instance; keep every statement.
+
+- T2-Q: exact d165dd5 accepted all current gates, run49359072843,
+  job151900820030, evidence16795056084; 1437/53274/36094, three allowed
+  axioms, no replay, comparator skipped. Full log and real ledger checked.
+  Actual finite joint4891cf6/run49359481080 remains pending.
