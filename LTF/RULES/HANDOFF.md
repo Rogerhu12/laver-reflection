@@ -821,3 +821,13 @@ yield a strictly lower raw failure through the real source Row.
 It does not invent an update from a false universal bit. The exact
 containment of that ancestor-body query in the relevant lower windows
 remains explicit, including intermediate ranks of a return query.
+
+BatchPatch and DemandBatch replace a single-key change by the actual
+finite set of all selected demands at the same least false degree.
+The set is internally coded. One collection bound excludes every added
+key from the later response's negative sources before choosing that
+Mask; the same old prefix certifies each key's own raw clauses.
+The result supplies one actual atomic response plus a recoded source-sign
+candidate and lower-hull preservation. Newly activated constraints of
+higher protected heads remain open; no closure under those constraints
+is inferred from source signs or from the individual own-clause results.
