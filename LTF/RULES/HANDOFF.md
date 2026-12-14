@@ -23,20 +23,21 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-`eec5a1a1262443b47f332b9da0e7e70b2106a2bd` is the latest fully accepted checkpoint:
-[Integration 49280971310](https://github.com/Rogerhu12/laver-reflection/actions/runs/49280971310/job/151623411743).
+`b23b72c839bf0a2815c64ae37ded5bb7e6cde8ab` is the latest fully accepted checkpoint:
+[Integration 49290892922](https://github.com/Rogerhu12/laver-reflection/actions/runs/49290892922/job/151657744449).
 Build, independent statement, joint imports, declaration audit, complete
 replay and fresh replay all passed. The exact inventory contains
-1901 modules, 246537 source lines, 71942 safe declarations
-and 49676 theorems. Only propext, Classical.choice and Quot.sound occur.
-[Evidence 16751254806](https://github.com/Rogerhu12/laver-reflection/actions/runs/49280971310/artifacts/16751254806)
-has ZIP SHA256 `d363239f7969ce5061cb9d0bc7cb82cabe972207e0eba28ef706285423618bbf`.
+1922 modules, 249891 source lines, 72182 safe declarations
+and 49858 theorems. Only propext, Classical.choice and Quot.sound occur.
+[Evidence 16757588500](https://github.com/Rogerhu12/laver-reflection/actions/runs/49290892922/artifacts/16757588500)
+has ZIP SHA256 `050e45aa398e94debe39cd010600cf056e488830127e37d80f7b89e06df69157`.
 The comparator was skipped and no exact Origin is closed.
 
-Later response-prefix additions and the actual finite obstruction below
-await their own successful remote run. Historical pending labels refer
-to their named old revisions; this exact-SHA record controls acceptance.
-Workflow, shared H6 definitions and default proof budgets are unchanged.
+The subsequent finite-obstruction, refutation and fixed-source additions
+below await their own successful remote run. Historical pending labels
+refer to their named old revisions; this exact-SHA record controls
+acceptance. Workflow, shared H6 definitions and default proof budgets
+are unchanged.
 
 ## Established obstruction, with exact scope
 
@@ -872,3 +873,22 @@ prefix. SeedRestriction and RefutationMaximum retain the original
 ranked maximum and conditional responses under this strengthening.
 The next task is actual finite elimination with those fixed sources;
 LocalForces has not been retargeted by deleting its auxiliary sources.
+
+RefutationProblem.fixedProblem now consumes only the actual prefix
+maximum, a false visible universal observation and its original bounds.
+It constructs the finite catalogue, key universe and cofinal bounded
+graph without an assumed certificate factory.
+
+RefutationCut proves the first actual elimination: given the selected
+head's own raw consequents in the same old reading, a real bounded
+plain patch satisfies every admitted raw row and the full priority
+constraints. The fixed graph can then fail only at a genuine higher
+positive source of degree strictly between the chosen degree and r.
+The source retains its original position and actual graph entry. Its
+head being removed is not treated as evidence that its body is false.
+FixedPatch preserves every entire formula/guard in a fixed query prefix
+under later actual table continuations when the patch data are fixed.
+
+The next refinement separates the original observation prefix from a
+larger actual condition prefix. This must precede using any larger
+conditional-demand certificate in cofinal source stabilization.
