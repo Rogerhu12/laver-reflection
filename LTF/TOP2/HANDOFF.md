@@ -1,48 +1,68 @@
-# TOP-2: common-width language and truth tables
+# TOP-2: language and both satisfaction relations
 
-Owner: T2-Q. Branch: `integration/TOP-2`. Task: T13–T17.
+Owner: T2-Q. Work branch: `integration/TOP-2`. Task: T13–T17. Status: DOING.
 
-## Checked inputs
+## Inputs and checks
 
-The starting revision is `c28bca64892ab7a1ceb7cb9462b22888b868ab88`.
-The root README, live queue, `tasks/next/H6.md`, `tasks/next/L1.md`,
-`LTF/L1/Top.lean`, and the H6 rank and table obstructions have been read.
-The task was claimed on `queue` in
+Read baseline `c28bca64892ab7a1ceb7cb9462b22888b868ab88`, root README,
+live queue, `tasks/next/H6.md`, `tasks/next/L1.md`, the original Top
+consumer, and the H6 rank and table obstructions. Queue claim:
 `28bf2ed1ca4b6da1459caa40718bf0b8791e421d`.
 
-The old concrete H6 interpretation cannot supply the required rank levels
-or positive-width full satisfaction sets. Its decoding and graph lemmas
-remain useful when their relation parameter is arbitrary. New TOP-1
-objects must not be replaced by the obstructed concrete interpretation.
+First candidate: `c70f2a6f7d05ba3df1f64d82cd06d45dabcf3c54`, submitted to
+Actions run `49268481857`. Its full build is still pending at this
+checkpoint. No file in the present draft is represented as compiled.
+Compilation and replay use GitHub Actions only. The independent Challenge,
+comparator, default proof budgets, and audit/replay gates are unchanged.
 
-## Interface and current work
+The old concrete H6 representation cannot supply positive-width full
+satisfaction sets or the required rank levels. The new generic lemmas use
+an arbitrary ambient relation and the actual rank equations. No fixed-k
+or standard-width restriction is substituted for the internal width.
 
-`Language r n F` decodes the full literal language test, with all five
-constructors and leastness over all objects. `FullTable r n V F S`
-decodes the full literal Tarski test, including its domain condition,
-negation, implication, and the quantifier over every updated assignment.
-The width `n` is an internal object throughout.
+## Construction now drafted
 
-`languageOfRow` constructs the least language from a closed bound and
-one explicit separation instance. `Language.induct` uses one separation
-instance for the particular induction predicate. Assignment updates are
-constructed from pairing and an explicit graph exchange instance.
+`Language` and `FullTable` decode the full original tests. Language is
+constructed inside a genuine limit rank by one literal separation matrix.
+Its internal induction uses the appropriate separated set, without an
+external syntax recursion. Rank comparison derives source-level membership
+in the target from their actual histories, ordered indices, separation
+and foundation.
 
-The first batch is submitted for GitHub Actions; no compiled result is
-claimed before its actual run succeeds. Local Lean compilation is not
-used. The default audit, replay, comparator, and budget settings remain
-the acceptance checks.
+`fullTableOfBox` constructs a full table from coherent partial calculations.
+The five needed cuts are given by actual finite-slot object-language
+formulas in `LanguageCuts`. No pre-existing truth relation is an input.
+`Assignments` constructs the set of all graph assignments via one power
+bound and the mapsTo separation instance. `Update` constructs coordinate
+replacement at arbitrary internal width and proves the actual quantifier
+clause, uniqueness and compatibility with transport.
 
-## Remaining construction
+`TableLow` bounds the source language, source table and assignment set
+inside the same target rank. `TableShift` constructs the target as the
+image of the source table, using explicitly stated preservation of four
+literal formulas. It separately proves that the same internal width and
+its members are fixed. These action tests are still obligations for the
+common representation; no transfer theorem is assumed completed.
 
-1. Derive constructor closure of the language bound from the new common
-   rank interface and supply its actual separation instance.
-2. Construct both full satisfaction sets from coherent partial tables,
-   with every separation and set-existence input explicit.
-3. Produce the internal PA witness formula and the first four component
-   proofs in `L1.Top.TableProof`, for the exact same K, l, r, V, W, e.
-4. Give TOP-3 the same language and tables. Its transported assignment
-   must be chosen before the formula, for each internal width.
+`Quotient` lifts literal separation, rows and updates to the actual
+G.Level world. `QuotientPower` obtains powers and assignment collections
+from G.Arena.Language/Readable. The arena's strong raw shift and naming
+premises remain explicit, and are not asserted constructed for H6.
 
-The package remains DOING. These intermediate lemmas do not complete
-T13–T17, the H6 consumer, or the final equivalence.
+`Interpretation.Realization.reading` supplies the shared TOP3.Reading
+from the actual raw G.Level, upper/W equation and typed sim/Sim equation.
+The unchanged `LTF/TOP3/Reading.lean` is reused from TOP-3 commit
+`18324de1f9215aba2698bf28d1e273443d0eed4e`; its generic interpretation
+proof is not reimplemented. Common interface coordination is in issue #1.
+
+## Remaining obligations
+
+1. Fix every Actions diagnostic and record exact successful checks.
+2. Complete the internal PA three-witness binder and component proofs for
+   the exact `Top.width :: raiseCtx` context, using the above construction.
+3. Obtain the actual TOP-1 interpretation and limit-rank witnesses for the
+   same K, l, r, V, W, e. Discharge the raw closure/naming/action inputs.
+4. Let TOP-3 use these very relations and one transported assignment chosen
+   before the formula, then check the fixed high-sign consumer.
+
+T13–T17, the H6 consumer and the final equivalence remain open.

@@ -1,21 +1,26 @@
-import LTF.TOP2.LanguageRows
-import LTF.TOP2.LanguageRank
-import LTF.TOP2.Table
-import LTF.TOP2.Update
+import LTF.TOP2.LanguageCompare
+import LTF.TOP2.TableCoding
+import LTF.TOP2.TableShift
+import LTF.TOP2.QuotientPower
+import LTF.TOP2.Interpretation
 
-/-! Selected interfaces for the common-width language and truth tables. -/
-#check LTF.TOP2.holds_generated
+/-! The literal templates, internal constructions and representation inputs. -/
 #check LTF.TOP2.holds_language
-#check LTF.TOP2.languageOfRow
-#check LTF.TOP2.Language.induct
-#check LTF.TOP2.languageOfStage
 #check LTF.TOP2.holds_tarski
-#check LTF.TOP2.Update.construct
-#check LTF.TOP2.Update.allValue_iff
-#check LTF.TOP2.Update.transport
-#print axioms LTF.TOP2.languageOfRow
-#print axioms LTF.TOP2.Language.induct
-#print axioms LTF.TOP2.languageOfStage
-#print axioms LTF.TOP2.holds_tarski
-#print axioms LTF.TOP2.Update.construct
-#print axioms LTF.TOP2.Update.allValue_iff
+#check LTF.TOP2.languageOfSeparation
+#check LTF.TOP2.tableCutsOfSeparation
+#check LTF.TOP2.fullTableOfBox
+#check LTF.TOP2.rankMember
+#check LTF.TOP2.Assignments.ofRows
+#check LTF.TOP2.Update.bothPA
+#check LTF.TOP2.lowSourceOfStage
+#check LTF.TOP2.TableShift.tables
+#check LTF.TOP2.Quotient.arenaPowers
+#check LTF.TOP2.Interpretation.Realization.reading
+#print axioms LTF.TOP2.fullTableOfBox
+#print axioms LTF.TOP2.tableCutsOfSeparation
+#print axioms LTF.TOP2.rankMember
+#print axioms LTF.TOP2.Update.bothPA
+#print axioms LTF.TOP2.TableShift.tables
+#print axioms LTF.TOP2.Quotient.arenaPowers
+#print axioms LTF.TOP2.Interpretation.Realization.reading
