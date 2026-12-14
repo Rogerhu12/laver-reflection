@@ -60,26 +60,17 @@ private theorem graphEnvironment (z w i : Nat) (room : z+2 < w) (small : i < w) 
     LTF.B.Fm.setAt (oldEnv z) z (oldEnv z w) i = newThird z w i := by
   have iu : i ≠ w+1 := by omega
   have iv : i ≠ w+2 := by omega
-  have xy : z+1 ≠ z+2 := by omega
-  have xz : z+1 ≠ z := by omega
-  have yz : z+2 ≠ z := by omega
   have wx : w ≠ z+1 := by omega
   have wy : w ≠ z+2 := by omega
-  have ux : w+1 ≠ z+1 := by omega
-  have uy : w+1 ≠ z+2 := by omega
-  have vx : w+2 ≠ z+1 := by omega
-  have vy : w+2 ≠ z+2 := by omega
   by_cases iz : i = z
   · subst i
     simp [LTF.B.Fm.setAt,oldEnv,newEnv,newFirst,newSecond,newThird,atBinder,wx,wy]
   · by_cases ix : i = z+1
     · subst i
-      simp [LTF.B.Fm.setAt,oldEnv,newEnv,newFirst,newSecond,newThird,
-        atBinder,xz,xy,uy]
+      simp [LTF.B.Fm.setAt,oldEnv,newEnv,newFirst,newSecond,newThird,atBinder,wx]
     · by_cases iy : i = z+2
       · subst i
-        simp [LTF.B.Fm.setAt,oldEnv,newEnv,newFirst,newSecond,newThird,
-          atBinder,yz,Ne.symm xy]
+        simp [LTF.B.Fm.setAt,oldEnv,newEnv,newFirst,newSecond,newThird,atBinder]
       · simp [LTF.B.Fm.setAt,oldEnv,newEnv,newFirst,newSecond,newThird,
           atBinder,iz,ix,iy,iu,iv]
 
