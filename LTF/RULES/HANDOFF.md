@@ -23,20 +23,24 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-`f88256a18c7698532ed88067bc49c1c500a307d3` completed its build and declaration audit in
-[Integration 49229162446](https://github.com/Rogerhu12/laver-reflection/actions/runs/49229162446/job/151448744311).
-It fixes the two roots found at `874bf79cdc9a45cb1b4a2711d27429f0c8f27550`:
-explicit sign-predicate unfolding in `LiveExtract`, and directed definability
-composition in `RawPaired.paired`. No heartbeat or recursion limit was raised.
-The fixed-support extraction, internal formation including substitution
-well-formedness, and fixed-substitution branch now compile at f88256a.
-The f88256a declaration audit covered 1673 modules, 69274 safe declarations
-and 47524 theorems, with only the three permitted axioms. The full module replay
-finished, but the subsequent fresh replay was canceled. A rerun of the same
-commit has been requested; full acceptance still requires that final replay.
+`f88256a18c7698532ed88067bc49c1c500a307d3` is accepted at
+[Integration 49229162446 attempt 2](https://github.com/Rogerhu12/laver-reflection/actions/runs/49229162446/job/151476536073).
+The build, independent statement test, joint import, declaration audit,
+all 1673 module replays and fresh entry-point replay passed at that same SHA.
+The replay inventory matches all 1673 tracked LT/LTF modules exactly.
+The audit covers 215739 source lines, 69274 safe declarations and 47524
+theorems, using only `propext`, `Classical.choice` and `Quot.sound`.
+[Evidence 16732130800](https://github.com/Rogerhu12/laver-reflection/actions/runs/49229162446/artifacts/16732130800)
+has ZIP SHA-256
+`6409a5aac3b5c26acd8f90d8b334d0758abb31895b893e6fb55961e9a3f331ea`.
+The first attempt had finished all module replays before its fresh replay
+was canceled. The same-SHA retry completed both. No workflow, heartbeat or
+recursion limit was changed. The independent comparator was skipped;
+this acceptance does not close RULES or FINAL.
 
-The new files in this delivery still require remote compilation, complete
-declaration audit and both kernel replays. Source inspection is not acceptance.
+The new source following that accepted checkpoint still needs remote
+compilation, declaration audit and both replays. Source review is not
+acceptance. All three exact Origin inputs remain open.
 
 ## Established obstruction, with exact scope
 
