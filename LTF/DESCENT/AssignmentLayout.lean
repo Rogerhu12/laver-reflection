@@ -354,6 +354,115 @@ theorem claimBoundEx (C : w.NumberCopy k) (d p q a v : M) (P : M → Prop)
 #print axioms claimBoundAll
 #print axioms claimBoundEx
 
+
+open LTF.I.Translate.Internal (twoAt relationAt emptyAt botCode loc)
+
+private theorem highStepNe (j : M) : high j ≠ high (S j) := by
+  intro eq
+  have id : j = S j := add_right_cancel eq
+  have h := lt_succ_self j
+  rw [← id] at h
+  exact lt_irrefl _ h
+
+/-- Both operand outputs are read in the final two-write environment.
+The old arithmetic assignment is the same for both graph predicates. -/
+theorem readTwoNumeric {a d e j p q v u : M} (r : M)
+    (ha : Drops a d (num 0)) (he : w.NumericEnv k a e) (hj : le d j)
+    (hp : (w.numericReading k).graph p a (high j) v)
+    (hq : (w.numericReading k).graph q a (high (S j)) u) :
+    w.reads (twoAt j p q r) e ↔
+      w.reads r (w.put (w.put e (high j) (k.number v)) (high (S j)) (k.number u)) := by
+  have hsj : le d (S j) := le_trans hj (le_of_lt (lt_succ_self j))
+  have env (x y : X) : w.NumericEnv k a
+      (w.put (w.put e (high j) x) (high (S j)) y) :=
+    w.envHigh k ha (w.envHigh k ha he hj x) hsj y
+  have first (x y : X) : w.reads p (w.put (w.put e (high j) x) (high (S j)) y) ↔
+      x = k.number v := by
+    rw [hp _ (env x y),w.other _ _ (highStepNe j),w.here]
+  have second (x y : X) : w.reads q (w.put (w.put e (high j) x) (high (S j)) y) ↔
+      y = k.number u := by
+    rw [hq _ (env x y),w.here]
+  simp only [twoAt,w.readInternalSome,w.readInternalBoth,first,second]
+  constructor
+  · rintro ⟨_,_,rfl,rfl,h⟩
+    exact h
+  · intro h
+    exact ⟨_,_,rfl,rfl,h⟩
+
+theorem claimRelationEq (C : w.NumberCopy k) (d a p q v u : M)
+    (ha : Drops a d (num 0))
+    (hp : (w.numericReading k).graph p a (high d) v)
+    (hq : (w.numericReading k).graph q a (high (S d)) u) :
+    (w.numericReading k).claim (relationAt 0 d p q) a (v = u) := by
+  intro e he
+  rw [relationAt,w.readTwoNumeric k _ ha he (le_refl _) hp hq]
+  change w.reads (Binders.bin 0 (high d) (high (S d)))
+    (w.put (w.put e (high d) (k.number v)) (high (S d)) (k.number u)) ↔ _
+  rw [w.readEq,w.other _ _ (highStepNe d),w.here,w.here]
+  exact ⟨fun h => C.injective _ _ h,fun h => congrArg k.number h⟩
+
+theorem claimRelationMem (C : w.NumberCopy k) (d a p q v u : M)
+    (ha : Drops a d (num 0))
+    (hp : (w.numericReading k).graph p a (high d) v)
+    (hq : (w.numericReading k).graph q a (high (S d)) u) :
+    (w.numericReading k).claim (relationAt 1 d p q) a (lt v u) := by
+  intro e he
+  rw [relationAt,w.readTwoNumeric k _ ha he (le_refl _) hp hq,
+    w.readMembership,w.other _ _ (highStepNe d),w.here,w.here]
+  exact C.order _ _
+
+theorem claimBottom (a : M) :
+    (w.numericReading k).claim (botCode M) a False := by
+  intro e _
+  change w.holds (Repair.code (Choice.negCode (Code.each (num 0)
+    (Code.equal (num 0) (num 0))))) e ↔ False
+  rw [Repair.negOp,Repair.allOp,Repair.eqOp,w.negAt,w.allAt]
+  simp only [w.eqAt,eq_self,forall_const,not_true_eq_false]
+
+private theorem scratchSmall (i : M) (n : Nat) (hn : n ≤ 2) :
+    num n ≠ high i := by
+  have hi : le (num 3 : M) (high i) := le_add_left i (num 3)
+  have h23 : lt (num 2 : M) (num 3) := by
+    rw [numeral 2]
+    exact lt_succ_self _
+  have h13 : lt (num 1 : M) (num 3) := by
+    apply lt_trans ?_ h23
+    rw [numeral 1]
+    exact lt_succ_self _
+  have h : lt (num n : M) (num 3) := by
+    have cases : n = 0 ∨ n = 1 ∨ n = 2 := by omega
+    rcases cases with rfl | rfl | rfl
+    · rw [numeral 2]
+      exact zero_lt_succ _
+    · exact h13
+    · exact h23
+  intro eq
+  have bad := lt_of_lt_of_le h hi
+  rw [← eq] at bad
+  exact lt_irrefl _ bad
+
+theorem graphZero (d j z a : M) (ha : Drops a d (num 0))
+    (fresh : LTF.I.Translate.Internal.Fresh d j z) :
+    (w.numericReading k).graph (emptyAt z) a z (num 0) := by
+  intro e _
+  obtain ⟨i,rfl,_,_⟩ := fresh
+  change w.reads (loc 0 (high i) (num (B.emptyAt 0).code)) e ↔ _
+  rw [w.readLoc 0 _ _ _ (scratchSmall i 0 (by decide)),reads,
+    Repair.sameCode (wfNumeral _),w.standard,w.changeAt,B.holds_emptyAt]
+  simp only [B.Fm.setAt,ite_true]
+  constructor
+  · intro h
+    exact k.ext _ _ fun x => iff_of_false (h x) (k.first x)
+  · intro h
+    rw [h]
+    exact k.first
+
+#print axioms readTwoNumeric
+#print axioms claimRelationEq
+#print axioms claimRelationMem
+#print axioms claimBottom
+#print axioms graphZero
+
 #print axioms lengthUnique
 #print axioms layoutExtend
 #print axioms layoutTail
