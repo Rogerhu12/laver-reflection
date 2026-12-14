@@ -26,7 +26,7 @@ theorem append (s : Sound t) (h : Rule t c x y) : Graph c x y := by
   exact promote k h
 
 theorem leaf (n : ¬ Nonleaf c) : Graph c (num 0) (num 1) :=
-  append (t := num 0) (fun a x y h => (no_mark a (pair x y) h).elim)
+  append (t := num 0) (fun a x y h => (Names.no_mark a (pair x y) h).elim)
     (.inr (.inr (.inr ⟨n,rfl,rfl⟩)))
 
 theorem flip (g : Graph a x y) : Graph (opposite a) y x := by

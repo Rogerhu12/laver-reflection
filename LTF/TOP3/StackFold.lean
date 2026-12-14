@@ -58,7 +58,7 @@ theorem base : Fold B R (num 0) x ↔ B x := by
     rw [← e] at bad
     exact (lt_irrefl _ bad).elim
   intro t
-  exact record (c := num 0) (fun i y q => (no_mark i y q).elim) (.inl ⟨rfl,t⟩)
+  exact record (c := num 0) (fun i y q => (Names.no_mark i y q).elim) (.inl ⟨rfl,t⟩)
 
 theorem more : Fold B R (S i) x ↔
     ∃ y z, Fold B R i y ∧ Fold B R i z ∧ R i y z x := by

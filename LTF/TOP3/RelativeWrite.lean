@@ -9,9 +9,9 @@ open Heredity (Rows)
 open Names (Fits fits_iff fitsDef)
 variable {M : Type} [Ops M] [IsPA M] {s t h H l n r m i k j x y z a b u v : M}
   {T : Table s t} {P : Slots T h M} {L : Series T h H l} {C D F G : M → M}
-  {raw : M → M → M → Prop} {R : Rows P raw}
+  {raw : M → M → M → Prop}
 
-variable {A : Look P raw} {X : M}
+variable {X : M}
 
 namespace Stages
 open Assembly (box finite Reads cell fromBits fromClosed Difference Member dpPath)

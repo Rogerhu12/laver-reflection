@@ -38,7 +38,7 @@ theorem embeddingPeak (hit : Wire.Occurs d c (one 8 m))
     (ok : Checked (singleton c (one 8 m)) c) : le (num 9) (peak d) := by
   have price := le_trans (checkedPrice ok) (belowHost hit)
   have small := below (a := c) (le_refl _) (below price (peakBound d))
-  have size := route.below (lt_trans (bodyLow (instanceRun ok)) small)
+  have size := route.heightBound (lt_trans (bodyLow (instanceRun ok)) small)
   have large := lt_succ.mp size
   apply le_of_not_lt
   intro h

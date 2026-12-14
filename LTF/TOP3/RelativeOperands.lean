@@ -21,7 +21,7 @@ variable {rank : M → M} {B : M → Prop}
 open Names.Recursion (TableOf)
 variable {op : M → M}
 
-theorem orderedShell (a : B x) (b : B y) (p : G.OP H6.Names.mem x y z) :
+theorem orderedShell (a : B x) (b : B y) (p : LTF.G.OP H6.Names.mem x y z) :
     Shell (Shell B) z := by
   obtain ⟨u,v,d,e,q⟩ := p
   exact Shell.pair (Shell.pair a a d) (Shell.pair a b e) q
@@ -67,7 +67,7 @@ theorem read (J : Scale L R A m) (o : Original P raw rank)
     (pos : lt (num 0) h) (d : le i m) (low : le (num 2) i)
     (f : Seen L (spanSize i) C) (a : Ok s (C (num 0)) x)
     (b : Ok s (C (num 0)) y) (g : TableOf op k y)
-    (p : G.OP H6.Names.mem (beta n) (beta j) x)
+    (p : LTF.G.OP H6.Names.mem (beta n) (beta j) x)
     (t : (J.mem i).holds (x,y) C) : j = op n := by
   have e := (ordered J o pos d low).member o f a b
     (orderedShell (B := Numbers) ⟨n,rfl⟩ ⟨j,rfl⟩ p) (tableShell g) t

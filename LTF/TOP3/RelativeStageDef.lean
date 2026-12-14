@@ -64,6 +64,11 @@ theorem lineDef (R : Rows P raw) (A : Look P raw) (b v i : M) :
     | apply dt_var
     | apply dt_const
 
+theorem dpAdmits {e : Nat} {i z : (Fin e → M) → M} (a : DT i) (d : DT z) :
+    DP (fun w => Admits c.series (box P) (i w) (z w)) :=
+  app₂ (R := Admits c.series (box P)) (f := i) (g := z)
+    (LTF.TOP3.Command.admitsDef c (Assembly.finite p)) a d
+
 theorem linesDef (R : Rows P raw) (A : Look P raw) (b : M) :
     Definable₂ (Lines c.series A b) := by
   unfold Definable₂ Lines Closed line Denied spanSize S
@@ -71,7 +76,7 @@ theorem linesDef (R : Rows P raw) (A : Look P raw) (b : M) :
     | apply app₁ (A.bitsDef c p)
     | apply dpStep c p R b
     | apply dpPath c p
-    | apply app₂ (admitsDef c (finite p))
+    | apply dpAdmits c p
     | apply dp_mark
     | apply dp_not
     | apply dp_and

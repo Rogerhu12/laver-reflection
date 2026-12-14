@@ -5,7 +5,8 @@ import LTF.TOP3.Sign
 matrix. Only constructor equations for open formula arguments are used
 when passing to numerical codes. -/
 namespace LTF.TOP3.Command.Syntax
-open LTF.A.Model LTF.B (Fm)
+open LTF.A.Model
+open LTF.B (Fm)
 open LTF.LA2.Checker (opposite arrow quant)
 variable {M : Type} [Ops M] [IsPA M] {u : M}
 
@@ -53,7 +54,7 @@ private theorem nonzero {x : M} (h : lt x (tower u)) : ∃ y, u = S y := by
     exact (not_lt_zero _ h).elim
   exact e
 
-theorem RightPath.below {n : Nat} {a : Fm} (r : RightPath n a)
+theorem RightPath.heightBound {n : Nat} {a : Fm} (r : RightPath n a)
     (h : lt (num a.code) (tower u)) : lt (num n) u := by
   induction r generalizing u with
   | base a =>
@@ -76,5 +77,5 @@ theorem RightPath.below {n : Nat} {a : Fm} (r : RightPath n a)
     exact succ_lt_succ (ih (smallerAll h))
 
 #print axioms route
-#print axioms RightPath.below
+#print axioms RightPath.heightBound
 end LTF.TOP3.Command.Syntax

@@ -6,9 +6,9 @@ namespace LTF.TOP3.Command.Relative
 open LTF.A.Model
 open LTF.E.Coded.PAQuery (Table)
 open Heredity (Rows Grades Original)
-variable {M : Type} [Ops M] [IsPA M] {s t h H l n r m i k j x y z a b u v : M}
+variable {M : Type} [Ops M] [IsPA M] {s t h H l n r m i k j x y z b u v : M}
   {T : Table s t} {P : Slots T h M} {L : Series T h H l} {C D F G : M → M}
-  {raw : M → M → M → Prop} {g : M → M} {R : Rows P raw}
+  {raw : M → M → M → Prop} {g : M → M}
 
 namespace Assembly
 variable {U V : M → Prop} {A B : Relation P r} {X : M}

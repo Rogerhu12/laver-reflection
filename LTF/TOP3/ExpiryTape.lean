@@ -48,9 +48,9 @@ theorem noConflictAt
       w.col (P.push j a) ((Env.slots (finite g p) d).push j e) x z)
     (no : (J.mem n).deny.holds (z,P.push j y) w.col) : False := by
   refine noConflict front rep coded lo hs hr hm o old row edge size arg source
-    (readsAt (J := J) table hi lo low) (edgeAt table hi low) logic ?_ low ?_ step total hit no
+    (Unique.readsAt (J := J) table hi lo low) (Unique.edgeAt table hi low) logic ?_ low ?_ step total hit no
   · intro w₀ u a₁ a₂ a₃ yes
-    exact extraOff (C := c) table hi good low a₁ a₂ a₃ yes
+    exact Unique.extraOff (C := c) table hi good low a₁ a₂ a₃ yes
   intro u yes
   unfold CheckAt
   rw [testPos _ _ _ hi (lowMatrix low).1]

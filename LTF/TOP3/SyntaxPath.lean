@@ -92,7 +92,7 @@ theorem root (c p : M) : visit c (num 0) p = c := by
 theorem visitLeft (c n p : M) :
     visit c (S n) (pair (num 0) p) = visit (left c) n p := by
   have h : eval fork (pair c (pair (num 0) p)) = pair (left c) p := by
-    simp only [fork,atPair,atIf,atHd,atTl,atId,atLit,hdPair,tlPair,if_pos rfl,left]
+    simp only [fork,atPair,atIf,atHd,atTl,atId,atLit,hdPair,tlPair,if_pos rfl,left] <;> simp
   rw [visit,consume,h] <;> rfl
 
 theorem visitRight (c n p : M) :
