@@ -31,30 +31,35 @@ structure Tests (r : α → α → Prop) (U : α) : Prop where
 def ContainsOmega (r : α → α → Prop) (U : α) :=
   ∃ w, r w U ∧ G.Ordinal r w ∧ ∀ i, r i w ↔ InOmega r i
 
-variable (sep : ∀ p, B.Valid r (B.ZAx.sep p).form)
+variable (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) (cuts : Cuts r)
   (reg : Minimal r) (extn : ∀ {x y}, (∀ z, r z x ↔ r z y) → x = y)
   (rows : G.Rows r)
 
-include sep reg extn rows in
-theorem recover (cl : G.Closed r U) (full : Full r U) (read : Tests r U)
+include cuts reg extn rows in
+theorem recoverAt (cl : G.Closed r U) (full : Full r U) (read : Tests r U)
     (cut : Separator.Cut r U i) (ord : G.Ordinal r i) : H6.Rank.Stage r i U := by
-  obtain ⟨Z,zu,st⟩ := atCut sep reg extn rows cut ord full read.stage
+  obtain ⟨Z,zu,st⟩ := atCutWithCuts cuts reg extn rows cut ord full read.stage
   have uz : SubsetOf r U Z := by
     apply Classical.byContradiction
     intro missing
-    obtain ⟨x,xu,no,sub⟩ := gap sep reg cl missing
+    obtain ⟨x,xu,no,sub⟩ := gapAt cuts reg cl missing
     obtain ⟨j,Y,ju,_,oj,small,xy⟩ := read.bound x xu ⟨i,Z,ord,st,sub⟩
-    have yz := grow sep reg extn (Critical.adjoin rows) ord st ((cut j).mpr ⟨ju,oj⟩) small
+    have yz := growAt cuts reg extn (Critical.adjoin rows) ord st ((cut j).mpr ⟨ju,oj⟩) small
     exact no (underStage st yz xy)
   have same : Z = U := extn (fun z => ⟨zu z,uz z⟩)
   exact same ▸ st
 
 include sep reg extn rows in
-theorem identify (cl : G.Closed r U) (full : Full r U) (read : Tests r U)
+theorem recover (cl : G.Closed r U) (full : Full r U) (read : Tests r U)
+    (cut : Separator.Cut r U i) (ord : G.Ordinal r i) : H6.Rank.Stage r i U :=
+  recoverAt (Cuts.ofAll sep) reg extn rows cl full read cut ord
+
+include cuts reg extn rows in
+theorem identifyAt (cl : G.Closed r U) (full : Full r U) (read : Tests r U)
     (ne : ∃ x, r x U) :
     ∃ i, Separator.Cut r U i ∧ G.Limit r i ∧ H6.Rank.Stage r i U := by
-  obtain ⟨l,cut,o⟩ := ordinalCut sep reg extn cl
-  have st := recover sep reg extn rows cl full read cut o
+  obtain ⟨l,cut,o⟩ := ordinalCutAt cuts reg extn cl
+  have st := recoverAt cuts reg extn rows cl full read cut o
   refine ⟨l,cut,⟨o,?_,?_⟩,st⟩
   · obtain ⟨x,hx⟩ := ne
     obtain ⟨j,_,ju,_,oj,_⟩ := read.member x hx ⟨l,U,o,st,hx⟩
@@ -62,7 +67,13 @@ theorem identify (cl : G.Closed r U) (full : Full r U) (read : Tests r U)
   · intro x xl
     obtain ⟨xu,ox⟩ := (cut x).mp xl
     obtain ⟨j,Y,ju,_,oj,small,xy⟩ := read.member x xu ⟨l,U,o,st,xu⟩
-    exact ⟨j,(cut j).mpr ⟨ju,oj⟩,below sep reg extn oj small x xy ox⟩
+    exact ⟨j,(cut j).mpr ⟨ju,oj⟩,belowAt cuts reg extn oj small x xy ox⟩
+
+include sep reg extn rows in
+theorem identify (cl : G.Closed r U) (full : Full r U) (read : Tests r U)
+    (ne : ∃ x, r x U) :
+    ∃ i, Separator.Cut r U i ∧ G.Limit r i ∧ H6.Rank.Stage r i U :=
+  identifyAt (Cuts.ofAll sep) reg extn rows cl full read ne
 
 #print axioms recover
 #print axioms identify

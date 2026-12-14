@@ -1,163 +1,243 @@
-# TOP-2: language and both satisfaction relations
+# TOP-2: internal language and both satisfaction relations
 
-Owner: T2-Q. Work branch: `integration/TOP-2`. Task: T13–T17. Status: DOING.
+Owner: T2-Q. Branch: integration/TOP-2. Task: T13–T17. Status: DOING.
+No complete TOP delivery or final equivalence is claimed.
 
-## Inputs and checks
+## Rules and checks
 
-Read baseline `c28bca64892ab7a1ceb7cb9462b22888b868ab88`, root README,
-live queue, `tasks/next/H6.md`, `tasks/next/L1.md`, the original Top
-consumer, and the H6 rank and table obstructions. Queue claim:
-`28bf2ed1ca4b6da1459caa40718bf0b8791e421d`.
+Latest main README read: c28bca64892ab7a1ceb7cb9462b22888b868ab88, fetched
+again at 2026-12-14 11:29 UTC, unchanged. Read root README, live queue,
+tasks/next/H6.md, tasks/next/L1.md, the exact consumer and H6 obstructions.
+Claim: 28bf2ed1ca4b6da1459caa40718bf0b8791e421d. Queue update:
+86a6ee9e3652022dc1ffe1fce55896b9e1f06a8d, exact-tip update. Issue comment 7698431100.
+Issue #1 coordinates the shared witnesses. Queue note 95a5a2a is read:
+a new representation must account for the fixed high sign and lower consumer.
 
-First candidate: `c70f2a6f7d05ba3df1f64d82cd06d45dabcf3c54`, submitted to
-Actions run `49268481857`. Its build completed with one error in `Update.exchange_of_rows`: a rewrite
-did not reduce a lambda. The proof is now an explicit equivalence chain.
-Language, LanguageRows, LanguageRank and Table compiled in that run. The
-full package audit and replay did not run, and no checked delivery is claimed.
-Compilation and replay use GitHub Actions only. The independent Challenge,
-comparator, default proof budgets, and audit/replay gates are unchanged.
+Use GitHub Actions only for Lean compilation and replay. The independent
+Challenge, comparator, default budgets and all acceptance gates are unchanged.
+The earlier c70f2a6, 2ded47e, de86b0a, 3cc9dbd and bc5d767 builds exposed
+localized rewrite, typing and normalization failures; these were repaired.
+Their runs are respectively 49268481857, 49272799667, 49273560579,
+49274235280 and 49275590894. The last compiled all table, quotient,
+Interface and InterfaceQuotient modules; only RawPA.rawInput timed out.
 
-The old concrete H6 representation cannot supply positive-width full
-satisfaction sets or the required rank levels. The new generic lemmas use
-an arbitrary ambient relation and the actual rank equations. No fixed-k
-or standard-width restriction is substituted for the internal width.
+Checked a569c9052ff8600d06154c571d9d10093c9a0b8e passed run
+49276903274, job 151609309381. Root verified the exact build, independent
+statement, joint import, declaration/axiom audit, full replay and fresh
+entry-point replay. Evidence artifact: 16749191370. The final comparator
+was skipped because the final solution is absent. This is a fully checked
+conditional table construction, not a completed TOP obligation.
+The next finite/record candidate 3d05a39331b23d59f64b8497a0ec74e8a70da532
+failed run 49279364973 on integration/TOP-2-records-1149 only at
+LanguageCuts.Five.cuts: default whnf timeout at lines 188 and 207, then the
+expected missing-constant cascade. The five cut proofs are now factored
+individually, using testSlice before filling any argument slots. Budgets
+are unchanged. The next combined candidate returns to integration/TOP-2.
+All changes after a569 await a successful combined check.
 
-## Construction now drafted
+At approximately 11:41 UTC the shared temporary filesystem filled, followed
+by an execution-host disconnect. All proof drafts had verified Git blobs.
+The finite batch is preserved through connector-created Git objects while
+the terminal is unavailable. Resume normal native git after recovery.
+Do not delete other sessions' files or cancel the current replay.
 
-`Language` and `FullTable` decode the full original tests. Language is
-constructed inside a genuine limit rank by one literal separation matrix.
-Its internal induction uses the appropriate separated set, without an
-external syntax recursion. Rank comparison derives source-level membership
-in the target from their actual histories, ordered indices, separation
-and foundation.
+## Mathematical construction
 
-`fullTableOfBox` constructs a full table from coherent partial calculations.
-The five needed cuts are given by actual finite-slot object-language
-formulas in `LanguageCuts`. No pre-existing truth relation is an input.
-`Assignments` constructs the set of all graph assignments via one power
-bound and the mapsTo separation instance. `Update` constructs coordinate
-replacement at arbitrary internal width and proves the actual quantifier
-clause, uniqueness and compatibility with transport.
+Language and FullTable exactly decode the original five constructors,
+leastness, pair domain and all assignment updates. The width is always an
+internal object. holds_language and holds_tarski are exact equivalences.
 
-`TableLow` bounds the source language, source table and assignment set
-inside the same target rank. `TableShift` constructs the target as the
-image of the source table, using explicitly stated preservation of four
-literal formulas. It separately proves that the same internal width and
-its members are fixed. These action tests are still obligations for the
-common representation; no transfer theorem is assumed completed.
+languageOfSeparation builds the least language in a genuine limit stage.
+Language.induct uses a separated object, not external syntax recursion.
+fullTableOfBox constructs the full table from compatible partial
+calculations using five fixed object-language separation matrices.
+Update constructs, identifies and transports assignment replacements,
+including repeated bound indices and the actual universal clause.
 
-`Quotient` lifts literal separation, rows and updates to the actual
-G.Level world. `QuotientPower` obtains powers and assignment collections
-from G.Arena.Language/Readable. The arena's strong raw shift and naming
-premises remain explicit, and are not asserted constructed for H6.
+Assignments.inLimit proves that every graph from an internal natural n
+into a limit stage W belongs to W. Its rangeMatrix separates indices i
+for which one B in W bounds all values below i. The empty case and both
+successor cases make the cut inductive: at a domain index use the unique
+value and RankBound.common; outside the domain retain the previous bound.
+Literal InOmega yields a bound at n, and assignmentsInStage puts the whole
+graph in W. An independent reviewer checked the exact matrix and both
+cases against the definitions. The proof uses no power set, regularity,
+extensionality, stage ordering, action or external finiteness.
 
-`Interpretation.Realization.reading` supplies the shared TOP3.Reading
-from the actual raw G.Level, upper/W equation and typed sim/Sim equation.
-`QuotientReading` discharges the upper and sim equations for the actual
-Raw.well/Raw.sim definitions using the existing LV decoders. It separately
-records that the old fixed H5 edge cannot support even a Reading; that
-obstruction is not used as a construction input.
-The unchanged `LTF/TOP3/Reading.lean` is reused from TOP-3 commit
-`579249132ea15240a016bf690c2005255bf6faae`; its generic interpretation
-proof is not reimplemented. Common interface coordination is in issue #1.
+Table.boxAtLimit therefore uses the carrier as its own entry bound.
+tablesAtLimits constructs one common language and both full tables from
+two limit histories, pairing and literal separation. It does not assert
+that the target satisfaction set belongs to its own carrier.
+The earlier source bounds, rank comparison, powers and TableShift remain
+available for their separate uses.
 
-## Further draft and second build
+## Finite resource specialization
 
-The complete construction batch is in `cda07d0396bb7a49292dcdcb5809121385b315ed`.
-The next candidate, `2ded47e33943d322e41b3fd8ea61b79180189d41`, ran as
-`49272799667`. It compiled the initial update repair, quotient reading,
-partial table compatibility, pure table tests and seven language modules.
-It found a reserved local identifier in TableBuild and a proof-irrelevant
-equality simplified to True in Quotient. Both are repaired in this batch.
-The entire package still awaits successful compilation, audit and replay.
+Describes now carries one concrete Scoped formula and an evaluation law
+for every domain and relation. Its syntax is independent of the arithmetic
+model, assignment and internal width, with no choice of formula codes.
 
-`Interface.hidden` constructs the exact PA three-witness choice from
-`Premises` and `Input`. `Interface.components` supplies T13–T17 in one
-shared cut; `Interface.tableProof` leaves exactly T18 on that same cut.
-The input contains representation and set/action resources, not a truth
-relation. The binder helpers now belong to the shared Reading module;
-the temporary copies of Critical, CriticalTest and RunPA have been removed.
+The seven tableMatrices are languageMatrix, Assignments.rangeMatrix,
+and five compiled cuts: overlap, completed domain, collected entries,
+insertion and extension. TableSeparation, fullTableAtLimitOfTests and
+tablesAtLimitsOfTests consume precisely this list. Broader wrappers remain.
 
-`QuotientSeparation` expresses each quotient cut as one literal raw
-separation matrix. `TableArena` derives the four TableShift tests from
-the actual raw arena action and its range representation. The raw arena
-premises and the connection to the fixed high sign remain open inputs.
+Quotient.rawMatrices adds four actual raw cuts (diagonal, flipped
+similarity, composition and extension) to the raw translation of each of
+the seven. Interface.rawTableMatrices_length records eleven.
+levelOfTests constructs the actual quotient from raw rows and those tests;
+quotientSeparationOfTests supplies its seven instances. Three uses of
+Level.pairing supply quotient ordered pairs without another good-label cut.
 
-## Third build and narrowed input
+Interface.RawPA.FixedProofs contains the row sequent and eleven PA
+separation sequents in the original context. fixedComponents uses these
+with five original domain/limit/rank sequents. No assumed language, truth
+set, power set or transfer conclusion is an input. This finite draft still
+requires Actions compilation, complete audit and replay.
 
-Candidate `de86b0aee1769c28c33bb09d88dad01a5dd071ee`, run `49273560579`,
-compiled the full table construction, its five literal separation matrices,
-rank comparison, quotient construction, quotient transfer and quotient powers.
-Remaining diagnostics were a target-bound name shadow, subtype type inference,
-a repeated upstream adjunction rewrite, and symbolic-matrix normalization in
-QuotientSeparation. The latter is factored through a separate formula parameter
-and an equality witness, with the original 200000-heartbeat budget unchanged.
+## Same reading and witnesses
 
-`Interface.componentsOfRaw` narrows the model input to raw rows, genuine raw
-separation, and either one raw subset collection of the named target W or
-four fixed action tests with the same graph/image. It constructs the raw
-G.Level from its four actual cut matrices, then the quotient Reading and
-both tables. The actual raw resources for the common TOP-1 relation and
-the fixed high-sign connection are still outstanding.
+Interpretation.Realization.reading constructs TOP3.Reading from the actual
+G.Level quotient, upper/W equation and typed sim/Sim equation. QuotientReading
+discharges the equations for Raw.well/Raw.sim using existing LV decoders.
+InterfacePA's literal raw reading is used only for the resource tests;
+outputs retain the original upper domain and quotient equality.
+Raw rows on every arithmetic label are sufficient, not necessary:
+a typed Arena Tag and quotient may instead supply the generic Input.
 
-## Fourth build and common interface update
+Interface.hidden makes the single three-witness choice after the width.
+components gives T13–T17 under cut a, the conjunction of typedTables,
+syntaxSet, sourceTable and targetTable. tableProof takes T18 on that same
+cut. Premises retains domain, both limits and both rank-stage sequents;
+ordering and graph laws remain separate transfer inputs.
 
-Candidate `3cc9dbd6d6d213ce2051803712f38cd724df7ac4`, run `49274235280`,
-compiled TableLow, TableCoding, TableShift, the literal raw cut matrices,
-levelOfSeparation and quotientSeparationAt. Its remaining TOP-2 diagnostics
-were two convenience-wrapper normalizations and dependent existential
-binders in TableArena. The wrappers now retain their matrix under an
-existential binder and the dependent binders are explicit. Proof budgets
-and all acceptance gates remain unchanged.
+TOP3.Reading is reused unchanged from
+579249132ea15240a016bf690c2005255bf6faae, including snoc/extend.
+Temporary Critical/CriticalTest/RunPA copies were removed.
+TableArena.push and shifted are public for TOP-3's requested T18 use.
+An external arena index never substitutes for the internal width or run length.
 
-TOP-3 moved snoc/extend to Reading at the revision above. TOP-2 now imports
-that exact file alone; its temporary critical-module dependency is removed.
-TableArena.push and TableArena.shifted are public at TOP-3's request, with
-unchanged types, for the agreement proof on the same tables.
+## Frontier and next work
 
-`Interface.RawPA.components` expresses the remaining raw requirements as
-PA derivations in the original context: row operations, each literal
-separation instance, and one subset collection for the named target W.
-The auxiliary raw reading is used only for those input formulas. The
-output uses the original upper domain and quotient similarity throughout.
-This module and the complete downstream audit/replay still await checks.
+The actual TOP-1 branch remains c28bca6, with no new representation recorded.
+Old H6 fails the required ranks and tables; old H5 cannot furnish this
+Reading. These obstructions are not construction inputs and do not weaken
+the independent Challenge.
 
-## Direct construction at each limit
+Arena.languageOf/level supplies Tag rows and separation once its naming
+laws are given, but an actual trial Arena and those laws are still absent.
+Integration/Records provides the concrete F.Schedule/FGConsumer.Names path.
+RecordCuts will compile the exact finite matrices to its signed Raw queries
+and use actual Available histories. Schedule rows, query histories/decoding
+and the arithmetic Reading remain obligations. Names.history is arbitrary
+in the current structure, so generic request availability cannot be inferred.
 
-Candidate `bc5d76731e91ce7a45bab6d206d0caa688e5812e` is submitted to run
-`49275590894`. All table, quotient and Interface/InterfaceQuotient modules
-compiled. Its sole source failure was normalization in RawPA.rawInput.
-That proof now applies soundness to an abstract formula before expanding
-the row syntax. The unchanged default budget and complete audit/replay
-will be checked again with the direct limit construction below.
+A complementary closed-test route inspects one decision for the conjunction
+of the eleven separation axioms. A stable decision or a late trial alone
+does not force its positive sign; the required exclusion must be proved
+from actual decoded trials. The one-point universal relation already shows
+that rows and abstract signed coverage alone cannot imply separation.
 
-The next draft removes the extra power/action input. `Assignments.inLimit`
-proves that every graph from an arbitrary internal natural n into a limit
-stage W belongs to W. Its literal rangeMatrix separates the indices i
-for which one B in W contains every graph value below i. The empty case
-and both successor cases make this cut inductive: at a domain index use
-the unique value and RankBound.common; outside the domain keep the old
-bound. The literal InOmega test yields the bound at n. assignmentsInStage
-then puts the graph itself in W. The proof and its exact matrix were
-independently checked against the definitions by the audit reviewer.
+Next: finish current replay and finite-draft diagnostics, discharge concrete
+trial resources, specialize the same binder to TOP-1's K,l,r,V,W,e, and let
+TOP-3 prove agreement for those very tables with one target assignment
+chosen before the formula. The fixed high-sign connection remains open.
+T13–T17, TOP and the final equivalence are unfinished.
 
-`Table.boxAtLimit` uses W as its own entry bound. `tablesAtLimits` chooses
-one language and two full tables from just two limit stages, pairing and
-literal separation. `Interface.Premises` now retains only domain, both
-limits and both rank-stage sequents. `Interface.Support` contains pairing
-and separation; `Interface.RawPA.Proofs` contains raw rows and separation.
-The older power and action lemmas remain available for their separate
-uses. No pre-existing satisfaction relation or external syntax recursion
-is assumed. These new reductions still await Actions verification.
+## Record and sign draft
 
-## Remaining obligations
+The finite batch is preserved at 8ca0dbaae85da56e9db5b143f30372ff79c77174
+on checkpoints/TOP-2-20261214-1146. RecordCuts now compiles B.Fm to the
+actual FGConsumer.Names signed Raw syntax, using its zero and explicit
+Rows premise for equality. query_iff identifies each bounded matrix;
+rawTests and support consume the actual Available histories for those
+eleven queries. quotientPreserves uses exactly Names.shift from graphInLevel.
 
-1. Fix every Actions diagnostic and record exact successful checks.
-2. Supply the raw row and separation PA derivations for the actual common
-   representation, then specialize Interface.RawPA.components.
-3. Obtain TOP-1's same K, l, r, V, W, e and both limit-rank witnesses.
-   No new TOP-1 delivery is recorded at the latest queue check.
-4. Let TOP-3 use these very tables and one transported assignment chosen
-   before the formula, then connect the fixed high-sign consumer.
+LanguageSigns forms one closed conjunction of the eleven separation axioms.
+RecordSigns.common reads its positive and negative statuses on every late
+D.run realization. ofCutoff needs a real negative-sign exclusion on trials
+of the original condition. Neither theorem proves that exclusion. Independent
+review checked that stable decision has not been confused with positive truth.
+These two new modules and the finite descriptor reduction await Actions.
 
-T13–T17, the H6 consumer and the final equivalence remain open.
+## Local pairs and finite record readback
+
+The insertion matrix already among the seven tests suffices to construct
+the ordered pairs needed inside either limit carrier. TableSeparation.pairs
+handles both the existence of an empty row and the degenerate alternative.
+In the latter case the last graph argument lies in every row, the other
+singleton arguments coincide with it, and graph functionality identifies
+the output. No foundation or extra global pairing law is assumed.
+
+Table.boxOfTests and tablesOfTests remove the global pair input.
+The narrower InputOfTests and componentsOfTests consume TableSeparation.
+The exact a569 Support, Input, construct, atWidth, hidden and components
+signatures are retained: TOP-3 still uses Support.pairs and its complete
+separation scheme for other purposes. The old APIs delegate to the new
+proofs through Support.tests. Fixed raw tests use the smaller path; the
+old raw full-scheme path retains its original output. The earlier tablesAtLimits signatures are preserved
+for TOP-3, which merged checked a569 in 339f97399dddec38fd7bbd2deb31970058727a6c.
+
+LanguageRecord builds the E.atom_record for a finite movement-invariant
+relation on Cell times Fin edge.width. The record retains the query syntax
+and projected parameter block. RecordView.compare uses the same actual
+schedule edge, link, body sign and operation sign. A Decoder and View
+are explicit inputs: the new operation reader has not been identified
+with the actual old PA record decoder. In particular the E.Coded equality
+restriction cannot simply be relabelled as this nonfunctional reader.
+
+RecordSigns.conflictOfFailure fixes one of the eleven matrices, its
+parameters and its bound before a candidate record is proposed. For every
+record, it gives opposite read/body signs jointly stable on all late runs.
+Readback chooses an actual picked history before y, with a length bound
+allowed to depend on y. ofReadback combines one sufficiently late trial
+with RecordView.compare. The fixed label, picked history and concrete View
+remain to be constructed. This is an exact sufficient input, not an assumed
+unconditional separation proof.
+
+Live queue 75d8f780d686ec4e72a5f242f97893ac175b1058 read: the author directs
+EXPORT to hand remaining TOP-1 work to UG2-c57c after its check. Existing
+TOP-1 ownership remains until that handoff; TOP-2 and TOP-3 are unchanged.
+A direct quotient of the actual typed labels is being investigated using
+the existing invariant and similarity laws. It may remove the raw all-label
+requirements; the shared ranks and fixed high consumer still must be met.
+
+## Typed labels in the original PA context
+
+InterfaceTyped.Laws.reading constructs the quotient of the actual upper
+labels by the supplied similarity test. Its membership relation permits
+different representatives. Four original PA laws suffice: guarded
+reflexivity, Rows.mirror, Rows.compose and the existing a.Invariant. Their
+semantic equations supply the exact TOP3.Reading, including onto and both
+representative-change directions. Two independent reviews checked the
+parent direction in mem_iff and all six original witness slots.
+
+Typed.adjacent supplies those four laws for H6.adjacent at any height term,
+reusing its checked reflexivity and invariant. This does not supply its
+missing ranks or separation instances and does not remove its obstructions.
+
+For context6 a Γ P = P :: Top.raised (a.represented :: Γ) 6, Typed.input_iff
+equates InputOfTests with seven actual PA separation sequents under those
+four laws and the existing domain sequent. Typed.test interprets the
+closed ZF separation axiom by the exact Top.interpret at the original six
+slots. There is no untyped all-label quotient or extra raw closure input.
+Typed.components consumes those tests and the same five Premises. The
+seven sequents and both actual rank histories are still to be supplied.
+
+The finite E record and all local pair/typed changes are in the same next
+candidate. No successful check or unconditional TOP-2 delivery is claimed
+until the corresponding run and original-context inputs are established.
+
+## CI8 diagnostics
+
+Candidate a487cef0b28de1a5cab656a14364b82cf8485926, run 49284713668,
+job 151636267776, compiled the factored LanguageCuts, local pairing,
+TableLow, compatible Interface, InterfaceTyped, InterfaceQuotient,
+InterfacePA, RecordCuts and LanguageRecord. LanguageSigns alone failed:
+the empty-list Iff proof had a tactic parsing issue, and the cons case
+normalized the large separation predicate while splitting membership.
+
+The repair separates the two empty-list branches and factors the cons
+equivalence over an abstract predicate before specializing it. All
+budgets, formula definitions and mathematical statements are unchanged.
+RecordFailure and the joint audit/replays still await this next run.

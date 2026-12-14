@@ -14,7 +14,7 @@ open LTF.H6.Rank (Rule SubsetOf)
 open LTF.TOP2 (separate)
 variable {α : Type} {r : α → α → Prop} {U i f g X : α} {θ : Nat → α}
 
-variable (sep : ∀ p, B.Valid r (B.ZAx.sep p).form)
+variable (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) (cuts : Cuts r)
   (reg : Minimal r) (extn : ∀ {x y}, (∀ z, r z x ↔ r z y) → x = y)
   (rows : G.Rows r)
 
@@ -51,8 +51,8 @@ theorem append (f i X : α) :
       · exact ⟨z,(hg z).mpr (.inl m),b⟩
       · exact ⟨p,(hg p).mpr (.inr rfl),hp⟩
 
-include sep reg extn rows in
-theorem Collected.extend (c : Collected r f i U) (ord : G.Ordinal r i)
+include cuts reg extn rows in
+theorem Collected.extendAt (c : Collected r f i U) (ord : G.Ordinal r i)
     (all : Earlier r i U) (last : Rule r f i X) : H6.Rank.Stage r i X := by
   obtain ⟨D,s⟩ := Critical.adjoin rows i i
   obtain ⟨g,pairs,read⟩ := append rows f i X
@@ -72,7 +72,7 @@ theorem Collected.extend (c : Collected r f i U) (ord : G.Ordinal r i)
     · obtain ⟨Y,yu,st⟩ := all j ji
       refine ⟨Y,(keep j ji Y).mp ((c.iffAt _ _).mpr ⟨ji,yu,st⟩),?_⟩
       intro Z e
-      exact uniqueValue sep reg extn (ord.down ji) st
+      exact uniqueValueAt cuts reg extn (ord.down ji) st
         ((c.iffAt j Z).mp ((keep j ji Z).mpr e)).2.2
     · subst j
       refine ⟨X,atEnd,?_⟩
@@ -83,21 +83,28 @@ theorem Collected.extend (c : Collected r f i U) (ord : G.Ordinal r i)
   · intro j Y e
     rcases (read j Y).mp e with old|⟨eq,h⟩
     · have ji := ((c.iffAt _ _).mp old).1
-      exact ruleOfEntries (Collected.laws sep reg extn c ord all _ _ old)
+      exact ruleOfEntries (Collected.lawsAt cuts reg extn c ord all _ _ old)
         (fun k kj => keep k (ord.1 _ ji _ kj))
     · subst j
       subst Y
       exact ruleOfEntries last keep
 
 include sep reg extn rows in
-theorem assemble (ord : G.Ordinal r i) (full : Full r U) (all : Earlier r i U) :
-    ∃ X, SubsetOf r X U ∧ H6.Rank.Stage r i X := by
-  obtain ⟨f,c⟩ := collect sep rows i U
-  obtain ⟨X,sub,h⟩ := Collected.next sep c full
-  exact ⟨X,sub,Collected.extend sep reg extn rows c ord all h⟩
+theorem Collected.extend (c : Collected r f i U) (ord : G.Ordinal r i)
+    (all : Earlier r i U) (last : Rule r f i X) : H6.Rank.Stage r i X :=
+  Collected.extendAt (Cuts.ofAll sep) reg extn rows c ord all last
 
-def existsStage : Scoped 1 :=
-  existsF (B.EmbeddingFormula.rankStage (u (0 : Fin 1)) (fresh 1))
+include cuts reg extn rows in
+theorem assembleAt (ord : G.Ordinal r i) (full : Full r U) (all : Earlier r i U) :
+    ∃ X, SubsetOf r X U ∧ H6.Rank.Stage r i X := by
+  obtain ⟨f,c⟩ := collectWithCuts cuts rows i U
+  obtain ⟨X,sub,h⟩ := Collected.nextWithCuts cuts c full
+  exact ⟨X,sub,Collected.extendAt cuts reg extn rows c ord all h⟩
+
+include sep reg extn rows in
+theorem assemble (ord : G.Ordinal r i) (full : Full r U) (all : Earlier r i U) :
+    ∃ X, SubsetOf r X U ∧ H6.Rank.Stage r i X :=
+  assembleAt (Cuts.ofAll sep) reg extn rows ord full all
 
 theorem existsAt : Holds r θ existsStage.body ↔ ∃ X, H6.Rank.Stage r (θ 0) X := by
   simp only [existsStage,holds_ex,H6.Rank.stageAt,read_new,read_old]
@@ -107,15 +114,15 @@ theorem existsAt : Holds r θ existsStage.body ↔ ∃ X, H6.Rank.Stage r (θ 0)
 def ReflectsStage (r : α → α → Prop) (U : α) :=
   ∀ j, r j U → (∃ X, H6.Rank.Stage r j X) → ∃ X, r X U ∧ H6.Rank.Stage r j X
 
-include sep reg extn rows in
-theorem atCut (cut : Separator.Cut r U i) (ord : G.Ordinal r i)
+include cuts reg extn rows in
+theorem atCutWithCuts (cut : Separator.Cut r U i) (ord : G.Ordinal r i)
     (full : Full r U) (refl : ReflectsStage r U) :
     ∃ X, SubsetOf r X U ∧ H6.Rank.Stage r i X := by
-  obtain ⟨D,h⟩ := separate (sep (.neg existsStage.body)) (fun _ => i) i
+  obtain ⟨D,h⟩ := separate (p := (.neg existsStage.body)) (cuts .absent) (fun _ => i) i
   have row (j) : r j D ↔ r j i ∧ ¬ ∃ X, H6.Rank.Stage r j X :=
     (h j).trans (and_congr Iff.rfl (not_congr
       (existsAt (r := r) (θ := setAt (fun _ => i) 0 j))))
-  refine assemble sep reg extn rows ord full ?_
+  refine assembleAt cuts reg extn rows ord full ?_
   intro j ji
   apply refl j ((cut j).mp ji).1
   apply Classical.byContradiction
@@ -127,8 +134,14 @@ theorem atCut (cut : Separator.Cut r U i) (ord : G.Ordinal r i)
     have li := ord.1 _ ki _ lk
     apply refl l ((cut l).mp li).1
     exact Classical.byContradiction (fun no => least l lk ((row l).mpr ⟨li,no⟩))
-  obtain ⟨Y,_,st⟩ := assemble sep reg extn rows (ord.down ki) full early
+  obtain ⟨Y,_,st⟩ := assembleAt cuts reg extn rows (ord.down ki) full early
   exact miss ⟨Y,st⟩
+
+include sep reg extn rows in
+theorem atCut (cut : Separator.Cut r U i) (ord : G.Ordinal r i)
+    (full : Full r U) (refl : ReflectsStage r U) :
+    ∃ X, SubsetOf r X U ∧ H6.Rank.Stage r i X :=
+  atCutWithCuts (Cuts.ofAll sep) reg extn rows cut ord full refl
 
 #print axioms assemble
 #print axioms atCut

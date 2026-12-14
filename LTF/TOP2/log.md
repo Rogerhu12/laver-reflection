@@ -5,3 +5,34 @@
   for the requested T18 reuse. Candidate bc5d767 is in run 49275590894.
   Drafted the independently reviewed assignment bound at a limit stage;
   the resulting table binder needs raw rows and separation only.
+
+- T2-Q, 2026-12-14 11:41 UTC: reduced to seven fixed quotient matrices,
+  eleven raw matrices and raw rows; all formula codes are model independent.
+  The preceding a569c90 build/joint/audit passed and replay is running.
+  Temporary disk exhaustion and host disconnect prevented native git;
+  verified draft objects are preserved remotely while work continues.
+
+- T2-Q, 2026-12-14 11:49 UTC: drafted the exact FGConsumer query compiler
+  and the common closed-test sign reduction. Record availability and actual
+  negative-sign exclusion remain open. Preserve the preceding replay while
+  checking the next candidate on an auxiliary TOP-2 integration branch.
+
+- T2-Q, 2026-12-14 12:13 UTC: root verified full a569c90 success, including
+  both replays and artifact 16749191370. Final comparator skipped; TOP open.
+  Preserved the current 3d05a39 run. Added the independently reviewed local
+  pairing proof, narrower seven-test support, finite E record, and exact
+  simultaneous conflict/readback argument. These changes await CI.
+  Read the directed TOP-1 handoff at queue 75d8f78; assignments unchanged.
+
+- T2-Q, 2026-12-14 12:19 UTC: CI7 failed at LanguageCuts.Five.cuts default
+  whnf budget; split the five proofs without changing limits. Preserved
+  the exact a569 full-support API used by TOP-3 and added the narrow
+  seven-test path. Constructed the quotient directly from typed-label
+  congruence, with the exact seven PA sequents characterized in the
+  original six-witness context. Root and both reviewers checked the
+  semantic direction, original slots and explicit residual assumptions.
+
+- T2-Q, 2026-12-14 12:24 UTC: CI8 compiled every new structural, pairing,
+  typed-reading and finite-record module; repaired only LanguageSigns'
+  empty-list branch and cons-predicate normalization. Submitted the
+  minimal fix before adding new substantive constructions.
