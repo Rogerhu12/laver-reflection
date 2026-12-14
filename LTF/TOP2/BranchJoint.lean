@@ -146,8 +146,8 @@ theorem priced (R : Branch.Slots.Layout M (Point c.series P))
   obtain ⟨_,x,y,tail,z,u,_,xy,yt,_,win,code,bound,signed,clauses,orig,named⟩ :=
     Branch.Raw.settle B C room full offer (rules g hd) (Point.frame c.series P).split
       (fun _ _ => trivial)
-      (fun a _ e => (tests c.series P v hd a).pos.stable e)
-      (fun a _ e => (tests c.series P v hd a).neg.stable e)
+      (by intro a _ w u e t; exact (tests c.series P v hd a).pos.stable e t)
+      (by intro a _ w u e t; exact (tests c.series P v hd a).neg.stable e t)
       ⟨w₀,w₁,path,trivial⟩
   change ∃ j, Row T h j ∧ y.col = image T j (c.series.col y.time) ∧
     z = addr y.time j y.arg at code
@@ -258,9 +258,9 @@ noncomputable def columns (g : Good L (Env.edit p d) atom v d) (hd : lt d H)
   offAt := by
     intro Y c h r w u edit
     refine ⟨?_,readNegative g hd (Env.carryOff p d Y) h h r (w := w) (u := u) edit.1 edit.2.1 edit.2.2⟩
-    have move := Env.positiveOffBy g hd h r
-    exact ⟨fun yes => move (w := w) (u := u) trivial edit trivial yes,
-      fun yes => move (w := u) (u := w) trivial (Branch.Slots.reverse (layout L p d) edit) trivial yes⟩
+    exact ⟨fun yes => Env.positiveOffBy g hd h r (w := w) (u := u) trivial edit trivial yes,
+      fun yes => Env.positiveOffBy g hd h r (w := u) (u := w) trivial
+        (Branch.Slots.reverse (layout L p d) edit) trivial yes⟩
   shiftedAt := by
     intro X Y a c ha hc r w u edit
     exact readNegative g hd (Env.carryRename p d X Y) ha hc r (w := w) (u := u)
@@ -313,7 +313,9 @@ theorem offers (g : Good L (Env.edit p d) atom v d) (hd : lt d H)
       exact ⟨_,(hull L (Env.slots p d) (le_of_lt (affordable hd low))
         (Pos v c)).deny.reject L tall⟩
     obtain ⟨B,opp⟩ := second
-    exact (A c).reject.branch opp (P := prior ps A a) left right
+    intro w u path ok
+    exact (A c).reject.branch opp (P := prior ps A a) (n := n)
+      (by intro x y e t; exact left e t) (by intro x y e t; exact right e t) path ok
   · intro i q θ hp ha
     have low := below ha (Branch.Raw.cmd hp θ)
     obtain ⟨K,U⟩ := g.universal (x := Branch.Raw.binder i)
@@ -324,8 +326,10 @@ theorem offers (g : Good L (Env.edit p d) atom v d) (hd : lt d H)
       exact ⟨fun ⟨z,edit,_,bad⟩ => ⟨z,edit,bad⟩,
         fun ⟨z,edit,bad⟩ => ⟨z,edit,trivial,bad⟩⟩
     · intro n left right
+      intro w u path ok
       exact U.rejects.branch (A (Branch.Raw.run (.all i q) θ)).reject
-        (P := prior ps A (Branch.address (.all i q) θ)) left right
+        (P := prior ps A (Branch.address (.all i q) θ)) (n := n)
+        (by intro x y e t; exact left e t) (by intro x y e t; exact right e t) path ok
   · intro a c _ _ bad w u path neg
     exact (A c).reject.now (P := (A a).neg) bad path neg
 
@@ -351,7 +355,7 @@ theorem onBad (ps : List Fm) (ρ : Fin 8 → M)
       let c := (Command.checked η ok).2.toChain
       let d := Demand.depth (Bill.schedule ps) ρ k
       let D := Names.domain (Command.actual η ok) p d
-      ∃ (hd : lt d (η 27)) v i j a u,
+      ∃ (hd : lt d (η 27)) (v i j a u : M),
         Branch.Good Branch.Trial.cover ρ (η 32) (pack (input η)) ∧
         Names.written c.series p v d ∧
         Logic d (Test.top (Point.frame c.series D)) (tests c.series D v hd)

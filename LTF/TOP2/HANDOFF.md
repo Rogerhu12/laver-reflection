@@ -201,3 +201,15 @@ the original five terms from this one signal. LanguageUpperCut states the
 exact PA equivalence between hit and the hidden original two-limit,
 aboveOmega,order,targetRank fields, without a prior Late or quotient input.
 This narrows the real supplier; it does not supply that upper stage or T18.
+
+## Exact first Full build and minimal repair
+
+362f877a1cac6d6bf119bf720cd1ef55b47549d1,
+run49364226252/job151919353748, failed in two root files: the same explicit
+point/binder elaboration issues in BranchJoint, and LanguageFullCover's
+last implicit Closes endpoints versus explicit Valid endpoints.
+Use reviewed Joint b0751a661e38b9fb9cc051a4efbb8e3ce5b8ec87 and introduce
+the two points, path and negative premise before the unchanged opened call.
+Every original formula, positive cost, same-table interpretation and default
+budget is preserved. Later Full dependents were blocked; this exact repaired
+joint still needs every current gate. No new rank positivity is credited.

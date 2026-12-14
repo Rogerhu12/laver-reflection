@@ -241,7 +241,8 @@ theorem fullCover (tbl : Certified c g p v d) (logic : Legal c g p v hi)
       (num 11) (num formula.code) := by
   rw [formula,rawCode] at lo ⊢
   have ne {a b : Nat} (h : a ≠ b) : (num a : M) ≠ num b := fun e => h (num_inj.mp e)
-  exact opened tbl logic mark lo (ne (by decide)) (ne (by decide)) (ne (by decide))
+  intro w z path no
+  exact opened tbl logic mark lo (ne (by decide)) (ne (by decide)) (ne (by decide)) path no
 
 theorem cover {α : Type} {r : α → α → Prop} (h : B.Valid r formula) (x : α) :
     ∃ a, r x a ∧ G.Closed r a := by

@@ -317,3 +317,9 @@
   Main9220719 and TOP-2 01645ee native pulls had empty README diffs; queue
   row30b51d15 preserves new conversion acceptance. Restarted research
   workers from saved Git objects after an environment metadata refresh.
+
+- T2-Q: Full362f877 completed its first build. The only roots are the
+  already-reviewed BranchJoint explicit binders and Cover's final
+  implicit-to-explicit Valid application. Make those exact changes and
+  retain every formula, cost and original dependency. Actual same-table
+  cover/boxes and upper-stage consumer still require the repaired gates.
