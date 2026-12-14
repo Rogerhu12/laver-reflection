@@ -5,8 +5,7 @@ import LTF.C.Growth
 single representative and its output exist. This is independent of the
 external existence of the embedding. -/
 namespace LTF.C.Hilbert.C2.Recognition.Junk
-open LTF.C.Hilbert
-open LTF.C.Hilbert.Formula
+open Formula
 open Restriction (unordered)
 open Height (T F)
 open Descent (edge R)

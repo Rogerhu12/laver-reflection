@@ -3,8 +3,7 @@ import LTF.C.RecognitionCases
 /-! Two set constructions for the old-trace test.
 Both rules are ordinary ZF trees, with no assumptions on a model. -/
 namespace LTF.C.Hilbert.C2.Recognition.Junk
-open LTF.C.Hilbert
-open LTF.C.Hilbert.Formula
+open Formula
 open Restriction (unordered)
 
 theorem clearSlots {n : Nat} {Γ : List Formula}

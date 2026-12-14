@@ -2,8 +2,7 @@ import LTF.C.RecognitionAdjunction
 
 /-! Adding one non-pair preserves every visible cell. -/
 namespace LTF.C.Hilbert.C2.Recognition.Junk
-open LTF.C.Hilbert
-open LTF.C.Hilbert.Formula
+open Formula
 open Restriction (unordered)
 open Height (pairAt cell D F describes memberOfValue inSquare)
 

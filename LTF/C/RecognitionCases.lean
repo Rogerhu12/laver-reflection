@@ -13,8 +13,7 @@ end LTF.C.Hilbert.C2.Recognition
 
 /-! The old formula is frozen for the contamination regression. The positive test uses the repaired height formula. -/
 namespace LTF.C.Hilbert.C2.Recognition.Guard
-open LTF.C LTF.C.Hilbert
-open LTF.C.Hilbert.Formula
+open Formula
 open Height (clean F pool describes D T tests cell lookup memberOfValue inSquare)
 open Descent (edge R)
 
