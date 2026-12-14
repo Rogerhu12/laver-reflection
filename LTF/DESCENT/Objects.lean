@@ -35,11 +35,13 @@ theorem pairSet (x y : Base M) :
     ∃ p : Base M, ∀ z, rel z p ↔ z = x ∨ z = y := by
   obtain ⟨p,d,e⟩ := Names.doubleton x.property y.property
   refine ⟨⟨p,d⟩,fun z => ?_⟩
-  exact (e z.val).trans (or_congr Subtype.ext_iff.symm Subtype.ext_iff.symm)
+  have eq (u v : Base M) : u.val = v.val ↔ u = v :=
+    ⟨fun h => Subtype.ext h,fun h => congrArg Subtype.val h⟩
+  exact (e z.val).trans (or_congr (eq z x) (eq z y))
 
 theorem singleSet (x : Base M) : ∃ p : Base M, ∀ z, rel z p ↔ z = x := by
   obtain ⟨p,e⟩ := pairSet x x
-  exact ⟨p,fun z => (e z).trans or_self⟩
+  exact ⟨p,fun z => (e z).trans ⟨fun h => h.elim id id,Or.inl⟩⟩
 
 /-- Any bottom name containing every positive internal numeral is an
 infinite ordinal. It contains zero and all its members are ordinals. -/

@@ -27,7 +27,7 @@ theorem noUnion (M : Type) [Ops M] [IsPA M] : Refuted M .union := by
   obtain ⟨s,hs⟩ := singleSet p
   obtain ⟨a,ha⟩ := pairSet (naturals M) s
   have rule : ∀ a : Base M, ∃ y, ∀ x, rel x y ↔ ∃ t, rel t a ∧ rel x t := by
-    simp only [ZAx.form,B.holds_exF,B.holds_iffF,B.holds_andF,Holds] at h
+    simp only [ZAx.form,B.holds_exF,B.holds_iffF,B.holds_andF,B.Fm.Holds] at h
     exact h
   obtain ⟨y,hy⟩ := rule a
   apply avoid y
@@ -40,7 +40,7 @@ theorem noPower (M : Type) [Ops M] [IsPA M] : Refuted M .power := by
   obtain ⟨θ,h⟩ := realization ZAx.power.form g
   obtain ⟨p,hp,avoid⟩ := missingSingleton (M := M)
   have rule : ∀ a : Base M, ∃ y, ∀ x, rel x y ↔ ∀ t, rel t x → rel t a := by
-    simp only [ZAx.form,B.holds_exF,B.holds_iffF,Holds] at h
+    simp only [ZAx.form,B.holds_exF,B.holds_iffF,B.Fm.Holds] at h
     exact h
   obtain ⟨y,hy⟩ := rule (naturals M)
   apply avoid y
