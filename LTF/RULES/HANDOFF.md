@@ -1688,3 +1688,8 @@ The new module is awaiting its own remote CI. It does not claim unrestricted che
 `OnePoint` and `OnePointLogic` introduce a diagnostic interpretation of the original internal raw syntax: equality is true, membership false, and each universal reads its body. The clauses and substitution theorem use the actual RawFold/RawSubst executions and PA strong induction on arbitrary internal codes. All seven original logical cases, arbitrary-register fixed catalogue channels, accepted logical suffixes, MP and generalization are covered. This is not a model of full ZF, a replacement H6 reader, or an Origin proof. The next use is exact low-peak original Source/Checked/finalAt analysis; original nonlogical and arithmetic obligations remain.
 
 These three new files await their own whole-tree remote validation. Original tags 3/4/6 remain open, and RULES ownership remains C2-374e.
+
+
+### Exact e2723 build repair
+
+Run `49392422727`, job `152019938748`, compiled `RankTailNegativeSource` and `OnePoint` and printed only the three permitted axioms for their endpoints. It failed in `OnePointLogic.lean:36` because this import environment does not provide the `by_contra` tactic. The single contraposition proof is changed to explicit `Classical.byContradiction` followed by `intro`; all theorem statements and budgets are unchanged. Dependent temporary `sorryAx` messages in that failed build are not acceptance evidence. Full gates await the corrected commit.

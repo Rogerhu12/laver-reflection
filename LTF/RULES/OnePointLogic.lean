@@ -33,7 +33,8 @@ theorem contraposition (a b : M) :
   intro arrow
   apply (implication ..).mpr
   intro ha
-  by_contra no
+  apply Classical.byContradiction
+  intro no
   exact (negative a).mp (mp arrow ((negative b).mpr no)) ha
 
 theorem self (x a : M) : Holds (atom 3 (atom 4 x a) a) :=
