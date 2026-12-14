@@ -71,7 +71,9 @@ theorem naturalBound (i : Nat) :
   · exact Nat.le_trans (naturalSmall ⟨i,small⟩) (by omega)
   · have literal : OperationSyntax.natural i =
         LTF.C.Statement.inductiveAtZero.change 0 i :=
-      LTF.UD1.GraphNat.literal (⟨i,Nat.lt_succ_self i⟩ : Fin (i+1)) (by omega)
+      LTF.UD1.GraphNat.literal (⟨i,Nat.lt_succ_self i⟩ : Fin (i+1)) (by
+        change 8 ≤ i
+        omega)
     rw [literal]
     have fixed : LTF.C.Statement.inductiveAtZero.bound = 8 := by decide
     exact changeBound _ 0 i (i+16) (by rw [fixed]; omega) (by omega)

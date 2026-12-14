@@ -70,11 +70,11 @@ theorem changeOutside (p : Formula) (i j v : Nat)
   | imp p q ih jh =>
     have fp : p.occurs v = false := by
       cases h : p.occurs v with
-      | false => exact h
+      | false => rfl
       | true => simp [Formula.occurs,h] at fresh
     have fq : q.occurs v = false := by
       cases h : q.occurs v with
-      | false => exact h
+      | false => rfl
       | true => simp [Formula.occurs,h] at fresh
     simp [Formula.change,Formula.occurs,ih fp,jh fq]
   | all x p ih =>

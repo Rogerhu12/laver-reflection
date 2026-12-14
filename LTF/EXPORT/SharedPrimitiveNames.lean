@@ -121,7 +121,7 @@ theorem uniqueNamesOfSafe (k : Operations.Kind) (z w : Nat)
           Ne.symm zx,Ne.symm zy,Ne.symm xy])
         (by simp [LTF.B.Fm.setAt,atBinder,zx,zy,xy,zw,xw,yw,
           Ne.symm zx,Ne.symm zy,Ne.symm xy])
-        (by simp [LTF.B.Fm.setAt,atBinder])
+        (by simp [LTF.B.Fm.setAt,atBinder] <;> rfl)
     · change eq _ _ = eq _ _
       simp [atBinder,zw]
 
