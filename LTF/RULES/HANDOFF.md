@@ -994,3 +994,17 @@ factory. It restricts the actual Mask and table to the prefix already
 proved extendible, rather than claiming the larger representing prefix
 is extendible. This supplies the real descent witness needed to keep the
 original refutation priority fixed.
+
+ReadyRefutation discharges the actual preparation and first-cut premises
+from one ReadyPriority minimum and the original Best, producing a literal
+higher Used-0 source. In particular the prepared degree is strictly below r.
+PinnedReady proves that the original prepared key and degree themselves
+form a minimum over all histories of the final strengthened pinned family.
+A supposed smaller responder yields, via a real minimum and PinnedCofinal,
+a smaller original ReadyPriority witness. No graph coefficient changes.
+GapPatch reconstructs strict intermediate-rank local CheckedFamilies from
+the actual old table, its own clauses and source gap. The three patched
+low-rule families are proved internally. PinnedGapRead consumes this real
+local table in an actually pinned positive parent's body response, with
+the query box fixed before the gap threshold and later response mask.
+The remaining conditional cut and all exact Origin goals stay open.
