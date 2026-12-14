@@ -51,15 +51,18 @@ theorem Rep.project (d : Rep L A U) (e : Edit P) (z : M) :
     exact ⟨_,⟨_,_,_,_,rfl,rfl,g,alt⟩,(d g).mpr hit⟩
 
 theorem Rep.both (a : Rep L A U) (b : Rep L B V) :
-    Rep L (A.both B) (fun z => U z ∧ V z) :=
-  fun f => and_congr (a f) (b f)
+    Rep L (A.both B) (fun z => U z ∧ V z) := by
+  intro i j x f
+  exact and_congr (a f) (b f)
 
-theorem Rep.weaken (a : Rep L A U) (k : le r v) (b : le v H) : Rep L (A.weaken k) U :=
-  fun f => a (f.cut b k)
+theorem Rep.weaken (a : Rep L A U) (k : le r v) (b : le v H) : Rep L (A.weaken k) U := by
+  intro i j x f
+  exact a (f.cut b k)
 
 theorem Rep.change (a : Rep L A U) (eq : ∀ z, Admits L P r z → (V z ↔ U z)) :
-    Rep L A V :=
-  fun f => (eq _ ⟨_,_,_,rfl,f⟩).trans (a f)
+    Rep L A V := by
+  intro i j x f
+  exact (eq _ ⟨_,_,_,rfl,f⟩).trans (a f)
 
 theorem Rep.test (a : Rep L A U) (hr : le r H) (w : Point L P)
     (row : Row T h j) (src : w.col = image T j (L.col w.time)) :

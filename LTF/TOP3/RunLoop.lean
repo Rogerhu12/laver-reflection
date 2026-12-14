@@ -38,7 +38,7 @@ private theorem leWitness (ρ : Fin n → M) (x y : Term n) :
   simp only [B.Order.le,sat_ex,sat,val_lift,val]
   rfl
 
-theorem fromLoop (u : Runs a x d) (v : Runs b x k) (h : Loop f x d k y) :
+theorem fromLoop [IsPA M] (u : Runs a x d) (v : Runs b x k) (h : Loop f x d k y) :
     Runs (.prim a b f) x y := by
   unfold Runs
   rw [Raw.A.graph]
@@ -49,6 +49,7 @@ theorem fromLoop (u : Runs a x d) (v : Runs b x k) (h : Loop f x d k y) :
 
 variable [IsPA M]
 
+omit [IsPA M] in
 theorem loopZero (f : Raw.A) (x d : M) : Loop f x d (num 0) d :=
   fun _ h => h.1
 
@@ -62,43 +63,61 @@ theorem loopStep (a : Loop f x d k y) (b : Runs f (pair x (pair k y)) z) :
 
 theorem loopTotal (r : ∀ w : M, ∃ z, Runs f w z) (x d k : M) : ∃ y, Loop f x d k y := by
   have defn := loopDef f x d
-  apply induction_on (P := fun i => ∃ y, Loop f x d i y) k (by definable)
+  have dp : Definable (fun i => ∃ y, Loop f x d i y) := by
+    unfold Definable
+    apply dp_ex
+    exact app₂ (R := Loop f x d) defn (dt_var 1) (dt_var 0)
+  apply induction_on k dp
   · exact ⟨_,loopZero f x d⟩
   · rintro i ⟨y,g⟩
     obtain ⟨z,w⟩ := r (pair x (pair i y))
     exact ⟨z,loopStep g w⟩
+
+omit [IsPA M] in
+private theorem makeHd (h : Runs a x (pair p q)) : Runs a.hd x p := by
+  unfold Runs
+  rw [Raw.A.graph]
+  simp only [Raw.bindOne,Raw.proj,↓reduceIte,satUnion,sat_ex,sat_and,
+    satGraph,sat,valPair,val_lift,val]
+  exact ⟨_,h,.inr ⟨q,rfl⟩⟩
+
+omit [IsPA M] in
+private theorem makeTl (h : Runs a x (pair p q)) : Runs a.tl x q := by
+  unfold Runs
+  rw [Raw.A.graph]
+  simp only [Raw.bindOne,Raw.proj,Bool.false_eq_true,↓reduceIte,satUnion,
+    sat_ex,sat_and,satGraph,sat,valPair,val_lift,val]
+  exact ⟨_,h,.inr ⟨p,rfl⟩⟩
+
+omit [IsPA M] in
+private theorem makePair (h : Runs a x p) (g : Runs b x q) :
+    Runs (.pair a b) x (pair p q) := by
+  unfold Runs
+  rw [Raw.A.graph]
+  simp only [Raw.bindTwo,Raw.bindOne,sat_ex,sat_and,satGraph,sat,valPair,val_lift,val]
+  exact ⟨p,h,q,g,rfl⟩
+
+omit [IsPA M] in
+private theorem makeComp (h : Runs a x y) (g : Runs f y z) :
+    Runs (.comp f a) x z := by
+  unfold Runs
+  rw [Raw.A.graph]
+  simp only [Raw.bindOne,sat_ex,sat_and,satGraph,val_lift,val]
+  exact ⟨y,h,g⟩
 
 private def lifted (f : Raw.A) : Raw.A :=
   .prim Raw.A.id.tl.hd Raw.A.id.tl.tl (.comp f (.pair Raw.A.id.hd.hd Raw.A.id.tl))
 
 private theorem extract (h : Loop f x d k y) :
     Runs (lifted f) (pair x (pair d k)) y := by
-  have w : Runs Raw.A.id.tl (pair x (pair d k)) (pair d k) := by
-    unfold Runs
-    rw [Raw.A.graph]
-    simp only [Raw.bindOne,Raw.proj,Bool.false_eq_true,↓reduceIte,satUnion,
-      sat_ex,sat_and,satGraph,sat,valPair,val_lift,val]
-    exact ⟨pair x (pair d k),rfl,.inr ⟨x,rfl⟩⟩
-  have hm : Runs Raw.A.id.tl.hd (pair x (pair d k)) d := by
-    unfold Runs
-    rw [Raw.A.graph]
-    simp only [Raw.bindOne,Raw.proj,↓reduceIte,satUnion,sat_ex,sat_and,
-      satGraph,sat,valPair,val_lift,val]
-    exact ⟨_,w,.inr ⟨_,rfl⟩⟩
-  have hn : Runs Raw.A.id.tl.tl (pair x (pair d k)) k := by
-    unfold Runs
-    rw [Raw.A.graph]
-    simp only [Raw.bindOne,Raw.proj,Bool.false_eq_true,↓reduceIte,satUnion,
-      sat_ex,sat_and,satGraph,sat,valPair,val_lift,val]
-    exact ⟨_,w,.inr ⟨_,rfl⟩⟩
-  apply fromLoop hm hn
+  have seed : Runs Raw.A.id (pair x (pair d k)) (pair x (pair d k)) := rfl
+  apply fromLoop (makeHd (makeTl seed)) (makeTl (makeTl seed))
   intro s t
   refine h s ⟨t.1,?_⟩
   intro i hi z w r g
-  apply t.2 i hi z w r
-  obtain ⟨u,hu,hf⟩ := runComp g
-  obtain ⟨p,q,hp,hq,e⟩ := runPair hu
-  rwa [e,hdOf (p := x) (q := pair d k) (fun _ h => fstOf h) hp,sndOf hq] at hf
+  have src : Runs Raw.A.id (pair (pair x (pair d k)) (pair i z))
+      (pair (pair x (pair d k)) (pair i z)) := rfl
+  exact t.2 i hi z w r (makeComp (makePair (makeHd (makeHd src)) (makeTl src)) g)
 
 theorem loopUnique (u : Loop f x d k y) (v : Loop f x d k z) : y = z :=
   runsUnique (extract u) (extract v)

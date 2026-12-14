@@ -43,7 +43,7 @@ theorem moveMem (f : Faithful R)
         subst l
         exact f.back _ _ _ t e
       rw [H6.Names.comparable,H6.Names.comparable,before,before,order _ _ _ _ t e,eq]
-    · exact iff_of_false (notBag ..) (notBag ..)
+    · exact iff_of_false (notBag _ _ _) (notBag _ _ _)
   · rw [mem_bag,mem_bag]
     exact g.real f.defin f.single f.back p
 
