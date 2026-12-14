@@ -1646,3 +1646,14 @@ MinimumWindow now combines the genuine minimum with the actual safe continuation
 NegativeLiteral extends the real top cofactor to the code of not U. Bounded comprehension changes exactly U and not U, keeps all other bits, and preserves the actual checked table. The proof derives the necessary constructor-size bounds, rather than assuming that no affected dependency exists. With actual leaf sources, a genuine LocalForces of not U and a true body in one actual table yields an actual negative U source. The alternative keeps precisely the original not-U cutoff, without pretending that the body has acquired a smaller-cut certificate.
 
 These two additions await remote verification. The next substantive use is to turn actual forced negative literals with a QF body into genuine lower certificates, and to resolve the observed-profile reconstruction. Matrix clock/consumer drafts remain under cross-branch coordination. All three original Origins remain open and owned by C2-374e; no main or shared CI change.
+
+
+### Literal cofactor elaboration fix and actual negative rank cut (2026-12-14 20:46 UTC)
+
+Run `49387557042`, job `152002631999`, compiled MinimumWindow at default budgets with the three permitted axioms. NegativeLiteral had exactly two dependent rewrite elaboration errors caused by local aliases for the universal and its negation. Both casts now name the actual alias type explicitly. The failed run is not an acceptance; no mathematical input or budget changed.
+
+NegativeCut consumes the literal cofactor in a genuine construction. selectedCounter takes one actual Mask, one actual common checked table and a genuine negative-literal force. If an actual negative source exists, it uses that source's selector. Otherwise the cofactor forces the body's bit false at the current assignment, and the assignment's current binder lookup supplies a permitted selector; same-key coherence transfers the false body through the actual least update. It does not infer a selector from an arbitrary false universal bit.
+
+For a QF body, rankCut starts from RankedLive at the old support boundary and Joint only at that boundary. It chooses one actual atomic Family, keeps the exact strict slices and source inclusion, reads the selected body as false by actual QF semantics, and calls negativeLower with genuine atomic supports. Its output is a negative universal singleton with RankedLive at the successor of that universal's actual degree. Arbitrary old histories and general quantified bodies remain outside this theorem's claim.
+
+The corrected cofactor and new cut await full remote checks. The original three Origins remain open; continuing the remaining actual reconstruction.

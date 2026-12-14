@@ -135,11 +135,11 @@ theorem fillNegativeUniversal
     constructor
     · intro yes
       exact put c small (.inl ⟨(table.1.2 c small).1 yes,
-        fun equal => notPositiveLiteral (equal ▸ yes)⟩)
+        fun equal => notPositiveLiteral (show mark p literal e from equal ▸ yes)⟩)
     · intro no yes
       rcases get c yes with old | equal
       · exact (table.1.2 c small).2 no old.1
-      · exact unmarked (equal ▸ no)
+      · exact unmarked (show mark s head e from equal ▸ no)
   refine ⟨u,⟨⟨laws,assertions⟩,?_,?_,?_,?_,?_⟩,present,denied,same⟩
   · intro x y b d small wf safe run
     exact (same _ small (tagDifferent (tag := 3) (other := 4) (by decide))
