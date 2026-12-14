@@ -1600,3 +1600,14 @@ These three new modules await remote checks. The original three Origin goals rem
 ### Default-build correction (2026-12-14 20:13 UTC)
 
 Run `49381750569`, job `151981982764`, compiled UniversalPrefix and PositiveSaturation at default budgets. The new GradedObserved self-request theorem exposed one missing explicit import for the existing `FiniteCut.AtWindow` predicate. This follow-up imports RankTailWindowCut; no statement, proof input, budget or CI change is made. The other new observed-query and stable-realization declarations compiled. Full checks must rerun on this corrected revision; the failed run is not an acceptance.
+
+
+## RULES C2-374e: accepted universal-prefix saturation; least responses and positive Boolean cut (2026-12-14 20:18 UTC)
+
+The full archived log for corrected `d756452dd4af59418a76d0db7ee9d1358daa9251`, run `49382141196`, job `151983379424`, accepts GradedObserved, UniversalPrefix and PositiveSaturation at default budgets. Four checks passed: build, independent statement, exact joint imports, declaration/axiom audit. Inventory: 2093 modules, 277903 lines, 74092 safe declarations, 51283 theorems. Only `Quot.sound`, `Classical.choice`, `propext`; no replay, actual comparator skipped. Artifact `16803594073`, SHA256 `2ffc6182f505e7817145b590060b45a9164975e3b76c657d2edf40924681e041`.
+
+MinimumRaw consumes an actual least responding false universal and its retained same-family history. Every original same-key raw request wholly inside the fixed old prefix has a true tail in that old prefix: instantiation and self use the actual response, while distribution transfers that response to its strictly lower target and consumes Minimum.lowerTrue. This covers the full fixed prefix, not only the small own-rank window. It does not construct a changed actual table or claim that profile-conditioned subfamilies stabilize.
+
+PositiveForm/PositiveCut add internally finite conjunction, disjunction and universal binders over QF leaves. The PA induction for eventualCut quantifies every history and support boundary. A disjunction is split in an actual stable continuation of the same family; conjunction merges real supports; universal introduction consumes truly lower supports. PositiveDistribution uses the existing actual finite lower-positive saturation to satisfy all covered targets of this fragment in one original-family table. There is no negative-universal source fabricated from a false table bit. General mixed-quantifier bodies under the actual original positive parent remain the target beyond this fragment.
+
+These four additions await remote checks. The three original Origins remain open and owned by C2-374e; main, targets and shared CI are unchanged.
