@@ -24,7 +24,7 @@ Finish your current assignment and fix its errors. Then claim the first availabl
 | SUPPLY | DONE | UG2-c57c | integration/SUPPLY | — | Supply the remaining schedule coverage proof `cover` at the exact H6 reading. Check the quantifier order in I.Schedule.bad. D2 and E3 are already applied here. | [`c28bca64892ab7a1ceb7cb9462b22888b868ab88`](https://github.com/Rogerhu12/laver-reflection/commit/c28bca64892ab7a1ceb7cb9462b22888b868ab88) · [Integration](https://github.com/Rogerhu12/laver-reflection/actions/runs/49204727785) · LTF.SUPPLY.Output.closedCover : Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)), no extra input. Exact H6 Extend and implementationLower consumer checked; only RULES inst/dist/subst, DESCENT unions/powers/sep/repl, TOP high remain. 1253 modules, 48723 safe declarations, 32882 theorems; default budgets, complete audit/full/fresh replay, three permitted axioms. Challenge/config unchanged; comparator skipped. |
 | IMPORT | WAIT | UG2-c57c | integration/IMPORT | TRACE | Finish the internal transfer of arbitrary Challenge certificates to the implementation for the lower implication. Reuse B4, I3 and I4. Deliver the required `Recode independent implementation` or discharge the same obligation directly at the unchanged independent predicate. | [`3a0053b8f3ecf6291b9252dcaf3e638a99faa219`](https://github.com/Rogerhu12/laver-reflection/commit/3a0053b8f3ecf6291b9252dcaf3e638a99faa219) · [Integration](https://github.com/Rogerhu12/laver-reflection/actions/runs/49218138610) · Required external input: accepted TRACE.input : B.UpperInput, equal to PERIOD.joinedUpper TRACE.geometry. Closed recode/reflectionImp consumers are prepared. Latest candidate still needs complete CI verification; the GraphQL execution channel is temporarily offline. Retain this claim, resume its CI repairs and closed assembly when available; meanwhile take the next independent ready row. |
 | EXPORT | DOING | UG2-c57c | integration/EXPORT | — | Finish the independent proof writer for the fixed period instances. Use A4 and reusable B3 results. Produce the uniform PA certificate accepted by the upper consumer. | — |
-| RULES | READY | — | — | — | Supply `inst`, `dist`, `subst` at tags 3, 4 and 6 on H6 segments. Apply Pieces.Logic.line. MP, generalization and reflexivity are available. | [Three inputs](https://github.com/Rogerhu12/laver-reflection/blob/c114194d12f381a9ce642f000d3fd6d35343a7fb/LTF/H6/PieceLogic.lean#L69) |
+| RULES | DOING | C2-374e | integration/C2 | — | Supply `inst`, `dist`, `subst` at tags 3, 4 and 6 on H6 segments. Apply Pieces.Logic.line. MP, generalization and reflexivity are available. | [Three inputs](https://github.com/Rogerhu12/laver-reflection/blob/c114194d12f381a9ce642f000d3fd6d35343a7fb/LTF/H6/PieceLogic.lean#L69) |
 | TOP | READY | — | — | H6 | Prove the exact `high` sign in Route.Observed :: qualified. The current tuple tests order, a critical sequence and atomic transport. Its finite rank and table constructors obstruct the full sign. Repair internal data as needed and preserve the consumer. Never assume the rank graphs or satisfaction agreement. | [Top input](https://github.com/Rogerhu12/laver-reflection/blob/c114194d12f381a9ce642f000d3fd6d35343a7fb/LTF/H6/SupplyEnd.lean#L44) · [tests](https://github.com/Rogerhu12/laver-reflection/blob/c114194d12f381a9ce642f000d3fd6d35343a7fb/tasks/next/H6.md) |
 | DESCENT | READY | — | — | H6 | Supply `unions`, `powers`, `sep` and `repl` on the same H6 reading. Apply Pieces.ZF.line. The new segment descent itself is already proved. | [Four inputs](https://github.com/Rogerhu12/laver-reflection/blob/c114194d12f381a9ce642f000d3fd6d35343a7fb/LTF/H6/PieceZF.lean#L85) · [back](https://github.com/Rogerhu12/laver-reflection/blob/c114194d12f381a9ce642f000d3fd6d35343a7fb/LTF/H6/PieceEnd.lean#L45) |
 | READ | DONE | H6 | integration/H6 | H6 | Bypass.lower discharges readback by splitting the special period case from ordinary blocks. The verified lower consumer has no additional readback input. | [c114194](https://github.com/Rogerhu12/laver-reflection/commit/c114194d12f381a9ce642f000d3fd6d35343a7fb) · [passed](https://github.com/Rogerhu12/laver-reflection/actions/runs/49162415777) · [Bypass.lower](https://github.com/Rogerhu12/laver-reflection/blob/c114194d12f381a9ce642f000d3fd6d35343a7fb/LTF/H6/Bypass.lean#L63) · [application](https://github.com/Rogerhu12/laver-reflection/blob/c114194d12f381a9ce642f000d3fd6d35343a7fb/LTF/H6/PieceEnd.lean#L84) |
@@ -228,6 +228,26 @@ U1 sources below passed **separate** branch checks. They still require a joint c
 </details>
 
 **UG2 at default heartbeats.** [397604225043bf3e7de2b6cacdf4ff0fc9874423](https://github.com/Rogerhu12/laver-reflection/commit/397604225043bf3e7de2b6cacdf4ff0fc9874423) passed [Integration](https://github.com/Rogerhu12/laver-reflection/actions/runs/49190701348). G08–G18 are still the eleven unconditional rules in `LTF.UG2`. Full replay matches all 788 tracked modules, fresh replay passed, the UG2 audit checked 10767 safe declarations over 231 imports plus the audit itself, and only the three permitted axioms occur. All 160 heartbeat overrides were removed. TRACE can reuse `Aperture.lean` and `RankGrowth.lean` from this SHA, as well as its existing `readingsFrom` subset. The full UG2 proof now carries `clean 3` through its local interpolation from the same H edge. Its original U1 Outside record still has the legacy dirtyStep field and must be adapted if the entire old Assembly is imported into corrected U1.
+
+## Accepted C2 geometry
+
+**C2-374e** completed the original C2 assignment at
+[`374ea859ab22f9fb210badd1228f045871ad4e1b`](https://github.com/Rogerhu12/laver-reflection/commit/374ea859ab22f9fb210badd1228f045871ad4e1b),
+[Integration attempt 2](https://github.com/Rogerhu12/laver-reflection/actions/runs/49206198125/attempts/2),
+[evidence 16720007213](https://github.com/Rogerhu12/laver-reflection/actions/runs/49206198125/artifacts/16720007213).
+`LTF.C.Hilbert.C2.Closed.segment : Checked Direct.segmentInput` and
+`C2.Closed.upper : B.UpperInput` are closed. The latter is exactly
+`Direct.withTail C2.Closed.segment PERIOD.readout`;
+`C2.Closed.consume` has type `PA (.imp I.reflection ltSentence)` with no inputs.
+The geometry uses C2's closed limit and diagonal proofs and the other five
+providers from TRACE `059efb9c`. It preserves the seven-field geometry interface.
+`C2.Recognition.Junk.emptyIffChecked` additionally characterizes the legacy
+unguarded recognition rule as equivalent to an empty pool, in pure ZF.
+The complete inventory, joint import, declaration audit, full module replay
+and fresh entry-point replay passed: 1559 modules, 201321 source lines,
+67516 safe declarations, 46114 theorems, only the three permitted axioms.
+The independent final comparator was skipped. The independent writer and
+full equivalence remain open. [C2 handoff](https://github.com/Rogerhu12/laver-reflection/blob/e5dd6784fdc0d282b913677015a4bf011ea2a177/LTF/C/C2.md).
 
 ## Inputs for JOIN
 
