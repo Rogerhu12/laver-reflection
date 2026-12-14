@@ -2,7 +2,8 @@ import LTF.EXPORT.TranslationTermWriter
 import LTF.EXPORT.TranslationRelatedMatrix
 
 namespace LTF.EXPORT.Translation
-open LTF.A.Model LTF.A (Tm Bd Block)
+open LTF.A.Model
+open LTF.A (Tm Bd Block)
 open LTF.B.Recode LTF.B.FromTape LTF.B.FromTape.Translate
 open LTF.EXPORT.Logical
 variable {M : Type} [Ops M] [IsPA M]
@@ -22,23 +23,24 @@ theorem MatrixRoom.here {n r d : Nat} {p : Bd n} (h : MatrixRoom r d p) : d < r 
   | all _ _ _ | ex _ _ _ => exact h.1
 
 instance matrixRoomDecidable {n : Nat} (r d : Nat) (p : Bd n) :
-    Decidable (MatrixRoom r d p) := by
-  induction p generalizing d with
-  | bot =>
-    change Decidable (d < r)
-    infer_instance
-  | eq t u | lt t u =>
-    change Decidable (TermRoom r d t ∧ TermRoom r (d+1) u)
-    infer_instance
-  | imp p q ih jh | conj p q ih jh =>
-    change Decidable (MatrixRoom r d p ∧ MatrixRoom r d q)
-    letI := ih d
-    letI := jh d
-    infer_instance
-  | all t p ih | ex t p ih =>
-    change Decidable (d < r ∧ TermRoom r (d+1) t ∧ MatrixRoom r (d+1) p)
-    letI := ih (d+1)
-    infer_instance
+    Decidable (MatrixRoom r d p) :=
+  match p with
+  | .bot => by
+      change Decidable (d < r)
+      infer_instance
+  | .eq t u | .lt t u => by
+      change Decidable (TermRoom r d t ∧ TermRoom r (d+1) u)
+      infer_instance
+  | .imp p q | .conj p q => by
+      change Decidable (MatrixRoom r d p ∧ MatrixRoom r d q)
+      letI := matrixRoomDecidable r d p
+      letI := matrixRoomDecidable r d q
+      infer_instance
+  | .all t p | .ex t p => by
+      change Decidable (d < r ∧ TermRoom r (d+1) t ∧ MatrixRoom r (d+1) p)
+      letI := matrixRoomDecidable r (d+1) p
+      infer_instance
+termination_by structural p
 
 def MatrixComparison {n : Nat} (C : M) (r d : Nat) (p : Bd n) (y : M) :=
   ∃ f, Written (LTF.H.pack 1 [num d,y,f]) ∧

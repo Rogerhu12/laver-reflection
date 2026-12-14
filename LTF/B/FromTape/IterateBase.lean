@@ -1,4 +1,5 @@
 import LTF.B.FromTape.IterateMove
+import LTF.B.FromTape.OperationGraphIndex
 
 /-! The initial value of multiplication is zero. The initial
 value of exponentiation is one. The latter has a compact numeral
@@ -58,7 +59,16 @@ private def initial : High (fromB rawAdd) Assemble.implementation := by
     (Seq.mp.liftTree Reverse.result).mp Seq.top
   exact ⟨k.intro.intro.proof,r.first.intro.proof,z.intro.intro.proof⟩
 
-def plus : High rawPlus targetPlus := Move.matchBoth initial rfl rfl
+/-- The implementation's fresh scope starts at 33; the target's starts
+at 40. The free graph arguments stay 31, 0 and 32. -/
+private theorem implementationNames :
+    Body.Witness.Index.indices id Assemble.implementation =
+      Body.Witness.Index.indices id targetPlus :=
+  OperationIndex.addition (31 : Fin 33) 0 32 (31 : Fin 40) 0 32
+    id id rfl rfl rfl
+
+def plus : High rawPlus targetPlus :=
+  Move.matchBoth initial rfl implementationNames
 
 #print axioms zero
 #print axioms unit

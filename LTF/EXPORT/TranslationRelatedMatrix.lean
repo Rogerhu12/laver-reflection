@@ -20,6 +20,12 @@ theorem memberKernel (nc : Named (num r) C) (x y : Nat) (hx : x < r) (hy : y < r
   Related.refl nc.1 (Formed.member _ _) (Self.member _ _)
     (Absent.member (different hx) (different hy))
 
+private theorem sourceConjunction (p q : M) :
+    Source.andS p q = andCode p q := rfl
+
+private theorem sourceExistential (x p : M) :
+    Source.exS x p = notCode (universal x (notCode p)) := rfl
+
 namespace Related
 
 theorem atom (rel : M → M → M) (nc : Named (num r) C) (n : Nat)
@@ -35,7 +41,7 @@ theorem atom (rel : M → M → M) (nc : Named (num r) C) (n : Nat)
 theorem restrict (nc : Named (num r) C) (n : Nat) (hn : n < r) (hs : n+1 < r) :
     Related C r (Graph.restrict (num n)) (Graph.restrict (num n)) := by
   have h := (natKernel nc n (n+2) hn).conj (memberKernel nc n (n+1) hn hs)
-  simpa only [Graph.restrict,numeral] using h
+  simpa only [Graph.restrict,numeral,sourceConjunction] using h
 
 theorem univ (nc : Named (num r) C) (n : Nat) (hn : n < r) (hs : n+1 < r)
     (p : Related C r a b) (q : Related C r c d) :
@@ -58,7 +64,7 @@ theorem binder (nc : Named (num r) C) (n : Nat) (hn : n < r)
     Related C r (Graph.binder (num n) a) (Graph.binder (num n) b) := by
   have h := (natKernel nc n (n+1) hn).conj p
   have out := h.«exists» (num n) nc (different hn)
-  simpa only [Graph.binder,numeral] using out
+  simpa only [Graph.binder,numeral,sourceConjunction,sourceExistential] using out
 
 end Related
 end LTF.EXPORT.Translation

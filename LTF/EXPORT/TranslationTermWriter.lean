@@ -4,7 +4,8 @@ import LTF.EXPORT.TranslationParameter
 the exact arithmetic substitution certificate and an independent
 two-way comparison under the shared numeral. -/
 namespace LTF.EXPORT.Translation
-open LTF.A.Model LTF.A (Tm)
+open LTF.A.Model
+open LTF.A (Tm)
 open LTF.B.Recode LTF.B.FromTape.Translate
 open LTF.EXPORT.Logical
 variable {M : Type} [Ops M] [IsPA M]
@@ -21,20 +22,21 @@ theorem TermRoom.here {n r z : Nat} {t : Tm n} (h : TermRoom r z t) : z < r := b
   | succ _ | add _ _ | mul _ _ | pow _ _ => exact h.1
 
 instance termRoomDecidable {n : Nat} (r z : Nat) (t : Tm n) :
-    Decidable (TermRoom r z t) := by
-  induction t generalizing z with
-  | var _ | zero =>
-    change Decidable (z < r)
-    infer_instance
-  | succ t ih =>
-    change Decidable (z < r ∧ TermRoom r (z+1) t)
-    letI := ih (z+1)
-    infer_instance
-  | add t u ih jh | mul t u ih jh | pow t u ih jh =>
-    change Decidable (z < r ∧ TermRoom r (z+1) t ∧ TermRoom r (z+2) u)
-    letI := ih (z+1)
-    letI := jh (z+2)
-    infer_instance
+    Decidable (TermRoom r z t) :=
+  match t with
+  | .var _ | .zero => by
+      change Decidable (z < r)
+      infer_instance
+  | .succ t => by
+      change Decidable (z < r ∧ TermRoom r (z+1) t)
+      letI := termRoomDecidable r (z+1) t
+      infer_instance
+  | .add t u | .mul t u | .pow t u => by
+      change Decidable (z < r ∧ TermRoom r (z+1) t ∧ TermRoom r (z+2) u)
+      letI := termRoomDecidable r (z+1) t
+      letI := termRoomDecidable r (z+2) u
+      infer_instance
+termination_by structural t
 
 def TermComparison {n : Nat} (C : M) (r d : Nat) (t : Tm n) (y : M) :=
   ∀ z, d ≤ z → 2 ≤ z → TermRoom r z t →
@@ -48,6 +50,9 @@ private theorem numNode (k x y : Nat) :
     (num (A.Code.cons k (A.Code.cons x y)) : M) = node k (num x) (num y) := by
   rw [num_pair,num_pair]
   rfl
+
+private theorem sourceEquality (x y : M) :
+    LTF.B.FromTape.Source.equal x y = eqCode x y := rfl
 
 private theorem variableComparison {C k : M} {r d : Nat}
     (input : NumeralInput k r C) (i : Fin (1+d)) :
@@ -81,7 +86,7 @@ private theorem variableComparison {C k : M} {r d : Nat}
       .inr ⟨num 0,k,depth,gets_pack (ext k Fin.elim0) 0,hy⟩⟩⟩)),?_⟩
     intro z hz ht room
     have out := input.value ⟨s,hs,hy⟩ z ht room (numericBound hz)
-    simpa only [Shared.termCode,if_neg hi] using out
+    simpa only [Shared.termCode,if_neg hi,sourceEquality] using out
 
 /-- The external recursion is only over the fixed source term. Each
 nonstandard substituted numeral is handled by NumeralInput.value. -/
