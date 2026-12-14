@@ -14,11 +14,38 @@ def RowShape (y : M) :=
   (∃ i k, y = ord i k) ∨ (∃ s, y = bag s) ∨
   ∃ i k, lt (num 0) i ∧ y = stageTag i k
 
-theorem stageMemberDef : Definable₂ (StageMember (M := M)) := by
-  have md := FiniteGraph.memDef (M := M)
-  have rd := rankDef (M := M)
-  unfold StageMember Cut stageTag Names.ord Names.bag Names.boundary bit pair S
+private theorem cutBinaryAux (R E : M → M → Prop)
+    (hr : Definable₂ R) (he : Definable₂ E) :
+    Definable₂ (fun i x => ∃ v, R x v ∧ E v i) := by
   definable
+
+theorem cutBinary : Definable₂ (Cut (M := M)) :=
+  cutBinaryAux _ _ rankDef FiniteGraph.memDef
+
+private theorem ordRowDef (E : M → M → Prop) (he : Definable₂ E) :
+    Definable₂ (fun x y => ∃ i k, y = ord i k ∧ E x y) := by
+  unfold Names.ord pair
+  definable
+
+private theorem bagRowDef :
+    Definable₂ (fun (x y : M) => ∃ s, y = bag s ∧ bit s x) := by
+  unfold Names.bag bit pair S
+  definable
+
+private theorem stageRowDef (C : M → M → Prop) (hc : Definable₂ C) :
+    Definable₂ (fun x y => ∃ i k, lt (num 0) i ∧ y = stageTag i k ∧
+      C (ord i k) x) := by
+  unfold stageTag Names.boundary Names.ord pair S
+  definable
+
+private theorem rowUnionDef (A B C : M → M → Prop)
+    (ha : Definable₂ A) (hb : Definable₂ B) (hc : Definable₂ C) :
+    Definable₂ (fun x y => A x y ∨ B x y ∨ C x y) := by
+  definable
+
+theorem stageMemberDef : Definable₂ (StageMember (M := M)) :=
+  rowUnionDef _ _ _ (ordRowDef _ FiniteGraph.memDef) bagRowDef
+    (stageRowDef _ cutBinary)
 
 theorem stageAt (i k : M) :
     ∃ y, RowShape y ∧ Value Typed Seed y (ord i k) ∧
