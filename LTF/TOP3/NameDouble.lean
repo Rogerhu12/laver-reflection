@@ -71,7 +71,7 @@ theorem makePair (hc : lt (existsC k (quant r (pairBody i j k r))) d)
 
 theorem doubleton (hc : lt (pairCode i j k r) d)
     (ik : i ≠ k) (jk : j ≠ k) (ir : i ≠ r) (jr : j ≠ r) (kr : k ≠ r) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 11) (pairCode i j k r) := by
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 11) (pairCode i j k r) := by
   apply f.validAll (k := 10) hc
   apply f.validAll (k := 9) (subLow hc)
   apply validAt
@@ -81,7 +81,7 @@ theorem doubleton (hc : lt (pairCode i j k r) d)
   exact makePair g hd f (subLow (subLow hc)) ik jk ir jr kr a b e
 
 theorem pairs (hc : lt (num B.ZAx.pair.form.code) d) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 11) (num B.ZAx.pair.form.code) := by
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 11) (num B.ZAx.pair.form.code) := by
   have eq : (num B.ZAx.pair.form.code : M) = pairCode (num 0) (num 1) (num 2) (num 3) :=
     H6.Literal.pairLabelCode
   rw [eq] at hc ⊢

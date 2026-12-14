@@ -56,17 +56,17 @@ theorem emptyYes (hc : lt (quant k (opposite (holds k i))) d) (ne : i ≠ k)
   exact (signs L p v hd _).neg.stable step no
 
 theorem emptyCode (hc : lt (existsC i (quant k (opposite (holds k i)))) d) (ne : i ≠ k) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 3)
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 3)
       (existsC i (quant k (opposite (holds k i)))) := by
   apply validAt
   intro w z step
   have low := lt_of_lt_of_le p w.front.start
   obtain ⟨u,hit,b⟩ := install (y := beta (num 0)) w (exLow hc).1
     ⟨w.front.bound (zero_le _),betaDepth low⟩
-  exact f.exLater (k := 1) hc step hit fun e => emptyYes g hd f (exLow hc).2 ne b e
+  exact f.exLater (k := 1) hc step hit fun {z} e => emptyYes g hd f (exLow hc).2 ne b e
 
 theorem empty (hc : lt (num B.ZAx.empty.form.code) d) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 3) (num B.ZAx.empty.form.code) := by
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 3) (num B.ZAx.empty.form.code) := by
   have eq : (num B.ZAx.empty.form.code : M) =
       existsC (num 0) (quant (num 7) (opposite (holds (num 7) (num 0)))) :=
     H6.Literal.emptyLabelCode

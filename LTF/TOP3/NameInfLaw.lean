@@ -22,7 +22,7 @@ include g f
 
 theorem infinityCode (p₁ : lt (num 1) h) (hc : lt (inductiveSet i j k r) d)
     (ij : i ≠ j) (ik : i ≠ k) (jk : j ≠ k) (jr : j ≠ r) (kr : k ≠ r) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 17) (inductiveSet i j k r) := by
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 17) (inductiveSet i j k r) := by
   unfold inductiveSet at hc ⊢
   apply validAt
   intro w z step
@@ -38,7 +38,7 @@ theorem infinityCode (p₁ : lt (num 1) h) (hc : lt (inductiveSet i j k r) d)
   · exact closureYes g hd f p₁ (conjLow l).2 ij ik jk jr kr a m
 
 theorem infinity (p₁ : lt (num 1) h) (hc : lt (num B.ZAx.infinity.form.code) d) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 17) (num B.ZAx.infinity.form.code) := by
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 17) (num B.ZAx.infinity.form.code) := by
   have eq : (num B.ZAx.infinity.form.code : M) =
       inductiveSet (num 6) (num 4) (num 5) (num 7) := H6.Free.Infinity.label
   rw [eq] at hc ⊢

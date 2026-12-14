@@ -49,12 +49,12 @@ theorem compareRows (hc : lt (sameness i j k) d) (ik : i ≠ k) (jk : j ≠ k)
       (.inr ⟨memYes g hd w₂ installed bw r₂,memNo g hd w₁ installed aw r₁⟩))
 
 theorem extensional (hc : lt (extCode i j k) d) (ik : i ≠ k) (jk : j ≠ k) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 7) (extCode i j k) := by
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 7) (extCode i j k) := by
   have a := subLow hc
   have b := subLow a
   apply f.validAll (k := 6) hc
   apply f.validAll (k := 5) a
-  rw [Valid,numeral 4]
+  rw [LTF.TOP3.Command.Valid,numeral 4]
   apply (f.imp b).introduce (n := num 4)
   intro w y step hit
   obtain ⟨x,hx⟩ := get w (varLow hc)
@@ -63,7 +63,7 @@ theorem extensional (hc : lt (extCode i j k) d) (ik : i ≠ k) (jk : j ≠ k) :
   exact (signs L p v hd _).reject.clash (eqYes g hd (argR b) hx hz eq) hit.2
 
 theorem extensionality (hc : lt (num B.ZAx.ext.form.code) d) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 7) (num B.ZAx.ext.form.code) := by
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 7) (num B.ZAx.ext.form.code) := by
   have eq : (num B.ZAx.ext.form.code : M) = extCode (num 0) (num 1) (num 2) :=
     H6.Free.extLabel
   rw [eq] at hc ⊢

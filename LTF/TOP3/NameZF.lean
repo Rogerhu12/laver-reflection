@@ -17,7 +17,7 @@ theorem literals (g : written L p v d) (hd : lt d H)
     (f : Logic d (Test.top (frame L p d)) (signs L p v hd) (edits T p d).under)
     (p₁ : lt (num 1) h) (no : ¬ (High.Contains d .union ∨ High.Contains d .power))
     (hit : Wire.Occurs d q (one 7 z)) (ok : Checked (singleton q (one 7 z)) q) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (Wire.price q (one 7 z)) q ∨
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (Wire.price q (one 7 z)) q ∨
       ZF.Variable q z := by
   have low := lt_of_lt_of_le (Wire.checkedLow ok) (belowHost hit)
   rcases ZF.narrow no hit ok with a|a|a|a|a|other

@@ -31,7 +31,7 @@ theorem checkedTape : Checked (tape M) (claim M) := single instanceZF
 theorem notValid (g : written L p v d) (hd : lt d H)
     (f : Logic d (Test.top (frame L p d)) (signs L p v hd) (edits T p d).under)
     (low : lt (claim M) d) (hi : lt (num 2) h) (len : le (add (num 28) n) l) :
-    ¬ Valid (Test.top (frame L p d)) (signs L p v hd) n (claim M) := by
+    ¬ LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) n (claim M) := by
   intro ok
   obtain ⟨x,a,_⟩ := Names.seed L p d
   obtain ⟨w,z,e,_⟩ := Point.start L (domain T p d) a len

@@ -26,7 +26,7 @@ include g f
 
 
 theorem regularity (hc : lt (num B.ZAx.foundation.form.code) d) :
-    Valid (Test.top (frame L p d)) (signs L p v hd) (num 8) (num B.ZAx.foundation.form.code) := by
+    LTF.TOP3.Command.Valid (Test.top (frame L p d)) (signs L p v hd) (num 8) (num B.ZAx.foundation.form.code) := by
   rw [regLabel] at hc ⊢
   unfold regCode at hc ⊢
   apply f.validAll (k := 7) hc
