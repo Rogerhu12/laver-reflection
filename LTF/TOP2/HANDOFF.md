@@ -11,7 +11,8 @@ were rechecked remotely at 12:25 UTC while the host was offline; still c28bca6
 with unchanged content. This later check is not described as a native pull. Read root README, live queue,
 tasks/next/H6.md, tasks/next/L1.md, the exact consumer and H6 obstructions.
 Claim: 28bf2ed1ca4b6da1459caa40718bf0b8791e421d. Queue update:
-3521de54786abd11a0ddd9bdbea861323f17b6f0, exact-tip update. Issue comment 7699322408.
+0792772eadc72584fdc95d83b2647fdb33062791, exact-tip update after rereading
+6cb5ce3 when another session advanced the queue. Issue comment 7699574507.
 Issue #1 coordinates the shared witnesses. Queue note 95a5a2a is read:
 a new representation must account for the fixed high sign and lower consumer.
 
@@ -366,3 +367,50 @@ new observation using a supplied table at each edge. It does not prove
 that this observation is the pre-existing N.atom3/N.op, that a picked
 history is available, or that one PA table covers an unbounded run.
 The direct compiler and selected readback connection remain active work.
+
+## CI11 repair and direct matrix evaluation
+
+Candidate bf444c08542c40a00f69c878ba283cd846fc9064, run 49290695995,
+job 151657065994, compiled InterfacePullback, LabelOperation and
+LabelBounds. LanguageLabelPA failed at two dependent-if reductions
+and one dependent-arity rewrite. The repair uses direct case splits
+and function congruence with the exact finite-domain type.
+InterfacePadding failed at a hidden beta reduction and timed out in
+the final PA list wrapper. The repair exposes the conjunction before
+rewriting, then proves a generic test-list wrapper before instantiating
+the seven actual matrices. No definitions, statements or budgets change.
+LanguageSourcePA awaits its first build after these dependencies compile.
+
+InterfaceComponent now produces all closure and typed congruence laws
+from the same component source. Source a Gamma supplies the initial
+component, Rows and pure Comprehension only on that component, for
+each model of the original eight-parameter context. Source.closed
+proves R05; Source.laws derives reflexivity, mirror, composition and
+the original invariant. Source.presented lowers the six-witness
+assignment back to the original context, then uses the first typed
+witness to obtain a component seed. Source.components consumes the
+same five Premises on exactly Typed.context6. No ambient padded Rows
+or advance nonemptiness input is introduced.
+
+LabelMatrices compiles the fixed eleven raw matrix queries into one
+PA formula with the original eight parameters and the three arguments
+q,x,y. The source payload is exactly SourcePA.code of the original
+query; the existential block recovers every original parameter.
+If different matrices compile to the same raw query, code injectivity
+and RecordCuts.query_iff identify their predicates; no unwarranted
+injectivity of the matrix compilation is assumed.
+
+sat_matrices proves the exact evaluation law when N.mem is the actual
+displayed arithmetic edge and N.mem has Rows. table applies internal
+bounded comprehension once for all eleven matrices and every original
+parameter assignment at arbitrary internal Q,X,Y. Unlike the finite
+projection route, no external visible list or finite edge is used.
+observed fixes all old names before the bounds, table, clock and inputs,
+then uses the original trial geometry to read the table. It remains
+a new reader and gives no selected N.op readback at those old names.
+
+The helpers for fixed existential blocks and parameter vectors are
+public so the finite Tag test compiler can reuse the same encoding.
+The next producer seeks only ten concrete Tag row tests in place of
+the full Recipe.code scheme. This work does not assume the absent
+actual Family, common ranks or fixed-high exclusion.

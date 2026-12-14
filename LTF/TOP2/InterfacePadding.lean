@@ -218,6 +218,7 @@ theorem separation (seed : α) (cut : G.Comprehension r)
     refine ⟨i d,fun x => ?_⟩
     by_cases g : Inside i x
     · obtain ⟨z,rfl⟩ := g
+      change s (i z) (i d) ↔ s (i z) (i a) ∧ Holds s (setAt σ 0 (i z)) q
       rw [← C.edge,← C.edge]
       exact row z
     · exact ⟨fun e => (g (C.down d x e)).elim,fun e => (g (C.down a x e.1)).elim⟩
@@ -252,12 +253,20 @@ def Presented (a : I.Levels) (Δ : Context 14) :=
     ∃ (α : Type) (r : α → α → Prop) (i : α → M),
       Component r (edge a (env 6 σ)) i ∧ Nonempty α ∧ G.Comprehension r
 
-theorem seven (present : Presented a Δ) : Pullback.Seven a Δ := by
+private theorem proveList (z : B.Fm → B.ZAx) (tests : List B.Fm)
+    (valid : ∀ (M : Type) [Ops M] [IsPA M] (σ : Fin 14 → M), SatCtx σ Δ →
+      ∀ q ∈ tests, B.Valid (edge a (env 6 σ)) (z q).form) :
+    ∀ q ∈ tests, Proof Δ (RawPA.test a (z q).form) := by
   intro q hq
   apply I.consequence
   intro M _ _ σ ctx
-  obtain ⟨α,r,i,C,⟨seed⟩,cut⟩ := present M σ ctx
-  exact (RawPA.holds_axiom σ (B.ZAx.sep q)).mpr (C.seven seed cut q hq)
+  exact (RawPA.holds_axiom (a := a) σ (z q)).mpr (valid M σ ctx q hq)
+
+theorem seven (present : Presented a Δ) : Pullback.Seven a Δ := by
+  refine proveList (a := a) (Δ := Δ) B.ZAx.sep Pullback.matrices ?_
+  intro M _ _ σ ctx
+  obtain ⟨A,r,i,C,⟨seed⟩,cut⟩ := present M σ ctx
+  exact C.seven seed cut
 
 #print axioms Component.well
 #print axioms Component.similar

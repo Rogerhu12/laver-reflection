@@ -228,15 +228,22 @@ def decode (e : F.Signs.Edge V) (ι : Fin n → V) (i : Fin (n+e.width)) : Fin e
 
 private theorem decode_source (e : F.Signs.Edge V) (ι : Fin n → V) (i : Fin n) :
     decode e ι (sourceSlot e.width i) = e.extend (ι i) := by
-  simp only [decode,sourceSlot,dif_pos i.isLt]
+  unfold decode
+  split
+  · rfl
+  · rename_i h
+    exact (h i.isLt).elim
 
 private theorem decode_current (e : F.Signs.Edge V) (ι : Fin n → V) (i : Fin e.width) :
     decode e ι (current n i) = i := by
   have h : ¬ n + i.val < n := by omega
-  simp only [decode,current,dif_neg h]
-  apply Fin.ext
-  change n + i.val - n = i.val
-  omega
+  unfold decode
+  split
+  · rename_i hit
+    exact (h hit).elim
+  · apply Fin.ext
+    change n + i.val - n = i.val
+    omega
 
 /-- Reindex the tests of the actual finite edge. No new test sign is
 chosen. All observations factor through the same decoding map. -/
@@ -271,9 +278,9 @@ theorem same_test (e : F.Signs.Edge V) (ι : Fin n → V) (g : Query (Fin n))
     (u v : Fin e.width) :
     RecordView.test (withNames e ι) (liftQuery e.width g) (current n u) (current n v) ↔
       RecordView.test e (RecordView.project e (original ι g)) u v := by
-  change e.test g.expr (decode e ι ∘
-    (liftQuery e.width g).args (current n u) (current n v)) true ↔ _
-  rw [arguments] <;> rfl
+  exact iff_of_eq (congrArg
+    (fun δ : Fin (g.n+2) → Fin e.width => e.test g.expr δ true)
+    (arguments e ι g u v))
 
 /-- The code q is that of the original finite block. It does not
 depend on the width, the projected labels or the current assignment. -/

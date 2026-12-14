@@ -61,3 +61,13 @@
   theorem gives eventual agreement of the new observation with each
   bounded matrix. It does not identify that observation with N.atom3.
   Included this refinement in the same next Actions candidate.
+
+- T2-Q: CI11 built the raw pullback and arbitrary-internal-bound table
+  theorem. Fixed only the observed dependent-if/arity, beta-reduction
+  and PA list-wrapper elaboration failures. Included the same-context
+  component law producer and the eleven-matrix PA evaluator with all
+  original parameters. Both reviewers checked the exact SourcePA
+  quantifier order and retained the selected-reader limitation.
+  Queue update 0792772 succeeded after discarding the stale edit and
+  rereading the new 6cb5ce3 tip. Read TOP-3's checked transfer and its
+  new internal-cut repair 00f97bb; its actual sources remain open.

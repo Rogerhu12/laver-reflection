@@ -1,3 +1,5 @@
+import LTF.TOP2.InterfaceComponent
+import LTF.TOP2.LabelMatrices
 import LTF.TOP2.LanguageSourcePA
 import LTF.TOP2.InterfacePadding
 import LTF.TOP2.LabelBounds
@@ -128,3 +130,17 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.SourcePA.code_inj
 #print axioms LTF.TOP2.SourcePA.reindex
 #print axioms LTF.TOP2.SourcePA.selected
+
+#check LTF.TOP2.Interface.Padding.Source.closed
+#check LTF.TOP2.Interface.Padding.Source.laws
+#check LTF.TOP2.Interface.Padding.Source.components
+#check LTF.TOP2.LabelMatrices.sat_matrices
+#check LTF.TOP2.LabelMatrices.table
+#check LTF.TOP2.LabelMatrices.observed
+#print axioms LTF.TOP2.Interface.Padding.Source.closed
+#print axioms LTF.TOP2.Interface.Padding.Source.laws
+#print axioms LTF.TOP2.Interface.Padding.Source.components
+#print axioms LTF.TOP2.LabelMatrices.same_matrices
+#print axioms LTF.TOP2.LabelMatrices.sat_matrices
+#print axioms LTF.TOP2.LabelMatrices.table
+#print axioms LTF.TOP2.LabelMatrices.observed
