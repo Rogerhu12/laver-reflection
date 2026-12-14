@@ -80,6 +80,26 @@ theorem interpret (p : B.Fm) (σ : Fin (8+j) → M)
 
 def index (j i : Nat) : Fin (8+j) := ⟨j - 1 - i,by omega⟩
 
+def snoc (j : Nat) (θ : Nat → α) (x : α) (i : Nat) := if i < j then θ i else x
+
+theorem extend {σ : Fin (8+j) → M} {θ : Nat → α} {d : M} {x : α}
+    (h : ∀ i, R.link (σ (index j i)) (θ i)) (e : R.link d x) :
+    ∀ i, R.link (ext d σ (index (j+1) i)) (snoc j θ x i) := by
+  intro i
+  by_cases lt : i < j
+  · have eq : index (j+1) i = (index j i).succ := by
+      apply Fin.ext
+      change j+1-1-i = j-1-i+1
+      omega
+    rw [eq,snoc,if_pos lt]
+    exact h i
+  · have eq : index (j+1) i = 0 := by
+      apply Fin.ext
+      change j+1-1-i = 0
+      omega
+    rw [eq,snoc,if_neg lt]
+    exact e
+
 theorem part (p : B.ArithGraph.Scoped j) (σ : Fin (8+j) → M)
     (θ : Nat → α) (base : env j σ = ρ)
     (names : ∀ i, R.link (σ (index j i)) (θ i)) :
@@ -87,6 +107,7 @@ theorem part (p : B.ArithGraph.Scoped j) (σ : Fin (8+j) → M)
   R.interpret p.body σ (index j) θ base names
 
 #print axioms interpret
+#print axioms extend
 #print axioms part
 end Reading
 end LTF.TOP3

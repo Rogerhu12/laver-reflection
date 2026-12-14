@@ -28,8 +28,8 @@ theorem holds_matrix (p : B.Fm) {σ : Nat → α} {θ : Nat → L.World}
   · rintro ⟨hx,d⟩
     exact ⟨hx,(evaluate L (rebind L h 0 x hx) p).mpr d⟩
 
-/-- Keep the matrix as a variable under the closure of the separation
-axiom. Only the open evaluation below uses its explicit syntax. -/
+/-- Keep the matrix as a variable when closing the separation axiom.
+Only the open evaluation below uses its explicit syntax. -/
 theorem pullOfSeparationAt (p q : B.Fm) (shape : q = (matrix p).body)
     (valid : B.Valid r (B.ZAx.sep q).form) (θ : Nat → L.World) :
     G.Slice r (L.Pull (fun X => Holds L.mem (setAt θ 0 X) p)) := by
@@ -49,12 +49,15 @@ theorem quotientSeparationAt (p q : B.Fm) (shape : q = (matrix p).body)
 
 theorem pullOfSeparation (p : B.Fm) (valid : ∀ q, B.Valid r (B.ZAx.sep q).form)
     (θ : Nat → L.World) :
-    G.Slice r (L.Pull (fun X => Holds L.mem (setAt θ 0 X) p)) :=
-  pullOfSeparationAt L p (matrix p).body rfl (valid (matrix p).body) θ
+    G.Slice r (L.Pull (fun X => Holds L.mem (setAt θ 0 X) p)) := by
+  obtain ⟨q,hq⟩ := (show ∃ q : B.Fm, q = (matrix p).body from ⟨_,rfl⟩)
+  exact pullOfSeparationAt L p q hq (valid q) θ
 
 theorem quotientSeparation (p : B.Fm) (valid : ∀ q, B.Valid r (B.ZAx.sep q).form) :
     B.Valid L.mem (B.ZAx.sep p).form :=
-  quotientSeparationAt L p (matrix p).body rfl (valid (matrix p).body)
+  validOfSlices L p (fun θ =>
+    L.separate (P := fun X => Holds L.mem (setAt θ 0 X) p)
+      (pullOfSeparation L p valid θ))
 
 theorem foundationOfSeparation
     (valid : B.Valid r (B.ZAx.sep (matrix (.mem 0 1)).body).form)

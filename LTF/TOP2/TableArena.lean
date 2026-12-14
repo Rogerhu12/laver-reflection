@@ -17,13 +17,13 @@ open LTF.TOP2.Quotient.Compile (slot atSlot finite correct)
 variable {α τ : Type} (A : G.Arena α τ) (k : Nat)
 
 /-- The shifted label lies in the next cut by the raw low test. -/
-private def push (x : A.Tag k) : A.Tag (k+1) :=
+def push (x : A.Tag k) : A.Tag (k+1) :=
   ⟨A.h x.val,by
     obtain ⟨a,_⟩ := A.truth
     have low := A.shift (.low 0 (0 : Fin 1)) k a (fun _ => x.val)
     exact low.mp x.property⟩
 
-private theorem shifted : Quotient.Preserves (A.rel k) (A.rel (k+1)) (push A k) := by
+theorem shifted : Quotient.Preserves (A.rel k) (A.rel (k+1)) (push A k) := by
   intro p θ
   let d := span p
   let v : Fin (d+1) → α := fun j => (θ j.val).val
@@ -43,9 +43,10 @@ variable {L : G.Level (A.rel k)} {M : G.Level (A.rel (k+1))}
 
 /-- The action on the inclusion of a lower class is read on its
 actual shifted raw label. This condition contains no formula tests. -/
-def Represents (h : M.World → M.World) :=
-  ∀ x (hx : G.W (A.rel k) x), ∃ y (hy : G.W (A.rel (k+1)) y),
-    y.val = A.h x.val ∧ h (adj.inc (L.cls x hx)) = M.cls y hy
+def Represents (inclusion : G.Adj L M (A.up k)) (h : M.World → M.World) :=
+  ∀ x : A.Tag k, ∀ hx : G.W (A.rel k) x,
+    ∃ y : A.Tag (k+1), ∃ hy : G.W (A.rel (k+1)) y,
+      y.val = A.h x.val ∧ h (inclusion.inc (L.cls x hx)) = M.cls y hy
 
 theorem tests {h : M.World → M.World} (range : adj.RangeSet W)
     (action : Represents A k adj h) : TableShift.Tests M.mem W h := by

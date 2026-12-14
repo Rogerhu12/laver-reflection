@@ -1,6 +1,6 @@
 import LTF.TOP2.LanguageCompare
 import LTF.TOP2.TableShift
-import LTF.TOP3.RunPA
+import LTF.TOP3.Reading
 
 /-!
 # One PA choice of the language and the two satisfaction sets

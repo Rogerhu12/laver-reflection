@@ -1,4 +1,4 @@
-import LTF.TOP2.InterfaceQuotient
+import LTF.TOP2.InterfacePA
 import LTF.TOP2.TableArena
 import LTF.TOP2.QuotientSeparation
 import LTF.TOP2.LanguageCompare
@@ -41,3 +41,6 @@ import LTF.TOP2.QuotientReading
 #check LTF.TOP2.Interface.componentsOfRaw
 #print axioms LTF.TOP2.Interface.componentsOfRaw
 #print axioms LTF.TOP2.Quotient.levelOfSeparation
+
+#check LTF.TOP2.Interface.RawPA.components
+#print axioms LTF.TOP2.Interface.RawPA.components

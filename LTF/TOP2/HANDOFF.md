@@ -58,7 +58,7 @@ Raw.well/Raw.sim definitions using the existing LV decoders. It separately
 records that the old fixed H5 edge cannot support even a Reading; that
 obstruction is not used as a construction input.
 The unchanged `LTF/TOP3/Reading.lean` is reused from TOP-3 commit
-`18324de1f9215aba2698bf28d1e273443d0eed4e`; its generic interpretation
+`579249132ea15240a016bf690c2005255bf6faae`; its generic interpretation
 proof is not reimplemented. Common interface coordination is in issue #1.
 
 ## Further draft and second build
@@ -75,8 +75,8 @@ The entire package still awaits successful compilation, audit and replay.
 `Premises` and `Input`. `Interface.components` supplies T13–T17 in one
 shared cut; `Interface.tableProof` leaves exactly T18 on that same cut.
 The input contains representation and set/action resources, not a truth
-relation. The unchanged TOP3 Critical, CriticalTest and RunPA modules are
-reused from the same 18324de revision for its existing binder helpers.
+relation. The binder helpers now belong to the shared Reading module;
+the temporary copies of Critical, CriticalTest and RunPA have been removed.
 
 `QuotientSeparation` expresses each quotient cut as one literal raw
 separation matrix. `TableArena` derives the four TableShift tests from
@@ -112,6 +112,24 @@ G.Level from its four actual cut matrices, then the quotient Reading and
 both tables. The actual raw resources for the common TOP-1 relation and
 the fixed high-sign connection are still outstanding.
 
-The copied TOP3 Critical.adjoin proof needed the same beta-reduction repair
-as Update.exchange_of_rows. It is a direct equivalence-chain proof; the
-shared mathematical statement and all acceptance gates remain unchanged.
+## Fourth build and common interface update
+
+Candidate `3cc9dbd6d6d213ce2051803712f38cd724df7ac4`, run `49274235280`,
+compiled TableLow, TableCoding, TableShift, the literal raw cut matrices,
+levelOfSeparation and quotientSeparationAt. Its remaining TOP-2 diagnostics
+were two convenience-wrapper normalizations and dependent existential
+binders in TableArena. The wrappers now retain their matrix under an
+existential binder and the dependent binders are explicit. Proof budgets
+and all acceptance gates remain unchanged.
+
+TOP-3 moved snoc/extend to Reading at the revision above. TOP-2 now imports
+that exact file alone; its temporary critical-module dependency is removed.
+TableArena.push and TableArena.shifted are public at TOP-3's request, with
+unchanged types, for the agreement proof on the same tables.
+
+`Interface.RawPA.components` expresses the remaining raw requirements as
+PA derivations in the original context: row operations, each literal
+separation instance, and one subset collection for the named target W.
+The auxiliary raw reading is used only for those input formulas. The
+output uses the original upper domain and quotient similarity throughout.
+This module and the complete downstream audit/replay still await checks.
