@@ -1,5 +1,10 @@
 # Dynamic Matrix candidate — exact scope
 
+## Acceptance checkpoint
+
+All Lean results documented below are included in the accepted combined revision cafe4213b06d40937b00b0eaeeaade3fbbb8eef8, run49357630604, job151895708392, artifact16793400898. Default build, independent statement, exact imports and declaration/axiom audit passed;1970 modules/57388 safe declarations/39019 theorems, only the three allowed axioms. Final comparator skipped. Earlier pending-CI sentences below describe the development history; they do not mean later uncommitted drafts are accepted. Remaining hypotheses and semantic gaps are unchanged.
+
+
 The Matrix/Rank modules are an intermediate candidate, not T18–T29 delivery. Root read the main domain, table, Book, run/row, denial/clash, choice, Rates, price and selected consumers. Two independent cross-reviews cover the base table and profile reuse/payment. No changed Command.depth, axiom or budget override is introduced.
 
 ## One internally coded table
