@@ -4,12 +4,14 @@ import LTF.C.PoolSeeds
 height graph. No qualification for elementary transfer is imposed in
 the plain instance. The last implication is deliberately retained. -/
 namespace LTF.C.Hilbert.SeededTable
-open Formula OpenB
+open Formula
+open OpenB (context universal)
 open Stage (carrier table g)
-open Descent (I A)
-open Height (D gamma pool)
+open Descent (I A R edge)
+open Height (D gamma pool segments T)
 open PoolHeights (plain)
-open PoolSeeds (initial named)
+open PoolSeeds (named)
+open TraceNonunit (answer nonunit)
 open RankRule (H)
 
 private theorem fr {i : Nat} {Γ : List Formula}
@@ -25,10 +27,96 @@ def structureOn := ex carrier (conj TraceCarrier.law (ex table
 def seed := conj RankTable.admissible (all I (imp TraceUnit.identity HeightGraph.poolFacts))
 def input := conj RankTable.built seed
 
-private def atGenerators : Tree (imp seed (imp RankTable.generators realized)) := by
-  let Γ := [RankTable.generators,seed]
+/- The conditional totality in ColumnFamily.valid mentions the old height
+graph. Keep only the facts independent of it, then prove totality again
+from the nonunit calculation for the graph chosen by RankTable.measured. -/
+private def column := conj ColumnFamily.details (IntrinsicProduct.graph R)
+private def kept := conj (SegmentGraph.law segments) (conj TraceNonunit.fields
+  (conj Height.recognize (conj (imp ColumnFamily.rows TraceUnit.firstRow)
+    (IntrinsicProduct.graph R))))
+private def family := all 49 (ex segments (ex R kept))
+
+private def retain : Tree (imp TraceCarrier.law (imp IntrinsicProduct.output family)) := by
+  let Γ := [IntrinsicProduct.output,TraceCarrier.law]
+  have a : Seq Γ IntrinsicProduct.output := Seq.top
+  have d : Seq Γ family := by
+    apply Seq.gen 49 _ (fr (by decide +kernel))
+    apply Seq.obtainEx a.spec _ (fr (by decide +kernel)) (by decide +kernel)
+    apply Seq.obtainEx Seq.top _ (fr (by decide +kernel)) (by decide +kernel)
+    let Δ := column::ex R column::Γ
+    have h : Seq Δ column := Seq.top
+    have c : Seq Δ TraceCarrier.law := Seq.top.weak.weak.weak
+    have f : Seq Δ TraceNonunit.fields := Seq.pair h.first.second.first
+      (Seq.pair c h.first.second.second.first)
+    have r := h.first.second.second.second
+    have u : Seq Δ (imp ColumnFamily.rows TraceUnit.firstRow) :=
+      Seq.intro (r.second.weak.mp Seq.top).first
+    exact Seq.witness segments (Seq.witness R (Seq.pair h.first.first
+      (Seq.pair f (Seq.pair r.first (Seq.pair u h.second)))))
+  exact d.intro.intro.proof
+
+private def totality : Tree (imp (Stage.elt 49) (imp TraceUnit.firstRow
+    (imp nonunit TraceUnit.total))) := by
+  let Γ := [nonunit,TraceUnit.firstRow,Stage.elt 49]
+  have u : Seq Γ (conj (Stage.elt 49) TraceUnit.firstRow) :=
+    Seq.pair Seq.top.weak.weak Seq.top.weak
+  let n := all T (neg (conj (Stage.elt T) (conj (edge R I T)
+    (all 48 (imp (edge R I 48) (eq T 48))))))
+  have h : Seq (n::Γ) n := Seq.top
+  have w : Seq Γ (answer.change 3 I) := Seq.deny u.weak (h.inst 49 (by decide))
+  have d : Seq Γ TraceUnit.total := by
+    apply Seq.gen 3 _ (fr (by decide))
+    apply Seq.intro
+    have a : Seq (neg answer::Stage.elt 3::Γ) nonunit := Seq.top.weak.weak
+    have v : Seq (neg answer::Stage.elt 3::Γ) (neg (eq 3 I)) :=
+      Seq.deny w.weak.weak.weak (((Seq.ax (.eqChange 3 I (neg answer)
+        (by decide))).mp Seq.top).mp Seq.top.weak)
+    exact Seq.raa ((a.spec.mp Seq.top.weak).mp v) Seq.top
+  exact d.intro.intro.intro.proof
+
+private def rebuild : Tree (imp kept column) := by
+  have h : Seq [kept] kept := Seq.top
+  have f := h.second.first
+  have r := h.second.second
+  have v : Seq [kept] ColumnFamily.valid := by
+    apply Seq.intro
+    have a : Seq [ColumnFamily.rows,kept] ColumnFamily.rows := Seq.top
+    have u := r.second.first.weak.mp a
+    have t := ((Seq.mp.liftTree totality).mp a.first.second).mp u
+    have p := (Seq.mp.liftTree TraceNonunit.pointwise).mp f
+    exact Seq.pair u (Seq.intro (Seq.intro
+      (t.weak.weak.mp ((p.weak.weak.weak.mp Seq.top.weak).mp Seq.top))))
+  exact (Seq.pair (Seq.pair h.first (Seq.pair f.first
+    (Seq.pair f.second.second (Seq.pair r.first v)))) r.second.second).intro.proof
+
+private def restore : Tree (imp family IntrinsicProduct.output) := by
+  have a : Seq [family] family := Seq.top
+  have v := (Seq.mp.liftTree (Stage.liftEx segments (Stage.liftEx R rebuild))).mp a.spec
+  exact (Seq.gen 49 v (fr (by decide +kernel))).intro.proof
+
+private def beforeHeight := conj RankTable.genFacts
+  (conj family (conj LeftUnit.firstRow RankTable.rightUnit))
+
+private def measure : Tree (imp beforeHeight (imp (ex Descent.H RankTable.measured)
+    realized)) := by
+  let Γ := [ex Descent.H RankTable.measured,beforeHeight]
+  have h : Seq Γ beforeHeight := Seq.top.weak
+  have d : Seq Γ realized := by
+    apply Seq.obtainEx Seq.top _ (fr (by decide +kernel)) (by decide +kernel)
+    have c : Seq (RankTable.measured::Γ) IntrinsicProduct.output :=
+      (Seq.mp.liftTree restore).mp h.second.first.weak
+    have t : Seq (RankTable.measured::Γ) active := Seq.pair h.first.weak
+      (Seq.pair c (Seq.pair h.second.second.first.weak
+        (Seq.pair h.second.second.second.weak Seq.top)))
+    exact Seq.witness I (Seq.witness g (Seq.witness Descent.H t))
+  exact d.intro.intro.proof
+
+private def atGenerators : Tree (imp TraceCarrier.law (imp seed
+    (imp RankTable.generators realized))) := by
+  let Γ := [RankTable.generators,seed,TraceCarrier.law]
   have a : Seq Γ seed := Seq.top.weak
   have u : Seq Γ RankTable.generators := Seq.top
+  have c : Seq Γ TraceCarrier.law := Seq.top.weak.weak
   have d : Seq Γ realized := by
     apply Seq.obtainEx (u.mp a.first) _ (fr (by decide +kernel)) (by decide +kernel)
     apply Seq.obtainEx Seq.top _ (fr (by decide +kernel)) (by decide +kernel)
@@ -36,12 +124,11 @@ private def atGenerators : Tree (imp seed (imp RankTable.generators realized)) :
     have h : Seq Δ RankTable.live := Seq.top
     have p := a.second.spec.weak.weak.mp h.first.second.first
     have s := h.second.second.second.second.mp p
-    apply Seq.obtainEx s _ (fr (by decide +kernel)) (by decide +kernel)
-    have t : Seq (RankTable.measured::Δ) active := Seq.pair h.first.weak
-      (Seq.pair h.second.first.weak (Seq.pair h.second.second.first.weak
-        (Seq.pair h.second.second.second.first.weak Seq.top)))
-    exact Seq.witness I (Seq.witness g (Seq.witness Descent.H t))
-  exact d.intro.intro.proof
+    have r := ((Seq.mp.liftTree retain).mp c.weak.weak).mp h.second.first
+    have t : Seq Δ beforeHeight := Seq.pair h.first (Seq.pair r
+      (Seq.pair h.second.second.first h.second.second.second.first))
+    exact ((Seq.mp.liftTree measure).mp t).mp s
+  exact d.intro.intro.intro.proof
 
 def realize : Tree (imp input structureOn) := by
   have h : Seq [input] input := Seq.top
@@ -51,14 +138,14 @@ def realize : Tree (imp input structureOn) := by
     have a : Seq [w,input] w := Seq.top
     apply Seq.obtainEx a.second _ (fr (by decide +kernel)) (by decide +kernel)
     have t : Seq [RankTable.implementation,w,input] RankTable.implementation := Seq.top
-    have v := ((Seq.mp.liftTree atGenerators).mp h.second.weak.weak).mp t.second
+    have v := (((Seq.mp.liftTree atGenerators).mp a.first.weak).mp h.second.weak.weak).mp t.second
     exact Seq.witness carrier (Seq.pair a.first.weak
       (Seq.witness table (Seq.pair t.first v)))
   exact d.intro.proof
 
 def tableFor (p : Formula) := ex 63 (ex pool
   (conj PoolSeparation.bounds (conj (PoolHeights.law p) structureOn)))
-def fixed (p : Formula) := conj (conj initial named) (PoolHeights.admission p)
+def fixed (p : Formula) := conj (conj PoolSeeds.initial named) (PoolHeights.admission p)
 def result := ex A (conj named (tableFor plain))
 
 private def quantified : Tree (imp PoolHeights.qualified (imp (mem gamma A)
@@ -92,15 +179,15 @@ def filtered (p : Formula) (n : PoolSeparation.Names (PoolHeights.policy p))
       (Seq.pair q.first.first (Seq.pair q.first.second.first m)))
   exact d.intro.proof
 
-def derive : Tree (imp initial result) := by
-  have h : Seq [initial] initial := Seq.top
+def derive : Tree (imp PoolSeeds.initial result) := by
+  have h : Seq [PoolSeeds.initial] PoolSeeds.initial := Seq.top
   have a := (Seq.mp.liftTree PoolSeeds.name).mp h.second.first
-  have d : Seq [initial] result := by
+  have d : Seq [PoolSeeds.initial] result := by
     apply Seq.obtainEx a _ (fr (by decide +kernel)) (by decide +kernel)
-    have u : Seq [named,initial] named := Seq.top
+    have u : Seq [named,PoolSeeds.initial] named := Seq.top
     have s := (((Seq.mp.liftTree PoolSeeds.admitSeeds).mp h.first.weak).mp
       h.second.first.weak).mp u.second
-    have c : Seq [named,initial] (fixed plain) := Seq.pair (Seq.pair h.weak u) s
+    have c : Seq [named,PoolSeeds.initial] (fixed plain) := Seq.pair (Seq.pair h.weak u) s
     have v := (Seq.mp.liftTree (filtered plain PoolHeights.names
       (by decide +kernel) (by decide +kernel))).mp c
     exact Seq.witness A (Seq.pair u v)

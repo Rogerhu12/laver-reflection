@@ -6,7 +6,7 @@ import LTF.C.ConjunctionCode
 tests for the elementary map. -/
 namespace LTF.C.Hilbert.PointLimit
 open Formula OpenB LTF
-open ChainTail (image ranged single)
+open ChainTail (image ranged)
 set_option maxRecDepth 8192
 
 private theorem fr {i : Nat} {Γ : List Formula}
@@ -86,7 +86,7 @@ private def advance : Tree (all 47 (all 48 (imp transfer (rule 47 48)))) := by
   exact Tree.generalize 47 (Tree.generalize 48 r.intro.intro.intro.intro.proof)
 
 private def data := conj (succAt 0 6) (conj InitialIndex.initial
-  (conj single (conj ranged Predecessor.result)))
+  (conj ChainTail.single (conj ranged Predecessor.result)))
 private def inputs := conj data transfer
 private def test (i : Nat) := imp (mem i 6) (all 26 (imp (ChainTail.atIndex i 26) (exempt 26)))
 
@@ -97,7 +97,7 @@ private def uniqueAtZero := conj (ChainTail.atIndex 4 37)
 private def identify : Seq initSeq (eq 9 26) := by
   have h : Seq initSeq inputs := Seq.top.weak.weak.weak
   have t := h.first.second.first
-  have m := h.first.second.second.first
+  have m : Seq initSeq ChainTail.single := h.first.second.second.first
   have y : Seq initSeq (ChainTail.atIndex 4 26) := Seq.top
   have u : Seq initSeq (imp (mem 4 6) (ex 37 uniqueAtZero)) := m.inst 4 (by decide)
   have z : Seq initSeq (eq 8 4) := ((Seq.mp.liftTree emptyUnique).mp t.first).mp Seq.top.weak.weak
@@ -206,9 +206,9 @@ private def fromStart : Tree (imp startPremise (imp CriticalMove.members
     Seq.pair d.first (Alpha.convert d.second.first (by decide))
   exact (Seq.pair z (Seq.pair t f)).intro.intro.proof
 
-private def fromMap : Tree (imp sequenceMap (conj single ranged)) := by
+private def fromMap : Tree (imp sequenceMap (conj ChainTail.single ranged)) := by
   have h : Seq [sequenceMap] sequenceMap := Seq.top
-  have s : Seq [sequenceMap] single := Alpha.convert h.first.second (by decide +kernel)
+  have s : Seq [sequenceMap] ChainTail.single := Alpha.convert h.first.second (by decide +kernel)
   have r : Seq [sequenceMap] ranged := Alpha.convert h.second (by decide +kernel)
   exact (Seq.pair s r).intro.proof
 
@@ -251,7 +251,8 @@ private def decode (p q : Formula)
   have v : Seq Γ (imp q p) := by
     apply Seq.obtainEx (u.spec.mp t.second.first) _ (fr a) b
     have h : Seq (conj comparison allFormulas::Γ) (conj comparison allFormulas) := Seq.top
-    have l := t.second.second.first.weak
+    have l : Seq (conj comparison allFormulas::Γ) (iff p (existsAt 10 3 8)) :=
+      t.second.second.first.weak
     have r := t.second.second.second.spec.weak.mp (Seq.pair h.first.first h.first.second.first)
     have e := h.second.spec.spec.mp t.first.weak
     exact Seq.intro (l.second.weak.mp (e.second.weak.mp (r.first.weak.mp Seq.top)))
