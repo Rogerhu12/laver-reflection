@@ -1,5 +1,5 @@
 import LTF.TOP2.TagCoordinates
-import LTF.G.UnitRaw
+import LTF.G.CodedUnit
 
 /-!
 # A recorded output cell is outside the old copy
@@ -101,6 +101,76 @@ theorem record_fresh (f : Form 10) (o : Form 13)
   have h := (((data f o).record_spec ρ z).mp hz).1
   exact history_fresh f o ρ tr z (((sat_and (ext z ρ) truthTag history).mp h).2)
 
+private theorem checkedBase (σ : Fin 33 → M) (ok : sat σ slots.checked) :
+    lt (num 0) (val σ slots.w.left.p) ∧
+      E.Coded.PAQuery.Act (input σ).s (input σ).M (input σ).P (num 0) (num 0) := by
+  have res := ((sat_and ..).mp ok).2
+  simp only [D.Internal.Window.result,D.Internal.Window.cells,D.Internal.Window.sends,
+    sat_and] at res
+  have lower : lt (val σ slots.w.base) (val σ slots.w.left.p) :=
+    ((sat_and ..).mp res.2.1.1).1
+  have fixed := (E.Coded.PAQuery.sat_fixes σ slots.w.s slots.w.M slots.w.P
+    (Laver.Arith.next slots.w.base)).mp res.2.2.1.2.1
+  exact ⟨lt_of_le_of_lt (zero_le _) lower,fixed (num 0) (zero_lt_succ (val σ slots.w.base))⟩
+
+private theorem zeroRun {s A P : M} (j : M)
+    (fixed : E.Coded.PAQuery.Act s A P (num 0) (num 0)) :
+    Orbit s A P j (num 0) (num 0) := by
+  have d (i : M) : E.Coded.PAQuery.Digit s (num 0) i (num 0) := by
+    refine ⟨fixed.1,num 0,zero_lt_succ _,num 0,pow_pos fixed.1 i,?_⟩
+    simp only [mul_zero,add_zero]
+  exact ⟨num 0,d _,d _,fun _ _ => ⟨num 0,num 0,d _,d _,fixed⟩⟩
+
+/-- Positivity at any path value uses only the checked trial, even
+when no additional assumptions from a selected line are available. -/
+theorem pathPositive (ρ : Fin 8 → M) (tr : sat ρ trial5.lift.lift.lift)
+    (p : M) (hp : sat (ext p ρ) path) : lt (num 0) p := by
+  obtain ⟨σ,ok,trial,_⟩ := openTrial8 ρ tr
+  simp only [path,hide,sat_ex,consTest,sat_read,orbitAt] at hp
+  obtain ⟨s,A,P,c,x,hs,hA,hP,hc,hx,h,_⟩ := hp
+  have clean : Gets (ρ 3) (num 0) s ∧ Gets (ρ 3) (num 2) A ∧
+      Gets (ρ 3) (num 4) P ∧ Gets (ρ 3) (num 6) c := ⟨hs,hA,hP,hc⟩
+  rw [trial] at clean
+  obtain ⟨us,uA,uP,uc⟩ := fields (input σ)
+  have moved : Orbit s A P (add (ρ 0) (num 2)) x p := h
+  have read : Gets c (num 0) x := hx
+  rw [gets_unique clean.1 us,gets_unique clean.2.1 uA,
+    gets_unique clean.2.2.1 uP] at moved
+  rw [gets_unique clean.2.2.2 uc] at read
+  let b := slots.w.left
+  let t := D.Internal.consT b.a (D.Internal.consT b.b (D.Internal.consT b.c
+    (D.Internal.consT b.d (D.Internal.consT b.e (D.Internal.consT b.f (.num 0))))))
+  have left : Gets (input σ).left (num 0) (val σ b.p) :=
+    gets_first (val σ b.p) (val σ t)
+  obtain ⟨gap,fixed⟩ := checkedBase σ ok
+  have pos : lt (num 0) x := by
+    rw [gets_unique read left]
+    exact gap
+  let L := (table_of_check σ slots ok).table.laws
+  exact ordered L (row_bound σ slots ok) (zeroRun _ fixed) moved pos
+
+theorem marker (f : Form 10) (o : Form 13)
+    (ρ : Fin 8 → M) (tr : sat ρ trial5.lift.lift.lift)
+    (law : sat ρ (G.UnitPA.Coded.q f o).law) :
+    ∃ p, sat (ext p ρ) (G.UnitPA.first path) ∧ lt (num 0) p := by
+  obtain ⟨z,hz,_⟩ := (data f o).same_record ρ law
+  obtain ⟨_,p,hp,_⟩ := ((data f o).record_spec ρ z).mp hz
+  exact ⟨p,hp,pathPositive ρ tr p (((first_spec path ρ p).mp hp).1)⟩
+
+/-- The PA premise for the intersection law at the original eight slots. -/
+theorem selectedMarker (rd : I.Lines.Reading) (f : Form 10) (o : Form 13) :
+    Proof (rd.qualified (G.UnitPA.Coded.q f o))
+      (.ex (.and (G.UnitPA.first path) (.lt (.num 0) (.var 0)))) := by
+  apply I.consequence
+  intro N _ _ ρ ctx
+  have sel : SatCtx ρ rd.selected := fun _ h => ctx _ (.tail _ h)
+  have tr := soundCtx (G.UnitPA.Coded.selected_trial rd) ρ sel
+  obtain ⟨p,hp,pos⟩ := marker f o ρ tr (ctx _ (.head _))
+  exact (sat_ex ..).mpr ⟨p,(sat_and ..).mpr ⟨hp,pos⟩⟩
+
+#print axioms pathPositive
+#print axioms marker
+#print axioms selectedMarker
 #print axioms history_fields
 #print axioms history_fresh
 #print axioms record_fresh

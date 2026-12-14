@@ -1,3 +1,9 @@
+import LTF.TOP2.LabelProfiles
+import LTF.TOP2.LanguageProbes
+import LTF.TOP2.TagLevel
+import LTF.TOP2.TagLevelRows
+import LTF.TOP2.LanguageProfileCut
+import LTF.TOP2.TagFounded
 import LTF.TOP2.LanguageExtension
 import LTF.TOP2.TagFresh
 import LTF.TOP2.TagCut
@@ -227,3 +233,41 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Intersections.cutPA
 #check LTF.TOP2.Intersections.rows
 #print axioms LTF.TOP2.Intersections.rows
+
+/-! Actual unbounded levels and PA-internal foundation. -/
+#check LTF.TOP2.LabelProfiles.sat_reader
+#print axioms LTF.TOP2.LabelProfiles.sat_reader
+#check LTF.TOP2.LabelProfiles.encode
+#print axioms LTF.TOP2.LabelProfiles.encode
+#check LTF.TOP2.LabelProfiles.stable
+#print axioms LTF.TOP2.LabelProfiles.stable
+#check LTF.TOP2.Probes.support
+#print axioms LTF.TOP2.Probes.support
+#check LTF.TOP2.TagRecord.pathPositive
+#print axioms LTF.TOP2.TagRecord.pathPositive
+#check LTF.TOP2.TagRecord.selectedMarker
+#print axioms LTF.TOP2.TagRecord.selectedMarker
+#check LTF.TOP2.TagLevel.read
+#print axioms LTF.TOP2.TagLevel.read
+#check LTF.TOP2.TagLevel.descend
+#print axioms LTF.TOP2.TagLevel.descend
+#check LTF.TOP2.TagLevel.selectRow
+#print axioms LTF.TOP2.TagLevel.selectRow
+#check LTF.TOP2.TagLevel.double
+#print axioms LTF.TOP2.TagLevel.double
+#check LTF.TOP2.TagLevel.rows
+#print axioms LTF.TOP2.TagLevel.rows
+#check LTF.TOP2.TagLevel.covers
+#print axioms LTF.TOP2.TagLevel.covers
+#check LTF.TOP2.TagLevel.selectedRows
+#print axioms LTF.TOP2.TagLevel.selectedRows
+#check LTF.TOP2.TagLevel.definableMinimum
+#print axioms LTF.TOP2.TagLevel.definableMinimum
+#check LTF.TOP2.TagLevel.well
+#print axioms LTF.TOP2.TagLevel.well
+#check LTF.TOP2.TagLevel.selectedWell
+#print axioms LTF.TOP2.TagLevel.selectedWell
+#check LTF.TOP2.ProfileCut.instanceAt
+#print axioms LTF.TOP2.ProfileCut.instanceAt
+#check LTF.TOP2.ProfileCut.ten
+#print axioms LTF.TOP2.ProfileCut.ten

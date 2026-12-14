@@ -110,3 +110,16 @@
   Root placed visit on its own indented line and parenthesized the
   complete expression. No type, premise, budget or proof was changed.
   This minimal syntax repair is checked before the next layer batch.
+
+- T2-Q: submitted the independently reviewed actual layer candidate
+  separately from the pending guard repair replay. Added a positive
+  marker from the original trial, independent profile encoding,
+  unbounded primitive levels, actual G.Rows and definable foundation.
+  The ten-matrix profile criterion is an exact equivalence only.
+  A range-mask-insensitive extra probe has an actual diagonal
+  obstruction; both reviewers found it independently and are turning
+  it into a separately submitted proof. The same six-witness rank and
+  fixed-high obligations remain open.
+  Queue CAS lost a race at 710ccf1, then reread 4be9a8d and succeeded
+  at ecb441f, changing only the TOP-2 row. Read the new RULES and
+  DESCENT records without changing those assignments.

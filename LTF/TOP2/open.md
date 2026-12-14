@@ -1,22 +1,22 @@
 # TOP-2 open inputs
 
-The latest fully checked revision is 01756463578c9fabe7288a5c2bc7d7245c43eec7.
-See HANDOFF.md for the exact Actions evidence and scope of the next batch.
+Latest fully checked library revision: 01756463578c9fabe7288a5c2bc7d7245c43eec7.
+Guard repair: 7ca491e8007b8678f47b13fb3bd75cc1fd34591b, run 49303399492.
+This layer candidate still requires its own complete Actions check.
 
-1. Supply the original common representation and both rank histories
-   on TOP-1's K,l,r,V,W,e. Preserve the fixed high consumer. TOP-1 owns
-   its live claim; coordinate through issue #1.
-2. The unguarded Coded.old component cannot supply G.Rows plus the ten
-   requests: TagTruth.noRequests constructs its forbidden universal row.
-   Use the complete original record guard for this candidate route.
-3. Construct G.Rows and all ten concrete row requests on the actual final
-   guarded edge. Intersections gives R04 and slicing for one independent
-   T, but its final ten-test program cannot be substituted circularly.
-   The current unbounded layer/profile work will be checked separately.
-4. For the original selected schedule, force operation/body observations
-   to agree in one legal late trial when that route is used. TagBoxes
-   turns global exactness into a bounded comparison; it does not supply
-   an exact candidate. LanguageHistory supplies the real old history.
-5. Finish Actions validation of the complete-record guard candidate.
-   Keep the independent statement, budgets and gates unchanged. Passing
-   a library run with the comparator skipped does not close T13–T17.
+1. Construct a fixed independent extra probe P for which the actual
+   final-edge matrices meet ProfileCut.Tail. The actual layer relation
+   now supplies G.Rows and G.W from the original qualified query.
+   These are not the missing ten requests. Range-mask-insensitive P
+   already fails diagonal; that exact obstruction is separately drafted.
+2. Test whether actual definable foundation plus extended permits a
+   direct typed quotient without the full four raw bisimulation cuts.
+   Retain the exact existing consumer; no new full scheme is a solution.
+3. Supply the common representation, actual two rank histories and
+   selected high on TOP-1's original K,l,r,V,W,e. Coordinate through
+   issue #1 and preserve TOP-1's live ownership.
+4. If using the original schedule comparison route, force its operation
+   and body tables to agree in one legal late trial. TagBoxes compares
+   exact rows but does not supply a passing candidate.
+5. Complete all Actions gates on the current exact revision, unchanged
+   statement/budgets/axioms. A skipped final comparator leaves TOP open.

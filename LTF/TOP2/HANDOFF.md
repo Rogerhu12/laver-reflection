@@ -1,6 +1,8 @@
 # TOP-2: internal language and both satisfaction relations
 
-Owner: T2-Q. Branch: integration/TOP-2. Scope: T13–T17.
+Owner: T2-Q. Primary branch: integration/TOP-2. Scope: T13–T17.
+This candidate is on integration/TOP-2-levels-1400 so the guard replay
+can finish independently.
 Status: DOING. No unconditional TOP-2 delivery or final equivalence.
 
 ## Rules, coordination and checked baseline
@@ -378,3 +380,65 @@ had a record-update layout parse error; its later change error was a
 consequence. The next revision changes only that field layout, with
 the complete conjunction parenthesized. All statements are unchanged.
 The new guard and dependent modules still require full validation.
+
+## Actual unbounded primitive levels and row operations
+
+This reviewed layer candidate extends guard repair
+7ca491e8007b8678f47b13fb3bd75cc1fd34591b (run 49303399492).
+It is not yet fully checked. The latest accepted library baseline
+remains 01756463578c9fabe7288a5c2bc7d7245c43eec7.
+
+TagRecord.pathPositive derives a positive marker directly from the
+actual checked trial and its original left orbit. selectedMarker
+uses the original eight-slot qualification context and query law.
+It does not use a row axiom to obtain this marker.
+
+TagLevel.reader assigns payload tag two to an actual internal level.
+Numeric labels lie at every level. A native level j lies above j,
+and a composite may use an old primitive anchor in its selected mask.
+Level tests inspect this primitive tag without recursively calling
+the final edge. There is no numerical bound on members of a level.
+
+LabelProfiles.reader stores an internal bound d and the bitset of
+accepted d-profiles for one fixed independent probe. encode uses PA
+comprehension to realize any definable predicate constant on those
+profiles. Probes.probe combines equality, the primitive guarded edge,
+its range, numeric membership and independent P. Probes.support
+proves that EACH final composite column has such a finite support on
+ALL original labels, not just numerically bounded ones.
+
+TagLevel.selectRow intersects a primitive level with an encoded
+profile predicate. Its resulting name retains the old primitive
+anchor bit and lies in the next level. Equality probes give actual
+doubletons; column supports give unions. descend handles every
+actual predecessor and provides a strictly earlier level unless the
+predecessor is numeric. rows constructs the complete actual G.Rows,
+including a common row covering all ordered pairs from a parent.
+selectedRows obtains this G.Rows from the original qualified query
+context, with no G.Rows or comprehension scheme assumed.
+
+TagLevel.definableMinimum treats any actual definable nonempty family.
+If it contains a numeric label, choose its least numeric index;
+otherwise choose the least primitive level it meets. The strict
+descend theorem excludes predecessors in the same family.
+well applies this to the predecessor row of the alleged Falling
+witness; selectedWell therefore proves G.W of every actual Point
+from the same checked context. Only PA internal minima are used;
+external well-foundedness of a nonstandard arithmetic order is
+neither assumed nor asserted.
+
+ProfileCut.instanceAt gives an exact criterion for each of the ten
+actual matrices: separation is equivalent to finite-profile stability
+among sufficiently large labels at each internal level. Small labels
+are handled by equality probes; an actual separating row has finite
+support. Conversely encode selects a profile mask before its member
+input, and the real intersection construction produces its row.
+ProfileCut.ten does not prove that the final ten matrices meet this
+criterion. A range-mask-insensitive P fails even diagonal; its
+independently reviewed counterexample will be submitted separately.
+
+Queue update ecb441fb113dfa91f7e8965629eab904545282af preserves all
+other owners and records 017's full check plus the guard repair.
+Issue comment 7701314839 describes the exact Coded obstruction and
+guard scope. Common rank histories and the fixed high consumer remain
+open, and no unconditional T13–T17 or final equivalence is claimed.
