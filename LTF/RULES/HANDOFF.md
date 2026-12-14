@@ -1343,3 +1343,16 @@ smaller or that the erased support is a Mask. ReachDegree propagates actual
 seed degree bounds along the internal dependency closure. Its application
 to every minimal support is being connected. New sources await CI; all
 three original Origin goals remain open.
+
+
+## RULES C2-374e: original-root minimal response factory and signed ancestry (2026-12-14 17:14 UTC)
+
+Parent: `1e3879c9fef138a9d19408cd4ad9e2344c8e8a5a`. The previous remote build reached a single default-budget formula-conversion failure in `Tag6Accepted.acceptFrom`. This batch uses the existing structural `B.prfTE_sub` theorem while the input terms are variables; it does not change any elaboration budget.
+
+`RankTailMinimalReach` proves that pruning a genuine minimal mask returns exactly the same two support codes. `RankTailSignedDependency`, `RankTailEssentialClosure`, and `RankTailEssentialPath` construct an internal, sign-preserving path from every actual support assertion back to an original signed seed. Edges retain the actual single-assertion erasure, failed parent-body force, permitted update, and strict degree/code decrease on the same mask. Arbitrary true table bits are not asserted to be support assertions.
+
+`RankTailMinimalPinnedFactory` changes the construction order: prune and minimize the actual response relative to the original two seeds, retain its actual table and exact strict-degree slices, and only then persistently fix the failure graph and point projections. The cofinal output has the original seeds as its literal minimal roots. No equality with an arbitrarily preselected pinned family is claimed, and the original Best, observation window, blocked-improvement bound, and full history remain unchanged.
+
+`RankTailParentResponses` and `RankTailPinnedParent` retain actual parent witnesses and tables through a bounded persistent choice. They produce a positive response or a negative eventual failure only from an actual cofinal non-root signed support assertion. `SameTrialBlock` and `SameTrialLower` expose the unchanged arithmetic lower target for a coherent replacement reading with explicit, exact block/line/cover inputs.
+
+Validation: submitted for the current ordinary build, statement check, joint-import check, and declaration/axiom audit. Per the current queue policy no kernel replay is requested or run. The last fully accepted RULES checkpoint is still `2b9d3be3c4e43015b341535363ab12fe7644eebb`. All three original `Pieces.Origin (Pieces.Logic.tag 3/4/6)` goals remain open; protected old true bits alone do not discharge the support/response bridge. Ownership remains with C2-374e.

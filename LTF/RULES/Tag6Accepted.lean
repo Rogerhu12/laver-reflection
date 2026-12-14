@@ -229,7 +229,9 @@ private theorem acceptFrom {n : Nat} {Γ : Context n}
     (translation : Proof Γ (A.Outer.bin I.fixedBackend.translate u q))
     (verified : Proof Γ (B.prfAt d q)) :
     Proof Γ (A.Outer.accepted I.fixedBackend b a d) := by
-  have checked : Proof Γ (A.Outer.bin I.fixedBackend.prfTE d q) := verified
+  have checked : Proof Γ (A.Outer.bin I.fixedBackend.prfTE d q) := by
+    rw [A.Outer.bin,show I.fixedBackend.prfTE = B.prfTE from rfl,B.prfTE_sub]
+    exact verified
   exact .pair shape
     (I.Upper.check I.fixedBackend b a d u q inst translation checked)
 
