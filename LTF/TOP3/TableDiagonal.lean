@@ -75,7 +75,7 @@ theorem read {K : Kit r} {n : Nat} {F T : α}
   · intro yes
     have ls := listed K n (setAt θ 0 x)
     refine ⟨_,(Enumerate.read lang table p room ls).mpr yes,?_,old.off 0 x⟩
-    simpa only [setAt,if_pos (rfl : (0 : Nat) = 0)] using ls.atIndex 0 pos
+    simpa only [setAt,if_pos (rfl : (0 : Nat) = 0),ite_true] using ls.atIndex 0 pos
 
 variable (A : Reading b η (Inside r V)) (N : A.Numbers)
 
