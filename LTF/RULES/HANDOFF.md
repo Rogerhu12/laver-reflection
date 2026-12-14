@@ -23,12 +23,12 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-Latest accepted checkpoint: `88e1e37998bd9be0bc6c8fe30c4a97a06092cb68`.
-[Integration 49408841096](https://github.com/Rogerhu12/laver-reflection/actions/runs/49408841096/job/152078263949)
-was checked in its actual archive: all four default gates passed. Exact project: 2143 modules, 285971 lines, 74670 safe declarations, 51756 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
-[Evidence 16815049831](https://github.com/Rogerhu12/laver-reflection/actions/runs/49408841096/artifacts/16815049831)
-has ZIP SHA256 `cb7526fe91df31e422322c254e7ae4b2ca8adbf5e0fe471cdd8298ae699c97cc`.
-The actual QF truth seed is collected before the response mask and coded maximum; its real same-mask target source survives the patch at every target degree.
+Latest accepted checkpoint: `c170ea697e7a66835499aa2252923c2585c2414f`.
+[Integration 49409722032](https://github.com/Rogerhu12/laver-reflection/actions/runs/49409722032/job/152081380879)
+was checked in its actual archive: all four default gates passed. Exact project: 2146 modules, 286393 lines, 74698 safe declarations, 51779 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
+[Evidence 16816858707](https://github.com/Rogerhu12/laver-reflection/actions/runs/49409722032/artifacts/16816858707)
+has ZIP SHA256 `58d1738f9c3806028c7bd7d65749efe6858325a62759ed672238f8e375a78949`.
+The actual permitted negative diagram and the bridge to unchanged original Free.Positive/Negative are accepted. The later upstream merge and new modules require their own full check.
 
 Historical sections retain their contemporaneous limits, not the current acceptance record.
 
@@ -1848,3 +1848,17 @@ The preceding truth-before-candidate batch is accepted at `88e1e37998bd9be0bc6c8
 - `RankTailQuantifierFreeOriginal` returns these values to the unchanged original `Free` interpretation. Its atomic forcing uses only original Boolean `Compatible` tables. For all heights, internally QF formulas satisfy original Positive iff actual Value and Negative iff its negation; QF-body universal Positive iff truth at every actual domain update. At height zero, the real selector counter proves the original universal Negative iff failure of those full-domain responses. This is an exact original-reading bridge for this fragment, not an adoption of the revised RankTail interpretation.
 
 All three general original `Origin` obligations, arbitrary mixed bodies, and the separate original-context/all-lines age repair remain open.
+
+
+## 2026-12-14 22:39 UTC — real upstream merge and next consumers
+
+A full three-way merge was made at `dbc6848f223264e74b8999f1beb0a737d18cd841`, with first parent `c170ea697e7a66835499aa2252923c2585c2414f` and second parent main `9d7808a4ce2fdf8dc6fa6f87b2a0a51aebd7a1e4`. Its common ancestor is `cd67a7dbc6cc1e9e7207b50da5941861110fd779`. All local C2/RULES work remains. Three historical dependency conflicts in TRACE.HANDOFF, TRACE.Upper and UG1.IncludeMove were resolved to the unchanged accepted upstream versions. The workflow/inventory already matched main. This merge is real ancestry, not a selective tree marked as a full merge; no default-branch ref was changed.
+
+The new batch awaits its actual remote archive:
+
+- `RankTailQuantifierFreeOriginalDiagram` proves that the exact finite QF universal signed diagram is an original `Stable.Live` seed. It uses genuine original Positive/Negative certificates and the original internal finite collector. The existing `oldJoint` now produces actual shared tables for every requested cutoff with all raw local laws and key coherence, without a new `Joint` premise.
+- `RankTailBodyRestore` defines the alias-independent class of old-true universal heads whose bodies have degree strictly below the raised degree. Bodies may contain lower universals and negations. It restores this entire class inside the original finite key bound, genuinely recodes it to a `Coded.Candidate`, retains both source signs, and preserves the strict lower reading.
+- `RankTailBodyRestoreRows` proves instantiation, self, and distribution tails for that restored class. In distribution the fresh guard is in the unchanged lower reading and the right universal belongs to the same restored class. The old tails come from the same supplied actual table and its original matching; the new code is not asserted to be a full atomic-family response or to repair every high head.
+- `MatrixAgeObstruction` can now be checked against the actual upstream `TOP3.MatrixTrial` dependency. Its internal stack induction gives `pathAbove`; for the old fullTime and age carrier, peaks at least six require peak at least nine. This documents the precise remaining age obstruction, not a countermodel to the original context or any Origin. Other Matrix drafts remain unaccepted until separately compiled.
+
+All three original goals remain open. No arbitrary history extension, all-lines proof, age interval, or new final solution is claimed by this batch.
