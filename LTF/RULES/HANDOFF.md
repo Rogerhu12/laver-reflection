@@ -664,3 +664,25 @@ prefix. Actual equality and membership are explicit TableAtoms inputs;
 checked-table membership alone does not imply them on unmarked atoms.
 The key bound can be chosen before the table. The corresponding real
 atomic support construction is being supplied separately.
+
+## Extendible actual responses and complete atomic signs
+
+RankTailResponsePrefixes supplies a real downward-closed family: each
+cut has its own actual Mask extending the fixed seed, exact strict-rank
+slices and one GlobalFiniteTable. Seed Live and the strict Joint input
+prove nonemptiness. Internal finite persistence then fixes a prefix
+which has arbitrarily large actual continuations, preserving its bits.
+Its direct and conditional consumers answer later raw inst/self queries
+in such continuations and return the result to the old prefix.
+RankTailResponseNegative uses an actual negative parent's bounded
+selector response, same-key binder update and the table's self rule to
+force its old prefix bit false. No reverse implication from false bits
+to negative marks is used. FiniteMarked now exposes excludesCondition.
+
+RankTailAtomicPrefix actually constructs both signs of every atomic
+query in a finite prefix. Atomic degrees are proved to be 7 and 14,
+so these supports are ranked below every boundary at least 16 and may
+be merged with real masks. Covers.tableAtoms supplies the exact premise
+of TableCode's encoder. No shared H6 definition is changed.
+Patch extendibility and simultaneous conditional demands remain open;
+these sources await the next remote check.

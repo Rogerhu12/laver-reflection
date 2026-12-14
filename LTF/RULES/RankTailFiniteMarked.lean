@@ -35,7 +35,7 @@ private theorem recordBounds {head tail env : M}
   have last : lt env cut := lt_trans (snd_lt_pair tail env) rest
   exact ⟨pair_lt_pair first last,rest⟩
 
-theorem distributionTail
+theorem excludesCondition
     {j k a d env negativeBody negativeEnv targetKey : M}
     (box : Windows.Box (pair cut cut) bound) (room : le cut bound)
     (large : le (prefixWitnessLimit (pair cut cut)) b)
@@ -58,7 +58,7 @@ theorem distributionTail
     (target : Key.Graph (num 0) env (atom 4 j d) targetKey)
     (negativeGraph : Key.Graph (num 0) negativeEnv
       (atom 4 k negativeBody) targetKey) :
-    mark t (atom 3 a (atom 4 j d)) env := by
+    ¬ mark t a env := by
 
   have firstBinder := Patch.sameBinder root alias
   subst j
@@ -140,13 +140,44 @@ theorem distributionTail
       ((table.2 a env a aliasUpdate conditionKey
         oldConditionPoint newConditionPoint wa wa admitted aliasTyped
         conditionGraph (sameCondition.symm ▸ changedGraph)).mp yes)
+  exact noCondition
+
+theorem distributionTail
+    {j k a d env negativeBody negativeEnv targetKey : M}
+    (box : Windows.Box (pair cut cut) bound) (room : le cut bound)
+    (large : le (prefixWitnessLimit (pair cut cut)) b)
+    (source : Mask h b p s)
+    (positive : mark p (atom 4 i body) sourceEnv)
+    (rank : Degree (atom 4 i body) r)
+    (admittedSource : Assignment.Admissible (names h) sourceEnv)
+    (smallSource : lt (pair (atom 4 i body) sourceEnv) cut)
+    (root : Key.Graph (num 0) sourceEnv (atom 4 i body) chosen)
+    (left : RankSlice.Slice p r u) (right : RankSlice.Slice s r v)
+    (table : GlobalFiniteTable h u v bound t)
+    (wa : WF a) (wd : WF d) (fresh : Absent j a)
+    (admitted : Assignment.Admissible (names h) env)
+    (smallRow : lt (pair (atom 4 j (atom 3 a d))
+      (pair (atom 3 a (atom 4 j d)) env)) cut)
+    (alias : Key.Graph (num 0) env (atom 4 j (atom 3 a d)) chosen)
+    (negative : mark s (atom 4 k negativeBody) negativeEnv)
+    (negativeAdmitted : Assignment.Admissible (names h) negativeEnv)
+    (negativeSmall : lt (pair (atom 4 k negativeBody) negativeEnv) cut)
+    (target : Key.Graph (num 0) env (atom 4 j d) targetKey)
+    (negativeGraph : Key.Graph (num 0) negativeEnv
+      (atom 4 k negativeBody) targetKey) :
+    mark t (atom 3 a (atom 4 j d)) env := by
+  have denied := excludesCondition box room large source positive rank
+    admittedSource smallSource root left right table wa wd fresh admitted
+    smallRow alias negative negativeAdmitted negativeSmall target negativeGraph
+  have tailPoint : lt (pair (atom 3 a (atom 4 j d)) env) bound :=
+    lt_of_lt_of_le (recordBounds smallRow).2 room
   obtain ⟨row,good,matching⟩ :=
-    table.1 (atom 3 a (atom 4 i d)) env admitted tailPoint
-  have leftSmall : lt a (S (atom 3 a (atom 4 i d))) :=
-    lt_trans (Choice.leftSmall 3 a (atom 4 i d)) (lt_succ_self _)
-  have goal := (good.1.imp (lt_succ_self (atom 3 a (atom 4 i d)))).mpr
-    (fun yes => (noCondition ((matching a leftSmall).mp yes)).elim)
-  exact (matching (atom 3 a (atom 4 i d)) (lt_succ_self _)).mp goal
+    table.1 (atom 3 a (atom 4 j d)) env admitted tailPoint
+  have leftSmall : lt a (S (atom 3 a (atom 4 j d))) :=
+    lt_trans (Choice.leftSmall 3 a (atom 4 j d)) (lt_succ_self _)
+  have goal := (good.1.imp (lt_succ_self (atom 3 a (atom 4 j d)))).mpr
+    (fun yes => (denied ((matching a leftSmall).mp yes)).elim)
+  exact (matching (atom 3 a (atom 4 j d)) (lt_succ_self _)).mp goal
 
 /-- The same prepared table can be passed both to directTail and to
 distributionTail for every applicable record in the fixed prefix. -/
@@ -167,6 +198,7 @@ theorem prepare {top : M}
   intro r smaller p s u v source left right
   exact ready r smaller u v (source.clip left right) (RankPersistent.closed left right)
 
+#print axioms excludesCondition
 #print axioms distributionTail
 #print axioms prepare
 end LTF.RULES.RankTail.FiniteMarked
