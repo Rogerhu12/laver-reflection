@@ -83,8 +83,8 @@ theorem extend (mask : Free.Mask D W b p s)
     by_cases old : lt j n
     · exact ⟨t,compatible.restrict (succ_le_of_lt old),
         law.restrict (succ_le_of_lt old),fun _ _ => Iff.rfl⟩
-    · obtain ⟨z,partial,partialLaw,keep⟩ := ih (.inl below)
-      obtain ⟨u,full,fullLaw,new⟩ := advance mask closed below partial partialLaw
+    · obtain ⟨z,prefixTable,partialLaw,keep⟩ := ih (.inl below)
+      obtain ⟨u,full,fullLaw,new⟩ := advance mask closed below prefixTable partialLaw
       exact ⟨u,full,fullLaw,fun c hc =>
         (keep c hc).trans (new c (lt_of_lt_of_le hc (le_of_not_lt old)))⟩
 
