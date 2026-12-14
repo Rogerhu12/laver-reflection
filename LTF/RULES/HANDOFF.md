@@ -1595,3 +1595,8 @@ UniversalPrefix extends the true response rank cut to an internally finite posit
 PositiveSaturation internally collects every actually available lower-rank positive mark in the fixed finite query prefix, proves their joint RankedLive support by genuine finite merging, then selects one stable table. UniversalPrefix.distributionParent shows that every covered fresh-distribution target of this fragment was already included in that collection. Explicit Includes maps return the very same table to the original seed family. The table is selected afresh; arbitrary old-prefix preservation remains unproved. General mixed quantified bodies and observed-key repair remain open.
 
 These three new modules await remote checks. The original three Origin goals remain open and assigned to C2-374e. Main and shared CI are unchanged.
+
+
+### Default-build correction (2026-12-14 20:13 UTC)
+
+Run `49381750569`, job `151981982764`, compiled UniversalPrefix and PositiveSaturation at default budgets. The new GradedObserved self-request theorem exposed one missing explicit import for the existing `FiniteCut.AtWindow` predicate. This follow-up imports RankTailWindowCut; no statement, proof input, budget or CI change is made. The other new observed-query and stable-realization declarations compiled. Full checks must rerun on this corrected revision; the failed run is not an acceptance.

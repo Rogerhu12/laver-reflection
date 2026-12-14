@@ -1,4 +1,5 @@
 import LTF.RULES.RankTailGradedRaise
+import LTF.RULES.RankTailWindowCut
 import LTF.RULES.RankTailResponseWindows
 import LTF.RULES.RankTailActualHead
 
