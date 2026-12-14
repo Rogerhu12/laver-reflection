@@ -1862,3 +1862,14 @@ The new batch awaits its actual remote archive:
 - `MatrixAgeObstruction` can now be checked against the actual upstream `TOP3.MatrixTrial` dependency. Its internal stack induction gives `pathAbove`; for the old fullTime and age carrier, peaks at least six require peak at least nine. This documents the precise remaining age obstruction, not a countermodel to the original context or any Origin. Other Matrix drafts remain unaccepted until separately compiled.
 
 All three original goals remain open. No arbitrary history extension, all-lines proof, age interval, or new final solution is claimed by this batch.
+
+
+## 2026-12-14 23:12 UTC — RULES original finite-reader continuation
+
+Baseline `fee9cc385eb623439dd5a24a8b04b34fa91ecb69` merged the accepted main Matrix dependencies without replacing original RULES files. Its archived job `152084736891` exposed one actual failure in RankTailBodyRestoreRows.tableTail: the self-case rcases/rfl removes the local name `a`. This batch repairs that reference by inference from the unchanged WF/body types. The merge check was not accepted as a four-gate result.
+
+This batch constructs an actual low-key-pinned finite maximum after the original window recoding. It retains all original signed sources and every key through the raised degree; higher patches remain inside the same restricted candidate universe. Its false-key alternative transfers the exact three original BadTail cases below the pin and uses its own restricted maximum above it. The finite Horn counterrequest keeps the same actual Mask and new First; its value bound remains prefixWitnessLimit(nodes), independent of the later Mask code. It does not yet prove realization of the original family or identification with the displayed selector.
+
+The accompanying QF Boolean, body hull and restored-row lemmas retain original assignments, checked raw rows and original table witnesses. OriginSingleton proves an actual singleton host has no smaller checked segment and that both priors in Pieces.ctx are then vacuous; it keeps Time.localCtx as an independent remaining requirement, so this is not an Origin countermodel.
+
+The Matrix short-carrier chain is being validated independently on the explicitly authorized `integration/CI-ordered-build` at `dc117486cc0146dc29b31fbfcd829e595437ff84`, without altering main or the original reader. These auxiliary checks do not close the three original Origins. All three original targets remain open. This batch is pending the default remote four gates; no replay or budget increase is requested.

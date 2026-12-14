@@ -73,7 +73,7 @@ theorem tableTail
         (good.2.1 x y a tail (lt_succ_self _) wf safe sub) before
     · exact (good.1.imp (lt_succ_self (DistGeneral.code i a b))).mp
         (good.2.2.1 i a b wa wb fresh (lt_succ_self _)) before
-    · exact good.2.2.2.2.1 i a wf headSmall before
+    · exact good.2.2.2.2.1 i _ wf headSmall before
   exact (matching tail tailSmall).mp after
 
 /-- No new same-family response is assumed. Matching is solely
