@@ -1,5 +1,6 @@
-"""Regression tests for the CI inventory and its three independent readers."""
+"""Regression tests for the CI inventory, joint imports and declaration audit."""
 
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -34,7 +35,6 @@ class AuditTest(unittest.TestCase):
         audit.prepare(self.out, self.data)
         self.modules = ["LT", "LT.Audit", "LTF", "LTF.New.Audit", "LTF.New.Sub.Orphan"]
         self.write("audited.txt", "", self.modules)
-        self.write("replay.log", "replaying ", reversed(self.modules))
 
     def write(self, name, prefix, modules):
         (self.out / name).write_text("".join(f"{prefix}{m}\n" for m in modules))
@@ -53,8 +53,7 @@ class AuditTest(unittest.TestCase):
             audit.prepare(self.out, self.data)
 
     def test_omissions_duplicates_and_substitutions(self):
-        for file, prefix in [("Joint.lean", "import "), ("audited.txt", ""),
-                             ("replay.log", "replaying ")]:
+        for file, prefix in [("Joint.lean", "import "), ("audited.txt", "")]:
             for names in [self.modules[:-1], self.modules + ["LT"],
                           self.modules[:-1] + ["LTF.Old"], self.modules[:-1] + ["LT"]]:
                 with self.subTest(file=file, names=names):
@@ -63,12 +62,40 @@ class AuditTest(unittest.TestCase):
                         audit.verify(self.out, self.data)
             self.write(file, prefix, self.modules)
 
-    def test_no_acceptance_before_fresh_replay(self):
-        gates = dict.fromkeys(["BUILD", "STATEMENT", "JOINT", "AUDIT", "REPLAY"], "success")
-        with patch.dict(os.environ, **gates, FRESH="skipped", COMPARATOR="skipped"):
-            with self.assertRaisesRegex(ValueError, "cannot certify FRESH"):
-                audit.publish(self.out, self.data)
-        self.assertFalse((self.out / "checks.json").exists())
+    def test_required_checks(self):
+        gates = dict.fromkeys(["BUILD", "STATEMENT", "JOINT", "AUDIT"], "success")
+        for name in gates:
+            for status in ("failure", "skipped", "cancelled"):
+                with self.subTest(name=name, status=status), patch.dict(
+                        os.environ, {**gates, name: status, "COMPARATOR": "skipped"}, clear=True):
+                    with self.assertRaisesRegex(ValueError, f"cannot certify {name}"):
+                        audit.publish(self.out, self.data)
+                    self.assertFalse((self.out / "checks.json").exists())
+
+    def test_library_ledger(self):
+        gates = dict.fromkeys(["BUILD", "STATEMENT", "JOINT", "AUDIT"], "success")
+        gates["COMPARATOR"] = "skipped"
+        with patch.dict(os.environ, gates, clear=True):
+            audit.publish(self.out, self.data)
+        report = json.loads((self.out / "checks.json").read_text())
+        self.assertEqual(report["gates"], gates)
+        self.assertEqual(report["sha"], self.sha)
+        self.assertEqual(report["modules"], len(self.modules))
+
+    def test_solution_requires_real_comparator(self):
+        solution = Path("src/Solution/LaverReflectionSolution.lean")
+        solution.parent.mkdir(parents=True, exist_ok=True)
+        solution.touch()
+        gates = dict.fromkeys(["BUILD", "STATEMENT", "JOINT", "AUDIT"], "success")
+        with patch.dict(os.environ, gates, clear=True):
+            for status in ("failure", "skipped", "cancelled"):
+                os.environ["COMPARATOR"] = status
+                with self.assertRaisesRegex(ValueError, "cannot certify COMPARATOR"):
+                    audit.publish(self.out, self.data)
+            os.environ["COMPARATOR"] = "success"
+            audit.publish(self.out, self.data)
+        report = json.loads((self.out / "checks.json").read_text())
+        self.assertEqual(report["gates"]["COMPARATOR"], "success")
 
 
 if __name__ == "__main__":
