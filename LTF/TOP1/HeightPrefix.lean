@@ -96,7 +96,7 @@ theorem extendPrefix (a : Recipe D seed) {n t : M} (p : Prefix D seed n t) :
       rcases lt_succ.mp l with small | rfl
       · obtain ⟨w,m⟩ := p.2.1 x small dx
         exact ⟨w,(view x w).mpr (.inl m)⟩
-      · exact ⟨v,(view n v).mpr (.inr ⟨rfl,rfl⟩)⟩
+      · exact ⟨v,(view _ v).mpr (.inr ⟨rfl,rfl⟩)⟩
     · intro x w q mw mq
       rcases (view x w).mp mw with old | ⟨ex,ew⟩
       · rcases (view x q).mp mq with old' | ⟨ex,_⟩
