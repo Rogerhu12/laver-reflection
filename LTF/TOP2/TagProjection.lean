@@ -28,26 +28,25 @@ structure Projects (r : α → α → Prop) (s : β → β → Prop) (q : α →
 
 /-- The map is obtained from the specified reading, so its codomain
 is the very world in which the table matrices are evaluated. -/
-theorem ofReading {M : Type} [Ops M] [IsPA M] {a : I.Levels} {ρ : Fin 8 → M}
-    {f P : Form 10} (shape : a.edge = TagReading.padded f P)
-    (upper : a.upper = Endpoint.Raw.well a.edge) (same : a.sim = Endpoint.Raw.sim a.edge)
-    (tr : sat ρ trial5.lift.lift.lift) (p : M) (hp : sat (ext p ρ) (first path))
-    (R : Reading a ρ s) : ∃ q, Projects (relation f P ρ) s q := by
-  have C := TagReading.component shape ρ
-  have names (x : Point f ρ) : ∃ X, R.link x.val X :=
-    (R.typed x.val).mp ((TagReading.typed shape upper tr p hp x.val).mpr ⟨x,rfl⟩)
-  let q : Point f ρ → β := fun x => Classical.choose (names x)
-  have link (x : Point f ρ) : R.link x.val (q x) := Classical.choose_spec (names x)
-  have unique (x : Point f ρ) (X : β) (h : R.link x.val X) : q x = X :=
+theorem ofComponent {M : Type} [Ops M] [IsPA M] {a : I.Levels} {ρ : Fin 8 → M}
+    {i : α → M} (C : Interface.Padding.Component r (L1.Rows.edge a ρ) i)
+    (good : ∀ x, G.W r x) (upper : a.upper = Endpoint.Raw.well a.edge)
+    (same : a.sim = Endpoint.Raw.sim a.edge)
+    (R : Reading a ρ s) : ∃ q, Projects r s q := by
+  have names (x : α) : ∃ X, R.link (i x) X :=
+    (R.typed (i x)).mp ((TagReading.typedOn C good upper (i x)).mpr ⟨x,rfl⟩)
+  let q : α → β := fun x => Classical.choose (names x)
+  have link (x : α) : R.link (i x) (q x) := Classical.choose_spec (names x)
+  have unique (x : α) (X : β) (h : R.link (i x) X) : q x = X :=
     (R.same (link x) h).mp ((R.same (link x) (link x)).mpr rfl)
   refine ⟨q,⟨?_,?_,?_⟩⟩
   · intro Y
     obtain ⟨d,h⟩ := R.onto Y
-    obtain ⟨x,rfl⟩ := (TagReading.typed shape upper tr p hp d).mp
+    obtain ⟨x,rfl⟩ := (TagReading.typedOn C good upper d).mp
       ((R.typed d).mpr ⟨Y,h⟩)
     exact ⟨x,unique x Y h⟩
   · intro x y
-    exact (TagReading.similar shape same x y).symm.trans (R.same (link x) (link y))
+    exact (TagReading.similarOn C same x y).symm.trans (R.same (link x) (link y))
   · intro X y
     obtain ⟨d,hd⟩ := R.onto X
     refine (R.mem hd (link y)).symm.trans ?_
@@ -56,7 +55,14 @@ theorem ofReading {M : Type} [Ops M] [IsPA M] {a : I.Levels} {ρ : Fin 8 → M}
       obtain ⟨x,rfl⟩ := C.down y w e
       exact ⟨x,(C.edge x y).mpr e,unique x X h⟩
     · rintro ⟨x,e,h⟩
-      exact ⟨x.val,(C.edge x y).mp e,h ▸ link x⟩
+      exact ⟨(i x),(C.edge x y).mp e,h ▸ link x⟩
+
+theorem ofReading {M : Type} [Ops M] [IsPA M] {a : I.Levels} {ρ : Fin 8 → M}
+    {f P : Form 10} (shape : a.edge = TagReading.padded f P)
+    (upper : a.upper = Endpoint.Raw.well a.edge) (same : a.sim = Endpoint.Raw.sim a.edge)
+    (tr : sat ρ trial5.lift.lift.lift) (p : M) (hp : sat (ext p ρ) (first path))
+    (R : Reading a ρ s) : ∃ q, Projects (relation f P ρ) s q :=
+  ofComponent (TagReading.component shape ρ) (TagLevel.well f P ρ tr p hp) upper same R
 
 namespace Projects
 variable {q : α → β} (H : Projects r s q)
@@ -209,6 +215,7 @@ theorem support (good : ∀ x, G.W r x) (rows : G.Rows r) {z : α} (no : G.Empty
 
 end Projects
 
+#print axioms ofComponent
 #print axioms ofReading
 #print axioms Projects.rows
 #print axioms Projects.member

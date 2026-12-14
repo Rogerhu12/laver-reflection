@@ -575,3 +575,52 @@ existing theorem explicitly with dp_ex and app at slots zero/one.
 No statement, assumption, formula or budget changes.
 TagRecord, TagLevel and TagTwins had compiled in the candidate.
 The other dependent new modules still require their own validation.
+
+## Exact original rank obstruction candidate
+
+TagHeight.noRank applies to any definable old subdomain of the current
+guarded level graph and any actual Projects map to its same world.
+Every projected row is bounded at a common internal primitive level,
+using ONE representative per member class. This bound is PA definable
+through the same similarity formula, so least_hit chooses its least
+index. If every member belongs to a further member of that row, the
+least bound is zero; lowering once more shows every member has a
+numeric representative. A RankBound contains zero, its singleton,
+and the singleton of that singleton. The last is nonempty and omits
+zero, while every nonempty numeric row contains zero: contradiction.
+
+TagLimit.original and certified apply this exact argument to both
+candidate carriers. noSourcePA has the original raised qualification
+context and proves domain -> leftLimit -> not sourceRank. noPremises
+takes the ORIGINAL Premises and SatCtx at Typed.context6 and yields
+False. There is no Six, Extended, Scheme, above-omega or Tarski
+assumption. This is a complete reviewed proof candidate pending CI.
+
+It is not the existing fixed-reading regression:
+QuotientReading.noFixedReading uses Endpoint.a and LV.noSimAt;
+H6.RankTest.missing tests the old four constructors and aboveOmega;
+G.RestrictionCriterion checks the original copy window. TOP-3's
+new Offset.Scheme.noLabelMinimum uses a different, fuller Scheme.
+Those existing results are cited rather than reproved.
+
+Consequently the finite primitive-level carriers must not be used
+to supply the required common rank histories. Their row/projection
+lemmas remain reusable. TagResult now contains ONLY the actual
+component, empty row, laws and closure; its tentative six-test table
+input is deliberately not included.
+
+## Actual CI repair after the profile fix
+
+27b05f7, run 49311745692, job 151730864327, compiled LabelProfiles,
+LanguageProbes and LanguagePath. Its only root failure was
+TagLevelRows.unionRow at the definable macro (default whnf budget).
+The next revision explicitly composes the already-proved binary
+edge definability for the union of its two columns. The subsequent
+unknown-constant error was a consequence. No budget was raised.
+
+The next positive work is independent of that failed rank carrier:
+construct FullTable from a ready-domain cut and one-step entry cut,
+and handle range at the original internal width with the same
+actual rank input. A separate finite original-row producer keeps
+the real N.mem/N.op and states its dependence on the observation
+bound explicitly. No finite approximation is called full readback.

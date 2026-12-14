@@ -139,9 +139,8 @@ theorem double (k : M) (x y : Point f ρ)
     ∃ z : Point f ρ, Level (TagCut.prior f reader ρ) (S k) z.val ∧
       G.Double (relation f P ρ) x y z := by
   let F := fun u => u = x.val ∨ u = y.val
-  have dF : Definable F := by
-    unfold F
-    definable
+  have dF : Definable F :=
+    dp_or (app₂ dr (dt_var 0) (dt_const a.val)) (app₂ dr (dt_var 0) (dt_const b.val))
   let d := add (S x.val) (S y.val)
   have small (u : M) (hit : F u) : lt u d := by
     rcases hit with rfl | rfl

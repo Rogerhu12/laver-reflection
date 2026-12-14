@@ -1,3 +1,8 @@
+import LTF.TOP2.TagReading
+import LTF.TOP2.TagProjection
+import LTF.TOP2.TagResult
+import LTF.TOP2.TagHeight
+import LTF.TOP2.TagLimit
 import LTF.TOP2.TagAdmit
 import LTF.TOP2.LanguageDiagonal
 import LTF.TOP2.TagExtended
@@ -378,3 +383,23 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.TagRel.compositeSupport
 #check LTF.TOP2.TagRel.equivalence
 #print axioms LTF.TOP2.TagRel.equivalence
+
+/-! Exact original rank obstruction for these trial readers. -/
+#check LTF.TOP2.TagProjection.ofComponent
+#print axioms LTF.TOP2.TagProjection.ofComponent
+#check LTF.TOP2.TagResult.laws
+#print axioms LTF.TOP2.TagResult.laws
+#check LTF.TOP2.TagResult.closed
+#print axioms LTF.TOP2.TagResult.closed
+#check LTF.TOP2.TagHeight.numeric
+#print axioms LTF.TOP2.TagHeight.numeric
+#check LTF.TOP2.TagHeight.noRank
+#print axioms LTF.TOP2.TagHeight.noRank
+#check LTF.TOP2.TagLimit.original
+#print axioms LTF.TOP2.TagLimit.original
+#check LTF.TOP2.TagLimit.certified
+#print axioms LTF.TOP2.TagLimit.certified
+#check LTF.TOP2.TagLimit.noSourcePA
+#print axioms LTF.TOP2.TagLimit.noSourcePA
+#check LTF.TOP2.TagLimit.noPremises
+#print axioms LTF.TOP2.TagLimit.noPremises

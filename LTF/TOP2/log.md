@@ -146,3 +146,13 @@
   and argument composition of the already-proved profileDef. This is
   the only proof-code change. Native retry at 14:38 again returned
   an exec-server 502; remote Git operations continue.
+
+- T2-Q: the profile repair compiled. CI 49311745692 next failed only
+  on the unionRow definable macro at default whnf budget. Replaced
+  it by explicit dp_or/app₂ composition. Saved the independently
+  reviewed exact TagHeight/TagLimit obstruction at the original
+  source-rank formulas, retaining the same Reading. This rules out
+  the current candidate carriers as common rank suppliers once
+  checked; neither six tests nor aboveOmega is an input. Shared
+  reading/projection APIs remain. Positive work changes to the
+  original structured table consumer and actual bounded readback.
