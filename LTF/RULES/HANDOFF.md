@@ -23,26 +23,28 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-`62ba2b2e8befb4142b005bdb31c4833d175caf59` is accepted at
-[Integration 49251829077](https://github.com/Rogerhu12/laver-reflection/actions/runs/49251829077/job/151523557692).
+`fd7f50ffee40ef8b8c90b257e6a141596865c06d` is accepted at
+[Integration 49268234466](https://github.com/Rogerhu12/laver-reflection/actions/runs/49268234466/job/151579447963).
 The build, independent statement test, joint import, declaration audit,
-all 1796 module replays and fresh entry-point replay passed at this SHA.
-The replay inventory matches all 1796 tracked LT/LTF modules exactly.
-The audit covers 231636 source lines, 70703 safe declarations and 48719
+all 1865 module replays and fresh entry-point replay passed at this SHA.
+The replay inventory matches all 1865 tracked LT/LTF modules exactly.
+The audit covers 240805 source lines, 71450 safe declarations and 49326
 theorems, using only `propext`, `Classical.choice` and `Quot.sound`.
-[Evidence 16738077743](https://github.com/Rogerhu12/laver-reflection/actions/runs/49251829077/artifacts/16738077743)
+[Evidence 16745687634](https://github.com/Rogerhu12/laver-reflection/actions/runs/49268234466/artifacts/16745687634)
 has ZIP SHA-256
-`25724e7c685e92e8a8df6818459a693945162404c1697105175ed3f50037cc01`.
+`f11d1ac50ca058aad290e32c25351780eeac8ff351f93160232a61eb27050d4d`.
 No workflow, heartbeat or recursion limit was changed. The independent
 comparator was skipped; this acceptance does not close RULES or FINAL.
 
-The previous accepted checkpoint `f88256a18c7698532ed88067bc49c1c500a307d3`
-also passed both replays at run 49229162446 attempt 2. The actual subsequent
-build errors in the binder repair batch have now been fixed and accepted
-at `62ba2b2`. The newer archive, actual-ticket catalogue, extendible-table
-and strict-slice regression sources following that checkpoint still need
-remote compilation, audit and both replays at their own SHA.
-All three exact Origin inputs remain open.
+This verifies every source tracked at that commit, including the
+archive, actual raw-ticket catalogue, extendible tables, strict-degree
+mask, actual persistent body extraction, first-layer key comparison,
+and the first critical-patch instance reduction. Historical pending
+labels in earlier research notes do not override this exact-SHA result.
+The later truncation, rank-window, finite conditional choice and coded
+candidate additions in this batch still require their own remote checks.
+All three exact Origin inputs remain open; H6's shared reading is unchanged.
+The previous accepted checkpoint was `62ba2b2e8befb4142b005bdb31c4833d175caf59`.
 
 ## Established obstruction, with exact scope
 
@@ -511,6 +513,33 @@ counter-query with a prescribed Box bound. The return to the original
 parent degree still requires that parent's lower laws at the returned
 query; selected-degree minimality is not substituted for them.
 These candidates remain pending remote compilation and full replay.
+
+## An actual finite candidate family
+
+`RankTailAtomicReading` uses actual value-tagged equality and membership
+keys. `RankTailCodedCandidate` represents the remaining universal values
+by one internally finite bit code below `2^K`. Its prepare theorem
+selects K and the challenge before any response mask, consumes the lower
+Joint hypotheses through the proved key-separation construction, and
+produces an actual candidate for every subsequent closed-rank response.
+It retains both window-source signs and supplies the exact slice signs
+needed at a contained body query. It does not build logical-row validity
+into the candidate's definition.
+
+`RankTailWindowRecode` returns the critical window patch to that same
+finite coded family. Atomic values, the universal support bound and all
+positive source signs are proved. Its remaining condition is exactly
+that the chosen universal key is absent from the negative window sources;
+`windowRecodeIff` proves this condition necessary and sufficient for
+this patch to return a candidate.
+
+`RankTailCodedObservations` and `RankTailCodedChoice` apply internal
+finite maximization to this actual nonempty candidate family. At each
+degree the original three logical-row families are observed before the
+well-formed universal truth bits. The no-improvement consumers retain
+the current-degree logical-row preservation obligation explicitly.
+Conditional cut and the complete Joint step remain open. These sources
+await the next remote verification.
 
 ## Remaining work
 
