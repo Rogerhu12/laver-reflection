@@ -1,3 +1,4 @@
+import LTF.RULES.DistSyntax
 import LTF.RULES.RankTailConditionalChoice
 
 /-! Conditional choice in one finite syntax interval at one assignment.
@@ -146,7 +147,7 @@ theorem BoundedMinimal.ownDistributionOfAgreement
   obtain ⟨left,right,targetKey,shape,rootTarget,aliasTarget⟩ :=
     rightHead selected.graph graph
   have sourceChildren : WF left ∧ WF right :=
-    DistSyntax.wfImpChildren (shape ▸ selected.descendant.1)
+    DistFresh.wfImpChildren (shape ▸ selected.descendant.1)
   have short : lt right selected.body := by
     rw [shape]
     exact Choice.rightSmall 3 left right
