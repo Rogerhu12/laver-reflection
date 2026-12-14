@@ -271,3 +271,12 @@
   candidate still requires all current gates; f8fe215 remains accepted.
   Native pull b073a088 introduced no README changes; queue b3604440's
   RULES acceptance update read. No kernel replay or local Lean run.
+
+- T2-Q: submit eighteen reviewed modules connecting assignment edits,
+  named requests, fixed arithmetic lookup, simultaneous Signed clauses,
+  atomic equality, term witnesses, alpha-renaming and original scheme
+  certificates. Every formula shares one bit vector and final point;
+  actual common rank/Stage supply remains open. BranchJoint.md is an
+  uncompiled cross-branch draft, to be checked on an isolated branch.
+  T1's accepted d87a6c1 rank-calibration interface read; finite grades
+  are not substituted for the original infinite common ranks.

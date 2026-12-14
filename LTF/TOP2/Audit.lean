@@ -1,3 +1,21 @@
+import LTF.TOP2.BranchAlign
+import LTF.TOP2.LanguageDispatch
+import LTF.TOP2.LanguageDispatchPA
+import LTF.TOP2.BranchInstall
+import LTF.TOP2.BranchTicket
+import LTF.TOP2.LanguageDispatchBook
+import LTF.TOP2.LanguageDispatchSigned
+import LTF.TOP2.BranchCells
+import LTF.TOP2.BranchLoaded
+import LTF.TOP2.BranchSeed
+import LTF.TOP2.BranchPicks
+import LTF.TOP2.BranchWitnesses
+import LTF.TOP2.LanguageAlpha
+import LTF.TOP2.BranchBill
+import LTF.TOP2.BranchRoots
+import LTF.TOP2.BranchSquare
+import LTF.TOP2.LanguageSchemes
+import LTF.TOP2.BranchQueries
 import LTF.TOP2.BranchPosition
 import LTF.TOP2.BranchCompiler
 import LTF.TOP2.BranchFinite
@@ -737,3 +755,59 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Branch.Demand.highHead
 #check LTF.TOP2.Branch.Demand.checked
 #print axioms LTF.TOP2.Branch.Demand.checked
+
+/-! Paid signed requests, literal roots, and one common quotient. -/
+#check LTF.TOP2.Branch.Slots.Fixed.compileAt
+#print axioms LTF.TOP2.Branch.Slots.Fixed.compileAt
+#check LTF.TOP2.Branch.Slots.Renaming.instanceAt
+#print axioms LTF.TOP2.Branch.Slots.Renaming.instanceAt
+#check LTF.TOP2.Branch.Raw.Dispatch.atCommands
+#print axioms LTF.TOP2.Branch.Raw.Dispatch.atCommands
+#check LTF.TOP2.Branch.Raw.Dispatch.atInstances
+#print axioms LTF.TOP2.Branch.Raw.Dispatch.atInstances
+#check LTF.TOP2.Branch.Slots.Columns.keep
+#print axioms LTF.TOP2.Branch.Slots.Columns.keep
+#check LTF.TOP2.Branch.Slots.Columns.priceAt
+#print axioms LTF.TOP2.Branch.Slots.Columns.priceAt
+#check LTF.TOP2.Branch.Slots.Columns.tickets
+#print axioms LTF.TOP2.Branch.Slots.Columns.tickets
+#check LTF.TOP2.Branch.Slots.Columns.exclude
+#print axioms LTF.TOP2.Branch.Slots.Columns.exclude
+#check LTF.TOP2.Branch.Slots.Columns.recover
+#print axioms LTF.TOP2.Branch.Slots.Columns.recover
+#check LTF.TOP2.Branch.Raw.pay
+#print axioms LTF.TOP2.Branch.Raw.pay
+#check LTF.TOP2.Branch.Raw.settle
+#print axioms LTF.TOP2.Branch.Raw.settle
+#check LTF.TOP2.Branch.Cells.loaded
+#print axioms LTF.TOP2.Branch.Cells.loaded
+#check LTF.TOP2.Branch.Cells.actual
+#print axioms LTF.TOP2.Branch.Cells.actual
+#check LTF.TOP2.Branch.Picks.pick
+#print axioms LTF.TOP2.Branch.Picks.pick
+#check LTF.TOP2.Branch.Picks.unpack
+#print axioms LTF.TOP2.Branch.Picks.unpack
+#check LTF.TOP2.Branch.Picks.rebase
+#print axioms LTF.TOP2.Branch.Picks.rebase
+#check LTF.TOP2.Branch.Witnesses.input
+#print axioms LTF.TOP2.Branch.Witnesses.input
+#check LTF.TOP2.Branch.Witnesses.boundary
+#print axioms LTF.TOP2.Branch.Witnesses.boundary
+#check LTF.TOP2.Branch.Witnesses.inside
+#print axioms LTF.TOP2.Branch.Witnesses.inside
+#check LTF.TOP2.Branch.Witnesses.premises
+#print axioms LTF.TOP2.Branch.Witnesses.premises
+#check LTF.TOP2.Branch.Alpha.closed
+#print axioms LTF.TOP2.Branch.Alpha.closed
+#check LTF.TOP2.Branch.Bill.bothCodes
+#print axioms LTF.TOP2.Branch.Bill.bothCodes
+#check LTF.TOP2.Branch.Bill.fields
+#print axioms LTF.TOP2.Branch.Bill.fields
+#check LTF.TOP2.Branch.Cells.square
+#print axioms LTF.TOP2.Branch.Cells.square
+#check LTF.TOP2.Branch.Bill.sepRun
+#print axioms LTF.TOP2.Branch.Bill.sepRun
+#check LTF.TOP2.Branch.Bill.replRun
+#print axioms LTF.TOP2.Branch.Bill.replRun
+#check LTF.TOP2.Branch.Bill.realized
+#print axioms LTF.TOP2.Branch.Bill.realized
