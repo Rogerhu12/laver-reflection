@@ -98,16 +98,44 @@ permitted axioms. The final comparator was skipped.
   rank witnesses. `SingleTrial` keeps the original trial and the
   maximal checked E line, using the current ZF line if E is absent.
 
+[135b58e](https://github.com/Rogerhu12/laver-reflection/commit/135b58ea9a71fd1542025320884c47963757b0ba)
+passed [run 49324357125](https://github.com/Rogerhu12/laver-reflection/actions/runs/49324357125).
+The statement test, build, joint imports, audit and both replays
+passed. The audit covered 1,416 modules, 51,902 safe declarations and
+35,144 theorems. The final comparator was skipped.
+
+## A single closed arithmetic instance
+
+* `ClosedInput.unique` fixes the arity, original bounded matrix,
+  closed matrix and whole instance from the actual parameters.
+* `ClosedInput.noAccept` uses the positive game for precisely that
+  instance. An accepting numerical witness would open the original
+  block in the same host.
+* `PeriodInput.witness` takes the period level and table from the
+  particular trial at the prescribed count. The inverse estimate
+  puts the distinguished exponent within its range. It would produce
+  an accepting tuple, so `ClosedInput.ordinary` forces the ordinary
+  translation. No LT hypothesis or extra trial is needed.
+* `World.unroll` uses PA induction on the internal prefix length.
+  Each opened witness is in the represented omega and is recorded
+  at its actual slot. `ClosedInput.extract` gives a derived bounded
+  matrix at that tuple.
+* `MatrixSupply.offset` feeds the existing `offsetLine`. Only one
+  bounded comparison at the fixed closed input is still needed.
+  The comparison must turn a positive reading at represented numbers
+  into a positive arithmetic instance at some coded numerical tuple.
+
 ## Outstanding construction
 
-`OffsetSupply` remains open. For the same `Need` and `AtIndex`,
+`MatrixSupply` remains open. For the same `Need`, `AtIndex` and `ClosedInput`,
 construct the TOP3 system and the single upper reading with the raw
 label agreement, old default name, local and moving tests of `Prepared`.
-Prove the rank tests if E occurs and read the translated arithmetic
-instance on this interpretation back into the original bounded hit. The largest index is a maximum in the model, not a claim that
-the matrix or rank data already exist. A single trial has the
-prescribed count. Unbounded trial availability cannot be inferred
-from that hypothesis.
+Prove the rank tests if E occurs. Supply the bounded comparison
+`World.MatrixAt` on that same interpretation. No identification of
+its entire omega with the ambient PA model has been assumed.
+The maximal index is internal and does not provide the rank data.
+A single trial has the prescribed count. It does not entail unbounded
+trial availability.
 
 `LTF/TOP3/Leaf.lean` is the unchanged shared dependency from
 `56b7eb952cd0`. The raw checker and Horn register lemmas under
@@ -115,4 +143,5 @@ from that hypothesis.
 The raw instance inversion, full matrix dependencies and definability
 proof in TOP3 and TOP2 are unchanged from `dd447365a05b`.
 The offset system and rank construction are unchanged from
-`390eef2dbd15`. Package tests use `lake build LTF.DESCENT.Audit` and joint remote CI.
+`390eef2dbd15`. The trial, inverse, positive game and arithmetic budget
+dependencies are unchanged from `30f4c19eee40`. Package tests use `lake build LTF.DESCENT.Audit` and joint remote CI.

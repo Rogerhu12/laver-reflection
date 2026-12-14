@@ -82,9 +82,53 @@ import LTF.DESCENT.PartTruth
 import LTF.DESCENT.Part
 import LTF.DESCENT.OneSystem
 import LTF.DESCENT.SingleTrial
+import LTF.DESCENT.WitnessBlock
+import LTF.DESCENT.OpenBlock
+import LTF.DESCENT.MatrixProof
+import LTF.DESCENT.NoAccept
+import LTF.DESCENT.PeriodInput
+import LTF.DESCENT.ActualMatrix
+import LTF.DESCENT.Focus
 
 open Laver.Arith LTF.H6.Pieces.ZF LTF.B.Raw.ZACode
 open LTF.DESCENT
+
+#check LTF.DESCENT.World.readWrapper
+#print axioms LTF.DESCENT.World.readWrapper
+#check LTF.DESCENT.World.unroll
+#print axioms LTF.DESCENT.World.unroll
+#check LTF.DESCENT.World.zeroRow
+#print axioms LTF.DESCENT.World.zeroRow
+#check LTF.DESCENT.World.accept
+#print axioms LTF.DESCENT.World.accept
+#check LTF.DESCENT.Given.split
+#print axioms LTF.DESCENT.Given.split
+#check LTF.DESCENT.ClosedInput.noAccept
+#print axioms LTF.DESCENT.ClosedInput.noAccept
+#check LTF.DESCENT.PeriodInput.witness
+#print axioms LTF.DESCENT.PeriodInput.witness
+#check LTF.DESCENT.ClosedInput.unrecognized
+#print axioms LTF.DESCENT.ClosedInput.unrecognized
+#check LTF.DESCENT.ClosedInput.extract
+#print axioms LTF.DESCENT.ClosedInput.extract
+#check LTF.DESCENT.ClosedInput.reject
+#print axioms LTF.DESCENT.ClosedInput.reject
+#check LTF.DESCENT.ClosedInput.unique
+#print axioms LTF.DESCENT.ClosedInput.unique
+#check LTF.DESCENT.Focused.atTrial
+#print axioms LTF.DESCENT.Focused.atTrial
+#check LTF.DESCENT.MatrixSupply.offset
+#print axioms LTF.DESCENT.MatrixSupply.offset
+#check ((fun p : MatrixSupply => offsetCase (b := fixed .union) p.offset .unions) :
+    MatrixSupply → Case (fixed .union))
+#check ((fun p : MatrixSupply => offsetCase (b := fixed .power) p.offset .powers) :
+    MatrixSupply → Case (fixed .power))
+#check ((fun p : MatrixSupply => offsetCase (b := scheme 7 sepA) p.offset .sep) :
+    MatrixSupply → Case (scheme 7 sepA))
+#check ((fun p : MatrixSupply => offsetCase (b := scheme 8 replA) p.offset .repl) :
+    MatrixSupply → Case (scheme 8 replA))
+#check ((fun p : MatrixSupply => LTF.DESCENT.offsetLine p.offset) : MatrixSupply →
+    LTF.H6.Pieces.Origin (LTF.I.Instruction.zf (.var 0)))
 
 #check LTF.DESCENT.Dial.formed
 #print axioms LTF.DESCENT.Dial.formed
