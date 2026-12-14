@@ -37,6 +37,7 @@ private theorem contextFree (v : Nat) (hv : 6 ≤ v) :
   change ((Endpoint.trans 3).occurs v ||
     ((Endpoint.trans 4).occurs v || OpenB.elementary.occurs v)) = false
   rw [a,b,c]
+  rfl
 
 private def lowContext := Fixed.context.change 3 84
 private def highContext := lowContext.change 4 85
