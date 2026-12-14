@@ -39,13 +39,20 @@ def highRead : Rule model (imp (targets 250) (reads Small.high)) := by
   have w := ((((Seq.mp.liftTree describeRead).mp m).mp d.second.first).mp g.second).mp g.first
   exact (together l (together o (together c (together k (together a w))))).intro.intro.proof
 
-def lowRead : Rule model (imp (starts 250) (reads Small.low)) := by
-  have t := (Seq.mp.liftTree (Δ := []) (.generalize 35 (.generalize 40 (.generalize 36 (.generalize 39 (.generalize 33 highRead))))))
-  have d := ((t.inst 116 (by decide +kernel)).inst 117 (by decide +kernel)).inst
-    small (by decide +kernel)
-  have q : Seq [] (imp model (imp (starts 250) (reads Small.low))) :=
-    (d.inst 119 (by decide +kernel)).inst 118 (by decide +kernel)
-  exact q.proof
+private def generalizedHigh :=
+  Seq.mp.liftTree (Δ := [])
+    (.generalize 35 (.generalize 40 (.generalize 36 (.generalize 39 (.generalize 33 highRead)))))
+
+/-- Check each capture-free renaming separately before identifying the
+result with the lower certificate. -/
+private def lowOrdinal := generalizedHigh.inst 116 (by decide +kernel)
+private def lowLevel := lowOrdinal.inst 117 (by decide +kernel)
+private def lowBound := lowLevel.inst small (by decide +kernel)
+private def lowMap := lowBound.inst 119 (by decide +kernel)
+private def lowTrace := lowMap.inst 118 (by decide +kernel)
+
+def lowRead : Rule model (imp (starts 250) (reads Small.low)) :=
+  lowTrace.proof
 
 private def readLow : Rule raw (imp (starts 250) (reads Small.low)) :=
   LTF.U1.cut enrich lowRead

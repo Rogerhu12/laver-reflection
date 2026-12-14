@@ -10,7 +10,7 @@ open LTF.U1 LTF.U1.Geometry
 open Height (D)
 open Descent (edge)
 open Agreement (level grows)
-open Relation (fresh)
+open LTF.UG2.Relation (fresh)
 open TransferImage (value)
 
 set_option maxRecDepth 8192
@@ -31,15 +31,31 @@ private def rename {p q : Formula} {Γ : List Formula} (d : Seq Γ p)
     (ok : Alpha.check 96 p q = true) : Seq Γ q :=
   (Seq.mp.liftTree (Alpha.sound 96 p q ok)).mp d
 
+private def firstPredicate := bad 0
+
+private def firstNames : firstPredicate.Names :=
+  ⟨by decide,by decide,by decide,by decide,by decide⟩
+
+private def minimumSchema := all firstPredicate.domain
+  (imp (transitive firstPredicate.domain)
+    (imp firstPredicate.inhabited firstPredicate.firstIn))
+
+private def minimumProof : Tree minimumSchema :=
+  Tree.omitBind minimumSchema minimumSchema.bound
+    (transitiveMinimumProof firstPredicate firstNames)
+
+private def domainMinimum := imp (transitive D)
+  (imp (ex 0 (conj (mem 0 D) (bad 0)))
+    (ex 1 (conj (conj (mem 1 D) (bad 1))
+      (all 2 (imp (mem 2 1) (neg (bad 2)))))))
+
+private def domainMinimumProof : Tree domainMinimum := by
+  have f : Seq [] minimumSchema := ⟨minimumProof⟩
+  have k : Seq [] domainMinimum := f.inst D (by decide)
+  exact k.proof
+
 private def firstBad : Rule (transitive D) (imp possible (ex 81 minimal)) := by
-  let p := bad 0
-  have e : p.Names := ⟨by decide,by decide,by decide,by decide,by decide⟩
-  let s := all p.domain (imp (transitive p.domain) (imp p.inhabited p.firstIn))
-  have f : Seq [] s := ⟨Tree.omitBind s s.bound (transitiveMinimumProof p e)⟩
-  have k : Seq [] (imp (transitive D)
-      (imp (ex 0 (conj (mem 0 D) (bad 0)))
-        (ex 1 (conj (conj (mem 1 D) (bad 1)) (all 2 (imp (mem 2 1) (neg (bad 2)))))))) :=
-    f.inst D (by decide)
+  have k : Seq [] domainMinimum := ⟨domainMinimumProof⟩
   exact (rename k (q := imp (transitive D) (imp possible (ex 81 minimal))) (by decide)).proof
 
 def data := conj Agreement.total (conj links transport)
