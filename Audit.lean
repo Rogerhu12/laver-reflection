@@ -5,6 +5,7 @@ import LTF.B.Audit
 import LTF.C.Audit
 import LTF.C.Readout.Audit
 import LTF.D.Audit
+import LTF.DESCENT.Audit
 import LTF.E.Audit
 import LTF.Endpoint.Audit
 import LTF.F.Audit
