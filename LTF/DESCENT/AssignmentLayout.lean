@@ -584,6 +584,27 @@ theorem numericHit (C : w.NumberCopy k) {t c p e : M}
 #print axioms numericMatrixLaws
 #print axioms numericHit
 
+
+/-- With no unbounded witness slots, the original matrix comparison
+has no remaining numerical-range obligation. -/
+theorem matrixAtZero (C : w.NumberCopy k) (c : M) :
+    w.MatrixAt (num 0) c := by
+  intro p e row _ yes
+  exact w.numericHit k C row (fun i hi => (not_lt_zero i hi).elim) yes
+
+/-- This is a local bound on the actual positive matrix tuple, not
+a surjectivity requirement on all objects satisfying InOmega. -/
+theorem matrixAtOfBounds (C : w.NumberCopy k) (t c : M)
+    (bound : ∀ p e, LTF.I.Translate.PAInd.Derived LTF.I.Translate.program
+      (LTF.I.Translate.PAInd.matrixRow c t p) → w.Words t e → w.reads p e →
+      w.BoundedSlots k e t) : w.MatrixAt t c := by
+  intro p e row words yes
+  exact w.numericHit k C row ((w.numericSlots_iff_bounded C e t).mpr
+    (bound p e row words yes)) yes
+
+#print axioms matrixAtZero
+#print axioms matrixAtOfBounds
+
 #print axioms lengthUnique
 #print axioms layoutExtend
 #print axioms layoutTail
@@ -592,3 +613,25 @@ theorem numericHit (C : w.NumberCopy k) {t c p e : M}
 #print axioms claimBoth
 #print axioms claimImp
 end LTF.DESCENT.World
+
+namespace LTF.DESCENT
+open LTF.A.Model LTF.TOP3.High
+variable {M X : Type} [Ops M] [IsPA M]
+variable {ρ : Fin 6 → M} {x t b c p e : M}
+
+/-- At the *fixed* failed input, a positive matrix would have to use
+an occupied slot outside every labelled numeral. This is not yet a
+contradiction, because the represented omega has not been exhausted. -/
+theorem ClosedInput.beyondCopy (a : ClosedInput ρ x t b c)
+    (host : Host (core ρ)) (w : World M X) (k : w.NumberOps)
+    (C : w.NumberCopy k)
+    (row : LTF.I.Translate.PAInd.Derived LTF.I.Translate.program
+      (LTF.I.Translate.PAInd.matrixRow c t p))
+    (yes : w.reads p e) :
+    ∃ i, lt i t ∧ ∀ n, ¬ w.mem (w.value e (add i (num 3))) (k.number n) := by
+  apply w.missingSlot C
+  intro slots
+  exact a.noAccept host (w.numericHit k C row slots yes)
+
+#print axioms ClosedInput.beyondCopy
+end LTF.DESCENT
