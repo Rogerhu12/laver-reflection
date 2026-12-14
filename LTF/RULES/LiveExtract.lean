@@ -76,7 +76,7 @@ theorem positiveIff :
   · intro positive
     have source : ∀ b, ∃ p s, Free.Mask (Tower.names h) (Choice.chart w) b p s ∧
         Free.Forces p s c e (true = true) := by
-      simpa only [eq_self] using positive
+      simpa only [Free.Positive,eq_self] using positive
     obtain ⟨p,s,live,forced⟩ := extract source
     exact ⟨p,s,live,by simpa only [eq_self] using forced⟩
   · rintro ⟨p,s,live,forced⟩
@@ -89,7 +89,7 @@ theorem negativeIff :
   · intro negative
     have source : ∀ b, ∃ p s, Free.Mask (Tower.names h) (Choice.chart w) b p s ∧
         Free.Forces p s c e (false = true) := by
-      simpa only [Bool.false_eq_true] using negative
+      simpa only [Free.Negative,Bool.false_eq_true] using negative
     obtain ⟨p,s,live,forced⟩ := extract source
     exact ⟨p,s,live,by simpa only [Bool.false_eq_true] using forced⟩
   · rintro ⟨p,s,live,forced⟩

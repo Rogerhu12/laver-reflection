@@ -105,17 +105,32 @@ theorem paired (wf : WF a) (safe : Safe x y a) (sub : Subst x y a d) :
   let dn := pairedDef (M := M) x y
   let P := fun a => ∀ d, WF a → Safe x y a → Subst x y a d → Norm.Paired x y a d
   have dp : Definable P := by
-    unfold Definable P WF Safe Subst
-    repeat' first
-      | apply app₂ dw
-      | apply app₂ ds
-      | apply app₂ du
-      | apply app₂ dn
-      | apply dt_pair
-      | apply dt_const
-      | apply dt_var
-      | apply dp_imp
-      | apply dp_all
+    unfold Definable P
+    apply dp_all
+    apply dp_imp
+    · unfold WF
+      apply app₂ dw
+      · apply dt_var
+      · apply dt_const
+    apply dp_imp
+    · unfold Safe
+      apply app₂ ds
+      · apply dt_pair
+        · apply dt_const
+        · apply dt_pair
+          · apply dt_const
+          · apply dt_var
+      · apply dt_const
+    apply dp_imp
+    · unfold Subst
+      apply app₂ du
+      · apply dt_pair
+        · apply dt_const
+        · apply dt_pair
+          · apply dt_const
+          · apply dt_var
+      · apply dt_var
+    apply app₂ dn <;> apply dt_var
   suffices P a from this d wf safe sub
   apply strong_induction_on a dp
   intro a ih d wf safe sub
