@@ -122,6 +122,41 @@ theorem higherConflict
     atomic instances distributions own signs
   exact query.query.falseBody actual
 
+/-- The budget depends on the fixed seed p, while the actual row
+may live in a later extension. Its response is read using the exact
+strict slices of that extension; their signs are explicit inputs. -/
+theorem higherConflictExtension
+    {r chosen bound witnessBound x a aliasEnv y target challenge seedNo actualP actualS : M}
+    (query : Patch.Protected.HigherCounter P h p r chosen
+      bound witnessBound x a aliasEnv y target)
+    (predicate : Definable P) (source : Mask h challenge actualP actualS)
+    (keep : Free.Includes p seedNo actualP actualS)
+    (large : le witnessBound challenge)
+    (left : Slice actualP query.sourceRank u)
+    (right : Slice actualS query.sourceRank v)
+    (atomic : Truncate.AtomicAt
+      (Patch.Protected.Terminal P h p r chosen) query.query.updated)
+    (instances : Truncate.LowInstances
+      (Patch.Protected.Terminal P h p r chosen) query.query.updated
+      query.sourceRank (S query.body))
+    (distributions : Truncate.LowDistribution
+      (Patch.Protected.Terminal P h p r chosen) query.query.updated
+      query.sourceRank (S query.body))
+    (own : Truncate.LowSelf
+      (Patch.Protected.Terminal P h p r chosen) query.query.updated
+      query.sourceRank (S query.body))
+    (signs : Signs (Patch.Protected.Terminal P h p r chosen)
+      u v query.query.updated (S query.body)) : False := by
+  have allowed : lt query.query.value challenge ∨
+      chart selector x query.body query.sourceEnv query.query.value :=
+    .inl (lt_of_lt_of_le query.query.valueSmall large)
+  have actual := positive source (keep.1 _ _ query.marked) query.degree
+    allowed query.query.domain query.query.next left right
+    (Patch.Protected.terminalDefined predicate h p r chosen)
+    atomic instances distributions own signs
+  exact query.query.falseBody actual
+
+#print axioms higherConflictExtension
 #print axioms readTail
 #print axioms positive
 #print axioms negative
