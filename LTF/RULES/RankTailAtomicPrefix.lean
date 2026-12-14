@@ -30,7 +30,7 @@ def Covers (cut p s : M) :=
   ∀ c e, lt (pair c e) cut → Atomic c →
     (Value c e → mark p c e) ∧ (¬ Value c e → mark s c e)
 
-private theorem atomicDefined : Definable (Atomic (M := M)) := by
+theorem atomicDefined : Definable (Atomic (M := M)) := by
   unfold Definable Atomic atom
   apply dp_ex
   apply dp_ex
@@ -40,7 +40,7 @@ private theorem atomicDefined : Definable (Atomic (M := M)) := by
   · exact dp_eq (dt_var 2) (dt_pair (dt_const (num 1))
       (dt_pair (dt_var 1) (dt_pair (dt_var 0) (dt_const (num 0)))))
 
-private theorem valueDefined : Definable₂ (Value (M := M)) :=
+theorem valueDefined : Definable₂ (Value (M := M)) :=
   Truncate.defined (Coded.terminalDefined (num 0))
 
 private theorem encode {P : M → M → Prop} (defined : Definable₂ P)

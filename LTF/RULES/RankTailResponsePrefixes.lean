@@ -58,17 +58,17 @@ theorem inhabited (seed : Live h seedP seedS) (joint : Joint h r) (cut : M) :
   exact ⟨t,p,s,u,v,weakenBound source (le_add_left threshold cut),
     keep,left,right,table⟩
 
-theorem complete (seed : Live h seedP seedS) (joint : Joint h r) (prefix : M) :
-    ∃ t, Family h r seedP seedS prefix t ∧
-      ExtendibleTables.Extendible (Family h r seedP seedS) prefix t :=
+theorem complete (seed : Live h seedP seedS) (joint : Joint h r) (prefixCut : M) :
+    ∃ t, Family h r seedP seedS prefixCut t ∧
+      ExtendibleTables.Extendible (Family h r seedP seedS) prefixCut t :=
   ExtendibleTables.complete (familyDefined h r seedP seedS)
-    (familyClosed h r seedP seedS) (inhabited seed joint) prefix
+    (familyClosed h r seedP seedS) (inhabited seed joint) prefixCut
 
-theorem boundedPrefix (seed : Live h seedP seedS) (joint : Joint h r) (prefix : M) :
-    ∃ t, lt t (pow (num 2) prefix) ∧
-      ExtendibleTables.Extendible (Family h r seedP seedS) prefix t :=
+theorem boundedPrefix (seed : Live h seedP seedS) (joint : Joint h r) (prefixCut : M) :
+    ∃ t, lt t (pow (num 2) prefixCut) ∧
+      ExtendibleTables.Extendible (Family h r seedP seedS) prefixCut t :=
   ExtendibleTables.boundedPrefix (familyDefined h r seedP seedS)
-    (familyClosed h r seedP seedS) (inhabited seed joint) prefix
+    (familyClosed h r seedP seedS) (inhabited seed joint) prefixCut
 
 /-- Later queries grow both the actual Mask challenge and table cut;
 all original prefix bits and the fixed support seed are retained. -/

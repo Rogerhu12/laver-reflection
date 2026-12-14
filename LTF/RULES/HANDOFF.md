@@ -698,3 +698,46 @@ competing prefix to remain in that actual extendible family. This
 requirement is not discharged by the maximization theorem; proving
 patch extendibility while preserving simultaneous conditions remains
 the central open step.
+
+## Accepted finite-cut checkpoint and actual response continuation
+
+The complete remote run for eec5a1a1262443b47f332b9da0e7e70b2106a2bd,
+run 49280971310 / job 151623411743, passed build, statement, joint import,
+declaration audit, complete replay and fresh replay. The inventory agrees:
+1901 modules, 246537 source lines, 71942 safe declarations and 49676
+theorems. Only propext, Classical.choice and Quot.sound occur. Comparator
+was skipped. Artifact 16751254806 has ZIP SHA256
+d363239f7969ce5061cb9d0bc7cb82cabe972207e0eba28ef706285423618bbf.
+
+The following batch is NEW and awaits its own remote verification.
+AtomicResponses constructs an inhabited downward-closed family of actual
+response tables with all atomic values, by attaching real signed atomic
+supports before choosing the lower Joint response. PrefixChoice now
+maximizes that actual atomic extendible family.
+
+SeedMaximum obtains the attained highest degree from the fixed seed.
+ResponseSeed proves all fixed seed negatives and all positive rows
+except highest-degree universals. ResponseComplete restores the full
+seed signs on an actual continuation table and reduces the unchanged
+Joint induction step to precisely those highest positive universals.
+Its HighestInput is explicitly still open, not a replacement target.
+
+ResponseTruth and ResponseChoice make conditional response truth stable
+under every sufficiently large actual continuation preserving the old
+prefix. The chosen minimal conditional descendant has its own literal
+instantiation, self and distribution tails. PersistentExclusion rules
+out same-key fixed negative seed parents. AuxiliaryExclusion fixes its
+budget before any later response mask and excludes every actual
+bounded negative universal with the chosen key, including auxiliary
+marks; safeContinuation returns the actual shared table and slices.
+
+DemandRegression exhibits two actual positive parents for which raising
+one universal key repairs one conditional demand while breaking another.
+Thus signed source preservation alone is insufficient. This is a
+counterexample to that intermediate invariant, not to Joint or Origin.
+
+The central remaining proof is that a critical change can be completed
+to another atomic extendible response prefix while preserving the
+required earlier observations and simultaneous conditions. General
+Joint and all three original Pieces.Origin tags 3, 4 and 6 remain open.
+No shared H6 target, reading, workflow or resource limit is changed.
