@@ -326,6 +326,31 @@ def univAt (d p q : M) :=
 def existAt (d p q : M) :=
   Source.exS (high (S d)) (Source.andS p (Source.exS (high d) (Source.andS (testAt d) q)))
 
+private theorem rowValueEval (σ : Fin 10 → M) (a d j z p : T) :
+    val σ (I.Translate.value a d j z p) =
+      H.pack 3 [val σ a,val σ d,val σ j,val σ z,val σ p] := rfl
+
+private theorem rowExEval (σ : Fin 10 → M) (i p : T) :
+    val σ (I.Program.exF i p) = Source.exS (val σ i) (val σ p) := rfl
+
+private theorem rowAndEval (σ : Fin 10 → M) (p q : T) :
+    val σ (I.Program.andF p q) = Source.andS (val σ p) (val σ q) := rfl
+
+private theorem rowLocEval (σ : Fin 10 → M) (i : Nat) (x p : T) :
+    val σ (localize i x p) = loc i (val σ x) (val σ p) := rfl
+
+/-- Normalize the clause while its arithmetic template is abstract,
+so the fixed template code remains an atomic numeral. -/
+private theorem binary_row (tag : Nat) (op : B.ArithGraph.Ternary)
+    (hc : binary tag op ∈ program) {j z p q : M}
+    (hp : Derives (H.pack 3 [a,d,S (S j),high j,p]))
+    (hq : Derives (H.pack 3 [b,d,S (S j),high (S j),q])) :
+    Derives (H.pack 3 [A.Model.node tag a b,d,j,z,opAt op j z p q]) := by
+  have h := fire (binary tag op) hc (assignment a b d j z p q) hp hq
+  dsimp only [binary,I.Program.two] at h
+  simp only [rowValueEval,rowExEval,rowAndEval,rowLocEval] at h
+  exact h
+
 theorem var_row (i l j z : M) (e : S (add i l) = d) :
     Derives (H.pack 3 [A.Model.node 0 i (num 0),d,j,z,Source.equal (high l) z]) := by
   have eq : add l (S i) = d := by rw [add_succ, add_comm l i, e]
@@ -341,19 +366,22 @@ theorem add_row {j z p q : M}
     (hp : Derives (H.pack 3 [a,d,S (S j),high j,p]))
     (hq : Derives (H.pack 3 [b,d,S (S j),high (S j),q])) :
     Derives (H.pack 3 [A.Model.node 3 a b,d,j,z,opAt B.ArithGraph.addition j z p q]) :=
-  run 3 (by decide) (assignment a b d j z p q) hp hq
+  binary_row 3 B.ArithGraph.addition
+    (List.getElem_mem (by decide : 3 < program.length)) hp hq
 
 theorem mul_row {j z p q : M}
     (hp : Derives (H.pack 3 [a,d,S (S j),high j,p]))
     (hq : Derives (H.pack 3 [b,d,S (S j),high (S j),q])) :
     Derives (H.pack 3 [A.Model.node 4 a b,d,j,z,opAt B.ArithGraph.multiplication j z p q]) :=
-  run 4 (by decide) (assignment a b d j z p q) hp hq
+  binary_row 4 B.ArithGraph.multiplication
+    (List.getElem_mem (by decide : 4 < program.length)) hp hq
 
 theorem pow_row {j z p q : M}
     (hp : Derives (H.pack 3 [a,d,S (S j),high j,p]))
     (hq : Derives (H.pack 3 [b,d,S (S j),high (S j),q])) :
     Derives (H.pack 3 [A.Model.node 5 a b,d,j,z,opAt B.ArithGraph.exponentiation j z p q]) :=
-  run 5 (by decide) (assignment a b d j z p q) hp hq
+  binary_row 5 B.ArithGraph.exponentiation
+    (List.getElem_mem (by decide : 5 < program.length)) hp hq
 
 theorem univ_row {p q : M}
     (hp : Derives (H.pack 3 [a,d,S (S d),high (S d),p]))
@@ -366,5 +394,9 @@ theorem exist_row {p q : M}
     (hq : Derives (H.pack 4 [b,S d,q])) :
     Derives (H.pack 4 [A.Model.node 12 a b,d,existAt d p q]) :=
   run 12 (by decide) (assignment a b d p q (num 0) (num 0)) hp hq
+
+#print axioms add_row
+#print axioms mul_row
+#print axioms pow_row
 
 end LTF.B.FromTape.Translate
