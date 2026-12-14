@@ -27,6 +27,7 @@ theorem finiteRead (k : Nat) {a : T} (A : Name a) (i : T) (I : Name i) :
       ex I.val (conj (finite k I.val (I.val+1))
         (successor I.val A.val (I.val+1)))
     rw [ih,successorRead]
+    rfl
 
 theorem unaryRead (k : Nat) {p a : T} (P : Name p) (A : Name a)
     (i : T) (I : Name i) :
