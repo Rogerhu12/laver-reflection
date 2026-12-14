@@ -1108,3 +1108,10 @@ Its single reported build root was ImageFamily.complete, where implicit
 higher-order arguments to familyClosed were misinferred. The exact
 h/F/Eval parameters are now explicit. The run did not pass as a whole;
 88f96f3 remains the last fully accepted checkpoint.
+
+Run 49320393980/job 151761721614 compiled ImageFamily and PinnedGapBatch.
+Its only failing module was PinnedBatchCut: dependent field substitutions
+are now explicit simplifications, and its cofinal witness uses the actual
+Family.restrict theorem rather than an incompletely applied familyClosed.
+The exact batch-first-cut statement is unchanged. This repair is submitted
+for complete gates; 88f96f3 remains the full accepted checkpoint.

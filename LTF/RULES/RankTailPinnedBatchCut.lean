@@ -60,9 +60,9 @@ theorem batchFirstCut
       mark a c e ∧ Used 0 graph c e ∧ c = atom 4 i body ∧
       Degree c rank ∧ lt q rank ∧ lt rank r := by
   have atQ : Degree (atom 4 selected.binder selected.body) q :=
-    sameDegree ▸ selected.rank
+    by simpa only [sameDegree] using selected.rank
   have origin : Key.Graph (num 0) selected.env
-      (atom 4 selected.binder selected.body) chosen := sameKey ▸ selected.graph
+      (atom 4 selected.binder selected.body) chosen := by simpa only [sameKey] using selected.graph
   have chosenIn : bit batch chosen :=
     Batch.member state records selected.small selected.formed selected.typed atQ
       selected.denied origin (selectedResponds selected.formed selected.typed origin)
@@ -74,7 +74,7 @@ theorem batchFirstCut
   have every (requested : M) : ∃ table, FamilyHere requested table := by
     obtain ⟨table,good,_⟩ := state.stable (add state.cut requested)
       (le_add_right state.cut requested)
-    exact ⟨table,familyClosed (le_add_left state.cut requested) good⟩
+    exact ⟨table,Family.restrict good (le_add_left state.cut requested)⟩
   obtain ⟨cut,fresh,after,_,good,_,_,ready,safe⟩ :=
     batchAnswer selected sameDegree state records inside within (add goalCut queryCut)
   obtain ⟨actual,p,s,u,v,large,above,goalRoom,windowRoom,pairRoom,
