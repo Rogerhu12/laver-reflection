@@ -332,3 +332,5 @@
 - T2-Q: Full388250b compiled Boxes. Repair only JointFull's explicit
   validity endpoints and the PAQuery input/pack namespace. Root checked
   the exact diff and independent review; retain default200000 budgets.
+
+- T2-Q: Fullce354 accepted all current gates, run49378132160/job151969056680/artifact16803121121,2137/61040/41629, three permitted axioms, no replay, comparator skipped. Root checked archived log and real ledger. Submit twenty-six reviewed modules: exact accepted primary least-column core, original three-slot/omega consumers, actual same-stream three limits and first two ambient powers. Higher Power/Bound and complete delivery remain open.

@@ -1,3 +1,29 @@
+import LTF.TOP2.LanguageUniform
+import LTF.TOP2.LanguageFixed
+import LTF.TOP2.BranchInductive
+import LTF.TOP2.BranchLeastWell
+import LTF.TOP2.BranchLeastOrdinal
+import LTF.TOP2.LanguageChosen
+import LTF.TOP2.LanguageLeastRank
+import LTF.TOP2.LanguageBase
+import LTF.TOP2.BranchLeastOmega
+import LTF.TOP2.LanguageLeastOmega
+import LTF.TOP2.BranchJointExtra
+import LTF.TOP2.BranchFullBlocks
+import LTF.TOP2.BranchFullOrdinal
+import LTF.TOP2.BranchFullRise
+import LTF.TOP2.BranchFullChain
+import LTF.TOP2.LanguageBlocks
+import LTF.TOP2.LanguageNested
+import LTF.TOP2.LanguagePathLow
+import LTF.TOP2.LanguagePathMove
+import LTF.TOP2.LanguagePathFound
+import LTF.TOP2.LanguagePathCommand
+import LTF.TOP2.BranchTwo
+import LTF.TOP2.BranchTwoHistory
+import LTF.TOP2.LanguageTwo
+import LTF.TOP2.BranchColumns
+import LTF.TOP2.BranchLeastStage
 import LTF.TOP2.BranchDiagonal
 import LTF.TOP2.LanguageUpper
 import LTF.TOP2.LanguageUpperCut
@@ -888,3 +914,21 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Branch.FullInput.upperCut
 #print axioms LTF.TOP2.Branch.FullInput.readHit
 #print axioms LTF.TOP2.Branch.FullInput.diagonalMap
+
+
+#print axioms LTF.TOP2.Branch.Bill.sameSignal
+#print axioms LTF.TOP2.Branch.InductiveRank.stage
+#print axioms LTF.TOP2.Branch.InductiveRank.Local.contains
+#print axioms LTF.TOP2.Branch.InductiveRank.above
+#print axioms LTF.TOP2.Branch.FullInput.firstFive
+#print axioms LTF.TOP2.Branch.FullInput.firstSeventeen
+#print axioms LTF.TOP2.Branch.FullInput.firstOfBound
+#print axioms LTF.TOP2.Branch.FullInput.firstOfLarger
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Added.cofinal
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Blocks.fullChain
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Short.paid
+#print axioms LTF.TOP2.Branch.FullInput.Nested.atBad
+#print axioms LTF.TOP2.Branch.FullInput.Nested.sequent
+#print axioms LTF.TOP2.Branch.FirstTwo.Initial.pairBound
+#print axioms LTF.TOP2.Branch.FirstTwo.Initial.history
+#print axioms LTF.TOP2.Branch.FullInput.Nested.produce
