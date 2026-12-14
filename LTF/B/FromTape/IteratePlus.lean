@@ -54,18 +54,37 @@ private def firstGuard : Arrow xArg (nat 31) :=
 
 private def successor : Arrow (Body.Witness.successor 0 1 4) (Formula.succAt 0 1) := sound rfl
 
+private def compose {p q r : Formula} (a : Arrow p q) (b : Arrow q r) : Arrow p r := by
+  have h : Seq [p] q := (Seq.mp.liftTree a).mp Seq.top
+  exact ((Seq.mp.liftTree b).mp h).intro.proof
+
+/-- Compare the named syntax before applying the large reifier equality. -/
+private def names9 :
+    Arrow (Body.Witness.newFunction 4 2 1) (Body.Witness.newFunction 9 2 1) :=
+  sound rfl
+
+private def values9 : Arrow (Body.Witness.newFunction 9 2 1) values := by
+  rw [← Body.Witness.independentFunction 9 2 1]
+  exact compose (Body.Witness.functionBack (2 : Fin 9) 1) fromFunction
+
 def getFunction : Arrow (fromB (functionAt 4 2 1)) values := by
-  have d : Arrow (fromB (functionAt 4 2 1)) (fromB (functionAt 9 2 1)) := sound rfl
-  have h : Seq [fromB (functionAt 4 2 1)] (fromB (functionAt 9 2 1)) :=
-    (Seq.mp.liftTree d).mp Seq.top
-  exact h.second.intro.proof
+  rw [Body.Witness.independentFunction]
+  exact compose names9 values9
+
+private def names8 :
+    Arrow (Body.Witness.newFunction 4 2 1) (Body.Witness.newFunction 8 2 1) :=
+  sound rfl
+
+private def pairProjection : Arrow (Body.Witness.oldFunction 8 2 1) Assemble.oldPairs := by
+  have h : Seq [Body.Witness.oldFunction 8 2 1] (Body.Witness.oldFunction 8 2 1) := Seq.top
+  exact h.first.intro.proof
+
+private def pairs8 : Arrow (Body.Witness.newFunction 8 2 1) Assemble.oldPairs :=
+  compose (Body.Witness.functionFrom 8 2 1 (by decide)) pairProjection
 
 def getPairs : Arrow (fromB (functionAt 4 2 1)) Assemble.oldPairs := by
-  have d : Arrow (fromB (functionAt 4 2 1)) (fromB (functionAt 8 2 1)) := sound rfl
-  have h : Seq [fromB (functionAt 4 2 1)] (fromB (functionAt 8 2 1)) :=
-    (Seq.mp.liftTree d).mp Seq.top
-  have k := (Seq.mp.liftTree (Body.Witness.functionBack (2 : Fin 8) 1)).mp h
-  exact k.first.intro.proof
+  rw [Body.Witness.independentFunction]
+  exact compose names8 pairs8
 
 private def zero : Arrow (all 4 (neg (mem 4 3))) (vacuous 3) := sound rfl
 
@@ -117,8 +136,9 @@ def tape : B.Tape := (compile convert).val
 
 theorem tapeCheck : B.check .zf tape
     (.imp (toB source) (B.ArithGraph.addition (31 : Fin 33) 0 32).body) = true := by
-  have h := (compile convert).property
-  rw [toB,Assemble.implementation,roundtrip] at h
+  have h : B.check .zf (compile convert).val
+      (.imp (toB source) (toB Assemble.implementation)) = true := (compile convert).property
+  rw [Assemble.implementation,roundtrip] at h
   exact h
 
 open LTF.A.Model

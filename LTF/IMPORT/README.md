@@ -31,9 +31,10 @@ for the special output.
 
 `recodeWithInput` uses the shared `B.UpperInput` to supply this fixed
 branch. `lowerWithInput` applies the resulting conversion directly to
-`A.Period.lower`. The closed integration uses the checked TRACE/PERIOD
-input, so it must use that exact input instead of assuming the period
-branch as an additional proof field.
+`A.Period.lower`. The closed declarations in `Closed.lean` use `TRACE.input`, the same
+checked input consumed by PERIOD. `recode` and `reflectionImp` have no
+remaining arguments. `lower` only takes the implementation lower
+implication; it takes no tape, recoder or fixed-period premise.
 
 The local audit checks the original builders, ordinary branch, recoder
 and independent lower implication. Acceptance requires the closed

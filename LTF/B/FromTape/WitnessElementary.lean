@@ -5,6 +5,7 @@ target levels. Both use the same language and the same arity. -/
 namespace LTF.B.FromTape.Body.Witness
 open LTF.C.Hilbert
 open LTF.C.Hilbert.Formula
+open LTF.B (Fm)
 
 private def transport :=
   all 12 (imp (mem 12 6) (ex 13 (ex 14 (conj (entry 15 10 12 13)
@@ -37,9 +38,64 @@ private theorem oldElement :
     OpenB.elementary = conj (Truth.maps false 6 5 3 4)
       (all 6 (imp (fromB (B.ArithGraph.natural (6 : Fin 7)).body) oldData)) := rfl
 
+private def sourceLeft : Fm → Fm
+  | .neg (.imp a (.neg _)) => a
+  | p => p
+
+private def sourceRight : Fm → Fm
+  | .neg (.imp _ (.neg b)) => b
+  | p => p
+
+private def sourceOpen : Fm → Fm
+  | .neg (.all _ (.neg a)) => a
+  | p => p
+
+private def sourcePremise : Fm → Fm
+  | .all _ (.imp a _) => a
+  | p => p
+
+private def sourceConclusion : Fm → Fm
+  | .all _ (.imp _ b) => b
+  | p => p
+
+private def sourceRelations :=
+  sourceOpen (sourceOpen (sourceOpen
+    (sourceConclusion (sourceRight (elementaryAt 6 5 3 4)))))
+
+private theorem elementParts :
+    fromB (elementaryAt 6 5 3 4) =
+      conj (fromB (sourceLeft (elementaryAt 6 5 3 4)))
+        (all 6 (imp (fromB (sourcePremise (sourceRight (elementaryAt 6 5 3 4))))
+          (ex 7 (ex 8 (ex 9
+            (conj (fromB (sourceLeft sourceRelations))
+              (conj (fromB (sourceLeft (sourceRight sourceRelations)))
+                (conj (fromB (sourceLeft (sourceRight (sourceRight sourceRelations))))
+                  (fromB (sourceRight (sourceRight (sourceRight sourceRelations)))))))))))) := rfl
+
+private theorem elementMap :
+    fromB (sourceLeft (elementaryAt 6 5 3 4)) = Truth.maps true 6 5 3 4 := rfl
+
+private theorem elementGuard :
+    fromB (sourcePremise (sourceRight (elementaryAt 6 5 3 4))) = guard 6 7 := rfl
+
+private theorem elementLanguage :
+    fromB (sourceLeft sourceRelations) = Language.target := rfl
+
+private theorem elementTruth :
+    fromB (sourceLeft (sourceRight sourceRelations)) = Truth.target 3 8 := rfl
+
+private theorem elementUpperTruth :
+    fromB (sourceLeft (sourceRight (sourceRight sourceRelations))) = Truth.target 4 9 := rfl
+
+private theorem elementAgreement :
+    fromB (sourceRight (sourceRight (sourceRight sourceRelations))) = agree true := rfl
+
 private theorem newElement :
     fromB (elementaryAt 6 5 3 4) = conj (Truth.maps true 6 5 3 4)
-      (all 6 (imp (guard 6 7) newData)) := rfl
+      (all 6 (imp (guard 6 7) newData)) := by
+  rw [elementParts,elementMap,elementGuard,elementLanguage,
+    elementTruth,elementUpperTruth,elementAgreement]
+  rfl
 
 def elementary : Arrow OpenB.elementary (fromB (elementaryAt 6 5 3 4)) := by
   rw [oldElement,newElement]
