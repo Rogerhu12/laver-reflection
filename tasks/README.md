@@ -83,8 +83,9 @@ definition should be proposed with the affected consumers and their tests.
 Keep the default branch free of work in progress.
 
 Check the changed target in the assigned Pro environment or use GitHub
-Actions. Keep all Lean builds, type checks and kernel replays off the
-coordinator’s desktop. The integration check runs on GitHub Actions at
+Actions. Do not run kernel replay locally or in CI. Keep Lean builds and type
+checks off the coordinator’s desktop unless the owner directs otherwise.
+The integration check runs on GitHub Actions at
 the exact candidate commit. Report claims and unresolved inputs in the handoff.
 A statement template belongs in the isolated Challenge. The proof library must build
 without placeholders or additional axioms. The permitted axioms are
