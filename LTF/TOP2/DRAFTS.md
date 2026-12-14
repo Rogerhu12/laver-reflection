@@ -49,7 +49,7 @@ These object mappings do not constitute theorem acceptance.
 
 ## Additive Full commands and three nested limits: reviewed, uncompiled
 
-- BranchJointExtra.lean: 3b661c5c324c8c98bab07394231db044ce7400a6
+- BranchJointExtra.lean: 9c61963626d21555db1721d4930419fe5652ec0d
 - BranchFullBlocks.lean: 2f8b7c3eb4750e621a95b570d01f78213f0ba4d9
 - BranchFullOrdinal.lean: ef764d54db0240b5bc9d8797e7709bd02c8e96a2
 - BranchFullRise.lean: 46ee152b9b72482d81fe91f37ae84a9299248311
@@ -84,3 +84,41 @@ These object mappings do not constitute theorem acceptance.
 
 These alter the initial observation and only treat the first infinite block.
 The full Book/Scale, higher blocks and original Foundation remain open.
+
+## Further draft source checkpoints, uncompiled
+
+- LanguageShadowDelay.lean: a39b5444e7571aacda0075490063c2175aba649a
+- LanguageShadowFamily.lean: 6fc34917ae110385264864c6deb9197d8a10c9ac
+- LanguageShadowDistinct.lean: 5d91a2629aae8ddbcb404c38e11572b69f8c0c0e
+- LanguageShadowRead.lean: 93b3937278d28618d031ad4940b6197ca75ff88f
+- LanguageShadowPair.lean: ffd0cf012e89d943dc4baaa6b7aa3e8f735fcffd
+- LanguageShadowCommand.lean: 7b315950c88010a5709a0d4c53cabb2de6bf3603
+- LanguageShadowBranch.lean: 07ff1ab3e7c282d6c3bdb37b26f4bf3a70294f9f
+- LanguageShadowHeight.lean: a656672faf72f9868010d8f52d3a92919f746bfc
+- LanguageShadowBound.lean: e8f877553cbf7091f145981b4ff3cc7444c954d4
+- BranchShadow.lean: f5478d6c802d85c07e9465eca96718558ff3a0e6
+- BranchShadowOmega.lean: 2ce4f41e8c1c7df2e943c7df04cbae8195fab56c
+- LanguagePathExact.lean: 21eb4fe3e4bd148519c23edfd49729728bf9f242
+- BranchHorizonAddress.lean: 800cd0182e33b41e4e37a8c92c90aed7a9b2d6fb
+- BranchHorizonMark.lean: 96aedf698f98516fa3a4a4577bb8dafc88df6fa3
+- BranchHorizonSeed.lean: a278a20c776d80fb7be60c1a71eba3bc6d35cd59
+- BranchHorizonLadder.lean: e181e900929912512e8f3428db0347c7c8750012
+- BranchHorizonLine.lean: ae1ffa4e6401d79275a395dd9095e1284f0572d8
+- BranchHorizonWrite.lean: 4a84bf53810e55438e582fe35d2cb850575c55cd
+- BranchHorizonProduce.lean: f22ad0558e25a8b2da1970ab998d4131d2479314
+- BranchHorizonBook.lean: 73e13acc06efc58a19db0155f0713b60d5c7fe96
+- BranchHorizonPicked.lean: 8854e6df067beb7d7aacb73bf3ebef43551717ce
+- BranchHorizonSigns.lean: 1a8a04002b3841358b27ff0f3708b9300c6338f2
+- BranchHorizonSafe.lean: ce88ad30dda1eba072b729064b9cc8851d9500bb
+- LanguageRawLeast.lean: d5d7355fb6c421f704950ce64a452bd302cb395a
+- LanguageFullLeast.lean: 7e1c6a5029cc290d439fd875b9ffe87c9f6bdb7c
+- LanguageInstalledLeast.lean: 483507958f0ec4d6b5fb63b1858fe3f4cc207873
+- BranchMerge.lean: bd06b9b561d14567f66ca7e724d513429212eefb
+- BranchMergeFormula.lean: e3e4c50701abe294c3c0409b5e973b81cc954b65
+- BranchMergeCuts.lean: df053534088681fb70cdf89e385220a593ff9a99
+- BranchMergeWorld.lean: c52408a7134c8eca0b736e4e70e1515c14515411
+- BranchMergeRows.lean: 8fd9bdb241bc79e63061b7d6982f0a526a3f857b
+- BranchMergePull.lean: 278f6b746917aea9c1d7706519609c2f15a274ad
+- BranchMergeSeparation.lean: abd775444ee6b9deb5036eca48d0c8f2fc76e03c
+
+Exact raw text for these newest objects is preserved under drafts/*.md as development notes. These are not accepted Lean modules; their eventual .lean source requires the complete exact-tree gates before use. Shadow concerns the expressly amended stream; Horizon changes its observation. The least-label statements are pointwise, not yet branch foundation. Merge requires its own actual paid input and ranks.

@@ -249,3 +249,36 @@ Read COORD's common lower consumer: one Form8 P at n,q,z,r,i,d,a,b, one
 Reader with predicate=Priced.output P, actual suffix cost and original host,
 plus exact BlockRules/coordinates/cover. Logical rates alone are not old
 Origin proofs. TOP-2 ownership and original target remain unchanged.
+
+## Latest accepted isolated evidence and continuing work
+
+Finiteb80c13a6bb562ba17931efcbf804010cdcfe0995 passed run49373575357,
+job151952667184/artifact16801416037:1852/58899/40077.
+Matrix377853548ce63172c5dfe77c325e122fcc1d2e02 passed run49376165562,
+job151962005728/artifact16802251717:2145/60911/41540.
+Both passed build/independent statement/exact joint imports/declaration and
+axiom audit, only three permitted axioms. Root read both complete archived
+logs and actual ledgers. No replay; final comparators skipped.
+Combined public receipt7711897295; full per-tree evidence in their handoffs.
+
+The exact Matrix Book.foundationNegative/notFoundationRate are checked on
+the stated actual Route/Book/Lines/height and 1<h. This is a failure of that
+specific proposed Foundation rate, not existence of a selected occurrence
+or a countermodel to the whole original target. New interpretations require
+fresh proofs and do not inherit this obstruction automatically.
+
+Fullce354530e9e1590c006d626fa448d6bc73a93909 minimally repairs JointFull
+after Boxes compiled. Default budgets and original formulas remain.
+Nested seven-file and actual two-power seven-file batches are fully
+root-read and peer-reviewed; their Full dependency must pass first.
+Latest Extra source9c619 and Blocks cd8c0 are recorded in DRAFTS.
+
+Further Shadow, finer Horizon, pointwise least-label and extensional Merge
+development notes are preserved with exact source objects. They remain
+uncompiled drafts. No conditional rank theorem is a complete T13–T17 delivery.
+Current research: quotient/translation, actual Collection, actual Power/Bound.
+
+Native retry at19:34 returned exec-server502 before git ran. GitHub reached
+403 request limit, then single-probe recovery at19:40. Remote main remains
+922071976fdb481c59868d4a6cec0fa21ae48c71; root README61f174c8 and
+tasks/README24cf9e5 were rechecked. No successful native pull is claimed.

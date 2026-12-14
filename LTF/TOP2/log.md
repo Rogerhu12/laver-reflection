@@ -357,3 +357,5 @@
   Finite b80c13a and Full2ff99e0 apply actual root fixes after their cold
   builds ended. Matrixbd91f38 repairs its next sole namespace diagnostic.
   Queue race reread preserved COORD's new exact lower-consumer instructions.
+
+- T2-Q: finiteb80 and Matrix3778535 accepted exact combined gates; receipt7711897295 records inventories and limits. Preserve complete pending source notes while Fullce354 repairs actual JointFull diagnostics. Native19:34 failed before git; API backoff recovered19:40, main/root/tasks rules unchanged. No replay or budget increase.
