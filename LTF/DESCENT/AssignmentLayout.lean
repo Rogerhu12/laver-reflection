@@ -642,7 +642,8 @@ Separating the external numeric copy as if it were an internal formula
 would imply full omega coverage; this is a separate obligation, not a
 consequence of PA definability of the digit graph. -/
 namespace LTF.DESCENT.World
-open LTF.A.Model LTF.B.ArithGraph (InOmega)
+open LTF.A.Model
+open LTF.B.ArithGraph (InOmega)
 variable {M X : Type} [Ops M] [IsPA M] (w : World M X)
 
 theorem omegaInside (k : w.NumberOps) {b x : X}
@@ -714,4 +715,96 @@ theorem zeroPrefix (data : Prepared C U) (c : M) : U.MatrixAt (num 0) c := by
 #print axioms inductiveAtZero
 #print axioms omegaAtZero
 #print axioms zeroPrefix
+end LTF.DESCENT.Prepared
+
+
+namespace LTF.DESCENT.World
+open LTF.A.Model
+open LTF.B.ArithGraph (InOmega)
+variable {M X : Type} [Ops M] [IsPA M] (w : World M X)
+
+/-- Even a test that agrees with the external label range only on
+one inductive cut would cover every natural witness in that cut. -/
+theorem omegaOfLocalLabels (a : Ambient w) (k : w.NumberOps) {b x : X}
+    (ind : G.InductiveSet w.mem b) {P : X → Prop}
+    (rep : w.Represented P)
+    (localEq : ∀ y, w.mem y b → (P y ↔ ∃ n, y = k.number n))
+    (hx : InOmega w.mem x) : ∃ n, x = k.number n := by
+  obtain ⟨v,hv⟩ := a.cut _ rep b
+  have includeLabel (n : M) : w.mem (k.number n) v := by
+    have old := w.omegaInside k ind (k.natural n)
+    exact (hv _).mpr ⟨old,(localEq _ old).mpr ⟨n,rfl⟩⟩
+  have row : G.InductiveSet w.mem v := by
+    refine ⟨⟨k.number (num 0),includeLabel _,k.first⟩,?_⟩
+    intro y hy
+    obtain ⟨old,test⟩ := (hv y).mp hy
+    obtain ⟨n,rfl⟩ := (localEq y old).mp test
+    exact ⟨k.number (S n),includeLabel _,k.increase n⟩
+  obtain ⟨old,test⟩ := (hv x).mp (w.omegaInside k row hx)
+  exact (localEq x old).mp test
+
+/-- PA definability concerns raw names; it is not itself a test in
+the represented set language. -/
+theorem labelNameDef (k : w.NumberOps) :
+    Definable (fun u => ∃ n, w.read u = k.number n) := by
+  have eq (u : M) : (∃ n, w.read u = k.number n) ↔ ∃ n, w.Digit n u := by
+    constructor
+    · rintro ⟨n,hn⟩
+      obtain ⟨v,hv⟩ := k.total n
+      have same : w.read v = w.read u := (k.value hv).symm.trans hn.symm
+      obtain ⟨a,b,st,h₀,h₁⟩ := hv
+      exact ⟨n,a,b,st,by simpa only [same] using h₀,by simpa only [same] using h₁⟩
+    · rintro ⟨n,h⟩
+      exact ⟨n,(k.value h).symm⟩
+  unfold Definable
+  simp only [eq]
+  apply dp_ex
+  apply app₂ w.digitDef <;> apply dt_var
+
+#print axioms omegaOfLocalLabels
+#print axioms labelNameDef
+end LTF.DESCENT.World
+
+namespace LTF.DESCENT.Prepared
+open LTF.A.Model LTF.H6 LTF.TOP3 LTF.TOP3.Offset
+open LTF.TOP3.High
+variable {M : Type} [Ops M] [IsPA M] {ρ : Fin 8 → M} {D : Display}
+  {C : Offset.System D ρ} {U : World M C.level.World}
+  {σ : Fin 6 → M} {x t b c p e : M}
+
+/-- A hypothetical positive matrix outside the numeric copy is already
+a bottom-cut phenomenon. Lowering the stage alone does not fix it. -/
+theorem positiveAtZero (data : Prepared C U) (input : ClosedInput σ x t b c)
+    (host : Host (core σ)) (k : U.NumberOps) (copy : U.NumberCopy k)
+    (row : LTF.I.Translate.PAInd.Derived LTF.I.Translate.program
+      (LTF.I.Translate.PAInd.matrixRow c t p))
+    (words : U.Words t e) (yes : U.reads p e) :
+    ∃ i, lt i t ∧ FromZero C (U.value e (add i (num 3))) ∧
+      ∀ n, ¬ U.mem (U.value e (add i (num 3))) (k.number n) := by
+  obtain ⟨i,hi,miss⟩ := input.beyondCopy host U k copy row yes
+  exact ⟨i,hi,data.omegaAtZero (words i hi),miss⟩
+
+/-- At this same failed input, a positive matrix prevents even a
+bottom-cut representation of the external numeric range. -/
+theorem positiveNoLocalCopy (data : Prepared C U) (input : ClosedInput σ x t b c)
+    (host : Host (core σ)) (k : U.NumberOps) (copy : U.NumberCopy k)
+    (row : LTF.I.Translate.PAInd.Derived LTF.I.Translate.program
+      (LTF.I.Translate.PAInd.matrixRow c t p))
+    (words : U.Words t e) (yes : U.reads p e) :
+    ¬ ∃ P, U.Represented P ∧ ∀ y, FromZero C y → (P y ↔ ∃ n, y = k.number n) := by
+  rintro ⟨P,rep,localEq⟩
+  obtain ⟨v,cut,ind⟩ := data.inductiveAtZero
+  have a := ambient C U data.rel data.localTests
+  have eq (y : C.level.World) (old : U.mem y v) :
+      P y ↔ ∃ n, y = k.number n := by
+    apply localEq y
+    rw [data.rel] at old
+    exact (cut y).mp old
+  apply input.noAccept host
+  apply U.numericHit k copy row _ yes
+  intro i hi
+  exact U.omegaOfLocalLabels a k ind rep eq (words i hi)
+
+#print axioms positiveAtZero
+#print axioms positiveNoLocalCopy
 end LTF.DESCENT.Prepared
