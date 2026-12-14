@@ -103,7 +103,7 @@ private theorem inspect_compile (r : V → V → Prop) (op : Nat) (p : B.Fm)
   | mem i j => exact Iff.rfl
   | neg p ih => exact not_congr (ih z v ρ)
   | imp p q ih jh =>
-    rw [compile,inspect,inspect,inspect,ih z v ρ,jh z v ρ,Holds]
+    rw [compile,inspect,inspect,inspect,ih z v ρ,jh z v ρ,B.Fm.Holds]
     exact ⟨fun no a => Classical.byContradiction (fun b => no ⟨a,b⟩),
       fun f h => h.2 (f h.1)⟩
   | all i p ih =>

@@ -181,7 +181,7 @@ eight parameters. input builds its quotient, Reading and supportOfTen;
 components uses the original six witnesses and Premises. It assumes
 neither padded Rows, arbitrary comprehension, a preselected Reading,
 nor global nonemptiness. For TOP-3 Display the three formula equalities
-are reflexive. This finite producer is a draft awaiting its first CI.
+are reflexive. This finite producer compiled in CI13; complete combined replay is pending.
 
 ## Actual record syntax, finite edges and signs
 
@@ -241,7 +241,8 @@ It is used only to resolve code collisions, never as actual diagram
 semantics. sat_matrices describes the same existing formula without
 Rows or N.mem = edge; its conclusion uses the displayed edge.
 lookup/observed tabulate all parameters at arbitrary internal bounds.
-This refinement awaits its first CI.
+CI13 reached this refinement but one rewrite name was ambiguous; the
+repair fully qualifies B.Fm.Holds without changing the proof.
 
 ## Real history requests and the remaining comparison
 
@@ -264,7 +265,7 @@ their observations has not been proved. The next substantive task is
 a legal same-trial construction forcing that comparison, together
 with actual source rows/finite requests, not a restatement of View or
 Readback as an assumed package. No single bounded table is asserted
-to cover an unbounded run. This history refinement awaits its first CI.
+to cover an unbounded run. This history refinement compiled in CI13; complete combined replay is pending.
 
 ## Current integration and remaining obligations
 
@@ -298,3 +299,13 @@ cannot be dropped when changing representation.
 
 Continue constructing actual inputs on the same K,l,r,V,W,e and
 their same Reading. T13–T17, TOP and the final equivalence remain open.
+
+## CI13: one qualified rewrite
+
+ba14beee0f1f48138f70c2c22abc6362e5468a3d, run 49294379222,
+job 151669781340, compiled LabelInternal, LabelMatrices,
+LanguageHistory, TagTest and InterfaceTag. Only LabelSyntax line 106
+failed: the rewrite token Holds could name B.Fm.Holds or Arith.Holds.
+The root repaired that single token to B.Fm.Holds. This is the complete
+code change in the next revision; no new construction is mixed into
+the repair. Complete audit and replays still need that revision.

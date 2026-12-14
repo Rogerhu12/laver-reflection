@@ -84,3 +84,8 @@
   Reorganized HANDOFF around the current checked dependency and exact
   remaining source obligations; all earlier commit/run evidence stays
   available in this log and Git history.
+
+- T2-Q: CI13 compiled every new finite-Tag, actual-history and matrix
+  module except LabelSyntax. Its only diagnostic was an ambiguous
+  unqualified Holds in one rewrite list. Root changed just that token
+  to B.Fm.Holds and submitted the minimal repair before further work.
