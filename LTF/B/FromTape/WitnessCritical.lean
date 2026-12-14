@@ -100,43 +100,48 @@ private theorem independentSuccessor (n e l m : Nat) :
 private def chainMap (n e l m : Nat) :=
   firstPart (restPart (chainCore n e l m))
 
-private theorem chainMapParts (n e l m : Nat) :
+private theorem chainMapReify (n e l m : Nat) :
     chainMap n e l m =
-      .neg (.imp
-        (.neg (.imp (firstPart (firstPart (chainMap n e l m)))
-          (.neg (restPart (firstPart (chainMap n e l m))))))
-        (.neg (restPart (chainMap n e l m)))) := rfl
+      (Reify.syntaxKit.map (f := LaverReflection.inc (N n)) (d := N n)
+        (r := N l) () () () (LaverReflection.inc (LaverReflection.inc (N n)))).val := rfl
 
-private theorem targetMapParts (n l : Nat) :
-    mapAt (n+2) (n+1) n l =
-      .neg (.imp
-        (.neg (.imp (firstPart (firstPart (mapAt (n+2) (n+1) n l)))
-          (.neg (restPart (firstPart (mapAt (n+2) (n+1) n l))))))
-        (.neg (restPart (mapAt (n+2) (n+1) n l)))) := rfl
+private theorem fromKitFunctionValue (f d i : LaverReflection.T) :
+    fromB ((Reify.syntaxKit.func (f := f) (d := d) () () i).val) =
+      newFunction (Body.read (i 0)) (Body.read (f 0)) (Body.read (d 0)) := rfl
 
-private theorem mappingGraph (n e l m : Nat) :
-    firstPart (firstPart (chainMap n e l m)) =
-      firstPart (firstPart (mapAt (n+2) (n+1) n l)) := rfl
+private theorem fromKitEntry (f x y i : LaverReflection.T) :
+    fromB ((Reify.syntaxKit.entry (f := f) (x := x) (y := y) () () () i).val) =
+      entry (Body.read (i 0)) (Body.read (f 0)) (Body.read (x 0)) (Body.read (y 0)) := rfl
 
-private theorem mappingValues (n e l m : Nat) :
-    restPart (firstPart (chainMap n e l m)) =
-      restPart (firstPart (mapAt (n+2) (n+1) n l)) := rfl
+private theorem fromKitMapParts (f d r i : LaverReflection.T) :
+    fromB ((Reify.syntaxKit.map (f := f) (d := d) (r := r) () () () i).val) =
+      conj (fromB ((Reify.syntaxKit.func (f := f) (d := d) () () i).val))
+        (all (Body.read (i 0)) (all (Body.read (LaverReflection.inc i 0))
+          (imp (fromB ((Reify.syntaxKit.entry (f := f) (x := i)
+            (y := LaverReflection.inc i) () () ()
+            (LaverReflection.inc (LaverReflection.inc i))).val))
+            (mem (Body.read (LaverReflection.inc i 0)) (Body.read (r 0)))))) := rfl
 
-private theorem mappingRange (n e l m : Nat) :
-    restPart (chainMap n e l m) =
-      restPart (mapAt (n+2) (n+1) n l) := rfl
+private def mapRead (n f d r : Nat) :=
+  conj (newFunction n f d)
+    (all n (all (n+1) (imp (entry (n+2) f n (n+1)) (mem (n+1) r))))
 
-private theorem independentMappingSyntax (n e l m : Nat) :
-    firstPart (restPart (chainCore n e l m)) =
-      mapAt (n+2) (n+1) n l := by
-  change chainMap n e l m = _
-  rw [chainMapParts,mappingGraph,mappingValues,mappingRange]
-  exact (targetMapParts n l).symm
+private theorem fromKitMap (f d r i : LaverReflection.T) :
+    fromB ((Reify.syntaxKit.map (f := f) (d := d) (r := r) () () () i).val) =
+      mapRead (Body.read (i 0)) (Body.read (f 0)) (Body.read (d 0)) (Body.read (r 0)) := by
+  rw [fromKitMapParts,fromKitFunctionValue,fromKitEntry]
+  rfl
+
+private theorem mapAtRead (n f d r : Nat) :
+    fromB (mapAt n f d r) = mapRead n f d r :=
+  fromKitMap (N f) (N d) (N r) (N n)
 
 private theorem independentMapping (n e l m : Nat) :
     fromB (firstPart (restPart (chainCore n e l m))) =
-      fromB (mapAt (n+2) (n+1) n l) :=
-  congrArg fromB (independentMappingSyntax n e l m)
+      fromB (mapAt (n+2) (n+1) n l) := by
+  change fromB (chainMap n e l m) = _
+  rw [chainMapReify,fromKitMap,mapAtRead]
+  rfl
 
 private theorem independentInitial (n e l m : Nat) :
     fromB (firstPart (restPart (restPart (chainCore n e l m)))) =

@@ -153,10 +153,12 @@ private theorem fromBody (x y z d f o i : T) :
   rfl
 
 theorem rawAdd_shape : fromB rawAdd = ex 1 (ex 2 (ex 3 (fromB rawBody))) := by
-  unfold rawAdd term makeAdd rawBody inside
-  rw [fromThree]
-  simp only [fromBody]
-  rfl
+  exact fromThree
+    (p := fun d f o => addBody (N 31) (N 0) (N 32) d f o)
+    (fun d (_ : Unit) f (_ : Unit) o (_ : Unit) =>
+      makeBody syntaxKit (x := N 31) (y := N 0) (z := N 32)
+        (d := d) (f := f) (o := o) () () () () () ())
+    (N 1)
 
 private def chain {p q r : Formula} (a : Arrow p q) (b : Arrow q r) : Arrow p r := by
   have h : Seq [p] q := (Seq.mp.liftTree a).mp Seq.top

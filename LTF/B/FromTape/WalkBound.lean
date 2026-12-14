@@ -48,14 +48,16 @@ theorem pullBody (ne : x ≠ i) (h : Shift i t (body mode x N a) u) :
 private theorem pullSide (nx : x ≠ i) (ny : y ≠ i)
     (k : Result i t N N) (h : Shift i t (side mode x y N f g) u) :
     ∃ a b, u = side mode x y N a b ∧ Shift i t f a ∧ Shift i t g b := by
-  obtain ⟨_,rfl,h⟩ := Change.pullEx ny h
-  obtain ⟨a,_,rfl,p,q⟩ := Change.pullConj h
-  obtain ⟨G,b,rfl,z,w⟩ := pullBody nx q
+  obtain ⟨_,rfl,opened⟩ := Change.pullEx (i := y)
+    (a := andS f (body mode x (andS N (member x y)) g)) ny h
+  obtain ⟨a,_,rfl,left,right⟩ := Change.pullConj (a := f)
+    (c := body mode x (andS N (member x y)) g) opened
+  obtain ⟨G,b,rfl,z,w⟩ := pullBody nx right
   have keep : Result i t (member x y) (member x y) :=
     Result.mem (.inr ⟨nx,rfl⟩) (.inr ⟨ny,rfl⟩)
   have e := (k.conj keep) G z
   subst G
-  exact ⟨a,b,rfl,p,w⟩
+  exact ⟨a,b,rfl,left,w⟩
 
 private theorem above (h : lt (exS y a) t) : lt y t :=
   lt_trans (lt_trans (fst_lt_pair _ _) (snd_lt_pair _ _))
