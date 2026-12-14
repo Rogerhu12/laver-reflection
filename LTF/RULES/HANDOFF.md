@@ -326,7 +326,16 @@ This does not yet close the whole second-binder distribution family.
 of original positivity and actual lower-support compatible tables.
 `FinitePreference` and `RankPreference` prove internal finite lexicographic
 maximization. Applying them still requires a concrete candidate family
-closed under repair; this closure is not assumed or claimed. No simultaneous
+closed under repair; this closure is not assumed or claimed.
+`KeyArchive`, `KeyArchiveReading` and `KeyArchiveSafety` encode all nonselected
+universal heads in one internal finite archive. Trimming and insertion preserve
+lower-degree key images and actual old-sign compatibility. `SeedCompare`
+compares two rebuilt tables from their lower leaf seeds. Their joint
+candidate-family closure and the final maximization are still being proved.
+`ExtendibleTables` supplies actual extendible prefixes and continuation by
+PA bounded collection in an arbitrary definable, downward-closed table
+family. It does not assume that an arbitrary rule-compatible prefix extends,
+and it does not assert consistency of the proposed recursive mask semantics. No simultaneous
 all-binder distribution, new generalization, or exact Origin input is
 claimed here. These latest sources remain candidates until remote
 compilation, audit and both replays have completed at one SHA.
