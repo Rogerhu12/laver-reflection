@@ -101,10 +101,10 @@ private theorem putSource {M : Type} [Ops M] {ρ : Fin 8 → M}
     R.extend (R.extend (R.extend names hf) hs) ht
   rw [sat_and]
   constructor
-  · apply (R.part (language 6 7) (ext t τ) η prior links).mpr
+  · apply (R.part (language (m := 10) 6 7) (ext t τ) η prior links).mpr
     apply (holds_language ..).mpr
     exact lang
-  · apply (R.part (tarski 6 3 7 8) (ext t τ) η prior links).mpr
+  · apply (R.part (tarski (m := 10) 6 3 7 8) (ext t τ) η prior links).mpr
     apply (holds_tarski ..).mpr
     exact source
 

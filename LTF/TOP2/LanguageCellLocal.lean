@@ -73,7 +73,7 @@ theorem cellsLocal (cut : CellSeparation r) : LocalRows r W :=
 
 private def atValues : Scoped 5 :=
   LTF.B.ArithGraph.conj (entry 0 1 3) (LTF.B.ArithGraph.conj (entry 0 2 4)
-    (disj (LTF.B.ArithGraph.conj (eq 1 2) (LTF.B.ArithGraph.neg (eq 3 4)))
+    (LTF.B.ArithGraph.disj (LTF.B.ArithGraph.conj (eq 1 2) (LTF.B.ArithGraph.neg (eq 3 4)))
       (LTF.B.ArithGraph.conj (LTF.B.ArithGraph.neg (eq 1 2)) (LTF.B.ArithGraph.mem 3 4))))
 
 private theorem valuesAt (θ : Nat → α)

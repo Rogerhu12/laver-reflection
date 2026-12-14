@@ -69,100 +69,101 @@ The actual arithmetic StageInput supplier remains open.
 
 ## Same-motion transport and original PA agreement
 
-The current candidate adds TablePair, TableAnswer, TableTransport,
-InterfaceForward and InterfaceForwardPA; these are not yet accepted.
-There is no additional graph-reading hypothesis on this new route.
+TablePair/Answer/Transport and InterfaceForward/ForwardPA remove the
+additional graph-reading hypothesis. A fixed singleton determines an
+image pair's first coordinate. Distinct equivalent codes ¬¬p and
+(¬p→p) recover genuine image assignments from the literal Tarski test.
+Constant assignments at internal width n+1 resolve the degenerate
+pair case. The same h(s) works for every formula, including width zero.
 
-A fixed singleton determines the first coordinate of an image pair.
-Its second coordinate follows from positive membership whenever the
-coordinates are distinct. The true equivalent codes ¬¬p and (¬p→p)
-have different tags, so one differs from h(s); its image gives a genuine
-target assignment and transfers positive truth through the literal
-Tarski test. Constant assignments at the internal successor width n+1
-recover the remaining degenerate pair case through equality. The same
-h(s) works for every formula, and width zero is treated directly.
+assignmentImage proves Maps (h s) n W and all transported entries.
+widthsFromMotion is exactly TOP3.Matrix.Widths for the original e,
+using Motion/act without tests.read, injectivity or reflection.
+fullUnique uses the actual disagreement query and a two-valued probe
+on a symmetric difference, with unrestricted second coordinates.
+agreementFromMotion therefore uses the already chosen F/S/T.
 
-StageRows.assignmentImage proves Maps (h s) n W and all entries
-Entry s i x → Entry (h s) i (h x).
-widthsFromMotion is the exact TOP3.Matrix.Widths predicate with the
-original action e, using Motion and act, without tests.read, injectivity
-or membership reflection. The old widths interface remains.
+StageGraphInput fixes the original arity-14 Reading, StageRows,
+disagreement query and act on θ5=e. The same h precedes width/table
+choice. agreesFromStage, tableProofFromStage and transferFromStage
+feed the original PA cut; the 14→18 extension retains e, n at 6,
+F/S/T at 7/8/9. The arithmetic input supplier remains missing.
 
-TableUnique uses the actual disagreement query and a two-valued constant
-probe on a symmetric difference. fullOverlap/fullUnique compare all
-assignments, including unrestricted second coordinates. Thus
-agreementFromMotion applies to an already chosen target, not a silently
-replaced table.
-
-StageGraphInput retains original arity 14, Reading, StageRows, the actual
-disagreement test, and act on the original θ5=e. It chooses h after the
-same labels/histories/V∈W and before width. agreesFromStage proves the
-literal Top.agrees at the original selected cut. tableProofFromStage
-and transferFromStage feed the unchanged original PA consumers.
-The 14→18 extension keeps θ5=e, 6=n and 7/8/9=F/S/T throughout.
-These are actual conditional consumer proofs, not an arithmetic supplier.
-
-For Offset.Scheme.body the existing Catalog fields worldRows,
-extensionality, stageCuts, previous and minimal form StageRows;
-graphAt supplies the same base/fixed/image data; tests.member/truth and
-act suffice for this new consumer. Existing TOP-3 Forward/Seven.Tests
-record types still contain read until their owner explicitly changes
-them. Actual Catalog/Forward and the common representation are open.
+For Offset.Scheme.body, Catalog.worldRows/extensionality/stageCuts/
+previous/minimal form StageRows; graphAt gives the base/fixed/image
+data; tests.member/truth plus act suffice. Existing TOP-3 record types
+still retain their old fields until their owner changes them.
+Actual Catalog/Forward/common representation are not supplied.
 
 ## Retained conditional routes
 
-Grounded, seven/six/raw-ten, typed and component APIs remain.
-The entryTest route uses all original updates; CellRows is equivalent
-to LocalRows W, not supplied by Five alone. See Audit.lean.
-LabelWitness/Runs/Conflict retain one original scheduled run and fixed
-query/input/opposite signs, with bounds after the workload. They never
-assert one bounded table reads an unbounded run.
+All older Grounded/typed/component/entryTest/CellRows APIs remain;
+see Audit.lean. LabelWitness/Runs/Conflict concern one original
+scheduled run, not an unbounded readback from one bounded table.
 
-## Established candidate obstruction and draft caution
+## Existing obstruction and draft caution
 
-TagHeight.noRank excludes PA-definable old subdomains of the guarded
-primitive-level graph with Projects into the same Reading. A primitive
-bound and PA least-bound argument force numeric representatives; the
-required nested singletons contradict their membership rows.
-TagLimit.original/certified/noSourcePA/noPremises use original formulas,
-without Six, Extended, a global scheme, above-omega or Tarski. They
-compiled with three allowed axioms in run 49324141183. These carriers
-are withdrawn as genuine rank suppliers; do not repeat that obstruction.
+TagHeight/TagLimit exclude the old guarded primitive-level carriers
+as genuine rank suppliers at the original formulas, without extra
+Six/Extended/scheme/Tarski assumptions. These modules compiled with
+three axioms in run 49324141183; the candidate remains withdrawn.
 
-SourceMinimum.md is an uncompiled joint Lean draft. The same Reading
-restricted to V and actual Stage/T08/T09 construct source tables;
-TOP-3 TableDiagonal.noTables then excludes LabelMinimum. It does not
-use Forward/graphAt. Stage.Minimal is only represented-set foundation,
-not minimum for arbitrary definable label classes. This draft is not
-an accepted theorem.
+SourceMinimum.md is an uncompiled joint Lean draft using the same
+Reading restricted to V, actual Stage/T08/T09 and TOP-3's diagonal.
+Stage.Minimal is represented-set foundation, not LabelMinimum on
+arbitrary definable label classes. Do not claim the draft accepted.
 
 ## Fixed prefixes from actual failed trials
 
-BranchPrefix gives a fixed arithmetic Read predicate from one definable
-family of arbitrarily late coded certificates. PA induction constructs
-live chosen prefixes and proves compatibility at all internal lengths.
-Late.matchAt matches both signs below any internal n on one certificate
-beyond any requested bound, without a compactness axiom.
+BranchPrefix uses PA induction to construct compatible chosen prefixes
+of one definable, arbitrarily late certificate family. Late.matchAt
+matches both signs at any internal length on one later certificate.
+BranchFormula provides an actual Form 10→Form 9 conversion on the same
+eight parameters and an empty-context PA implication.
 
-BranchFormula gives the actual Form 10→Form 9 conversion on the same
-eight parameters and an empty-context PA implication. BranchCover codes
-a fixed observation formula on each actual realization. BranchTrial.late
-uses SUPPLY.Output.closedCover in the original Schedule.bad: the same
-proof/assignment/block supply a later trial with not-hit, all tests, its
-actual restriction law and all requested positive/negative observations.
-The fresh trial/count are observation parameters, not the old fixed trial.
-atLocal retains Schedule.bad outside the selected context; the latter
-alone does not supply arbitrarily late failures. No Reading or genuine
-ranks follow yet. These independently reviewed modules await acceptance.
+BranchCover/Trial instantiate this with SUPPLY.Output.closedCover in
+Schedule.bad: the original proof/assignment/block supply one later
+trial with not-hit, all tests, its restriction law and all requested
+observations. The fresh trial/count are observation parameters, not
+the old fixed trial. atLocal retains Schedule.bad outside selected;
+selected alone supplies no such late-failure family. No rank follows
+from this observation matching alone.
+
+## Signed clauses and retained-counterargument consumer
+
+BranchClause checks finite-address Boolean and quantifier clauses.
+Each false universal has a fixed counterexample name from its parent
+address. Traced matches the required one/two/three addresses in one
+certificate; Atoms.holds then recovers both directions of the literal
+B.Fm semantics on a surjective name domain. BranchQuotient constructs
+the actual common setoid and membership from finite equality/congruence
+checks. BranchReading gives real I.Levels and a Reading; raw is the
+chosen boundary's membership domain, not a stage/rank assertion.
+
+BranchRanks spells out positive roots for the two genuine limits,
+aboveOmega, order, both original rankStage histories, V∈W and mapsTo.
+Input.premises feeds the original arity-14 five Premises. Neither
+Signed/Equalities nor these finite positive constraints are supplied
+by arbitrary tests or closedCover. That actual finite consistency
+problem remains open; no artificial infinite rank has been introduced.
+
+LanguageTrial retains the original fails fact from the lower
+counterargument across the same proof-segment induction. Its
+implementationLower/fromBranch produce the unchanged
+PA (.imp ltSentence I.reflection), under the same seven origins and
+a high implication from retained fails (or actual late certificates).
+The latter certificates are supplied by the original closedCover.
+This is an additional conditional consumer, preserving the old API,
+not a proof of the original unconditional high or missing origins.
+These new modules have independent reviews and await exact CI.
 
 ## Verification and remaining work
 
-Run 49340609100 at cc76a36 compiled LocalTerms and the complete
-ChartsProject/Restrict/Atom/Local chain. Remaining root failures were
-syntax constructor names shadowed by Data lemmas in CellLocal, and
-two definitionally equal finite-index goals in TableLocal. The current
-repair qualifies those syntax names and closes those two goals by
-Iff.rfl. Formulas, statements, budgets and the current gates are unchanged.
+Run 49342387712 at 8634d75 compiled all four BranchPrefix/Formula/
+Cover/Trial modules, TableLocal, InterfaceLocal, Internal, Stage and
+Containment. Current repairs qualify the last syntax disjunction in
+CellLocal and explicitly set m=10 in InterfaceSource's language/tarski
+applications on the original 18 slots. No statement or budget changes.
 
 Earlier StepCuts/GroundCuts now compile after keeping the ordinary fixed
 descriptor definitions irreducible during elaboration. Their bodies

@@ -229,3 +229,11 @@
   lengths and with both signs on one realization. The selected context
   alone does not supply that antecedent; Reading and ranks remain open.
   Read the new assignments: T1-R owns TOP-1 and D-R owns DESCENT.
+
+- T2-Q: CI30 compiled all four actual-prefix modules and the local
+  table interfaces. Repair the remaining syntax disjunction shadowing
+  and the source PA arity inference. Submit reviewed finite signed
+  clauses, their common quotient/Reading and exact rank-premise bridge.
+  Their real Signed/rank supply remains open. The additional lower
+  consumer retains original fails through the same internal segment
+  induction; old high and all seven origins are not declared solved.

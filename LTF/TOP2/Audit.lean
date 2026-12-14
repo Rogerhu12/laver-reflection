@@ -1,3 +1,8 @@
+import LTF.TOP2.BranchClause
+import LTF.TOP2.BranchQuotient
+import LTF.TOP2.BranchReading
+import LTF.TOP2.BranchRanks
+import LTF.TOP2.LanguageTrial
 import LTF.TOP2.BranchPrefix
 import LTF.TOP2.BranchFormula
 import LTF.TOP2.BranchCover
@@ -649,3 +654,29 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Branch.Trial.late
 #check LTF.TOP2.Branch.Trial.atLocal
 #print axioms LTF.TOP2.Branch.Trial.atLocal
+
+/-! Signed branch quotients and the unchanged lower counterargument. -/
+#check LTF.TOP2.Branch.Traced.all
+#print axioms LTF.TOP2.Branch.Traced.all
+#check LTF.TOP2.Branch.Atoms.holds
+#print axioms LTF.TOP2.Branch.Atoms.holds
+#check LTF.TOP2.Branch.Equalities.atoms
+#print axioms LTF.TOP2.Branch.Equalities.atoms
+#check LTF.TOP2.Branch.raw
+#print axioms LTF.TOP2.Branch.raw
+#check LTF.TOP2.Branch.reading
+#print axioms LTF.TOP2.Branch.reading
+#check LTF.TOP2.Branch.Ranks.histories
+#print axioms LTF.TOP2.Branch.Ranks.histories
+#check LTF.TOP2.Branch.Input.premises
+#print axioms LTF.TOP2.Branch.Input.premises
+#check LTF.TOP2.TrialLower.badAt
+#print axioms LTF.TOP2.TrialLower.badAt
+#check LTF.TOP2.TrialLower.branch
+#print axioms LTF.TOP2.TrialLower.branch
+#check LTF.TOP2.TrialLower.interpretAt
+#print axioms LTF.TOP2.TrialLower.interpretAt
+#check LTF.TOP2.TrialLower.implementationLower
+#print axioms LTF.TOP2.TrialLower.implementationLower
+#check LTF.TOP2.TrialLower.fromBranch
+#print axioms LTF.TOP2.TrialLower.fromBranch
