@@ -1,8 +1,14 @@
 import LTF.RULES.RankTailWindowFiniteCounter
 import LTF.RULES.RankTailAtomicPrefix
 
-/-! Same-key self aliases can return arbitrarily large counters.
-This does not deny another small counter or assert a fixed window. -/
+/-! A fixed universal key does not bound the value supplied by one of
+its actual self aliases. The example below has a fixed equality body
+and the empty original assignment. Arbitrarily large finite ordinal
+names give genuine body counterexamples at admitted same-key aliases.
+
+This concerns the size of the displayed counter witness. It does not
+deny the existence of a different small counterexample, and makes no
+claim that these aliases lie in one fixed plan window. -/
 namespace LTF.RULES.RankTail.CounterAlias
 open Laver.Arith (Term)
 open LTF.A.Model LTF.H6
@@ -18,8 +24,11 @@ private theorem zeroPair : pair (num 0) (num 0) = (num 1 : M) :=
   sound (A.Outer.norm (G.UnitPA.pack (.num 0) (.num 0) : Term 0)) Fin.elim0
 
 private theorem oneDomain (h : M) : names h (num 1) := by
-  have finite := Names.finite_dom (num 0 : M) h
-  simpa only [Names.numeral_label,zeroPair] using finite
+  change Names.domain (num 1) h
+  have finite : Names.domain (Names.ord (num 0) (num 0)) h :=
+    Names.finite_dom (num 0) h
+  rw [Names.numeral_label,zeroPair] at finite
+  exact finite
 
 private theorem nilAdmitted (h : M) :
     Assignment.Admissible (names h) (num 0 : M) := by
@@ -43,6 +52,9 @@ private theorem atChange {i a e f value first second : M}
 theorem formed : LA2.Checker.WF (body : M) :=
   RawTree.wfEqIntro (num 1) (num 0)
 
+/-- The key and the original assignment are fixed before the proposed
+value bound. Every returned alias is an actual least update, is
+admitted at every height, and has a genuinely false equality body. -/
 theorem unbounded :
     ∃ key, Key.Graph (num 0) (num 0) (head : M) key ∧
       ∀ bound, ∃ value env,
@@ -97,7 +109,9 @@ theorem unbounded :
   · intro name lookup
     exact unequal (Diagonal.unique lookup (Assignment.nilValue name))
 
-/-- An actual self-counter, not a lower bound for all counters. -/
+/-- These are actual self-counter endpoints for the fixed original
+head. The supplied witness is beyond any proposed bound; this does
+not assert that every counter witness must be large. -/
 theorem unboundedCounter (h z bound : M) :
     ∃ key value env,
       Key.Graph (num 0) (num 0) (head : M) key ∧
@@ -114,8 +128,9 @@ theorem unboundedCounter (h z bound : M) :
   exact ⟨key,value,env,original,aliasGraph,typed h,large,domain h,next,
     denied z,notSelected,⟨value,env,lt_succ_self _,domain h,next,denied z⟩⟩
 
-/-- A failed self row conditional on the head reading true.
-No source marker or bounded-window hypothesis is supplied. -/
+/-- If this fixed head is read true, the same alias gives a real
+failed self implication. This statement does not supply a source
+marker or a bounded-window hypothesis. -/
 theorem selfFailure {z env key : M}
     (original : Key.Graph (num 0) (num 0) (head : M) key)
     (aliasGraph : Key.Graph (num 0) env head key)

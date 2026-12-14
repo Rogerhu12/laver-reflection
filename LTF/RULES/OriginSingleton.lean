@@ -10,6 +10,7 @@ namespace LTF.RULES.OriginSingleton
 open Laver.Arith
 open LTF.A.Model LTF.B.HeadCheck LTF.H6
 open LTF.I.References
+open LTF.F.Internal
 variable {M : Type} [Ops M] [IsPA M]
 variable {head index suffix code conclusion : M}
 
@@ -141,10 +142,10 @@ theorem actualNoDescent :
     Checked (num (B.tapeCode SubstFailure.tape) : M)
       (num SubstFailure.sentence.code) ∧
     ¬ Pieces.Good (num SubstFailure.sentence.code : M) ∧
-    ∀ smaller result, lt smaller (num (B.tapeCode SubstFailure.tape)) →
+    ∀ smaller result : M, lt smaller (num (B.tapeCode SubstFailure.tape)) →
       Segment (num (B.tapeCode SubstFailure.tape)) smaller →
       ¬ Checked smaller result := by
-  refine ⟨substitutionChecked,SubstFailure.actual,?_⟩
+  refine ⟨substitutionChecked (M := M),SubstFailure.actual (M := M),?_⟩
   intro smaller result below member
   rw [substitutionShape] at below member
   exact noEarlier below member

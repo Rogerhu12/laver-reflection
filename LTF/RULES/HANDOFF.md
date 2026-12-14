@@ -1892,3 +1892,10 @@ The independent Matrix continuation on integration/CI-ordered-build is accepted 
 
 
 RankTailAliasCounter records the precise limit of a key-only value bound. One fixed universal equality key admits actual same-key least updates with arbitrarily large finite-ordinal self-counters, all admitted in the original domain. This refutes a bound for the returned endpoint value based only on the fixed original key/environment. It does not rule out another small counter, does not put those aliases in a fixed window, and is not a Best, Joint or original-context countermodel.
+
+
+## Default-build repairs and actual free-support transport
+
+Run 49423850526 / job 152130951145 reported the F.Internal.Code scope and model type in OriginSingleton, an AtomicPrefix.Value ambiguity, a Patch.Read versus Truncate.Read conversion, and the Tower.names domain conversion in AliasCounter. The current revision repairs those actual diagnostics without changing targets or budgets.
+
+Key.freeLookup uses internal source-code induction to recover a true original free parameter lookup from a same-key alias. selectorOfAliasFree pays the actual original selector. RankTailUpdatedObstruction proves that a lower logical failure after an actual update depends on the changed name. RankTailCounterKey applies these to a literal positive source and the same Mask: the remaining complete bad clause has no equal-key representative at any raw formula under the old source assignment. The actual self window index stays distinct from its implication code. Sign faults, new metadata and actual lower-window coverage remain open. These additions await CI; all three original Origins remain open.

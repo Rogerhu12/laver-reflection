@@ -198,9 +198,18 @@ theorem restoredCounter
     obtain ⟨wf,d,bodyRank,small⟩ := member
     exact ⟨i,body,originEnv,d,wf,bodyRank,small,origin⟩
   have oldDenied : ¬ Read (Coded.Terminal oldZ) (atom 4 i body) originEnv := by
-    apply falseOld (h := h) (p := p) (plan := plan) (top := top)
-      (chosen := chosen) (Coded.terminalDefined oldZ) origin low
-    simpa only [predicates] using denied
+    intro previous
+    have oldRead : Truncate.Read (Coded.Terminal oldZ)
+        (atom 4 i body) originEnv :=
+      (Truncate.readAt origin).mpr ((Patch.readAt origin).mp previous)
+    have restoredRead := restored (h := h) (p := p) (plan := plan)
+      (top := top) (r := raised) (chosen := chosen)
+      (Coded.terminalDefined oldZ) origin low oldRead
+    have current : Truncate.Read (Coded.Terminal newZ)
+        (atom 4 i body) originEnv := by
+      rw [predicates]
+      exact restoredRead
+    exact denied ((Patch.readAt origin).mpr ((Truncate.readAt origin).mp current))
   exact falseAcross first best candidate source built within atBottom keys catalog
     budget agreement member rank lower origin point oldDenied
 

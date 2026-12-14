@@ -15,7 +15,6 @@ open Diagonal (atom)
 open Choice (chart)
 open Tower (names selector)
 open LTF.LA2.Checker (Safe Subst Absent)
-open AtomicPrefix (Value)
 variable {M : Type} [Ops M] [IsPA M]
 variable {h a b d e i x y o c : M}
 
@@ -24,13 +23,13 @@ counter for its universal premise, at any height. -/
 theorem instantiation (member : Form a) (safe : Safe x y a)
     (run : Subst x y a d) (admitted : Assignment.Admissible (names h) e) :
     Free.Positive (names h) (chart selector) (atom 3 (atom 4 x a) d) e := by
-  by_cases yes : Value d e
+  by_cases yes : AtomicPrefix.Value d e
   · exact Free.Intro.right (positive (substitutionForm member safe run) yes)
   · obtain ⟨value,atName⟩ := Diagonal.existsLookup e y
     obtain ⟨updated,next⟩ := Choice.nextExists e x value
     have relation : SubstitutionEnv.Replaces x y e updated :=
       ⟨value,atName,next.1⟩
-    have denied : ¬ Value a updated :=
+    have denied : ¬ AtomicPrefix.Value a updated :=
       fun body => yes ((valueSubstitution member safe run relation).mp body)
     exact Free.Intro.left (Free.negativeAll
       (admitted y value atName) (Tower.available x a e y value atName)
@@ -41,7 +40,7 @@ unverified raw substitution run is manufactured for that constructor. -/
 theorem selfInstantiation (member : Form a)
     (admitted : Assignment.Admissible (names h) e) :
     Free.Positive (names h) (chart selector) (atom 3 (atom 4 i a) a) e := by
-  by_cases yes : Value a e
+  by_cases yes : AtomicPrefix.Value a e
   · exact Free.Intro.right (positive member yes)
   · obtain ⟨value,atName⟩ := Diagonal.existsLookup e i
     obtain ⟨updated,next⟩ := Choice.nextExists e i value
@@ -66,7 +65,7 @@ theorem distributionAtZero (left : Form a) (right : Form b)
     (fresh : Absent i a) (admitted : Assignment.Admissible (names (num 0)) e) :
     Free.Positive (names (num 0)) (chart selector)
       (atom 3 (atom 4 i (atom 3 a b)) (atom 3 a (atom 4 i b))) e := by
-  by_cases guard : Value a e
+  by_cases guard : AtomicPrefix.Value a e
   · by_cases responses : AllValues (num 0) i b e
     · exact Free.Intro.right (Free.Intro.right
         ((universalPositive_iff right).mpr responses))
