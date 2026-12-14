@@ -68,7 +68,7 @@ private def unaryCommand (name : TSyntax `ident) (kind : String)
 
 macro "alignment_lift " name:ident kind:str child:ident : command => do
   let output ← unaryCommand name kind.getString child
-  pure output.raw
+  pure output
 
 private def binaryCommand (name : TSyntax `ident) (kind : String)
     (first second : TSyntax `ident) : MacroM (TSyntax `command) := do
@@ -97,7 +97,7 @@ private def binaryCommand (name : TSyntax `ident) (kind : String)
 
 macro "alignment_join " name:ident kind:str first:ident second:ident : command => do
   let output ← binaryCommand name kind.getString first second
-  pure output.raw
+  pure output
 
 #print axioms combine
 end LTF.C.AlignmentPieces
