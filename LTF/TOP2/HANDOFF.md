@@ -209,3 +209,14 @@ c6d2aec changed no root/task README. Isolated candidate e89963714c86a19cb2b82de6
 on integration/TOP-2-matrix-1815 adds four-step original Matrix
 extensionality and its Wire occurrence consumer to pending T3 f08a9b2.
 No T3 source changed. This is distinct from Full and needs exact CI.
+
+## Exact first build and minimal repair
+
+4891cf6144d1d2aa6578127e0679d15a3c10ff5a,
+run49359481080/job151902291149, failed only in BranchJoint. Explicitly bind
+the points in the Persists functions; instantiate both endpoints of
+positiveOffBy; introduce the explicit Closed endpoints at both branch
+calls; give the existential numeric names their actual type M.
+Reviewed repair blob b0751a661e38b9fb9cc051a4efbb8e3ce5b8ec87 preserves every
+statement, original parameter and proof. No budget change or local build.
+The repaired exact finite joint still requires all current gates.

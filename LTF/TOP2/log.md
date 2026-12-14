@@ -297,3 +297,8 @@
   extraction, alpha conversion, atomic supply and six fixed separation
   matrices. Its sole root diagnostic was Witnesses.boundary's inferred
   arity. Apply the exact Rows.atUn 6 instance; keep every statement.
+
+- T2-Q: read the complete finite4891cf6 failure log. Apply only the actual
+  BranchJoint binder/type inference repairs, including the second identical
+  branch call beyond the first diagnostic. Root and both reviewers checked
+  the source diff. Exact finite joint acceptance remains pending.
