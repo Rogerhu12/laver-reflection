@@ -106,7 +106,7 @@ theorem route (L : Series T h H l) (p : Env.Finite P b)
   obtain ⟨w,z,path,atZero,init,cols⟩ :=
     Point.start L (Env.slots p d) valid (le_trans duration length)
   refine ⟨(w,⟨x,start⟩),(z,⟨y,finish⟩),⟨path,walk⟩,atZero,blank,?_,cols⟩
-  change ∀ i, lt i d → Env.At d b w.1.arg i (Names.beta (num 0))
+  change ∀ i, lt i d → Env.At d b w.arg i (Names.beta (num 0))
   rw [init]
   exact initial
 

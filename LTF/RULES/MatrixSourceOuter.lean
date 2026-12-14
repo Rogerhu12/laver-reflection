@@ -10,7 +10,7 @@ open Laver.Arith (Term Form)
 open LTF.A.Model
 open LTF.I.Translate LTF.I.Translate.Internal LTF.I.Translate.PAInd
 open LTF.B.Internal LTF.I.Program
-open LTF.B.HeadCheck
+open LTF.B.HeadCheck (numCons)
 variable {M : Type} [Ops M] [IsPA M]
 
 def Outer (q : M) := (∃ a, q = unary 2 a) ∨ ∃ a b, q = bin 3 a b

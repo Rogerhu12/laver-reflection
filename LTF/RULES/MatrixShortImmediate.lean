@@ -19,12 +19,16 @@ variable (g : Lines L e atom K R B v d)
   (hi : le (add R (S (S (peak d)))) H)
   (two : le (num 2) (peak d))
 
+include two in
 private theorem positive : lt (num 0 : M) (peak d) :=
   lt_of_lt_of_le (num_lt.mpr (by decide : 0 < 2)) two
 
+include hi in
 private theorem room : le (add R (peak d)) H :=
   le_trans (add_le_add_left
     (le_of_lt (lt_trans (lt_succ_self _) (lt_succ_self _))) R) hi
+
+include g hi two
 
 theorem indicated (w : StateAt L P K (peak d)) (low : lt (arrow a u) d)
     (bound : MatrixCheckedRank.CodeBound (peak d) (arrow a u)) :
@@ -39,6 +43,7 @@ theorem noBoth (f : Leaves L P atom K R d)
   g.clash w f (room hi) low (MatrixCheckedRank.fits (positive two) bound)
 
 variable (f : Leaves L P atom K R d) (w : StateAt L P K (peak d))
+include f
 
 theorem weakenAt (low : lt (arrow a (arrow u a)) d)
     (bound : MatrixCheckedRank.CodeBound (peak d) (arrow a (arrow u a))) :

@@ -19,3 +19,8 @@ The original three goals `Pieces.Origin (Pieces.Logic.tag 3)`, tag 4 and tag 6 r
 ## Validation
 
 Only default remote CI is used. No replay is requested. Required axioms remain Quot.sound, Classical.choice and propext. Exact run, job, artifact and inventory evidence will be recorded after all four gates succeed.
+
+
+## Follow-up on dc117486
+
+Archived run `49415745229`, job `152102686753`, verified the seven refined one-point modules, MatrixCheckedRank and all twelve repaired legacy Matrix drafts individually; the all-module gate failed in SourceOuter, ShortAge, ShortImmediate and ShortRates. This revision corrects the actual diagnostics: Program.one name resolution, explicit section assumptions, the Point argument projection and the explicit final cost type. MatrixOriginalAlternative additionally combines the short endpoint choice and nonlogical residual on the very same decoded table; it keeps Rejected q and all ZF programs. The revision remains pending full four-gate verification.

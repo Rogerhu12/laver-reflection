@@ -105,7 +105,8 @@ private theorem minor {tail j v₀ a : M}
 private theorem step (origins : Syntax.Origins d Costs o) (budget : le o n)
     (prev : Syntax.Previous d Costs t n) (hit : Segment d t) (checked : Checked t q) :
     Costs (add (add n (stages d)) (stages d)) q := by
-  have high := le_trans budget (le_trans (le_add_right n (stages d)) (le_add_right _ _))
+  have high : le o (add (add n (stages d)) (stages d)) :=
+    le_trans budget (le_trans (le_add_right n (stages d)) (le_add_right _ _))
   have head : Head t := checkedHead (ext t (ext q Fin.elim0)) (.var 0) (.var 1) checked
   cases head with
   | logic _ _ _ _ _ | zf _ _ _ | scheme _ _ _ =>
