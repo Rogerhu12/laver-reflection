@@ -1864,7 +1864,7 @@ The new batch awaits its actual remote archive:
 All three original goals remain open. No arbitrary history extension, all-lines proof, age interval, or new final solution is claimed by this batch.
 
 
-## 2026-12-14 23:12 UTC — RULES original finite-reader continuation
+## 2026-12-14 — RULES original finite-reader continuation
 
 Baseline `fee9cc385eb623439dd5a24a8b04b34fa91ecb69` merged the accepted main Matrix dependencies without replacing original RULES files. Its archived job `152084736891` exposed one actual failure in RankTailBodyRestoreRows.tableTail: the self-case rcases/rfl removes the local name `a`. This batch repairs that reference by inference from the unchanged WF/body types. The merge check was not accepted as a four-gate result.
 
@@ -1873,3 +1873,22 @@ This batch constructs an actual low-key-pinned finite maximum after the original
 The accompanying QF Boolean, body hull and restored-row lemmas retain original assignments, checked raw rows and original table witnesses. OriginSingleton proves an actual singleton host has no smaller checked segment and that both priors in Pieces.ctx are then vacuous; it keeps Time.localCtx as an independent remaining requirement, so this is not an Origin countermodel.
 
 The Matrix short-carrier chain is being validated independently on the explicitly authorized `integration/CI-ordered-build` at `dc117486cc0146dc29b31fbfcd829e595437ff84`, without altering main or the original reader. These auxiliary checks do not close the three original Origins. All three original targets remain open. This batch is pending the default remote four gates; no replay or budget increase is requested.
+
+
+## 2026-12-14 — same-Mask low-pinned source and exact lower obstruction
+
+The current finite-reader build at 0b153fe3a709258401d5a94f2a187d560728c085 has not yet yielded a verified four-gate archive. Its fourteen new modules and the BodyRestoreRows inference fix therefore remain pending; c170ea697e7a66835499aa2252923c2585c2414f remains this branch's latest accepted checkpoint.
+
+This continuation works with the actual finite maximum after the original window recoding. It never identifies Mask with Live, a false universal bit with a negative source, or the new maximum with the old one.
+
+- RankTailLowPinnedSource clears higher non-source universal keys inside the actual pinned finite candidate universe. Every first failure above the pin is traced to a real positive source.
+- RankTailCodedSource, RankTailLowPinnedDistribution and RankTailLowPinnedEscape use the actual original Cover and source lookup. Instantiation and self failures are eliminated; the remaining distribution case keeps its fresh true guard and false target. The actual mixed counter is shown not to be a displayed selector or an environment lookup.
+- RankTailCounterBottom strengthens the counter value bound. Each direct endpoint uses its own positive-degree window, Cover bounds its value by the original bottom, and right-subformula descent keeps that same value. The finite request catalogue and its later code size are not needed for this bound.
+- RankTailLowPinnedObstruction uses that value in the original Mask challenge. The original positive source supplies TailForces at the same actual update. Freshness and key release transfer the false body back to the literal source; a genuine lower source or raw logical fault is extracted and proved to lie outside its own rank window. This is a precise remaining obstruction, not a contradiction or a replacement selector.
+
+A uniform query bound can be selected before the Mask using the existing nextBoxBound; it does not imply inclusion in all intermediate windows. Actual same-family realization and that coverage problem remain open. All three original Origin sequents remain open.
+
+The independent Matrix continuation on integration/CI-ordered-build is accepted at f3d57c3222ee443eeacee7f98108ac6c03cdb986: run 49417173790, job 152107704217, artifact 16821830473; ZIP SHA256 25b61d765602a873d5fe7dd93bd5dc27aa9e90e271771dffedc6f8d6ee7f1c45. The actual default build, independent statement, joint import and whole-project axiom audit all passed for 2935 modules / 360832 source lines / 90428 safe declarations / 62258 theorems. Only Quot.sound, Classical.choice and propext were reported; no kernel replay or budget change. The comparator was skipped. That accepted chain includes the same-trial peak carrier, the original endpoint/nonlogical alternative, and the actual empty-set axiom cost; it does not close any original Origin.
+
+
+RankTailAliasCounter records the precise limit of a key-only value bound. One fixed universal equality key admits actual same-key least updates with arbitrarily large finite-ordinal self-counters, all admitted in the original domain. This refutes a bound for the returned endpoint value based only on the fixed original key/environment. It does not rule out another small counter, does not put those aliases in a fixed window, and is not a Best, Joint or original-context countermodel.
