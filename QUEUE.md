@@ -229,6 +229,8 @@ U1 sources below passed **separate** branch checks. They still require a joint c
 
 ## Inputs for JOIN
 
+**TRACE handoff.** The [first candidate](https://github.com/Rogerhu12/laver-reflection/blob/10f005c8ba4a4ac25550f633fb0b67d18b583773/LTF/TRACE/Segment.lean#L12-L24) descends from 3879632 and inherits the six LA6 option changes. Before promotion, incorporate the latest checked JOIN head, including [the default settings](https://github.com/Rogerhu12/laver-reflection/commit/3cecb526b2b0303063571662d493f2468d0f17c8), in the proof branch and rerun its consumer. Keep both histories. PERIOD can use [UD1.inputs](https://github.com/Rogerhu12/laver-reflection/blob/72f9ff54a81639935b79af3d72a91a8eb2420988/LTF/UD1/Assembly.lean) for the eleven fields of CodeTail.
+
 **JOIN review.** The LA6 revision below changes `maxHeartbeats` in six files, including [Erase.lean](https://github.com/Rogerhu12/laver-reflection/blob/e339290e139a6747c4efffee42cf43230d707e06/LTF/LA6/Erase.lean#L16). The same settings appear in the chain starting with `ce52b9a`. Check at the library defaults before promotion or omit the superseded H5 proof and keep the other packages. Preserve all published commits. Check UG1, UG2, LA34, LA5 and LT1 for overrides if reusing them.
 
 **Audit coverage.** The [JOIN-I3 run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49179307193/job/151288120818) replayed the library and reported 562 modules for the root axiom audit out of 836 project modules. Verify that Q1 covers the full Git inventory on the final JOIN revision. On a failed audit, keep the earlier proofs and fix the audit or import coverage on the proof branch.
