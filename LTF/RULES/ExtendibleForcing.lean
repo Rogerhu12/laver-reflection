@@ -74,14 +74,14 @@ theorem modusPonens (dp : Definable₂ P) (closed : Closed P)
     Forces P b True := by
   intro t table
   refine ⟨fun _ => trivial,fun _ => ?_⟩
-  obtain ⟨u,good,matches,stable⟩ :=
+  obtain ⟨u,good,matching,stable⟩ :=
     ExtendibleTables.Extendible.extend dp closed table.2 (S (atom 3 a b))
   have extended : Compatible P (S (atom 3 a b)) u := ⟨good,stable⟩
   have left := (minor u (Compatible.atCode closed extended
     (lt_trans (Choice.leftSmall 3 a b) (lt_succ_self (atom 3 a b))))).mpr trivial
   have implication := (major u extended).mpr trivial
   have right := ((laws _ _ good _ (lt_succ_self _) a).2 b rfl).mp implication left
-  exact (matches b (lt_succ_self b)).mpr right
+  exact (matching b (lt_succ_self b)).mpr right
 
 theorem fromOriginal
     (refines : ∀ k t, P k t → Free.Compatible p s k e t)

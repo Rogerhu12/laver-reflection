@@ -327,18 +327,44 @@ of original positivity and actual lower-support compatible tables.
 `FinitePreference` and `RankPreference` prove internal finite lexicographic
 maximization. Applying them still requires a concrete candidate family
 closed under repair; this closure is not assumed or claimed.
-`KeyArchive`, `KeyArchiveReading` and `KeyArchiveSafety` encode all nonselected
-universal heads in one internal finite archive. Trimming and insertion preserve
-lower-degree key images and actual old-sign compatibility. `SeedCompare`
-compares two rebuilt tables from their lower leaf seeds. Their joint
-candidate-family closure and the final maximization are still being proved.
-`ExtendibleTables` supplies actual extendible prefixes and continuation by
-PA bounded collection in an arbitrary definable, downward-closed table
-family. It does not assume that an arbitrary rule-compatible prefix extends,
-and it does not assert consistency of the proposed recursive mask semantics. No simultaneous
-all-binder distribution, new generalization, or exact Origin input is
-claimed here. These latest sources remain candidates until remote
-compilation, audit and both replays have completed at one SHA.
+## One table for all checked logical rules
+
+`KeyArchive`, `KeyArchiveReading` and `KeyArchiveSafety` encode universal
+heads in an actual internal finite archive and compare the same value-key
+reading across all source assignments. `ArchiveForwardRaw` proves actual
+raw substitution, freshness, atomic truth and forward universal evaluation.
+
+`ArchiveCandidate` defines one family by head bounds, original negative
+sign exclusion and truth of every actual body update. Its empty member and
+trim-and-insert closure are constructed. The insertion preserves every
+retained lower-degree body in that same reading at all assignments.
+
+`ArchivePreference` and `ArchiveMax` apply internal degree preference to
+this actual family. A failed distribution row yields a genuine improvement,
+so the chosen archive satisfies every checked distribution row at the root
+cutoff, with every internal binder allowed. Both WF arguments are exactly
+those of the original raw checker; the broader existing DistLaw is unchanged.
+
+`ArchiveRulesRead` gives actual safe instantiation, equality substitution
+and WF self-instantiation in the same reading. `ArchiveTable.checked`
+then produces one actual table carrying the complete original persistent
+support and all of those rules, plus all seven original raw logical cases.
+No candidate-existence or closure premise survives in that theorem.
+
+`RawTemplates` and `RawTickets` retain the fixed Horn catalogue's actual
+numeral-ticket premise and derive WF and actual absence for emitted register
+expressions. `RawCatalogue` strengthens classification using both real
+Horn premises: compiler occurrence tests are not silently promoted to raw
+freshness for arbitrary registers.
+
+`ExtendibleTables` constructs prefixes which have continuations at every
+later cut in a definable, downward-closed table family. `ExtendibleForcing`
+proves Boolean combination and MP by extending only those prefixes. It
+does not assume that every law-compatible prefix extends.
+
+These latest sources await remote compilation, audit and both replays at
+one SHA. They do not identify the new reading with H6 Good, establish the
+new recursive masks, or close any of the three exact Origin inputs.
 
 ## Remaining work
 

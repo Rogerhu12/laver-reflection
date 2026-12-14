@@ -75,6 +75,31 @@ theorem noUpdate
   · exact fun hit => missing (atPair.mp hit)
   · exact atPair.mpr ((update c).mpr (.inr rfl))
 
+/-- The pure archive candidate needs no auxiliary table coordinate. -/
+theorem bitDefined : Definable₂ (bit (M := M)) := by
+  unfold Definable₂
+  exact dp_bit (dt_var 0) (dt_var 1)
+
+theorem chooseRaw (dp : Definable P) (inhabited : ∃ archive, P archive) (cut : M) :
+    ∃ archive, FinitePreference.Ranked P (RankPreference.ByDegree bit) cut cut archive :=
+  RankPreference.maximize dp bitDefined inhabited cut cut
+
+theorem noUpdateRaw
+    (best : FinitePreference.Ranked P (RankPreference.ByDegree bit) cut cut archive)
+    (candidate : P out) (update : KeyArchive.Update archive r c out)
+    (wf : WF c) (degree : KeyDegree.Degree c r)
+    (small : lt c cut) (missing : ¬ bit archive c) : False := by
+  apply RankPreference.noRepair bitDefined best candidate wf degree
+    (lt_of_le_of_lt (KeyDegree.nonincrease wf degree) small) small
+  · intro d s _ measured below _
+    exact (lower update degree measured below).symm
+  · intro d _ measured _ hit
+    exact (update d).mpr (.inl ⟨hit,r,measured,le_refl r⟩)
+  · exact missing
+  · exact (update c).mpr (.inr rfl)
+
 #print axioms choose
+#print axioms chooseRaw
+#print axioms noUpdateRaw
 #print axioms noUpdate
 end LTF.RULES.ArchivePreference

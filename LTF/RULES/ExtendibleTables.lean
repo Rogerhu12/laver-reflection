@@ -60,20 +60,20 @@ theorem defined (dp : Definable₂ P) : Definable₂ (Extendible P) := by
 theorem Extendible.change (h : Extendible P k t) (same : Prefix k t u) :
     Extendible P k u := by
   intro l large
-  obtain ⟨v,good,matches⟩ := h l large
-  exact ⟨v,good,same.symm.trans matches⟩
+  obtain ⟨v,good,matching⟩ := h l large
+  exact ⟨v,good,same.symm.trans matching⟩
 
 theorem Extendible.map (h : Extendible P k t) (use : ∀ l u, P l u → Q l u) :
     Extendible Q k t := by
   intro l large
-  obtain ⟨u,good,matches⟩ := h l large
-  exact ⟨u,use l u good,matches⟩
+  obtain ⟨u,good,matching⟩ := h l large
+  exact ⟨u,use l u good,matching⟩
 
 theorem Extendible.restrict (closed : Closed P) (h : Extendible P k t)
     (small : le l k) : Extendible P l t := by
   intro n large
-  obtain ⟨u,good,matches⟩ := h (add k n) (le_add_right k n)
-  exact ⟨u,closed (le_add_left k n) good,matches.restrict small⟩
+  obtain ⟨u,good,matching⟩ := h (add k n) (le_add_right k n)
+  exact ⟨u,closed (le_add_left k n) good,matching.restrict small⟩
 
 /-- The candidate codes are bounded by 2^k, even when the internal
 interval k is nonstandard. All quantifiers remain inside the PA model. -/
@@ -106,7 +106,7 @@ theorem boundedPrefix (dp : Definable₂ P) (closed : Closed P)
         intro l large
         apply Classical.byContradiction
         intro noTable
-        exact noFailure ⟨l,large,fun u good matches => noTable ⟨u,good,matches⟩⟩
+        exact noFailure ⟨l,large,fun u good matching => noTable ⟨u,good,matching⟩⟩
       obtain ⟨l,_,blocked⟩ := failure
       exact ⟨l,fun b higher _ u good => blocked u (closed (le_of_lt higher) good)⟩
     · exact ⟨num 0,fun _ _ yes => (small yes).elim⟩
@@ -114,10 +114,10 @@ theorem boundedPrefix (dp : Definable₂ P) (closed : Closed P)
   let n := S (add b k)
   have high : lt b n := lt_of_le_of_lt (le_add_right b k) (lt_succ_self _)
   obtain ⟨u,good⟩ := inhabited n
-  obtain ⟨t,small,matches⟩ := comprehension
+  obtain ⟨t,small,matching⟩ := comprehension
     (P := fun c => bit u c)
     (by unfold Definable; apply dp_bit; apply dt_const; apply dt_var) k
-  exact blocked n high t small small u good matches
+  exact blocked n high t small small u good matching
 
 /-- An actual table, rather than only a numerical prefix code, is
 returned at the requested cut. -/
@@ -125,8 +125,8 @@ theorem complete (dp : Definable₂ P) (closed : Closed P)
     (inhabited : ∀ l, ∃ t, P l t) (k : M) :
     ∃ t, P k t ∧ Extendible P k t := by
   obtain ⟨u,_,stable⟩ := boundedPrefix dp closed inhabited k
-  obtain ⟨t,good,matches⟩ := stable k (le_refl k)
-  exact ⟨t,good,stable.change matches⟩
+  obtain ⟨t,good,matching⟩ := stable k (le_refl k)
+  exact ⟨t,good,stable.change matching⟩
 
 /-- Every extendible prefix has an actual extendible continuation.
 The proof applies the same finite argument to tables carrying the
@@ -149,8 +149,8 @@ theorem Extendible.extend (dp : Definable₂ P) (closed : Closed P)
       | apply dp_all
   have cq : Closed Q := fun smaller good => ⟨closed smaller good.1,good.2⟩
   have inhabited (n : M) : ∃ u, Q n u := by
-    obtain ⟨u,good,matches⟩ := stable (add k n) (le_add_right k n)
-    exact ⟨u,closed (le_add_left k n) good,matches⟩
+    obtain ⟨u,good,matching⟩ := stable (add k n) (le_add_right k n)
+    exact ⟨u,closed (le_add_left k n) good,matching⟩
   obtain ⟨u,good,continued⟩ := complete dq cq inhabited l
   exact ⟨u,good.1,good.2,continued.map (fun _ _ h => h.1)⟩
 
