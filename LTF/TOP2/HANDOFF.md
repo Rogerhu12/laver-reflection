@@ -46,3 +46,16 @@ A finer initial comparison or a different interpretation is under study.
 Native main9220719 and TOP2 01645ee pulls at18:34 had empty README diffs.
 Queue ownership/conversion updates read. Full362f877/run49364226252 has
 a separate validation scope and continues genuine common upper-stage work.
+
+## First exact Matrix build and minimal repair
+
+8af2b2ed843a74a007eba206c35f341b0336b9fa,
+run49366261370/job151926625784, failed after accepted T3 dependencies compiled.
+The only root file was BranchMatrixExt: local B shadowed the set-language
+namespace in extRate, followed by deep reduction of its concrete code.
+Fully qualify LTF.B.ZAx and factor only the final specialization through
+extRateAt with an abstract q. H6.Free.extLabel and every formula, physical
+four-step path, RateCost and default budget are unchanged. Root and an
+independent reviewer checked repaired blob822a7c6e65bba9b132ca741324766e83a235ff73.
+The exact combined tree still needs build/statement/joint/audit. Foundation
+and later origin statements were blocked and are not claimed compiled.

@@ -310,13 +310,15 @@ theorem extAt (l : lt (Names.extCode x y i) d) (ne : x ≠ i) (ne' : y ≠ i) :
   obtain ⟨yes,bad⟩ := (g.indicated hi w q).2.mp no
   exact disagreeAt (w := w) (z := z) book g hi (argL q) (argR q) ne ne' path yes bad
 
-theorem extRate (l : lt (num B.ZAx.ext.form.code) d) :
-    RateCost L p K (S (peak d)) d B v (num 4) (num B.ZAx.ext.form.code) := by
-  have code : (num B.ZAx.ext.form.code : M) = Names.extCode (num 0) (num 1) (num 2) :=
-    H6.Free.extLabel
+private theorem extRateAt {q : M} (code : q = Names.extCode (num 0) (num 1) (num 2))
+    (l : lt q d) : RateCost L p K (S (peak d)) d B v (num 4) q := by
   rw [code] at l ⊢
   exact extAt book g hi l (fun h => (show (0 : Nat) ≠ 2 by decide) (num_inj.mp h))
     (fun h => (show (1 : Nat) ≠ 2 by decide) (num_inj.mp h))
+
+theorem extRate (l : lt (num LTF.B.ZAx.ext.form.code) d) :
+    RateCost L p K (S (peak d)) d B v (num 4) (num LTF.B.ZAx.ext.form.code) :=
+  extRateAt book g hi (q := num LTF.B.ZAx.ext.form.code) H6.Free.extLabel l
 
 #print axioms extRate
 end LTF.TOP3.Command.Age.Matrix

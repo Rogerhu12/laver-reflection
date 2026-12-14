@@ -2,7 +2,7 @@
 
 Uncompiled exact snapshot; see HANDOFF for boundaries.
 
-- BranchMatrixExt.lean: 3798138e5c7c9f43680a5e22a0f545430ba06df8
+- BranchMatrixExt.lean: 822a7c6e65bba9b132ca741324766e83a235ff73
 - BranchOrigin.lean: c8e6e93de973403324e76a8b0f808672c63bf41f
 - BranchQuantifier.lean: c456f47b1fa7370c1b4d6112107a85a3524e2e52
 - BranchEmpty.lean: e3fc50805603a191daae549bd4a5138118077523
@@ -36,3 +36,13 @@ Uncompiled exact snapshot; see HANDOFF for boundaries.
 
 LanguageLeastRank is a new path; do not replace the existing LanguageLeast.
 Earlier Full draft objects are at362f877 LTF/TOP2/DRAFTS.md.
+
+## Additional reviewed drafts, not included here
+
+- BranchLeastWell.lean: 05f7c833bf1262ebd4badcf959f12440c37a0bb6
+- BranchLeastOrdinal.lean: 4f921beff7fb77ff8923662acef86db02d7c5dbd
+- BranchLeastOmega.lean: 14b4237da524bbf00790dc193a61b396fa438a4e
+- LanguageLeastOmega.lean: 0c141600a51c1cd9cda7124eac9cca330672e00e
+
+Full source checkpoint:362f877; Matrix source checkpoint:8af2b2e.
+These object mappings do not constitute theorem acceptance.

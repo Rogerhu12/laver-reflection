@@ -317,3 +317,9 @@
   Main9220719 and TOP-2 01645ee native pulls had empty README diffs; queue
   row30b51d15 preserves new conversion acceptance. Restarted research
   workers from saved Git objects after an environment metadata refresh.
+
+- T2-Q: Matrix8af run49366261370/job151926625784 reached BranchMatrixExt
+  after the accepted owner cafe repairs. Fixed only local namespace B and
+  factored concrete extRate specialization through a variable code. No
+  budgets or mathematical statements changed. Foundation/Origin remain
+  unaccepted until their own exact combined validation succeeds.
