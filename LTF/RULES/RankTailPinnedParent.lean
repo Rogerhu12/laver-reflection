@@ -162,7 +162,9 @@ theorem parentCompletion
     ParentResponses.select
       (minimalWitnessDefined h r seedP seedS rootP rootS k old l base rows goalCut
         columns q chosen keyCut limit graph a d)
-      (fun p s smaller source => source.lower smaller) admitted
+      (by
+        intro p s smaller requested table below witness
+        exact MinimalWitness.lower witness below) admitted
       (cofinalParents positiveRoots negativeRoots largest cofinal)
   refine ⟨i,body,degree,small,formed,rank,room,?_,branches⟩
   intro nextCut above
@@ -264,7 +266,9 @@ theorem parentCompletionRoot
     ParentResponses.select
       (minimalWitnessDefined h r seedP seedS rootP rootS k old l base rows goalCut
         columns q chosen keyCut limit graph a d)
-      (fun p s smaller source => source.lower smaller) admitted
+      (by
+        intro p s smaller requested table below witness
+        exact MinimalWitness.lower witness below) admitted
       (cofinalParentsRoot largest cofinal)
   refine ⟨i,body,degree,small,formed,rank,room,?_,branches⟩
   intro nextCut above

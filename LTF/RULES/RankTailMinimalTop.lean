@@ -23,8 +23,10 @@ theorem Minimal.positiveBelow
     minimal.positiveParent hit new
   have included : Free.Includes out s p s :=
     ⟨fun a f marked => erased.forget _ marked,fun _ _ marked => marked⟩
-  have upper := minimal.universalDegree largest
-    (broken.originalParent included) broken.1
+  have marked : mark p (atom 4 i body) env ∨ mark s (atom 4 i body) env :=
+    broken.2.2.elim (fun yes => .inl (included.1 _ _ yes.1))
+      (fun no => .inr (included.2 _ _ no.1))
+  have upper := minimal.universalDegree largest marked broken.1
   obtain ⟨formed,actual,actualRank,lower⟩ := needed.2.2
   have same : degree = actual := KeyDegree.unique rank actualRank
   exact same.symm ▸ lt_of_lt_of_le lower upper
@@ -38,8 +40,10 @@ theorem Minimal.negativeBelow
     minimal.negativeParent hit new
   have included : Free.Includes p out p s :=
     ⟨fun _ _ marked => marked,fun a f marked => erased.forget _ marked⟩
-  have upper := minimal.universalDegree largest
-    (broken.originalParent included) broken.1
+  have marked : mark p (atom 4 i body) env ∨ mark s (atom 4 i body) env :=
+    broken.2.2.elim (fun yes => .inl (included.1 _ _ yes.1))
+      (fun no => .inr (included.2 _ _ no.1))
+  have upper := minimal.universalDegree largest marked broken.1
   obtain ⟨formed,actual,actualRank,lower⟩ := needed.2.2
   have same : degree = actual := KeyDegree.unique rank actualRank
   exact same.symm ▸ lt_of_lt_of_le lower upper

@@ -1367,3 +1367,8 @@ At `cb323145be1c21523bf89f575d7dd99114b98e5e`, remote Integration run `493452366
 The direct-root PinnedParent consumers now accept the original seed maximum directly. `RankTailMinimalTop` proves that each actual non-root signed assertion lies strictly below that maximum, that maximal-degree assertions have exactly their original signs, and that the full actual mask is precisely the original seed plus its unchanged strict lower slices. Its restoration consumer keeps the same actual table and requires the original seed signs explicitly.
 
 These declarations await ordinary remote build and the current statement/joint-import/declaration/axiom checks. No kernel replay is run. The original three Origin endpoints remain open, and C2-374e retains the entire RULES row.
+
+
+## RULES C2-374e: structural compilation correction (2026-12-14 17:30 UTC)
+
+Remote run `49347579425`, job `151859577503`, at `29f77a54883ac914882ce0cae865f21e2a3a023e` compiled ActualHead, ObservationResponse, ObservationFresh, Tag6Trial and AcceptedPriors. The remaining errors were the three implicit cutoff/table binders of the Closed predicate in PinnedParent, and an unavailable convenience parent projection in MinimalTop. This patch binds the actual arguments explicitly and extracts the original parent sign directly from the existing BrokenBody disjunction. All statements and budgets remain unchanged; ordinary full checks are still pending, and all three Origin endpoints remain open.
