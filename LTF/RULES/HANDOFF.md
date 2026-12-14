@@ -1135,3 +1135,39 @@ The remaining cut needs a gap for actual failed positive sources in every
 preassigned query window, not just a minimum among fixed-graph points.
 Pinning an input source must not force competing repaired tables to keep
 its former false bit. Both are live mathematical obligations.
+
+## Paired repair tables and actual response budgets
+
+CoupledFamilies carries actual original/output pairs, lifts an extendible
+output history to the corresponding original projection, and transfers
+strict lower responses only into that projection. It never promotes
+projection-relative responses to the entire original family.
+
+OwnSafety fixes one negative-alias exclusion budget independent of the
+batch key. ActualTruth, ActualMinimum and ActualCofinal now preserve one
+full original family and construct literal OwnResponses.Cofinal witnesses
+with the same actual Mask, exact slices, atoms and extendible prefix.
+
+RepairFamily records one original table satisfying the whole batch,
+its actual Mask and slices, and a repaired table retaining every negative
+source, all strict lower readings and the original priority raise.
+RepairInitial proves this family inhabited at every requested cutoff:
+it uses the uniform own-safety budget, real finite recoding, all three
+lower-row proofs and a real truncated joint table. Positive sources are
+explicitly the remaining obligation, not an assumed property.
+
+BatchArchive proves internal trim/add identities at a common finite key
+bound. ArchiveImage transports actual counters through a fixed high
+archive while preserving every old output-prefix bit. Its response
+identity still requires the original visible point window.
+
+BoundedResponse treats one fixed internal value interval. Its instance
+and self clauses derive their value bounds from actual lookup/selector
+data. BoundedBudget constructs the raw Catalogue, full Queries, all
+selector values and all actual Next updates before any Mask is selected;
+one actual lower joint table then supplies every bounded parent reply.
+These are concrete finite inputs, not an assumed logical window closure.
+
+All these additions are pending remote verification. The current CI
+revision is 2b9d3be; 88f96f3 remains the last fully accepted checkpoint.
+The unchanged conditional cut and all three Origin targets remain open.
