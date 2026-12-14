@@ -3,7 +3,9 @@
 The branch starts at the checked JOIN commit
 `3879632e6a185a66a4bc08c7148396e9c95f782d`.
 Only the dependency closure of the required UG1, UG2 and UG3 proofs is
-imported. UG4 is already part of JOIN.
+imported. UG4 is already part of JOIN. The branch normally merges
+main at `f593ffa9d5a3f7b001e7c2e6bb5a8a46d707cccd` to consume the
+checked PERIOD readout. The readout implementation is unchanged.
 
 ## Geometric input
 
@@ -11,7 +13,13 @@ imported. UG4 is already part of JOIN.
 geometric parameters. `TRACE.Check.accepted` checks its exact tape.
 `TRACE.Check.pure` checks that it uses no added embedding instance.
 `Direct.withTail TRACE.segment` takes the unchanged arithmetic tail.
-The arithmetic tail remains the separate readout obligation.
+TRACE.Upper now fills that argument with PERIOD.readout.
+`TRACE.input : B.UpperInput` has no arguments. Its uniform pure ZF
+proof code is checked by TRACE.proofCode. The PA theorem
+TRACE.implementationUpper uses the implementation predicates.
+TRACE.independentUpper still requires `A.Period.Tape TRACE.input`,
+the specific writer tracked by EXPORT. No independent final equivalence
+is claimed here.
 
 `TRACE.geometry : JOIN.GeometryRest` uses the existing UG1 proofs for
 limit ordinals, inclusion and restriction elementarity. It supplies

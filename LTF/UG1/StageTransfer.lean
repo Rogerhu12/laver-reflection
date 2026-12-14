@@ -1,5 +1,6 @@
 import LTF.UG1.StageSource
 import LTF.UG1.Fixed
+import LTF.UG1.ContextNames
 
 /-! A single finite formula tests the existence of a hierarchy. Its two
 parameters are the height and the purported value, never the whole graph.
@@ -52,33 +53,16 @@ private def oldNames :=
 private def newNames :=
   rename (rename (rename (rename (rename (rename (rename id 84 256) 85 257)
     86 258) 60 259) 61 260) 62 261) 64 262
-private def relocated (p : Formula) := ((p.change 3 84).change 4 85).change 5 86
-
 private theorem congrFormula (f : Formula → Formula → Formula)
     {p q r s : Formula} (a : p = q) (b : r = s) : f p r = f q s := by
   cases a
   cases b
   rfl
 
-private theorem normalizeLow :
-    FastAlpha.norm 263 oldNames (Endpoint.trans 3) =
-      FastAlpha.norm 263 newNames (relocated (Endpoint.trans 3)) := by
-  decide +kernel
-
-private theorem normalizeHigh :
-    FastAlpha.norm 263 oldNames (Endpoint.trans 4) =
-      FastAlpha.norm 263 newNames (relocated (Endpoint.trans 4)) := by
-  decide +kernel
-
-private theorem normalizeElementary :
-    FastAlpha.norm 263 oldNames OpenB.elementary =
-      FastAlpha.norm 263 newNames (relocated OpenB.elementary) := by
-  decide +kernel
-
 private theorem normalizeHypothesis :
     FastAlpha.norm 263 oldNames Fixed.context =
       FastAlpha.norm 263 newNames hypothesis :=
-  congrFormula conj normalizeLow (congrFormula conj normalizeHigh normalizeElementary)
+  ContextNames.stageContext
 
 private theorem normalizeGraphs :
     FastAlpha.norm 263 oldNames Coordinate.graphs =

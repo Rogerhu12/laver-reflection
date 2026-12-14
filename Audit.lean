@@ -25,6 +25,8 @@ import LTF.U1.Audit
 import LTF.U1.LinkAudit
 import LTF.UG4.Audit
 import LTF.UP1.Audit
+import LTF.UD1.Audit
+import LTF.PERIOD.Audit
 import LTF
 import Lean
 
