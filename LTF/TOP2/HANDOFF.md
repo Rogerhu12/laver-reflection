@@ -125,7 +125,11 @@ This module and the complete downstream audit/replay still await checks.
 ## Direct construction at each limit
 
 Candidate `bc5d76731e91ce7a45bab6d206d0caa688e5812e` is submitted to run
-`49275590894`. It has not yet completed the full checks.
+`49275590894`. All table, quotient and Interface/InterfaceQuotient modules
+compiled. Its sole source failure was normalization in RawPA.rawInput.
+That proof now applies soundness to an abstract formula before expanding
+the row syntax. The unchanged default budget and complete audit/replay
+will be checked again with the direct limit construction below.
 
 The next draft removes the extra power/action input. `Assignments.inLimit`
 proves that every graph from an arbitrary internal natural n into a limit

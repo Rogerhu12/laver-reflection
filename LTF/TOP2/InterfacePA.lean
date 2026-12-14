@@ -104,12 +104,22 @@ structure Proofs (a : I.Levels) (Δ : Context 14) : Prop where
   operations : Proof Δ (test a rows.body)
   separation : ∀ p, Proof Δ (test a (B.ZAx.sep p).form)
 
+/-- Apply PA soundness before expanding any of the raw test syntax. -/
+private theorem operationsAt [IsPA M] (σ : Fin 14 → M) (ctx : SatCtx σ Δ)
+    (p : B.Fm) (proof : Proof Δ (test a p))
+    (read : ∀ η, Holds (edge a (env 6 σ)) η p ↔ G.Rows (edge a (env 6 σ))) :
+    G.Rows (edge a (env 6 σ)) :=
+  (read _).mp ((holds_test σ p).mp (soundCtx proof σ ctx))
+
+private theorem schemeAt [IsPA M] (σ : Fin 14 → M) (ctx : SatCtx σ Δ)
+    (z : B.Fm → B.ZAx) (proof : ∀ p, Proof Δ (test a (z p).form)) :
+    ∀ p, B.Valid (edge a (env 6 σ)) (z p).form :=
+  fun p => (holds_axiom σ (z p)).mp (soundCtx (proof p) σ ctx)
+
 theorem rawInput (h : Proofs a Δ) : RawInput a Δ := by
   intro M _ _ σ ctx
-  have ops := holds_rows.mp ((holds_test σ rows.body).mp (soundCtx h.operations σ ctx))
-  have sep (p : B.Fm) : B.Valid (edge a (env 6 σ)) (B.ZAx.sep p).form :=
-    (holds_axiom σ (.sep p)).mp (soundCtx (h.separation p) σ ctx)
-  exact ⟨ops,sep⟩
+  exact ⟨operationsAt σ ctx rows.body h.operations (fun _ => holds_rows),
+    schemeAt σ ctx B.ZAx.sep h.separation⟩
 
 theorem components (upper : a.upper = Endpoint.Raw.well a.edge)
     (same : a.sim = Endpoint.Raw.sim a.edge)
