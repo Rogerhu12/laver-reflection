@@ -99,7 +99,7 @@ theorem prefixMaximum (t s n : M)
         intro y z yi byy mz
         rcases lt_succ.mp yi with small | rfl
         · exact (no y small byy).elim
-        · exact .inl (unique i z v mz mv)
+        · exact .inl (unique _ z v mz mv)
       · have ov := ordinals i v mv
         have ow := ordinals x w mw
         by_cases wv : LeCode w v
@@ -107,7 +107,7 @@ theorem prefixMaximum (t s n : M)
           intro y z yi byy mz
           rcases lt_succ.mp yi with small | rfl
           · exact trans ov (le y z small byy mz) wv
-          · exact .inl (unique i z v mz mv)
+          · exact .inl (unique _ z v mz mv)
         · have vw : LeCode v w := by
             rcases compare ow ov with eq | less | greater
             · exact (wv (.inl eq)).elim
@@ -117,7 +117,7 @@ theorem prefixMaximum (t s n : M)
           intro y z yi byy mz
           rcases lt_succ.mp yi with small | rfl
           · exact le y z small byy mz
-          · rw [unique i z v mz mv]
+          · rw [unique _ z v mz mv]
             exact vw
     · rcases ih with no | ⟨x,w,xi,bx,mw,le⟩
       · refine .inl (fun y yi byy => ?_)
