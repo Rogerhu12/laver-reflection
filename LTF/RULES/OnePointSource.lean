@@ -67,7 +67,7 @@ private theorem accurateDefined : Definable₄ (Accurate (M := M)) := by
 
 private theorem cellDefined :
     Definable₃ (fun c a p : M => Cell c a (OnePoint.Holds p)) := by
-  unfold Definable₃ Cell Large Force Cutoff.Value
+  unfold Definable₃ Cell Large Force LTF.A.Model.Value
   repeat' first
     | apply app₁ OnePoint.holdsDefined
     | apply dp_closed
@@ -226,8 +226,9 @@ private theorem evalLoc (e : Fin 10 → M) (i : Nat) (x p : T) :
 private theorem evalNum (e : Fin 10 → M) (k : Nat) : val e (.num k) = num k := rfl
 
 private theorem stableBinary (tag : Nat) (g : B.ArithGraph.Ternary) :
-    Stable (Good (invariant (M := M))) (binary tag g) := by
-  simp only [Stable,binary,two,termAt,evalEx,evalAnd,evalLoc,evalNum]
+    Stable (Good (invariant (M := M))) (LTF.I.Translate.binary tag g) := by
+  unfold LTF.I.Translate.binary
+  simp only [Stable,two,termAt,evalEx,evalAnd,evalLoc,evalNum]
   exact fun e left right => binaryValue tag g (j := e 3) left right (e 4)
 
 private theorem stableTerms (c : Clause) (member : c ∈ terms) :

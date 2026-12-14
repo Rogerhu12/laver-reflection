@@ -65,7 +65,10 @@ theorem checkedSmall {d q : M} (checked : Checked d q)
         (I.Lines.prf rho (.var 1) (.var 0)).mpr checked
       obtain ⟨same,run⟩ := checkedZF rho accepted (a := out) (tail := tail)
         (origin := origin) rfl
-      have short : lt q Bounds.limit := same ▸ Bounds.rowSmall small
+      change out = q at same
+      have short : lt q Bounds.limit := by
+        rw [← same]
+        exact Bounds.rowSmall small
       exact Bounds.smallZF run short
     | scheme out tail parameter =>
       let rho : Fin 10 → M := ext q (ext (num 0) (ext parameter
@@ -74,7 +77,10 @@ theorem checkedSmall {d q : M} (checked : Checked d q)
         rw [L1.Back.checked,skip,sat_sub,skip,sat_sub,I.Lines.prf]
         exact checked
       obtain ⟨same,large⟩ := Scheme.accepted rho (a := out) (tail := tail) rfl accepted
-      have short : lt q Bounds.limit := same ▸ Bounds.rowSmall small
+      change out = q at same
+      have short : lt q Bounds.limit := by
+        rw [← same]
+        exact Bounds.rowSmall small
       exact (not_lt_of_le large short).elim
     | mp out tail i j body =>
       obtain ⟨_,u,v,_,_,left,right⟩ := decompose read

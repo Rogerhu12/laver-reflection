@@ -26,9 +26,11 @@ major obstruction; the assignment and raw cutoff are unchanged. -/
 private theorem raiseExit {q c e : M} (below : lt q r)
     (exit : SignFault P p s q e (S c) ∨ Nonempty (LeastFault P e (S c) q)) :
     SignFault P p s r e (S c) ∨ Nonempty (LeastFault P e (S c) r) := by
-  rcases exit with ⟨d,small,member,signed⟩ | ⟨fault⟩
-  · exact .inl ⟨d,small,member.mono (.inl below),signed⟩
-  · exact .inr ⟨⟨fault.degree,lt_trans fault.below below,fault.failed,fault.least⟩⟩
+  rcases exit with signed | packed
+  · rcases signed with ⟨d,small,member,sign⟩
+    exact .inl ⟨d,small,member.mono (.inl below),sign⟩
+  · rcases packed with ⟨fault⟩
+    exact .inr ⟨⟨fault.degree,lt_trans fault.below below,fault.failed,fault.least⟩⟩
 
 /-- Both updates are bounded by the box fixed before the mask.
 All three spellings may differ: the asserted positive parent, the
