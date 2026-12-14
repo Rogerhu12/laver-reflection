@@ -1,11 +1,11 @@
 # TOP-2 current obligations
 
-Accepted f8fe215728f2b394680b652b3740095d7883a757, run49346039258,
-job151854004999, evidence16789176936: build, statement, exact joint
-imports and declaration/axiom audit passed, three allowed axioms.
-No replay; final comparator skipped. No unconditional delivery.
+Accepted 235c5dd48e33b60f4bea6da29ac3f3256cc0108b, run49353932279,
+job151882446426, evidence16789588980: build, statement, exact joint
+imports and declaration/axiom audit passed, 1419 modules, three allowed
+axioms. No replay; final comparator skipped. No unconditional delivery.
 
-1. Validate repaired compiler/slots and the eighteen-module paid Signed/positive-root core at exact SHAs.
+1. Validate the eighteen-module paid Signed/positive-root core at its exact SHA; the repaired compiler/slots batch is accepted.
 2. Compile BranchJoint.md only on an isolated branch with the exact accepted T3-finite baseline; it is not an accepted theorem file.
 3. Validate the separate graded Full construction with its actual start budget and original scheme certificates. Keep all fields on one table and quotient; do not mix Names and Full.
 4. Supply actual positive rank roots, real StageRows/SetExt and Motion on the same arithmetic Reading. Coordinate infinite stages/history/shift with T1-R; calibrated finite cuts alone do not suffice.

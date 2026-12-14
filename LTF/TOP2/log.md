@@ -280,3 +280,9 @@
   uncompiled cross-branch draft, to be checked on an isolated branch.
   T1's accepted d87a6c1 rank-calibration interface read; finite grades
   are not substituted for the original infinite common ranks.
+
+- T2-Q: exact repair 235c5dd passed complete current-policy checks:
+  run49353932279/job151882446426, artifact16789588980,
+  1419 modules / 52873 safe declarations / 35863 theorems, three allowed
+  axioms. Root retrieved the complete archived log and verified the real
+  ledger (separate from its toy unit tests). No replay; comparator skipped.

@@ -4,13 +4,14 @@ Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
 
 ## Accepted evidence and current rules
 
-Accepted proof: f8fe215728f2b394680b652b3740095d7883a757.
-Run 49346039258, job 151854004999, artifact 16789176936 passed the
+Accepted proof: 235c5dd48e33b60f4bea6da29ac3f3256cc0108b.
+Run 49353932279, job 151882446426, artifact 16789588980 passed the
 default-budget build, independent statement, exact all-module joint
-imports and declaration/axiom audit: 1408 modules, 52525 safe declarations,
-35641 theorems. Only propext, Classical.choice and Quot.sound.
-Artifact SHA256: 546cb9e2cdf4fcef17ac57602f8b4695e744f212974c027f2a42193a911d3d08.
-Evidence-only child: 3123d21791cb6d2c51c2d78241192cab197e75ca.
+imports and declaration/axiom audit: 1419 modules, 52873 safe declarations,
+35863 theorems. Only propext, Classical.choice and Quot.sound.
+Artifact SHA256: 4a7b09cc1d7664aab493b9ff907ac6cc483d8e5a7998f34bac3f879d03c39a59.
+The complete archived log, job steps, inventory and artifact were checked.
+Prior accepted Stage/motion/prefix library remains f8fe215728f2b394680b652b3740095d7883a757.
 No kernel replay ran. Final comparator skipped: the solution is absent.
 This accepts an intermediate library, not unconditional delivery.
 
@@ -112,7 +113,8 @@ K=eta32<H=eta27<=eta21, below all relevant column heads.
 CI34 (b073a088, run49351757314/job151874645490) compiled eight modules.
 Only Compiler's tactical constructor binders and Slots.sameInstance's
 address unfolding failed; repaired at 235c5dd48e33b60f4bea6da29ac3f3256cc0108b.
-Run49353932279 is still pending. No statement or budget changed.
+Run49353932279 passed every current gate at that exact repair SHA.
+All eleven modules are now accepted. No statement or budget changed.
 
 ## Current reviewed core candidate
 
