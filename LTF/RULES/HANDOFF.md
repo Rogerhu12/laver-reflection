@@ -23,28 +23,25 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-`f88256a18c7698532ed88067bc49c1c500a307d3` is accepted at
-[Integration 49229162446 attempt 2](https://github.com/Rogerhu12/laver-reflection/actions/runs/49229162446/job/151476536073).
+`62ba2b2e8befb4142b005bdb31c4833d175caf59` is accepted at
+[Integration 49251829077](https://github.com/Rogerhu12/laver-reflection/actions/runs/49251829077/job/151523557692).
 The build, independent statement test, joint import, declaration audit,
-all 1673 module replays and fresh entry-point replay passed at that same SHA.
-The replay inventory matches all 1673 tracked LT/LTF modules exactly.
-The audit covers 215739 source lines, 69274 safe declarations and 47524
+all 1796 module replays and fresh entry-point replay passed at this SHA.
+The replay inventory matches all 1796 tracked LT/LTF modules exactly.
+The audit covers 231636 source lines, 70703 safe declarations and 48719
 theorems, using only `propext`, `Classical.choice` and `Quot.sound`.
-[Evidence 16732130800](https://github.com/Rogerhu12/laver-reflection/actions/runs/49229162446/artifacts/16732130800)
+[Evidence 16738077743](https://github.com/Rogerhu12/laver-reflection/actions/runs/49251829077/artifacts/16738077743)
 has ZIP SHA-256
-`6409a5aac3b5c26acd8f90d8b334d0758abb31895b893e6fb55961e9a3f331ea`.
-The first attempt had finished all module replays before its fresh replay
-was canceled. The same-SHA retry completed both. No workflow, heartbeat or
-recursion limit was changed. The independent comparator was skipped;
-this acceptance does not close RULES or FINAL.
+`25724e7c685e92e8a8df6818459a693945162404c1697105175ed3f50037cc01`.
+No workflow, heartbeat or recursion limit was changed. The independent
+comparator was skipped; this acceptance does not close RULES or FINAL.
 
-The first remote build of the new batch at `15124a5ebf30b5aa4eee8de991a13ea945d89f43`
-(run 49247041415, job 151507455531) exposed seven root files with
-elaboration errors: a reserved identifier, omitted model types, five
-unfolded constructor equalities, a successor-definability goal and a
-same-name mask/live merge. This revision fixes those actual errors.
-The additional sources still require remote compilation, declaration
-audit and both replays. Source review is not acceptance.
+The previous accepted checkpoint `f88256a18c7698532ed88067bc49c1c500a307d3`
+also passed both replays at run 49229162446 attempt 2. The actual subsequent
+build errors in the binder repair batch have now been fixed and accepted
+at `62ba2b2`. The newer archive, actual-ticket catalogue, extendible-table
+and strict-slice regression sources following that checkpoint still need
+remote compilation, audit and both replays at their own SHA.
 All three exact Origin inputs remain open.
 
 ## Established obstruction, with exact scope
@@ -392,6 +389,11 @@ under the explicit premise that every requested head's actual body
 updates are true in the starting reading. That premise is not supplied
 by a new recursive certificate.
 
+`MultiArchiveTransport` transports an already proved candidate through
+actual equal value keys. Fresh least-update padding constructs the finite
+recoding and proves both image directions, negative-sign preservation and
+forward body evaluation. It does not assign validity to an arbitrary mask.
+
 Consistency of the proposed new recursive support remains open.
 
 These latest sources await remote compilation, audit and both replays at
@@ -400,8 +402,9 @@ new recursive masks, or close any of the three exact Origin inputs.
 
 ## Remaining work
 
-1. Close general raw instantiation, fresh distribution and equality
-   substitution simultaneously for a sound candidate reading.
+1. Prove consistency and simultaneous finite-query completion for the
+   actual new recursive support. The old-Live archive theorem and a
+   cutoff-dependent eventual bound do not establish that statement.
 2. Establish its fixed-formula readback and all affected line/block/height
    consumers before adopting any shared-definition change.
 3. Return to the exact three Origin inputs and their unchanged independent
