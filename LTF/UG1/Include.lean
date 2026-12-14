@@ -22,7 +22,7 @@ private def levels (a b : Nat) := all 70 (all 71
 private def pair (a x b y : Nat) := conj (mem a 82) (conj (stage a x)
   (conj (mem b 82) (conj (stage b y) (query 86 a b))))
 private def crit := all 61 (imp (conj (mem 61 84) (stage 89 61)) (pointwise 61))
-private def source := imp (query 86 70 71) (mem 70 84)
+private def source := all 70 (all 71 (imp (query 86 70 71) (mem 70 84)))
 private def basis := conj (mem 89 82) (conj source (conj crit (conj LTF.UG1.Stage.images rawBase)))
 private def transfer := conj LTF.UG1.Stage.existsRank (conj LTF.UG1.Stage.images rawStep)
 
@@ -33,13 +33,17 @@ private def prepare : Rule restricted basis := by
     fastRename h.first.first.second.second.first.first (by decide +kernel)
   have u := Tree.generalize 30 (Tree.generalize 33 (Tree.generalize 34
     (Tree.generalize 31 (Tree.generalize 32 Tuple.domain))))
-  have v : Seq [restricted] (imp (AtomicClause.maps 86 84 85) source) :=
+  have v : Seq [restricted] (imp (AtomicClause.maps 86 84 85)
+      (imp (query 86 70 71) (mem 70 84))) :=
     (((((Seq.mp.liftTree u).inst 86 (by decide +kernel)).inst 84 (by decide +kernel)).inst 85
       (by decide +kernel)).inst 70 (by decide +kernel)).inst 71 (by decide +kernel)
+  have domain : Seq [restricted] source :=
+    Seq.gen 70 (Seq.gen 71 (v.mp f) (fresh (by decide +kernel)))
+      (fresh (by decide +kernel))
   have a := (Seq.mp.liftTree atCritical).mp h
   have b := (Seq.mp.liftTree LTF.UG1.Stage.transfer).mp h
   have c := (Seq.mp.liftTree byFixes).mp h
-  exact (Seq.pair k.first (Seq.pair (v.mp f) (Seq.pair a (Seq.pair b c)))).intro.proof
+  exact (Seq.pair k.first (Seq.pair domain (Seq.pair a (Seq.pair b c)))).intro.proof
 
 private def beginning : Rule basis (all 28 (imp (mem 28 82)
     (imp (query 86 89 28) (levels 89 28)))) := by
@@ -51,7 +55,7 @@ private def beginning : Rule basis (all 28 (imp (mem 28 82)
     (((t.first.inst 89 (by decide +kernel)).inst 70 (by decide +kernel)).inst 28 (by decide +kernel)).inst 71 (by decide +kernel)
   have q := r.mp (Seq.pair h.first (Seq.pair y.first
     (Seq.pair Seq.top.weak.weak (Seq.pair y.second Seq.top.weak))))
-  have d := h.second.first.mp q
+  have d := h.second.first.spec.spec.mp q
   have p : Seq Γ (imp (conj (mem 70 84) (stage 89 70)) (pointwise 70)) :=
     h.second.second.first.inst 70 (by decide +kernel)
   have z : Seq Γ (imp (conj (mem 70 84) (conj (query 86 70 71) (pointwise 70))) (raw 70 71)) :=
