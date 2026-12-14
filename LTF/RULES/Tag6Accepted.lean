@@ -223,11 +223,11 @@ private theorem instantiated {n : Nat} (ρ : Fin n → M) :
 /-- The ordinary source facts are independent of the padded proof tape.
 They can therefore be paired with any checked tape having the same output. -/
 theorem sourceData :
-    sat (ext (num 0) (ext (num source.code) Fin.elim0))
+    sat (ext (num 0) (ext (num source.code) (Fin.elim0 : Fin 0 → M)))
       (A.Outer.shape (.var 1) (.var 0)) ∧
-    sat (ext (num source.code) (ext (num 0) (ext (num source.code) Fin.elim0)))
+    sat (ext (num source.code) (ext (num 0) (ext (num source.code) (Fin.elim0 : Fin 0 → M))))
       (A.Outer.instanceGraph (.var 2) (.var 1) (.var 0)) ∧
-    sat (ext (num source.code) (ext (num Tag6Padded.tautology.code) Fin.elim0))
+    sat (ext (num source.code) (ext (num Tag6Padded.tautology.code) (Fin.elim0 : Fin 0 → M)))
       I.fixedBackend.translate := by
   refine ⟨?_,?_,?_⟩
   · exact (sat_shape _ _ _).mpr
