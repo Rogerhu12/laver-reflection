@@ -1,4 +1,5 @@
 import LTF.SUPPLY.Stages
+import LTF.SUPPLY.BlankCover
 
 namespace LTF.SUPPLY
 open Laver.Arith LTF.F.Internal
@@ -16,6 +17,11 @@ example (h : Proof I.Schedule.bad
 example (h : H6.r.plan.Extend) :
     Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)) :=
   extend_iff_cover.mp h
+
+example (neg : Proof I.Schedule.bad (F.Live.emptySign H6.block))
+    (stop : Proof I.Schedule.bad (F.Live.noOpening H6.block)) :
+    Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)) :=
+  Blank.coverOfBlank neg stop
 
 #check H6.Pieces.implementationLower
 #print axioms extend_iff_cover
