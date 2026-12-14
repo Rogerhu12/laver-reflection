@@ -432,6 +432,33 @@ This conditional rank-elimination or compatible-counter repair step is
 still open. No such witness or higher-level joint table is assumed by
 the results above. These latest modules await their own full remote checks.
 
+## Strict truncation and actual row consumption
+
+The candidate `RankTailTruncate` removes every universal terminal at or
+above an internal structural degree, preserves actual atomic readings,
+and agrees on the entire lower Boolean hull. `RankTailTruncatedTable`
+constructs a full checked table at an independent raw-code cutoff from
+only lower-major instantiation, distribution and self-instance rows.
+It checks the actual equality substitution, reflexivity and slice signs.
+
+`RankTailRowRead` consumes a real positive or negative parent row through
+that constructed table at the actual least-update body query. Its
+`higherConflict` consumes a protected higher-source instance counter
+under explicit lower-major laws at that source's own degree. Those laws
+are still proof obligations; no all-rank completion is assumed.
+
+`RankTailJoint` represents the internal-rank induction statement and its
+atomic base. `RankTailEventual` extracts a single finite challenge for
+all closed-rank masks before their witnesses are chosen.
+`RankTailKeyStep` uses exactly the strictly lower joint hypotheses to
+exclude opposite actual-value-key marks, including across assignments.
+`RankTailMarkedDist` constructs the conditional exclusion for an actual
+positive distribution major and actual negative consequent marker.
+An arbitrary false universal bit is still not a negative certificate.
+These additions await remote compilation and full replay at a pushed SHA;
+the general conditional-rank completion step and all three Origin goals
+remain open.
+
 ## Remaining work
 
 1. Prove consistency and simultaneous finite-query completion for the
