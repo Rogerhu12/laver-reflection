@@ -220,3 +220,15 @@ calls; give the existential numeric names their actual type M.
 Reviewed repair blob b0751a661e38b9fb9cc051a4efbb8e3ce5b8ec87 preserves every
 statement, original parameter and proof. No budget change or local build.
 The repaired exact finite joint still requires all current gates.
+
+## Accepted exact finite joint
+
+b80c13a6bb562ba17931efcbf804010cdcfe0995 passed run49373575357,
+job151952667184, artifact16801416037:1852 modules,58899 safe declarations,
+40077 theorems; only propext, Classical.choice, Quot.sound. Build, independent
+statement, exact joint imports and declaration/axiom audit succeeded.
+Root checked the archived log and actual ledger. SHA256
+be7bd24574c528eba78c195adce49b22950d966431a9cf79853e775a3cea9c93.
+No replay; final comparator skipped. Actual trial Signed/alpha/five roots
+accepted on T3f64db49 + TOP2d165. Infinite ranks, full separation, action/high
+and complete T13–T17 remain open. Full requires its separate exact gates.
