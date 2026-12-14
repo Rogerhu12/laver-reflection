@@ -225,7 +225,7 @@ private theorem stableBinary (tag : Nat) (g : B.ArithGraph.Ternary)
     (opAt g (e 3) (e 4) (e 5) (e 6)))
   exact (term_iff invariant _ _ _ _ _).mpr
     (h (j := e 3) lp rp ((term_iff invariant _ _ _ _ _).mp left)
-      ((term_iff invariant _ _ _ _).mp right) (e 4))
+      ((term_iff invariant _ _ _ _ _).mp right) (e 4))
 
 private theorem stableTerms (kernels : Kernels M) (c : Clause) (hc : c ∈ terms) :
     SignedStable (M := M) c := by

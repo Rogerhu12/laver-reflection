@@ -85,6 +85,11 @@ theorem conjunctionValue {x y d p q : M}
   have rq := r a ha n t laws leaves small.2
   exact (conjunctionLaws laws bound).trans ((and_congr lp rq).trans cell.truth.symm)
 
+private theorem falseDef {n : Nat} : DP (M := M) (n := n) (fun _ => False) := by
+  have d := dp_not
+    (dp_eq (n := n) (dt_const (num 0 : M)) (dt_const (num 0 : M)))
+  simpa using d
+
 private theorem valueDef :
     DP (fun e : Fin 4 → M => MatrixValue (e 2) (e 1) (e 0)) := by
   have der := derivedDef (M := M) program
@@ -92,6 +97,7 @@ private theorem valueDef :
   unfold MatrixValue LeafValues H6.Free.Laws H6.Free.Leaf
     matrixRow unary H6.Choice.negCode H6.Diagonal.atom
   repeat' first
+    | apply falseDef
     | apply dpLeafValue
     | apply app₁ der
     | apply app₂ truth

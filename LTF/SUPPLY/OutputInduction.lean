@@ -88,9 +88,9 @@ theorem codeReadsDef : Definable (CodeReads (M := M)) := by
     | apply app₂ negativeDef
     | apply app₂ holdsDef
     | apply dp_all
+    | apply dp_not
     | apply dp_imp
     | apply dp_and
-    | apply dp_not
     | apply dt_pair
     | apply dt_var
     | apply dt_const
