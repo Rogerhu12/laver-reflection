@@ -241,7 +241,7 @@ theorem matrixWritten {r d n : Nat} (e : Fin r → M) (p : Bd n) (hd : n = r+d) 
     obtain ⟨v,hv,wv⟩ := termWritten e t
     obtain ⟨w,hw,ww⟩ := ih (d := d+1) rfl
     refine ⟨_,Inst.emitTwo (k := 11) (j := 1) (r := 2) hv
-      (by rw [← num_add]; exact hw) ?_,wv.all (by rw [← numeral]; exact ww)⟩
+      (by rw [← num_add]; exact hw) ?_,MatrixWritten.all wv (by rw [← numeral]; exact ww)⟩
     exact fun _ h => .inr (.inr ⟨rfl,.inr (.inr (.inr (.inr (.inr (.inl h)))))⟩)
   | ex t p ih =>
     cases hd
@@ -249,7 +249,7 @@ theorem matrixWritten {r d n : Nat} (e : Fin r → M) (p : Bd n) (hd : n = r+d) 
     obtain ⟨v,hv,wv⟩ := termWritten e t
     obtain ⟨w,hw,ww⟩ := ih (d := d+1) rfl
     refine ⟨_,Inst.emitTwo (k := 12) (j := 1) (r := 2) hv
-      (by rw [← num_add]; exact hw) ?_,wv.ex (by rw [← numeral]; exact ww)⟩
+      (by rw [← num_add]; exact hw) ?_,MatrixWritten.ex wv (by rw [← numeral]; exact ww)⟩
     exact fun _ h => .inr (.inr ⟨rfl,.inr (.inr (.inr (.inr (.inr (.inr h)))))⟩)
 
 /-- The fixed prefix is finite syntax; its matrix can contain numerals
@@ -266,7 +266,7 @@ theorem prefixWritten (d k : Nat) {a : M} (h : MatrixWritten (num (d+k)) a) :
       rw [e]
       exact h
     obtain ⟨v,hv⟩ := ih (d+1) hc
-    refine ⟨_,?_⟩
+    refine ⟨Graph.binder (num d) v,?_⟩
     rw [numeral] at hv
     simpa only [numeral] using (block_succ (d := num d) (k := num k) hv)
 

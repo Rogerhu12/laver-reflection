@@ -76,10 +76,55 @@ theorem independentFoundationBuilt : Built (formulaCode independentFoundation : 
     (by simp [LaverReflection.fixedZF])
   rfl
 
+private theorem sourceNum (k : Nat) :
+    (Source.closedCode (LaverReflection.N k) : M) = num k := rfl
+
+private theorem sourceInc (x : LaverReflection.T) :
+    (Source.closedCode (LaverReflection.inc x) : M) = S (Source.closedCode x) := rfl
+
+private theorem sourceCons (x y : LaverReflection.T) :
+    (Source.closedCode (LaverReflection.cons x y) : M) =
+      pair (Source.closedCode x) (Source.closedCode y) := rfl
+
+private theorem sourceList (xs : List LaverReflection.T) :
+    (Source.closedCode (xs.foldr LaverReflection.cons (LaverReflection.N 0)) : M) =
+      (xs.map (Source.closedCode (M := M))).foldr pair (num 0) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [List.foldr_cons,List.map_cons,sourceCons,ih]
+
+private theorem sourceTag (k : Nat) (xs : List LaverReflection.T) :
+    (Source.closedCode (LaverReflection.tag k xs) : M) =
+      H.pack k (xs.map (Source.closedCode (M := M))) := by
+  change pair (num k) (Source.closedCode
+    (xs.foldr LaverReflection.cons (LaverReflection.N 0))) = _
+  exact congrArg (pair (num k)) (sourceList xs)
+
+/-- Keep every formula tag intact instead of reducing the whole
+arithmetic pairing term in one definitional-equality check. -/
+private theorem independentInfinityCode :
+    (Source.closedCode
+      ((LaverReflection.fixedZF[5]'(by decide)) (LaverReflection.N 0)) : M) =
+      risingCode (toB independentInfinity) := by
+  change Source.closedCode
+    (LaverReflection.exZ LaverReflection.inductiveSet (LaverReflection.N 0)) =
+      risingCode (toB independentInfinity)
+  simp only [LaverReflection.exZ,LaverReflection.inductiveSet,
+    LaverReflection.inSet,LaverReflection.onSet,LaverReflection.emptyZ,
+    LaverReflection.succZ,LaverReflection.allZ,LaverReflection.notZ,
+    LaverReflection.joinZ,LaverReflection.memZ,LaverReflection.eqZ,
+    LaverReflection.exS,LaverReflection.allS,LaverReflection.andS,
+    LaverReflection.iffS,LaverReflection.orS,LaverReflection.negS,
+    LaverReflection.impS,LaverReflection.member,LaverReflection.equal,
+    sourceTag,List.map_cons,List.map_nil,sourceNum,sourceInc,
+    independentInfinity,Formula.ex,Formula.conj,Formula.iff,toB,risingCode,risingName]
+    <;> rfl
+
 theorem independentInfinityBuilt : Built (formulaCode independentInfinity : M) := by
   apply fixedBy independentInfinity (LaverReflection.fixedZF[5]'(by decide))
     (by simp [LaverReflection.fixedZF])
-  rfl
+  exact independentInfinityCode.symm
 
 theorem emptyBuilt : Built (num B.ZAx.empty.form.code : M) :=
   alphaBuilt 8 (p := independentEmpty) (q := ex 0 (all 7 (neg (mem 7 0))))

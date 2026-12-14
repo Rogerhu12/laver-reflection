@@ -52,12 +52,12 @@ theorem slotDefinable (B c l x : M) : Definable₂ (Slot B c l x) := by
   · exact app₂ impliesDefinable (dt_var 0) (dt_var 2)
 
 def Matched (B c l r : M) :=
-  ∀ k a b, r = B.HeadCheck.three 1 k a b →
+  ∀ k a b, r = LTF.B.HeadCheck.three 1 k a b →
     Self a ∧ Self b ∧ Slot B c l (num 0) k a ∧ Slot B c l (num 1) k b
 
 theorem matchedDefinable (B c l : M) : Definable (Matched B c l) := by
   change DP (fun e : Fin 1 → M =>
-    ∀ k a b, e 0 = B.HeadCheck.three 1 k a b →
+    ∀ k a b, e 0 = LTF.B.HeadCheck.three 1 k a b →
       Self a ∧ Self b ∧ Slot B c l (num 0) k a ∧ Slot B c l (num 1) k b)
   apply dp_all
   apply dp_all
@@ -74,7 +74,7 @@ theorem matchedDefinable (B c l : M) : Definable (Matched B c l) := by
 
 theorem matchedIntro {a b : M} (ha : Self a) (hb : Self b)
     (left : Slot B c l (num 0) k a) (right : Slot B c l (num 1) k b) :
-    Matched B c l (B.HeadCheck.three 1 k a b) := by
+    Matched B c l (LTF.B.HeadCheck.three 1 k a b) := by
   intro j v w e
   have fields := (pair_inj (pair_inj e).2).2
   have ek : k = j := (pair_inj (pair_inj e).2).1
@@ -87,13 +87,13 @@ theorem matchedIntro {a b : M} (ha : Self a) (hb : Self b)
 
 theorem matchedZero : Matched B c l (num 0) := by
   intro k a b e
-  exact (B.HeadCheck.nonzero _ _ e.symm).elim
+  exact (LTF.B.HeadCheck.nonzero _ _ e.symm).elim
 
 theorem matchedSeed (ok : Source.Checked B c l) :
     StableOn (Matched B c l) seedNum := by
   intro ρ _ _
-  change Matched B c l (B.HeadCheck.three 1 (num 0)
-    (num (B.nm 0 0).code) (num (B.nm 0 1).code))
+  change Matched B c l (LTF.B.HeadCheck.three 1 (num 0)
+    (num (LTF.B.nm 0 0).code) (num (LTF.B.nm 0 1).code))
   refine matchedIntro (literalSelf _) (literalSelf _) ?_ ?_
   · intro u hu
     rw [readZero ok hu]
@@ -107,9 +107,9 @@ theorem matchedStep (ok : Source.Checked B c l) :
   intro ρ h _
   change Fin 3 → M at ρ
   obtain ⟨ha,hb,left,right⟩ := h (ρ 0) (ρ 1) (ρ 2) rfl
-  change Matched B c l (B.HeadCheck.three 1 (S (ρ 0))
-    (packCode (num 1) (ρ 2) (num (B.succAt 1 0).code))
-    (packCode (num 0) (ρ 1) (num (B.succAt 0 1).code)))
+  change Matched B c l (LTF.B.HeadCheck.three 1 (S (ρ 0))
+    (packCode (num 1) (ρ 2) (num (LTF.B.succAt 1 0).code))
+    (packCode (num 0) (ρ 1) (num (LTF.B.succAt 0 1).code)))
   refine matchedIntro
     (Self.all (num 1) (hb.arrow (literalSelf _).not)).not
     (Self.all (num 0) (ha.arrow (literalSelf _).not)).not ?_ ?_
@@ -125,7 +125,7 @@ theorem matchedStep (ok : Source.Checked B c l) :
       (ha.arrow (literalSelf _).not)
 
 theorem ticketMatched (ok : Source.Checked B c l) (ρ : Fin n → M) (k a b : Term n)
-    (h : sat ρ (B.Internal.Horn.prov numeralRules (ticket k a b))) :
+    (h : sat ρ (LTF.B.Internal.Horn.prov numeralRules (ticket k a b))) :
     Slot B c l (num 0) (val ρ k) (val ρ a) ∧
       Slot B c l (num 1) (val ρ k) (val ρ b) := by
   have stable : ∀ C ∈ numeralRules, StableOn (Matched B c l) C := by
@@ -138,7 +138,7 @@ theorem ticketMatched (ok : Source.Checked B c l) (ρ : Fin n → M) (k a b : Te
   exact (good (val ρ k) (val ρ a) (val ρ b) rfl).2.2
 
 theorem numeralLink (ρ : Fin n → M) (k a b : Term n)
-    (h : sat ρ (B.Internal.Horn.prov numeralRules (ticket k a b)))
+    (h : sat ρ (LTF.B.Internal.Horn.prov numeralRules (ticket k a b)))
     {u w : M} (p : NumeralPair (val ρ k) u w) :
     Implies u (val ρ a) ∧ Implies w (val ρ b) := by
   obtain ⟨B,c,l,ok,left,right⟩ :=

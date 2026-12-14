@@ -23,7 +23,7 @@ theorem localizeNamed {x z p : M} (np : Named x p) :
   · exact Absent.exAnd x (Absent.equal h (Ne.symm hv))
       (np.2.2 v (Ne.symm h))
 
-private theorem replaceExAnd {i a b c d x y : M}
+theorem replaceExAnd {i a b c d x y : M}
     (ix : i ≠ x) (iy : i ≠ y)
     (ha : Replaced a x y c) (hb : Replaced b x y d) :
     Replaced (exAnd i a b) x y (exAnd i c d) := by
@@ -31,7 +31,7 @@ private theorem replaceExAnd {i a b c d x y : M}
     (ha.arrow hb.not).not
   exact (Replaced.all ix iy joined.not).not
 
-private theorem successorReplace {a b c d x y i : M}
+theorem successorReplace {a b c d x y i : M}
     (ix : i ≠ x) (iy : i ≠ y)
     (ha : NameChange x y a c) (hb : NameChange x y b d) :
     Replaced (Graph.succZ a b i) x y (Graph.succZ c d i) := by
@@ -103,7 +103,7 @@ private theorem replaceBackward {a b x y : M}
     Local.discharge w out
   exact ⟨w,wa,proof.closed⟩
 
-private theorem localizeOut {x z p q : M}
+theorem localizeOut {x z p q : M}
     (wp : Formed p) (wq : Formed q)
     (r : Replaced p x z q) (fresh : Absent q x) :
     Implies (localize x z p) q :=
@@ -124,7 +124,7 @@ private theorem localizeIn {x z p q : M} (xz : x ≠ z)
 
 /-- The witness is introduced before y is bound, so the arbitrary
 formula p is never renamed or captured. -/
-private theorem exchangeForward {y w p s t : M} (different : y ≠ w)
+theorem exchangeForward {y w p s t : M} (different : y ≠ w)
     (np : Named y p) (ws : Formed s) (wt : Formed t) (st : Self t)
     (ty : Absent t y) (r : Replaced t w y s) :
     Implies (exAnd y p s) (exAnd w (localize y w p) t) := by

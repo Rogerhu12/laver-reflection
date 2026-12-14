@@ -50,12 +50,12 @@ def matrix {n : Nat} (r d : Nat) : Bd n → Fm
   | .all t p => univ d (term r d t (d+1)) (matrix r (d+1) p)
   | .ex t p => exist d (term r d t (d+1)) (matrix r (d+1) p)
 
-def prefix {n : Nat} (r d : Nat) : Nat → Bd n → Fm
+def blocks {n : Nat} (r d : Nat) : Nat → Bd n → Fm
   | 0,p => matrix r d p
-  | k+1,p => binder d (prefix r (d+1) k p)
+  | k+1,p => binder d (blocks r (d+1) k p)
 
 def body (r : Nat) : Fm :=
-  prefix r 0 LTF.A.sigmaBlock.arity LTF.A.sigmaBlock.body
+  blocks r 0 LTF.A.sigmaBlock.arity LTF.A.sigmaBlock.body
 
 def parameter : Nat := 4096
 

@@ -13,25 +13,25 @@ open SchemeNumeralAtoms (emptySource successorSource emptyValue successorValue)
 variable {M : Type} [Ops M] [IsPA M] {n : Nat}
 variable {B c l k a b u w : M}
 
-theorem zero0 : Implies (num (B.emptyAt 0).code : M) (emptyCode (num 0)) := by
-  have h := alpha (M := M) 4 (fromB (B.emptyAt 0)) (emptySource 0) (by decide)
+theorem zero0 : Implies (num (LTF.B.emptyAt 0).code : M) (emptyCode (num 0)) := by
+  have h := alpha (M := M) 4 (fromB (LTF.B.emptyAt 0)) (emptySource 0) (by decide)
   rw [emptyValue] at h
   simpa only [formulaCode,roundtrip] using h
 
-theorem zero1 : Implies (num (B.emptyAt 1).code : M) (emptyCode (num 1)) := by
-  have h := alpha (M := M) 4 (fromB (B.emptyAt 1)) (emptySource 1) (by decide)
+theorem zero1 : Implies (num (LTF.B.emptyAt 1).code : M) (emptyCode (num 1)) := by
+  have h := alpha (M := M) 4 (fromB (LTF.B.emptyAt 1)) (emptySource 1) (by decide)
   rw [emptyValue] at h
   simpa only [formulaCode,roundtrip] using h
 
 theorem successor10 :
-    Implies (num (B.succAt 1 0).code : M) (succCode (num 1) (num 0)) := by
-  have h := alpha (M := M) 16 (fromB (B.succAt 1 0)) (successorSource 1 0) (by decide)
+    Implies (num (LTF.B.succAt 1 0).code : M) (succCode (num 1) (num 0)) := by
+  have h := alpha (M := M) 16 (fromB (LTF.B.succAt 1 0)) (successorSource 1 0) (by decide)
   rw [successorValue] at h
   simpa only [formulaCode,roundtrip] using h
 
 theorem successor01 :
-    Implies (num (B.succAt 0 1).code : M) (succCode (num 0) (num 1)) := by
-  have h := alpha (M := M) 16 (fromB (B.succAt 0 1)) (successorSource 0 1) (by decide)
+    Implies (num (LTF.B.succAt 0 1).code : M) (succCode (num 0) (num 1)) := by
+  have h := alpha (M := M) 16 (fromB (LTF.B.succAt 0 1)) (successorSource 0 1) (by decide)
   rw [successorValue] at h
   simpa only [formulaCode,roundtrip] using h
 
@@ -71,12 +71,12 @@ theorem slotDefinable (B c l x : M) : Definable₂ (Slot B c l x) := by
       (app₂ impliesDefinable (dt_var 2) (dt_var 0))
 
 def Matched (B c l r : M) :=
-  ∀ k a b, r = B.HeadCheck.three 1 k a b →
+  ∀ k a b, r = LTF.B.HeadCheck.three 1 k a b →
     Slot B c l (num 0) k a ∧ Slot B c l (num 1) k b
 
 theorem matchedDefinable (B c l : M) : Definable (Matched B c l) := by
   change DP (fun e : Fin 1 → M =>
-    ∀ k a b, e 0 = B.HeadCheck.three 1 k a b →
+    ∀ k a b, e 0 = LTF.B.HeadCheck.three 1 k a b →
       Slot B c l (num 0) k a ∧ Slot B c l (num 1) k b)
   apply dp_all
   apply dp_all
@@ -90,7 +90,7 @@ theorem matchedDefinable (B c l : M) : Definable (Matched B c l) := by
       (app₂ (slotDefinable B c l (num 1)) (dt_var 2) (dt_var 0)))
 
 theorem matchedIntro (left : Slot B c l (num 0) k a) (right : Slot B c l (num 1) k b) :
-    Matched B c l (B.HeadCheck.three 1 k a b) := by
+    Matched B c l (LTF.B.HeadCheck.three 1 k a b) := by
   intro j v w e
   have fields := (pair_inj (pair_inj e).2).2
   have ek : k = j := (pair_inj (pair_inj e).2).1
@@ -103,13 +103,13 @@ theorem matchedIntro (left : Slot B c l (num 0) k a) (right : Slot B c l (num 1)
 
 theorem matchedZero : Matched B c l (num 0) := by
   intro k a b e
-  exact (B.HeadCheck.nonzero _ _ e.symm).elim
+  exact (LTF.B.HeadCheck.nonzero _ _ e.symm).elim
 
 theorem matchedSeed (ok : Source.Checked B c l) :
     StableOn (Matched B c l) seedNum := by
   intro ρ _ _
-  change Matched B c l (B.HeadCheck.three 1 (num 0)
-    (num (B.nm 0 0).code) (num (B.nm 0 1).code))
+  change Matched B c l (LTF.B.HeadCheck.three 1 (num 0)
+    (num (LTF.B.nm 0 0).code) (num (LTF.B.nm 0 1).code))
   refine matchedIntro ?_ ?_
   · intro u hu
     rw [SchemeNumerals.readZero ok hu]
@@ -123,9 +123,9 @@ theorem matchedStep (ok : Source.Checked B c l) :
   intro ρ h _
   change Fin 3 → M at ρ
   obtain ⟨left,right⟩ := h (ρ 0) (ρ 1) (ρ 2) rfl
-  change Matched B c l (B.HeadCheck.three 1 (S (ρ 0))
-    (packCode (num 1) (ρ 2) (num (B.succAt 1 0).code))
-    (packCode (num 0) (ρ 1) (num (B.succAt 0 1).code)))
+  change Matched B c l (LTF.B.HeadCheck.three 1 (S (ρ 0))
+    (packCode (num 1) (ρ 2) (num (LTF.B.succAt 1 0).code))
+    (packCode (num 0) (ρ 1) (num (LTF.B.succAt 0 1).code)))
   refine matchedIntro ?_ ?_
   · intro u hu
     obtain ⟨p,prev,e⟩ := SchemeNumerals.readSucc ok (zero_add (num 1)) hu
@@ -141,7 +141,7 @@ theorem matchedStep (ok : Source.Checked B c l) :
       packBack (num 0) link successor01 (self.arrow (successorSelf 0 1).not)⟩
 
 theorem ticketMatched (ok : Source.Checked B c l) (ρ : Fin n → M) (k a b : Term n)
-    (h : sat ρ (B.Internal.Horn.prov numeralRules (ticket k a b))) :
+    (h : sat ρ (LTF.B.Internal.Horn.prov numeralRules (ticket k a b))) :
     Slot B c l (num 0) (val ρ k) (val ρ a) ∧
       Slot B c l (num 1) (val ρ k) (val ρ b) := by
   have stable : ∀ C ∈ numeralRules, StableOn (Matched B c l) C := by
@@ -154,7 +154,7 @@ theorem ticketMatched (ok : Source.Checked B c l) (ρ : Fin n → M) (k a b : Te
   exact good (val ρ k) (val ρ a) (val ρ b) rfl
 
 theorem numeralLink (ρ : Fin n → M) (k a b : Term n)
-    (h : sat ρ (B.Internal.Horn.prov numeralRules (ticket k a b)))
+    (h : sat ρ (LTF.B.Internal.Horn.prov numeralRules (ticket k a b)))
     {u w : M} (p : NumeralPair (val ρ k) u w) :
     Implies (val ρ a) u ∧ Implies (val ρ b) w := by
   obtain ⟨B,c,l,ok,left,right⟩ :=
@@ -165,7 +165,7 @@ theorem numeralLink (ρ : Fin n → M) (k a b : Term n)
 theorem numeralSelf {k u w : M} (p : NumeralPair k u w)
     {n : Nat} (ρ : Fin n → M) (m a b : Term n)
     (index : val ρ m = k)
-    (h : sat ρ (B.Internal.Horn.prov numeralRules (ticket m a b))) :
+    (h : sat ρ (LTF.B.Internal.Horn.prov numeralRules (ticket m a b))) :
     Self u ∧ Self w := by
   obtain ⟨B,c,l,ok,left,right⟩ :=
     SchemeReader.numeralRows p (builtRefl (num 0 : M))

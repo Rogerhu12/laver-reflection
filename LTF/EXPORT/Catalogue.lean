@@ -1,4 +1,4 @@
-import LTF.EXPORT.LogicalLiterals
+import LTF.EXPORT.LogicalTickets
 import LTF.I.Upper
 
 /-! Compile the fixed generator catalogue into actual independent proof
@@ -23,8 +23,31 @@ private theorem closedValue (ρ : Fin 0 → M) (t : Term 0) :
     val ρ t = num (t.eval Laver.Arith.empty) :=
   sound (A.Outer.norm t) ρ
 
-/-- For a standard finite index this is a PA derivation of its two
-numeral rows, interpreted in the arbitrary ambient model. -/
+/-- Evaluate one constructor without normalizing a formula code. -/
+private theorem packInModel (x : Nat) (a b : Fm) :
+    (num (pack x a b).code : M) =
+      Logical.packCode (num x) (num a.code) (num b.code) := by
+  simp only [pack,Logical.codeNot,Logical.codeAll,Logical.codeArrow,
+    Logical.packCode]
+
+private theorem nextLeftValue (k : Nat) :
+    val (Fin.elim0 : Fin 0 → M) (nextLeft (.num (nm k 1).code)) =
+      num (nm (k+1) 0).code := by
+  rw [nextLeft,Logical.valPack]
+  have e : nm (k+1) 0 = pack 1 (nm k 1) (succAt 1 0) := rfl
+  rw [e,packInModel]
+  rfl
+
+private theorem nextRightValue (k : Nat) :
+    val (Fin.elim0 : Fin 0 → M) (nextRight (.num (nm k 0).code)) =
+      num (nm (k+1) 1).code := by
+  rw [nextRight,Logical.valPack]
+  have e : nm (k+1) 1 = pack 0 (nm k 0) (succAt 0 1) := rfl
+  rw [e,packInModel]
+  rfl
+
+/-- For a fixed finite index the PA numeral rules are interpreted in the
+arbitrary ambient model. Every code equality is structural. -/
 private theorem literalTicket (k : Nat) :
     sat (Fin.elim0 : Fin 0 → M)
       (Horn.prov numeralRules (ticket (.num k)
@@ -40,10 +63,13 @@ private theorem literalTicket (k : Nat) :
             (nextLeft (.num (nm k 1).code)) (nextRight (.num (nm k 0).code))) =
         val Fin.elim0 (ticket (.num (k+1))
           (.num (nm (k+1) 0).code) (.num (nm (k+1) 1).code)) := by
-      rw [closedValue,closedValue]
-      apply congrArg (num : Nat → M)
-      simp only [eval_ticket,Laver.Arith.next,Laver.Arith.Term.eval,
-        nextLeft,nextRight,eval_packT,nm,pack_code]
+      change HeadCheck.three 1 (S (num k))
+          (val Fin.elim0 (nextLeft (.num (nm k 1).code)))
+          (val Fin.elim0 (nextRight (.num (nm k 0).code))) =
+        HeadCheck.three 1 (num (k+1)) (num (nm (k+1) 0).code) (num (nm (k+1) 1).code)
+      rw [nextLeftValue,nextRightValue]
+      exact congrArg (fun i : M => HeadCheck.three 1 i
+        (num (nm (k+1) 0).code) (num (nm (k+1) 1).code)) (num_add k 1).symm
     apply (ticketAt Fin.elim0 _).mpr
     rw [← eqn]
     exact (ticketAt Fin.elim0 _).mp h

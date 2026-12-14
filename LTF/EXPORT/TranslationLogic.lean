@@ -28,9 +28,9 @@ theorem deny (wa : Formed a) (p : Local (a :: Γ) b)
   have left : Local Γ (arrow a b) := discharge wa p
   have right : Local Γ (arrow a (notCode b)) := discharge wa q
   have yes : Local (notCode (notCode a) :: Γ) b :=
-    (.weak (notCode (notCode a)) left).app z p.form
+    (Local.weak (notCode (notCode a)) left).app z p.form
   have no : Local (notCode (notCode a) :: Γ) (notCode b) :=
-    (.weak (notCode (notCode a)) right).app z q.form
+    (Local.weak (notCode (notCode a)) right).app z q.form
   exact indirect wa.not yes no
 
 theorem combine (p : Local Γ a) (q : Local Γ b) :
