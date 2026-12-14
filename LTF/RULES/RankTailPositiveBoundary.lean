@@ -83,7 +83,8 @@ theorem Best.restorePositiveBoundary {columns levels : M}
     ∃ fresh, GlobalFiniteTable h p s cut fresh ∧ Coded.TableAtoms h cut fresh ∧
       ∀ c e, Assignment.Admissible (names h) e → lt (pair c e) cut →
         RankBoolean.Hull (S r) c → (mark fresh c e ↔ mark t c e) :=
-  restorePositiveBoundary best.stable best.atoms.tableAtoms seed large upper top
+  _root_.LTF.RULES.RankTail.ResponsePrefixes.restorePositiveBoundary
+    best.stable best.atoms.tableAtoms seed large upper top
 
 #print axioms positiveBoundarySigns
 #print axioms negativeBoundarySigns

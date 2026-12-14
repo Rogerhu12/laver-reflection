@@ -1448,3 +1448,12 @@ FiniteNegativeTests adds the other genuine endpoint of a failed universal test: 
 PositiveBoundary consumes an actual extendible original response prefix and only its original highest positive signs. All low negative signs are proved from their original selectors; the remaining high negative universals are removed by the accepted strict truncation. The new table preserves every Boolean hull strictly below the positive successor bound. The same original response family is retained, with no rank hypothesis on its negative seed. PositiveJoint bounds only positive original assertions and is proved equivalent to the unchanged Joint predicate for every internal rank, including the atomic base. The unreduced mathematical obligation is still construction of the highest positive signs.
 
 The two new files await their own remote checks. All three original Origin endpoints remain open; C2-374e continues them.
+
+
+## RULES C2-374e: real exit extraction from the same maximum (2026-12-14 18:27 UTC)
+
+The archived log for 805a5d76, run `49359245326`, job `151901437867`, compiled FiniteNegativeTests and the substantive PositiveBoundary lemmas, including the exact PositiveJoint/Joint equivalence. The sole root error was the unqualified consumer name inside Best.restorePositiveBoundary resolving to itself. The call is now fully qualified; no statement or budget changes.
+
+FiniteExit now constructs actual internal endpoint and test codes directly from the same Coded.Best.falseAlternative. Every distribution branch goes to a genuine proper right subformula at the unchanged original assignment, preserves the original finite key bound through its actual alias point, and strictly decreases the source code. The process ends at an actual instantiation/self failure or an actual negative window source. No earlier-rule-validity premise or additional canonical reading is introduced.
+
+Both endpoint types are consumed on one supplied Mask, its exact strict-degree slices and the same actual lower table. The fixed budget bounds the endpoint value, and the entire chain retains that value and its original Next. The remaining substantive requirement is an actual match between this maximum's reading and that lower table on the complete body-query box. The module does not infer this matching from Best. All three original Origin endpoints remain open.
