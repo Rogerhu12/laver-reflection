@@ -163,7 +163,7 @@ theorem Select.finish {T : α → Prop} (a : C.Select 1 (fun v => T (v 0).val)) 
     subst i
     have eq := (h.missing hi a).mp ⟨ci,away a az⟩
     have same := (C.member 0 v (u 0)).mp (eq ▸ xa)
-    exact congrArg Subtype.val same.symm ▸ (read _ _ h).mp td
+    exact Eq.mp (congrArg (fun y : Point r V => T y.val) same.symm) ((read _ _ h).mp td)
   · intro yes
     obtain ⟨t,h⟩ := C.codeExists 1 (fun _ => v)
     let a := C.tag 0 v
@@ -177,7 +177,8 @@ theorem Select.finish {T : α → Prop} (a : C.Select 1 (fun v => T (v 0).val)) 
       (row t).mpr ⟨h.inside,⟨_,h⟩,(read _ t h).mpr yes⟩,h.small b,?_⟩,az⟩,
       (C.member 0 v v).mpr rfl⟩
     intro w hw hit
-    exact (h.atTag (Nat.lt_succ_self 0) v).mp (eq w hw ▸ hit) rfl
+    exact (h.atTag (Nat.lt_succ_self 0) v).mp
+      (Eq.mp (congrArg (fun y => r y t) (eq w hw)) hit) rfl
 
 #print axioms legal
 #print axioms Select.ex

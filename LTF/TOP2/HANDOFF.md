@@ -154,12 +154,13 @@ not imply minimum for every definable class of labels.
 
 ## Verification and remaining work
 
-Run 49334900801 at ad345611 compiled Pairs, Antichain, Projection, Flip,
-Omissions, Shallow, Unique, Range, Cells, Local and RankTables.
-Only Palette and LocalCore remained root failures. The current repairs
-use explicit equality substitution, an explicit membership proof for
-self-membership, and fully qualified arithmetic-syntax numeral names.
-No formulas, statements, budgets or gates changed.
+Run 49339601450 at d3f6ef2 used the new shared workflow. The Palette
+and LocalCore repairs compiled, together with Atom, Inside, Least,
+Charts, Partial and Step. The remaining root failures were the same
+syntax-numeral ambiguity in LocalTerms and two equality casts in
+ChartsProject. The current repair fully qualifies that one numeral
+and gives both casts explicit predicates. No mathematical statement,
+formula, default budget or current gate changes.
 
 Earlier StepCuts/GroundCuts now compile after keeping the ordinary fixed
 descriptor definitions irreducible during elaboration. Their bodies

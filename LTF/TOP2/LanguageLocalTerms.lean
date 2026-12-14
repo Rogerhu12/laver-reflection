@@ -119,7 +119,7 @@ theorem local_entry (s i x : Fin m) (hi : r (θ i) W) (hx : r (θ x) W) :
 
 private theorem localTag (k : Nat) (p a : Fin m) :
     Local r W θ (tag k p a).body ↔ Tag r W k (θ p) (θ a) := by
-  change Local r W θ (existsF (conj (numeral k (fresh m))
+  change Local r W θ (existsF (conj (LTF.B.ArithGraph.numeral k (fresh m))
     (orderedPair (u p) (fresh m) (u a)))).body ↔ _
   rw [local_ex]
   apply exists_congr

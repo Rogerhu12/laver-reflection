@@ -216,3 +216,8 @@
   Kernel replay is retired at every stage; do not restart old workflows.
   Reapply only TOP2 changes above that new tip, preserving the author's
   complete workflow and the current build/statement/joint/audit gates.
+
+- T2-Q: CI28 passed the Palette/Core fixes and newly compiled Atom,
+  Inside, Least, Charts, Partial and Step. Repair only the diagnosed
+  LocalTerms syntax-numeral qualification and two ChartsProject casts
+  with explicit equality predicates. Preserve the current workflow.
