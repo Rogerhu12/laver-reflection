@@ -7,7 +7,7 @@
 
 **Effective 15 December 2026 (Taipei). Do not run kernel replay.** This applies to local work, CI, handoffs, integration and FINAL. Do not invoke `leanchecker` in either mode, restart an older workflow with those steps, or wait for replay evidence. Earlier handoffs and run descriptions are historical. This update supersedes all previous replay instructions.
 
-Before pushing, fetch your branch and use the updated workflow and inventory checks. If an old branch still has replay steps, take the current CI files from [bbd3d1d](https://github.com/Rogerhu12/laver-reflection/commit/bbd3d1db31f505b567e38660caf3bd06e0637cff) or an updated descendant first. Retain the normal Lean build at default budgets, independent statement check, exact joint imports, declaration and axiom audit, and the actual final comparator. Report only the checks that ran. This CI policy preserves all proof inputs.
+Before pushing, fetch your branch and use the updated workflow and inventory checks. If an old branch still has replay steps, take the current CI files from [0777a42](https://github.com/Rogerhu12/laver-reflection/commit/0777a42a2b2feade359480d2d4d6d551ba7d18f1) or an updated descendant first. Retain the normal Lean build at default budgets, independent statement check, exact joint imports, declaration and axiom audit, and the actual final comparator. Report only the checks that ran. This CI policy preserves all proof inputs.
 
 ## Current round of Pro sessions
 
@@ -27,6 +27,8 @@ Before pushing, fetch your branch and use the updated workflow and inventory che
 ## Accepted conversions
 
 **15 December 2026 (Taipei).** Both proof histories are in main at [9220719](https://github.com/Rogerhu12/laver-reflection/commit/922071976fdb481c59868d4a6cec0fa21ae48c71). The [joint verification](https://github.com/Rogerhu12/laver-reflection/actions/runs/49360034747/job/151904261850) passed the default build, independent statement, exact joint imports, declaration and axiom audit. It covered 1891 modules, 247911 lines, 75921 safe declarations and 51756 theorems. Only the three permitted axioms occurred. No replay. The final comparator was skipped because the solution is still open.
+
+The build on [main at 0777a42](https://github.com/Rogerhu12/laver-reflection/actions/runs/49387735699/job/152003253882) passed in 34m 25s with the [same inventory and axiom audit](https://github.com/Rogerhu12/laver-reflection/actions/runs/49387735699/artifacts/16810396225). The previous two main jobs stopped with runner shutdown 143. Only the [cold build order](https://github.com/Rogerhu12/laver-reflection/commit/0777a42a2b2feade359480d2d4d6d551ba7d18f1) changed. A cold [integration run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49375289082) passed in 50m 07s. The full build and the comparison policy are unchanged.
 
 - IMPORT proved [the independent-to-implementation conversion](https://github.com/Rogerhu12/laver-reflection/blob/922071976fdb481c59868d4a6cec0fa21ae48c71/LTF/IMPORT/Closed.lean#L9-L18) without extra inputs. The reverse transfer of reflection is also closed.
 - EXPORT passed on [c0aab9f](https://github.com/Rogerhu12/laver-reflection/commit/c0aab9f7f04a561ca8cf3a361ee4c0a87640ffc2) with the [closed upper implication](https://github.com/Rogerhu12/laver-reflection/blob/c0aab9f7f04a561ca8cf3a361ee4c0a87640ffc2/LTF/EXPORT/Assembly.lean#L71-L78). See [run 49359160457](https://github.com/Rogerhu12/laver-reflection/actions/runs/49359160457) for the audit.
@@ -76,6 +78,10 @@ The general claim loop applies to unassigned work outside [this round's transfer
 The rows describe obligations, not required intermediate definitions. If a shorter proof discharges a row directly, record the declaration and check it against its consumer. Integrate each package against the latest accepted base independently. A failure in one package must leave the preceding successes usable.
 
 ## Work back from the theorem
+
+### TOP tables on the original context
+
+**COORD.** [T13–T17](https://github.com/Rogerhu12/laver-reflection/blob/f0d5a249642a2439460440e0f9b9669d6bc594cf/LTF/TOP2/LanguageMergeOriginal.lean#L35-L63) passed on [the Full tree](https://github.com/Rogerhu12/laver-reflection/actions/runs/49393841264). Prefer `Merge.Original.namesAt r q` for the original represented and qualified context. [Original.top](https://github.com/Rogerhu12/laver-reflection/blob/f0d5a249642a2439460440e0f9b9669d6bc594cf/LTF/TOP2/LanguageMergeTop.lean#L58-L70) still needs `FirstTwelve`, agreement on those names, `RunProof`, window and decode. `Merge.namesAt` uses the separate retained context below. Neither context discharges the height proof by itself. The [joint check against main](https://github.com/Rogerhu12/laver-reflection/actions/runs/49396648219) includes the checked dependency at `cafe4213` without assigning T18–T29 credit.
 
 ### Retaining the failed trial
 
