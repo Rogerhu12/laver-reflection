@@ -5,7 +5,8 @@ The branch starts at the checked JOIN commit
 Only the dependency closure of the required UG1, UG2 and UG3 proofs is
 imported. UG4 is already part of JOIN. The branch normally merges
 main at `f593ffa9d5a3f7b001e7c2e6bb5a8a46d707cccd` to consume the
-checked PERIOD readout. The readout implementation is unchanged.
+checked PERIOD readout, then the checked SUPPLY main at
+`c28bca64892ab7a1ceb7cb9462b22888b868ab88`. The readout implementation is unchanged.
 
 ## Geometric input
 
@@ -39,10 +40,20 @@ UG4 supplies the diagonal transport at the JOIN consumer.
 
 ## Verification
 
-Run 49189654876 for revision 8f9fe300 compiled UG3.Interpolate and
-TRACE.Before, together with the rank and satisfaction preliminaries.
-Three remaining errors concerned executable list instantiation, an
-equality rewrite and the elaboration budget in RankGrowth. The next
-revision repairs them while retaining the default heartbeat limit.
-The closed segment and full audit await the next CI result.
-No external model claim substitutes for a syntactic derivation.
+The closed geometry is consumed unchanged by Direct.withTail. The
+identity TRACE.joinedInput checks that the PERIOD joined consumer uses
+the same input, and PERIOD.joinedConsumer TRACE.geometry is instantiated
+at that input. TRACE.numeralInstances applies B.concrete_numeric to this fixed input:
+the generator is primitive recursive and uses the single added instance
+at k + 2. This assertion is about Lean's natural numbers.
+TRACE.internalInstances separately applies B.target_PA and B.finalRows_PA,
+yielding actual internal PA proofs for the same generated proof and goal.
+
+Source revision `059efb9c5acb4ac594bd6fc626689ea4ad45bbde` passes
+the full build, joint import and type/axiom audit in run 49205554477.
+Each merged revision requires its own build, joint import, type checks
+and axiom audit.
+The verification record must be read at its exact source revision.
+The independent writer A.Period.Tape TRACE.input is still owned by EXPORT.
+The independent comparator is therefore not a completion claim for TRACE.
+No external model consequence is used in the syntactic proof.

@@ -21,6 +21,23 @@ theorem proofCode :
   rw [B.Prf_code]
   exact checkedInput
 
+/-- Primitive recursive generation and checking over Lean's natural numbers. -/
+theorem numeralInstances : B.BasicPR (B.d input) ∧ ∀ k,
+    B.Prf_TE (B.d input k) (B.sigmaCode k) = true ∧
+    B.uses (B.generate input k) = [k+2] :=
+  B.concrete_numeric input
+
+/-- Uniform PA derivations for the same generated proof and conclusion. -/
+theorem internalInstances :
+    Laver.Arith.PA (B.withTarget.certified input) ∧
+    Laver.Arith.PA (B.withLast.certified input) :=
+  ⟨B.target_PA input, B.finalRows_PA input⟩
+
+#check numeralInstances
+#check internalInstances
+#print axioms numeralInstances
+#print axioms internalInstances
+
 theorem implementationUpper :
     Laver.Arith.PA (.imp I.reflection Laver.Arith.ltSentence) :=
   I.upperFromZF (show I.FixedProof from ⟨input⟩)
