@@ -10,11 +10,12 @@ variable {M : Type} [Ops M] [IsPA M]
 
 def Cut (i x : M) := ∃ v, Value Typed Seed x v ∧ mem v i
 
-theorem cutDef (i : M) : Definable (Cut i) := by
-  have hr := rankDef (M := M)
-  have hm := FiniteGraph.memDef (M := M)
-  unfold Cut
+private theorem cutDefAux (R E : M → M → Prop) (hr : Definable₂ R)
+    (he : Definable₂ E) (i : M) : Definable (fun x => ∃ v, R x v ∧ E v i) := by
   definable
+
+theorem cutDef (i : M) : Definable (Cut i) :=
+  cutDefAux _ _ rankDef FiniteGraph.memDef i
 
 theorem cutTyped {i x : M} (h : Cut i x) : Typed x := by
   obtain ⟨_,h,_⟩ := h
@@ -22,7 +23,8 @@ theorem cutTyped {i x : M} (h : Cut i x) : Typed x := by
 
 theorem bitSmall {s b : M} (hs : lt s (pow (num 2) b)) {x : M}
     (hx : bit s x) : lt x b := by
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   obtain ⟨q,_,r,_,e⟩ := hx
   have large := le_trans (pow_le_pow_two (le_of_not_lt h))
     (le_trans (le_mul_of_pos_right (pow (num 2) x) (zero_lt_succ (mul (num 2) q)))
@@ -43,11 +45,14 @@ theorem normalBound {s b : M} (normal : Names.normal s)
 
 def Bounded (n : M) := ∃ b, ∀ x, Cut (ord (num 0) n) x → lt x b
 
+private theorem boundedDefAux (R E : M → M → Prop) (hr : Definable₂ R)
+    (he : Definable₂ E) : Definable (fun n => ∃ b, ∀ x,
+      (∃ v, R x v ∧ E v (ord (num 0) n)) → lt x b) := by
+  unfold Names.ord pair S
+  definable
+
 theorem finiteCutBound (n : M) : Bounded n := by
-  have hr := rankDef (M := M)
-  have hm := FiniteGraph.memDef (M := M)
-  have db : Definable (Bounded (M := M)) := by unfold Bounded Cut Names.ord pair S; definable
-  apply induction_on n db
+  apply induction_on n (boundedDefAux _ _ rankDef FiniteGraph.memDef)
   · exact ⟨num 0,fun x h => by obtain ⟨v,_,hv⟩ := h; exact (Names.zeroEmpty v hv).elim⟩
   · intro k ih
     obtain ⟨b,hb⟩ := ih
@@ -89,7 +94,7 @@ theorem finiteCutBound (n : M) : Bounded n := by
       unfold bag
       apply pair_bound
       · exact lt_trans (succ_lt_succ (mul_lt_mul_of_pos_left sb zero_lt_two)) hleft
-      · exact lt_trans (lt_succ_self (num 1)) (lt_of_le_of_lt (le_succ_of_le (zero_le (mul (num 2) (pow (num 2) b)))) hleft)
+      · exact lt_of_le_of_lt (succ_le_of_lt (mul_pos zero_lt_two (two_pow_pos b))) (lt_trans (lt_succ_self _) hleft)
 
 theorem boundedRow {Q : M → Prop} (dq : Definable Q) (b : M)
     (small : ∀ z, Q z → lt z b) (typed : ∀ z, Q z → Typed z) :
