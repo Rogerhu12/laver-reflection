@@ -12,7 +12,7 @@ namespace LTF.RULES.RankTail.Patch
 open LTF.A.Model LTF.H6
 open Diagonal (atom)
 open Choice (negCode)
-open LTF.LA2.Checker (WF Safe Subst)
+open LTF.LA2.Checker (WF Safe Subst Absent)
 open KeyDegree (Degree)
 variable {M : Type} [Ops M] [IsPA M]
 variable {P : M → Prop}
@@ -82,6 +82,13 @@ theorem implication (predicate : Definable P) (a b e : M) :
   exact (readAt graph).trans
     ((BooleanValue.truthImplication predicate q t).trans
       (imp_congr (readAt left).symm (readAt right).symm))
+
+theorem fresh {j z g : M} (wf : WF c) (absent : Absent j c)
+    (change : Assignment.Change e j z g) : Read P c e ↔ Read P c g := by
+  obtain ⟨key,left⟩ := Key.total e c (num 0)
+  obtain ⟨other,right⟩ := Key.total g c (num 0)
+  have same := Key.absentChange wf absent change left right
+  rw [readAt left,readAt right,same]
 
 theorem universalKey (graph : Key.Graph (num 0) e (atom 4 i a) key) :
     Universal key := by

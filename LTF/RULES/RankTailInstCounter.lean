@@ -10,7 +10,7 @@ open LTF.A.Model LTF.H6
 open Diagonal (atom Lookup)
 open Choice (Next)
 open Tower (names)
-open LTF.LA2.Checker (WF Safe Subst)
+open LTF.LA2.Checker (WF Safe Subst Absent)
 open KeyDegree (Degree)
 variable {M : Type} [Ops M] [IsPA M]
 variable {i j rootBody a d rootEnv aliasEnv updated value key chosen x y : M}
@@ -124,6 +124,25 @@ theorem instanceCounterBox (cut : M) :
   intro yes
   exact falseTarget ((readAt targetGraph).mpr ((readAt bodyGraph).mp yes))
 
+/-- The original Boolean condition is carried to the very same
+actual counterquery when its binder is genuinely absent. -/
+theorem InstanceCounter.condition {P : M → Prop}
+    {h r bound witnessBound i body rootEnv aliasEnv y target c : M}
+    (query : InstanceCounter P h r bound witnessBound i body rootEnv aliasEnv y target)
+    (wf : WF c) (absent : Absent i c) (yes : Read P c rootEnv) :
+    Read P c query.updated ∧ ¬ Read P body query.updated :=
+  ⟨(fresh wf absent query.next.1).mp yes,query.falseBody⟩
+
+theorem InstanceCounter.deniesImp {P : M → Prop}
+    {h r bound witnessBound i body rootEnv aliasEnv y target c : M}
+    (query : InstanceCounter P h r bound witnessBound i body rootEnv aliasEnv y target)
+    (predicate : Definable P) (wf : WF c) (absent : Absent i c)
+    (yes : Read P c rootEnv) : ¬ Read P (atom 3 c body) query.updated := by
+  have condition := query.condition wf absent yes
+  exact fun major => condition.2
+    ((implication predicate c body query.updated).mp major condition.1)
+
 #print axioms instantiateAlias
+#print axioms InstanceCounter.deniesImp
 #print axioms instanceCounterBox
 end LTF.RULES.RankTail.Patch
