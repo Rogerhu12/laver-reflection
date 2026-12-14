@@ -1,7 +1,8 @@
 import LTF.EXPORT.Catalogue
+import LTF.EXPORT.LogicalZF
 
 /-! Compile a finite B proof by following its actual earlier references.
-The only input left by this compiler is the exact ZF axiom conversion. -/
+Each ZF origin is constructed by the independent checker. -/
 namespace LTF.EXPORT.Ground
 open LTF.A.Model
 open LTF.B
@@ -112,7 +113,12 @@ theorem compile (zf : ZFAxioms (M := M)) : Catalogue.GroundRows M := by
   obtain ⟨valid,last⟩ := check_iff.mp checked
   exact reference zf valid 0 a last
 
+/-- The finite pure-ZF compiler has no remaining axiom-conversion input. -/
+theorem closedRows : Catalogue.GroundRows M := compile Logical.zfAxioms
+
 #check origin
 #check compile
+#check closedRows
 #print axioms compile
+#print axioms closedRows
 end LTF.EXPORT.Ground

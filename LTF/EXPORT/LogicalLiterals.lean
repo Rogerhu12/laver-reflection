@@ -7,27 +7,22 @@ variable {M : Type} [Ops M] [IsPA M]
 
 theorem codeEqual (x y : Nat) :
     (num (B.Fm.eq x y).code : M) = eqCode (num x) (num y) := by
-  simp only [B.Fm.code,B.node,B.encList,numCons]
-  rfl
+  simp only [B.Fm.code,B.node,B.encList,numCons] <;> rfl
 
 theorem codeMember (x y : Nat) :
     (num (B.Fm.mem x y).code : M) = memCode (num x) (num y) := by
-  simp only [B.Fm.code,B.node,B.encList,numCons]
-  rfl
+  simp only [B.Fm.code,B.node,B.encList,numCons] <;> rfl
 
 theorem codeNot (a : B.Fm) : (num (B.Fm.neg a).code : M) = notCode (num a.code) := by
-  simp only [B.Fm.code,B.node,B.encList,numCons]
-  rfl
+  simp only [B.Fm.code,B.node,B.encList,numCons] <;> rfl
 
 theorem codeArrow (a b : B.Fm) :
     (num (B.Fm.imp a b).code : M) = arrow (num a.code) (num b.code) := by
-  simp only [B.Fm.code,B.node,B.encList,numCons]
-  rfl
+  simp only [B.Fm.code,B.node,B.encList,numCons] <;> rfl
 
 theorem codeAll (x : Nat) (a : B.Fm) :
     (num (B.Fm.all x a).code : M) = universal (num x) (num a.code) := by
-  simp only [B.Fm.code,B.node,B.encList,numCons]
-  rfl
+  simp only [B.Fm.code,B.node,B.encList,numCons] <;> rfl
 
 theorem literalFormed (a : B.Fm) : Formed (num a.code : M) := by
   induction a with

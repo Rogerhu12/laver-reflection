@@ -57,15 +57,18 @@ theorem readyReplaceAtom {P : M → Prop} {k : Nat} {i j u v x y : M}
     · rcases hi with ⟨e,f⟩ | ⟨e,f⟩
       · intro hn
         exact (hn (combine e f)).elim
-      · exact combine e f
+      · intro _
+        exact combine e f
     · rcases hj with ⟨e,f⟩ | ⟨e,f⟩
       · intro hn
         exact (hn (combine e f)).elim
-      · exact combine e f
+      · intro _
+        exact combine e f
     · rcases kind with rfl | rfl
       · intro hn
         exact (hn (combine rfl rfl)).elim
-      · exact combine rfl rfl
+      · intro _
+        exact combine rfl rfl
   · intro a b h e
     have bad : (2 : Nat) = 0 := num_inj.mp (pair_inj e).1
     cases bad

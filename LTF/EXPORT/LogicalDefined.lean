@@ -24,10 +24,14 @@ def namedAt (x a : Term n) : Form n :=
     (.all (.imp (.neg (.eq (.var 0) x.lift)) (absentAt a.lift (.var 0)))))
 
 theorem satFormed (a : M) : holds formedF a ↔ Formed a := by
-  simp only [holds,formedF,sat,satPlug,satCertificate] <;> rfl
+  simp only [holds,formedF,sat,satPlug]
+  change (∀ h, lt a h → holds certificateF (well a h)) ↔ Formed a
+  simp only [satCertificate,Formed]
 
 theorem satSelf (a : M) : holds selfF a ↔ Self a := by
-  simp only [holds,selfF,sat,satPlug,satCertificate] <;> rfl
+  simp only [holds,selfF,sat,satPlug]
+  change (∀ x, holds certificateF (replaceRow a x x a)) ↔ Self a
+  simp only [satCertificate,Self,Replaced]
 
 theorem satAbsentAt (ρ : Fin n → M) (a x : Term n) :
     sat ρ (absentAt a x) ↔ Absent (val ρ a) (val ρ x) := by

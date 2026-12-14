@@ -29,9 +29,10 @@ from their actual Ready rows. Its numeral invariant is definable and
 eliminates the original Horn derivation at arbitrary internal indices.
 It has no Scan or LogicalRows argument.
 
-`Ground.compile` follows the real earlier references of a finite B tape.
-Its remaining input is precisely `Ground.ZFAxioms`: the conversion of each
-B ZF axiom to an independent proof. `Catalogue.generated` then retains
+`Logical.zfAxioms` constructs the independent rows for every B ZF origin,
+including the actual finite separation and replacement bodies.
+`Ground.closedRows` follows the real earlier references of a finite B tape
+and consumes this closed construction. `Catalogue.generated` then retains
 the internally generated proof/conclusion pair on the same trace; its
 inputs are GroundRows, SchemeRows and the now constructed LogicalRows.
 
@@ -40,8 +41,15 @@ numeral code. `SchemeReader.numeralRows` reads the two numeral rows from
 one actual tape. `Translation.written_iff` identifies the constructed
 last row with the original five-slot translation relation.
 
-The remaining construction work is the exact ZF axiom conversion, the
-same-index scheme implication and the translated fixed-instance proof.
+`Synchronized.generated` retains the chosen output and the numeral ticket
+from the same trace, at arbitrary internal k. `Translation.instanceWritten`
+constructs the translation for the original instance u using its substitution
+certificate. `SchemeNumerals.numeralLink` compares the two independently
+encoded numeral formulas at that same internal index.
+
+The remaining construction work is the body implication for the scheme
+and the proof connecting the generated conclusion to that translation.
+`outputs` and `uniformFrom` expose exactly these two remaining inputs.
 Standard finite ZF tapes must be compiled by a proved construction;
 a successful standard-number test cannot replace internal numeral or
 translation proofs. The ordinary, unrestricted implementation recoder is

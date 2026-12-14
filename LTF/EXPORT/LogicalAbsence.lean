@@ -26,7 +26,8 @@ theorem readyAbsentAtom {P : M → Prop} {k : Nat} {i j x : M}
     rcases kind with rfl | rfl
     · intro hn
       exact (hn rfl).elim
-    · rfl
+    · intro _
+      rfl
   · intro a b h e
     have bad : (1 : Nat) = 0 := num_inj.mp (pair_inj e).1
     cases bad

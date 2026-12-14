@@ -1,4 +1,11 @@
 import LTF.EXPORT.Interface
+import LTF.EXPORT.Outputs
+import LTF.EXPORT.TranslationWriter
+import LTF.EXPORT.TranslationNames
+import LTF.EXPORT.SchemeBodyNatural
+import LTF.EXPORT.SchemeNumerals
+import LTF.EXPORT.SchemeBodyCritical
+import LTF.EXPORT.SchemeBodyAlpha
 import LTF.EXPORT.Ground
 import LTF.EXPORT.LogicalRows
 import LTF.EXPORT.SchemeReader
@@ -37,4 +44,23 @@ example {M : Type} [A.Model.Ops M] [A.Model.IsPA M] :
 #print axioms SchemeCode.equation
 #print axioms SchemeReader.numeralRows
 #print axioms Translation.written_iff
+example {M : Type} [A.Model.Ops M] [A.Model.IsPA M] :
+    Catalogue.GroundRows M := Ground.closedRows
+
+#check Logical.zfAxioms
+#check Ground.closedRows
+#check Synchronized.generated
+#check SchemeNumerals.numeralLink
+#check SchemeBody.chainBack
+#check Translation.instanceWritten
+#check outputs
+#check uniformFrom
+#print axioms Logical.zfAxioms
+#print axioms Ground.closedRows
+#print axioms Synchronized.generated
+#print axioms SchemeNumerals.numeralLink
+#print axioms SchemeBody.chainBack
+#print axioms Translation.instanceWritten
+#print axioms outputs
+#print axioms uniformFrom
 end LTF.EXPORT.Audit

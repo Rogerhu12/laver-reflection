@@ -40,7 +40,8 @@ theorem readyAtom {P : M → Prop} {k : Nat} {x y h : M}
     rcases kind with rfl | rfl
     · intro hn
       exact (hn rfl).elim
-    · rfl
+    · intro _
+      rfl
   · intro a b t e
     have e' := (A.Model.node_inj (i := 0) (j := 0) e).2.1
     have ht : k = 3 := (A.Model.node_inj (i := k) (j := 3) e').1

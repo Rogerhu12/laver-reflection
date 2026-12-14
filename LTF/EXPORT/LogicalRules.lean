@@ -90,11 +90,13 @@ theorem readyLogical {P : M → Prop} {q h : M}
         refine supply x ?_
         refine supply y ?_
         refine supply b ?_
-        refine combine ?_ rfl
-        obtain ⟨j,hj,dj⟩ := move _ ha
-        refine supply j ?_
-        refine combine hj ?_
-        writeCertifiedDigit dj
+        refine combine ?_ ?_
+        · obtain ⟨j,hj,dj⟩ := move _ ha
+          refine supply j ?_
+          refine combine hj ?_
+          writeCertifiedDigit dj
+        · intro _
+          rfl
   · intro a b k e
     have bad : (5 : Nat) = 0 := num_inj.mp (pair_inj e).1
     cases bad

@@ -52,8 +52,11 @@ theorem checkedFromRows (big : lt (num 1) B) (small : lt c (pow B l))
     proofFromRows big small last rows _ _ _
   obtain ⟨K,n,t,eq,_,_,_,checked⟩ := (Source.proof_iff ρ).mp raw
   change pair B (pair l c) = pair K (pair n t) at eq
-  obtain ⟨rfl,eq⟩ := pair_inj eq
-  obtain ⟨rfl,rfl⟩ := pair_inj eq
+  have baseEq := (pair_inj eq).1
+  have tailEq := (pair_inj eq).2
+  have lenEq := (pair_inj tailEq).1
+  have codeEq := (pair_inj tailEq).2
+  rw [← baseEq,← lenEq,← codeEq] at checked
   exact checked
 
 /-- Append a theorem block to the two numeral certificates and repeat
