@@ -220,6 +220,13 @@ private theorem instantiated {n : Nat} (ρ : Fin n → M) :
   rw [matrixCode]
   exact impCert (botCert _ _) (impCert (botCert _ _) (botCert _ _))
 
+/-- Resolve the two input slots while the formula and numerical codes remain
+abstract. In particular no generated translation program is unfolded here. -/
+private theorem binaryNumerals (p : Form 2) (b q : Nat)
+    (h : sat (Fin.elim0 : Fin 0 → M) (A.Outer.bin p (.num b) (.num q))) :
+    sat (ext (num b) (ext (num q) (Fin.elim0 : Fin 0 → M))) p :=
+  (I.Lines.binary (Fin.elim0 : Fin 0 → M) p (.num b) (.num q)).mp h
+
 /-- The ordinary source facts are independent of the padded proof tape.
 They can therefore be paired with any checked tape having the same output. -/
 theorem sourceData :
@@ -234,9 +241,8 @@ theorem sourceData :
       ⟨num 0,drops_start _,formed_num 0 source⟩
   · apply (sat_instanceGraph _ _ _ _).mpr
     exact (sat_instanceGraph Fin.elim0 _ _ _).mp (instantiated Fin.elim0)
-  · have output := translate (Fin.elim0 : Fin 0 → M)
-    rw [A.Outer.bin,sat_sub] at output
-    exact output
+  · exact binaryNumerals I.fixedBackend.translate source.code Tag6Padded.tautology.code
+      (translate (Fin.elim0 : Fin 0 → M))
 
 /-- Perform the backend conversion while the five terms are variables.
 Specialization does not unfold the enormous checked tape numeral. -/

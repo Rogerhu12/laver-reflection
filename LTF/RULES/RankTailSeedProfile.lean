@@ -60,13 +60,18 @@ def Profile (h r bottom z table : M) :=
 theorem profileDefined (h r bottom : M) :
     Definable₂ (Profile h r bottom (M := M)) := by
   unfold Definable₂ Profile
-  apply dp_all
-  apply dp_all
-  exact dp_imp (app₁ (RankBoolean.defined r) (dt_var 1))
-    (dp_imp (SelfInner.admittedDef (dt_const h) (dt_var 0))
-      (dp_imp (dp_lt (dt_pair (dt_var 1) (dt_var 0)) (dt_const bottom))
-        (dp_iff (app₃ Coded.readUniform (dt_var 3) (dt_var 1) (dt_var 0))
-          (dp_mark (dt_var 2) (dt_var 1) (dt_var 0)))))
+  repeat' first
+    | apply app₁ (RankBoolean.defined r)
+    | apply SelfInner.admittedDef
+    | apply app₃ Coded.readUniform
+    | apply dp_mark
+    | apply dt_pair
+    | apply dt_var
+    | apply dt_const
+    | apply dp_lt
+    | apply dp_iff
+    | apply dp_imp
+    | apply dp_all
 
 private def Blend (h p plan r code key : M) :=
   (Coded.Terminal code key ∧
@@ -169,7 +174,8 @@ theorem assemble
     intro yes
     exact negative ((matching c e wf typed bounded).mp
       ((Coded.readLeaf (live.leaf (.inr hit)) graph).mpr yes))
-  obtain ⟨z,candidate,exactBits⟩ := Coded.recode (blendDefined h p plan r code)
+  obtain ⟨z,candidate,exactBits⟩ := Coded.recode (h := h) (p := p) (s := s) (plan := plan)
+    (top := S r) (bound := bound) (blendDefined h p plan r code)
     (fun _ ordinary => blendOrdinary ordinary) (by
       intro key universal yes
       rcases yes with ⟨old,_⟩ | ⟨_,_,origin⟩
@@ -180,14 +186,14 @@ theorem assemble
       · exact sourceBound p key origin) (by
       intro key origin
       by_cases ordinary : ¬ Truncate.Universal key
-      · exact .inl ⟨.inl (ordinaryPositive live origin ordinary),.inl ordinary⟩
+      · exact .inl ⟨.inl (ordinaryPositive (r := r) (plan := plan) live origin ordinary),.inl ordinary⟩
       · have universal : Truncate.Universal key := Classical.not_not.mp ordinary
         by_cases low : Truncate.Low r key
         · exact .inl ⟨lowPositive key origin low,.inr low⟩
         · exact .inr ⟨universal,low,origin⟩) (by
       intro key origin yes
       rcases yes with ⟨old,ordinary | low⟩ | ⟨_,_,positive⟩
-      · exact ordinaryNegative live origin
+      · exact ordinaryNegative (r := r) (plan := plan) live origin
           (old.elim id (fun yes => (ordinary yes.1).elim))
       · exact lowNegative key origin low old
       · exact apart key positive origin)
