@@ -49,9 +49,8 @@ theorem atLower (x : M) :
   apply congrArg (fun σ => sat σ v)
   funext i
   refine Fin.cases ?_ (fun j => ?_) i
-  · change val (ext x ρ) (cell 1 (.var 0) c.lift) = atom 1 x (val ρ c)
-    simp only [cell,pack,val,val_lift]
-    <;> rfl
+  · change atom 1 x (val (ext x ρ) c.lift) = atom 1 x (val ρ c)
+    rw [val_lift]
   · rfl
 
 theorem atCopy (x y : M) :

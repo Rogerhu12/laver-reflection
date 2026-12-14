@@ -159,12 +159,12 @@ These new modules have independent reviews and await exact CI.
 
 ## Verification and remaining work
 
-Run 49344038147 at 790076d compiled the entire Stage/table route,
-the original PA Components, same-motion Pair/Answer/Transport and
-Widths/Forward/ForwardPA, plus LanguageTrial. The only root failure
-was ambiguous Holds in BranchClause. The current repair qualifies
-the intended B.Fm.Holds there and in its direct dependent Ranks.
-All original statements, formulas, budgets and gates remain.
+Run 49344969988 at 1b515db compiled BranchClause and BranchQuotient.
+The sole root failure was the BranchReading boundary-name evaluation.
+The current repair states the exact arithmetic atom equality and rewrites
+val_lift, without the ambiguous pack simplifier. The complete Stage/table
+and original PA consumer path already compiled in run 49344038147.
+All statements, formulas, default budgets and current gates remain.
 
 Earlier StepCuts/GroundCuts now compile after keeping the ordinary fixed
 descriptor definitions irreducible during elaboration. Their bodies

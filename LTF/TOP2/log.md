@@ -243,3 +243,8 @@
   Qualify only the intended set-formula Holds in BranchClause and its
   direct dependent Ranks. New compiler/price work stays under review
   while this exact accumulated library proceeds through current gates.
+
+- T2-Q: CI32 compiled signed clauses and their actual equality quotient.
+  Repair only BranchReading's lifted boundary-term evaluation using
+  its explicit atom and val_lift. Keep the accumulating library separate
+  from the newly reviewed compiler, price and finite-certificate work.
