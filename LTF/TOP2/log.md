@@ -248,3 +248,11 @@
   Repair only BranchReading's lifted boundary-term evaluation using
   its explicit atom and val_lift. Keep the accumulating library separate
   from the newly reviewed compiler, price and finite-certificate work.
+
+- T2-Q: complete current-policy acceptance at f8fe215728f2b394680b652b3740095d7883a757.
+  Run 49346039258, job 151854004999, artifact 16789176936; root read the
+  archived log and checked every step, inventory and digest. Build,
+  statement, exact joint imports and declaration/axiom audit succeeded:
+  1408 modules, 52525 safe declarations, 35641 theorems, three allowed
+  axioms. No kernel replay ran; final comparator skipped. Conditional
+  theorem library accepted, actual rank/Stage supply and goal still open.

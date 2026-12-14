@@ -1,10 +1,14 @@
 # TOP-2 current obligations
 
-Accepted: 7ca491e, run 49303399492, evidence 16761089350; comparator skipped.
+Accepted: f8fe215728f2b394680b652b3740095d7883a757, run 49346039258,
+job 151854004999, evidence 16789176936. Build, statement, exact joint
+imports and declaration/axiom audit passed; 1408 modules, three permitted
+axioms. No replay. Final comparator skipped; no unconditional delivery.
 
-1. Pass all current Actions gates (build, statement, joint imports and declaration/axiom audit) for the actual Stage source/image construction and the same-motion transport/PA agreement candidate. Current local repairs follow run 49344969988. Kernel replay is retired by the author's latest branch/queue rule.
-2. Supply StageInput/StageGraphInput from the original common arithmetic Reading and actual stage/rank data. The same Motion is chosen after the same labels/histories/V∈W and before width. The new route has no graph-reading or additional table-separation input.
-3. Connect widthsFromMotion, agreesFromStage and transferFromStage to the original TOP-3 consumer using the same h/e and already chosen F/S/T. Existing TOP-3 record types still have their old fields.
-4. Coordinate genuine common ranks with TOP-1 and the unchanged high consumer with TOP-3. SourceMinimum.md is an uncompiled joint draft; Stage.Minimal does not imply LabelMinimum.
-5. Supply the genuine finite rank/Stage constraints for BranchTrial's actual failed-trial family. The selected local context alone lacks Schedule.bad; BranchClause/Quotient/Reading/Ranks give the exact conditional bridge. LanguageTrial retains actual fails in the unchanged lower counterargument, but still needs the original high implication and seven origins.
-6. Complete T13–T17, its actual arithmetic supplier/consumer and required checks before the queue's directed transfer.
+1. Supply StageInput/StageGraphInput on the original common arithmetic Reading and actual rank/stage data. The same h/e is chosen after the same labels/histories/V∈W and before any width or F/S/T.
+2. Use the accepted widthsFromMotion/agreesFromStage/transferFromStage with the original TOP-3 consumer and already chosen tables. Coordinate genuine common ranks with T1-R, high with T3-R and set operations with D-R.
+3. Prove actual finite Signed/equality/rank/StageRows constraints for the failed-trial family. BranchClause/Quotient/Reading/Ranks only give the exact conditional bridge. Rank formulas alone do not supply Rows, Minimal or the forward action.
+4. Keep the observation cutoff k distinct from actual trial count K. The raw code bound d(k), k decisions, two shared steps and retained duration must fit before the trial is chosen.
+5. LanguageTrial preserves the original fails antecedent through the unchanged lower induction. Its high implication and the seven original origins still need proofs; selected alone does not imply late failures.
+6. Validate newly submitted compiler/price/finite-supply work at its own exact SHA. SourceMinimum.md remains an uncompiled joint draft.
+7. Complete the full T13–T17 assignment and actual supplier/consumer before the owner's directed transfer.

@@ -1,12 +1,14 @@
 # TOP-2: language and both satisfaction relations
 
 Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
-Latest fully checked library: 7ca491e8007b8678f47b13fb3bd75cc1fd34591b.
-Run 49303399492 and artifact 16761089350 passed build, statement, joint
-import, axiom audit, full module replay and fresh entry replay:
-1319 modules, 50766 safe declarations, 34319 theorems; only propext,
-Classical.choice and Quot.sound. Final comparator skipped. This is not
-an unconditional TOP-2 delivery or the final equivalence.
+Latest fully checked library: f8fe215728f2b394680b652b3740095d7883a757.
+Run 49346039258, job 151854004999, artifact 16789176936:
+build, statement, all-module joint imports and declaration/axiom audit
+passed. 1408 modules, 52525 safe declarations, 35641 theorems;
+only propext, Classical.choice and Quot.sound. No kernel replay ran.
+Artifact SHA256: 546cb9e2cdf4fcef17ac57602f8b4695e744f212974c027f2a42193a911d3d08.
+Final comparator skipped. The actual TOP-2 supplier and final equivalence
+remain open; this is an accepted intermediate proof library.
 
 Latest main read: c28bca64892ab7a1ceb7cb9462b22888b868ab88.
 Latest branch/queue rules read: 9c8b1f7f6a6e25a56189eec9889b0d216a4022cf;
@@ -155,25 +157,28 @@ a high implication from retained fails (or actual late certificates).
 The latter certificates are supplied by the original closedCover.
 This is an additional conditional consumer, preserving the old API,
 not a proof of the original unconditional high or missing origins.
-These new modules have independent reviews and await exact CI.
+These modules are included in the accepted f8fe215 library, with their
+stated inputs unchanged.
 
 ## Verification and remaining work
 
-Run 49344969988 at 1b515db compiled BranchClause and BranchQuotient.
-The sole root failure was the BranchReading boundary-name evaluation.
-The current repair states the exact arithmetic atom equality and rewrites
-val_lift, without the ambiguous pack simplifier. The complete Stage/table
-and original PA consumer path already compiled in run 49344038147.
-All statements, formulas, default budgets and current gates remain.
+The complete archived log for f8fe215 was read and checked against
+the job steps, final inventory and artifact metadata. All current
+library gates passed at that exact proof SHA. The final comparator
+was skipped because the solution is still absent.
 
-Earlier StepCuts/GroundCuts now compile after keeping the ordinary fixed
-descriptor definitions irreducible during elaboration. Their bodies
-and evaluation laws are unchanged; no opaque axiom or increased budget
-was introduced. The complete current candidate needs every current gate before it
-supersedes the accepted 7ca491e baseline.
+This acceptance includes the entire Stage/source/image/motion path,
+original PA Components/agreement/transfer, local and cell alternatives,
+registered rank obstruction, actual late-trial prefixes, signed branch
+quotient/Reading/rank bridge and retained-counterargument consumer.
+No default budget, axiom allowlist, mathematical statement or current
+gate was changed by the diagnostic repairs. SourceMinimum.md remains
+an uncompiled cross-branch draft.
+
+New compiler, price, raw-code/freshness/bounds and actual finite-supply
+work is under review and is not part of this accepted proof SHA.
 
 Next: supply StageInput/StageGraphInput for the actual common arithmetic
-objects, validate these exact source/image/transport/PA modules, and
-coordinate the original consumer with TOP-3. Common K,l,r,V,W,e,
+objects, coordinate the original consumer with TOP-3. Common K,l,r,V,W,e,
 Reading and genuine ranks remain TOP-1 work; the fixed high remains
 TOP-3 work. T13–T17 and the final equivalence are still open.
