@@ -29,7 +29,7 @@ private def sameName (name : TSyntax `ident) : TSyntax `ident :=
   mkIdent (name.getId.appendAfter "_same")
 
 macro "alignment_root " name:ident "(" left:term ")" "(" right:term ")" : command =>
-  `(command| private def $name : LTF.C.Hilbert.Formula × LTF.C.Hilbert.Formula :=
+  `(command| private noncomputable def $name : LTF.C.Hilbert.Formula × LTF.C.Hilbert.Formula :=
       ($left,$right))
 
 macro "alignment_part " name:ident parent:ident path:str : command => do
@@ -44,7 +44,7 @@ macro "alignment_part " name:ident parent:ident path:str : command => do
       right ← `(LTF.C.AlignmentPieces.second $right)
     else
       Macro.throwError "an alignment path uses only 0 and 1"
-  `(command| private def $name : LTF.C.Hilbert.Formula × LTF.C.Hilbert.Formula :=
+  `(command| private noncomputable def $name : LTF.C.Hilbert.Formula × LTF.C.Hilbert.Formula :=
       ($left,$right))
 
 macro "alignment_leaf " name:ident : command => do
