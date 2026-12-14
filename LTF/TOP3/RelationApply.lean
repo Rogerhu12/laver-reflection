@@ -72,7 +72,9 @@ theorem replacementLine {Sg : M → Sign (Point.frame c.series (slots p d))}
   have hx : lt x d := lt_trans (lt_trans (fst_lt_pair ..) (snd_lt_pair ..)) code
   have hy : lt y d := lt_trans (lt_trans (lt_trans (fst_lt_pair ..) (snd_lt_pair ..))
     (snd_lt_pair ..)) code
-  have stable := comparison.formula q f readEq readMem mem a (argL (argR h)) wf
+  have stable : (comparison.comparison.paired p d).Bound a (Sg a) := by
+    intro w z path bad
+    exact comparison.formula q f readEq readMem mem a (argL (argR h)) wf path bad
   refine Closes.weaken ?_ (lineRoom a u x y o)
   apply (f.imp h).introduce
   apply (f.imp (argR h)).introduce

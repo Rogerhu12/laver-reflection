@@ -24,7 +24,7 @@ theorem recursionLabel (B₀ : Binary) (N : Ternary) (i j z : Fin m) :
     (label (B.ArithGraph.recursion B₀ N i j z) : M) =
       conj (label (B.ArithGraph.natural i)) (conj (label (B.ArithGraph.natural j))
         (existsC (num m) (checks B₀ N (B.ArithGraph.u i) (B.ArithGraph.u j)
-          (B.ArithGraph.u z) (fresh m)))) := by
+          (B.ArithGraph.u z) (B.ArithGraph.fresh m)))) := by
   simp only [B.ArithGraph.recursion,conjLabel,existsLabel]
   <;> rfl
 

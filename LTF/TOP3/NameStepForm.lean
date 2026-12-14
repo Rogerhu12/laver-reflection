@@ -15,20 +15,20 @@ open LTF.B.ArithGraph (Binary Ternary Scoped u₂ u₃ u₄ fresh)
 variable {m : Nat}
 
 def afterValue (N : Ternary) (x g j a : Fin m) : M :=
-  quant (num m) (arrow (label (B.ArithGraph.entry (B.ArithGraph.u g) (B.ArithGraph.u j) (fresh m)))
-    (label (N (B.ArithGraph.u x) (B.ArithGraph.u a) (fresh m))))
+  quant (num m) (arrow (label (B.ArithGraph.entry (B.ArithGraph.u g) (B.ArithGraph.u j) (B.ArithGraph.fresh m)))
+    (label (N (B.ArithGraph.u x) (B.ArithGraph.u a) (B.ArithGraph.fresh m))))
 
 def beforeValue (N : Ternary) (x g i j : Fin m) : M :=
-  quant (num m) (arrow (label (B.ArithGraph.entry (B.ArithGraph.u g) (B.ArithGraph.u i) (fresh m)))
-    (afterValue N (B.ArithGraph.u x) (B.ArithGraph.u g) (B.ArithGraph.u j) (fresh m)))
+  quant (num m) (arrow (label (B.ArithGraph.entry (B.ArithGraph.u g) (B.ArithGraph.u i) (B.ArithGraph.fresh m)))
+    (afterValue N (B.ArithGraph.u x) (B.ArithGraph.u g) (B.ArithGraph.u j) (B.ArithGraph.fresh m)))
 
 def nextIndex (N : Ternary) (x g i : Fin m) : M :=
   quant (num m) (arrow (num (B.succAt i.val m).code)
-    (beforeValue N (B.ArithGraph.u x) (B.ArithGraph.u g) (B.ArithGraph.u i) (fresh m)))
+    (beforeValue N (B.ArithGraph.u x) (B.ArithGraph.u g) (B.ArithGraph.u i) (B.ArithGraph.fresh m)))
 
 def oldIndex (N : Ternary) (x y g : Fin m) : M :=
   quant (num m) (arrow (holds (num m) (num y.val))
-    (nextIndex N (B.ArithGraph.u x) (B.ArithGraph.u g) (fresh m)))
+    (nextIndex N (B.ArithGraph.u x) (B.ArithGraph.u g) (B.ArithGraph.fresh m)))
 
 theorem stepsLabel (N : Ternary) (i j k : Fin m) :
     (label (B.ArithGraph.steps N i j k) : M) = oldIndex N i j k := by

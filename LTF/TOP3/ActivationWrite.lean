@@ -49,7 +49,7 @@ theorem write (p : Env.Finite P b) (w : Activated P raw rank m) :
   obtain ⟨e,_,g⟩ := square (recordDef p w) (add r (pair (num 4) (add r (pair r r))))
   refine ⟨e,?_⟩
   intro k a y l n z
-  rw [g _ _ (lt_of_lt_of_le (pair_bound l n) (le_add_left ..))
+  rw [g _ _ (lt_of_lt_of_le (pair_lt_pair l n) (le_add_left ..))
     (lt_of_lt_of_le z (le_add_right ..))]
   constructor
   · rintro ⟨u,v,eq,f⟩

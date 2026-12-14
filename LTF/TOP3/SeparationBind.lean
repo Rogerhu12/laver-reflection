@@ -19,7 +19,9 @@ theorem quantPrice (i a : M) : le (num 10) (quant i a) := by
 theorem Logic.passCover (g : Logic d D s R) (i : M) (l : lt (quant i a) d)
     (ok : Valid D s a a) : Valid D s (quant i a) (quant i a) := by
   obtain ⟨u,r⟩ := g.all l
-  have h := (r.binder (g.change (varLow l))).generalize ok
+  have h : Valid D s (S a) (quant i a) := by
+    intro w v e bad
+    exact (r.binder (g.change (varLow l))).generalize ok e bad
   intro w v e p
   exact Closes.weaken h (succ_le_of_lt (Height.sub ..)) e p
 
@@ -36,21 +38,25 @@ theorem Logic.closeCover (g : Logic d D s R) (a : M) (l : lt (eval closeA a) d)
     apply dp_imp
     · exact dp_lt (dt_var 0) (dt_const d)
     exact app₂ (R := Valid D s) g.expressed (dt_var 0) (dt_var 0)
-  suffices proved : Q (width a) from proved _ (closeEval a).symm l
+  suffices proved : Q (width a) by
+    intro w v e bad
+    exact proved _ (closeEval a).symm l e bad
   apply induction_on _ dp
   · intro x e
     rw [iterZero] at e
     subst x
-    exact ok
+    intro lo w v e bad
+    exact ok lo e bad
   intro i ih x e low
   rw [iterNext] at e
   subst x
   rcases coverStep a i (iter bindStep a a i) with eq|eq
   · rw [eq] at low ⊢
-    exact ih _ rfl low
+    intro w v p bad
+    exact ih _ rfl low p bad
   rw [eq] at low ⊢
-  apply g.passCover i low
-  exact ih _ rfl (subLow low)
+  intro w v p bad
+  exact g.passCover i low (fun {w v} t u => ih _ rfl (subLow low) t u) p bad
 
 #print axioms Logic.closeCover
 end LTF.TOP3.Command

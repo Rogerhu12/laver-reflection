@@ -24,10 +24,10 @@ theorem bodyAnswer (p₁ : lt (num 1) h) (i j q : Fin m)
     (xs : Load w (num i.val) (beta x)) (ys : Load w (num j.val) (beta k))
     (zs : Load w (num q.val) z)
     (hc : lt (existsC (num m) (checks B₀ N (B.ArithGraph.u i) (B.ArithGraph.u j)
-      (B.ArithGraph.u q) (fresh m))) d) :
+      (B.ArithGraph.u q) (B.ArithGraph.fresh m))) d) :
     Out (signs L p v hd)
       (existsC (num m) (checks B₀ N (B.ArithGraph.u i) (B.ArithGraph.u j)
-        (B.ArithGraph.u q) (fresh m))) w (z = beta (F k)) := by
+        (B.ArithGraph.u q) (B.ArithGraph.fresh m))) w (z = beta (F k)) := by
   constructor
   · rintro rfl y e
     apply f.witnessAt hc e
@@ -35,7 +35,7 @@ theorem bodyAnswer (p₁ : lt (num 1) h) (i j q : Fin m)
     obtain ⟨c,ok,tab⟩ := rule.construct xs ys h (delayFour ..)
     obtain ⟨u,hit,gs⟩ := install y (exLow hc).1 ok
     exact ⟨u,hit,validate g hd f rule p₁ (B.ArithGraph.u i) (B.ArithGraph.u j)
-      (B.ArithGraph.u q) (fresh m) ((xs.stable h).alt hit (apart i))
+      (B.ArithGraph.u q) (B.ArithGraph.fresh m) ((xs.stable h).alt hit (apart i))
       ((ys.stable h).alt hit (apart j)) ((zs.stable h).alt hit (apart q)) gs tab (exLow hc).2⟩
   intro bad
   let D := (naturalTest L p d (num i.val) x).both
@@ -47,7 +47,7 @@ theorem bodyAnswer (p₁ : lt (num 1) h) (i j q : Fin m)
   obtain ⟨z,r,no⟩ := own.2.2
   obtain ⟨c,gs⟩ := get u (exLow hc).1
   exact invalidate g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u q)
-    (fresh m) (a.alt hit (apart i)) (b.alt hit (apart j)) (r.alt hit (apart q))
+    (B.ArithGraph.fresh m) (a.alt hit (apart i)) (b.alt hit (apart j)) (r.alt hit (apart q))
     gs no.mp (exLow hc).2
 
 theorem recursionAnswer (p₁ : lt (num 1) h) (i j q : Fin m)

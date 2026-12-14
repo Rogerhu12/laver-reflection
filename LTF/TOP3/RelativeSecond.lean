@@ -73,14 +73,16 @@ theorem secondCollision (T : Table s t) (pos : lt (num 0) h)
     let p := Heredity.finite (Names.finite T pos) (num 0)
     let Q := layer p (num 0)
     let R := Heredity.rows p (num 0) (enlarged T pos)
-    let d := downLayer (k := num 0) p (enlarged T pos) (extraDown T pos)
+    let d : Down (layer p (num 0)) (members p (extra T pos)) :=
+      fun a b l t m => downLayer (k := num 0) p (enlarged T pos) (extraDown T pos) a b l t m
     ∃ a b, Q.ok (S u) a ∧ Q.ok (S u) b ∧
       ∀ j, Row T h j → ∀ F, Front s h (S (S (num 0))) F → le (T.action j (S u)) (F (num 0)) →
         Indistinguishable (lowEq R d) (lowMem R d) F (Q.push j a) (Q.push j b) := by
   obtain ⟨x,y,a,b,t⟩ := second T pos hu m
   let p := Heredity.finite (Names.finite T pos) (num 0)
   let R := Heredity.rows p (num 0) (enlarged T pos)
-  let d := downLayer (k := num 0) p (enlarged T pos) (extraDown T pos)
+  let d : Down (layer p (num 0)) (members p (extra T pos)) :=
+      fun a b l t m => downLayer (k := num 0) p (enlarged T pos) (extraDown T pos) a b l t m
   exact ⟨a,b,t.aa,t.bb,fun j w _ f l =>
     Twins.result R d ((t.move w (lt_of_le_of_lt l (f.bound (zero_le _)))).up l
       (f.bound (zero_le _))) f⟩

@@ -38,11 +38,11 @@ theorem lastYes (i j b a : Fin m)
   obtain ⟨c,g₀,t⟩ := own.2.1
   obtain ⟨y,s⟩ := get u (varLow hc)
   have ar := subLow hc
-  have e := entryAnswer g hd f (B.ArithGraph.u j) (B.ArithGraph.u b) (fresh m)
+  have e := entryAnswer g hd f (B.ArithGraph.u j) (B.ArithGraph.u b) (B.ArithGraph.fresh m)
     (g₀.alt hit (apart j)) (y₀.alt hit (apart b)) s (argL ar)
   apply f.impliesYes ar e
   intro entry
-  exact fun {_} step => (rule.advance (B.ArithGraph.u i) (B.ArithGraph.u a) (fresh m) (x₀.alt hit (apart i))
+  exact fun {_} step => (rule.advance (B.ArithGraph.u i) (B.ArithGraph.u a) (B.ArithGraph.fresh m) (x₀.alt hit (apart i))
     (a₀.alt hit (apart a)) s (argR ar)).1 (t.read entry) step
 
 theorem previousYes (i j a b : Fin m)
@@ -62,12 +62,12 @@ theorem previousYes (i j a b : Fin m)
   obtain ⟨c,g₀,t⟩ := own.2.1
   obtain ⟨y,s⟩ := get u (varLow hc)
   have ar := subLow hc
-  have e := entryAnswer g hd f (B.ArithGraph.u j) (B.ArithGraph.u a) (fresh m)
+  have e := entryAnswer g hd f (B.ArithGraph.u j) (B.ArithGraph.u a) (B.ArithGraph.fresh m)
     (g₀.alt hit (apart j)) (a₀.alt hit (apart a)) s (argL ar)
   apply f.impliesYes ar e
   intro entry
   rw [t.read entry] at s
-  exact lastYes g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u b) (fresh m)
+  exact lastYes g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u b) (B.ArithGraph.fresh m)
     (x₀.alt hit (apart i)) (g₀.alt hit (apart j)) (y₀.alt hit (apart b)) s t (argR ar)
 
 theorem nextYes (i j a : Fin m)
@@ -89,7 +89,7 @@ theorem nextYes (i j a : Fin m)
   apply f.impliesYes ar e
   intro eq
   rw [eq] at s
-  exact previousYes g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u a) (fresh m)
+  exact previousYes g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u a) (B.ArithGraph.fresh m)
     (x₀.alt hit (apart i)) (g₀.alt hit (apart j)) (a₀.alt hit (apart a)) s t (argR ar)
 
 theorem stepsYes (i j b : Fin m)
@@ -112,7 +112,7 @@ theorem stepsYes (i j b : Fin m)
   intro mem
   obtain ⟨n,_,eq⟩ := (H6.History.below ..).mp mem
   rw [eq] at s
-  exact nextYes g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u b) (fresh m)
+  exact nextYes g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u b) (B.ArithGraph.fresh m)
     (x₀.alt hit (apart i)) (g₀.alt hit (apart b)) s t (argR ar)
 
 #print axioms stepsYes

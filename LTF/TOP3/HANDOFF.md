@@ -19,7 +19,7 @@ Root reviewed each complete job log. All six library gates, including both repla
 ## Branches and current checks
 
 integration/TOP-3 retains 30f4c19 plus evidence-only e1b87cf5835701db7d8db9dd44a2fe9639acfecc. integration/TOP-3-internal retains 6ef3e84 plus 42c695b585b2f3ce26b39818f4b90742bae8311b. integration/TOP-3-host retains accepted 584e9a7.
-integration/TOP-3-finite is the joint candidate, preserving accepted Stage and Unit. Parent 6a31a6bf67241c6aa5d813aa26cea6d8ba57e4e4 failed run 49329994893, job 151796221948 at NameLabels, RelationCost, RunScheme, SeparationOpen and NameSetup. This revision fixes these elaborations and adds the reviewed internal activation hierarchy, same-table raw pair/separation, empty-alias obstruction and restricted arithmetic bridge. Complete joint acceptance remains pending.
+integration/TOP-3-finite is the joint candidate, preserving accepted Stage and Unit. Parent 04df7c184502e039df1d258649978b16981964dc failed run 49331409063, job 151801287747 at SeparationBind, RelationApply, RelativeSecond, ActivationWrite, NameSetup and NameStarts. This revision supplies explicit world binders, the rectangular pair bound, remaining arithmetic definability constructors and qualified syntax fresh variables. No statement or budget changes. Complete joint acceptance remains pending.
 
 ## Accepted scope and limits
 
@@ -54,5 +54,5 @@ RelativeLiteral/Apart give old-component readings and delayed literal distinctio
 Extensional equality across layers, its arithmetic bridge, compatible replacement and embedding origins, common ranks and fixed high remain open. Further equality constructions must preserve original height/count and pass both the empty-alias singleton and moved-cut tests. No T18–T29 completion.
 
 ## Coordination
-Owner update 7704919700 is read; complete the owned assignment before directed transfer. Public issue #1 records 7704191562, 7704613753 and 7705243001 (current table and raw-separation scope). TOP-2 update 7703786287 is read; their primitive-level carriers remain withdrawn as rank suppliers and their newer table revision is not used without review. Only the T3-R queue row is edited by fresh CAS; the second TOP-3 heading row is untouched. No direct push to main.
+Owner update 7704919700 is read; complete the owned assignment before directed transfer. Public issue #1 records 7704191562, 7704613753 and 7705243001 and 7705612612 (current table, activation and raw-separation scope). TOP-2 update 7703786287 is read; their primitive-level carriers remain withdrawn as rank suppliers and their newer table revision is not used without review. Only the T3-R queue row is edited by fresh CAS; the second TOP-3 heading row is untouched. No direct push to main.
 The executor retry at 15:44 UTC failed. Authorized small-text API work continues; Lean is confined to Actions. Never accept partial/failed CI or a skipped final comparator as completion.

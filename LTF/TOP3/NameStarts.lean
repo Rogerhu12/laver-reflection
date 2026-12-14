@@ -37,8 +37,8 @@ noncomputable def missing (L : Series T h H l) (p : lt (num 0) h)
 theorem startLabel (B₀ : Binary) (i j : Fin m) :
     (label (B.ArithGraph.starts B₀ i j) : M) = existsC (num m) (existsC (num (m+1))
       (conj (num (B.nm 0 m).code)
-        (conj (label (B.ArithGraph.entry (u₂ j) (B.ArithGraph.u (fresh m)) (fresh (m+1))))
-          (label (B₀ (u₂ i) (fresh (m+1))))))) := by
+        (conj (label (B.ArithGraph.entry (u₂ j) (B.ArithGraph.u (B.ArithGraph.fresh m)) (B.ArithGraph.fresh (m+1))))
+          (label (B₀ (u₂ i) (B.ArithGraph.fresh (m+1))))))) := by
   simp only [B.ArithGraph.starts,existsLabel,conjLabel]
   <;> rfl
 
@@ -72,9 +72,9 @@ theorem startsAnswer (rule : Recipe L p v hd B₀ N x F) (i j : Fin m)
     apply f.someYes h t
     apply f.joinYes l (fun {_} h => (emptyAt g hd f m g₀ (conjLow l).1).1 rfl h)
     apply f.joinYes r
-    · exact fun {_} step => (entryAnswer g hd f (u₂ j) (B.ArithGraph.u (fresh m)) (fresh (m+1))
+    · exact fun {_} step => (entryAnswer g hd f (u₂ j) (B.ArithGraph.u (B.ArithGraph.fresh m)) (B.ArithGraph.fresh (m+1))
         b₁ g₀ y (conjLow r).1).1 read step
-    exact fun {_} step => (rule.seed (u₂ i) (fresh (m+1)) a₀ y (conjLow r).2).1 rfl step
+    exact fun {_} step => (rule.seed (u₂ i) (B.ArithGraph.fresh (m+1)) a₀ y (conjLow r).2).1 rfl step
   intro bad
   let D := (naturalTest L p d (num i.val) x).both
     (missing L p d (num j.val) (num 0) (F (num 0)))
@@ -89,8 +89,8 @@ theorem startsAnswer (rule : Recipe L p v hd B₀ N x F) (i j : Fin m)
   obtain ⟨z,hz⟩ := get u (exLow hc).1
   obtain ⟨y,hy⟩ := get u (exLow h).1
   have emp := emptyAt g hd f m hz (conjLow l).1
-  have seed := rule.seed (u₂ i) (fresh (m+1)) (av.alt e (apart (B.ArithGraph.u i))) hy (conjLow r).2
-  have rd := entryAnswer g hd f (u₂ j) (B.ArithGraph.u (fresh m)) (fresh (m+1))
+  have seed := rule.seed (u₂ i) (B.ArithGraph.fresh (m+1)) (av.alt e (apart (B.ArithGraph.u i))) hy (conjLow r).2
+  have rd := entryAnswer g hd f (u₂ j) (B.ArithGraph.u (B.ArithGraph.fresh m)) (B.ArithGraph.fresh (m+1))
     (b.alt e (apart (B.ArithGraph.u j))) hz hy (conjLow r).1
   apply f.joinNo l
   by_cases zero : z = beta (num 0)

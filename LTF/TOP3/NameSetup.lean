@@ -157,6 +157,12 @@ theorem defined : LTF.I.Translate.PAInd.Defined (M := M) (verified J) := by
       | apply dp_not
       | apply dp_imp
       | apply dp_and
+      | apply dp_eq
+      | apply dp_lt
+      | apply dt_pair
+      | apply dt_add
+      | apply dt_mul
+      | apply dt_pow
       | apply dt_var
       | apply dt_const
   · change DP (fun e : Fin 3 → M => Answer J (e 1) (e 0))
@@ -172,7 +178,11 @@ theorem defined : LTF.I.Translate.PAInd.Defined (M := M) (verified J) := by
       | apply dp_imp
       | apply dp_and
       | apply dp_eq
+      | apply dp_lt
       | apply dt_pair
+      | apply dt_add
+      | apply dt_mul
+      | apply dt_pow
       | apply dt_var
       | apply dt_const
 
