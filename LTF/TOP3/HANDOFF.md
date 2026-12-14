@@ -165,3 +165,9 @@ not prove the fixed high-sign statement. The one-row selected exclusion
 and its connection to these witnesses remain open. Neither a successful
 conditional build nor this alternative Display closes TOP-3 or the
 independent final equivalence.
+
+The c75c177 follow-up passed Padding and then stopped while elaborating
+OffsetSlice.slice's large separation formula. This revision holds that
+formula as an opaque local variable with an equality and supplies the
+formula argument explicitly. Its separation and inclusion hypotheses
+are unchanged; no recursion or heartbeat budget is raised.

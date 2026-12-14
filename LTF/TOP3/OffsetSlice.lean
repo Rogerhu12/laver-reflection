@@ -132,10 +132,14 @@ theorem Filters.slice (F : A.Filters t) (D : A.Presents L R)
   let B' := A.embed F.rise (zero_le t) (le_refl t) B₀
   obtain ⟨_,gb⟩ := (D.typed b).mp typed
   have g : G.W (A.rel t) B' := gb
-  let q := (matrix ordinalTest).body
+  obtain ⟨q,hq⟩ : ∃ q : B.Fm, q = (matrix ordinalTest).body := ⟨_,rfl⟩
+  have comp : A.Inclusions t (B.ZAx.sep q).form := by
+    rw [hq]
+    exact F.ordinalSep
   have valid : B.Valid (A.rel (num 0)) (B.ZAx.sep q).form :=
-    A.validBelow F.rise F.ordinalSep (zero_le t) (sep q)
+    A.validBelow (p := (B.ZAx.sep q).form) F.rise comp (zero_le t) (sep q)
   obtain ⟨d,f⟩ := TOP2.separate (p := q) valid (fun _ => B₀) B₀
+  rw [hq] at f
   have dt := (A.embed F.rise (zero_le t) (le_refl t) d).property
   have row (w : M) : A.edge w d.val ↔ A.edge w b ∧
       ∃ h : A.cut t w, L.Pull (G.Ordinal L.mem) ⟨w,h⟩ := by
