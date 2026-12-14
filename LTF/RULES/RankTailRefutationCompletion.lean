@@ -112,7 +112,7 @@ theorem Good.realizes
       Raises h k columns q chosen old fresh := by
   obtain ⟨fresh,family,matching,_⟩ :=
     Truncate.atomicFamilyFromLow source enough keep left right bigger
-      (good.2.1.lowAt catalog) good.1
+      (Checked.lowAt catalog good.2.1) good.1
   refine ⟨fresh,family,good.2.2.realizes atDegree visible below ?_⟩
   intro c e _ _ small
   exact matching c e (lt_of_lt_of_le small prefix)
