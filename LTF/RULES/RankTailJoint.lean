@@ -50,7 +50,8 @@ theorem rankedUniform (h : M) :
   exact dp_and (maskDef h (dt_var 2) (dt_var 1) (dt_var 0))
     (dp_and
       (app₄ includesUniform (dt_var 4) (dt_var 5) (dt_var 1) (dt_var 0))
-      (app₄ closedUniform (dt_var 3) (dt_var 1) (dt_var 0) (dt_const (num 0))))
+      (app₄ (R := fun r p s (_ : M) => RankPersistent.Closed r p s)
+        closedUniform (dt_var 3) (dt_var 1) (dt_var 0) (dt_const (num 0))))
 
 /-- This is definability in the internal rank, not an external
 induction over standard syntax or standard natural numbers. -/
@@ -59,8 +60,8 @@ theorem jointDefined (h : M) : Definable (Joint h) := by
   apply dp_all
   apply dp_all
   apply dp_imp
-  · exact app₄ (rankedUniform h) (dt_var 2) (dt_var 1) (dt_var 0)
-      (dt_const (num 0))
+  · exact app₄ (R := fun r p s (_ : M) => RankedLive h r p s)
+      (rankedUniform h) (dt_var 2) (dt_var 1) (dt_var 0) (dt_const (num 0))
   · apply dp_all
     apply dp_ex
     exact app₄ (tableDefined h) (dt_var 3) (dt_var 2) (dt_var 1) (dt_var 0)
