@@ -1426,3 +1426,14 @@ ZeroSeed applies that real reading to any original seed with atomic positive ass
 SeedDistributions transports the complete consequent of every actual fresh same-key distribution row back to the original seed assignment. A single-valued syntactic map bounds its internally finite canonical goal code using only the original positive seed, before any later Mask or catalogue. Goals.readingIff proves both directions of the exact finite reduction, and Goals.tableRows consumes one actual shared table to discharge every alias. No goal bit is called a source assertion, and satisfiability of these positive Boolean goals is still open.
 
 The two new modules await remote checks. All three original Origin endpoints remain open and owned by C2-374e.
+
+
+## RULES C2-374e: actual bounded tests, high-negative lift, priced replay (2026-12-14 18:10 UTC)
+
+Run `49355679291`, job `151888718611`, at f6d903ad compiled ZeroSeed. Its sole root error was the namespace spelling `DistSyntax.wfImpChildren` in SeedDistributions; the actual theorem is `DistFresh.wfImpChildren`. This patch corrects that reference without any statement or budget change. The complete last accepted proof remains f3d3e3a until the whole next run passes.
+
+FiniteTests codes genuine failed instantiation/self rows and their internal backwards closure through actual fresh distribution guards. Every edge carries the same named value to one real Next of the original body. The value bound comes from the original catalogue budget and is independent of the later Mask and the derivation code. `exclude` consumes that original positive source, its exact lower slices and one actual matching GlobalFiniteTable. It never obtains a test from an isolated false universal bit; general Boolean-refutation extraction remains open.
+
+NegativeLift encodes an actual lower table, transports its real raw rules, truncates its universal reading and reconstructs all table fields. Every strict lower Boolean hull is preserved on the same original pair cut. `fromJoint` completes a Live seed using a rank bound only on its positive assertions; arbitrarily high negative universals are made false. The clipped Live support and its actual atomic augmentation are constructed, so no new nonemptiness input is hidden. This removes the negative seed maximum from that reduction; the highest-positive step remains open.
+
+SameTrialPricedLines retains each actual suffix as a cost argument. Its concludeAt replays the original accepted translation witnesses and the original host d to the unchanged interpreted output. This is the exact syntactic adapter for a cost-indexed common predicate, not an inhabitant of the old cost-free Origins. No external TOP3 source is imported by this file. All new sources are submitted to normal current-policy CI; no kernel replay is requested. C2-374e retains all three original RULES goals.

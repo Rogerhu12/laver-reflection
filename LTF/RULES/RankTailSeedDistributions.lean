@@ -44,7 +44,7 @@ theorem distributionTail
   have rightEqual : right = otherRight :=
     (pair_inj (pair_inj (pair_inj equal).2).2).1
   subst otherLeft otherRight
-  have wr : WF right := (DistSyntax.wfImpChildren (shape ▸ formed)).2
+  have wr : WF right := (DistFresh.wfImpChildren (shape ▸ formed)).2
   exact ⟨left,right,atom 3 leftKey rightKey,shape,wl,wr,
     implicationKey leftGraph rightGraph,implicationKey aliasLeft aliasRight⟩
 
