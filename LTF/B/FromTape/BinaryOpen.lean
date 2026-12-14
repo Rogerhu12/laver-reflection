@@ -18,8 +18,9 @@ private theorem firstSlot (ne : y ≠ x) (silent : Stable x g)
     (tail : Result x t a b)
     (h : Shift x t (exS y (andS f (andS g a))) s) :
     ∃ m, s = exS y (andS m (andS g b)) ∧ Shift x t f m := by
-  obtain ⟨_,rfl,h⟩ := Change.pullEx ne h
-  obtain ⟨m,n,rfl,hm,hn⟩ := Change.pullConj h
+  obtain ⟨_,rfl,opened⟩ := Change.pullEx (i := y)
+    (a := andS f (andS g a)) ne h
+  obtain ⟨m,n,rfl,hm,hn⟩ := Change.pullConj (a := f) (c := andS g a) opened
   have e := ((silent t).conj tail) n hn
   subst n
   exact ⟨m,rfl,hm⟩
@@ -27,8 +28,8 @@ private theorem firstSlot (ne : y ≠ x) (silent : Stable x g)
 private theorem secondSlot (silent : Stable y f) (tail : Result y t a b)
     (h : Shift y t (andS f (andS g a)) s) :
     ∃ m, s = andS f (andS m b) ∧ Shift y t g m := by
-  obtain ⟨r,_,rfl,hr,h⟩ := Change.pullConj h
-  obtain ⟨m,n,rfl,hm,hn⟩ := Change.pullConj h
+  obtain ⟨r,_,rfl,hr,rest⟩ := Change.pullConj (a := f) (c := andS g a) h
+  obtain ⟨m,n,rfl,hm,hn⟩ := Change.pullConj (a := g) (c := a) rest
   have e := silent t r hr
   have k := tail n hn
   subst r n

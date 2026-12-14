@@ -87,6 +87,7 @@ private theorem aboveParts :
 private theorem readAbove :
     OpenB.aboveω = ex 3 (conj (mem 3 1) (all 4 (iff (mem 4 3) (formalAt 4)))) := by
   rw [aboveParts,readNatural (4 : Fin 5) (by decide)]
+  rfl
 
 def above : Arrow OpenB.aboveω (ex 3 omegaData) := by
   rw [readAbove,omegaData,readOmega]

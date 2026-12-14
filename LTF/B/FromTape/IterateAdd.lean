@@ -174,7 +174,7 @@ private theorem fromAdd (x y z i : T) :
               (Body.read (LaverReflection.inc (LaverReflection.inc
                 (LaverReflection.inc i)) 0))))) := by
   unfold makeAdd
-  rw [fromKitThree]
+  erw [fromKitThree]
   rw [fromBody]
 
 theorem rawAdd_shape : fromB rawAdd = ex 1 (ex 2 (ex 3 (fromB rawBody))) := by

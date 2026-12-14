@@ -29,8 +29,9 @@ variable [IsPA M]
 private theorem moveFirst (rel : R = equal ∨ R = member) (ne : y ≠ x)
     (silent : Stable x g) (h : Shift x t (exS y (andS f (andS g (R x y)))) s) :
     ∃ a, s = exS y (andS a (andS g (R t y))) ∧ Shift x t f a := by
-  obtain ⟨_,rfl,h⟩ := Change.pullEx ne h
-  obtain ⟨a,r,rfl,ha,hr⟩ := Change.pullConj h
+  obtain ⟨_,rfl,opened⟩ := Change.pullEx (i := y)
+    (a := andS f (andS g (R x y))) ne h
+  obtain ⟨a,r,rfl,ha,hr⟩ := Change.pullConj (a := f) (c := andS g (R x y)) opened
   have move : Result x t (R x y) (R t y) :=
     changeRelation rel (.inl ⟨rfl,rfl⟩) (.inr ⟨ne,rfl⟩)
   have e := ((silent t).conj move) r hr
@@ -40,8 +41,8 @@ private theorem moveFirst (rel : R = equal ∨ R = member) (ne : y ≠ x)
 private theorem moveSecond (rel : R = equal ∨ R = member) (ne : x ≠ y)
     (silent : Stable y f) (h : Shift y t (andS f (andS g (R x y))) s) :
     ∃ b, s = andS f (andS b (R x t)) ∧ Shift y t g b := by
-  obtain ⟨a,_,rfl,ha,h⟩ := Change.pullConj h
-  obtain ⟨b,r,rfl,hb,hr⟩ := Change.pullConj h
+  obtain ⟨a,_,rfl,ha,rest⟩ := Change.pullConj (a := f) (c := andS g (R x y)) h
+  obtain ⟨b,r,rfl,hb,hr⟩ := Change.pullConj (a := g) (c := R x y) rest
   have move : Result y t (R x y) (R x t) :=
     changeRelation rel (.inr ⟨ne,rfl⟩) (.inl ⟨rfl,rfl⟩)
   have ea := silent t a ha
