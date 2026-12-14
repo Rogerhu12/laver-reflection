@@ -1061,3 +1061,22 @@ threshold before the future table and its actual representation.
 
 These additions still need this revision's remote gates. The accepted
 checkpoint remains 88f96f3. All three Origin inputs remain open.
+
+## Batch refutation and actual finite image families
+
+BatchRefutationCut keeps the original fixed certificate, critical degree
+and chosen key. Every added key lies at that same degree and the chosen
+key belongs to the batch. The proof preserves all lower/same-degree
+priority bits, discharges the entire checked catalogue using the same
+old reading, and eliminates six of the seven failure classes. The
+remaining literal Used-0 source has degree strictly above q and below r.
+All batch keys must satisfy the actual negative-source exclusion.
+
+ImageFamily constructs finite images from a real member of the original
+response family and a real coded reading of that member. Its arithmetic
+predicate, closure and nonemptiness are proved. An extendible image
+history lifts to an actually extendible original history with a real
+code. The image is not asserted to be an original or checked family.
+Full prefix-preserving image re-encoding and its response consumers are
+being connected separately. The conditional cut and Origin goals remain
+open; these new modules need their own remote verification.
