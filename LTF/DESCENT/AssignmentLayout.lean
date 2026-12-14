@@ -10,7 +10,7 @@ variable {M X : Type} [Ops M] [IsPA M]
 
 theorem lengthUnique {a d l : M} (h : Drops a d (num 0)) (r : Drops a l (num 0)) :
     d = l := by
-  let P := fun j => ∀ a l, Drops a j (num 0) → Drops a l (num 0) → j = l
+  let P := fun (j : M) => ∀ a l : M, Drops a j (num 0) → Drops a l (num 0) → j = l
   have dp : Definable P := by
     have dd : Definable₄ (fun x y z (_ : M) => Drops x y z) := by
       unfold Definable₄ Drops DropClosed mark bit pair S
