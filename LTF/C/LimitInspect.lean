@@ -9,7 +9,7 @@ open Formula EntryCanon
 open Geometry (Rule)
 open AtomicClause (bundle maps comparison)
 open Coordinate (inDomain graphs)
-open WitnessTransfer (matrix matchesAt allFormulas)
+open WitnessTransfer (matchesAt allFormulas)
 set_option maxRecDepth 8192
 
 private theorem freshHere {n : Nat} {Γ : List Formula}
@@ -121,7 +121,7 @@ private def useSide : Rule side result := by
   exact v.intro.proof
 
 def stages := conj (transitive 3) (transitive 4)
-private def instanceData := conj matrix (conj Three.facts (conj stages MemberTest.base))
+private def instanceData := conj WitnessTransfer.matrix (conj Three.facts (conj stages MemberTest.base))
 
 private def onCodes : Rule instanceData (imp codes result) := by
   let Γ := [codes,instanceData]
@@ -151,7 +151,7 @@ private def useThree : Rule assumptions (imp graphs (imp Three.facts result)) :=
   have b := ((Seq.mp.liftTree MemberTest.domain).mp a.first).mp (Seq.top.weak : Seq Γ graphs)
   have n : Seq Γ AtomicClause.num := Alpha.convert t.first (by decide +kernel)
   have g := ((Seq.mp.liftTree WitnessTransfer.derive).mp h.first).spec.mp n
-  have d : Seq (matrix::Γ) result := (Seq.mp.liftTree onMatrix).mp
+  have d : Seq (WitnessTransfer.matrix::Γ) result := (Seq.mp.liftTree onMatrix).mp
     (Seq.pair Seq.top (Seq.pair t.weak (Seq.pair h.second.weak b.weak)))
   exact ((Height.unpack [7,8,9] d (by decide +kernel)).intro.mp g).intro.intro.intro.proof
 
