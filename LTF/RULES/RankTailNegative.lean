@@ -12,15 +12,14 @@ open Tower (names selector)
 open LTF.LA2.Checker (WF)
 open KeyDegree (Degree)
 open RankSlice (Slice)
-open RankPersistent (Closed)
 variable {M : Type} [Ops M] [IsPA M]
 variable {h b r i a e x f p s : M}
 
-theorem appendLowerNegative (source : Mask h b p s) (closed : Closed r p s)
+theorem appendLowerNegative (source : Mask h b p s) (closed : RankPersistent.Closed r p s)
     (wf : WF a) (rank : Degree (atom 4 i a) r)
     (domain : names h x) (selected : chart selector i a e x)
     (next : Next e i x f) (forced : LocalForces p s a f False) :
-    ∃ t, Mask h b p t ∧ Closed (S r) p t ∧ Free.Includes p s p t ∧
+    ∃ t, Mask h b p t ∧ RankPersistent.Closed (S r) p t ∧ Free.Includes p s p t ∧
       mark t (atom 4 i a) e ∧ Slice p r p ∧ Slice t r s := by
   have parentExcluded (g : M) : ¬ (mark p (atom 4 i a) g ∨ mark s (atom 4 i a) g) := by
     intro hit
@@ -66,7 +65,7 @@ theorem appendLowerNegative (source : Mask h b p s) (closed : Closed r p s)
         exact (parentExcluded e (.inl hit)).elim
       · intro _
         exact ⟨x,domain,selected,f,next,p,s,left,right,forced⟩
-  have closed' : Closed (S r) p t := by
+  have closed' : RankPersistent.Closed (S r) p t := by
     intro c g hit
     rcases hit with yes | no
     · exact (closed c g (.inl yes)).mono (le_of_lt (lt_succ_self r))
@@ -86,16 +85,16 @@ theorem appendLowerNegative (source : Mask h b p s) (closed : Closed r p s)
 theorem negativeLower (wf : WF a) (rank : Degree (atom 4 i a) r)
     (domain : names h x) (selected : chart selector i a e x)
     (next : Next e i x f)
-    (bad : ∀ b, ∃ p s, Mask h b p s ∧ Closed r p s ∧
+    (bad : ∀ b, ∃ p s, Mask h b p s ∧ RankPersistent.Closed r p s ∧
       LocalForces p s a f False) :
     ∃ s, Live h (num 0) s ∧ mark s (atom 4 i a) e ∧
       LocalForces (num 0) s (atom 4 i a) e False ∧
       (∀ b, ∃ u v, Mask h b u v ∧ Free.Includes (num 0) s u v ∧
-        Closed (S r) u v) := by
+        RankPersistent.Closed (S r) u v) := by
   obtain ⟨one,singleton⟩ := Diagonal.singleton (atom 4 i a) e
   have marked : mark one (atom 4 i a) e := (singleton _ _).mpr ⟨rfl,rfl⟩
   have extensions (b : M) : ∃ u v, Mask h b u v ∧
-      Free.Includes (num 0) one u v ∧ Closed (S r) u v := by
+      Free.Includes (num 0) one u v ∧ RankPersistent.Closed (S r) u v := by
     obtain ⟨p,s,source,closed,body⟩ := bad b
     obtain ⟨v,mask,low,_,hit,_,_⟩ :=
       appendLowerNegative source closed wf rank domain selected next body

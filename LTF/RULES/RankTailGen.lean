@@ -12,7 +12,6 @@ open Tower (names selector)
 open LTF.LA2.Checker (WF)
 open KeyDegree (Degree)
 open RankSlice (Family Slice)
-open RankPersistent (Closed)
 variable {M : Type} [Ops M] [IsPA M]
 variable {h b r i a e p s u v k : M}
 
@@ -23,8 +22,8 @@ theorem LocalForces.byNegative (hit : mark s a e) : LocalForces p s a e False :=
   fun _ table => iff_of_false ((table.1.self).2 hit) id
 
 theorem mergeClosed (left : Mask h b p s) (right : Mask h b u v)
-    (lowLeft : Closed r p s) (lowRight : Closed r u v) :
-    ∃ t w, Mask h b t w ∧ Closed r t w ∧
+    (lowLeft : RankPersistent.Closed r p s) (lowRight : RankPersistent.Closed r u v) :
+    ∃ t w, Mask h b t w ∧ RankPersistent.Closed r t w ∧
       Free.Includes p s t w ∧ Free.Includes u v t w := by
   obtain ⟨q,z,joined,first,second⟩ := merge left right
   obtain ⟨t,positive⟩ := RankSlice.clip q r
@@ -41,13 +40,13 @@ theorem mergeClosed (left : Mask h b p s) (right : Mask h b u v)
     exact negative.keeps (lowRight c f (.inr hit)) (second.2 c f hit)
 
 def LowerBatch (h b r i a e k : M) :=
-  ∃ p s, Mask h b p s ∧ Closed r p s ∧
+  ∃ p s, Mask h b p s ∧ RankPersistent.Closed r p s ∧
     ∀ x, lt x k → (lt x b ∨ chart selector i a e x) → names h x →
       ∃ f, Next e i x f ∧ LocalForces p s a f True
 
 theorem lowerBatchDefined (h b r i a e : M) :
     Definable (LowerBatch h b r i a e) := by
-  unfold Definable LowerBatch Closed
+  unfold Definable LowerBatch RankPersistent.Closed
   repeat' first
     | apply maskDef h
     | apply app₁ (RankSlice.familyDefined r)
@@ -67,7 +66,7 @@ theorem lowerBatchDefined (h b r i a e : M) :
 
 theorem collectLower (k : M)
     (good : ∀ x, names h x → ∀ f, Next e i x f →
-      ∃ p s, Mask h b p s ∧ Closed r p s ∧ LocalForces p s a f True) :
+      ∃ p s, Mask h b p s ∧ RankPersistent.Closed r p s ∧ LocalForces p s a f True) :
     LowerBatch h b r i a e k := by
   apply induction_on k (lowerBatchDefined h b r i a e)
   · refine ⟨num 0,num 0,Mask.empty h b,?_,?_⟩
@@ -119,11 +118,11 @@ theorem Row.keep {c f t w : M} (row : Row h b p s c f)
         (negative no)
       exact ⟨x,domain,allowed,g,next,forced.mono more⟩
 
-theorem appendLowerParent (source : Mask h b p s) (closed : Closed r p s)
+theorem appendLowerParent (source : Mask h b p s) (closed : RankPersistent.Closed r p s)
     (wf : WF a) (rank : Degree (atom 4 i a) r)
     (responses : ∀ x, (lt x b ∨ chart selector i a e x) → names h x →
       ∃ f, Next e i x f ∧ LocalForces p s a f True) :
-    ∃ t, Mask h b t s ∧ Closed (S r) t s ∧ Free.Includes p s t s ∧
+    ∃ t, Mask h b t s ∧ RankPersistent.Closed (S r) t s ∧ Free.Includes p s t s ∧
       mark t (atom 4 i a) e ∧ Slice t r p ∧ Slice s r s := by
   have parentExcluded (f : M) : ¬ (mark p (atom 4 i a) f ∨ mark s (atom 4 i a) f) := by
     intro hit
@@ -170,7 +169,7 @@ theorem appendLowerParent (source : Mask h b p s) (closed : Closed r p s)
         exact ⟨f,next,p,s,left,right,forced⟩
       · intro hit
         exact (parentExcluded e (.inr hit)).elim
-  have closed' : Closed (S r) t s := by
+  have closed' : RankPersistent.Closed (S r) t s := by
     intro c f hit
     rcases hit with yes | no
     · rcases (joined c f).mp yes with old | extra
@@ -191,15 +190,15 @@ theorem appendLowerParent (source : Mask h b p s) (closed : Closed r p s)
 degree. The conclusion supplies a fixed persistent parent mark. -/
 theorem genLower (wf : WF a) (rank : Degree (atom 4 i a) r)
     (good : ∀ x, names h x → ∀ f, Next e i x f → ∀ b,
-      ∃ p s, Mask h b p s ∧ Closed r p s ∧ LocalForces p s a f True) :
+      ∃ p s, Mask h b p s ∧ RankPersistent.Closed r p s ∧ LocalForces p s a f True) :
     ∃ p, Live h p (num 0) ∧ mark p (atom 4 i a) e ∧
       LocalForces p (num 0) (atom 4 i a) e True ∧
       (∀ b, ∃ u v, Mask h b u v ∧ Free.Includes p (num 0) u v ∧
-        Closed (S r) u v) := by
+        RankPersistent.Closed (S r) u v) := by
   obtain ⟨one,singleton⟩ := Diagonal.singleton (atom 4 i a) e
   have marked : mark one (atom 4 i a) e := (singleton _ _).mpr ⟨rfl,rfl⟩
   have extensions (b : M) : ∃ u v, Mask h b u v ∧
-      Free.Includes one (num 0) u v ∧ Closed (S r) u v := by
+      Free.Includes one (num 0) u v ∧ RankPersistent.Closed (S r) u v := by
     let limit := Tower.lim (S (S (add e a)))
     obtain ⟨p,s,source,closed,answers⟩ :=
       collectLower (b := b) (r := r) (add b limit)
@@ -233,7 +232,7 @@ theorem genRaw {o : M} (wf : WF a) (checked : LA2.Checker.Cases o a)
       LocalForces p (num 0) (atom 4 i a) e True := by
   obtain ⟨r,rank⟩ := KeyDegree.total (atom 4 i a)
   have good (x : M) (_ : names h x) (f : M) (_ : Next e i x f) (b : M) :
-      ∃ p s, Mask h b p s ∧ Closed r p s ∧ LocalForces p s a f True := by
+      ∃ p s, Mask h b p s ∧ RankPersistent.Closed r p s ∧ LocalForces p s a f True := by
     refine ⟨num 0,num 0,Mask.empty h b,?_,?_⟩
     · intro c g hit
       exact hit.elim (fun yes => (not_lt_zero _ (Names.bit_lt yes)).elim)
