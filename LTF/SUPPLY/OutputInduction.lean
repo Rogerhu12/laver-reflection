@@ -25,7 +25,7 @@ def PrimitiveCode (p : M) : Prop :=
 /-- The exact remaining constructor step; all child codes must be
 strictly smaller in the supplied PA model. -/
 def PrimitiveStep : Prop :=
-  ∀ p, (∀ q, lt q p → CodeReads q) → PrimitiveCode p → CodeReads p
+  ∀ (p : M), (∀ q, lt q p → CodeReads q) → PrimitiveCode p → CodeReads p
 
 variable [IsPA M]
 
@@ -118,11 +118,11 @@ theorem translatedLeafShape {c d leaf : M}
     (h : Derived program (matrixRow c d (unary 2 leaf)))
     (primitive : Free.Leaf leaf) : ∃ i q, leaf = bin 4 i q := by
   rcases negativeMatrixShape h with ⟨p,q,shape⟩ | shape
-  · obtain ⟨i,j,at⟩ := primitive
-    rcases at with at | at | at
-    · exact (tagClash (i := 3) (j := 0) (by decide) (shape.symm.trans at)).elim
-    · exact (tagClash (i := 3) (j := 1) (by decide) (shape.symm.trans at)).elim
-    · exact (tagClash (i := 3) (j := 4) (by decide) (shape.symm.trans at)).elim
+  · obtain ⟨i,j,leafShape⟩ := primitive
+    rcases leafShape with leafShape | leafShape | leafShape
+    · exact (tagClash (i := 3) (j := 0) (by decide) (shape.symm.trans leafShape)).elim
+    · exact (tagClash (i := 3) (j := 1) (by decide) (shape.symm.trans leafShape)).elim
+    · exact (tagClash (i := 3) (j := 4) (by decide) (shape.symm.trans leafShape)).elim
   · exact shape
 
 /-- At a Boolean target, every translated primitive leaf used by

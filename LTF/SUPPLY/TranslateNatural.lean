@@ -44,15 +44,38 @@ private def naturalCode : M :=
 private theorem distinct {i j : Nat} (different : i ≠ j) :
     (num i : M) ≠ num j := fun eq => different (num_inj.mp eq)
 
+private def encoded : B.Fm → M
+  | .eq i j => atom 0 (num i) (num j)
+  | .mem i j => atom 1 (num i) (num j)
+  | .neg a => negCode (encoded a)
+  | .imp a b => atom 3 (encoded a) (encoded b)
+  | .all i a => atom 4 (num i) (encoded a)
+
+/-- Keep the enormous numeral code symbolic. Only its constructor
+equations are transported through the PA numeral interpretation. -/
+private theorem encodedCode (a : B.Fm) : (num a.code : M) = encoded a := by
+  induction a with
+  | eq i j => exact Readback.binary 0 i j
+  | mem i j => exact Readback.binary 1 i j
+  | neg a ih =>
+    rw [B.Fm.code,Readback.unary,ih]
+    rfl
+  | imp a b ih jh =>
+    rw [B.Fm.code,Readback.binary,ih,jh]
+    rfl
+  | all i a ih =>
+    rw [B.Fm.code,Readback.binary,ih]
+    rfl
+
 private theorem label :
     (num (B.ArithGraph.natural (m := 1) 0).body.code : M) = naturalCode := by
   have eq : (B.ArithGraph.natural (m := 1) 0).body = B.X.natFm 0 :=
     (B.Fm.subCA_eq_sub (B.Fm.safe_self 0 _)).trans (B.Fm.sub_self 0 _)
-  rw [eq]
-  simp only [B.X.natFm,B.X.natAt,B.X.base,B.X.step,B.X.member,B.X.eval,
-    B.emptyAt,B.succAt,B.ZFHelpers.iffF,B.ZFHelpers.andF,B.ZFHelpers.orF,
-    B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons]
-  <;> rfl
+  calc
+    (num (B.ArithGraph.natural (m := 1) 0).body.code : M) =
+        encoded (B.ArithGraph.natural (m := 1) 0).body := encodedCode _
+    _ = encoded (B.X.natFm 0) := congrArg encoded eq
+    _ = naturalCode := rfl
 
 private theorem betaLE (bound : le j k) : le (beta j) (beta k) := by
   rw [beta,beta,Names.numeral_label,Names.numeral_label]
@@ -96,9 +119,10 @@ private theorem negativeBase (set : Lookup e (num 3) s)
     (missing : ¬ Names.mem (beta (num 0)) s) :
     Free.Negative (names h) (chart selector) baseCode e := by
   obtain ⟨u,next⟩ := Choice.nextExists e (num 4) (beta (num 0))
-  apply Free.negativeAll (Names.finite_dom _ _)
+  apply Free.negativeAll (D := names h) (W := chart selector)
+    (Names.finite_dom (num 0) h)
     (Free.Infinity.zeroAllowed (num 4) _ e) next
-  apply Free.Intro.denyImp (emptyPositive next.1.1)
+  apply Free.Intro.denyImp (emptyPositive (h := h) next.1.1)
   exact (Free.membership next.1.1
     (next.1.2 (num 3) (distinct (by decide : 3 ≠ 4)) _ set)).2.mpr missing
 
@@ -107,16 +131,18 @@ private theorem negativeStep (current : Lookup e (num 0) (beta k))
     (before : Names.mem (beta j) s) (missing : ¬ Names.mem (beta (S j)) s) :
     Free.Negative (names h) (chart selector) stepCode e := by
   obtain ⟨u,first⟩ := Choice.nextExists e (num 4) (beta j)
-  apply Free.negativeAll (Names.finite_dom _ _)
+  apply Free.negativeAll (D := names h) (W := chart selector)
+    (Names.finite_dom j h)
     (selectedBelow _ (num 4) bound current) first
   have setFirst := first.1.2 (num 3) (distinct (by decide : 3 ≠ 4)) _ set
   apply Free.Intro.denyImp ((Free.membership first.1.1 setFirst).1.mpr before)
   obtain ⟨v,second⟩ := Choice.nextExists u (num 5) (beta (S j))
-  apply Free.negativeAll (Names.finite_dom _ _)
+  apply Free.negativeAll (D := names h) (W := chart selector)
+    (Names.finite_dom (S j) h)
     (Free.Infinity.nextAllowed (num 5) _ first.1.1) second
   have left := second.1.2 (num 4) (distinct (by decide : 4 ≠ 5)) _ first.1.1
   have setSecond := second.1.2 (num 3) (distinct (by decide : 3 ≠ 5)) _ setFirst
-  apply Free.Intro.denyImp (successorPositive left second.1.1)
+  apply Free.Intro.denyImp (successorPositive (h := h) left second.1.1)
   exact (Free.membership second.1.1 setSecond).2.mpr missing
 
 /-- The finite compiler template holds positively at every internal numeral. -/
@@ -143,7 +169,8 @@ theorem template (current : Lookup e (num 0) (beta k)) :
 theorem positive (d i : M) (current : Lookup e (high d) (beta i)) :
     Pos (natural (high d)) e := by
   obtain ⟨u,next⟩ := Choice.nextExists e (num 0) (beta i)
-  apply Free.Intro.witness (Names.finite_dom _ _)
+  apply Free.Intro.witness (D := names (num 0)) (W := chart selector)
+    (Names.finite_dom i (num 0))
     (Tower.available _ _ e (high d) (beta i) current) next
   apply Free.Intro.both
   · have old := next.1.2 (high d) (TranslatePositive.high_ne_low d 0 (by decide)) _ current
