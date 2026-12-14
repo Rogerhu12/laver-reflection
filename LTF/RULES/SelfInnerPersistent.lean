@@ -51,10 +51,10 @@ theorem Live.counter
     ∃ x, names h x ∧ chart selector i y e x ∧ ∃ v, Next e i x v ∧
       Negative (names h) (chart selector) y v := by
   let limit := Tower.lim (S (S (add e y)))
-  have mono : ∀ x b k, le k b → counter selector h i y e x b → counter selector h i y e x k := by
+  have mono : ∀ x b k, le k b → _root_.LTF.RULES.SelfInner.counter selector h i y e x b → _root_.LTF.RULES.SelfInner.counter selector h i y e x k := by
     rintro x b k l ⟨d,t,v,n,p,s,f,a⟩
     exact ⟨d,t,v,n,p,s,weakenBound f l,a⟩
-  have allB (b) : ∃ x, lt x limit ∧ counter selector h i y e x b := by
+  have allB (b) : ∃ x, lt x limit ∧ _root_.LTF.RULES.SelfInner.counter selector h i y e x b := by
     obtain ⟨u,v,mask,keep⟩ := live b
     have hit := keep.2 (atom 4 i y) e marked
     obtain ⟨x,domain,can,z,next,body⟩ :=
