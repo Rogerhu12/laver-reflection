@@ -12,7 +12,8 @@ namespace LTF.UG2
 open LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 (Rule)
 open LTF.U1.Geometry
-open Height (F D i V small j K traceData)
+open Height (F D i V small j K)
+open GuardedDrop (traceData)
 open Descent (edge)
 open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 32768
@@ -83,7 +84,10 @@ private def lifted : Seq Γ target := by
   have p := e.mp t.second.second.first
   have w := (Seq.mp.liftTree HighWindow.agreement).mp
     (Seq.pair m (Seq.pair h (Seq.pair x (Seq.pair o (Seq.pair k r)))))
-  have z : Seq Γ traceData := Seq.pair h.first
+  have basis : Seq Γ Column.basis := Seq.pair m.first m.second.second
+  have guards := (Seq.mp.liftTree Column.sourceGuard).mp basis
+  have g : Seq Γ (Height.clean 3) := (guards.spec.spec.mp m.second.first).first
+  have z : Seq Γ traceData := Seq.pair (Seq.pair g h.first)
     (Seq.pair p.first (Seq.pair p.second (Seq.pair x.second.second.second.second.second w)))
   have a2 : Seq Γ lower :=
     ((((Seq.mp.liftTree HighProof.decrease).mp m.first).mp h).mp x).mp t.second.second.first

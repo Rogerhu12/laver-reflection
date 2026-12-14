@@ -6,10 +6,17 @@ namespace LTF.UG2.GuardedDrop
 open LTF.C.Hilbert LTF.C.Hilbert.Formula
 open Descent (edge H R A I)
 open Height (cut tests clean cell pairAt keep D B T K V F lookup describes
-  inSquare traceData available ordinalData gamma target data)
+  inSquare available ordinalData gamma target data)
 open LTF.U1 (Rule)
 open LTF.U1.Geometry (ticket request interpolationBody ready)
 set_option maxRecDepth 8192
+
+/-- C2's guarded trace bundle, written out to keep this column proof
+usable with both versions of the surrounding height argument. -/
+def traceData := conj (conj (clean 3) (conj (mem F Height.pool) (describes D 3 F)))
+  (conj (mem K Height.pool)
+  (conj (all 15 (imp (mem 15 D) (mem 15 V)))
+  (conj (describes V B K) (conj Height.filled Height.compatible))))
 
 private theorem fresh {n : Nat} {Γ : List Formula}
     (h : Γ.all (fun p => !p.occurs n) = true) : Fresh n Γ := by

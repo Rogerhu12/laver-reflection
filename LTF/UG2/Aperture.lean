@@ -10,7 +10,7 @@ open LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Geometry
 open Height (D tests inSquare block)
 open Agreement (level)
-open Relation (fresh)
+open LTF.UG2.Relation (fresh)
 open Focus (sub)
 open TransferImage (pairs)
 
@@ -37,7 +37,8 @@ def included : Rule layered CommonLevel.included := by
 
 def levels := all 81 (imp (level 81)
   (conj (mem 81 D) (conj (sub 81 D) (tests 81 pairs))))
-def basics : Rule layered levels := by
+private def pointBasics : Seq [level 121,layered]
+    (conj (mem 121 D) (conj (sub 121 D) (tests 121 pairs))) := by
   have h : Seq [level 121,layered] layered := Seq.top.weak
   have a := ((Seq.mp.liftTree NestedLevels.levelsInside).mp h).spec.mp Seq.top
   have b : Seq [level 121,layered] (imp (level 121) (sub 121 D)) :=
@@ -49,7 +50,15 @@ def basics : Rule layered levels := by
   have s : Seq [inSquare 121,level 121,layered] (inSquare 121) := Seq.top
   have m := f.weak.spec.spec.mp (Seq.pair (u.weak.mp s.first) (v.weak.mp s.second))
   have w := Seq.gen 15 (Seq.gen 16 m.intro (fresh (by decide))) (fresh (by decide))
-  have t := Seq.gen 121 (Seq.pair a (Seq.pair d w)).intro (fresh (by decide))
+  exact Seq.pair a (Seq.pair d w)
+
+private def quantifiedBasics : Rule layered (all 121 (imp (level 121)
+    (conj (mem 121 D) (conj (sub 121 D) (tests 121 pairs))))) :=
+  (Seq.gen 121 pointBasics.intro (fresh (by decide))).intro.proof
+
+def basics : Rule layered levels := by
+  have h : Seq [layered] layered := Seq.top
+  have t := (Seq.mp.liftTree quantifiedBasics).mp h
   exact (rename t (q := levels) (by decide)).intro.proof
 
 def containment := conj (mem 60 61) (sub 60 61)
@@ -152,20 +161,24 @@ private def gather : Rule (conj layered rooms) choice := by
   have z := Height.unpack [62,63,64,65] y (by decide)
   exact (z.intro.mp (Seq.mp.liftTree collect)).intro.proof
 
-def build : Rule layered (tests D choice) := by
+private def lowerData := conj (level 60) (conj (mem 60 D) (inSquare 60))
+
+private def commonChoice : Seq [inSquare D,layered] (ex 60 lowerData) := by
+  have h : Seq [inSquare D,layered] layered := Seq.top.weak
+  exact rename (((Seq.mp.liftTree Common.common).mp h).spec.spec.mp Seq.top) (by decide)
+
+private def buildAt : Seq [inSquare D,layered] choice := by
   let Γ := [inSquare D,layered]
   have h : Seq Γ layered := Seq.top.weak
-  let lower := conj (level 60) (conj (mem 60 D) (inSquare 60))
-  have u : Seq Γ (ex 60 lower) :=
-    rename (((Seq.mp.liftTree Common.common).mp h).spec.spec.mp Seq.top) (by decide)
-  have d : Seq Γ choice := by
-    apply Seq.obtainEx u _ (fresh (by decide)) (by decide)
-    have k : Seq (lower::Γ) lower := Seq.top
-    have f := ((Seq.mp.liftTree LTF.UG2.Envelope.build).mp h.weak).spec.mp k.first
-    apply Seq.obtainEx f _ (fresh (by decide)) (by decide)
-    have t : Seq (LTF.UG2.Envelope.bound::lower::Γ) rooms :=
-      Seq.pair k.second.second.weak (Seq.pair k.first.weak Seq.top)
-    exact (Seq.mp.liftTree gather).mp (Seq.pair h.weak.weak t)
-  exact (Seq.gen 15 (Seq.gen 16 d.intro (fresh (by decide))) (fresh (by decide))).intro.proof
+  apply Seq.obtainEx commonChoice _ (fresh (by decide)) (by decide)
+  have k : Seq (lowerData::Γ) lowerData := Seq.top
+  have f := ((Seq.mp.liftTree LTF.UG2.Envelope.build).mp h.weak).spec.mp k.first
+  apply Seq.obtainEx f _ (fresh (by decide)) (by decide)
+  have t : Seq (LTF.UG2.Envelope.bound::lowerData::Γ) rooms :=
+    Seq.pair k.second.second.weak (Seq.pair k.first.weak Seq.top)
+  exact (Seq.mp.liftTree gather).mp (Seq.pair h.weak.weak t)
+
+def build : Rule layered (tests D choice) :=
+  (Seq.gen 15 (Seq.gen 16 buildAt.intro (fresh (by decide))) (fresh (by decide))).intro.proof
 
 end LTF.UG2.Aperture

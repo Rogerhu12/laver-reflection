@@ -19,12 +19,12 @@ private def situation := conj Closure.origin (acts 3 41 3)
 private def record := conj (clean 3) (describes D 3 K)
 private def nextHeight := ex 2 (conj (mem 2 1) (edge H 3 2))
 
-private def identify : Rule (conj situation Height.traceData) record := by
-  let p := conj situation Height.traceData
+private def identify : Rule (conj situation GuardedDrop.traceData) record := by
+  let p := conj situation GuardedDrop.traceData
   have h : Seq [p] p := Seq.top
   have o := h.first.first
   have r := (Seq.mp.liftTree Query.compare).mp (Seq.pair o.first.first.first.first.first
-    (Seq.pair o.second.second.second h.second.first.second))
+    (Seq.pair o.second.second.second h.second.first.second.second))
   have a := (Seq.mp.liftTree GuardedDrop.readImage.intro.proof).mp h.second
   have b := (Seq.mp.liftTree GuardedDrop.onDomain.intro.proof).mp h.second
   have t : Seq [inSquare D,p] (inSquare D) := Seq.top

@@ -95,31 +95,48 @@ def align {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
     (e : Alpha.check 112 p q = true) : Seq Γ q :=
   (Seq.mp.liftTree (Alpha.sound 112 p q e)).mp d
 
-private def consecutive (s : Supply) : Rule context
-    (conj (Height.block [82,83] first) (Height.block [84,85] second)) := by
-  let t := Tree.generalize 86 (Tree.generalize 87 s)
+private def supplyRule (s : Supply) :=
+  Tree.generalize 86 (Tree.generalize 87 s)
+
+/-- Construct each successor separately so that the substitution and
+alpha-conversion certificates are checked with the default elaboration budget. -/
+private def value82 (s : Supply) : Seq [context] (ex 82 (step 80 81 82)) := by
   have h : Seq [context] context := Seq.top
-  have f82 : Seq [context] (imp context (ex 88 (step 80 81 88))) :=
-    ((Seq.mp.liftTree t).inst 80 (by decide +kernel)).inst 81 (by decide +kernel)
-  have v82 : Seq [context] (ex 82 (step 80 81 82)) := align (f82.mp h) (by decide +kernel)
-  have f83 : Seq [context] (imp context (ex 88 (step 81 80 88))) :=
-    ((Seq.mp.liftTree t).inst 81 (by decide +kernel)).inst 80 (by decide +kernel)
-  have v83 : Seq [context] (ex 83 (step 81 80 83)) := align (f83.mp h) (by decide +kernel)
-  have f84 : Seq [context] (imp context (ex 88 (step 82 83 88))) :=
-    ((Seq.mp.liftTree t).inst 82 (by decide +kernel)).inst 83 (by decide +kernel)
-  have v84 : Seq [context] (ex 84 (step 82 83 84)) := align (f84.mp h) (by decide +kernel)
-  have f85 : Seq [context] (imp context (ex 88 (step 83 82 88))) :=
-    ((Seq.mp.liftTree t).inst 83 (by decide +kernel)).inst 82 (by decide +kernel)
-  have v85 : Seq [context] (ex 85 (step 83 82 85)) := align (f85.mp h) (by decide +kernel)
-  have p : Seq [context] (Height.block [82,83] first) := by
-    apply Seq.obtainEx v82 _ (clearSlots (by decide +kernel)) (by decide +kernel)
-    apply Seq.obtainEx v83.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
-    exact Seq.witness 82 (Seq.witness 83 (Seq.pair Seq.top.weak Seq.top))
-  have q : Seq [context] (Height.block [84,85] second) := by
-    apply Seq.obtainEx v84 _ (clearSlots (by decide +kernel)) (by decide +kernel)
-    apply Seq.obtainEx v85.weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
-    exact Seq.witness 84 (Seq.witness 85 (Seq.pair Seq.top.weak Seq.top))
-  exact (Seq.pair p q).intro.proof
+  have f : Seq [context] (imp context (ex 88 (step 80 81 88))) :=
+    ((Seq.mp.liftTree (supplyRule s)).inst 80 (by decide +kernel)).inst 81 (by decide +kernel)
+  exact align (f.mp h) (by decide +kernel)
+
+private def value83 (s : Supply) : Seq [context] (ex 83 (step 81 80 83)) := by
+  have h : Seq [context] context := Seq.top
+  have f : Seq [context] (imp context (ex 88 (step 81 80 88))) :=
+    ((Seq.mp.liftTree (supplyRule s)).inst 81 (by decide +kernel)).inst 80 (by decide +kernel)
+  exact align (f.mp h) (by decide +kernel)
+
+private def value84 (s : Supply) : Seq [context] (ex 84 (step 82 83 84)) := by
+  have h : Seq [context] context := Seq.top
+  have f : Seq [context] (imp context (ex 88 (step 82 83 88))) :=
+    ((Seq.mp.liftTree (supplyRule s)).inst 82 (by decide +kernel)).inst 83 (by decide +kernel)
+  exact align (f.mp h) (by decide +kernel)
+
+private def value85 (s : Supply) : Seq [context] (ex 85 (step 83 82 85)) := by
+  have h : Seq [context] context := Seq.top
+  have f : Seq [context] (imp context (ex 88 (step 83 82 88))) :=
+    ((Seq.mp.liftTree (supplyRule s)).inst 83 (by decide +kernel)).inst 82 (by decide +kernel)
+  exact align (f.mp h) (by decide +kernel)
+
+private def firstExists (s : Supply) : Seq [context] (Height.block [82,83] first) := by
+  apply Seq.obtainEx (value82 s) _ (clearSlots (by decide +kernel)) (by decide +kernel)
+  apply Seq.obtainEx (value83 s).weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
+  exact Seq.witness 82 (Seq.witness 83 (Seq.pair Seq.top.weak Seq.top))
+
+private def secondExists (s : Supply) : Seq [context] (Height.block [84,85] second) := by
+  apply Seq.obtainEx (value84 s) _ (clearSlots (by decide +kernel)) (by decide +kernel)
+  apply Seq.obtainEx (value85 s).weak _ (clearSlots (by decide +kernel)) (by decide +kernel)
+  exact Seq.witness 84 (Seq.witness 85 (Seq.pair Seq.top.weak Seq.top))
+
+private def consecutive (s : Supply) : Rule context
+    (conj (Height.block [82,83] first) (Height.block [84,85] second)) :=
+  (Seq.pair (firstExists s) (secondExists s)).intro.proof
 
 def fixedPoint (s : Supply) (m : Monotone) : Rule env (Height.block [80,81] (fixed 80 81)) := by
   have h : Seq [limitData,env] limitData := Seq.top

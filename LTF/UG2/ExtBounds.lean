@@ -19,41 +19,94 @@ def bounds := conj (neg (mem 27 30)) (conj (sub 30 91)
 
 private def source (i v : Nat) := ((conj OpenB.low OpenB.domainStage).change 1 i).change 3 v
 
-def recover : Rule layered bounds := by
+private def lowerSource : Rule layered (source 27 30) := by
   have h : Seq [layered] layered := Seq.top
-  have l := h.first.second.first
   have m := h.second.first
   have t := h.second.second
-  have a : Seq [layered] (source 27 30) := align (Seq.pair m.first t.first) (by decide)
-  have b : Seq [layered] (source 90 91) := align (Seq.pair m.second.second t.second.first) (by decide)
+  have a : Seq [layered] (source 27 30) :=
+    align (Seq.pair m.first t.first) (by decide)
+  exact a.intro.proof
+
+private def middleSource : Rule layered (source 90 91) := by
+  have h : Seq [layered] layered := Seq.top
+  have m := h.second.first
+  have t := h.second.second
+  have b : Seq [layered] (source 90 91) :=
+    align (Seq.pair m.second.second t.second.first) (by decide)
+  exact b.intro.proof
+
+private def outerSource : Rule layered (source 82 84) := by
+  have h : Seq [layered] layered := Seq.top
+  have l := h.first.second.first
   have c : Seq [layered] (source 82 84) :=
     align (Seq.pair l.first l.second.second.second.second.first) (by decide)
-  have r : Seq [layered] (imp (source 27 30) (neg (mem 27 30))) :=
+  exact c.intro.proof
+
+private def lowerMissing : Rule (source 27 30) (neg (mem 27 30)) := by
+  have h : Seq [] (imp (source 27 30) (neg (mem 27 30))) :=
     ((Seq.mp.liftTree (Tree.generalize 1 (Tree.generalize 3 HeightGap.domain))).inst 27
       (by decide)).inst 30 (by decide)
-  have s : Seq [layered] (imp (source 90 91) (Endpoint.trans 91)) :=
+  exact h.proof
+
+private def middleTrans : Rule (source 90 91) (Endpoint.trans 91) := by
+  have h : Seq [] (imp (source 90 91) (Endpoint.trans 91)) :=
     ((Seq.mp.liftTree (Tree.generalize 1 (Tree.generalize 3 OpenB.transitiveDomain))).inst 90
       (by decide)).inst 91 (by decide)
-  have u : Seq [layered] (imp (source 90 91) (FixedCut.facts 90 91)) :=
+  exact h.proof
+
+private def middleFixed : Rule (source 90 91) (FixedCut.facts 90 91) := by
+  have h : Seq [] (imp (source 90 91) (FixedCut.facts 90 91)) :=
     ((Seq.mp.liftTree (Tree.generalize 1 (Tree.generalize 3 FixedCut.domain))).inst 90
       (by decide)).inst 91 (by decide)
-  have v : Seq [layered] (imp (source 82 84) (FixedCut.facts 82 84)) :=
+  exact h.proof
+
+private def outerFixed : Rule (source 82 84) (FixedCut.facts 82 84) := by
+  have h : Seq [] (imp (source 82 84) (FixedCut.facts 82 84)) :=
     ((Seq.mp.liftTree (Tree.generalize 1 (Tree.generalize 3 FixedCut.domain))).inst 82
       (by decide)).inst 84 (by decide)
-  have w : Seq [layered] (imp (source 82 84) (InternalCut.conclusion 84)) :=
+  exact h.proof
+
+private def outerInternal : Rule (source 82 84) (InternalCut.conclusion 84) := by
+  have h : Seq [] (imp (source 82 84) (InternalCut.conclusion 84)) :=
     ((Seq.mp.liftTree (Tree.generalize 1 (Tree.generalize 3 InternalCut.domain))).inst 82
       (by decide)).inst 84 (by decide)
-  have tr := s.mp b
+  exact h.proof
+
+private def lowerSubset : Rule layered (sub 30 91) := by
+  have h : Seq [layered] layered := Seq.top
+  have tr := (Seq.mp.liftTree middleTrans).mp ((Seq.mp.liftTree middleSource).mp h)
   have inc : Seq [layered] (imp (mem 30 91) (sub 30 91)) :=
     Alpha.convert (tr.inst 30 (by decide)) (by decide)
+  exact (inc.mp h.second.second.second.second.first).intro.proof
+
+private def endpointMember : Rule layered (mem 27 91) := by
+  have h : Seq [layered] layered := Seq.top
   have e : Seq [layered] (mem 27 90) :=
     h.first.second.second.second.second.second.second.second.second.first
+  have fixed := (Seq.mp.liftTree middleFixed).mp ((Seq.mp.liftTree middleSource).mp h)
   have f : Seq [layered] (imp (mem 27 90) (mem 27 91)) :=
-    (u.mp b).first.inst 27 (by decide)
-  have y : Seq [layered] (sub 90 91) := Alpha.convert (u.mp b).first (by decide)
-  exact (Seq.pair (r.mp a) (Seq.pair (inc.mp t.second.second.first)
-    (Seq.pair (f.mp e) (Seq.pair y (Seq.pair tr (Seq.pair t.second.second.second
-      (Seq.pair (v.mp c).second.first (w.mp c).first))))))).intro.proof
+    fixed.first.inst 27 (by decide)
+  exact (f.mp e).intro.proof
+
+private def middleSubset : Rule layered (sub 90 91) := by
+  have h : Seq [layered] layered := Seq.top
+  have fixed := (Seq.mp.liftTree middleFixed).mp ((Seq.mp.liftTree middleSource).mp h)
+  have y : Seq [layered] (sub 90 91) := Alpha.convert fixed.first (by decide)
+  exact y.intro.proof
+
+def recover : Rule layered bounds := by
+  have h : Seq [layered] layered := Seq.top
+  have a := (Seq.mp.liftTree lowerMissing).mp ((Seq.mp.liftTree lowerSource).mp h)
+  have b := (Seq.mp.liftTree middleSource).mp h
+  have c := (Seq.mp.liftTree outerSource).mp h
+  have t := (Seq.mp.liftTree middleTrans).mp b
+  have d := ((Seq.mp.liftTree outerFixed).mp c).second.first
+  have p := ((Seq.mp.liftTree outerInternal).mp c).first
+  exact (Seq.pair a (Seq.pair ((Seq.mp.liftTree lowerSubset).mp h)
+    (Seq.pair ((Seq.mp.liftTree endpointMember).mp h)
+      (Seq.pair ((Seq.mp.liftTree middleSubset).mp h)
+        (Seq.pair t (Seq.pair h.second.second.second.second.second
+          (Seq.pair d p))))))).intro.proof
 
 private def power (x y : Nat) := conj (mem y 84) (all 55 (iff (mem 55 y) (sub 55 x)))
 def tower := conj (power 91 60) (conj (power 60 61) (power 61 62))

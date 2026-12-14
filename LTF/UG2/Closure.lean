@@ -13,7 +13,8 @@ open LTF.U1 (Rule)
 open LTF.U1.Geometry
 open Descent (edge I H A)
 open Stage (elt)
-open Height (D K T F cut clean describes cell tests inSquare segments lookup traceData)
+open Height (D K T F cut clean describes cell tests inSquare segments lookup)
+open GuardedDrop (traceData)
 open LTF.UG2.Relation (fresh)
 
 set_option maxRecDepth 16384
@@ -55,7 +56,7 @@ def represented : Rule base (imp traceData (result 3 41)) := by
   have c := (Seq.mp.liftTree admit).mp
     (Seq.pair h.second.first (Seq.pair t.second.first d))
   have e := (Seq.mp.liftTree Query.compare).mp
-    (Seq.pair h.first (Seq.pair h.second.second t.first.second))
+    (Seq.pair h.first (Seq.pair h.second.second t.first.second.second))
   have a := (Seq.mp.liftTree compute).mp (Seq.pair d e)
   let n := all 112 (neg (conj (elt 112) (acts 3 41 112)))
   have y : Seq (n::Γ) n := Seq.top
