@@ -201,3 +201,18 @@
   and finite-graph bind simplification, preserving all statements.
   The same direct-dependent simplifications are made explicit; the
   complete candidate still needs all gates and both replays.
+
+- T2-Q: CI27 compiled the fixed finite-graph, Shallow and Unique modules.
+  Repair the two remaining root files with explicit equality proofs and
+  fully qualified numeral syntax. Add independently cross-reviewed
+  same-motion pair/assignment transport without an extra read input,
+  exact widths and original PA agreement/tableProof/transfer consumers.
+  Save the joint SourceMinimum Lean text as an explicitly uncompiled
+  Markdown draft. The original StageGraphInput arithmetic supplier and
+  final equivalence remain open; no new accepted baseline is claimed.
+
+- T2-Q: branch lease caught the author's shared-workflow merge 9c8b1f7.
+  Read its README/CI/inventory/task changes and the new live queue rule.
+  Kernel replay is retired at every stage; do not restart old workflows.
+  Reapply only TOP2 changes above that new tip, preserving the author's
+  complete workflow and the current build/statement/joint/audit gates.

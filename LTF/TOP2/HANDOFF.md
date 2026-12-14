@@ -4,172 +4,171 @@ Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
 Latest fully checked library: 7ca491e8007b8678f47b13fb3bd75cc1fd34591b.
 Run 49303399492 and artifact 16761089350 passed build, statement, joint
 import, axiom audit, full module replay and fresh entry replay:
-1319 modules, 50766 safe declarations, 34319 theorems, only propext,
+1319 modules, 50766 safe declarations, 34319 theorems; only propext,
 Classical.choice and Quot.sound. Final comparator skipped. This is not
 an unconditional TOP-2 delivery or the final equivalence.
 
 Latest main read: c28bca64892ab7a1ceb7cb9462b22888b868ab88.
-The live queue's current-round instruction supersedes the general
-next-row loop: finish the complete owned assignment and its actual
-consumer, then follow the owner's directed transfer in the same session.
-C2-9c2b retains TOP-1; T3-R owns TOP-3. A green intermediate library or
-a conditional reduction does not release this row.
+Latest branch/queue rules read: 9c8b1f7f6a6e25a56189eec9889b0d216a4022cf;
+README 61f174c854d21996a2683b92fbf62fa7159f4b80, queue b58d26b.
+The current-round queue instruction requires the complete owned
+assignment and its actual consumer before the owner's directed transfer.
+A green intermediate library or a conditional reduction does not release
+the row. C2-9c2b retains TOP-1; T3-R owns TOP-3.
 
-Use Actions only for Lean compilation and replay. Preserve the Challenge,
-comparator, default budgets and every gate. Keep proof files in TOP2.
-The host is unavailable again; small remote Git updates preserve work.
-Resume native partial-clone pulls when available. Do not interrupt a
-running full replay; use an existing auxiliary branch if necessary.
+Use Actions only for Lean compilation and audits. Preserve the Challenge,
+comparator and default budgets. The author's new shared workflow retires
+kernel replay at every stage: do not invoke leanchecker locally or in CI,
+or restart an older workflow. Required gates are build, statement, all
+module joint imports and declaration/axiom audit; the final solution also
+requires the real comparator. Earlier replay results are historical.
+Keep proof files in TOP2. The host is unavailable; small remote Git updates
+preserve work. Resume native partial-clone pulls when available.
 
-## Exact consumer
+## Original consumer and exact boundary
 
-Top.TableProof in LTF/L1/Top.lean introduces the original internal width
-and chooses F,S,T on one common cut. It needs typedTables, syntaxSet,
-sourceTable, targetTable and then agrees. Interface.hidden/components
-retain that simultaneous choice, original six names and literal formulas.
-Interface.tableProof additionally takes T18 on the same cut.
+Top.TableProof in LTF/L1/Top.lean chooses the original internal width and
+F,S,T on one common cut. It needs typedTables, syntaxSet, sourceTable,
+targetTable and agrees. Interface.hidden/components retain simultaneous
+choice, original six names and literal formulas. Existing Support/Input
+and construct/atWidth/hidden/components APIs remain.
 
-Original Support/Input/construct/atWidth/hidden/components signatures
-remain. The original Support includes global pairs and full separation
-because TOP-3 uses them. Narrower routes are additional interfaces.
-Premises contains domain, two limit and two stage sequents; the actual
-V∈W sequent Top.member a 6 2 1 is a separate input, not silently inferred.
+Premises contains domain, two limit and two stage sequents. The actual
+V∈W sequent Top.member a 6 2 1 is a separate input. No constructor below
+supplies the common arithmetic Reading, actual rank premises or that
+sequent. The original Support still contains global pairs and separation
+needed by existing TOP-3 clients.
 
-## Current submitted construction
+## Current Stage construction
 
-The current candidate adds TableInternal/Image, InterfaceSource,
-LanguageInside/Partial/Step, Pairs/Flip, and CellLocal/CellSource.
-The subsequent Stage-test and PA-consumer candidate also needs every gate.
+Data consists of RankBound W, Rows, SetExt and Five: the literal
+difference, restrict, contained, subsets and onGraph Stage queries.
+Previous is the literal previous query on arbitrary represented sets.
+Minimal and Rows imply asymmetry. Histories exiting at 1 and 2 detect
+independence and the absence of two consecutive membership edges.
 
-LocalRows quantifies every fixed object-language formula, with all free
-parameters allowed outside W and only bound variables restricted to W.
-LocalRows.below doubles variable indices to reserve a fresh guard,
-preserves slot zero, and restricts to a genuine smaller carrier.
+Actual disjoint colored tags over transitive H∈W, bounded by the existing
+history, let the height-two test read membership. Finite Charts project
+the chosen slots and give LocalRows H. Free parameters may be outside W;
+only bound variables are restricted. Empty H is handled separately.
 
-assignmentOfLocal proves the range bound before assuming the original
-assignment belongs to its rank. The PA-internal width n is arbitrary;
-only auxiliary graphs for fixed formulas have standard finite length.
-Every updated assignment is included.
+subsetLevel builds a real transitive H∈W containing every subset of V,
+using the original target history. Partial domains and tables are clipped
+to F∩D and V∩S; the original D,S need not belong to H. Every original
+updated assignment lies in V. Least-language comparisons include all
+ambient competitors, with actual bounded intersections.
 
-Inside/Partial prove both directions of the actual pair, entry, map,
-clause and update semantics. An arbitrary ambient partial table is
-clipped to F∩D and V∩S. Both are real objects inside the larger rank;
-the original D,S need not belong to it. stepLower separates exactly
-the Step entry row for V inside its existing containing rank W.
-sourceOfLocal then constructs the genuine source FullTable.
-
-TableImage.targetOfImage uses the same h, literal member and Tarski
-tests, actual V∈W, h(V)=W and an existing base rank U fixed by h.
-The source S belongs to W; syntax/numerals are fixed as required.
-The target is the real image h(S) restricted to F. The proof requires
-only F⊆h(F), not h(F)=F, no assumed target table and no T18.
-tablesByImage returns the unchanged Triple plus the exact global law
+sourceFromStage constructs the genuine source FullTable at arbitrary
+PA-internal width n. The same Motion h fixes an existing base rank, has
+h(V)=W and preserves literal member and Tarski tests. The source S
+belongs to W. targetOfImage restricts the actual h(S) to F; F⊆h(F)
+suffices, without h(F)=F, an assumed target table or T18. It returns
 Entry T p s ↔ p∈F ∧ Entry (h S) p s.
+No entryTest, CellRows, extra table separation scheme, intermediate
+limit rank or object above W is assumed on this route.
 
-InterfaceSource keeps original width and six names, choosing the source
-language/table first at sourceCut. hiddenSource consumes the real
-Top.member sequent. It does not supply that sequent.
+StageInput keeps Reading and StageRows at original arity 14. After the
+same labels, histories and V∈W, it chooses one Motion before any width,
+language or table. hiddenStage/componentsFromStage feed the original
+simultaneous cut. Actual arithmetic StageInput supply remains open.
 
-The two-index Cell matrix detects either unequal values at one index,
-or membership at distinct indices. It has no width, Maps, Stage or Step
-inside. Its row at W gives finite auxiliary map tests and LocalRows W;
-the converse is proved on W. source_iff_cells states the exact local
-PA input equivalence, and hiddenSourceOfCells feeds the original source
-choice. CellSeparation is an explicit alternative input, not a theorem
-from Five alone.
+## Same-motion transport and original PA agreement
 
-## Earlier constructions retained
+The current candidate adds TablePair, TableAnswer, TableTransport,
+InterfaceForward and InterfaceForwardPA; these are not yet accepted.
+There is no additional graph-reading hypothesis on this new route.
 
-LanguageLeast constructs a true least language by comparing every
-ambient generated G with an actual bounded intersection A∩G.
-No external competitor is assumed to belong to W.
+A fixed singleton determines the first coordinate of an image pair.
+Its second coordinate follows from positive membership whenever the
+coordinates are distinct. The true equivalent codes ¬¬p and (¬p→p)
+have different tags, so one differs from h(s); its image gives a genuine
+target assignment and transfers positive truth through the literal
+Tarski test. Constant assignments at the internal successor width n+1
+recover the remaining degenerate pair case through equality. The same
+h(s) works for every formula, and width zero is treated directly.
 
-TableMaster's Done means arbitrary partial coverage, distinct from
-Reliable/Covered. Nonmembership at the code of ¬(p→p), with one actual
-assignment, detects Done. The real F∩(D∪{p}) gives extensions.
-Empty assignment space is handled separately. TableLocal builds full
-tables using all original updates and competing external calculations.
-InterfaceLocal/componentsOfEntry need Rows, SetExt, Five and the single
-literal entryTest. Containment follows from subsets by a singleton graph.
-These are conditional routes; local_iff concerns LocalInput only.
+StageRows.assignmentImage proves Maps (h s) n W and all entries
+Entry s i x → Entry (h s) i (h x).
+widthsFromMotion is the exact TOP3.Matrix.Widths predicate with the
+original action e, using Motion and act, without tests.read, injectivity
+or membership reflection. The old widths interface remains.
 
-Grounded tables use two fixed matrices to produce one language and both
-tables. The previous seven/six/raw-ten and typed/component interfaces
-remain available. See Audit.lean for their unchanged consumers.
+TableUnique uses the actual disagreement query and a two-valued constant
+probe on a symmetric difference. fullOverlap/fullUnique compare all
+assignments, including unrestricted second coordinates. Thus
+agreementFromMotion applies to an already chosen target, not a silently
+replaced table.
 
-## Actual obstruction and original-source observations
+StageGraphInput retains original arity 14, Reading, StageRows, the actual
+disagreement test, and act on the original θ5=e. It chooses h after the
+same labels/histories/V∈W and before width. agreesFromStage proves the
+literal Top.agrees at the original selected cut. tableProofFromStage
+and transferFromStage feed the unchanged original PA consumers.
+The 14→18 extension keeps θ5=e, 6=n and 7/8/9=F/S/T throughout.
+These are actual conditional consumer proofs, not an arithmetic supplier.
 
-TagHeight.noRank applies to any PA-definable old subdomain of the guarded
+For Offset.Scheme.body the existing Catalog fields worldRows,
+extensionality, stageCuts, previous and minimal form StageRows;
+graphAt supplies the same base/fixed/image data; tests.member/truth and
+act suffice for this new consumer. Existing TOP-3 Forward/Seven.Tests
+record types still contain read until their owner explicitly changes
+them. Actual Catalog/Forward and the common representation are open.
+
+## Earlier conditional routes retained
+
+Grounded tables, seven/six/raw-ten, typed and component APIs remain.
+The one literal entryTest route builds arbitrary partial coverage and
+full tables with every original update. The Cell row is an exact
+alternative to LocalRows W; it is not claimed to follow from Five alone.
+See Audit.lean for unchanged theorem consumers and axiom checks.
+
+LabelWitness/Runs use the original relation and one scheduled run.
+Bounds follow the workload; body/operation tables are extra parameters.
+LabelConflict fixes the failed query, descriptor, input and opposite
+signs before both bounds. It does not assert that one bounded table
+reads an unbounded run.
+
+## Established candidate obstruction and draft caution
+
+TagHeight.noRank covers every PA-definable old subdomain of the guarded
 primitive-level graph with a Projects map into the same reading world.
-Every projected member has one representative below a common primitive
-level. PA least bound and downward closure force numeric representatives.
-A rank contains zero, its singleton and the singleton of that singleton;
-the last is nonempty and omits zero, contradicting the numeric rows.
+A common primitive bound and PA least-bound argument force numeric
+representatives. A genuine rank contains zero, its singleton and the
+singleton of that singleton, incompatible with nonempty numeric rows.
 
-TagLimit.original/certified, noSourcePA and noPremises apply this to the
-original stage sequents and context. No Six, Extended, global scheme,
-above-omega or Tarski input is used. These modules compiled with exactly
-the three permitted axioms in run 49324141183; the entire candidate has
-not yet passed. The primitive-level carriers are withdrawn as common
-genuine rank suppliers. Their Rows, Sim, finite-path and projection
-lemmas remain reusable. Existing H6/fixed-reading regressions are cited
-rather than repeated.
+TagLimit.original/certified, noSourcePA and noPremises use the original
+stage formulas/context, without Six, Extended, a global scheme,
+above-omega or Tarski. These modules compiled with the three allowed
+axioms in run 49324141183; the whole later candidate remains pending.
+Those primitive-level carriers are withdrawn as common rank suppliers.
+Do not repeat the registered H6, fixed-reading or old rank obstruction.
 
-LabelWitness/Runs use the original relation, original PA parameters and
-one actual scheduled run. Bounds are chosen after the workload; the
-separate operation/body tables are additional parameters. LabelConflict
-fixes the failed query, descriptor, input and opposite signs before
-either bound. Fault.noAvailable/noView apply only to that registered old
-source. Cofinality of witnesses is not itself a contradiction and no
-one bounded table is asserted to cover an unbounded run.
+SourceMinimum.md is an explicit, uncompiled cross-branch Lean draft.
+It restricts the same source Reading to V, uses actual Stage/T08/T09
+to place omega in V and construct every required source table, then
+applies TOP-3 TableDiagonal.noTables to exclude LabelMinimum.
+It has no Forward or graphAt input. Its Catalog specialization still
+has that record's fields. This is not a compiled theorem or a proof
+that Stage.Minimal is LabelMinimum: represented-set foundation does
+not imply minimum for every definable class of labels.
 
 ## Verification and remaining work
 
-Run 49332878104 compiled TableStepCuts, TableGroundCuts, Coordinates,
-InterfaceReliable and InterfaceGrounded. Keeping the ordinary fixed
-descriptors irreducible to elaboration solved the deep sep/span traversal
-without changing their bodies. The remaining failures were a substituted
-variable name, an uninstantiated atOne rewrite, and three finite-graph
-elaborations. The current repair fixes these and the identical bind
-simplification in direct dependents. All formulas and budgets remain.
-The complete later candidate still needs every library gate and replay.
+Run 49334900801 at ad345611 compiled Pairs, Antichain, Projection, Flip,
+Omissions, Shallow, Unique, Range, Cells, Local and RankTables.
+Only Palette and LocalCore remained root failures. The current repairs
+use explicit equality substitution, an explicit membership proof for
+self-membership, and fully qualified arithmetic-syntax numeral names.
+No formulas, statements, budgets or gates changed.
 
-## Stage tests now construct the local rows
+Earlier StepCuts/GroundCuts now compile after keeping the ordinary fixed
+descriptor definitions irreducible during elaboration. Their bodies
+and evaluation laws are unchanged; no opaque axiom or increased budget
+was introduced. The complete current candidate needs every current gate before it
+supersedes the accepted 7ca491e baseline.
 
-Previous detects independent sets by a history exiting at 1, and the
-absence of two successive edges by a history exiting at 2. Minimal and
-Rows imply asymmetry. Actual disjoint colored tags over a transitive
-H∈W are bounded by the existing history. Two-color omissions and the
-height-two test read membership; Charts project precisely the chosen
-slots and prove LocalRows H, with all external parameters and empty H.
-
-subsetLevel constructs a real transitive H∈W containing every subset
-of V. Partial domains/tables are clipped into H, and every original
-updated assignment lies in V. sourceFromStage/tablesFromStage use Five,
-Previous, Minimal, both original histories, V∈W and the same forward
-action. No entryTest, CellRows or further limit rank is assumed.
-
-StageInput fixes Reading and StageRows at arity 14. After the same
-labels, histories and V∈W it chooses one Motion, before the width.
-hiddenStage/componentsFromStage retain the original simultaneous cut.
-The arithmetic supply of StageInput itself remains open.
-
-TableUnique detects any entry of a symmetric difference with the actual
-disagreement query and a two-valued constant graph; second coordinates
-are unrestricted. fullOverlap/fullUnique compare all assignments.
-InterfaceWidths.widths is definitionally TOP3.Matrix.Widths. Its image
-consumer uses tests.read and act for the same h/e. A true i=i entry
-makes h(s) a real target assignment, negation yields both directions,
-and width zero is handled separately. agreementAt compares an already
-chosen target via fullUnique.
-
-The source comment gives the exact Offset.Scheme.body replacement:
-Catalog.worldRows, Level.extensional, five stageCuts, previous and
-minimal form StageRows; the same graphAt supplies base/fixed/image;
-tests.member/truth form Motion; tests.read/act finish widths. The old
-seven-table-tests field is unused along this path. Actual Catalog,
-Forward and the common representation have not been supplied.
-
-Common K,l,r,V,W,e and their actual reading remain with TOP-1.
-The fixed high and transfer remain with TOP-3. T13–T17 and the unchanged
-final PA equivalence are still open.
+Next: supply StageInput/StageGraphInput for the actual common arithmetic
+objects, validate these exact source/image/transport/PA modules, and
+coordinate the original consumer with TOP-3. Common K,l,r,V,W,e,
+Reading and genuine ranks remain TOP-1 work; the fixed high remains
+TOP-3 work. T13–T17 and the final equivalence are still open.

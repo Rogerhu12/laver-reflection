@@ -67,7 +67,8 @@ private theorem colorRow (lim : G.Limit r l) (stage : Stage r l W)
     exact tr w (tr H ha w wh) a aw
   refine ⟨C,cw,fun a => (row a).trans ?_⟩
   constructor
-  · rintro ⟨_,⟨w,_,wh,aw⟩,t,ta,rfl⟩
+  · rintro ⟨_,⟨w,_,wh,aw⟩,t,ta,eqt⟩
+    subst t
     obtain ⟨x,hx,b,c,one,two,outer⟩ := typed w wh
     rcases (outer a).mp aw with e|e
     · subst a
@@ -110,7 +111,9 @@ theorem palette (lim : G.Limit r l) (stage : Stage r l W)
   have noTop (i : Nat) (x : Point r V) : ¬ r V (tag i x) := by
     intro h
     rcases (K.double_ok x.val (m i) V).mp h with e|e
-    · exact noSelf (e.symm ▸ x.property)
+    · have xv : r x.val V := x.property
+      rw [← e] at xv
+      exact noSelf xv
     · exact noSelf (e.symm ▸ vm i)
   have distinct (i : Nat) (x : Point r V) : V ≠ tag i x :=
     fun e => mv i (e.symm ▸ mt i x)

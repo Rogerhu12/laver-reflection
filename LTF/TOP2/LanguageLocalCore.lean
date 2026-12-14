@@ -190,10 +190,10 @@ theorem inside_node (k : Nat) (p x y : Point r W) :
   Transitive.inside_node d.rank.closed k p x y
 
 theorem local_numeral (k : Nat) (x : Fin m) (hx : r (θ x) W) :
-    Local r W θ (numeral k x).body ↔ B.IsNum r k (θ x) := by
+    Local r W θ (LTF.B.ArithGraph.numeral k x).body ↔ B.IsNum r k (θ x) := by
   let X : Point r W := ⟨θ x,hx⟩
-  have e : Local r W θ (numeral k x).body ↔
-      Local r W (fun _ => X.val) (numeral k x).body := by
+  have e : Local r W θ (LTF.B.ArithGraph.numeral k x).body ↔
+      Local r W (fun _ => X.val) (LTF.B.ArithGraph.numeral k x).body := by
     apply local_congr
     intro i h
     by_cases a : i = x.val
@@ -202,7 +202,7 @@ theorem local_numeral (k : Nat) (x : Fin m) (hx : r (θ x) W) :
     · change (B.nm k x.val).free i = true at h
       rw [B.nm_free k _ _ a] at h
       contradiction
-  exact e.trans ((internal (numeral k x).body (fun _ => X)).trans
+  exact e.trans ((internal (LTF.B.ArithGraph.numeral k x).body (fun _ => X)).trans
     ((holds_numeral (s := fun _ => X) (r := Inside r W) k x).trans
       (inside_numeral d k X)))
 

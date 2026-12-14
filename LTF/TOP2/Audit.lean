@@ -1,3 +1,8 @@
+import LTF.TOP2.TablePair
+import LTF.TOP2.TableAnswer
+import LTF.TOP2.TableTransport
+import LTF.TOP2.InterfaceForward
+import LTF.TOP2.InterfaceForwardPA
 import LTF.TOP2.LanguageAntichain
 import LTF.TOP2.LanguagePalette
 import LTF.TOP2.TableShallow
@@ -598,3 +603,27 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.RangeCut.StageRows.agreementAt
 #check LTF.TOP2.RangeCut.StageRows.widths
 #print axioms LTF.TOP2.RangeCut.StageRows.widths
+
+/-! Same-motion transport and the original PA agreement/transfer consumer. -/
+#check LTF.TOP2.RangeCut.Motion.coordinates
+#print axioms LTF.TOP2.RangeCut.Motion.coordinates
+#check LTF.TOP2.RangeCut.Motion.pairFromEquality
+#print axioms LTF.TOP2.RangeCut.Motion.pairFromEquality
+#check LTF.TOP2.RangeCut.Motion.answer
+#print axioms LTF.TOP2.RangeCut.Motion.answer
+#check LTF.TOP2.RangeCut.StageRows.assignmentImage
+#print axioms LTF.TOP2.RangeCut.StageRows.assignmentImage
+#check LTF.TOP2.RangeCut.StageRows.assignmentAndTruth
+#print axioms LTF.TOP2.RangeCut.StageRows.assignmentAndTruth
+#check LTF.TOP2.RangeCut.StageRows.widthsFromMotion
+#print axioms LTF.TOP2.RangeCut.StageRows.widthsFromMotion
+#check LTF.TOP2.RangeCut.StageRows.agreementFromMotion
+#print axioms LTF.TOP2.RangeCut.StageRows.agreementFromMotion
+#check LTF.TOP2.Interface.StageGraphInput.toStage
+#print axioms LTF.TOP2.Interface.StageGraphInput.toStage
+#check LTF.TOP2.Interface.agreesFromStage
+#print axioms LTF.TOP2.Interface.agreesFromStage
+#check LTF.TOP2.Interface.tableProofFromStage
+#print axioms LTF.TOP2.Interface.tableProofFromStage
+#check LTF.TOP2.Interface.transferFromStage
+#print axioms LTF.TOP2.Interface.transferFromStage
