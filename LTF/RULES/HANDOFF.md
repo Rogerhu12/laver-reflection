@@ -1624,3 +1624,14 @@ TopCofactor changes only the top universal bit of an actual checked table when i
 FirstUniversal proves inside an arbitrary PA model that a well-formed universal's actual normalized degree is at least 8240, attained by forall 0 (0 = 0). Genuine atomic completion therefore proves Joint through this boundary. An arbitrary actual Mask with an admissible assignment cannot negatively assert this concrete root, even if its other sources have higher rank. This is a base case, not the general Joint induction.
 
 These three additions await remote checks. Re-selecting histories for general mixed quantified bodies and preserving the graded lower profile are still open. All three original Origin goals, their shared H6 definitions, and ownership are unchanged. Main and shared CI are untouched.
+
+
+### Actual-family type correction and mixed-body regression (2026-12-14 20:35 UTC)
+
+The full log of run `49385950205`, job `151996911708`, compiled FirstUniversal and TopCofactor at default budgets with only the three permitted axioms. RelativeSafe's two bounded lemmas also compiled. Its final return statement used the unqualified name TableAtoms; the actual returned witness is AtomicResponses.AtomicTable. This correction states that exact type explicitly. No proof premise, budget, target or CI setting changes. The failed run is not an acceptance.
+
+ResponseTrap constructs an actual regression for an overstrong intermediate response-cut claim. Write U = forall 0 (0 = 0), B = not U, H = forall 1 (B implies B), and V = forall 1 B. A singleton positive H is an actual Mask at every internal challenge. Its strict slice is empty; genuine zero-joint construction supplies the atomic table family, an actual extendible history with all universal bits false, a true B, and a response for V in the complete original AtomicResponses family. V is false in that same history, has strictly smaller degree than H, and is the actual fresh-distribution target. This is not an invented Boolean table or a response restricted only to the all-false subfamily.
+
+The independent positiveRoot theorem constructs a genuine persistent certificate for U. Under the explicit Joint hypothesis at V's strict degree, no positive certificate for V can exist: merge its genuine lower body support with the U certificate and consume one actual checked completion. The Joint input remains explicit. This regression does not refute Joint or any original Origin; choosing another same-seed history can make B false. It rules out preserving an arbitrary old history in the desired unrestricted response-to-positive-source step.
+
+ResponseTrap and the corrected RelativeSafe await full remote checks. All three original goals remain open; continuing actual history reselection and the same-trial Matrix consumer.

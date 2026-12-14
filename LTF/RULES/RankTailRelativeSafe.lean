@@ -156,7 +156,7 @@ theorem Responds.directSafeContinuation
     ∃ cut fresh p s u v, le requested cut ∧ le k cut ∧ F cut fresh ∧
       Mask h cut p s ∧ Free.Includes seedP seedS p s ∧
       RankSlice.Slice p r u ∧ RankSlice.Slice s r v ∧
-      GlobalFiniteTable h u v cut fresh ∧ TableAtoms h cut fresh ∧
+      GlobalFiniteTable h u v cut fresh ∧ AtomicResponses.AtomicTable h cut fresh ∧
       ExtendibleTables.Prefix k t fresh ∧
       ExtendibleTables.Extendible F cut fresh ∧
       NoNegativeBelow h pointLimit s key ∧
