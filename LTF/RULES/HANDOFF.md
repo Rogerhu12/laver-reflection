@@ -814,3 +814,10 @@ raw counterrequest. Such a request has a false consequent (or true
 antecedent and false target); its implication need not be false before
 raising its head. This avoids interpreting a false universal bit as a
 negative certificate. The ancestor-query window return still needs proof.
+
+ResponseDistDrop handles a higher protected distribution at a concrete
+actual common update: fresh antecedent truth and false updated body
+yield a strictly lower raw failure through the real source Row.
+It does not invent an update from a false universal bit. The exact
+containment of that ancestor-body query in the relevant lower windows
+remains explicit, including intermediate ranks of a return query.
