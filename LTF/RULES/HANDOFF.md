@@ -959,3 +959,15 @@ from that same response, then applies the actual first cut. The output is
 a literal Used-0 source of the original graph, retained in the full fixed
 projection, at a degree strictly above q and below r. No old-reading,
 independent safety or old-clause completion premise remains in this step.
+
+PinnedTruth and PinnedExclusion supply actual same-family alias, update,
+raw-rule and negative-safety operations. The representing Mask's actual
+cut stays distinct from the family's requested cut. PinnedHead proves
+that every true visible universal Responds by bound-variable coherence
+and the same checked table's self rule; the converse is not asserted.
+ResponseMinimum uses actual extendible histories in its PA leastness
+predicate. Smaller false responders appearing later were already
+eligible, so the minimum is not silently lost after continuation.
+PinnedSources records cofinal occurrences in actual representing masks,
+selects their least degree above q, and provides a uniform eventual gap
+in any fixed point box before a later response mask is chosen.
