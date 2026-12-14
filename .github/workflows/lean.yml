@@ -49,7 +49,17 @@ jobs:
         run: |
           set -euo pipefail
           printf 'Restored cache key: %s\n' "${CACHE_ENTRY:-miss}" >> "$GITHUB_STEP_SUMMARY"
-          lake build 2>&1 | tee "$RUNNER_TEMP/lake-build.log"
+          # On a cold build, keep the two large independent elaborations
+          # apart. Lake still checks the full project and all input hashes.
+          log="$RUNNER_TEMP/lake-build.log"
+          for mod in LTF.B.FromTape.Recognized LTF.UG3.Bundles; do
+            path="${mod//.//}"
+            if [[ -f "$path.lean" && ! -f ".lake/build/lib/lean/$path.olean" ]]; then
+              echo "Building $mod separately"
+              lake build "$mod" 2>&1 | tee -a "$log"
+            fi
+          done
+          lake build 2>&1 | tee -a "$log"
           if grep -E 'declaration uses .sorry.|sorryAx|Lean\.ofReduce(Bool|Nat)' "$RUNNER_TEMP/lake-build.log"; then
             exit 1
           fi
