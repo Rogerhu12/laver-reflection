@@ -49,26 +49,26 @@ private theorem renStep (x y : M) (h : a ≠ num 0) :
 theorem renEq (x y i j : M) :
     replaceAt x y (equal i j) = equal (ren x y i) (ren x y j) := by
   unfold equal
-  rw [renStep _ _ (packNe ..),tag,tag0,firstArg,secondArg]
+  rw [renStep _ _ (packNe 0 [i,j]),tag,tag0,firstArg,secondArg]
 
 theorem renMem (x y i j : M) :
     replaceAt x y (H.pack 1 [i,j]) = H.pack 1 [ren x y i,ren x y j] := by
-  rw [renStep _ _ (packNe ..),tag,tag1,firstArg,secondArg]
+  rw [renStep _ _ (packNe 1 [i,j]),tag,tag1,firstArg,secondArg]
 
 theorem renNeg (x y a : M) :
     replaceAt x y (opposite a) = opposite (replaceAt x y a) := by
   unfold opposite
-  rw [renStep _ _ (packNe ..),tag,tag2,firstArg]
+  rw [renStep _ _ (packNe 2 [a]),tag,tag2,firstArg]
 
 theorem renImp (x y a b : M) :
     replaceAt x y (arrow a b) = arrow (replaceAt x y a) (replaceAt x y b) := by
   unfold arrow
-  rw [renStep _ _ (packNe ..),tag,tag3,firstArg,secondArg]
+  rw [renStep _ _ (packNe 3 [a,b]),tag,tag3,firstArg,secondArg]
 
 theorem renAll (x y i a : M) :
     replaceAt x y (quant i a) = quant i (if i = x then a else replaceAt x y a) := by
   unfold quant
-  rw [renStep _ _ (packNe ..),tag,tag4,firstArg,secondArg]
+  rw [renStep _ _ (packNe 4 [i,a]),tag,tag4,firstArg,secondArg]
 
 #print axioms renEq
 #print axioms renNeg

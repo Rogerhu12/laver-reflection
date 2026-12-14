@@ -59,23 +59,23 @@ theorem impliesNo (hc : lt (arrow a b) d)
 theorem everyYes (hc : lt (quant x a) d) (o : D w)
     (body : ∀ {w u}, D w → R x w u → Yes s u a) : Yes s w (quant x a) := by
   intro z e
-  exact Test.after e (allCost ..) (fun t =>
-    f.allYesAt hc t o fun r own hit => body own hit r)
+  exact Test.after e (allCost ..) (fun {v} t =>
+    f.allYesAt hc t o fun {w' u' z'} r own hit => body own hit r)
 
 theorem everyNo (hc : lt (quant x a) d) (hit : R x w u)
     (body : No s u a) : No s w (quant x a) := by
   intro z e
-  exact Test.after e (allCost ..) (fun t => f.allNoAt hc t hit body)
+  exact Test.after e (allCost ..) (fun {v} t => f.allNoAt hc t hit body)
 
 theorem someYes (hc : lt (existsC x a) d) (hit : R x w u)
     (body : Yes s u a) : Yes s w (existsC x a) := by
   intro z e
-  exact Test.after e (exShort ..) (fun t => f.exYesAt hc t hit body)
+  exact Test.after e (exShort ..) (fun {v} t => f.exYesAt hc t hit body)
 
 theorem someNo (hc : lt (existsC x a) d) (o : D w)
     (body : ∀ {w u}, D w → R x w u → No s u a) : No s w (existsC x a) := by
   intro z e
-  exact f.forbidAt hc e o (fun r own hit => body own hit r)
+  exact f.forbidAt hc e o (fun {w' u' z'} r own hit => body own hit r)
 
 end Logic
 #print axioms Logic.everyYes

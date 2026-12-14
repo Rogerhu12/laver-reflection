@@ -26,7 +26,7 @@ theorem Out.no (r : Out s a w P) (h : ¬ P) (e : F.Step n w v) (l : le a n) :
 
 theorem Out.now (r : P → (s a).pos w) (q : ¬ P → (s a).neg w) :
     Out s a w P :=
-  ⟨fun h e => (s a).pos.stable e (r h),fun h e => (s a).neg.stable e (q h)⟩
+  ⟨fun h {z} e => (s a).pos.stable e (r h),fun h {z} e => (s a).neg.stable e (q h)⟩
 
 namespace Logic
 variable (f : Logic d (Test.top F) s R)

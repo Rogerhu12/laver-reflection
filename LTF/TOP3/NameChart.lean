@@ -36,17 +36,17 @@ theorem replies_iff : Replies L p v hd c e P ↔
     ∀ {w : World L p d}, w.arg = e → lt c d → Out (signs L p v hd) c w P := by
   constructor
   · intro h w eq l
-    exact ⟨fun yes step => h.1 yes l step eq,fun no step => h.2 no l step eq⟩
+    exact ⟨fun yes {_} step => h.1 yes l step eq,fun no {_} step => h.2 no l step eq⟩
   intro h
-  exact ⟨fun yes l _ _ step eq => (h eq l).1 yes step,
-    fun no l _ _ step eq => (h eq l).2 no step⟩
+  exact ⟨fun yes l {_ _} step eq => (h eq l).1 yes step,
+    fun no l {_ _} step eq => (h eq l).2 no step⟩
 
 theorem graph_iff : Graph L p v hd δ a c i k ↔
     Ready δ a c k ∧ ∀ {w : World L p d} {x : M},
       supplied L p d a δ w → Load w i x → lt c d →
       Out (signs L p v hd) c w (x = beta k) := by
   constructor
-  · exact fun h => ⟨h.1,fun o f => replies_iff.mp (h.2 _ o _ f) rfl⟩
+  · exact fun h => ⟨h.1,fun {_ _} o f => replies_iff.mp (h.2 _ o _ f) rfl⟩
   rintro ⟨r,h⟩
   refine ⟨r,?_⟩
   intro e o x f
@@ -58,7 +58,7 @@ theorem claim_iff : Claim L p v hd δ a c P ↔
     ∀ {w : World L p d}, supplied L p d a δ w → lt c d →
       Out (signs L p v hd) c w P := by
   constructor
-  · exact fun h o => replies_iff.mp (h _ o) rfl
+  · exact fun h {_} o => replies_iff.mp (h _ o) rfl
   intro h e o
   apply replies_iff.mpr
   rintro w rfl

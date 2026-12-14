@@ -48,7 +48,7 @@ theorem localize {k : Nat} (hc : lt (loc k i a) d) (ne : i ≠ num k)
     obtain ⟨u,hit,b⟩ := install y (exLow hc).1 hx.ok
     have eq := outEq g hd he b (hx.alt hit ne)
     have rest := copy own hx hit b ha
-    exact ⟨u,hit,(f.outBoth hb eq (fun _ => rest)).1 ⟨rfl,yes⟩⟩
+    exact ⟨u,hit,fun {_} t => (f.outBoth hb eq (fun _ => rest)).1 ⟨rfl,yes⟩ t⟩
   intro no z step
   apply f.forbidAt hc step o
   intro y u r e own hit

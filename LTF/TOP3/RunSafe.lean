@@ -48,12 +48,12 @@ private theorem guardStep (x y : M) (h : a ≠ num 0) :
 
 theorem safeNeg (h : Safe x y (opposite a)) : Safe x y a := by
   unfold opposite at h
-  rw [safeIff,guardStep _ _ (packNe ..),tag,tag2,firstArg] at h
+  rw [safeIff,guardStep _ _ (packNe 2 [a]),tag,tag2,firstArg] at h
   exact (safeIff ..).mpr h
 
 theorem safeImp (h : Safe x y (arrow a b)) : Safe x y a ∧ Safe x y b := by
   unfold arrow at h
-  rw [safeIff,guardStep _ _ (packNe ..),tag,tag3,firstArg,secondArg] at h
+  rw [safeIff,guardStep _ _ (packNe 3 [a,b]),tag,tag3,firstArg,secondArg] at h
   split at h
   · rename_i e
     exact ⟨(safeIff ..).mpr e,(safeIff ..).mpr h⟩
@@ -62,7 +62,7 @@ theorem safeImp (h : Safe x y (arrow a b)) : Safe x y a ∧ Safe x y b := by
 theorem safeAll (h : Safe x y (quant i a)) (n : i ≠ x) :
     Safe x y a ∧ (i = y → Quiet x a) := by
   unfold quant at h
-  rw [safeIff,guardStep _ _ (packNe ..),tag,tag4,firstArg,secondArg,if_neg n] at h
+  rw [safeIff,guardStep _ _ (packNe 4 [i,a]),tag,tag4,firstArg,secondArg,if_neg n] at h
   by_cases e : i = y
   · rw [if_pos e] at h
     split at h

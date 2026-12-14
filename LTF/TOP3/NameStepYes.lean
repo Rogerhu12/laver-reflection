@@ -42,8 +42,8 @@ theorem lastYes (i j b a : Fin m)
     (g₀.alt hit (apart j)) (y₀.alt hit (apart b)) s (argL ar)
   apply f.impliesYes ar e
   intro entry
-  exact (rule.advance (B.ArithGraph.u i) (B.ArithGraph.u a) (fresh m) (x₀.alt hit (apart i))
-    (a₀.alt hit (apart a)) s (argR ar)).1 (t.read entry)
+  exact fun {_} step => (rule.advance (B.ArithGraph.u i) (B.ArithGraph.u a) (fresh m) (x₀.alt hit (apart i))
+    (a₀.alt hit (apart a)) s (argR ar)).1 (t.read entry) step
 
 theorem previousYes (i j a b : Fin m)
     (xs : Load w (num i.val) (beta x)) (gs : Load w (num j.val) c)

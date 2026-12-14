@@ -33,7 +33,7 @@ theorem chooseValue (hc : lt (existsC (high j) b) d) (o : D w)
     have own := D.stable e o
     obtain ⟨u,hit,g⟩ := install y (exLow hc).1
       (pay.available growth (input o) e (le_refl _))
-    exact ⟨u,hit,(body own hit g (exLow hc).2).1 ⟨rfl,yes⟩⟩
+    exact ⟨u,hit,fun {_} t => (body own hit g (exLow hc).2).1 ⟨rfl,yes⟩ t⟩
   intro no z step
   apply f.forbidAt hc step o
   intro y u r e own hit

@@ -32,10 +32,10 @@ theorem lastNo (i j b a : Fin m)
   have ar := subLow hc
   apply f.everyNo hc e
   apply f.impliesNo ar
-  · exact (entryAnswer g hd f (B.ArithGraph.u j) (B.ArithGraph.u b) (fresh m) (gs.alt e (apart j))
-      (js.alt e (apart b)) r (argL ar)).1 read
-  exact (rule.advance (B.ArithGraph.u i) (B.ArithGraph.u a) (fresh m) (xs.alt e (apart i))
-    (aslot.alt e (apart a)) r (argR ar)).2 bad
+  · exact fun {_} step => (entryAnswer g hd f (B.ArithGraph.u j) (B.ArithGraph.u b) (fresh m) (gs.alt e (apart j))
+      (js.alt e (apart b)) r (argL ar)).1 read step
+  exact fun {_} step => (rule.advance (B.ArithGraph.u i) (B.ArithGraph.u a) (fresh m) (xs.alt e (apart i))
+    (aslot.alt e (apart a)) r (argR ar)).2 bad step
 
 theorem previousNo (i j a b : Fin m)
     (xs : Load w (num i.val) (beta x)) (gs : Load w (num j.val) c)
@@ -50,8 +50,8 @@ theorem previousNo (i j a b : Fin m)
   have ar := subLow hc
   apply f.everyNo hc e
   apply f.impliesNo ar
-  · exact (entryAnswer g hd f (B.ArithGraph.u j) (B.ArithGraph.u a) (fresh m) (gs.alt e (apart j))
-      (islot.alt e (apart a)) r (argL ar)).1 early
+  · exact fun {_} step => (entryAnswer g hd f (B.ArithGraph.u j) (B.ArithGraph.u a) (fresh m) (gs.alt e (apart j))
+      (islot.alt e (apart a)) r (argL ar)).1 early step
   exact lastNo g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u b) (fresh m) (xs.alt e (apart i))
     (gs.alt e (apart j)) (js.alt e (apart b)) r read bad (argR ar)
 
@@ -68,7 +68,7 @@ theorem nextNo (i j a : Fin m)
   have ar := subLow hc
   apply f.everyNo hc e
   apply f.impliesNo ar
-  · exact (successorAt g hd f a.val m (islot.alt e (apart a)) r (argL ar)).1 rfl
+  · exact fun {_} step => (successorAt g hd f a.val m (islot.alt e (apart a)) r (argL ar)).1 rfl step
   exact previousNo g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u j) (B.ArithGraph.u a) (fresh m)
     (xs.alt e (apart i)) (gs.alt e (apart j)) (islot.alt e (apart a)) r
     early read bad (argR ar)
@@ -85,8 +85,8 @@ theorem stepsNo (i j b : Fin m)
   have ar := subLow hc
   apply f.everyNo hc e
   apply f.impliesNo ar
-  · exact (outMem g hd (argL ar) r (ys.alt e (apart j))).1
-      (H6.Names.comparable.mpr (.inr ⟨rfl,lo⟩))
+  · exact fun {_} step => (outMem g hd (argL ar) r (ys.alt e (apart j))).1
+      (H6.Names.comparable.mpr (.inr ⟨rfl,lo⟩)) step
   exact nextNo g hd f rule (B.ArithGraph.u i) (B.ArithGraph.u b) (fresh m) (xs.alt e (apart i))
     (gs.alt e (apart b)) r early read fail (argR ar)
 

@@ -70,11 +70,11 @@ theorem startsAnswer (rule : Recipe L p v hd B₀ N x F) (i j : Fin m)
     have b₁ := b'.alt t (apart (B.ArithGraph.u j))
     apply f.someYes hc e
     apply f.someYes h t
-    apply f.joinYes l ((emptyAt g hd f m g₀ (conjLow l).1).1 rfl)
+    apply f.joinYes l (fun {_} h => (emptyAt g hd f m g₀ (conjLow l).1).1 rfl h)
     apply f.joinYes r
-    · exact (entryAnswer g hd f (u₂ j) (B.ArithGraph.u (fresh m)) (fresh (m+1))
-        b₁ g₀ y (conjLow r).1).1 read
-    exact (rule.seed (u₂ i) (fresh (m+1)) a₀ y (conjLow r).2).1 rfl
+    · exact fun {_} step => (entryAnswer g hd f (u₂ j) (B.ArithGraph.u (fresh m)) (fresh (m+1))
+        b₁ g₀ y (conjLow r).1).1 read step
+    exact fun {_} step => (rule.seed (u₂ i) (fresh (m+1)) a₀ y (conjLow r).2).1 rfl step
   intro bad
   let D := (naturalTest L p d (num i.val) x).both
     (missing L p d (num j.val) (num 0) (F (num 0)))
@@ -97,9 +97,9 @@ theorem startsAnswer (rule : Recipe L p v hd B₀ N x F) (i j : Fin m)
   · right
     apply f.joinNo r
     by_cases init : y = beta (F (num 0))
-    · exact .inl (rd.2 (by rw [zero,init]; exact vac))
-    exact .inr (seed.2 init)
-  exact .inl (emp.2 zero)
+    · exact .inl (fun {_} step => rd.2 (by rw [zero,init]; exact vac) step)
+    exact .inr (fun {_} step => seed.2 init step)
+  exact .inl (fun {_} step => emp.2 zero step)
 
 #print axioms startsAnswer
 end LTF.TOP3.Command.Names.Recursion

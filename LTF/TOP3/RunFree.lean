@@ -62,22 +62,22 @@ private theorem flagStep (x : M) (h : a ≠ num 0) :
 
 theorem Quiet.eq (h : Quiet x (equal i j)) : i ≠ x ∧ j ≠ x := by
   unfold Quiet equal at h
-  rw [flagStep _ (packNe ..),tag,tag0,firstArg,secondArg] at h
+  rw [flagStep _ (packNe 0 [i,j]),tag,tag0,firstArg,secondArg] at h
   exact onPairQuiet h
 
 theorem Quiet.mem (h : Quiet x (H.pack 1 [i,j])) : i ≠ x ∧ j ≠ x := by
   unfold Quiet at h
-  rw [flagStep _ (packNe ..),tag,tag1,firstArg,secondArg] at h
+  rw [flagStep _ (packNe 1 [i,j]),tag,tag1,firstArg,secondArg] at h
   exact onPairQuiet h
 
 theorem Quiet.neg (h : Quiet x (opposite a)) : Quiet x a := by
   unfold Quiet opposite at h
-  rw [flagStep _ (packNe ..),tag,tag2,firstArg] at h
+  rw [flagStep _ (packNe 2 [a]),tag,tag2,firstArg] at h
   exact h
 
 theorem Quiet.imp (h : Quiet x (arrow a b)) : Quiet x a ∧ Quiet x b := by
   unfold Quiet arrow at h
-  rw [flagStep _ (packNe ..),tag,tag3,firstArg,secondArg] at h
+  rw [flagStep _ (packNe 3 [a,b]),tag,tag3,firstArg,secondArg] at h
   by_cases e : flag x a = num 1
   · exact (h (if_pos e)).elim
   · rw [if_neg e] at h
@@ -85,7 +85,7 @@ theorem Quiet.imp (h : Quiet x (arrow a b)) : Quiet x a ∧ Quiet x b := by
 
 theorem Quiet.all (h : Quiet x (quant i a)) (n : i ≠ x) : Quiet x a := by
   unfold Quiet quant at h
-  rw [flagStep _ (packNe ..),tag,tag4,firstArg,secondArg,if_neg (Ne.symm n),if_pos rfl] at h
+  rw [flagStep _ (packNe 4 [i,a]),tag,tag4,firstArg,secondArg,if_neg (Ne.symm n),if_pos rfl] at h
   exact h
 
 #print axioms Quiet.eq

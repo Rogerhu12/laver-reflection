@@ -46,14 +46,14 @@ theorem validate (p₁ : lt (num 1) h) (i j q b : Fin m)
   have l := (conjLow h).2
   have r := (conjLow l).2
   apply f.joinYes hc
-  · exact fun e => pairsYes g hd f p₁ b j gs ys tab (conjLow hc).1 e
+  · exact fun {_} e => pairsYes g hd f p₁ b j gs ys tab (conjLow hc).1 e
   apply f.joinYes h
-  · exact (totalAnswer g hd f b j gs ys (conjLow h).1).1 tab.single
+  · exact fun {_} step => (totalAnswer g hd f b j gs ys (conjLow h).1).1 tab.single step
   apply f.joinYes l
-  · exact (startsAnswer g hd f rule i b xs gs (conjLow l).1).1 (tab.1 _ (zero_le _))
+  · exact fun {_} step => (startsAnswer g hd f rule i b xs gs (conjLow l).1).1 (tab.1 _ (zero_le _)) step
   apply f.joinYes r
   · exact stepsYes g hd f rule i j b xs ys gs tab (conjLow r).1
-  exact (entryAnswer g hd f b j q gs ys zs (conjLow r).2).1 (tab.1 _ (le_refl _))
+  exact fun {_} step => (entryAnswer g hd f b j q gs ys zs (conjLow r).2).1 (tab.1 _ (le_refl _)) step
 
 theorem invalidate (i j q b : Fin m)
     (xs : Load w (num i.val) (beta x)) (ys : Load w (num j.val) (beta k))
@@ -74,11 +74,11 @@ theorem invalidate (i j q b : Fin m)
     · right
       apply f.joinNo r
       by_cases pass : Advances F k c
-      · exact .inr ((entryAnswer g hd f b j q gs ys zs (conjLow r).2).2
-          (fun e => bad (one.last rule.dp start pass e)))
+      · exact .inr (fun {_} step => (entryAnswer g hd f b j q gs ys zs (conjLow r).2).2
+          (fun e => bad (one.last rule.dp start pass e)) step)
       exact .inl (stepsNo g hd f rule i j b xs ys gs pass (conjLow r).1)
-    exact .inl ((startsAnswer g hd f rule i b xs gs (conjLow l).1).2 start)
-  exact .inl ((totalAnswer g hd f b j gs ys (conjLow h).1).2 one)
+    exact .inl (fun {_} step => (startsAnswer g hd f rule i b xs gs (conjLow l).1).2 start step)
+  exact .inl (fun {_} step => (totalAnswer g hd f b j gs ys (conjLow h).1).2 one step)
 
 #print axioms validate
 #print axioms invalidate

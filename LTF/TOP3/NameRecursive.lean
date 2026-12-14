@@ -61,12 +61,12 @@ theorem recursionAnswer (p₁ : lt (num 1) h) (i j q : Fin m)
   constructor
   · intro good
     apply f.joinYes hc
-    · exact fun e => (naturalFor g hd f p₁ i (conjLow hc).1 xs e).1 ⟨x,rfl⟩
+    · exact fun {_} e => (naturalFor g hd f p₁ i (conjLow hc).1 xs e).1 ⟨x,rfl⟩
     apply f.joinYes l
-    · exact fun e => (naturalFor g hd f p₁ j (conjLow l).1 ys e).1 ⟨k,rfl⟩
-    exact body.1 good
+    · exact fun {_} e => (naturalFor g hd f p₁ j (conjLow l).1 ys e).1 ⟨k,rfl⟩
+    exact fun {_} step => body.1 good step
   intro bad
-  exact f.joinNo hc (.inr (f.joinNo l (.inr (body.2 bad))))
+  exact f.joinNo hc (.inr (f.joinNo l (.inr (fun {_} step => body.2 bad step))))
 
 #print axioms recursionAnswer
 end LTF.TOP3.Command.Names.Recursion

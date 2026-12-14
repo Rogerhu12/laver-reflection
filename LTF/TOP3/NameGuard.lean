@@ -52,8 +52,8 @@ theorem naturalAnswer (hc : lt (natural (high i)) d) (a : Load w (high i) x) :
   have e : x = y := (proper w).unique h r
   subst y
   apply Out.change _ t
-  exact ⟨fun yes step => (naturalG g hd f p₁ low b step).1 yes,
-    fun no step => (naturalG g hd f p₁ low b step).2 no⟩
+  exact ⟨fun yes {_} step => (naturalG g hd f p₁ low b step).1 yes,
+    fun no {_} step => (naturalG g hd f p₁ low b step).2 no⟩
 
 theorem guardAnswer (hc : lt (guardAt δ) d)
     (a : Load w (high δ) x) (b : Load w (high (S δ)) (beta k)) :

@@ -38,7 +38,8 @@ theorem pairing (a : Depth u u x) (b : Depth u u y) :
   · rcases f with ⟨_,e,_⟩|⟨_,e,_⟩
     · exact (H6.Names.bound_ne_ord e).elim
     · exact (H6.Names.bound_ne_bag e).elim
-  · exact bagDepth (lt_succ_self u) n fun z t => r _ (mem_bag.mpr t)
+  · exact bagDepth (lt_succ_self u) n fun z t =>
+      (r z (mem_bag.mpr t)).mono (le_of_lt (lt_succ_self u)) (le_refl _)
   · rcases f with ⟨_,e,_⟩|⟨_,e,_⟩
     · exact (H6.Names.graph_ne_ord e).elim
     · exact (H6.Names.graph_ne_bag e).elim

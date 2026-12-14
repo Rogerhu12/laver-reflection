@@ -60,7 +60,7 @@ theorem oneAt (i : Nat) (a : Load w (num i) x) (hc : lt (num (B.nm 1 i).code) d)
     rw [f.flip hc]
     apply Test.after step (negShort _)
     apply f.everyNo al hit
-    apply f.impliesNo ar (emp.1 rfl)
+    apply f.impliesNo ar (fun {_} t => emp.1 rfl t)
     intro u e
     apply Test.after e (negDelay _)
     intro t e
@@ -83,7 +83,7 @@ theorem oneAt (i : Nat) (a : Load w (num i) x) (hc : lt (num (B.nm 1 i).code) d)
   have wrong : t ≠ beta (S (num 0)) := by rw [← numeral 0]; exact bad.mp
   intro q e
   rw [f.flip nlo]
-  exact Test.after e (negShort _) (succ.2 wrong)
+  exact Test.after e (negShort _) (fun {_} t => succ.2 wrong t)
 
 #print axioms oneAt
 end LTF.TOP3.Command.Names.Recursion
