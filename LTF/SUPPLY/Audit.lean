@@ -3,6 +3,11 @@ import LTF.SUPPLY.BlankCover
 import LTF.SUPPLY.BlankUnroll
 import LTF.SUPPLY.NumericGroups
 import LTF.SUPPLY.Boolean
+import LTF.SUPPLY.BooleanValues
+import LTF.SUPPLY.BlankAssembly
+import LTF.SUPPLY.BlankNames
+import LTF.SUPPLY.TranslateTerms
+import LTF.SUPPLY.NumericReindex
 
 namespace LTF.SUPPLY
 open Laver.Arith LTF.F.Internal
@@ -26,6 +31,11 @@ example (neg : Proof I.Schedule.bad (F.Live.emptySign H6.block))
     Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)) :=
   Blank.coverOfBlank neg stop
 
+example (read : Blank.MatrixInput) :
+    Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)) :=
+  Blank.cover read
+
+#check Blank.implementationLower
 #check H6.Pieces.implementationLower
 #print axioms extend_iff_cover
 end LTF.SUPPLY
