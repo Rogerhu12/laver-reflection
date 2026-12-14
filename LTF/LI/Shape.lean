@@ -120,6 +120,7 @@ theorem positiveThreshold (ρ : Fin 8 → M) {x p c v : M} (b : B ρ x p)
   obtain ⟨t,_,h⟩ := (sat_cell (ext x (ext p ρ)) (.var 0) (.var 1) c v e).mp b nz
   exact lt_of_le_of_lt (zero_le t) h
 
+omit [IsPA M] in
 theorem outsideAt (ρ : Fin 8 → M) (z : M) (no : ¬ sat (ext z ρ) q.record) (x : M) :
     E ρ x z ↔ sat (ext x (ext z ρ)) numeric ∨
       (sat (ext x (ext z ρ)) source.range ∧ activeAt ρ z) := by
