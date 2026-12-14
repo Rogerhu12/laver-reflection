@@ -23,10 +23,28 @@ private def Good (r : M) :=
 private theorem good_def : Definable (Good (M := M)) := by
   have wp := Syntax.formed_def (M := M)
   have pp := prov_def (M := M)
-  unfold Definable Good Refuted negS H.pack
-  simp only [List.foldr]
-  unfold pair S
-  definable
+  have dr : Definable (Refuted (M := M)) := by
+    unfold Definable Refuted
+    exact dp_imp (app₁ wp (dt_var 0))
+      (app₁ pp (dPair (dt_const (num 2)) (dPair (dt_var 0) (dt_const (num 0)))))
+  unfold Definable Good
+  apply dp_and
+  · apply dp_all
+    apply dp_all
+    apply dp_imp
+    · exact dp_eq (dt_var 2)
+        (dPair (dt_const (num 1)) (dPair (dt_var 1)
+          (dPair (dt_const (bot : M)) (dPair (dt_var 0) (dt_const (num 0))))))
+    · exact app₁ dr (dt_var 0)
+  · apply dp_all
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · exact dp_eq (dt_var 3)
+        (dPair (dt_const (num 2)) (dPair (dt_var 2)
+          (dPair (dPair (dt_var 1) (dt_const (bot : M)))
+            (dPair (dt_var 0) (dt_const (num 0))))))
+    · exact app₁ dr (dt_var 0)
 
 variable [IsPA M]
 

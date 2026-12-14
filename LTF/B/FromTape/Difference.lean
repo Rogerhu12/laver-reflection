@@ -48,6 +48,47 @@ private theorem m_all (e : Fin n → M) (b : T) (p : T → F) :
   change (∀ x, lt (V (ext x e) (slot n)) (V (ext x e) b) → Meets (ext x e) (p (slot n))) ↔ _
   simp only [h]
 
+private theorem v_inc (e : Fin n → M) (x : T) :
+    V e (inc x) = S (V e x) := rfl
+private theorem v_equal (e : Fin n → M) (x y : T) :
+    V e (LaverReflection.equal x y) = Source.equal (V e x) (V e y) := rfl
+private theorem v_member (e : Fin n → M) (x y : T) :
+    V e (LaverReflection.member x y) = Source.member (V e x) (V e y) := rfl
+private theorem v_neg (e : Fin n → M) (p : T) :
+    V e (LaverReflection.negS p) = Source.negS (V e p) := rfl
+private theorem v_imp (e : Fin n → M) (p q : T) :
+    V e (LaverReflection.impS p q) = Source.impS (V e p) (V e q) := rfl
+private theorem v_all (e : Fin n → M) (i p : T) :
+    V e (LaverReflection.allS i p) = Source.allS (V e i) (V e p) := rfl
+private theorem v_and (e : Fin n → M) (p q : T) :
+    V e (LaverReflection.andS p q) = Source.andS (V e p) (V e q) := rfl
+private theorem v_or (e : Fin n → M) (p q : T) :
+    V e (LaverReflection.orS p q) = Source.orS (V e p) (V e q) := rfl
+private theorem v_iff (e : Fin n → M) (p q : T) :
+    V e (LaverReflection.iffS p q) = Source.iffS (V e p) (V e q) := rfl
+private theorem v_ex (e : Fin n → M) (i p : T) :
+    V e (LaverReflection.exS i p) = Source.exS (V e i) (V e p) := rfl
+
+/-- Evaluate the natural-number guard by its constructors, keeping the
+arbitrary model values at its parameter and initial binder symbolic. -/
+private theorem v_natural (e : Fin n → M) (x i : T) :
+    V e (natZ x i) = Translate.Graph.natZ (V e x) (V e i) := by
+  simp only [LaverReflection.natZ, LaverReflection.inductiveSet,
+    LaverReflection.onSet, LaverReflection.inSet, LaverReflection.emptyZ,
+    LaverReflection.succZ, LaverReflection.allZ, LaverReflection.exZ,
+    LaverReflection.joinZ, LaverReflection.notZ, LaverReflection.memZ, LaverReflection.eqZ,
+    Translate.Graph.natZ, Translate.Graph.inductiveSet, Translate.Graph.onSet,
+    Translate.Graph.inSet, Translate.Graph.emptyZ, Translate.Graph.succZ,
+    Translate.Graph.allZ, Translate.Graph.exZ, Translate.Graph.joinZ,
+    Translate.Graph.notZ, Translate.Graph.memZ, Translate.Graph.eqZ,
+    v_inc, v_equal, v_member, v_neg, v_imp, v_all, v_and, v_or, v_iff, v_ex]
+
+private theorem outputCode :
+    (independentOutput : M) = Source.exS (num 0)
+      (Source.andS (Translate.Graph.natZ (num 0) (S (num 0))) f) := by
+  exact congrArg (fun g : M => Source.exS (num 0) (Source.andS g f))
+    (v_natural (Fin.elim0 : Fin 0 → M) (N 0) (inc (N 0)))
+
 private def refs : LaverReflection.Prior := fun k xs =>
   someLt (slot 9) fun j => digit (slot 6) (slot 8) j (tag k xs)
 
@@ -75,8 +116,10 @@ private theorem step₂ (e : Fin 10 → M)
   refine Or.inr (Or.inr ?_)
   simp only [row₃, three, LaverReflection.two, refs, someLt, digit, m_ex, m_and,
     m_or, m_eq, m_lt]
-  exact ⟨num 0,instanceCode,independentOutput,rfl,S (num 0),matrixCode,rfl,
-    Or.inr ⟨num 0,f,rfl,h,rfl⟩⟩
+  refine ⟨num 0,instanceCode,independentOutput,rfl,S (num 0),matrixCode,rfl,
+    Or.inr ⟨num 0,f,rfl,h,?_⟩⟩
+  conv_rhs => rw [v_ex, v_and, v_natural, v_inc]
+  exact outputCode
 
 variable [IsPA M]
 
@@ -215,5 +258,9 @@ theorem different :
   have bad : (num 0 : M) = add (num 0) (num 3) := binder e
   rw [zero_add] at bad
   exact (by decide : (0 : Nat) ≠ 3) (num_inj.mp bad)
+
+#print axioms independent
+#print axioms implementation
+#print axioms different
 
 end LTF.B.FromTape.Difference
