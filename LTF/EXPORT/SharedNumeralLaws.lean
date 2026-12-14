@@ -1,6 +1,7 @@
 import LTF.EXPORT.SharedNumeralSyntax
 import LTF.EXPORT.SharedAtoms
 import LTF.C.Induction
+import LTF.B.FromTape.IndexRename
 
 /-! Existence, naturalness and uniqueness for the actual finite numeral
 trees. Relocation hypotheses below are only equalities of the computable
@@ -181,6 +182,41 @@ theorem naturalNamesOfCheck {k x w : Nat} (h : check k x w = true) : NaturalName
   unfold check at h
   exact (of_decide_eq_true h).2
 
+/-- Compare only the free argument of the natural-number template.
+Capture-avoiding substitution already supplies all binder freshness. -/
+theorem naturalNames (x : Nat) : NaturalNames x := by
+  have same :
+      indices (atBinder 0 id) (fromB (LTF.B.X.natFm 0)) =
+        indices (LTF.B.Fm.setAt (atBinder x id) 0 (atBinder x id x))
+          (fromB (LTF.B.X.natFm 0)) := by
+    apply congrOnFree
+    intro i hi
+    by_cases zero : i = 0
+    · subst i
+      simp [LTF.B.Fm.setAt,atBinder]
+    · have closed : (LTF.B.X.natFm 0).free i = false :=
+        LTF.B.ArithGraph.nat0_closed zero
+      have bad : false = true := closed.symm.trans hi
+      cases bad
+  exact same.trans (subCAIndices (LTF.B.X.natFm 0) 0 x (atBinder x id)).symm
+
+/-- The ordinary copy needs exactly its actual free-for certificate. -/
+theorem copyNamesOfAllowed (k x w : Nat)
+    (safe : (formal k x).allowed x w = true) : CopyNames k x w := by
+  have moved := changeSafe (formal k x) x w id safe
+  have names := sameIndices k x w (LTF.B.Fm.setAt id x (id w)) id
+    (by simp [LTF.B.Fm.setAt])
+  exact moved.trans names
+
+/-- Prove the existing executable check without evaluating the large
+natural-number guard. Only the actual numeral substitution remains. -/
+theorem checkOfAllowed (k x w : Nat)
+    (safe : (formal k x).allowed x w = true) : check k x w = true := by
+  have certificates : CopyNames k x w ∧ NaturalNames x :=
+    ⟨copyNamesOfAllowed k x w safe,naturalNames x⟩
+  unfold check
+  exact decide_eq_true certificates
+
 def natural (k x : Nat) (names : NaturalNames x) :
     Arrow (formal k x) (Environment.natural x) := by
   have f := sameIndices k 0 x (atBinder 0 id) (atBinder x id)
@@ -209,6 +245,9 @@ def strongTotal (c : Formula) (k x : Nat) (names : NaturalNames x) :
   (show Seq [c] (ex x (conj (Environment.natural x) (formal k x))) from
     Seq.mp.liftTree (strongExistence k x names)).intro.proof
 
+#print axioms naturalNames
+#print axioms copyNamesOfAllowed
+#print axioms checkOfAllowed
 #print axioms twoOutputs
 #print axioms unique
 #print axioms natural

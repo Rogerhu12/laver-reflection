@@ -129,4 +129,15 @@ example {M : Type} [Ops M] (k u e v : M) :
 #print axioms LTF.EXPORT.tape
 #print axioms LTF.EXPORT.upper
 
+/-! Exact syntax-side consumers used by the unchanged fixed comparison. -/
+#check Shared.ValueBounds.formalBound
+#check Shared.NodeReady.ofRoom
+#check Shared.GuardNames.forward
+#check Shared.GuardNames.backward
+#print axioms Shared.ValueBounds.formalBound
+#print axioms Shared.NodeReady.ofRoom
+#print axioms Shared.GuardNames.forward
+#print axioms Shared.GuardNames.backward
+#print axioms Shared.Fixed.comparison
+
 end LTF.EXPORT.Audit

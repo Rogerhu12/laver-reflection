@@ -105,6 +105,31 @@ Finite syntax and name checks serve this fixed Tree construction.
 Uniformity in the model's exponent is supplied by the internal numeral,
 substitution and generation proofs below.
 
+## Structural certificates for the fixed syntax
+
+The fixed matrix retains its original 239 readiness statements: 75 variable
+leaves, 45 numeral leaves and 119 binary nodes. Their types and the arithmetic
+syntax DAG are unchanged. The original `Terms.nodeReady`, `Variable.check`
+and `Numerals.check` definitions are also unchanged.
+
+`Shared.NodeReady.ofRoom` proves all nine original node conditions from
+allocator inequalities. Raw/scoped operation comparison, totality and
+uniqueness scopes, the copied node's index equality, both reverse free-for
+conditions and the final literal rollback are proved separately and composed.
+In particular, literal rollback remains equality of formulas.
+
+`Shared.ValueBounds.formalBound` bounds all names, including binders:
+`max (r+1) (2*freshTop z t+66)` when `d ≤ z`. It is distinct from a bound
+on free support. `numeralBound` is proved by induction for every numeral
+syntax length. On this fixed DAG, the largest temporary name is 22 and the
+common all-name bound is 4097; the actual copied names begin at 8192.
+Only these small integer and DAG-name checks are evaluated at use sites.
+
+The same structural approach supplies the 19 outside-name statements,
+four complete-name bounds and 22 natural-guard relocations in `SharedFixed`.
+Every original declaration signature is retained. The new candidates remain
+subject to the full remote build, axiom audit and both kernel replays.
+
 ## Internal generation and translation chain
 
 1. `Synchronized.generated` retains the generated proof/conclusion pair
