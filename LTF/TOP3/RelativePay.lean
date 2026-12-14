@@ -49,15 +49,14 @@ private theorem compare (e : Trace L (S n) C D) (k : le (S (S r)) H)
     (t.shift (A := same A) e.start k b c w g)
     ⟨_,t.okAt o w,yes,t.shift (A := A.deny) e.start l o c w v⟩
 
-theorem trans (e : Trace L (S (S n)) C D) (k : lt (S (S r)) H)
+theorem sameAfter (e : Trace L (S (S n)) C D) (k : le (S (S r)) H)
     (a : P.ok (C (num 0)) x) (b : P.ok (C (num 0)) y) (c : P.ok (C (num 0)) z)
-    (f : (same A).holds (x,y) C) (g : (same A).holds (y,z) C)
-    (p : (same A).deny.holds (x,z) C) : False := by
-  have l := le_of_lt k
-  have m := succ_le_of_lt k
-  have h := lt_trans (lt_succ_self _) k
-  have no : ¬ (differs A).deny.holds (x,z) D := fun u =>
-    (same A).clash (x := (x,z)) (e.stop.cut m) ⟨e.keep a,e.keep c⟩ u (e.retain (A := (same A).deny) m a c p)
+    (f : (same A).holds (x,y) C) (g : (same A).holds (y,z) C) :
+    (same A).holds (x,z) D := by
+  apply Classical.byContradiction
+  intro no
+  have l := k
+  have h := lt_of_lt_of_le (lt_succ_self _) k
   obtain ⟨j,G,w,t,hit⟩ := e.openAt (w := (x,z)) (differs A) h ⟨a,c⟩ no
   have left := t.shift (A := same A) e.start l a b w f
   have right := t.shift (A := same A) e.start l b c w g
@@ -65,6 +64,14 @@ theorem trans (e : Trace L (S (S n)) C D) (k : lt (S (S r)) H)
     (compare (A := A) t l (t.okAt a w) (t.okAt b w) (t.okAt c w) left right)
     (compare (A := A) t l (t.okAt c w) (t.okAt b w) (t.okAt a w)
       (sameSymm A right) (sameSymm A left))
+
+theorem trans (e : Trace L (S (S n)) C D) (k : lt (S (S r)) H)
+    (a : P.ok (C (num 0)) x) (b : P.ok (C (num 0)) y) (c : P.ok (C (num 0)) z)
+    (f : (same A).holds (x,y) C) (g : (same A).holds (y,z) C)
+    (p : (same A).deny.holds (x,z) C) : False := by
+  have m := succ_le_of_lt k
+  exact (same A).clash (x := (x,z)) (e.stop.cut m) ⟨e.keep a,e.keep c⟩
+    (sameAfter (A := A) e (le_of_lt k) a b c f g) (e.retain (A := (same A).deny) m a c p)
 
 #print axioms trans
 end LTF.TOP3.Command.Relative
