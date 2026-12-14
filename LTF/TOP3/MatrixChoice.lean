@@ -24,7 +24,7 @@ def Choice (L : Series T h H l) (P : Slots T h M) (K j R B v c : M) :=
 
 def ChooseAt (L : Series T h H l) (P : Slots T h M) (K j R B v c : M) :=
   ∀ n x a, Ticket L P K j (add (depth c) n) x a →
-    ∃ y u, Ticket L P K j n y u ∧ Push j x y ∧ Reach L P (add R j) a u ∧
+    ∃ y u, Ticket L P K j n y u ∧ Stack.Push j x y ∧ Reach L P (add R j) a u ∧
       (Earlier (Rank.yes c) j (plus B v c) y u ∨ Earlier (Rank.no c) j (minus B v c) y u)
 
 variable (g : Lines L e atom K R B v d)

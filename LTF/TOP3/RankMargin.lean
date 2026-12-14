@@ -27,6 +27,7 @@ private theorem withinDef : Definable (Within (M := M)) := by
     | apply dp_eq
     | apply dt_add
     | apply dt_var
+    | apply dt_const
 
 private theorem smallQuant (h : lt (quant i a) (tower (cap r))) :
     ∃ u, r = S u ∧ lt a (tower (S (cap u))) := by

@@ -45,7 +45,7 @@ Extensional equality across layers, its arithmetic bridge, compatible replacemen
 
 ## Active combined candidate
 
-integration/TOP-3-graded combines the graded, semantic and replacement candidates with Age, Stack/Rank and Syntax modules. Exact statements remain in OPEN_SEMANTICS.md. Candidate43e16411 (run49352468944/job151877200126) passed the prior four repaired roots but failed at SquareClauses, FullAlphabet and AgeActual. This revision unfolds the precise predicate before rewriting/inference and imports the actual LayerCode builder. All new work still awaits complete CI.
+integration/TOP-3-graded combines the graded, semantic and replacement candidates with Age, Stack/Rank and Syntax modules. Exact statements remain in OPEN_SEMANTICS.md. Candidateba4465c (run49353146732/job151879620409) failed at RankMargin, MatrixDomain and FullSeparate. This revision supplies constant definability and qualifies Stack.Push and Unique's actual paired/joint predicates. The source-reviewed combined work still awaits complete CI.
 
 Tower/Readable retains 2*m<H; Scale needs 2*m+1<H. Expiry's allowance s-(E-U) is not H/2. Literal noConflictAt pays23 for actual replA/uniqA, without claiming mixed-table Valid.
 
@@ -53,7 +53,7 @@ Age.actualStart uses the same selected trial, actual LayerCode and Look/Readable
 
 Full/Square now fixes one matched alphabet and one two-sign table before the formula. FullPrograms.bothPrograms supplies actual sepA and replA, both outer origin tag7, with original Wire.price. Full is a future bisimulation; its pointwise-iff hypothesis is not dynamic extensionality. The next15 Full modules reduce the actual selected-tape alternatives to extensionality/foundation/embedding defects or a positive output at the same zero assignment. Numeric readings still require old numeric representatives. See OPEN_FULL.md.
 
-Matrix's44 new modules construct a PA-coded dynamic table on the actual hierarchy and same selected trial; prove same-address sign clash, profile reuse, MP/generalization Rates and actual payment. selectedDispute retains either a genuine occurring negative singleton or failure of the negative output read. Both alternatives remain to be excluded. See OPEN_MATRIX.md. Dynamic extensionality/foundation, embedding, mixed arithmetic negative source, common ranks and fixed high remain open. No T18–T29 delivery.
+Matrix's44 new modules construct a PA-coded dynamic table on the actual hierarchy and same selected trial; prove same-address sign clash, profile reuse, MP/generalization Rates and actual payment. selectedDispute retains either a genuine occurring negative singleton or failure of the negative output read. Both alternatives remain to be excluded. Atomic substitution now costs5/4; the next8 logical modules reduce original logical negative singletons to genuine equality replacement, which remains open. See OPEN_MATRIX.md. Dynamic extensionality/foundation, embedding, mixed arithmetic negative source, common ranks and fixed high remain open. No T18–T29 delivery.
 
 ## Coordination
 Owner7704919700: finish own assignment before directed transfer. Issue1 records accepted core7706650467 and pending candidates7706960353/7707316510. Preserve peer work; use fresh CAS for only T3-R's queue row. No unreviewed peer ranks imported. Executor failed again at17:41 UTC; API work continues, Lean only in Actions. Failed CI or skipped comparator is never completion.

@@ -18,7 +18,7 @@ variable {w z o : StateAt L P K j} {X : M}
 
 private def Cert (L : Series T h H l) (P : Slots T h M) (K j R B v c r i k : M) :=
   ∀ n x a, Ticket L P K j (add r n) x a →
-    ∃ y u, Ticket L P K j n y u ∧ Push j x y ∧ Reach L P (add R j) a u ∧
+    ∃ y u, Ticket L P K j n y u ∧ Stack.Push j x y ∧ Reach L P (add R j) a u ∧
       (Earlier i j (plus B v c) y u ∨ Earlier k j (minus B v c) y u)
 
 private theorem certDef (C : Chain T h H l X) (p : Env.Finite P b) (K j R B v : M) :

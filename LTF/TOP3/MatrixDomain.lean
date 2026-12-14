@@ -13,7 +13,7 @@ variable {M : Type} [Ops M] [IsPA M] {s t h H l n r m i k j x y z a b u v c d w 
   {U V : M → M → Prop}
 
 def Keeps (L : Series T h H l) (P : Slots T h M) (K R i : M) (U : M → M → Prop) :=
-  ∀ x y, Live K i x → Live K i y → Push i x y →
+  ∀ x y, Live K i x → Live K i y → Stack.Push i x y →
     ∀ a b, Reach L P (add R i) a b → U x a → U y b
 
 theorem Keeps.closed (q : Keeps L P K R i U) (p : Live K i x) :

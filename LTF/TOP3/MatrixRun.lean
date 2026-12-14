@@ -49,7 +49,7 @@ theorem Keeps.hullAt (f : Keeps L P K R i U) (q : le (add R i) H)
   exact (f.seen q lx w row col).trans (((f.closed lx).rep q).test q w row col)
 
 theorem Keeps.push (f : Keeps L P K R i U) (q : le (add R i) H)
-    (lx : Live K i x) (ly : Live K i y) (p : Push i x y) (w : Point L P) :
+    (lx : Live K i x) (ly : Live K i y) (p : Stack.Push i x y) (w : Point L P) :
     InRow U w x → InRow U w y := by
   rintro ⟨a,g,k,v⟩
   exact ⟨a,g,k,f _ _ lx ly p _ _ (self ⟨_,_,_,rfl,w.active q g k⟩ q) v⟩

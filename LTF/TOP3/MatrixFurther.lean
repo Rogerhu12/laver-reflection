@@ -18,7 +18,7 @@ open Relative.Assembly (cell)
 variable {w z o : StateAt L P K j} {X : M}
 
 def Further (R : M) (w z : StateAt L P K j) :=
-  Push j w.2.val z.2.val ∧ ∀ F : Prefix P (add R j),
+  Stack.Push j w.2.val z.2.val ∧ ∀ F : Prefix P (add R j),
     F.holds w.1.arg w.1.col → F.holds z.1.arg z.1.col
 
 theorem Further.trans (p : Further R w z) (q : Further R z o) : Further R w o :=
@@ -49,7 +49,7 @@ def AtRow (w : StateAt L P K j) (x a : M) :=
     a = addr w.1.time i w.1.arg
 
 theorem onAddress (q : le (add R j) H) (m : AtRow w x a) (n : AtRow z y b) :
-    Further R w z ↔ Push j x y ∧ Reach L P (add R j) a b := by
+    Further R w z ↔ Stack.Push j x y ∧ Reach L P (add R j) a b := by
   obtain ⟨rfl,k,e,h,rfl⟩ := m
   obtain ⟨rfl,u,f,t,rfl⟩ := n
   have l := w.1.active q e h

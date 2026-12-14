@@ -26,7 +26,7 @@ theorem noGap (l : le (S (S (num 0))) H) (f : Front s h H C)
 private theorem fullSame (l : le (S (S (num 0))) H)
     (tbl : Certified c g p v d)
     (ne : i ≠ num 1) (small : lt i d) (hc : lt (equal (num 1) i) d)
-    (pair : Paired (contains g p)
+    (pair : Unique.Paired (contains g p)
       ((verdict c g p v hi a).pos.both (verdict c g p v hi (equal (num 1) i)).pos)
       ((verdict c g p v hi a).pos.both (verdict c g p v hi (equal (num 1) i)).pos)
       w u x y) : False := by
@@ -43,7 +43,7 @@ theorem notBoth (l : le (S (S (num 0))) H) (tbl : Certified c g p v d)
     (logic : Legal c g p v hi)
     (small : lt (extra a) d) (low : lt (Unique.limit a (extra a)) d) :
     Closes (num 4) ((forallTest (verdict c g p v hi) a (extra a)).both
-      (joint (contains g p) l (verdict c g p v hi a).pos (verdict c g p v hi a).pos)) := by
+      (Unique.joint (contains g p) l (verdict c g p v hi a).pos (verdict c g p v hi a).pos)) := by
   rw [numeral 3,numeral 2,numeral 1,numeral 0]
   apply requireBoth logic low
   rintro w v e ⟨_,u,x,y,h⟩

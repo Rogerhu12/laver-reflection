@@ -28,7 +28,7 @@ theorem gateSelf (a : Live K (S i) x) (l : Link i (S i) x y) :
 
 theorem gateReplay (f : Live K (S i) x) (g : Live K (S i) y)
     (e : Walk (S i) (S n) x y) (t : Gate K i y z) :
-    ∃ a b, Live K (S i) a ∧ Live K (S i) b ∧ Push (S i) x a ∧
+    ∃ a b, Live K (S i) a ∧ Live K (S i) b ∧ Stack.Push (S i) x a ∧
       Walk (S i) n a b ∧ Link i (S i) a z := by
   obtain ⟨v,k,_,rfl,u,_⟩ := Stack.liveStep.mp f
   obtain ⟨w,d,_,rfl,o,_⟩ := Stack.liveStep.mp g
@@ -43,7 +43,7 @@ theorem gateReplay (f : Live K (S i) x) (g : Live K (S i) y)
 
 theorem gateRecover (q : le (S i) j) (f : Live K j x) (g : Live K j y)
     (e : Walk j (S n) x y) (l : Link (S i) j y v) (t : Gate K i v z) :
-    ∃ a b, Live K j a ∧ Live K j b ∧ Push j x a ∧ Walk j n a b ∧ Link i j a z := by
+    ∃ a b, Live K j a ∧ Live K j b ∧ Stack.Push j x a ∧ Walk j n a b ∧ Link i j a z := by
   obtain ⟨u,c⟩ := Stack.link q f
   have lu := c.live f
   have lv := l.live g

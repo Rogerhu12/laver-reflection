@@ -11,11 +11,11 @@ variable {M : Type} [Ops M] [IsPA M] {s t h H l n r m i k j x y z a b u v c d w 
   {U V : M → M → Prop}
 
 def Gate (K i x y : M) :=
-  ∃ a g, x = pair a g ∧ Live K i y ∧ Push i a y ∧
+  ∃ a g, x = pair a g ∧ Live K i y ∧ Stack.Push i a y ∧
     ∃ z, Live K i z ∧ Walk i g y z
 
 theorem gatePair : Gate K i (pair a g) y ↔
-    Live K i y ∧ Push i a y ∧ ∃ z, Live K i z ∧ Walk i g y z := by
+    Live K i y ∧ Stack.Push i a y ∧ ∃ z, Live K i z ∧ Walk i g y z := by
   constructor
   · rintro ⟨w,b,p,t⟩
     obtain ⟨rfl,rfl⟩ := pair_inj p
@@ -23,7 +23,7 @@ theorem gatePair : Gate K i (pair a g) y ↔
   exact fun t => ⟨_,_,rfl,t⟩
 
 theorem gateBefore (p : Live K (S i) x) (q : Live K (S i) y)
-    (h : Push (S i) x y) (v : Gate K i y z) : Gate K i x z := by
+    (h : Stack.Push (S i) x y) (v : Gate K i y z) : Gate K i x z := by
   obtain ⟨a,g,_,rfl,c,_⟩ := Stack.liveStep.mp p
   obtain ⟨b,r,_,rfl,d,_⟩ := Stack.liveStep.mp q
   obtain ⟨t,m⟩ := Stack.pushStep.mp h

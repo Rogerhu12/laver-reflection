@@ -26,3 +26,11 @@ MatrixDispute.selectedDispute has only the original selected-context input. It r
 - LostOutput: the same Book/table and all-beta0 initial assignment, an actual stages(d) prefix followed by the original paid proof interval, and absence of the output's negative sign at their shared intermediate state.
 
 Neither alternative is a contradiction yet. Actual logical/nonlogical origin rejection and the arithmetic negative-source bridge must be proved in this dynamic table. Existing old-name or Full-table results cannot be combined with it without a compatible transfer. The full critical-sequence/common-rank interface and high consumer remain open. CI acceptance remains pending for this exact revision.
+
+## Atomic and logical candidates
+
+MatrixFacing/Index/Signs read both genuine atomic signs through the same projected guard. MatrixAtomic proves the equality/membership congruence conflicts at one physical time, column and full age, under a real5/4-step interval and pointwise E_(k+1) agreement. It does not transfer arbitrary formulas yet.
+
+MatrixAlpha/Change/Literal/Register/Immediate/Instance/Refl/Source retain the actual syntactic side conditions, variable updates and literal or raw Register.source branches. logicalCases rules out their negative readings except the original logical equality-replacement form: q=arrow(equal x y)(arrow a u), with WF a, Safe x y a and Subst x y a u. This is the logical replacement rule below outertag7, not the ZF replacement scheme. Its arbitrary-formula congruence and payment are still being proved; the eight files do not close all logical origins.
+
+Cross-review verified the same original state/Book/Lines and occurrence in the logical rule reduction. Atomic negative reading first obtains the real Link1, uses Trace.openAt for one-step narrowing, and pays1+4 or1+3. No constant transitivity of E_(k+1) is assumed. These changes remain uncompiled.
