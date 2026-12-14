@@ -1513,3 +1513,14 @@ These three new modules await their own ordinary remote checks. All three origin
 FinitePrefixTests is now generalized to GradedAgrees: only a strict lower Boolean hull at a real degree-window pair is observed. The proof derives the same structural degree for each actual same-key alias, proves the direct tail or distribution guard is in that strict hull, and retains its original own-window point bound. fromGraded consumes the resulting observations without whole-bottom matching. stableSourceGraded preserves exactly those observations along a real continuation of the same AtomicResponses family. The old fromFalse and stableSource signatures remain available as wrappers via gradedOfBottom; no downstream type is silently changed.
 
 The graded bridge is strictly narrower than the refuted unrestricted one, but its actual existence has not been proved. Canonical start/seed conditions and closure of the actually requested Boolean leaves are under investigation. The three original Origins remain open and owned by C2-374e. This generalization awaits its own ordinary remote checks.
+
+
+## RULES C2-374e: graded exits accepted; actual query closure (2026-12-14 19:29:49 UTC)
+
+`99df28d320ea3d8661515e62e82b6a1cec8c4b57` passed default build, independent statement, exact joint imports and declaration/axiom audit in run `49371904910`, job `151946695544`. The archived log agrees on 2079 modules, 274997 source lines, 73896 safe declarations and 51128 theorems; the only axioms are the permitted three. No replay; actual comparator skipped. Artifact `16799312778`, SHA256 `16f0e9280c1c4ce67245fd004c8b9b1df68a89f98762590893e9c1e838fea143`.
+
+The graded input is further restricted to the actually consumed degrees q < Best.top. This is necessary for initialization from Joint R with Best.top = S R: the existing table fixes Hull R, and may not assume the next positive source head. All old ungraded consumers retain their exact types.
+
+WindowClosure supplies an internally finite exact code for the Boolean descendants of a real raw tail. Every actual leaf retains its strict degree and point bound; the real Plan puts its self request and actual selector/least-update body into the appropriate lower windows. Safe substitution uses the real target and environment, with no invented bound on the raw name argument. sourceVisible explicitly uses a source point below start; noBlindIfStartLarge explicitly assumes n <= start and does not attribute that condition to Windows.build.
+
+Tag6Accepted.sourceData exposes the original ordinary source/instance/translation facts independently of its padded tape. This small addition is for the separately coordinated Matrix clock regression, preserves all original statements, and adds no TOP3 imports. MatrixRouteBudget and MatrixSourcePeak remain separate uncompiled drafts sent to T3: no full-context countermodel or original Origin is claimed. All three original RULES endpoints remain open.

@@ -220,6 +220,24 @@ private theorem instantiated {n : Nat} (ρ : Fin n → M) :
   rw [matrixCode]
   exact impCert (botCert _ _) (impCert (botCert _ _) (botCert _ _))
 
+/-- The ordinary source facts are independent of the padded proof tape.
+They can therefore be paired with any checked tape having the same output. -/
+theorem sourceData :
+    sat (ext (num 0) (ext (num source.code) Fin.elim0))
+      (A.Outer.shape (.var 1) (.var 0)) ∧
+    sat (ext (num source.code) (ext (num 0) (ext (num source.code) Fin.elim0)))
+      (A.Outer.instanceGraph (.var 2) (.var 1) (.var 0)) ∧
+    sat (ext (num source.code) (ext (num Tag6Padded.tautology.code) Fin.elim0))
+      I.fixedBackend.translate := by
+  refine ⟨?_,?_,?_⟩
+  · exact (sat_shape _ _ _).mpr
+      ⟨num 0,drops_start _,formed_num 0 source⟩
+  · apply (sat_instanceGraph _ _ _ _).mpr
+    exact (sat_instanceGraph Fin.elim0 _ _ _).mp (instantiated Fin.elim0)
+  · have output := translate (Fin.elim0 : Fin 0 → M)
+    rw [A.Outer.bin,sat_sub] at output
+    exact output
+
 /-- Perform the backend conversion while the five terms are variables.
 Specialization does not unfold the enormous checked tape numeral. -/
 private theorem acceptFrom {n : Nat} {Γ : Context n}
@@ -313,6 +331,7 @@ theorem countercontext {ρ : Fin 6 → M}
   Tag6Padded.countercontext proofCode
     (localContext form arguments proofCode values finalTrial)
 
+#print axioms sourceData
 #print axioms accepted
 #print axioms acceptedAt
 #print axioms countercontext

@@ -21,7 +21,7 @@ variable {nodes points challenge u v ceiling table i originEnv body r key : M}
 windows are compared. This excludes unrelated keys placed only
 inside the larger bottom prefix. -/
 def GradedAgrees (P : M → Prop) (h plan top table : M) :=
-  ∀ q window c e, le q top → Lookup plan q window →
+  ∀ q window c e, lt q top → Lookup plan q window →
     RankBoolean.Hull q c → Assignment.Admissible (names h) e →
     lt (pair c e) window → (Read P c e ↔ mark table c e)
 
@@ -33,7 +33,7 @@ theorem gradedOfBottom {P : M → Prop}
   intro q window c e lower lookup hull admitted small
   exact matching c e (RankBoolean.formed hull) admitted
     (lt_of_lt_of_le small
-      (built.belowFirst (le_trans lower within) lookup first))
+      (built.belowFirst (le_trans (le_of_lt lower) within) lookup first))
 
 private theorem aliasDegree {a b e f chosen degree : M}
     (formed : WF a) (rank : Degree a degree)
@@ -142,7 +142,7 @@ theorem fromGraded
         (aliasDegree (RawTree.wfAllIntro i formed) rank origin graph)
     have deniedCode : ¬ Read (Coded.Terminal code) d env := by
       intro yes
-      exact noTail ((matching r window d env (le_of_lt lower) lookup
+      exact noTail ((matching r window d env lower lookup
         tailHull admitted tailWindow).mpr
         ((agrees d env (RawTree.substWF wf sub) admitted
           (budget.sourcePoint tailSmall)).mp yes))
@@ -185,7 +185,7 @@ theorem fromGraded
         (aliasDegree (RawTree.wfAllIntro i formed) rank origin graph)
     have conditionCode : Read (Coded.Terminal code) a env :=
       (agrees a env wa admitted (budget.sourcePoint guardSmall)).mpr
-        ((matching r window a env (le_of_lt lower) lookup
+        ((matching r window a env lower lookup
           (RankBoolean.implication tailHull).1 admitted guardWindow).mp condition)
     obtain ⟨leftBody,child,targetKey,shape,rootTarget,aliasTarget⟩ :=
       Conditional.rightHead origin graph
@@ -235,7 +235,7 @@ theorem fromGraded
         (aliasDegree (RawTree.wfAllIntro i formed) rank origin graph)
     have deniedCode : ¬ Read (Coded.Terminal code) a env := by
       intro yes
-      exact noTail ((matching r window a env (le_of_lt lower) lookup
+      exact noTail ((matching r window a env lower lookup
         tailHull admitted tailWindow).mpr
         ((agrees a env wf admitted (budget.sourcePoint tailSmall)).mp yes))
     have direct : FiniteTests.Direct (Coded.Terminal code) h rows i originEnv body :=
@@ -309,7 +309,7 @@ theorem stableSourceGraded
   have actualAtoms := (atoms.restrict room).tableAtoms
   have actualMatching : GradedAgrees (Coded.Terminal z) h plan top fresh := by
     intro q window c e lower lookup hull admitted small
-    have room := built.belowFirst (le_trans lower within) lookup first
+    have room := built.belowFirst (le_trans (le_of_lt lower) within) lookup first
     exact (matching q window c e lower lookup hull admitted small).trans
       (history (pair c e) (lt_of_lt_of_le small room))
   obtain ⟨value,updated,below,domain,next,falseBody⟩ :=
