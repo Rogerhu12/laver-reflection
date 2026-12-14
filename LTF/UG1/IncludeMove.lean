@@ -286,7 +286,11 @@ private theorem rawSupport :
     ∀ i, (raw 100 101).occurs i = true → i = 100 ∨ i = 101 := by
   intro i hi
   have h := freeNames_sound (raw 100 101) [100,101] rawNames i hi
-  simpa only [List.mem_cons, List.mem_singleton] using h
+  rcases List.mem_cons.mp h with h0 | h1
+  · exact Or.inl h0
+  · rcases List.mem_cons.mp h1 with h1 | h2
+    · exact Or.inr h1
+    · cases h2
 
 private theorem rawBelow :
     ∀ i, (raw 100 101).occurs i = true → i < 102 := by
