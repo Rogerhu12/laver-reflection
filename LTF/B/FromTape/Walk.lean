@@ -95,8 +95,8 @@ theorem run_def (f v : M) : Definable₄ (fun d C s u => Run d f v C s u) := by
   have de := defn dt
   unfold Definable₄ Env H.pack
   simp only [List.foldr]
-  unfold pair S
-  definable
+  apply app₁ de
+  repeat' first | apply dt_var | apply dt_const | apply dt_pair
 
 theorem Run.start (f v : M) : Run (num 0) f v initial f v := by
   let z := cell (num 0) initial f v
@@ -165,7 +165,7 @@ theorem Run.context (h : Run d f v C s u) : Formed C := by
   have dp : Definable₄ (fun (_ D _ _ : M) => Formed D) := by
     have df := Syntax.formed_def (M := M)
     unfold Definable₄
-    definable
+    exact app₁ df (dt_var 1)
   refine h.fold dp (Syntax.all _ (Syntax.eqF _ _)) ?_
   intro i D a b t j r w p _ small _ bound _ _
   exact Syntax.conj p (Change.compareGuard small bound).1.1

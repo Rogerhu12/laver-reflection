@@ -18,7 +18,7 @@ theorem Run.forms (h : Run d f v C s u) (wf : Formed f) (wv : Formed v) :
   have dp : Definable₄ (fun (_ _ a b : M) => Formed a ∧ Formed b) := by
     have df := Syntax.formed_def (M := M)
     unfold Definable₄
-    definable
+    exact dp_and (app₁ df (dt_var 2)) (app₁ df (dt_var 3))
   refine h.fold dp ⟨wf,wv⟩ ?_
   intro _ _ _ _ _ _ _ _ _ _ _ _ _ r w
   exact ⟨r.view.2.2.1,w.view.2.2.1⟩

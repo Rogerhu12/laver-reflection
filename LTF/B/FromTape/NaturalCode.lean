@@ -34,8 +34,9 @@ theorem fromTree {a b : LTF.C.Hilbert.Formula}
     Implies (num (toB a).code : M) (num (toB b).code) := by
   refine ⟨Syntax.code _,Syntax.code _,?_⟩
   intro p hp
-  have h := (LTF.C.Hilbert.compile proof).property
-  rw [toB] at h
+  let compiled := LTF.C.Hilbert.compile proof
+  have h : B.check .zf compiled.val (.imp (toB a) (toB b)) = true :=
+    compiled.property
   obtain ⟨t,ht,_⟩ := Scan.appendNum hp (lift_check embedding h)
   rw [Scan.impNum] at ht
   exact ⟨t,ht⟩
