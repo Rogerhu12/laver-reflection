@@ -1171,3 +1171,17 @@ These are concrete finite inputs, not an assumed logical window closure.
 All these additions are pending remote verification. The current CI
 revision is 2b9d3be; 88f96f3 remains the last fully accepted checkpoint.
 The unchanged conditional cut and all three Origin targets remain open.
+
+The pending continuation now also selects actual finite-value minima
+and proves their instance, self and distribution clauses. BoundedCatalogue
+consumes the genuine fixed raw rows and their Split goals on one later
+family table, with a key bound fixed before that table is chosen. The
+same finite row set is cofinal; this is not unbounded OwnReady.
+
+WideCofinalBatch maximizes all degree-q keys below a fixed key bound.
+Unlike the earlier visible scope, it requires neither an old false bit
+nor an original-window representative. Its actual pinned singleton is
+proved nonempty, and all new keys coexist with the old batch. Therefore
+the same-degree case can use a larger key scope while retaining the
+original certificate, chosen key and observation cutoff. Lower-degree
+keys outside the original visible window remain a real unresolved case.
