@@ -68,8 +68,11 @@ theorem zeroOk (s : le (num 5) b) : Allowed b θ (beta (num 0)) := by
 private theorem counter (s : le (num 5) b) (x y : Base M) :
     ∃ i, Allowed b θ (beta i) ∧ ¬ (beta i = x ∨ beta i = y) := by
   let z : M := num 0
-  have d (i j : M) (h : lt i j) : beta i ≠ beta j :=
-    fun e => lt_irrefl _ (betaMem.mp (e ▸ betaMem.mpr h : rel (beta j) (beta j)))
+  have d (i j : M) (h : lt i j) : beta i ≠ beta j := by
+    intro e
+    have k := betaInc h
+    rw [e] at k
+    exact lt_irrefl _ k
   have a := d z (S z) (lt_succ_self _)
   have g := d (S z) (S (S z)) (lt_succ_self _)
   have t := d z (S (S z)) (lt_trans (lt_succ_self _) (lt_succ_self _))

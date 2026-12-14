@@ -56,7 +56,10 @@ theorem naturalSigns (r : Room e
   have bound := decidesNatural b small θ (m := 1) 0
   have eq : (∃ k, x = History.beta k) ↔ ∃ k, θ 0 = beta k := by
     rw [Diagonal.unique read (m 0)]
-    exact exists_congr fun _ => ⟨Subtype.ext,congrArg Subtype.val⟩
+    apply exists_congr
+    intro k
+    change (θ 0).val = (beta k).val ↔ θ 0 = beta k
+    exact ⟨fun h => Subtype.ext h,fun h => congrArg (fun z : Base M => z.val) h⟩
   have d := Play.toSigns (p := (B.ArithGraph.natural (m := 1) 0).body) m r
   exact ⟨fun h => d.1 (bound.1 (eq.mp h)),fun h => d.2 (bound.2 (fun q => h (eq.mpr q)))⟩
 
