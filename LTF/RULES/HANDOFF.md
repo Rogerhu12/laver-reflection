@@ -23,21 +23,24 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-`b23b72c839bf0a2815c64ae37ded5bb7e6cde8ab` is the latest fully accepted checkpoint:
-[Integration 49290892922](https://github.com/Rogerhu12/laver-reflection/actions/runs/49290892922/job/151657744449).
+`88f96f30f614b6daa1ed2ab53086cb389321d2b4` is the latest fully accepted checkpoint:
+[Integration 49304730454](https://github.com/Rogerhu12/laver-reflection/actions/runs/49304730454/job/151706034016).
 Build, independent statement, joint imports, declaration audit, complete
 replay and fresh replay all passed. The exact inventory contains
-1922 modules, 249891 source lines, 72182 safe declarations
-and 49858 theorems. Only propext, Classical.choice and Quot.sound occur.
-[Evidence 16757588500](https://github.com/Rogerhu12/laver-reflection/actions/runs/49290892922/artifacts/16757588500)
-has ZIP SHA256 `050e45aa398e94debe39cd010600cf056e488830127e37d80f7b89e06df69157`.
+1954 modules, 254599 source lines, 72487 safe declarations
+and 50084 theorems. Only propext, Classical.choice and Quot.sound occur.
+[Evidence 16766426916](https://github.com/Rogerhu12/laver-reflection/actions/runs/49304730454/artifacts/16766426916)
+has ZIP SHA256 `f8bc7b36b0be352a7b16130bc2ccd438af542d6b4b3afe75471d27152784a2a8`.
 The comparator was skipped and no exact Origin is closed.
 
-The subsequent finite-obstruction, refutation and fixed-source additions
-below await their own successful remote run. Historical pending labels
-refer to their named old revisions; this exact-SHA record controls
-acceptance. Workflow, shared H6 definitions and default proof budgets
-are unchanged.
+The current remote revision is `2b9d3be3c4e43015b341535363ab12fe7644eebb`,
+[Integration 49321466693](https://github.com/Rogerhu12/laver-reflection/actions/runs/49321466693/job/151765631672).
+Its complete archived log was not yet readable at 16:00 UTC. Later
+commits in this handoff await their own remote run. Historical pending
+or uncompiled labels below describe the named construction when first
+written; this exact-SHA verification record and the archived inventories
+control current acceptance. Workflow, shared H6 definitions and default
+proof budgets are unchanged.
 
 ## Established obstruction, with exact scope
 
@@ -1185,3 +1188,24 @@ proved nonempty, and all new keys coexist with the old batch. Therefore
 the same-degree case can use a larger key scope while retaining the
 original certificate, chosen key and observation cutoff. Lower-degree
 keys outside the original visible window remain a real unresolved case.
+
+PinnedRepair consumes the literal pinned family and the wide cofinal
+batch to construct an actually extendible paired repair family at every
+requested cutoff. All pinned inputs and original priority coefficients
+are retained. BoundedInitial derives its initial finite response from
+an actual seed parent and an actual failed raw catalogue row, rather
+than assuming a previous full-response minimum. VisibleAlias transports
+an external spelling to a genuinely visible same-key representative;
+its original-point and current-history bounds are explicit.
+
+ObservationPatch preserves the original visible priorities through q
+while raising one invisible lower-degree key. Its finite protected-key
+code, priority reading, strict lower reading and negative-gain test are
+proved. Its exact bad-clause split still permits a formerly true visible
+head between the new degree and q; this is not silently replaced by a
+positive Mask mark. The remaining branch is under active investigation.
+
+The exact old Origin context is also being re-examined. Even a completed
+new recursive reading is not automatically the old Good reading; its
+line, height and block consumers must be supplied if shared definitions
+need repair. All three original Origin goals remain open.
