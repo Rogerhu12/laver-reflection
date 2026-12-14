@@ -624,3 +624,20 @@ parent, the negative parent's selector response, both value-key releases,
 freshness and Boolean MP. Its query box and challenge are fixed before
 any mask. A merely false candidate bit still supplies no negative parent.
 The common Joint step and exact Origin goals remain open.
+
+## Canonical descent and a concrete catalogue-to-table consumer
+
+`BitOrder` proves internal binary-code inclusion and strict inclusion
+from actual arithmetic digit decomposition. `RankTailCutDescent` builds
+an ExactSplit with global bit membership, so junk positions cannot defeat
+termination. Deleting a represented selected row strictly decreases the
+actual residual code; highestStep combines this with an attained maximum.
+This uses PA-internal finite codes, without a standard natural enumeration.
+
+`RankTailFiniteCatalogue` constructs the bounded catalogue of the actual
+instantiation, distribution and WF-self clauses. A definable valuation
+satisfying this finite catalogue, actual signed supports and equality
+produces a complete GlobalFiniteTable through Truncate.complete, with
+real substitution, reflexivity and same-key coherence. The remaining
+satisfiability/conditional-demand argument is explicit, not an additional
+field hidden in the catalogue or mask. These sources await remote checks.
