@@ -232,8 +232,8 @@ theorem twoConj (lp : Literal p a) (lq : Literal q b) (different : a ≠ b)
   let A := piece lp sp
   let B := piece lq sq
   let V := fun x => if x = a then A.value else B.value
-  have va : V a ↔ A.value := by simp only [V,if_pos rfl]
-  have vb : V b ↔ B.value := by simp only [V,if_neg (Ne.symm different)]
+  have va : V a ↔ A.value := by simp only [V,if_pos rfl,ite_true,ite_false]
+  have vb : V b ↔ B.value := by simp only [V,if_neg (Ne.symm different),ite_true,ite_false]
   let t := Tree.neg (Tree.imp A.tree (Tree.neg B.tree))
   have support : t.leaves = [a,b] := by simp only [t,Tree.leaves,A.support,B.support,List.singleton_append]
   have leaves : ∀ x ∈ t.leaves, Leaf x := by
@@ -259,6 +259,40 @@ theorem twoConj (lp : Literal p a) (lq : Literal q b) (different : a ≠ b)
   rw [← code]
   exact read.congr truth
 
+theorem twoConjDirect (lp : Literal p a) (lb : Leaf b) (different : a ≠ b)
+    (sp : Reflection p e P) (sb : Reflection b e Q) :
+    Reflection (BoolSigns.conjCode p b) e (P ∧ Q) := by
+  classical
+  let A := piece lp sp
+  let B : Piece b e b Q := ⟨.leaf b,rfl,rfl,lb,Q,sb,fun _ same => same⟩
+  let V := fun x => if x = a then A.value else B.value
+  have va : V a ↔ A.value := by simp only [V,if_pos rfl,ite_true,ite_false]
+  have vb : V b ↔ B.value := by simp only [V,if_neg (Ne.symm different),ite_true,ite_false]
+  let t := Tree.neg (Tree.imp A.tree (Tree.neg B.tree))
+  have support : t.leaves = [a,b] := by simp only [t,Tree.leaves,A.support,B.support,List.singleton_append]
+  have leaves : ∀ x ∈ t.leaves, Leaf x := by
+    intro x hx
+    rw [support,List.mem_cons,List.mem_singleton] at hx
+    rcases hx with rfl|rfl
+    · exact A.leaf
+    · exact B.leaf
+  have sound : ∀ x ∈ t.leaves, Reflection x e (V x) := by
+    intro x hx
+    rw [support,List.mem_cons,List.mem_singleton] at hx
+    rcases hx with rfl|rfl
+    · exact A.sound.congr va.symm
+    · exact B.sound.congr vb.symm
+  have read := reflect t V leaves sound
+  have truth : t.truth V ↔ P ∧ Q := by
+    change (¬ (A.tree.truth V → ¬ B.tree.truth V)) ↔ _
+    rw [A.truth V va,B.truth V vb]
+    exact conjunction P Q
+  have code : t.code = BoolSigns.conjCode p b := by
+    simp only [t,Tree.code,A.code,B.code]
+    rfl
+  rw [← code]
+  exact read.congr truth
+
 theorem threeConj (lp : Literal p a) (lq : Literal q b) (lr : Literal r c)
     (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c)
     (sp : Reflection p e P) (sq : Reflection q e Q) (sr : Reflection r e R) :
@@ -268,9 +302,9 @@ theorem threeConj (lp : Literal p a) (lq : Literal q b) (lr : Literal r c)
   let B := piece lq sq
   let C := piece lr sr
   let V := fun x => if x = a then A.value else if x = b then B.value else C.value
-  have va : V a ↔ A.value := by simp only [V,if_pos rfl]
-  have vb : V b ↔ B.value := by simp only [V,if_neg (Ne.symm ab),if_pos rfl]
-  have vc : V c ↔ C.value := by simp only [V,if_neg (Ne.symm ac),if_neg (Ne.symm bc)]
+  have va : V a ↔ A.value := by simp only [V,if_pos rfl,ite_true,ite_false]
+  have vb : V b ↔ B.value := by simp only [V,if_neg (Ne.symm ab),if_pos rfl,ite_true,ite_false]
+  have vc : V c ↔ C.value := by simp only [V,if_neg (Ne.symm ac),if_neg (Ne.symm bc),ite_true,ite_false]
   let t := Tree.neg (Tree.imp A.tree
     (Tree.neg (Tree.neg (Tree.imp B.tree (Tree.neg C.tree)))))
   have support : t.leaves = [a,b,c] := by

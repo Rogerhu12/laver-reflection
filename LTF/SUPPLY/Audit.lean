@@ -1,3 +1,8 @@
+import LTF.SUPPLY.OutputReading
+import LTF.SUPPLY.OutputCases
+import LTF.SUPPLY.MatrixRelations
+import LTF.SUPPLY.MatrixQuantifiers
+import LTF.SUPPLY.TranslateKernels
 import LTF.SUPPLY.OutputBoolean
 import LTF.SUPPLY.OutputKernel
 import LTF.SUPPLY.OutputName
@@ -41,6 +46,10 @@ example (read : Blank.MatrixInput) :
     Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)) :=
   Blank.cover read
 
+#check TranslateSignedTerms.sound
+#check Output.codeReads
+#check MatrixQuantifiers.allHolds
+#check MatrixQuantifiers.existsHolds
 #check Output.matrixValue
 #check Output.matrixInjective
 #check TranslateNatural.guards

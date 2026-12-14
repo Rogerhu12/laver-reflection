@@ -37,15 +37,15 @@ private theorem valAgree (t : Term n) (j : Nat) (ρ σ : Fin n → M)
   | num _ => intro _; rfl
   | add x y ih jh =>
     intro h
-    have both := Bool.and_eq_true.mp h
+    have both := Bool.and_eq_true_iff.mp h
     exact congrArg₂ add (ih both.1) (jh both.2)
   | mul x y ih jh =>
     intro h
-    have both := Bool.and_eq_true.mp h
+    have both := Bool.and_eq_true_iff.mp h
     exact congrArg₂ mul (ih both.1) (jh both.2)
   | pow x y ih jh =>
     intro h
-    have both := Bool.and_eq_true.mp h
+    have both := Bool.and_eq_true_iff.mp h
     exact congrArg₂ pow (ih both.1) (jh both.2)
 
 private theorem extAgree (j : Nat) (ρ σ : Fin n → M)
@@ -56,7 +56,8 @@ private theorem extAgree (j : Nat) (ρ σ : Fin n → M)
   · intro _
     rfl
   · intro hk
-    exact same k (by omega)
+    change k.val + 1 ≠ j + 1 at hk
+    exact same k (fun e => hk (congrArg (fun t : Nat => t + 1) e))
 
 private theorem satAgree (p : Form n) :
     ∀ (j : Nat) (ρ σ : Fin n → M), formAvoid j p = true →
@@ -64,18 +65,18 @@ private theorem satAgree (p : Form n) :
   induction p with
   | eq x y =>
     intro j ρ σ h same
-    have both := Bool.and_eq_true.mp h
+    have both := Bool.and_eq_true_iff.mp h
     rw [sat,sat,valAgree x j ρ σ same both.1,valAgree y j ρ σ same both.2]
   | lt x y =>
     intro j ρ σ h same
-    have both := Bool.and_eq_true.mp h
+    have both := Bool.and_eq_true_iff.mp h
     rw [sat,sat,valAgree x j ρ σ same both.1,valAgree y j ρ σ same both.2]
   | neg p ih =>
     intro j ρ σ h same
     exact not_congr (ih j ρ σ h same)
   | imp p q ih jh =>
     intro j ρ σ h same
-    have both := Bool.and_eq_true.mp h
+    have both := Bool.and_eq_true_iff.mp h
     exact imp_congr (ih j ρ σ both.1 same) (jh j ρ σ both.2 same)
   | all p ih =>
     intro j ρ σ h same
@@ -112,7 +113,8 @@ theorem checkedShorter (η : Fin 33 → M) (i : M) (hi : le i (η 32))
   have f := raw.1.2
   refine ⟨⟨f.1.1,lt_of_le_of_lt hi f.1.2.1,f.1.2.2⟩,?_⟩
   refine ⟨keep _ f.2.1 (by decide),?_⟩
-  refine ⟨keep _ f.2.2.1 (by decide),?_⟩
+  refine ⟨⟨keep _ f.2.2.1.1 (by decide),
+    keep _ f.2.2.1.2.1 (by decide),keep _ f.2.2.1.2.2 (by decide)⟩,?_⟩
   refine ⟨keep _ f.2.2.2.1 (by decide),?_⟩
   refine ⟨keep _ f.2.2.2.2.1 (by decide),?_,?_⟩
   · have old : ∀ j, lt j (S (S (η 32))) → sat (ext j η) usableBody :=
@@ -198,7 +200,7 @@ theorem failedShorter (ρ : Fin 3 → M) (r i k : M) (hi : le i k)
 /-- Arbitrarily large column heads are available at the exact count i,
 by shortening a longer failing trial without altering its code. -/
 theorem largeFailedAt (ρ : Fin 3 → M) (h : sat ρ I.datum.fails) (i z : M) :
-    ∃ r (η : Fin 33 → M), sat (ext r (ext i ρ)) failed ∧ sat η slots.checked ∧
+    ∃ (r : M) (η : Fin 33 → M), sat (ext r (ext i ρ)) failed ∧ sat η slots.checked ∧
       η 31 = r ∧ η 32 = i ∧ lt z (η 23) := by
   let k := add z i
   obtain ⟨r,hf⟩ := LTF.SUPPLY.Numeric.failureAt ρ h k

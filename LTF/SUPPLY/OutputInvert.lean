@@ -61,6 +61,38 @@ theorem matrixFields {a b c x y z : M} (h : matrixRow a b c = matrixRow x y z) :
   have h2 := pair_inj h1.2
   exact ⟨h1.1,h2.1,(pair_inj h2.2).1⟩
 
+private theorem valueEval (γ : Fin 10 → M) (t d j z p : I.Program.T) :
+    val γ (value t d j z p) =
+      termRow (val γ t) (val γ d) (val γ j) (val γ z) (val γ p) := rfl
+
+private theorem exEval (γ : Fin 10 → M) (i p : I.Program.T) :
+    val γ (I.Program.exF i p) = someAt (val γ i) (val γ p) := rfl
+
+private theorem andEval (γ : Fin 10 → M) (p q : I.Program.T) :
+    val γ (I.Program.andF p q) = conj (val γ p) (val γ q) := rfl
+
+private theorem locEval (γ : Fin 10 → M) (i : Nat) (x p : I.Program.T) :
+    val γ (localize i x p) = loc i (val γ x) (val γ p) := rfl
+
+private theorem binaryValue (tag : Nat) (g : B.ArithGraph.Ternary) (γ : Fin 10 → M) :
+    val γ (binary tag g).head =
+      termRow (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+        (opAt g (γ 3) (γ 4) (γ 5) (γ 6)) := by
+  simp only [binary,I.Program.two,valueEval,exEval,andEval,locEval] <;> rfl
+
+private theorem binaryCase (o : Op) (g : B.ArithGraph.Ternary)
+    (template : o.template = (g (j := 3) 0 1 2).body) (γ : Fin 10 → M)
+    {t d j z p : M} (eq : val γ (binary o.tag g).head = termRow t d j z p)
+    (l : Derived program (val γ (binary o.tag g).lhs))
+    (r : Derived program (val γ (binary o.tag g).rhs)) : TermCase d j z p t := by
+  rw [binaryValue] at eq
+  unfold opAt at eq
+  rw [← template] at eq
+  change termRow (node o.tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+    (operation o (γ 3) (γ 4) (γ 5) (γ 6)) = _ at eq
+  obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := termFields eq
+  exact .op o (γ 0) (γ 1) (γ 5) (γ 6) l r rfl
+
 private theorem termHead (c : Clause) (hc : c ∈ program) (γ : Fin c.arity → M)
     {t d j z p : M} (eq : val γ c.head = termRow t d j z p)
     (l : Derived program (val γ c.lhs)) (r : Derived program (val γ c.rhs)) :
@@ -83,21 +115,9 @@ private theorem termHead (c : Clause) (hc : c ∈ program) (γ : Fin c.arity →
         (Internal.succAt (γ 2) (γ 3) (γ 5)) = _ at eq
       obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := termFields eq
       exact .succ (γ 4) (γ 5) l rfl
-    · change Fin 10 → M at γ
-      change termRow (node 3 (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
-        (operation .plus (γ 3) (γ 4) (γ 5) (γ 6)) = _ at eq
-      obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := termFields eq
-      exact .op .plus (γ 0) (γ 1) (γ 5) (γ 6) l r rfl
-    · change Fin 10 → M at γ
-      change termRow (node 4 (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
-        (operation .times (γ 3) (γ 4) (γ 5) (γ 6)) = _ at eq
-      obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := termFields eq
-      exact .op .times (γ 0) (γ 1) (γ 5) (γ 6) l r rfl
-    · change Fin 10 → M at γ
-      change termRow (node 5 (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
-        (operation .power (γ 3) (γ 4) (γ 5) (γ 6)) = _ at eq
-      obtain ⟨rfl,rfl,rfl,rfl,rfl⟩ := termFields eq
-      exact .op .power (γ 0) (γ 1) (γ 5) (γ 6) l r rfl
+    · exact binaryCase .plus B.ArithGraph.addition rfl γ eq l r
+    · exact binaryCase .times B.ArithGraph.multiplication rfl γ eq l r
+    · exact binaryCase .power B.ArithGraph.exponentiation rfl γ eq l r
   · simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hf
     rcases hf with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     all_goals

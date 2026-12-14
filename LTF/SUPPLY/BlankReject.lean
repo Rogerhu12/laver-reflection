@@ -1,6 +1,7 @@
 import LTF.SUPPLY.BlankMatrix
 import LTF.SUPPLY.BlankCover
 import LTF.H6.SupplyEnd
+import LTF.Integration.Readback
 
 /-! Reassemble the two empty-path sequents from matrix readback.
 The rejection input concerns only the original arithmetic instance
@@ -9,7 +10,7 @@ namespace LTF.SUPPLY.Blank
 open Laver.Arith LTF.A.Model
 open LTF.H6.Binders (TrialAt Number InstanceAt)
 open LTF.I.Translate.PrefixPA (Accept)
-open LTF.F.Joint.Decode (coordinate emptyEq)
+open LTF.F.Joint.Decode (completeCtx coordinate emptyEq)
 open LTF.F.Internal
 open LaverReflection (N slot someF both)
 open LTF.Endpoint.Signs (value assignment)

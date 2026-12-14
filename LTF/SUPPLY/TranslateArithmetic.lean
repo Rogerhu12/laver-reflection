@@ -51,12 +51,54 @@ private def EntryValues (h f n : M) (F : M → M → Prop) (k : M) :=
   le k n → ∀ z, Names.domain z h →
     G.Reads Names.mem f (beta k) z → ∃ v, F k v ∧ z = beta v
 
+private theorem doubleDef : Definable₄ (fun x y z (_ : M) =>
+    G.Double Names.mem x y z) := by
+  unfold Definable₄ G.Double
+  repeat' first
+    | apply app₂ FiniteGraph.memDef
+    | apply dt_var | apply dt_const
+    | apply dp_eq | apply dp_or | apply dp_iff | apply dp_all
+
+private theorem dpDouble {n : Nat} {x y z : (Fin n → M) → M}
+    (dx : DT x) (dy : DT y) (dz : DT z) :
+    DP (fun e => G.Double Names.mem (x e) (y e) (z e)) :=
+  app₄ doubleDef dx dy dz dz
+
+private theorem pairDef : Definable₄ (fun x y z (_ : M) =>
+    G.OP Names.mem x y z) := by
+  unfold Definable₄ G.OP
+  repeat' first
+    | apply dpDouble
+    | apply dt_var | apply dt_const
+    | apply dp_and | apply dp_ex
+
+private theorem dpPair {n : Nat} {x y z : (Fin n → M) → M}
+    (dx : DT x) (dy : DT y) (dz : DT z) :
+    DP (fun e => G.OP Names.mem (x e) (y e) (z e)) :=
+  app₄ pairDef dx dy dz dz
+
+private theorem readsDef : Definable₄ (fun f i z (_ : M) =>
+    G.Reads Names.mem f i z) := by
+  unfold Definable₄ G.Reads
+  repeat' first
+    | apply dpPair | apply app₂ FiniteGraph.memDef
+    | apply dt_var | apply dt_const
+    | apply dp_and | apply dp_ex
+
+private theorem dpReads {n : Nat} {f i z : (Fin n → M) → M}
+    (df : DT f) (di : DT i) (dz : DT z) :
+    DP (fun e => G.Reads Names.mem (f e) (i e) (z e)) :=
+  app₄ readsDef df di dz dz
+
 private theorem entryValuesDef (h f n : M) {F : M → M → Prop}
     (df : Definable₂ F) : Definable (EntryValues h f n F) := by
-  have dm := FiniteGraph.memDef (M := M)
-  have dd := FiniteGraph.domainDef (M := M)
-  unfold EntryValues le G.Reads G.OP G.Double beta Names.ord pair S
-  definable
+  unfold Definable EntryValues le beta Names.ord
+  repeat' first
+    | apply dpReads
+    | apply app₂ FiniteGraph.domainDef | apply app₂ df
+    | apply dt_pair | apply dt_mul | apply dt_var | apply dt_const
+    | apply dp_eq | apply dp_lt | apply dp_or | apply dp_imp
+    | apply dp_all | apply dp_ex | apply dp_and
 
 /-- A definable numerical invariant determines the last value of the
 actual finite-function witness. The finite function may have nonstandard
