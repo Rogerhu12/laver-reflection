@@ -72,11 +72,11 @@ private def empty {a : T} (A : kit.name a) : kit.out (emptyZ a) :=
 def succ {a b : T} (A : kit.name a) (B : kit.name b) : kit.out (succZ a b) :=
   kit.univ fun _ X => kit.equiv (kit.mem X B) (kit.disj (kit.mem X A) (kit.eqn X A))
 
-private def pr {p x y : T} (P : kit.name p) (X : kit.name x) (Y : kit.name y) :
+def pr {p x y : T} (P : kit.name p) (X : kit.name x) (Y : kit.name y) :
     kit.out (pairZ p x y) :=
   kit.univ fun _ Zt => kit.equiv (kit.mem Zt P) (kit.disj (kit.eqn Zt X) (kit.eqn Zt Y))
 
-private def op {p x y : T} (P : kit.name p) (X : kit.name x) (Y : kit.name y) :
+def op {p x y : T} (P : kit.name p) (X : kit.name x) (Y : kit.name y) :
     kit.out (ordered p x y) :=
   kit.e2 fun _ U _ V => kit.conj (kit.pr U X X) (kit.conj (kit.pr V X Y) (kit.pr P U V))
 
@@ -120,15 +120,15 @@ def fin : (k : Nat) → {x : T} → kit.name x → kit.out (finiteZ k x)
   | 0, _, X => kit.empty X
   | k+1, _, X => kit.exist fun _ Y => kit.conj (fin k Y) (kit.succ Y X)
 
-private def un (k : Nat) {p a : T} (P : kit.name p) (A : kit.name a) :
+def un (k : Nat) {p a : T} (P : kit.name p) (A : kit.name a) :
     kit.out (unaryZ k p a) :=
   kit.exist fun _ U => kit.conj (kit.fin k U) (kit.op P U A)
 
-private def bin (k : Nat) {p a b : T} (P : kit.name p) (A : kit.name a) (B : kit.name b) :
+def bin (k : Nat) {p a b : T} (P : kit.name p) (A : kit.name a) (B : kit.name b) :
     kit.out (binaryZ k p a b) :=
   kit.exist fun _ U => kit.conj (kit.op U A B) (kit.un k P U)
 
-private def closed {n l : T} (Nn : kit.name n) (L : kit.name l) : kit.out (closedUnder n l) :=
+def closed {n l : T} (Nn : kit.name n) (L : kit.name l) : kit.out (closedUnder n l) :=
   kit.conj (kit.u3 fun _ I _ J _ P => kit.arr (kit.conj (kit.mem I Nn) (kit.conj (kit.mem J Nn)
     (kit.disj (kit.bin 0 P I J) (kit.bin 1 P I J)))) (kit.mem P L))
   (kit.conj (kit.u2 fun _ A _ P => kit.arr (kit.conj (kit.mem A L) (kit.un 2 P A)) (kit.mem P L))
@@ -138,7 +138,7 @@ private def closed {n l : T} (Nn : kit.name n) (L : kit.name l) : kit.out (close
 def lang {n l : T} (Nn : kit.name n) (L : kit.name l) : kit.out (language n l) :=
   kit.conj (kit.closed Nn L) (kit.univ fun _ A => kit.arr (kit.closed Nn A) (kit.subS L A))
 
-private def atom {n r s : T} (Nn : kit.name n) (R : kit.name r) (Sx : kit.name s)
+def atom {n r s : T} (Nn : kit.name n) (R : kit.name r) (Sx : kit.name s)
     (k : Nat) {rel : T → T → Z}
     (h : ∀ x, kit.name x → ∀ y, kit.name y → kit.out (rel x y)) :
     kit.out (atomClause n r s k rel) :=
@@ -165,7 +165,7 @@ def satLang {n v l r : T} (Nn : kit.name n) (V : kit.name v)
           (kit.equiv (kit.entry R P Sx) (kit.univ fun _ U =>
             kit.arr (kit.conj (kit.map U Nn V) (kit.agree I Sx U)) (kit.entry R A U)))))))))
 
-private def transPort {e n s t : T} (E : kit.name e) (Nn : kit.name n)
+def transPort {e n s t : T} (E : kit.name e) (Nn : kit.name n)
     (Sx : kit.name s) (U : kit.name t) : kit.out (transport e n s t) :=
   kit.onS Nn fun _ I => kit.e2 fun _ X _ Y =>
     kit.conj (kit.entry Sx I X) (kit.conj (kit.entry U I Y) (kit.entry E X Y))

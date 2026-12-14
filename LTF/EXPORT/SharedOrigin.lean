@@ -4,6 +4,7 @@ import LTF.EXPORT.SchemeBodyAlpha
 import LTF.EXPORT.SharedFixedSyntax
 import LTF.EXPORT.TranslationFixedNames
 import LTF.EXPORT.SharedValueIndices
+import LTF.EXPORT.SharedBoundIndices
 import LTF.EXPORT.SharedIndexRename
 
 /-! Normalize the actual fixed source formula by finite, checked
@@ -51,6 +52,15 @@ def boundReady {n : Nat} (r d : Nat) (t : Term n) : Bool :=
   !(formalValue r d t (d+2)).occurs (d+1) &&
     decide (indices id (Quantifiers.bound d (d+2) (formalValue r d t (d+2))) =
       indices id (Quantifiers.bound d (d+1) (formalValue r d t (d+1))))
+
+/-- The concrete readiness checks use only the term allocator's size.
+The free-occurrence and bound-index conditions follow structurally. -/
+theorem boundReadyOfRoom {n : Nat} (r d : Nat) (t : Term n)
+    (room : ValueIndices.freshTop (d+2) t < r) :
+    boundReady r d t = true := by
+  have fresh := BoundIndices.outside r d t room
+  have same := BoundIndices.same r d t room
+  simp [boundReady,fresh,same]
 
 def convertBound {n : Nat} (r d : Nat) (t : Term n)
     (checked : boundReady r d t = true) :
@@ -133,14 +143,14 @@ private theorem sourceReady001 : ready parameter 3 p001 = true :=
 private theorem sourceReady002 : ready parameter 5 p002 = true :=
   rfl
 
-private theorem sourceBound003 : boundReady parameter 4 t026 = true := by
-  decide +kernel
+private theorem sourceBound003 : boundReady parameter 4 t026 = true :=
+  boundReadyOfRoom parameter 4 t026 (by decide +kernel)
 
 private theorem sourceReady003 : ready parameter 4 p003 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound003,sourceReady002⟩
 
-private theorem sourceBound004 : boundReady parameter 3 t017 = true := by
-  decide +kernel
+private theorem sourceBound004 : boundReady parameter 3 t017 = true :=
+  boundReadyOfRoom parameter 3 t017 (by decide +kernel)
 
 private theorem sourceReady004 : ready parameter 3 p004 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound004,sourceReady003⟩
@@ -154,8 +164,8 @@ private theorem sourceReady006 : ready parameter 3 p006 = true :=
 private theorem sourceReady007 : ready parameter 3 p007 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceReady000,sourceReady006⟩
 
-private theorem sourceBound008 : boundReady parameter 2 t005 = true := by
-  decide +kernel
+private theorem sourceBound008 : boundReady parameter 2 t005 = true :=
+  boundReadyOfRoom parameter 2 t005 (by decide +kernel)
 
 private theorem sourceReady008 : ready parameter 2 p008 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound008,sourceReady007⟩
@@ -172,14 +182,14 @@ private theorem sourceReady011 : ready parameter 5 p011 = true :=
 private theorem sourceReady012 : ready parameter 7 p012 = true :=
   rfl
 
-private theorem sourceBound013 : boundReady parameter 6 t062 = true := by
-  decide +kernel
+private theorem sourceBound013 : boundReady parameter 6 t062 = true :=
+  boundReadyOfRoom parameter 6 t062 (by decide +kernel)
 
 private theorem sourceReady013 : ready parameter 6 p013 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound013,sourceReady012⟩
 
-private theorem sourceBound014 : boundReady parameter 5 t052 = true := by
-  decide +kernel
+private theorem sourceBound014 : boundReady parameter 5 t052 = true :=
+  boundReadyOfRoom parameter 5 t052 (by decide +kernel)
 
 private theorem sourceReady014 : ready parameter 5 p014 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound014,sourceReady013⟩
@@ -187,20 +197,20 @@ private theorem sourceReady014 : ready parameter 5 p014 = true :=
 private theorem sourceReady015 : ready parameter 5 p015 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceReady011,sourceReady014⟩
 
-private theorem sourceBound016 : boundReady parameter 4 t020 = true := by
-  decide +kernel
+private theorem sourceBound016 : boundReady parameter 4 t020 = true :=
+  boundReadyOfRoom parameter 4 t020 (by decide +kernel)
 
 private theorem sourceReady016 : ready parameter 4 p016 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound016,sourceReady015⟩
 
-private theorem sourceBound017 : boundReady parameter 3 t010 = true := by
-  decide +kernel
+private theorem sourceBound017 : boundReady parameter 3 t010 = true :=
+  boundReadyOfRoom parameter 3 t010 (by decide +kernel)
 
 private theorem sourceReady017 : ready parameter 3 p017 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound017,sourceReady016⟩
 
-private theorem sourceBound018 : boundReady parameter 2 t004 = true := by
-  decide +kernel
+private theorem sourceBound018 : boundReady parameter 2 t004 = true :=
+  boundReadyOfRoom parameter 2 t004 (by decide +kernel)
 
 private theorem sourceReady018 : ready parameter 2 p018 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound018,sourceReady017⟩
@@ -214,14 +224,14 @@ private theorem sourceReady020 : ready parameter 3 p020 = true :=
 private theorem sourceReady021 : ready parameter 5 p021 = true :=
   rfl
 
-private theorem sourceBound022 : boundReady parameter 4 t087 = true := by
-  decide +kernel
+private theorem sourceBound022 : boundReady parameter 4 t087 = true :=
+  boundReadyOfRoom parameter 4 t087 (by decide +kernel)
 
 private theorem sourceReady022 : ready parameter 4 p022 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound022,sourceReady021⟩
 
-private theorem sourceBound023 : boundReady parameter 3 t017 = true := by
-  decide +kernel
+private theorem sourceBound023 : boundReady parameter 3 t017 = true :=
+  boundReadyOfRoom parameter 3 t017 (by decide +kernel)
 
 private theorem sourceReady023 : ready parameter 3 p023 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound023,sourceReady022⟩
@@ -238,14 +248,14 @@ private theorem sourceReady026 : ready parameter 3 p026 = true :=
 private theorem sourceReady027 : ready parameter 5 p027 = true :=
   rfl
 
-private theorem sourceBound028 : boundReady parameter 4 t087 = true := by
-  decide +kernel
+private theorem sourceBound028 : boundReady parameter 4 t087 = true :=
+  boundReadyOfRoom parameter 4 t087 (by decide +kernel)
 
 private theorem sourceReady028 : ready parameter 4 p028 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound028,sourceReady027⟩
 
-private theorem sourceBound029 : boundReady parameter 3 t017 = true := by
-  decide +kernel
+private theorem sourceBound029 : boundReady parameter 3 t017 = true :=
+  boundReadyOfRoom parameter 3 t017 (by decide +kernel)
 
 private theorem sourceReady029 : ready parameter 3 p029 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound029,sourceReady028⟩
@@ -259,8 +269,8 @@ private theorem sourceReady031 : ready parameter 3 p031 = true :=
 private theorem sourceReady032 : ready parameter 3 p032 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceReady025,sourceReady031⟩
 
-private theorem sourceBound033 : boundReady parameter 2 t004 = true := by
-  decide +kernel
+private theorem sourceBound033 : boundReady parameter 2 t004 = true :=
+  boundReadyOfRoom parameter 2 t004 (by decide +kernel)
 
 private theorem sourceReady033 : ready parameter 2 p033 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound033,sourceReady032⟩
@@ -271,14 +281,14 @@ private theorem sourceReady034 : ready parameter 9 p034 = true :=
 private theorem sourceReady035 : ready parameter 11 p035 = true :=
   rfl
 
-private theorem sourceBound036 : boundReady parameter 10 t122 = true := by
-  decide +kernel
+private theorem sourceBound036 : boundReady parameter 10 t122 = true :=
+  boundReadyOfRoom parameter 10 t122 (by decide +kernel)
 
 private theorem sourceReady036 : ready parameter 10 p036 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound036,sourceReady035⟩
 
-private theorem sourceBound037 : boundReady parameter 9 t112 = true := by
-  decide +kernel
+private theorem sourceBound037 : boundReady parameter 9 t112 = true :=
+  boundReadyOfRoom parameter 9 t112 (by decide +kernel)
 
 private theorem sourceReady037 : ready parameter 9 p037 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound037,sourceReady036⟩
@@ -292,14 +302,14 @@ private theorem sourceReady039 : ready parameter 9 p039 = true :=
 private theorem sourceReady040 : ready parameter 11 p040 = true :=
   rfl
 
-private theorem sourceBound041 : boundReady parameter 10 t147 = true := by
-  decide +kernel
+private theorem sourceBound041 : boundReady parameter 10 t147 = true :=
+  boundReadyOfRoom parameter 10 t147 (by decide +kernel)
 
 private theorem sourceReady041 : ready parameter 10 p041 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound041,sourceReady040⟩
 
-private theorem sourceBound042 : boundReady parameter 9 t112 = true := by
-  decide +kernel
+private theorem sourceBound042 : boundReady parameter 9 t112 = true :=
+  boundReadyOfRoom parameter 9 t112 (by decide +kernel)
 
 private theorem sourceReady042 : ready parameter 9 p042 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound042,sourceReady041⟩
@@ -313,14 +323,14 @@ private theorem sourceReady044 : ready parameter 9 p044 = true :=
 private theorem sourceReady045 : ready parameter 11 p045 = true :=
   rfl
 
-private theorem sourceBound046 : boundReady parameter 10 t159 = true := by
-  decide +kernel
+private theorem sourceBound046 : boundReady parameter 10 t159 = true :=
+  boundReadyOfRoom parameter 10 t159 (by decide +kernel)
 
 private theorem sourceReady046 : ready parameter 10 p046 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound046,sourceReady045⟩
 
-private theorem sourceBound047 : boundReady parameter 9 t112 = true := by
-  decide +kernel
+private theorem sourceBound047 : boundReady parameter 9 t112 = true :=
+  boundReadyOfRoom parameter 9 t112 (by decide +kernel)
 
 private theorem sourceReady047 : ready parameter 9 p047 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound047,sourceReady046⟩
@@ -334,14 +344,14 @@ private theorem sourceReady049 : ready parameter 9 p049 = true :=
 private theorem sourceReady050 : ready parameter 11 p050 = true :=
   rfl
 
-private theorem sourceBound051 : boundReady parameter 10 t170 = true := by
-  decide +kernel
+private theorem sourceBound051 : boundReady parameter 10 t170 = true :=
+  boundReadyOfRoom parameter 10 t170 (by decide +kernel)
 
 private theorem sourceReady051 : ready parameter 10 p051 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound051,sourceReady050⟩
 
-private theorem sourceBound052 : boundReady parameter 9 t112 = true := by
-  decide +kernel
+private theorem sourceBound052 : boundReady parameter 9 t112 = true :=
+  boundReadyOfRoom parameter 9 t112 (by decide +kernel)
 
 private theorem sourceReady052 : ready parameter 9 p052 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound052,sourceReady051⟩
@@ -352,14 +362,14 @@ private theorem sourceReady053 : ready parameter 9 p053 = true :=
 private theorem sourceReady054 : ready parameter 11 p054 = true :=
   rfl
 
-private theorem sourceBound055 : boundReady parameter 10 t184 = true := by
-  decide +kernel
+private theorem sourceBound055 : boundReady parameter 10 t184 = true :=
+  boundReadyOfRoom parameter 10 t184 (by decide +kernel)
 
 private theorem sourceReady055 : ready parameter 10 p055 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound055,sourceReady054⟩
 
-private theorem sourceBound056 : boundReady parameter 9 t112 = true := by
-  decide +kernel
+private theorem sourceBound056 : boundReady parameter 9 t112 = true :=
+  boundReadyOfRoom parameter 9 t112 (by decide +kernel)
 
 private theorem sourceReady056 : ready parameter 9 p056 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound056,sourceReady055⟩
@@ -379,44 +389,44 @@ private theorem sourceReady060 : ready parameter 9 p060 = true :=
 private theorem sourceReady061 : ready parameter 9 p061 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceReady038,sourceReady060⟩
 
-private theorem sourceBound062 : boundReady parameter 8 t192 = true := by
-  decide +kernel
+private theorem sourceBound062 : boundReady parameter 8 t192 = true :=
+  boundReadyOfRoom parameter 8 t192 (by decide +kernel)
 
 private theorem sourceReady062 : ready parameter 8 p062 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound062,sourceReady061⟩
 
-private theorem sourceBound063 : boundReady parameter 7 t067 = true := by
-  decide +kernel
+private theorem sourceBound063 : boundReady parameter 7 t067 = true :=
+  boundReadyOfRoom parameter 7 t067 (by decide +kernel)
 
 private theorem sourceReady063 : ready parameter 7 p063 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound063,sourceReady062⟩
 
-private theorem sourceBound064 : boundReady parameter 6 t055 = true := by
-  decide +kernel
+private theorem sourceBound064 : boundReady parameter 6 t055 = true :=
+  boundReadyOfRoom parameter 6 t055 (by decide +kernel)
 
 private theorem sourceReady064 : ready parameter 6 p064 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound064,sourceReady063⟩
 
-private theorem sourceBound065 : boundReady parameter 5 t031 = true := by
-  decide +kernel
+private theorem sourceBound065 : boundReady parameter 5 t031 = true :=
+  boundReadyOfRoom parameter 5 t031 (by decide +kernel)
 
 private theorem sourceReady065 : ready parameter 5 p065 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound065,sourceReady064⟩
 
-private theorem sourceBound066 : boundReady parameter 4 t020 = true := by
-  decide +kernel
+private theorem sourceBound066 : boundReady parameter 4 t020 = true :=
+  boundReadyOfRoom parameter 4 t020 (by decide +kernel)
 
 private theorem sourceReady066 : ready parameter 4 p066 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound066,sourceReady065⟩
 
-private theorem sourceBound067 : boundReady parameter 3 t010 = true := by
-  decide +kernel
+private theorem sourceBound067 : boundReady parameter 3 t010 = true :=
+  boundReadyOfRoom parameter 3 t010 (by decide +kernel)
 
 private theorem sourceReady067 : ready parameter 3 p067 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound067,sourceReady066⟩
 
-private theorem sourceBound068 : boundReady parameter 2 t004 = true := by
-  decide +kernel
+private theorem sourceBound068 : boundReady parameter 2 t004 = true :=
+  boundReadyOfRoom parameter 2 t004 (by decide +kernel)
 
 private theorem sourceReady068 : ready parameter 2 p068 = true :=
   Bool.and_eq_true_iff.mpr ⟨sourceBound068,sourceReady067⟩
@@ -800,4 +810,5 @@ def backward : Arrow (sourceBody Shared.parameter) shifted :=
 #print axioms convertBlocks
 #print axioms forward
 #print axioms backward
+#print axioms boundReadyOfRoom
 end LTF.EXPORT.Shared.Origin
