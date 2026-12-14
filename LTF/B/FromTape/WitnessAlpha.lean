@@ -38,7 +38,11 @@ private theorem reversible (p : Formula) (i z : Nat) (h : p.bound ≤ z) :
   induction p with
   | eq x y | mem x y =>
     rw [bound] at h
-    simp [allowed,change,back x i z (by omega),back y i z (by omega)]
+    refine ⟨rfl,rfl,?_⟩
+    simp only [change]
+    congr 1
+    · exact back x i z (by omega)
+    · exact back y i z (by omega)
   | neg p a =>
     obtain ⟨f,g,k⟩ := a h
     simp [allowed,change,f,g,k]

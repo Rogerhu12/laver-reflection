@@ -86,19 +86,23 @@ theorem pullAll {w : M} (hw : Fresh.Shift x t (allS i a) w) :
 
 theorem pullEx {w : M} (ne : i ≠ x) (hw : Fresh.Shift x t (exS i a) w) :
     ∃ u, w = exS i u ∧ Fresh.Shift x t a u := by
-  obtain ⟨_,rfl,r⟩ := pullNeg hw
-  obtain ⟨_,rfl,r⟩ := pullAll r
-  rcases r with ⟨e,_⟩|⟨_,r⟩
+  obtain ⟨v,hv,hAll⟩ := Change.pullNeg (a := allS i (negS a)) hw
+  obtain ⟨z,hz,hBody⟩ := Change.pullAll (i := i) (a := negS a) hAll
+  rcases hBody with ⟨e,_⟩|⟨_,hNeg⟩
   · exact (ne e).elim
-  obtain ⟨u,rfl,r⟩ := pullNeg r
-  exact ⟨u,rfl,r⟩
+  obtain ⟨u,hu,hShift⟩ := Change.pullNeg (a := a) hNeg
+  refine ⟨u,?_,hShift⟩
+  rw [hv,hz,hu]
+  rfl
 
 theorem pullConj {w : M} (hw : Fresh.Shift x t (andS a c) w) :
     ∃ u v, w = andS u v ∧ Fresh.Shift x t a u ∧ Fresh.Shift x t c v := by
-  obtain ⟨_,rfl,r⟩ := pullNeg hw
-  obtain ⟨u,_,rfl,s,r⟩ := pullImp r
-  obtain ⟨v,rfl,r⟩ := pullNeg r
-  exact ⟨u,v,rfl,s,r⟩
+  obtain ⟨p,hp,hImp⟩ := Change.pullNeg (a := impS a (negS c)) hw
+  obtain ⟨u,q,hq,hLeft,hNeg⟩ := Change.pullImp (a := a) (c := negS c) hImp
+  obtain ⟨v,hv,hRight⟩ := Change.pullNeg (a := c) hNeg
+  refine ⟨u,v,?_,hLeft,hRight⟩
+  rw [hp,hq,hv]
+  rfl
 
 theorem Result.neg (h : Result x t a b) :
     Result x t (negS a) (negS b) := by

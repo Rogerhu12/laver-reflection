@@ -72,8 +72,48 @@ theorem criticalCode (n e l m : Nat) :
 private theorem implementationChain {n : Nat} (e l m : Fin n) :
     fromB (B.EmbeddingFormula.critical e l m).body = oldChain e l m := rfl
 
+private def firstPart : Fm → Fm
+  | .neg (.imp a (.neg _)) => a
+  | p => p
+
+private def restPart : Fm → Fm
+  | .neg (.imp _ (.neg b)) => b
+  | p => p
+
+private def openPart : Fm → Fm
+  | .neg (.all _ (.neg p)) => p
+  | p => p
+
+private def chainCore (n e l m : Nat) :=
+  openPart (openPart (criticalAt n e l m))
+
+private theorem independentPieces (n e l m : Nat) :
+    fromB (criticalAt n e l m) =
+      ex n (ex (n+1) (conj (fromB (firstPart (chainCore n e l m)))
+        (conj (fromB (firstPart (restPart (chainCore n e l m))))
+          (conj (fromB (firstPart (restPart (restPart (chainCore n e l m)))))
+            (fromB (restPart (restPart (restPart (chainCore n e l m))))))))) := rfl
+
+private theorem independentSuccessor (n e l m : Nat) :
+    fromB (firstPart (chainCore n e l m)) = successor m n (n+2) := rfl
+
+private theorem independentMapping (n e l m : Nat) :
+    fromB (firstPart (restPart (chainCore n e l m))) =
+      fromB (mapAt (n+2) (n+1) n l) := rfl
+
+private theorem independentInitial (n e l m : Nat) :
+    fromB (firstPart (restPart (restPart (chainCore n e l m)))) =
+      ex (n+2) (ex (n+3) (newStart n e)) := rfl
+
+private theorem independentIteration (n e l m : Nat) :
+    fromB (restPart (restPart (restPart (chainCore n e l m)))) =
+      iterate n e m (n+6) := rfl
+
 private theorem independentChain (n e l m : Nat) :
-    fromB (criticalAt n e l m) = newChain n e l m := rfl
+    fromB (criticalAt n e l m) = newChain n e l m := by
+  rw [independentPieces,independentSuccessor,independentMapping,
+    independentInitial,independentIteration]
+  rfl
 
 def chain {n : Nat} (e l m : Fin n) :
     Arrow (fromB (B.EmbeddingFormula.critical e l m).body) (fromB (criticalAt n e l m)) := by

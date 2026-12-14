@@ -68,10 +68,45 @@ private theorem good_def (de : Definable E) : Definable (Good E) := by
   have dw := Syntax.formed_def (M := M)
   have dr := Translate.derives_def (M := M)
   have di := LTF.B.FromTape.derives_def (M := M)
-  unfold Definable Good Value Room TermLink Aligned Bi Env Under impS H.pack
-  simp only [List.foldr]
-  unfold high pair S
-  definable
+  unfold Definable Good
+  apply dp_and
+  · apply dp_all
+    apply dp_all
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · exact dp_eq (dt_var 4) (dPair (dt_const (num 0)) (dPair (dt_var 3) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0)))))))
+    · unfold Value
+      apply dp_all
+      apply dp_all
+      apply dp_imp
+      · exact dp_and (dp_not (dp_lt (dt_var 3) (dt_var 5)))
+          (dp_and (dp_not (dp_lt (dt_var 0) (dt_var 5))) (dp_lt (dt_var 0) (dt_var 1)))
+      · apply dp_ex
+        apply dp_and
+        · exact app₁ dr (dPair (dt_const (num 3)) (dPair (dt_var 5) (dPair (dt_var 6) (dPair (dt_var 2) (dPair (dt_add (dt_var 1) (dt_const (num 3))) (dPair (dt_var 0) (dt_const (num 0))))))))
+        · unfold TermLink
+          exact dp_and (app₁ dw (dt_var 0))
+            (app₁ de (dPair (dt_const (num 1)) (dPair (dt_var 6) (dPair (dt_var 4) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 3) (dPair (dt_var 0) (dt_const (num 0))))))))))
+  · apply dp_all
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · exact dp_eq (dt_var 3) (dPair (dt_const (num 1)) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0))))))
+    · unfold Aligned
+      apply dp_ex
+      apply dp_and
+      · exact app₁ dw (dt_var 0)
+      · apply dp_and
+        · exact app₁ dr (dPair (dt_const (num 4)) (dPair (dt_var 2) (dPair (dt_var 3) (dPair (dt_var 0) (dt_const (num 0))))))
+        · apply dp_all
+          apply dp_all
+          apply dp_all
+          apply dp_imp
+          · exact app₁ de (dPair (dt_const (num 0)) (dPair (dt_var 6) (dPair (dt_var 4) (dPair (dt_var 3) (dPair (dt_var 2) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0)))))))))
+          · exact dp_and
+              (app₂ di (dt_var 2) (dPair (dt_const (num 3)) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0))))))
+              (app₂ di (dt_var 2) (dPair (dt_const (num 3)) (dPair (dt_var 0) (dPair (dt_var 1) (dt_const (num 0))))))
 
 variable [IsPA M]
 

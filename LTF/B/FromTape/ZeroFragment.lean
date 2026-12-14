@@ -116,10 +116,15 @@ theorem matrix (ok : Translate.Checked B c l) (dr : Definable R) (cl : Closed R)
     have dd := H.digit_def B c
     have dm := PropositionalRows.matched_def (M := M)
     have dw := Syntax.formed_def (M := M)
-    unfold P H.pack
-    simp only [List.foldr]
-    unfold pair S
-    definable
+    unfold Definable P
+    apply dp_imp
+    · exact dp_lt (dt_var 0) (dt_const l)
+    · apply dp_all
+      apply dp_all
+      apply dp_imp
+      · exact app₂ dd (dt_var 2) (dPair (dt_const (num 1)) (dPair (dt_const (num 0)) (dPair (dt_var 1) (dPair (dt_var 0) (dt_const (num 0))))))
+      · exact dp_imp (app₁ dr (dt_var 1))
+          (dp_imp (app₁ dw (dt_var 0)) (app₂ dm (dt_var 1) (dt_var 0)))
   obtain ⟨j,hj,dj⟩ := e
   suffices t : P j from t hj a f dj ra hf
   apply strong_induction_on j dp
