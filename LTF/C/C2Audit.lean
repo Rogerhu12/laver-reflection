@@ -1,5 +1,5 @@
 import LTF.C.GeometryReduced
-import LTF.C.RecognitionRegression
+import LTF.C.RecognitionEmptyPool
 
 /-! Literal checks of the guarded source, the closed local ZF rules,
 the reduced input and the original upper tape consumer. -/
@@ -34,6 +34,16 @@ theorem checkedInput (a : Geometry.Reduced) (d : Checked Direct.readout) :
     B.check .zf (Geometry.withReducedTail a d).tape
       (B.X.upper B.embedding B.sigmaHat) = true :=
   (Geometry.withReducedTail a d).correct
+
+
+example : Recognition.Rule Guard.unguarded
+    (all Height.F (neg (mem Height.F Height.pool))) := Junk.emptyPool
+example : Checked
+    (closed (imp Guard.unguarded (all Height.F (neg (mem Height.F Height.pool))))) :=
+  Junk.emptyPoolChecked
+
+#print axioms Junk.emptyPool
+#print axioms Junk.emptyPoolChecked
 
 #print axioms Geometry.recognize
 #print axioms Junk.contradictionTree
