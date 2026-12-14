@@ -43,22 +43,109 @@ def floorLaw := all 0 (iff (mem 0 80) (conj (mem 0 67) floorTest))
 def ceilLaw := all 0 (iff (mem 0 81) (conj (mem 0 67) ceilTest))
 def limitData := conj (bounds 30 67) (conj floorLaw ceilLaw)
 
-private def lower : Tree (ex 80 floorLaw) := by
-  let p := floorTest
-  let s := all p.domain (ex p.subset p.defining)
-  have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
-    h.inst 67 (by decide +kernel)
-  exact (fastConvert m (q := ex 80 floorLaw) (by decide +kernel)).proof
+/- Separate the closed computations for the axiom, its bound instance,
+and the alpha certificate so later proofs consume named trees. -/
+private def floorSeparationBody := ex floorTest.subset floorTest.defining
+private def floorUniversal := all floorTest.domain floorSeparationBody
 
-private def upper : Tree (ex 81 ceilLaw) := by
-  let p := ceilTest
-  let s := all p.domain (ex p.subset p.defining)
-  have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
-    h.inst 67 (by decide +kernel)
-  exact (fastConvert m (q := ex 81 ceilLaw) (by decide +kernel)).proof
+private def floorAxiom : Tree (closed floorUniversal) :=
+  .leaf (.separation floorTest)
 
+private def floorUnbound : Tree floorUniversal :=
+  Tree.omitBind floorUniversal floorUniversal.bound floorAxiom
+
+private theorem floorSafe :
+    floorSeparationBody.allowed floorTest.domain 67 = true := by
+  decide +kernel
+
+private def floorInstance :
+    Tree (floorSeparationBody.change floorTest.domain 67) :=
+  (Seq.inst (Γ := []) (i := floorTest.domain) (p := floorSeparationBody)
+    ⟨floorUnbound⟩ 67 floorSafe).proof
+
+private def floorAtBound := ex floorTest.subset
+  (all 0 (iff (mem 0 floorTest.subset) (conj (mem 0 67) floorTest)))
+
+private theorem floorInstanceFormula :
+    floorSeparationBody.change floorTest.domain 67 = floorAtBound := by
+  decide +kernel
+
+private def floorAtBoundProof : Tree floorAtBound :=
+  Eq.mp (congrArg Tree floorInstanceFormula) floorInstance
+
+private def floorAlphaBound := max floorAtBound.bound (ex 80 floorLaw).bound
+
+private theorem floorAlphaLeft : floorAtBound.bound ≤ floorAlphaBound :=
+  Nat.le_max_left _ _
+
+private theorem floorAlphaRight : (ex 80 floorLaw).bound ≤ floorAlphaBound :=
+  Nat.le_max_right _ _
+
+private theorem floorAlphaNorm :
+    FastAlpha.norm floorAlphaBound id floorAtBound =
+      FastAlpha.norm floorAlphaBound id (ex 80 floorLaw) := by
+  decide +kernel
+
+private theorem floorAlphaAgrees :
+    FastAlpha.agrees floorAlphaBound floorAtBound (ex 80 floorLaw) :=
+  ⟨floorAlphaLeft,floorAlphaRight,floorAlphaNorm⟩
+
+private def floorRename : Tree (imp floorAtBound (ex 80 floorLaw)) :=
+  FastAlpha.convert floorAlphaBound floorAtBound (ex 80 floorLaw) floorAlphaAgrees
+
+private def lower : Tree (ex 80 floorLaw) :=
+  Tree.mp floorRename floorAtBoundProof
+
+private def ceilSeparationBody := ex ceilTest.subset ceilTest.defining
+private def ceilUniversal := all ceilTest.domain ceilSeparationBody
+
+private def ceilAxiom : Tree (closed ceilUniversal) :=
+  .leaf (.separation ceilTest)
+
+private def ceilUnbound : Tree ceilUniversal :=
+  Tree.omitBind ceilUniversal ceilUniversal.bound ceilAxiom
+
+private theorem ceilSafe :
+    ceilSeparationBody.allowed ceilTest.domain 67 = true := by
+  decide +kernel
+
+private def ceilInstance :
+    Tree (ceilSeparationBody.change ceilTest.domain 67) :=
+  (Seq.inst (Γ := []) (i := ceilTest.domain) (p := ceilSeparationBody)
+    ⟨ceilUnbound⟩ 67 ceilSafe).proof
+
+private def ceilAtBound := ex ceilTest.subset
+  (all 0 (iff (mem 0 ceilTest.subset) (conj (mem 0 67) ceilTest)))
+
+private theorem ceilInstanceFormula :
+    ceilSeparationBody.change ceilTest.domain 67 = ceilAtBound := by
+  decide +kernel
+
+private def ceilAtBoundProof : Tree ceilAtBound :=
+  Eq.mp (congrArg Tree ceilInstanceFormula) ceilInstance
+
+private def ceilAlphaBound := max ceilAtBound.bound (ex 81 ceilLaw).bound
+
+private theorem ceilAlphaLeft : ceilAtBound.bound ≤ ceilAlphaBound :=
+  Nat.le_max_left _ _
+
+private theorem ceilAlphaRight : (ex 81 ceilLaw).bound ≤ ceilAlphaBound :=
+  Nat.le_max_right _ _
+
+private theorem ceilAlphaNorm :
+    FastAlpha.norm ceilAlphaBound id ceilAtBound =
+      FastAlpha.norm ceilAlphaBound id (ex 81 ceilLaw) := by
+  decide +kernel
+
+private theorem ceilAlphaAgrees :
+    FastAlpha.agrees ceilAlphaBound ceilAtBound (ex 81 ceilLaw) :=
+  ⟨ceilAlphaLeft,ceilAlphaRight,ceilAlphaNorm⟩
+
+private def ceilRename : Tree (imp ceilAtBound (ex 81 ceilLaw)) :=
+  FastAlpha.convert ceilAlphaBound ceilAtBound (ex 81 ceilLaw) ceilAlphaAgrees
+
+private def upper : Tree (ex 81 ceilLaw) :=
+  Tree.mp ceilRename ceilAtBoundProof
 def limitsExist : Tree (Height.block [67,80,81] limitData) := by
   have d : Seq [] (Height.block [67,80,81] limitData) := by
     apply Seq.obtainEx (Seq.mp.liftTree bounded) _ (clearSlots (by decide +kernel)) (by decide +kernel)

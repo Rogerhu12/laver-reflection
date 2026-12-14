@@ -23,20 +23,21 @@ def syntaxOK (xs : List Nat) : Formula → Bool
   | .imp a b => syntaxOK xs a && syntaxOK xs b && arrOK xs a b
   | .all i a => syntaxOK (i::xs) a && quantOK xs i a
 
-def represent (h : syntaxOK xs p = true) : Code xs p := by
-  induction p generalizing xs with
-  | eq i j => exact atomic (i := i) (j := j) true h
-  | mem i j => exact atomic (i := i) (j := j) false h
-  | neg a ih =>
+def represent : {xs : List Nat} → {p : Formula} →
+    syntaxOK xs p = true → Code xs p
+  | xs, .eq i j, h => atomic (xs := xs) (i := i) (j := j) true h
+  | xs, .mem i j, h => atomic (xs := xs) (i := i) (j := j) false h
+  | xs, .neg a, h => by
     have w := Bool.and_eq_true_iff.mp h
-    exact negative (ih w.1) w.2
-  | imp a b ia ib =>
+    exact negative (represent (xs := xs) (p := a) w.1) w.2
+  | xs, .imp a b, h => by
     have w := Bool.and_eq_true_iff.mp h
     have k := Bool.and_eq_true_iff.mp w.1
-    exact arrow (ia k.1) (ib k.2) w.2
-  | all i a ih =>
+    exact arrow (represent (xs := xs) (p := a) k.1)
+      (represent (xs := xs) (p := b) k.2) w.2
+  | xs, .all i a, h => by
     have w := Bool.and_eq_true_iff.mp h
-    exact quantified writeProof (ih w.1) w.2
+    exact quantified writeProof (represent (xs := i::xs) (p := a) w.1) w.2
 
 private def tag (s x y : Nat) := conj (query s 70 x) (query s 71 y)
 private def namedRow (s v x y : Nat) := conj (maps s 6 v) (tag s x y)
