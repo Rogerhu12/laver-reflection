@@ -17,14 +17,13 @@ variable {M : Type} [Ops M] [IsPA M]
 variable {h p s plan top bound z challenge : M}
 variable {seed n start bottom i body originEnv key q : M}
 
-theorem negativeBeforeFirst
-    (first : LocalObstruction.Window.First (Coded.Terminal z) h plan top)
+theorem negativeAtPrefix
     (candidate : Coded.Candidate h p s plan top bound z)
     (source : Mask h challenge p s)
     (built : Windows.Plan (Windows.Cover seed) n start plan)
     (within : le top n) (atBottom : Lookup plan (num 0) bottom)
     (formed : WF body) (rank : Degree (atom 4 i body) q)
-    (below : lt q first.degree)
+    (earlier : ∀ j, lt j q → MajorWindow.Valid (Coded.Terminal z) h plan j)
     (origin : Key.Graph (num 0) originEnv (atom 4 i body) key)
     (negative : Windows.Source h s plan top key) :
     FiniteTests.Counter (Coded.Terminal z) h
@@ -54,7 +53,7 @@ theorem negativeBeforeFirst
   have signs := candidate.sliceSigns source left right (.inl inside)
     updatedTyped covered
   have rows := MajorWindow.lowAt
-    (fun j lower => first.earlier j (lt_trans lower below)) covered updatedTyped
+    earlier covered updatedTyped
   obtain ⟨bodyRank,bodyDegree⟩ := KeyDegree.total otherBody
   have member : RankBoolean.Hull q otherBody :=
     RankBoolean.base ⟨wf,bodyRank,bodyDegree,
@@ -74,15 +73,14 @@ theorem negativeBeforeFirst
 /-- Consume both actual endpoint branches by PA induction on the
 existing internal Horn derivation. No full update-box agreement is
 supplied by the caller. -/
-theorem counterBeforeFirst
+theorem counterAtPrefix
     {rows ceiling nodes points base syntaxCut : M}
-    (first : LocalObstruction.Window.First (Coded.Terminal z) h plan top)
     (candidate : Coded.Candidate h p s plan top bound z)
     (source : Mask h challenge p s)
     (built : Windows.Plan (Windows.Cover seed) n start plan)
     (within : le top n) (atBottom : Lookup plan (num 0) bottom)
     (budget : BoundedResponses.Budget bottom rows nodes points)
-    (lower : lt ceiling first.degree)
+    (earlier : ∀ j, lt j ceiling → MajorWindow.Valid (Coded.Terminal z) h plan j)
     (records : ∀ a, lt a syntaxCut → bit base a →
       Endpoint (Coded.Terminal z) h s plan top rows ceiling bottom i originEnv a)
     (tested : InternalHorn.Derived
@@ -100,8 +98,8 @@ theorem counterBeforeFirst
     · exact direct.counter budget
     · obtain ⟨formed,degree,key,rank,inside,point,origin,actual⟩ := negative
       obtain ⟨value,updated,short,domain,next,denied⟩ :=
-        negativeBeforeFirst first candidate source built within atBottom
-          formed rank (lt_of_le_of_lt inside lower) origin actual
+        negativeAtPrefix candidate source built within atBottom
+          formed rank (fun j below => earlier j (lt_of_lt_of_le below inside)) origin actual
       exact ⟨value,updated,lt_of_lt_of_le short valueRoom,domain,next,denied⟩
   · intro a b parent small rule firstCounter secondCounter
     obtain ⟨child,equal,edge⟩ := rule
@@ -111,6 +109,67 @@ theorem counterBeforeFirst
 /-- The actual unrestricted Best supplies all finite counterrequests.
 BadTail is followed through the existing finite descent; a false
 head does not turn its false tail into a failed implication. -/
+theorem falseAtPrefix
+    {rows nodes points r : M}
+    (best : Coded.Best h p s plan top bound z)
+    (source : Mask h challenge p s)
+    (built : Windows.Plan (Windows.Cover seed) n start plan)
+    (within : le top n) (atBottom : Lookup plan (num 0) bottom)
+    (keys : ∀ c e key, lt (pair c e) bottom →
+      Key.Graph (num 0) e c key → lt key bound)
+    (catalog : FiniteCut.Catalogue bottom rows)
+    (budget : BoundedResponses.Budget bottom rows nodes points)
+    (formed : WF body) (rank : Degree (atom 4 i body) r)
+    (lower : lt r top)
+    (earlier : ∀ j, lt j r → MajorWindow.Valid (Coded.Terminal z) h plan j)
+    (origin : Key.Graph (num 0) originEnv (atom 4 i body) key)
+    (point : lt (pair (atom 4 i body) originEnv) bottom)
+    (denied : ¬ Truncate.Read (Coded.Terminal z) (atom 4 i body) originEnv) :
+    FiniteTests.Counter (Coded.Terminal z) h
+      (prefixWitnessLimit nodes) i originEnv body := by
+  obtain ⟨base,tests,records,derived,closed,present⟩ :=
+    fromFalse best built within atBottom keys catalog formed rank
+      lower (le_refl r) origin point denied
+  exact counterAtPrefix best.member source built within atBottom budget earlier
+    (fun a _ hit => ((records a).mp hit).2)
+    ((derived body).mp present)
+
+
+/-- The earlier API retains its exact original first-row hypothesis. -/
+theorem negativeBeforeFirst
+    (first : LocalObstruction.Window.First (Coded.Terminal z) h plan top)
+    (candidate : Coded.Candidate h p s plan top bound z)
+    (source : Mask h challenge p s)
+    (built : Windows.Plan (Windows.Cover seed) n start plan)
+    (within : le top n) (atBottom : Lookup plan (num 0) bottom)
+    (formed : WF body) (rank : Degree (atom 4 i body) q)
+    (below : lt q first.degree)
+    (origin : Key.Graph (num 0) originEnv (atom 4 i body) key)
+    (negative : Windows.Source h s plan top key) :
+    FiniteTests.Counter (Coded.Terminal z) h
+      (prefixWitnessLimit bottom) i originEnv body := by
+  exact negativeAtPrefix candidate source built within atBottom formed rank
+    (fun j lower => first.earlier j (lt_trans lower below)) origin negative
+
+theorem counterBeforeFirst
+    {rows ceiling nodes points base syntaxCut : M}
+    (first : LocalObstruction.Window.First (Coded.Terminal z) h plan top)
+    (candidate : Coded.Candidate h p s plan top bound z)
+    (source : Mask h challenge p s)
+    (built : Windows.Plan (Windows.Cover seed) n start plan)
+    (within : le top n) (atBottom : Lookup plan (num 0) bottom)
+    (budget : BoundedResponses.Budget bottom rows nodes points)
+    (lower : lt ceiling first.degree)
+    (records : ∀ a, lt a syntaxCut → bit base a →
+      Endpoint (Coded.Terminal z) h s plan top rows ceiling bottom i originEnv a)
+    (tested : InternalHorn.Derived
+      (FiniteTests.Rule (Coded.Terminal z) h rows i originEnv)
+      base syntaxCut body) :
+    FiniteTests.Counter (Coded.Terminal z) h
+      (prefixWitnessLimit nodes) i originEnv body := by
+  exact counterAtPrefix candidate source built within atBottom budget
+    (fun j below => first.earlier j (lt_trans below lower)) records tested
+
 theorem falseBeforeFirst
     {rows nodes points r : M}
     (first : LocalObstruction.Window.First (Coded.Terminal z) h plan top)
@@ -129,13 +188,13 @@ theorem falseBeforeFirst
     (denied : ¬ Truncate.Read (Coded.Terminal z) (atom 4 i body) originEnv) :
     FiniteTests.Counter (Coded.Terminal z) h
       (prefixWitnessLimit nodes) i originEnv body := by
-  obtain ⟨base,tests,records,derived,closed,present⟩ :=
-    fromFalse best built within atBottom keys catalog formed rank
-      (lt_trans lower first.below) (le_refl r) origin point denied
-  exact counterBeforeFirst first best.member source built within atBottom budget lower
-    (fun a _ hit => ((records a).mp hit).2)
-    ((derived body).mp present)
+  exact falseAtPrefix best source built within atBottom keys catalog budget formed rank
+    (lt_trans lower first.below)
+    (fun j below => first.earlier j (lt_trans below lower)) origin point denied
 
+#print axioms negativeAtPrefix
+#print axioms counterAtPrefix
+#print axioms falseAtPrefix
 #print axioms negativeBeforeFirst
 #print axioms counterBeforeFirst
 #print axioms falseBeforeFirst

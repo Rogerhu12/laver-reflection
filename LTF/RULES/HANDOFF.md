@@ -23,12 +23,12 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-Latest accepted checkpoint: `c7e614864f99c61ab87f1476f4d481d52b56d248`.
-[Integration 49404996777](https://github.com/Rogerhu12/laver-reflection/actions/runs/49404996777/job/152064669940)
-was checked in its actual archive: build, independent statement, joint imports and declaration/axiom audit passed at default limits. Exact project: 2135 modules, 284954 lines, 74640 safe declarations, 51728 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
-[Evidence 16814607986](https://github.com/Rogerhu12/laver-reflection/actions/runs/49404996777/artifacts/16814607986)
-has ZIP SHA256 `706e1fda1cb94f95ab3c1ca66b65827ae6fef19a1143563f2b0ef9ddbff154a0`.
-EqualityCounter, QuantifierFreeMask and BoundedNames are accepted, including the actual new small counter and internal finite-name construction.
+Latest accepted checkpoint: `fa3c7039de842cc5d709332cc2fcb2e87237701f`.
+[Integration 49405617546](https://github.com/Rogerhu12/laver-reflection/actions/runs/49405617546/job/152066869111)
+was checked in its actual archive: all four default gates passed. Exact project: 2137 modules, 285169 lines, 74646 safe declarations, 51734 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
+[Evidence 16813924920](https://github.com/Rogerhu12/laver-reflection/actions/runs/49405617546/artifacts/16813924920)
+has ZIP SHA256 `f149334698700064e0ea3ecf56003ed45c331ed757f418801fce4c7acb8296a0`.
+The full bottom atomic-replica construction and the actual finite-Mask First QF-guard consumer are accepted.
 
 Historical sections retain their contemporaneous limits, not the current acceptance record.
 
@@ -1815,3 +1815,14 @@ RankTailOrdinalReplica completes the name construction for a bottom ordinal. Dom
 RankTailQuantifierFreeFirst.prepareQuantifierFreeFirst selects its threshold before any later response Mask. It consumes the existing First.distribution, retains that very failed row and both actual displayed keys, and rules out a genuine negative target source when the displayed guard is in Hull 16. The theorem derives its own bottom bounds and weakens the later challenge; it never turns a false target bit into a negative source.
 
 Both modules await remote CI. General mixed rows, missing negative sources, full same-trial replay and the original three Origins remain open.
+
+
+## 2026-12-14 — complete QF-body small counter and actual edited false-bit descent
+
+RankTailQuantifierFreePattern proves actual membership preservation by the window patch and actual two-update atomic-pattern agreement. Internal PA induction extends this to the whole Hull 16 body. RankTailQuantifierFreeCounter then consumes smallDiagram: every genuine unselected bottom counter gets a new admitted value, actual Next, false body and original selector permission. First.quantifierFreeTargetAtZero uses this to exclude every actual negative target alias for a QF body, without Joint/Live and with an arbitrary quantified fresh guard.
+
+WindowFiniteCounter is refactored to expose exactly the lower rows it consumes: negativeAtPrefix, counterAtPrefix, falseAtPrefix. The previous three First APIs retain their full original types as wrappers. No endpoint or BadTail case is dropped.
+
+RankTailEditedCounter.falseBelowPatch applies this to an actual edited First and the original unrestricted Best. For target degree at or below the raised degree, the edited false head is genuinely false in the original terminal. WindowLaws.below supplies the precise earlier rows needed by the real finite descent. Its actual counter is transported back to the edited body using lowerRead. This supplies a real counter without assuming a negative target source or treating the old terminal as the edited one.
+
+This batch awaits remote CI. Targets above the raised degree and general quantified-body/mixed rows remain open, as do the original three Origins and full same-trial replay.
