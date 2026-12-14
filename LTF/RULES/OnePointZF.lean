@@ -114,14 +114,25 @@ theorem recognizeAll (name : B.Raw.A) {a : B.Raw.A} {input : M} {P : Prop}
 theorem recognizeEx (name : B.Raw.A) {a : B.Raw.A} {input : M} {P : Prop}
     (h : Recognizes a input P) : Recognizes (exA name a) input P := by
   classical
-  exact (recognizeNeg (recognizeAll name (recognizeNeg h))).congr not_not
+  exact (recognizeNeg (recognizeAll name (recognizeNeg h))).congr
+    ⟨fun double => Classical.byContradiction double,fun yes no => no yes⟩
 
 theorem recognizeAnd {a b : B.Raw.A} {input : M} {P Q : Prop}
     (h : Recognizes a input P) (g : Recognizes b input Q) :
     Recognizes (andA a b) input (P ∧ Q) := by
   classical
   apply (recognizeNeg (recognizeImp h (recognizeNeg g))).congr
-  simp only [not_imp,not_not]
+  constructor
+  · intro denied
+    constructor
+    · apply Classical.byContradiction
+      intro no
+      exact denied (fun yes => (no yes).elim)
+    · apply Classical.byContradiction
+      intro no
+      exact denied (fun _ => no)
+  · rintro ⟨yesP,yesQ⟩ denied
+    exact denied yesP yesQ
 
 theorem recognizeIff {a b : B.Raw.A} {input : M} {P Q : Prop}
     (h : Recognizes a input P) (g : Recognizes b input Q) :
@@ -211,7 +222,7 @@ theorem closing {input output : M} (run : Runs closeA input output) :
   exact all output hit
 
 theorem schemeTruth {tag : Nat} {body : B.Raw.A} {origin output : M}
-    (valid : ∀ input, Recognizes body input True)
+    (valid : ∀ input : M, Recognizes body input True)
     (run : Runs (scheme tag body) (pair origin output) (num 1)) : Holds output := by
   let source := B.Raw.A.tag tag [B.Raw.ZACode.matrix]
   let result := closeA.comp (body.comp B.Raw.ZACode.matrix)

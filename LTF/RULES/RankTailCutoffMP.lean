@@ -75,7 +75,8 @@ theorem outerSource (h i e : M)
       forced.mono keep⟩
   obtain ⟨source,_,hit,_,ranked⟩ := genLower innerWF rank good
   obtain ⟨one,records⟩ := Diagonal.singleton (outer i) e
-  refine ⟨one,ranked.mono ⟨?_,fun c f no => (zeroMark c f no).elim⟩,records⟩
+  have persistent : RankedLive h (S degree) source (num 0) := ranked
+  refine ⟨one,persistent.mono ⟨?_,fun c f no => (zeroMark c f no).elim⟩,records⟩
   intro c f present
   obtain ⟨rfl,rfl⟩ := (records c f).mp present
   exact hit
