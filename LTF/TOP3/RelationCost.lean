@@ -45,19 +45,34 @@ theorem inductionBound (f : Logic d (Test.top F) s R)
   apply strong_induction_on a expr
   intro z ih h wf
   cases LTF.TOP3.Run.shape wf with
-  | eq i j => exact (eq i j h).weaken (atomFloor 0 i j)
-  | mem i j => exact (mem i j h).weaken (atomFloor 1 i j)
+  | eq i j =>
+    intro w v path bad
+    exact Bound.weaken (E := E) (A := s (equal i j))
+      (eq i j h) (atomFloor 0 i j) path bad
+  | mem i j =>
+    intro w v path bad
+    exact Bound.weaken (E := E) (A := s (LTF.H.pack 1 [i,j]))
+      (mem i j h) (atomFloor 1 i j) path bad
   | neg x w =>
     have k := Height.negSmall x
-    exact ((ih x k (lt_trans k h) w).flip (f.flip h)).weaken (succ_le_of_lt k)
+    intro u v path bad
+    exact Bound.weaken (E := E) (A := s (opposite x))
+      (Bound.flip (A := s x) (ih x k (lt_trans k h) w) (f.flip h))
+      (succ_le_of_lt k) path bad
   | imp a b w g =>
-    have x := ih a (Height.left a b) (argL h) w
-    have y := ih b (Height.right a b) (argR h) g
-    exact (x.arrow y (f.imp h)).weaken (arrowRoom a b)
+    intro u v path bad
+    exact Bound.weaken (E := E) (A := s (arrow a b))
+      (Bound.arrow (A := s a) (B := s b)
+        (ih a (Height.left a b) (argL h) w)
+        (ih b (Height.right a b) (argR h) g) (f.imp h))
+      (arrowRoom a b) path bad
   | all x a w =>
-    have y := ih a (Height.sub x a) (subLow h) w
     obtain ⟨_,k⟩ := f.all h
-    exact (y.all k (f.change (varLow h)) (changes x (varLow h))).weaken (allRoom x a)
+    intro u v path bad
+    exact Bound.weaken (E := E) (A := s (quant x a))
+      (Bound.all (A := s a) (ih a (Height.sub x a) (subLow h) w)
+        k (f.change (varLow h)) (changes x (varLow h)))
+      (allRoom x a) path bad
 
 #print axioms inductionBound
 end LTF.TOP3.Command.Parallel

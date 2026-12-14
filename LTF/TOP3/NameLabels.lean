@@ -68,7 +68,8 @@ theorem succLabel (x y : Nat) : (num (B.succAt x y).code : M) =
 theorem oneLabel (x : Nat) : (num (B.nm 1 x).code : M) =
     opposite (quant (num (1-x)) (arrow (num (B.nm 0 (1-x)).code)
       (opposite (num (B.succAt (1-x) x).code)))) := by
-  rw [B.nm]
+  have form : B.nm 1 x = B.pack (1-x) (B.nm 0 (1-x)) (B.succAt (1-x) x) := rfl
+  rw [form]
   simp only [B.pack,B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons]
   <;> rfl
 

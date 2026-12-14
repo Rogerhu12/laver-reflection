@@ -52,8 +52,11 @@ theorem openSep (good : WF c) (low : lt (request c) d) :
   have hc : lt c d := (conjLow (iffLow (subLow q)).2).2
   have small : le (width c) (output c) :=
     le_trans (le_add_right (width c) (num 2)) (le_add_right (input c) (num 1))
-  have same := Env.checkedOff (p := bounded T pos) (c := u) (m := relation T pos)
-    g hi hc good (above good small)
+  have same : Unchanged (Test.top (Point.frame u.series (Env.slots (bounded T pos) d)))
+      ((Env.edit (bounded T pos) d).under (output c)) (CheckAt u.series (bounded T pos) v hi c) := by
+    intro wa wb da ch db yes
+    exact Env.checkedOff (p := (bounded T pos)) (c := u) (m := (relation T pos))
+      g hi hc good (above good small) da ch db yes
   apply openValid hi logic g low (indices c) same
   intro w z step a ok lc
   have e := Point.forward step zero_lt_one

@@ -44,7 +44,7 @@ def BlockOK (k x d p : M) := ∀ a, Drops a d (num 0) → ¬ Accept k x a →
 
 def Answer (b p : M) := ∃ k x, b = pair k x ∧ BlockOK J k x (num 0) p
 
-def verified : Inv M := ⟨TermOK J,MatrixOK J,BlockOK J,Answer J⟩
+def verified : LTF.I.Translate.PAInd.Inv M := ⟨TermOK J,MatrixOK J,BlockOK J,Answer J⟩
 
 theorem dpDelivers {m : Nat} {f g : (Fin m → M) → M}
     (yes : Bool) (hf : DT f) (hg : DT g) :
@@ -69,6 +69,7 @@ theorem dpSource {m : Nat} {f g h : (Fin m → M) → M}
       | apply dt_pair
       | apply dt_add
       | apply dt_mul
+      | apply dt_pow
       | apply dt_var
       | apply dt_const
       | apply dp_eq
@@ -136,10 +137,13 @@ theorem matrixDef : DP (fun e : Fin 4 → M => MatrixOK J (e 2) (e 1) (e 0)) := 
     | apply dp_iff
     | apply dp_lt
     | apply dt_pair
+    | apply dt_mul
+    | apply dt_add
+    | apply dt_pow
     | apply dt_var
     | apply dt_const
 
-theorem defined : Defined (verified J) := by
+theorem defined : LTF.I.Translate.PAInd.Defined (M := M) (verified J) := by
   refine ⟨termDef J,matrixDef J,?_,?_⟩
   · change DP (fun e : Fin 5 → M => BlockOK J (e 3) (e 2) (e 1) (e 0))
     unfold BlockOK Accept

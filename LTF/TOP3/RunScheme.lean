@@ -18,6 +18,7 @@ theorem schemeBody {tag : Nat} {f : Raw.A}
   · rename_i g
     split at t
     · rename_i eq
+      simp only [atComp,atPair,atId,atLit] at g eq
       exact ⟨_,(result ..).mpr g,(pair_inj eq).2⟩
     exact (oneNe t.symm).elim
   exact (oneNe t.symm).elim
