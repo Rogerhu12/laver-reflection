@@ -227,7 +227,7 @@ U1 sources below passed **separate** branch checks. They still require a joint c
 
 </details>
 
-**UG2 default-budget follow-up.** UG2-c57c removed every heartbeat override on `integration/UG2` and refactored `Aperture`, `ExtBounds`, `Arity.RelFixed` and `CertificateTransfer` after the first test. [c794360](https://github.com/Rogerhu12/laver-reflection/commit/c7943609979020f3141bfd5efba2c3e2aa009f36) is under [CI](https://github.com/Rogerhu12/laver-reflection/actions/runs/49188465406). TRACE's selected UG2 subset includes `Aperture`. Its owner can reuse that file after this test. The complete UG2 build also retains `clean 3` in its local interpolation bundle and supplies it from the same H edge. No change to any public G08–G18 field type.
+**UG2 default-budget follow-up.** UG2-c57c removed every heartbeat override on `integration/UG2`. [c794360](https://github.com/Rogerhu12/laver-reflection/commit/c7943609979020f3141bfd5efba2c3e2aa009f36) passed the four refactored files in [CI](https://github.com/Rogerhu12/laver-reflection/actions/runs/49188465406). TRACE can reuse `Aperture.lean` from that SHA. The next failures are `RankGrowth.firstBad`, `LowTransfer.transfer`, `AbsCriterion.lowRead`, assigned to the same UG2 owner and being split without budget changes. The complete UG2 proof now retains `clean 3` in its local interpolation bundle and derives it from the same H edge. Public G08–G18 types unchanged.
 
 ## Inputs for JOIN
 
