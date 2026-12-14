@@ -124,6 +124,21 @@ theorem RankTests.identifyAt (C : A.RankTests t) (D : A.Presents L R) (F : A.Fil
   have lw := Reading.underStage dst edge (fun x hx => ((cut x).mp hx).1)
   exact ⟨l,u,ll,lu,⟨w,(cut w).mpr ⟨wv,ow⟩,nat⟩,(last l).mpr ⟨lw,ll.1⟩,src,dst⟩
 
+/- Keep the fixed syntax out of the level identification. In particular
+the arguments of the two raw separation instances are explicit, so
+elaboration does not have to recover them from closed axiom bodies. -/
+private theorem rawRankRows {β : Type} {u : β → β → Prop} (K : G.Level u)
+    (sep : ∀ p, B.Valid u (B.ZAx.sep p).form) : G.Rows K.mem :=
+  TOP2.Quotient.rowsOfSeparation K (sep (TOP2.Quotient.Code.good (m := 1) 0).body)
+
+private theorem rawRankMinimal {β : Type} {u : β → β → Prop} (K : G.Level u)
+    (sep : ∀ p, B.Valid u (B.ZAx.sep p).form) : Stage.Minimal K.mem :=
+  TOP2.Quotient.foundationOfSeparation K (sep (TOP2.Quotient.matrix (.mem 0 1)).body)
+
+private theorem rawRankCuts {β : Type} {u : β → β → Prop} (K : G.Level u)
+    (sep : ∀ p, B.Valid u (B.ZAx.sep p).form) : Stage.Cuts K.mem :=
+  Stage.Cuts.ofAll (TOP2.Interface.supportOfRaw K sep).separation
+
 theorem RankTests.identify (C : A.RankTests t) (D : A.Presents L R) (F : A.Filters t)
     (sep : ∀ p, B.Valid (A.rel t) (B.ZAx.sep p).form)
     {i j : M} (one : le (S (num 0)) i) (it : le i t) (jt : le j t)
@@ -134,9 +149,8 @@ theorem RankTests.identify (C : A.RankTests t) (D : A.Presents L R) (F : A.Filte
     ∃ l u, G.Limit L.mem l ∧ G.Limit L.mem u ∧
       (∃ w, L.mem w l ∧ ∀ y, L.mem y w ↔ InOmega L.mem y) ∧ L.mem l u ∧
       H6.Rank.Stage L.mem l V ∧ H6.Rank.Stage L.mem u W := by
-  exact C.identifyAt D F (Stage.Cuts.ofAll (TOP2.Interface.supportOfRaw L sep).separation)
-    (TOP2.Quotient.foundationOfSeparation L (sep _))
-    (TOP2.Quotient.rowsOfSeparation L (sep _)) one it jt left right edge sv sw
+  exact C.identifyAt D F (rawRankCuts L sep) (rawRankMinimal L sep)
+    (rawRankRows L sep) one it jt left right edge sv sw
 
 #print axioms RankTests.identify
 end LTF.TOP3.Offset.Family
