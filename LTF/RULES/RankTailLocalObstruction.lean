@@ -1,6 +1,7 @@
 import LTF.RULES.RankTailRowRead
 import LTF.RULES.RawRec
 import LTF.RULES.RankTailFiniteCut
+import LTF.RULES.MultiArchiveMax
 
 /-! A genuine binder response can fail in a proposed key reading
 only at an actual source assertion or an actual lower-major logical
@@ -54,8 +55,9 @@ private theorem substDP {n : Nat}
 private theorem absentDP {n : Nat}
     {x a : (Fin n → M) → M}
     (dx : DT x) (da : DT a) :
-    DP (fun ρ => Absent (x ρ) (a ρ)) :=
-  app₂ (RawRec.runDef (M := M) B.Raw.free)
+    DP (fun ρ => Absent (x ρ) (a ρ)) := by
+  unfold Absent
+  exact app₂ (RawRec.runDef (M := M) B.Raw.free)
     (dt_pair dx da) (dt_const (num 0))
 
 theorem logicalFaultDefined (predicate : Definable P) (e cut : M) :
