@@ -831,3 +831,11 @@ The result supplies one actual atomic response plus a recoded source-sign
 candidate and lower-hull preservation. Newly activated constraints of
 higher protected heads remain open; no closure under those constraints
 is inferred from source signs or from the individual own-clause results.
+
+RefutationData and RefutationCompletion retain seven literal failure
+classes, including the full lower/same-degree/chosen improvement.
+The actual prefix maximum gives one finite output bound before the
+catalogue and later Mask. Any satisfying assignment would construct an
+atomic Family on that Mask's exact slices and contradict blockRaise.
+Thus the resulting finite problem is genuinely unsatisfiable; its
+failure graph and elimination are subsequent proof obligations.
