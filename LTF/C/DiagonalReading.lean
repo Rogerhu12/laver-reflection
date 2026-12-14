@@ -10,7 +10,7 @@ def boundedAll (i j : Nat) (p : Formula) := all i (imp (mem i j) p)
 def boundedEx (i j : Nat) (p : Formula) := neg (boundedAll i j (neg p))
 
 private def self (p : Formula) : Tree (iff p p) :=
-  (Seq.pair (Seq.self p) (Seq.self p)).proof
+  (Seq.pair (Seq.self (Γ:=[]) p) (Seq.self p)).proof
 
 private def chain {p q r : Formula}
     (a : Tree (iff p q)) (b : Tree (iff q r)) : Tree (iff p r) := by

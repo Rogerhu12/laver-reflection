@@ -1,3 +1,4 @@
+import LTF.C.DiagInspect
 import LTF.C.LimitProof
 import LTF.C.LimitIndex
 import LTF.C.FirstDiagonal
@@ -37,7 +38,6 @@ structure Remaining where
   readings : Rule ready Distribution.readings
   interpolate : Rule Before.input Before.needed
   transferCuts : Rule carrierData Overlap.laws
-  diagonalTests : Rule seed FirstDiagonal.tests
 
 section
 variable {p q r : Formula}
@@ -115,7 +115,7 @@ def criticalStep (a : Remaining) : Rule system Stage.criticalData := by
   have p := h.first
   have c : Seq [system] carrierData := p.first.first.first.first.first.first
   have d : Rule system Diagonal.localLaws := parallelRules (action generator)
-    (parallelRules restrictDiagonal (parallelRules common (FirstDiagonal.derive a.diagonalTests)))
+    (parallelRules restrictDiagonal (parallelRules common (FirstDiagonal.derive DiagInspect.atSeed)))
   exact (Seq.pair ((Seq.mp.liftTree diagonalFree).mp c)
     (Seq.pair ((Seq.mp.liftTree start).mp p)
     (Seq.pair ((Seq.mp.liftTree below).mp p)
