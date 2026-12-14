@@ -182,7 +182,7 @@ def distribution (j a : M) :=
 /-- A genuine original mask forces a logically valid fresh distribution
 instance false.  This is one challenge, not a negative Valid assertion. -/
 theorem conflict :
-    ∃ j e p s, j ≠ num 0 ∧ Assignment.Admissible (names (num 0)) e ∧
+    ∃ j e p s : M, j ≠ num 0 ∧ Assignment.Admissible (names (num 0)) e ∧
       Free.Mask (names (num 0)) (chart selector) (num 0) p s ∧
       Free.Forces p s (distribution j (Paths.denial 4)) e False := by
   obtain ⟨x,dx,nonord,large⟩ := Chains.large (KFailure.body 4 : M)
@@ -222,7 +222,7 @@ theorem conflict :
 /-- Adding a requirement that this distribution bit be true removes all
 completions, although the original mask has an ordinary completion. -/
 theorem noLogicalCompletion :
-    ∃ j e p s, j ≠ num 0 ∧ Assignment.Admissible (names (num 0)) e ∧
+    ∃ j e p s : M, j ≠ num 0 ∧ Assignment.Admissible (names (num 0)) e ∧
       Free.Mask (names (num 0)) (chart selector) (num 0) p s ∧
       (∃ t, Free.Compatible p s (S (distribution j (Paths.denial 4))) e t) ∧
       ¬ ∃ t, Free.Compatible p s (S (distribution j (Paths.denial 4))) e t ∧

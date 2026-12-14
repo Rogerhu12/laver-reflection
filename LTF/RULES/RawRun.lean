@@ -111,7 +111,7 @@ theorem differenceUnique {a b y z : M}
     · exact (differenceZero g l).symm
     · rfl
 
-theorem regular (p : B.Raw.A) : Total (Runs (M := M) p) ∧ Functional (Runs p) := by
+theorem regular (p : B.Raw.A) : Total (Runs (M := M) p) ∧ Functional (Runs (M := M) p) := by
   induction p with
   | id => exact ⟨fun x => ⟨x,rfl⟩,fun _ _ _ h g => h.trans g.symm⟩
   | lit k => exact ⟨fun x => ⟨num k,rfl⟩,fun _ _ _ h g => h.trans g.symm⟩
