@@ -971,3 +971,15 @@ eligible, so the minimum is not silently lost after continuation.
 PinnedSources records cofinal occurrences in actual representing masks,
 selects their least degree above q, and provides a uniform eventual gap
 in any fixed point box before a later response mask is chosen.
+
+PinnedPositiveSeed adjoins a fixed cofinally occurring positive point
+literally to the seed while retaining the same graph, full projections,
+own rows and historical prefix. Forgetting this stronger seed maps back
+to the original family and its source-gap theorem. Response minima must
+be selected after this final restriction of the family.
+PinnedMinimum now constructs the actual response minimum and all its own
+raw clauses across every later history of that fixed family, with real
+bounded negative safety. Its degree can be below the graph's fixed q;
+this is not silently substituted into the graph's priority constraints.
+The priority-minimal preparation needed to remove that mismatch remains
+under construction.
