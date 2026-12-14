@@ -42,12 +42,14 @@ theorem trimAdd (archive r c e : M) : ∃ out, Update archive r c e out := by
           (dp_eq (dt_var 0) (dt_const e))))
   obtain ⟨out,reads,_⟩ := Names.code_of defined
     (S (add archive (pair c e))) (by
-      rintro z ⟨d,f,rfl,hit⟩
-      rcases hit with ⟨old,_⟩ | ⟨rfl,rfl⟩
+      rintro z ⟨d,f,equal,hit⟩
+      subst z
+      rcases hit with ⟨old,_⟩ | ⟨sameCode,sameEnv⟩
       · exact lt_trans
           (lt_of_lt_of_le (Names.bit_lt old) (le_add_right archive (pair c e)))
           (lt_succ_self _)
-      · exact lt_of_le_of_lt (le_add_left archive (pair c e)) (lt_succ_self _))
+      · subst d f
+        exact lt_of_le_of_lt (le_add_left archive (pair c e)) (lt_succ_self _))
   refine ⟨out,?_⟩
   intro d f
   change bit out (pair d f) ↔ _

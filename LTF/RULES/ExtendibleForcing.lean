@@ -24,7 +24,7 @@ theorem Compatible.restrict (closed : Closed P) (table : Compatible P k t)
 
 theorem Compatible.atCode (closed : Closed P) (table : Compatible P k t)
     (small : lt c k) : Compatible P (S c) t :=
-  Compatible.restrict closed table (succ_le_of_lt small)
+  Compatible.restrict (P := P) closed table (succ_le_of_lt small)
 
 theorem Compatible.map (table : Compatible P k t)
     (use : ∀ k t, P k t → Q k t) : Compatible Q k t :=
@@ -49,7 +49,7 @@ theorem negative (closed : Closed P)
     (laws : ∀ k t, P k t → Free.Laws k t)
     (forced : Forces P a A) : Forces P (negCode a) (¬ A) := by
   intro t table
-  have smaller := Compatible.atCode closed table
+  have smaller := Compatible.atCode (P := P) closed table
     (lt_trans (Choice.negSmall a) (lt_succ_self (negCode a)))
   exact ((laws _ _ table.1 _ (lt_succ_self _) a).1 rfl).trans
     (not_congr (forced t smaller))
@@ -59,9 +59,9 @@ theorem implication (closed : Closed P)
     (left : Forces P a A) (right : Forces P b B) :
     Forces P (atom 3 a b) (A → B) := by
   intro t table
-  have atA := Compatible.atCode closed table
+  have atA := Compatible.atCode (P := P) closed table
     (lt_trans (Choice.leftSmall 3 a b) (lt_succ_self (atom 3 a b)))
-  have atB := Compatible.atCode closed table
+  have atB := Compatible.atCode (P := P) closed table
     (lt_trans (Choice.rightSmall 3 a b) (lt_succ_self (atom 3 a b)))
   exact ((laws _ _ table.1 _ (lt_succ_self _) a).2 b rfl).trans
     (imp_congr (left t atA) (right t atB))
@@ -77,7 +77,7 @@ theorem modusPonens (dp : Definable₂ P) (closed : Closed P)
   obtain ⟨u,good,matching,stable⟩ :=
     ExtendibleTables.Extendible.extend dp closed table.2 (S (atom 3 a b))
   have extended : Compatible P (S (atom 3 a b)) u := ⟨good,stable⟩
-  have left := (minor u (Compatible.atCode closed extended
+  have left := (minor u (Compatible.atCode (P := P) closed extended
     (lt_trans (Choice.leftSmall 3 a b) (lt_succ_self (atom 3 a b))))).mpr trivial
   have implication := (major u extended).mpr trivial
   have right := ((laws _ _ good _ (lt_succ_self _) a).2 b rfl).mp implication left

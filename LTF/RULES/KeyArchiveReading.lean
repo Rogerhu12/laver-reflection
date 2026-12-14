@@ -68,7 +68,7 @@ theorem readUniform (h e : M) :
 
 theorem defined (h e archive : M) : Definable₂ (Read h e archive) := by
   unfold Definable₂
-  exact app₄ (readUniform h e)
+  exact app₄ (R := fun archive c f (_ : M) => Read h e archive c f) (readUniform h e)
     (dt_const archive) (dt_var 0) (dt_var 1) (dt_const (num 0))
 
 theorem readAt (graph : Key.Graph (num 0) f c key) :
