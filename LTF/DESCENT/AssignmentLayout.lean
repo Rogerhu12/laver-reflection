@@ -808,3 +808,121 @@ theorem positiveNoLocalCopy (data : Prepared C U) (input : ClosedInput σ x t b 
 #print axioms positiveAtZero
 #print axioms positiveNoLocalCopy
 end LTF.DESCENT.Prepared
+
+
+/-! Locate the precise existential binder at which a positive ordinary
+block can no longer be opened with a labelled witness. This induction
+uses only the fixed input and allows internally long prefixes. -/
+namespace LTF.DESCENT.World
+open LTF.A.Model LTF.H6
+variable {M X : Type} [Ops M] [IsPA M] (w : World M X) (k : w.NumberOps)
+
+theorem numericSlotsDef : Definable₂ (w.NumericSlots k) := by
+  have test (e d : M) : w.NumericSlots k e d ↔
+      ∀ i, lt i d → ∃ n u, Diagonal.Lookup e (add i (num 3)) u ∧ w.Digit n u := by
+    unfold NumericSlots
+    simp only [← w.digitAtEq k]
+    rfl
+  unfold Definable₂
+  simp only [test]
+  apply dp_all
+  apply dp_imp
+  · apply dp_lt <;> apply dt_var
+  apply dp_ex
+  apply dp_ex
+  apply dp_and
+  · exact Assignment.dpLookup (dt_var 3) (dt_add (dt_var 2) (dt_const _)) (dt_var 0)
+  exact app₂ w.digitDef (dt_var 1) (dt_var 0)
+
+theorem appendNumeric {d e n : M} (h : w.NumericSlots k e d) :
+    w.NumericSlots k (w.put e (add d (num 3)) (k.number n)) (S d) := by
+  intro i hi
+  rcases lt_succ.mp hi with lo | rfl
+  · have ne : add i (num 3) ≠ add d (num 3) := by
+      intro eq
+      have id := add_right_cancel eq
+      subst d
+      exact lt_irrefl _ lo
+    rw [w.other _ _ ne]
+    exact h _ lo
+  exact ⟨n,w.here _ _ _⟩
+
+/-- The child row and its wrapper are those of the original translation.
+All earlier occupied slots have numeral labels, but no labelled value
+at this exact next binder makes the residual body positive. -/
+def PrefixBarrier (t c : M) : Prop :=
+  ∃ j d q e, add (S j) d = t ∧ Binders.Prov j c (S d) q ∧
+    w.NumericSlots k e d ∧ w.reads (Binders.wrapper d q) e ∧
+    ∀ n, ¬ w.reads q (w.put e (add d (num 3)) (k.number n))
+
+theorem prefixBarrier (C : w.NumberCopy k) {t c a u : M}
+    (input : Binders.Prov t c (num 0) a) (ok : w.reads a u)
+    (noHit : ¬ LTF.I.Translate.PrefixPA.Accept t c (num 0)) :
+    w.PrefixBarrier k t c := by
+  classical
+  apply Classical.byContradiction
+  intro no
+  let P := fun j => ∀ d p e, add j d = t → Binders.Prov j c d p →
+    w.reads p e → ¬ w.NumericSlots k e d
+  have defP : Definable P := by
+    unfold Definable P
+    apply dp_all
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · apply dp_eq
+      · apply dt_add <;> apply dt_var
+      apply dt_const
+    apply dp_imp
+    · apply app₄ provDef <;> first | apply dt_var | apply dt_const
+    apply dp_imp
+    · apply app₂ w.readsDef <;> apply dt_var
+    apply dp_not
+    apply app₂ (w.numericSlotsDef k) <;> apply dt_var
+  have start : P (num 0) := by
+    intro d p e h row r slots
+    rw [zero_add] at h
+    subst d
+    exact noHit (w.numericHit k C (zeroRow row) slots r)
+  have step : ∀ j, P j → P (S j) := by
+    intro j ih d p e h row r slots
+    obtain ⟨q,m,rfl⟩ := Binders.invert row
+    have witness : ∃ n, w.reads q (w.put e (add d (num 3)) (k.number n)) := by
+      apply Classical.byContradiction
+      intro none
+      exact no ⟨j,d,q,e,h,m,slots,r,fun n yes => none ⟨n,yes⟩⟩
+    obtain ⟨n,yes⟩ := witness
+    apply ih (S d) q _ _ m yes (w.appendNumeric k slots)
+    rwa [add_succ,← succ_add]
+  exact induction_on t defP start step (num 0) a u (add_zero t) input ok
+    (fun i hi => (not_lt_zero i hi).elim)
+
+theorem PrefixBarrier.unlabelled {t c : M} (h : w.PrefixBarrier k t c) :
+    ∃ j d q e x, add (S j) d = t ∧ Binders.Prov j c (S d) q ∧
+      w.NumericSlots k e d ∧ LTF.B.ArithGraph.InOmega w.mem x ∧
+      w.reads q (w.put e (add d (num 3)) x) ∧ ∀ n, x ≠ k.number n := by
+  obtain ⟨j,d,q,e,eq,row,slots,yes,none⟩ := h
+  obtain ⟨x,hx,read⟩ := (w.readWrapper _ _ _).mp yes
+  refine ⟨j,d,q,e,x,eq,row,slots,hx,read,?_⟩
+  intro n same
+  exact none n (same ▸ read)
+
+#print axioms numericSlotsDef
+#print axioms appendNumeric
+#print axioms prefixBarrier
+#print axioms PrefixBarrier.unlabelled
+end LTF.DESCENT.World
+
+namespace LTF.DESCENT
+open LTF.A.Model LTF.H6 LTF.TOP3.High
+variable {M X : Type} [Ops M] [IsPA M]
+variable {ρ : Fin 6 → M} {x t b c q e : M}
+
+theorem ClosedInput.prefixBarrier (a : ClosedInput ρ x t b c)
+    (host : Host (core ρ)) (g : Given (tail ρ) x q)
+    (w : World M X) (k : w.NumberOps) (C : w.NumberCopy k)
+    (yes : w.reads q e) : w.PrefixBarrier k t c :=
+  w.prefixBarrier k C (Binders.peel t c q (a.ordinary host g)) yes (a.noAccept host)
+
+#print axioms ClosedInput.prefixBarrier
+end LTF.DESCENT
