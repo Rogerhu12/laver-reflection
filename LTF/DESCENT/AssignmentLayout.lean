@@ -417,7 +417,8 @@ theorem claimBottom (a : M) :
   change w.holds (Repair.code (Choice.negCode (Code.each (num 0)
     (Code.equal (num 0) (num 0))))) e ↔ False
   rw [Repair.negOp,Repair.allOp,Repair.eqOp,w.negAt,w.allAt]
-  simp only [w.eqAt,eq_self,forall_const,not_true_eq_false]
+  simp only [w.eqAt,eq_self]
+  exact ⟨fun h => h (fun _ => True.intro),False.elim⟩
 
 private theorem scratchSmall (i : M) (n : Nat) (hn : n ≤ 2) :
     num n ≠ high i := by
