@@ -12,27 +12,21 @@ have been read. The Challenge and comparison configuration are unchanged.
 [Issue #1](https://github.com/Rogerhu12/laver-reflection/issues/1)
 coordinates the common representation and the original high consumer.
 
-b331b2478fec78dca2a2e2df20344dd438bef225 passed
-[run 49277555488](https://github.com/Rogerhu12/laver-reflection/actions/runs/49277555488):
-1272 modules, 49083 safe declarations, 33131 theorems; whole build,
-independent statement, exact joint import, axiom audit, full replay and
-fresh replay all succeeded. Only propext, Quot.sound and Classical.choice
-occur. The final comparator was skipped; the final equivalence is absent.
+56b7eb952cd0fcbb38378e8cea29256597e226d3 passed
+[run 49284464064](https://github.com/Rogerhu12/laver-reflection/actions/runs/49284464064)
+and [evidence 16753090624](https://github.com/Rogerhu12/laver-reflection/actions/runs/49284464064/artifacts/16753090624):
+1325 modules, 50519 safe declarations, 34206 theorems. Whole build,
+independent statement, exact joint import, declaration/axiom audit,
+full replay and fresh replay all succeeded at the existing budgets.
+Only propext, Quot.sound and Classical.choice occur.
+The final comparator was skipped; the final equivalence is absent.
 
-This candidate combines that checked TOP-3 revision with TOP-2
-a569c9052ff8600d06154c571d9d10093c9a0b8e and the modules below.
-Its joint check is required before acceptance. Compilation is through
-GitHub Actions with existing budgets. No new axioms, placeholders,
-checking exclusions or budget overrides are introduced.
-TOP-1 was last read at c28bca6, with no new common witness interface.
-
-The first joint candidate 339f97399dddec38fd7bbd2deb31970058727a6c failed
-run 49282811865 at five new modules. This revision makes the Guard and
-TestPA indices explicit, keeps the Bounds update reducible, unfolds
-Leaf's literal union decoder, and factors Construct's quotient assembly
-into typed lemmas at the unchanged default budget. The five core
-transfer modules compiled in that run; whole-revision acceptance still
-requires a successful audit and both replays.
+That revision includes the checked TOP-2 dependency
+a569c9052ff8600d06154c571d9d10093c9a0b8e.
+The current candidate adds the actual trial and host modules below.
+It requires its own complete check. TOP-2's newer compatible seven-test
+revision has passed its own check but is not part of this candidate.
+TOP-1 is still at c28bca6 with no new common witness interface.
 
 ## Reading and internal histories
 
@@ -135,9 +129,37 @@ original selected one-row exclusion. Offset and further row-construction
 drafts are not a completion claim. The independent final equivalence
 remains open.
 
-The b1fb97049ef642e76f73454241068e3e042dee8b follow-up exposed
-three remaining adapter errors in run 49283527908. This revision spells
-out Unit's arithmetic definability, uses the correct two-binder slots
-in Chart's similarity closure, and abstracts Construct's separation
-matrix before quotient evaluation. Leaf and Singleton compiled in that
-run; the exact selected one-row exclusion is still unproved.
+## Actual trial and host candidate
+
+ActionLocal obtains the local action restriction and strict comparison
+from downTo on the actual checked table. It does not request an
+unbounded supply of auxiliary tables. TrialRun builds a radix-s path
+by induction over the PA model. TrialBand reads all seven coordinates
+from the same 31 checked trial slots, through the internal last step.
+TrialCuts identifies the original old/record cut with m+2. Numeric
+payloads remain arbitrary: membership of pair 0 w in these cuts is not
+a proof of Cell.Valid or of a legal comparison query.
+
+Host keeps the whole accepted proof tape, its original arithmetic
+input and the original batch at Time.count. Its prior construction
+retains both suffix and clipped-segment priors. Earlier expresses the
+fixed high obligation as a strictly smaller bad ordinary origin in
+that same host; it does not assert the existence of such a row.
+With the seven other exact consumer inputs, its clean-host formulation
+is equivalent to the same fixed high.
+
+OneTrial constructs that host from the accepted arithmetic input,
+negative original truth, and one trial at its exact prescribed count.
+Padded appends a checked zeroth scheme row to a standard checked tape
+while preserving the original translated conclusion. Its trial count
+is recomputed on the longer tape. No existence of this new trial is
+claimed, and the standard tape result is not a nonstandard append
+theorem.
+
+The internal-cut candidate is checked separately on
+integration/TOP-3-internal. Concrete row/ticket, response and
+nonstandard host extensions remain separate drafts. In particular the
+arbitrary-B construction preserving C0 and the version adding masked
+aliases on C0 cannot share a claim that the original bottom relation
+is preserved. The actual finite tests and the fixed selected-context
+exclusion remain open.
