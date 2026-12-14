@@ -777,3 +777,21 @@ smaller major degree in that degree's prescribed window. Its result
 includes the raw clause and true-head/false-tail evidence; distribution
 is an explicit possible outcome which still needs the joint condition
 argument. No global lower-rule validity is supplied as an assumption.
+
+ResponseDirect chooses one future-response budget for every actual
+instantiation/self tail in a fixed query box, even outside the old
+prefix, and combines it with auxiliary negative exclusion.
+DemandChoice chooses the least false derived head across the entire
+coded saturation, without fixing a binder. Its clause consumer makes
+the full selected-key cofactor demand code true in the original common
+prefix. Repeated changes still need a preservation argument.
+RaiseEncoding proves that a genuinely encoded change has exactly the
+earlier/same-degree/new-key observation gain required by blockRaise.
+The truncation boundary is strictly above the changed degree, so it
+cannot erase the bit being gained.
+TruncatedJoint uses internal finite coding and the actual local checked
+projections to assemble one GlobalFiniteTable from the literal lower
+raw rules and signed supports. Its coded consumer proves both atomic
+relations, weakens the large Mask to the fixed output cut and retains
+the exact R-slices. Its truncation boundary may exceed R. The lower raw
+rules remain explicit obligations, not assumed complete Family input.

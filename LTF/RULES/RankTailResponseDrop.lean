@@ -159,7 +159,7 @@ theorem positiveFailure
   exact falseBody (RowRead.positive source marked rank allowed domain next
     left right predicate atomic instances distributions own signs)
 
-private theorem directQuery
+theorem directQuery
     {i body sourceEnv head tail aliasEnv sourceKey sourceCut queryBound : M}
     (formed : WF body)
     (first : Key.Graph (num 0) sourceEnv (atom 4 i body) sourceKey)
