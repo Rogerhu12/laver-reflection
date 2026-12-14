@@ -741,3 +741,18 @@ to another atomic extendible response prefix while preserving the
 required earlier observations and simultaneous conditions. General
 Joint and all three original Pieces.Origin tags 3, 4 and 6 remain open.
 No shared H6 target, reading, workflow or resource limit is changed.
+
+## Repair from run 49289211406
+
+The archived job 151651910576 for 362ecfb99b7d2a35faa8c5e8277b29e88b5fa689
+reported an unavailable dp_le helper, two eliminated branch-variable
+names in the regression and an unavailable by_contra tactic in atomic
+readback. They are replaced by the actual disjunction defining le,
+explicit substitution of the queried key and Classical.byContradiction.
+The mathematical targets and default budgets are unchanged.
+
+ResponsePatch additionally derives the real finite window candidate
+from one actual atomic table and its exact response slices. Bounded
+auxiliary negative exclusion supplies both signed source conditions
+for the actual recoded candidate. This candidate satisfies the window
+source invariant; full logical Family/extendibility is still to prove.

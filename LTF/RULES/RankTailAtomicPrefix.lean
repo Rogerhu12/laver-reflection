@@ -211,7 +211,8 @@ theorem Covers.read (source : Covers cut p s)
   have asserted := source c e small shape
   constructor
   · intro hit
-    by_contra falseValue
+    apply Classical.byContradiction
+    intro falseValue
     exact signs.2 (asserted.2 falseValue) hit
   · exact fun value => signs.1 (asserted.1 value)
 

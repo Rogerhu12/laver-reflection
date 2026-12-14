@@ -119,9 +119,11 @@ private theorem twoBits (a b : M) :
     unfold Definable
     exact dp_or (dp_eq (dt_var 0) (dt_const a)) (dp_eq (dt_var 0) (dt_const b))
   obtain ⟨z,bits,_⟩ := Names.code_of defined (S (add a b)) (by
-    rintro key (rfl | rfl)
-    · exact lt_succ.mpr (le_add_right a b)
-    · exact lt_succ.mpr (le_add_left a b))
+    rintro key (equal | equal)
+    · subst key
+      exact lt_succ.mpr (le_add_right a b)
+    · subst key
+      exact lt_succ.mpr (le_add_left a b))
   exact ⟨z,bits⟩
 
 private theorem differentBodies {i j a b e f key other : M}

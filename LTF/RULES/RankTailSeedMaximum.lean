@@ -37,10 +37,11 @@ theorem occursDefined (p s : M) : Definable (Occurs p s) := by
     (app₂ KeyDegree.defined (dt_var 1) (dt_var 2))
 
 theorem upperDefined (p s : M) : Definable (Upper p s) := by
-  unfold Definable Upper
+  unfold Definable Upper le
   apply dp_all
   exact dp_imp (app₁ (occursDefined p s) (dt_var 0))
-    (dp_le (dt_var 0) (dt_var 1))
+    (dp_or (dp_lt (dt_var 0) (dt_var 1))
+      (dp_eq (dt_var 0) (dt_var 1)))
 
 theorem Occurs.below (seen : Occurs p s r)
     (closed : RankPersistent.Closed top p s) : lt r top := by
