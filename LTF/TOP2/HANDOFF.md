@@ -737,3 +737,14 @@ original-game checks. Native retry at 15:30 UTC again returned 502.
 This exact candidate still needs all Actions gates. Accepted baseline
 is 7ca491e. Common ranks, actual remaining inputs and fixed high remain
 open; no unconditional T13–T17 or final equivalence is claimed.
+
+## CI22 exact namespace repair
+
+Run 49324141183 at a3487dd compiled TableReliable, TableGrounded,
+TableMaster, LabelConflict, TagHeight and TagLimit. The printed
+dependencies of noRank, original, certified, noSourcePA and noPremises
+are exactly propext, Classical.choice and Quot.sound. Full library
+acceptance remains pending because TableStepCuts failed: its bound B
+shadows namespace B. Qualify only those namespace references as LTF.B,
+and make the identical correction in TableGroundCuts. The B parameter,
+all formulas, statements and budgets remain unchanged.

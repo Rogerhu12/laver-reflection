@@ -20,7 +20,7 @@ private def inside (n D : Fin m) :
     Describes m (fun _ r v => ∀ G, Generated r (v n) G → ∀ p, r p (v D) → r p G) := by
   apply Describes.all
   apply Describes.imp
-  · exact ⟨B.EmbeddingFormula.generated (u n) (fresh m),
+  · exact ⟨LTF.B.EmbeddingFormula.generated (u n) (fresh m),
       fun _ _ _ => holds_generated (u n) (fresh m)⟩
   apply Describes.all
   exact .imp (.mem (fresh (m+1)) (u₂ D)) (.mem (fresh (m+1)) (u (fresh m)))
@@ -51,13 +51,13 @@ def ready : Describes 4 (fun _ r v => Table.GroundReady r (v 1) (v 2) (v 3) (v 0
 
 end GroundCuts
 
-def groundMatrices : List B.Fm :=
+def groundMatrices : List LTF.B.Fm :=
   [GroundCuts.ready.code.body,StepCuts.entries.code.body]
 
 theorem groundMatrices_length : groundMatrices.length = 2 := rfl
 
 def GroundSeparation (r : α → α → Prop) :=
-  ∀ p ∈ groundMatrices, B.Valid r (B.ZAx.sep p).form
+  ∀ p ∈ groundMatrices, LTF.B.Valid r (LTF.B.ZAx.sep p).form
 
 namespace GroundSeparation
 
@@ -67,7 +67,7 @@ theorem domain (h : GroundSeparation r) (n V F : α) :
   exact GroundCuts.ready.slice (h GroundCuts.ready.code.body (.head _)) θ F
 
 theorem entries (h : GroundSeparation r) :
-    B.Valid r (B.ZAx.sep StepCuts.entries.code.body).form :=
+    LTF.B.Valid r (LTF.B.ZAx.sep StepCuts.entries.code.body).form :=
   h StepCuts.entries.code.body (.tail _ (.head _))
 
 theorem language (h : GroundSeparation r) (gen : Generated r n F)

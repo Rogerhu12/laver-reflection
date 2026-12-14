@@ -174,3 +174,8 @@
   Saved local least language, the one-entry full-table construction,
   unchanged PA choice and fixed original-source conflict consumers.
   All original quantifiers/gates remain; this exact candidate is pending.
+
+- T2-Q: CI22 compiled the exact original/certified rank obstruction
+  with only three permitted axioms. Fixed the single remaining root
+  name-resolution issue, preserving the implicit B bound parameter.
+  The exact new revision still requires every full library gate.

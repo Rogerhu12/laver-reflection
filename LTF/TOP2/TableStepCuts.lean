@@ -79,7 +79,7 @@ def readyAt (n V F p : Fin m) :
 
 private def unchanged (i s t : Fin m) :
     Describes m (fun _ r v => AgreesOff r (v i) (v s) (v t)) :=
-  ⟨B.EmbeddingFormula.agreesOff i s t,fun _ _ _ => holds_agreesOff i s t⟩
+  ⟨LTF.B.EmbeddingFormula.agreesOff i s t,fun _ _ _ => holds_agreesOff i s t⟩
 
 def fromChildren (c : Clause (Fin m)) (n V F s : Fin m) :
     Describes m (fun _ r v => (read v c).fromChildren r (v n) (v V) (v F) (v s)) := by
@@ -120,22 +120,22 @@ def ready : Describes 4 (fun _ r v => Table.Ready r (v 1) (v 2) (v 3) (v 0)) :=
 def entries : Describes 4 (fun _ r v => G.Scan r (Table.Step r (v 1) (v 2) (v 3)) (v 0)) :=
   entriesAt 1 2 3 0
 
-theorem slice (h : B.Valid r (B.ZAx.sep entries.code.body).form) (n V F : α) :
+theorem slice (h : LTF.B.Valid r (LTF.B.ZAx.sep entries.code.body).form) (n V F : α) :
     G.Slice r (G.Scan r (Table.Step r n V F)) := by
   let θ := fun i : Nat => if i = 1 then n else if i = 2 then V else F
   exact Describes.slice entries h θ
 
-theorem select (h : B.Valid r (B.ZAx.sep entries.code.body).form) (box : Table.Box r n V F B) :
+theorem select (h : LTF.B.Valid r (LTF.B.ZAx.sep entries.code.body).form) (box : Table.Box r n V F B) :
     ∃ S, TableDomain r n V F S ∧ ∀ p s, Entry r S p s ↔ Table.Step r n V F p s :=
   box.select (R := Table.Step r n V F) (fun _ _ e => ⟨e.1,e.2.1⟩) (slice h n V F)
 
 end StepCuts
 
-def stepMatrices : List B.Fm :=
+def stepMatrices : List LTF.B.Fm :=
   [StepCuts.ready.code.body,StepCuts.entries.code.body]
 
 def StepSeparation (r : α → α → Prop) :=
-  ∀ p ∈ stepMatrices, B.Valid r (B.ZAx.sep p).form
+  ∀ p ∈ stepMatrices, LTF.B.Valid r (LTF.B.ZAx.sep p).form
 
 namespace StepSeparation
 
