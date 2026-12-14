@@ -2,6 +2,8 @@
 
 Owner: T3-R. Assignment: T18–T29. Branch: integration/TOP-3.
 TOP-3 remains DOING. No complete T18–T29 delivery is claimed.
+This internal-construction candidate is checked on integration/TOP-3-internal.
+The preceding transfer candidate continues its own complete run on integration/TOP-3.
 
 ## Read revision and checked base
 
@@ -121,16 +123,39 @@ application with the original seven other arguments and the still-open
 selected exclusion. A different representation does not automatically
 supply the fixed high premise.
 
-## Active construction and remaining obligations
+## Internal-index construction candidate
 
-The next internal construction uses m from the original PA environment:
-source cut m+1, target cut m+2, ambient height m+3. Its induction
-predicates must be arithmetically definable. A finite shift-test list is
-being used instead of an assumed full Arena shift. Off-cut names carry
-isolated self-loops so the well-foundedness test excludes them.
+Offset through OffsetFinish use the original internal m = ρ 0:
+source cut S m, target cut S (S m), ambient cut S (S (S m)).
+They have no conversion from the PA model element to an external Nat.
 
-Open inputs: the actual common representation/rank witnesses, the
-finite query/output/shift-scan laws, and their connection to the
-original selected one-row exclusion. Offset and further row-construction
-drafts are not a completion claim. The independent final equivalence
-remains open.
+Offset proves arithmetic definability of each finite test and of the
+subrow statement. Its PA inductions propagate finite comparisons and
+bounded rows. OffsetOrder/Read/Slice/Orbit/Rows derive downward closure,
+inclusions, the initial ordinal slice and the whole finite row orbit.
+Padding gives each off-cut arithmetic name an isolated self-loop, so
+the literal well-foundedness test excludes it.
+
+OffsetTests/Graph build the quotient action and its restricted graph
+from the same raw row scan and produce both selected cut objects.
+OffsetSubset shows that every ambient subset of an element of either
+cut has a representative in that cut; the parameter defining the subrow
+need not be low. StageAgreement/Graph/Extend/Local/Omega and OffsetRank
+construct both rank histories by separation and the four indicated
+finite reflection tests. They require neither global RankLaws nor a
+preexisting outer rank history covering W.
+
+Connect, Presentation, Realize and OffsetFinish join these objects,
+the original internal-length critical trace, and the full tables.
+Display.ready retains its actual finite-test input. The candidate
+Display is defined by three fixed arithmetic formulas and an identity
+copy on its trimmed lower domain. It is not identified with the fixed
+H6 reading.
+
+Remaining inputs: construct the actual arithmetic Family, its bounded
+row/finite shift and scan codes, the raw G.Rows structure, and the
+four rank-test reflections in the original trial. The candidate does
+not prove the fixed high-sign statement. The one-row selected exclusion
+and its connection to these witnesses remain open. Neither a successful
+conditional build nor this alternative Display closes TOP-3 or the
+independent final equivalence.
