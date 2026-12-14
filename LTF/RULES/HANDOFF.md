@@ -136,9 +136,33 @@ actual free values. `BooleanValue` supplies a definable Boolean valuation
 with internal finite certificates for an arbitrary definable terminal
 predicate, including overlap agreement at different internal cutoffs.
 
-Turning that syntactic agreement into a common compatible table for the
-corrected masks remains essential. The old Boolean map completion alone
-does not supply the new self laws.
+`KeyTruth.sound` now has a candidate proof by structural-degree induction.
+The terminal predicate uses positive sources across all admissible
+assignments with the same actual-value key; it is not confined to the
+current assignment. `KeyTruth.complete` supplies one actual SelfInner
+compatible table, retaining every source decision, with this common reading
+on every well-formed code below the internal cutoff.
+
+`KeyTruthRules.joint` uses that one table for all genuine raw instantiation
+and equality-substitution clauses together, including non-self instances.
+`KeyReading` gives exact Boolean operations, actual raw substitution and
+fresh-update invariance. Universal evaluation is forward only; reverse
+evaluation and generalization for this total reading have not been claimed.
+
+`SelfInnerFinite` collects arbitrary internally finite batches of signed
+requests into one persistent support. `KeySupport` bounds the actual image
+of a whole finite support and supplies one value-key table across all its
+admissible assignments. `KeyDegree.substitutedBelow` shows strict structural
+descent after actual safe substitution, even when the numerical code grows.
+`RawNameBound` and `KeyPadding` place a real witness in an unused internal
+coordinate while preserving the value-key reading and using the actual
+selector's availability theorem.
+
+These are still uncompiled candidate sources. Adding the new rule families
+to recursive forcing requires a further proof: ordinary instantiation can
+invalidate extension of an arbitrary earlier prefix table. Tail forcing
+also needs strict support filtering; otherwise an ancestor universal mark
+and instantiation could certify that ancestor's own bodies circularly.
 
 ## Remaining work
 
