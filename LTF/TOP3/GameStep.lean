@@ -116,7 +116,7 @@ theorem falseSteps (s : le (num 5) b) (step : Advances b a k F next)
     (by simpa only [η,τ,σ,u₄,u₃,u₂,read_old] using hx)
     (by simp only [η,τ,read_old,read_new])
   simp only [η,τ,σ,u₄,u₃,u₂,read_old,read_new] at test u₀ u₁ no
-  refine ⟨beta i,?_,e,beta (S i),?_,test.1 rfl,beta (F i),?_,u₀.1 old,w,?_,u₁.1 new,no.2 bad⟩
+  refine ⟨beta i,?_,e,beta (S i),?_,test.1 trivial,beta (F i),?_,u₀.1 old,w,?_,u₁.1 new,no.2 bad⟩
   · apply lower (i := y.val)
     rw [hy] at e ⊢
     exact finiteMem e

@@ -83,8 +83,9 @@ theorem Decides.toResponse {θ : Env M} {f : B.Fm} (h : Decides b θ f P)
   have d := Play.toSigns (p := f) m r
   exact ⟨fun hp => d.1 (h.1 hp),fun np => d.2 (h.2 np)⟩
 
-theorem beta_iff (o : Base M) (v : M) : o = beta v ↔ o.val = History.beta v :=
-  ⟨congrArg Subtype.val,Subtype.ext⟩
+theorem beta_iff (o : Base M) (v : M) : o = beta v ↔ o.val = History.beta v := by
+  change o = beta v ↔ o.val = (beta v).val
+  exact ⟨fun h => congrArg (fun z : Base M => z.val) h,fun h => Subtype.ext h⟩
 
 theorem Room.natural (r : Room e (I.Translate.Internal.natural (high i)) b)
     (h : le (num 5) b) (read : Lookup e (high i) x) :

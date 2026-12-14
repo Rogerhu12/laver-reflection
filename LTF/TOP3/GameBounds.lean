@@ -15,14 +15,15 @@ variable {M : Type} [Ops M] [IsPA M] {k n a b : M}
 def HoldsRows (a b : M) :=
   ∀ f : Base M, (∀ z, rel z f → lt z.val a) → lt f.val b
 
+omit [IsPA M] in
+private theorem capDef (a : M) (D R : M → M → Prop)
+    (d : Definable₂ D) (m : Definable₂ R) :
+    Definable (fun x => D x (num 0) ∧ ∀ z, R z x → lt z a) := by
+  definable
+
 theorem rowCap (a : M) : ∃ b, HoldsRows a b := by
-  let Q := fun x => D x ∧ ∀ z, Names.mem z x → lt z a
-  have dq : Definable Q := by
-    have d := FiniteGraph.domainDef (M := M)
-    have m := FiniteGraph.memDef (M := M)
-    unfold Q D
-    definable
-  obtain ⟨f,hf,finite,read⟩ := FiniteGraph.boundedFamily dq
+  have dq := capDef a Names.domain Names.mem FiniteGraph.domainDef FiniteGraph.memDef
+  obtain ⟨f,hf,finite,read⟩ := FiniteGraph.boundedFamily (n := a) (h := num 0) dq
     (fun _ h => h.1) (fun _ h => h.2)
   refine ⟨f,?_⟩
   intro x hx
