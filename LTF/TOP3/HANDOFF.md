@@ -50,6 +50,9 @@ Graded c2863aeb20b00fc81a10029bcfc0089764965d0d (run 49338268391) adds Tower/Rea
 integration/TOP-3-semantics adds forty source-reviewed files: an internally built hierarchy with separate grade/support, a dynamic domain and Mirror representatives, real positive-image names using the original variable numbers, rank-one chain observations distinguishing numerals, and Scale/Readable with 2*m+1<H and no endpoint-grade bound. Full CI is pending. Exact statements, scope and the greatest-fixed-point guard gap are recorded in OPEN_SEMANTICS.md.
 Expiry.images still uses literal equality and is not replacement Valid. The explicit representative allowance is not an H/2 bound. A genuine observation clock, mixed arithmetic-source reading, actual uniqA use, origin payments and fixed high remain open. No T18–T29 delivery.
 
+## Replacement reading candidate
+The separate integration/TOP-3-replacement candidate adds 29 reviewed proof files to semantic ed9eb3d4fb24fead016082bd04b7c5a9dc7bfb70. Numeral/shell rigidity, Mirror invariance and actual collection reading now feed the literal replA/uniqA source. Fixed-level noConflictAt uses the same literal table for premise and matrix and pays 23 actual steps; it does not prove replacement Valid in a mixed comparison table. Build/audit pending; details in OPEN_SEMANTICS.md.
+
 ## Coordination
 Owner update 7704919700 is read; complete the owned assignment before directed transfer. Public issue #1 records 7704191562, 7704613753, 7705243001, 7705612612 and 7706561333 (current table, activation and raw-separation scope). TOP-2's primitive carriers remain withdrawn as ranks; their later candidate is not imported without review. Edit only T3-R's queue row by fresh CAS.
 The executor retry at 16:38 UTC failed. Authorized small-text API work continues; Lean is confined to Actions. Never accept partial/failed CI or a skipped final comparator as completion.
