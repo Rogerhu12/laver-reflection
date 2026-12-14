@@ -87,7 +87,7 @@ private def dst : Tree (imp sat₁ (clause 4 9)) := by
 private def compare : Tree (imp raw agree) :=
   Alpha.sound 64 raw agree (by decide)
 
-private def project : Tree (imp bundle evidence) := by
+def project : Tree (imp bundle evidence) := by
   have h : Seq [bundle] bundle := Seq.top
   have a := (Seq.mp.liftTree formation).mp h.first
   have b := (Seq.mp.liftTree src).mp h.second.first
