@@ -36,3 +36,9 @@
   typed-reading and finite-record module; repaired only LanguageSigns'
   empty-list branch and cons-predicate normalization. Submitted the
   minimal fix before adding new substantive constructions.
+
+- T2-Q, 2026-12-14 12:31 UTC: CI9 passed build/joint/audit and entered full
+  replay. Verified the default-budget insertion recovery, ten-test raw
+  supplier and actual native Binary payload reader with independent reviews.
+  Saved the next draft while retaining the pending replay. Public main and
+  README were remotely rechecked at 12:25 UTC, unchanged at c28bca6.

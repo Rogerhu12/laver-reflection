@@ -6,7 +6,9 @@ No complete TOP delivery or final equivalence is claimed.
 ## Rules and checks
 
 Latest main README read: c28bca64892ab7a1ceb7cb9462b22888b868ab88, fetched
-again at 2026-12-14 11:29 UTC, unchanged. Read root README, live queue,
+again by native fetch at 2026-12-14 11:29 UTC, unchanged. Main and README
+were rechecked remotely at 12:25 UTC while the host was offline; still c28bca6
+with unchanged content. This later check is not described as a native pull. Read root README, live queue,
 tasks/next/H6.md, tasks/next/L1.md, the exact consumer and H6 obstructions.
 Claim: 28bf2ed1ca4b6da1459caa40718bf0b8791e421d. Queue update:
 86a6ee9e3652022dc1ffe1fce55896b9e1f06a8d, exact-tip update. Issue comment 7698431100.
@@ -241,3 +243,41 @@ The repair separates the two empty-list branches and factors the cons
 equivalence over an abstract predicate before specializing it. All
 budgets, formula definitions and mathematical statements are unchanged.
 RecordFailure and the joint audit/replays still await this next run.
+
+## Current replay and three concrete refinements
+
+fc54d90ba1fb517f00add899ceded1b3bb9148f9, run 49285402102,
+job 151638631712, passed build, statement, joint import and axiom audit.
+All submitted modules, including RecordFailure, compiled. Full replay is
+running. This candidate stays available while the next draft is checked.
+
+TableSix recovers the full insertion separation instance, not merely
+a local variant. An empty graph is an assignment of empty width. A common
+pair bound supplies an entry for it at every point of an arbitrary F.
+The overlap matrix then cuts F by the negation of D intersect E. Three
+such cuts, with a singleton, produce exactly F intersect (D union {p}).
+SixSeparation.withRows supplies the seventh test to the existing consumer.
+emptyOfLevel derives an empty row from any actual quotient object: its
+raw representative cannot lie in a falling closed cover.
+
+InterfaceTen supplies the needed quotient rows from the same six raw
+translated tests and four bisimulation cuts. Specializing overlap with
+identical tables makes its predicate true; the actual raw translation
+therefore separates good names. Quotient.rowsOfGood supplies all quotient
+row operations. Each validity assignment supplies its own seed object,
+so supportOfTen has no global nonemptiness assumption. The existing eleven
+test list and all checked public interfaces are unchanged.
+
+LanguageLabel places the original query syntax and parameter block in the
+native Binary.src tuple. project_label commutes with projection to the
+actual finite edge; shift_query preserves that payload. One fixed E.Two
+reader per edge reads the source payload, and E.fixed_record proves its
+qualification. held compares the same projected names on the same trial
+and read_eq identifies the earlier RecordView answer. This supplies no
+selected old history or global PA atom3 decoding equation: those still
+must follow from the intended concrete representation.
+
+All three refinements were independently checked against their exact
+source definitions and consumer quantifiers. They await remote build and
+complete replay. The only edit to InterfaceTyped is public visibility
+for raisedSat, for the following raw-to-typed producer; its proof is unchanged.

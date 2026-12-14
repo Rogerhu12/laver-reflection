@@ -1,3 +1,5 @@
+import LTF.TOP2.InterfaceTen
+import LTF.TOP2.LanguageLabel
 import LTF.TOP2.InterfaceTyped
 import LTF.TOP2.RecordFailure
 import LTF.TOP2.LanguageSigns
@@ -89,3 +91,15 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Interface.Typed.adjacent
 #print axioms LTF.TOP2.Interface.Typed.input_iff
 #print axioms LTF.TOP2.Interface.Typed.components
+
+#check LTF.TOP2.SixSeparation.withRows
+#check LTF.TOP2.Interface.rawTenMatrices_length
+#check LTF.TOP2.Interface.supportOfTen
+#check LTF.TOP2.RecordLabel.project_label
+#check LTF.TOP2.RecordLabel.held
+#print axioms LTF.TOP2.emptyOfLevel
+#print axioms LTF.TOP2.SixSeparation.withRows
+#print axioms LTF.TOP2.Interface.supportOfTen
+#print axioms LTF.TOP2.RecordLabel.qualified
+#print axioms LTF.TOP2.RecordLabel.held
+#print axioms LTF.TOP2.RecordLabel.read_eq
