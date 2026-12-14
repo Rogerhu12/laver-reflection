@@ -35,20 +35,20 @@ theorem commute (p : Formula) (x a y b : Nat)
 /-- Roll back both input names while keeping the original output change. -/
 theorem restore (p : Formula) (z w : Nat)
     (fresh : p.bound ≤ w) (room : z+2 < w) :
-    (((((p.change (z+1) (w+1)).change (z+2) (w+2)).change z w)
-      .change (w+1) (z+1)).change (w+2) (z+2)) = p.change z w := by
+    (((((p.change (z+1) (w+1)).change (z+2) (w+2)).change z w).change
+      (w+1) (z+1)).change (w+2) (z+2)) = p.change z w := by
   have first := (SchemeBody.Index.reversible p (z+1) (w+1) (by omega)).2.2
   have second := (SchemeBody.Index.reversible p (z+2) (w+2) (by omega)).2.2
   calc
-    (((((p.change (z+1) (w+1)).change (z+2) (w+2)).change z w)
-      .change (w+1) (z+1)).change (w+2) (z+2)) =
-        ((((p.change (z+1) (w+1)).change (z+2) (w+2)).change (w+1) (z+1))
-          .change z w).change (w+2) (z+2) :=
+    (((((p.change (z+1) (w+1)).change (z+2) (w+2)).change z w).change
+      (w+1) (z+1)).change (w+2) (z+2)) =
+        ((((p.change (z+1) (w+1)).change (z+2) (w+2)).change (w+1) (z+1)).change
+          z w).change (w+2) (z+2) :=
       congrArg (fun q : Formula => q.change (w+2) (z+2))
         (commute ((p.change (z+1) (w+1)).change (z+2) (w+2))
           z w (w+1) (z+1) (by omega) (by omega) (by omega))
-    _ = ((((p.change (z+1) (w+1)).change (w+1) (z+1)).change (z+2) (w+2))
-          .change z w).change (w+2) (z+2) := by
+    _ = ((((p.change (z+1) (w+1)).change (w+1) (z+1)).change (z+2) (w+2)).change
+          z w).change (w+2) (z+2) := by
       rw [commute (p.change (z+1) (w+1))
         (z+2) (w+2) (w+1) (z+1) (by omega) (by omega) (by omega)]
     _ = ((p.change (z+2) (w+2)).change z w).change (w+2) (z+2) := by rw [first]
@@ -59,16 +59,16 @@ theorem restore (p : Formula) (z w : Nat)
 
 theorem primitive (k : Operations.Kind) (z w : Nat)
     (fresh : (Primitive.formal k z).bound ≤ w) (room : z+2 < w) :
-    (((((Primitive.formal k z).change (z+1) (w+1)).change (z+2) (w+2)).change z w)
-      .change (w+1) (z+1)).change (w+2) (z+2) = (Primitive.formal k z).change z w :=
+    (((((Primitive.formal k z).change (z+1) (w+1)).change (z+2) (w+2)).change z w).change
+      (w+1) (z+1)).change (w+2) (z+2) = (Primitive.formal k z).change z w :=
   restore (Primitive.formal k z) z w fresh room
 
 /-- The only remaining condition for an actual primitive graph is a small
 inequality of its allocator names. -/
 theorem primitiveOfRoom (k : Operations.Kind) (z w : Nat)
     (room : 2*z+66 ≤ w) :
-    (((((Primitive.formal k z).change (z+1) (w+1)).change (z+2) (w+2)).change z w)
-      .change (w+1) (z+1)).change (w+2) (z+2) = (Primitive.formal k z).change z w :=
+    (((((Primitive.formal k z).change (z+1) (w+1)).change (z+2) (w+2)).change z w).change
+      (w+1) (z+1)).change (w+2) (z+2) = (Primitive.formal k z).change z w :=
   primitive k z w (Nat.le_trans (PrimitiveBounds.formalBound k z) room) (by omega)
 
 /-- The same structural bound discharges the real free-for test. -/
@@ -83,8 +83,10 @@ private theorem occursOther {p : Formula} {i x y : Nat}
     (p.change x y).occurs i = p.occurs i := by
   induction p with
   | eq a b | mem a b =>
+    have missX : (i == x) = false := by simp [ix]
+    have missY : (i == y) = false := by simp [iy]
     by_cases ha : a = x <;> by_cases hb : b = x <;>
-      simp [Formula.change,Formula.occurs,ha,hb,ix,iy]
+      simp [Formula.change,Formula.occurs,ha,hb,missX,missY]
   | neg p ih => exact ih
   | imp p q ih jh => simp only [Formula.change,Formula.occurs,ih,jh]
   | all a p ih =>
@@ -111,8 +113,8 @@ theorem allowedChange (p : Formula) (x y i j : Nat)
 theorem restoreAllowed (p : Formula) (z w : Nat)
     (fresh : p.bound ≤ w) (room : z+2 < w) :
     (((p.change (z+1) (w+1)).change (z+2) (w+2)).change z w).allowed (w+1) (z+1) = true ∧
-    ((((p.change (z+1) (w+1)).change (z+2) (w+2)).change z w)
-      .change (w+1) (z+1)).allowed (w+2) (z+2) = true := by
+    ((((p.change (z+1) (w+1)).change (z+2) (w+2)).change z w).change
+      (w+1) (z+1)).allowed (w+2) (z+2) = true := by
   have first := (SchemeBody.Index.reversible p (z+1) (w+1) (by omega)).2.1
   have afterFirst : (p.change (z+1) (w+1)).bound ≤ w+2 :=
     PrimitiveBounds.changeBound p (z+1) (w+1) (w+2) (by omega) (by omega)
@@ -132,10 +134,10 @@ theorem restoreAllowed (p : Formula) (z w : Nat)
 
 theorem primitiveBackAllowed (k : Operations.Kind) (z w : Nat)
     (room : 2*z+66 ≤ w) :
-    ((((Primitive.formal k z).change (z+1) (w+1)).change (z+2) (w+2))
-      .change z w).allowed (w+1) (z+1) = true ∧
-    (((((Primitive.formal k z).change (z+1) (w+1)).change (z+2) (w+2)).change z w)
-      .change (w+1) (z+1)).allowed (w+2) (z+2) = true :=
+    ((((Primitive.formal k z).change (z+1) (w+1)).change (z+2) (w+2)).change
+      z w).allowed (w+1) (z+1) = true ∧
+    (((((Primitive.formal k z).change (z+1) (w+1)).change (z+2) (w+2)).change z w).change
+      (w+1) (z+1)).allowed (w+2) (z+2) = true :=
   restoreAllowed (Primitive.formal k z) z w
     (Nat.le_trans (PrimitiveBounds.formalBound k z) room) (by omega)
 

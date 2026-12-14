@@ -155,10 +155,14 @@ theorem uniqueScope {n : Nat} (k : Operations.Kind) (r d : Nat)
   have bound : (ex (w+2) (Binary.row pc qc gc)).occurs (w+2) = false := exBound _ _
   change Binary.UniqueScope c p q g pc qc gc copied (z+1) (z+2) (w+1) (w+2) z w
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩
-  · simp [Binary.clear,ax,ox,cx]
-  · simp [Binary.clear,ry,ay,oy,cy]
-  · simp [Binary.clear,ru,eu,au,ou,cu]
-  · simp [Binary.clear,bound,rv,ev,av,ov,cv]
+  · simp [Binary.clear,ox,cx]
+    exact ax
+  · simp [Binary.clear,ry,oy,cy]
+    exact ay
+  · simp [Binary.clear,ru,eu,ou,cu]
+    exact au
+  · simp [Binary.clear,bound,rv,ev,ov,cv]
+    exact av
   · have xw : z+1 ≠ w := by omega
     have xz : z+1 ≠ z := by omega
     simp [Formula.occurs,xw,xz]

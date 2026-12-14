@@ -14,7 +14,8 @@ private abbrev newEnv (w : Nat) := atBinder (w+2) (atBinder (w+1) id)
 
 private theorem belowBound {p : Formula} {w i : Nat}
     (bound : p.bound ≤ w) (free : p.occurs i = true) : i < w := by
-  by_contra outside
+  by_cases inside : i < w
+  · exact inside
   have absent := (SchemeBody.Index.unused p i 0 (by omega)).1
   rw [absent] at free
   contradiction
