@@ -213,3 +213,13 @@ the two points, path and negative premise before the unchanged opened call.
 Every original formula, positive cost, same-table interpretation and default
 budget is preserved. Later Full dependents were blocked; this exact repaired
 joint still needs every current gate. No new rank positivity is credited.
+
+## Second exact Full build
+
+2ff99e05a7189f8bba1cb4a88b43720791708ded,
+run49373640611/job151952902689, compiled the common Joint, Cover and Copies.
+The next sole root is LanguageFullBoxes: two Point.Step splits need their
+explicit Point.frame and the last Valid wrapper needs explicit endpoints.
+Make only those three changes; every budget, formula and proof remains.
+Finite joint b80c13a6bb562ba17931efcbf804010cdcfe0995 is independently
+accepted; the larger Full tree still requires its own complete gates.

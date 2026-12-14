@@ -323,3 +323,8 @@
   implicit-to-explicit Valid application. Make those exact changes and
   retain every formula, cost and original dependency. Actual same-table
   cover/boxes and upper-stage consumer still require the repaired gates.
+
+- T2-Q: Full2ff99 compiled Joint/Cover/Copies. Qualify the Point.frame in
+  two actual split applications and introduce the final Valid endpoints
+  in Boxes. No new theorem premises or budgets. Full joint acceptance
+  remains pending, separate from accepted finiteb80c13a.

@@ -108,7 +108,7 @@ private theorem within {u' : Assign c g p d}
     (hy : (verdict c g p v hi (holds j e)).pos u')
     (step : Point.Step (num 6) u' o) :
     (verdict c g p v hi (opposite (opposite (holds k f)))).pos o := by
-  obtain ⟨mid,start,tail⟩ := Frame.parts (i := 1) (j := 5) step
+  obtain ⟨mid,start,tail⟩ := Frame.parts (F := Point.frame c.series (Env.slots (finite g p) d)) (i := 1) (j := 5) step
   rw [logic.flip low]
   apply (verdict c g p v hi (opposite (holds k f))).neg.stable tail
   apply (verdict c g p v hi (opposite (holds k f))).reject.now
@@ -136,7 +136,7 @@ private theorem packPair (ne : Apart e f i j k r)
     (verdict c g p v hi (found f i j k r)).pos o := by
   obtain ⟨x,atX⟩ := Env.Good.get u.valid (Names.lhs (j := 1) e le₁)
   obtain ⟨y,atY⟩ := Env.Good.get u.valid (Names.lhs (j := 1) e le₂)
-  obtain ⟨mid,first,rest⟩ := Frame.parts (i := 1) (j := 10) step
+  obtain ⟨mid,first,rest⟩ := Frame.parts (F := Point.frame c.series (Env.slots (finite g p) d)) (i := 1) (j := 10) step
   have edge := Point.forward first zero_lt_one
   have small := lt_of_le_of_lt (succ_le_of_lt edge.sep) (mid.front.bound (zero_le _))
   have h₂ := le_trans (le_of_lt (num_lt.mpr (by decide : 2 < 5)))
@@ -231,10 +231,11 @@ theorem fullBox (tbl : Certified c g p v d) (logic : Legal c g p v hi)
       (num 19) (num formula.code) := by
   rw [formula,rawCode] at lo ⊢
   have ne {a b : Nat} (h : a ≠ b) : (num a : M) ≠ num b := fun e => h (num_inj.mp e)
+  intro w z path no
   exact opened tbl logic mark
     ⟨ne (by decide),ne (by decide),ne (by decide),ne (by decide),
      ne (by decide),ne (by decide),ne (by decide),ne (by decide),
-     ne (by decide),ne (by decide),ne (by decide),ne (by decide)⟩ lo
+     ne (by decide),ne (by decide),ne (by decide),ne (by decide)⟩ lo path no
 
 theorem doubles {α : Type} {r : α → α → Prop} (h : B.Valid r formula) (t : α) :
     ∃ a, ∀ x y, r x t → r y t → ∃ p, r p a ∧ G.Double r x y p := by
