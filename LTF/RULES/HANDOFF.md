@@ -863,3 +863,12 @@ lower responding key can activate a higher-degree target whose body
 does not Respond relative to that old prefix. The target is explicitly
 proved higher-degree; this does not refute a same-degree or downward
 activation lemma. The original H6 reading is unchanged.
+
+RefutationPersistent stabilizes the entire bounded failure graph
+along arbitrarily large actual atomic responses. RefutationSeed
+extracts fixed bounded source codes, proves their RankedLive property
+and adjoins them to the old seed with the same atomic extendible
+prefix. SeedRestriction and RefutationMaximum retain the original
+ranked maximum and conditional responses under this strengthening.
+The next task is actual finite elimination with those fixed sources;
+LocalForces has not been retargeted by deleting its auxiliary sources.
