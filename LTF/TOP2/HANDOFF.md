@@ -90,3 +90,28 @@ relation/endpoint inference and the definitionally equal push notation.
 Three minimal patches were independently reviewed, preserving all statements.
 Native20:28 pull again failed before git. Remote public main9220719,
 root README61f174c8 and tasks24cf9e5 were rechecked unchanged.
+
+## Original-context adapter candidate
+
+The seven added MergeLive/Idle/Tests/Ready/Width/Original/Top modules remove
+the retained-context restriction for the owned table obligations. The SAME
+unchanged wrapper is evaluated on arbitrary six-name contexts. With Late,
+its original paid cuts give the table tests. Without Late, its literal
+sameTest is true and throughTest is false, yielding the one empty class;
+every separation and the exact empty full tables are proved there.
+No replacement signal, fallback program or new assumption is introduced.
+
+Merge.allTests is InputOfTests for any14-slot context; onOriginal uses the
+original represented/qualified context and only the existing T01–12 fields.
+Merge.allWidths needs the fixed five counter equations only. Original.T13
+through Original.T17 consequently have the EXACT original namesAt context
+for every Reading r and Query q, with no retained assumption. Original.top
+and originalTop feed these tables into the unchanged Top.top. T01–12,
+T18 agreement, RunProof, window and arithmetic decode remain precisely
+those consumer inputs; none is being declared supplied by TOP-2.
+
+Root and both peers read/reviewed the entire new adapter chain. This exact
+candidate still requires all four gates. Run49385862603 exposed only the
+paid endpoint simplifier issue, namespace selectors, one beta reduction and
+large-descriptor elaboration. The eight minimal repaired files retain
+original statements and DEFAULT budgets. No complete delivery yet.

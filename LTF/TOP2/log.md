@@ -356,3 +356,11 @@
   FullInput.retained is stronger than Top.top's represented/qualified context.
   The current front is a retained-failure consumer, not completed original
   T13–17. The missing actual context conversion is being investigated.
+
+- T2-Q: inspected full run49385862603/job151996607246. Factor MergeCuts
+  at abstract descriptors, beta-reduce GrowLimit's predicate, use remaining
+  two binders after simp in GatherPaid, qualify namespace references. Add
+  seven independently reviewed same-wrapper original-context adapters.
+  Original.T13–T17 now target the actual represented/qualified context;
+  exact Top.top application preserves all other original obligations.
+  No source/context weakening or default-budget increase; new gates pending.

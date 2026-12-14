@@ -44,6 +44,7 @@ private theorem range (ind : Inductive r U)
   refine ⟨C,fun y => (row y).trans ?_⟩
   have atY : Holds r (setAt θ 0 y) reached.body ↔ ∃ n, InOmega r n ∧ Tick r a n y :=
     atReached (r := r) (θ := setAt θ 0 y)
+  change (r y B ∧ Holds r (setAt θ 0 y) reached.body) ↔ ∃ n, InOmega r n ∧ Tick r a n y
   rw [atY]
   refine ⟨And.right,?_⟩
   rintro ⟨n,hn,h⟩

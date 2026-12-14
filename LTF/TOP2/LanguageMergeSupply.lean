@@ -15,7 +15,6 @@ namespace LTF.TOP2.Branch.Merge
 open Laver.Arith LTF.A.Model LTF.L1
 open LTF.L1.Rows (env)
 open LTF.B (Fm ZAx)
-open LTF.TOP3.Command.Heredity.Expiry (Gather Added)
 open FullInput (retained)
 variable {M : Type} [Ops M] [IsPA M]
 
@@ -29,7 +28,7 @@ private theorem collected {v : M → Prop}
     (t : Traced v Equalities) (L : Base (Equalities.mem t)) (fs : List Fm)
     (extra : ∀ f ∈ additions fs, Traced v (Positive Bill.origin f)) :
     Grow.Power L.mem ∧ ∀ q ∈ growthQueries, Collects L.mem q := by
-  have raw := Gather.readAll matricesAt t
+  have raw := TOP3.Command.Heredity.Expiry.Gather.readAll matricesAt t
     (fun f h => extra f (.tail _ (List.mem_append_left fs h)))
   have quotient (f : Fm) (h : f ∈ crop :: growthQueries) : Collects L.mem f :=
     L.collects (p := f) (raw _ (List.mem_map.mpr ⟨f,h,rfl⟩))
@@ -38,7 +37,7 @@ private theorem collected {v : M → Prop}
 
 theorem upperOnTape (ss rs ps fs : List Fm) {n : Nat}
     (closed : ∀ f ∈ additions fs, ∀ i, f.free i = false)
-    (paid : Added.Paid (additions fs) n) (ρ : Fin 8 → M)
+    (paid : TOP3.Command.Heredity.Expiry.Added.Paid (additions fs) n) (ρ : Fin 8 → M)
     (bad : SatCtx (Branch.base ρ) I.Schedule.bad) :
     let v := signal (tape (growth ++ ss) rs ps (additions fs)) ρ
     ∃ t : Traced v Equalities, ∃ L : Base (Equalities.mem t),
@@ -58,7 +57,7 @@ theorem upperOnTape (ss rs ps fs : List Fm) {n : Nat}
 
 theorem chosen (ss rs ps fs : List Fm) {n : Nat}
     (closed : ∀ f ∈ additions fs, ∀ i, f.free i = false)
-    (paid : Added.Paid (additions fs) n) :
+    (paid : TOP3.Command.Heredity.Expiry.Added.Paid (additions fs) n) :
     Fixed.Front (display ss rs ps fs) fixedTerms retained := by
   let w := display ss rs ps fs
   let Δ := Fixed.context w fixedTerms retained

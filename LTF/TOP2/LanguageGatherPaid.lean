@@ -54,10 +54,10 @@ private theorem bind (logic : Legal c g p v hi) (f : Fm)
   | succ n ih =>
     by_cases e : f.free n = true
     · simp only [bindBelow,if_pos e,quantCode] at lo ⊢
-      intro w z path no
+      intro path no
       exact logic.validAll (k := 13 + n) lo (ih (subLow lo)) path no
     simp only [bindBelow,if_neg e] at lo ⊢
-    intro w z path no
+    intro path no
     exact validLater (ih lo) (Nat.le_succ _) path no
 
 theorem closedAt (tbl : Certified c g p v d) (logic : Legal c g p v hi)

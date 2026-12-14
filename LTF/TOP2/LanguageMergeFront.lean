@@ -13,7 +13,6 @@ namespace LTF.TOP2.Branch.Merge
 open Laver.Arith LTF.A.Model LTF.L1
 open LTF.B (Fm)
 open LTF.D.Internal.Supply (hide)
-open LTF.TOP3.Command.Heredity.Expiry (Gather Added Power)
 open FullInput (retained)
 
 private theorem closedAt (fs : List Fm) (h : ∀ f ∈ fs, ∀ i, f.free i = false) :
@@ -24,18 +23,20 @@ private theorem closedAt (fs : List Fm) (h : ∀ f ∈ fs, ∀ i, f.free i = fal
   · subst f
     exact powerClosed
   rcases List.mem_append.mp rest with test|other
-  · exact Gather.closedAll matricesAt f test
+  · exact TOP3.Command.Heredity.Expiry.Gather.closedAll matricesAt f test
   exact h f other
 
 theorem withExtra (ss rs ps fs : List Fm) {n : Nat}
-    (closed : ∀ f ∈ fs, ∀ i, f.free i = false) (paid : Added.Paid fs n) :
+    (closed : ∀ f ∈ fs, ∀ i, f.free i = false) (paid : TOP3.Command.Heredity.Expiry.Added.Paid fs n) :
     Fixed.Front (display ss rs ps fs) fixedTerms retained :=
   chosen ss rs ps fs (closedAt fs closed)
-    (Added.combine Power.paid (Added.combine (Gather.paidAll matricesAt) paid))
+    (TOP3.Command.Heredity.Expiry.Added.combine TOP3.Command.Heredity.Expiry.Power.paid
+      (TOP3.Command.Heredity.Expiry.Added.combine
+        (TOP3.Command.Heredity.Expiry.Gather.paidAll matricesAt) paid))
 
 theorem firstSeventeen (ss rs ps : List Fm) :
     Fixed.Front (display ss rs ps []) fixedTerms retained :=
-  withExtra ss rs ps [] (Gather.closedAll []) (Gather.paidAll [])
+  withExtra ss rs ps [] (TOP3.Command.Heredity.Expiry.Gather.closedAll []) (TOP3.Command.Heredity.Expiry.Gather.paidAll [])
 
 def actual := display [] [] [] []
 def levelsAt := levels actual (fixedTerms 4)

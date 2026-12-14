@@ -1,3 +1,4 @@
+import LTF.TOP2.LanguageMergeTop
 import LTF.TOP2.LanguageMergeFront
 import LTF.TOP2.LanguageUniform
 import LTF.TOP2.LanguageFixed
@@ -961,3 +962,31 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Branch.Merge.T17
 #check LTF.TOP2.Branch.Merge.build
 #print axioms LTF.TOP2.Branch.Merge.build
+
+/-! Original-context table obligations and exact Top.top consumers. -/
+#check LTF.TOP2.Branch.Merge.allTests
+#print axioms LTF.TOP2.Branch.Merge.allTests
+#check LTF.TOP2.Branch.Merge.allSeven
+#print axioms LTF.TOP2.Branch.Merge.allSeven
+#check LTF.TOP2.Branch.Merge.onOriginal
+#print axioms LTF.TOP2.Branch.Merge.onOriginal
+#check LTF.TOP2.Branch.Merge.fieldsIff
+#print axioms LTF.TOP2.Branch.Merge.fieldsIff
+#check LTF.TOP2.Branch.Merge.allWidths
+#print axioms LTF.TOP2.Branch.Merge.allWidths
+#check LTF.TOP2.Branch.Merge.Original.tables
+#print axioms LTF.TOP2.Branch.Merge.Original.tables
+#check LTF.TOP2.Branch.Merge.Original.T13
+#print axioms LTF.TOP2.Branch.Merge.Original.T13
+#check LTF.TOP2.Branch.Merge.Original.T14
+#print axioms LTF.TOP2.Branch.Merge.Original.T14
+#check LTF.TOP2.Branch.Merge.Original.T15
+#print axioms LTF.TOP2.Branch.Merge.Original.T15
+#check LTF.TOP2.Branch.Merge.Original.T16
+#print axioms LTF.TOP2.Branch.Merge.Original.T16
+#check LTF.TOP2.Branch.Merge.Original.T17
+#print axioms LTF.TOP2.Branch.Merge.Original.T17
+#check LTF.TOP2.Branch.Merge.originalTop
+#print axioms LTF.TOP2.Branch.Merge.originalTop
+#check LTF.TOP2.Branch.Merge.Original.top
+#print axioms LTF.TOP2.Branch.Merge.Original.top

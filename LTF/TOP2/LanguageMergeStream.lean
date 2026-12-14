@@ -16,7 +16,6 @@ domains. Additional positive requests still require their paid proofs.
 namespace LTF.TOP2.Branch.Merge
 open Laver.Arith LTF.A.Model LTF.L1
 open LTF.B (Fm ZAx)
-open LTF.TOP3.Command.Heredity.Expiry (Blocks Added)
 open FullInput (diagonal axiomsAt tests)
 variable {M α : Type} [Ops M] [IsPA M]
 
@@ -43,8 +42,8 @@ theorem Base.project {r : α → α → Prop} (L : Base r) (ss : List Fm)
   exact L.transfer (f := p) (h _ (List.mem_append.mpr (.inr
     (List.mem_append.mpr (.inl (List.mem_map.mpr ⟨p,hp,rfl⟩))))))
 
-theorem Base.nested {r : α → α → Prop} (L : Base r) (h : Blocks.Nested r) :
-    Blocks.Nested L.mem := by
+theorem Base.nested {r : α → α → Prop} (L : Base r) (h : TOP3.Command.Heredity.Expiry.Blocks.Nested r) :
+    TOP3.Command.Heredity.Expiry.Blocks.Nested L.mem := by
   obtain ⟨a,l,t,i,j,k,e,f⟩ := h
   exact ⟨L.cls a,L.cls l,L.cls t,L.limit i,L.limit j,L.limit k,L.edge e,L.edge f⟩
 
@@ -87,8 +86,8 @@ theorem onBranch (ss rs ps more : List Fm) (ρ : Fin 8 → M)
       (tests (query ps)) (FullInput.Nested.roots more)) ρ)) :
     ∃ t : Traced (signal (tape ss rs ps more) ρ) Equalities,
       ∃ L : Base (Equalities.mem t),
-      Blocks.Nested L.mem ∧ (∃ e, ∀ x, ¬ L.mem x e) ∧ PaidCuts L.mem (targets ss) ∧
-      Blocks.Nested (Equalities.mem t) ∧
+      TOP3.Command.Heredity.Expiry.Blocks.Nested L.mem ∧ (∃ e, ∀ x, ¬ L.mem x e) ∧ PaidCuts L.mem (targets ss) ∧
+      TOP3.Command.Heredity.Expiry.Blocks.Nested (Equalities.mem t) ∧
       (∀ z ∈ axiomsAt (diagonal.body :: charges ss) rs, B.Valid (Equalities.mem t) z.form) ∧
       (∀ a ∈ more, Traced (signal (tape ss rs ps more) ρ) (Positive Bill.origin a)) ∧
       Traced (signal (tape ss rs ps more) ρ)
@@ -103,11 +102,11 @@ theorem onBranch (ss rs ps more : List Fm) (ρ : Fin 8 → M)
   exact ⟨t,L,L.nested h,⟨L.cls e,L.empty empty⟩,L.project ss pay,h,law,extra,cert⟩
 
 theorem atBad (ss rs ps more : List Fm) {cost : Nat}
-    (closed : ∀ a ∈ more, ∀ i, a.free i = false) (paid : Added.Paid more cost)
+    (closed : ∀ a ∈ more, ∀ i, a.free i = false) (paid : TOP3.Command.Heredity.Expiry.Added.Paid more cost)
     (ρ : Fin 8 → M) (bad : SatCtx (Branch.base ρ) I.Schedule.bad) :
     ∃ t : Traced (signal (tape ss rs ps more) ρ) Equalities,
       ∃ L : Base (Equalities.mem t),
-      Blocks.Nested L.mem ∧ (∃ e, ∀ x, ¬ L.mem x e) ∧ PaidCuts L.mem (targets ss) ∧
+      TOP3.Command.Heredity.Expiry.Blocks.Nested L.mem ∧ (∃ e, ∀ x, ¬ L.mem x e) ∧ PaidCuts L.mem (targets ss) ∧
       Traced (signal (tape ss rs ps more) ρ)
         (fun k u => Equalities k u ∧ Signed k u (pull Common.goal)) := by
   obtain ⟨t,L,h,e,p,_,_,_,cert⟩ := onBranch ss rs ps more ρ

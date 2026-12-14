@@ -13,7 +13,6 @@ namespace LTF.TOP2.Branch.Merge
 open Laver.Arith LTF.A.Model LTF.L1
 open LTF.L1.Rows (env)
 open LTF.D.Internal.Supply (hide)
-open LTF.TOP3.Command.Heredity.Expiry (Added)
 open LTF.B (Fm)
 open FullInput (retained)
 open Compile (eval)
@@ -57,7 +56,7 @@ theorem start (w : Form 9) (φ : Nat → Term 8) (s : labelsAt w Γ) : Fixed.Sta
   exact R.natAt σ (π ∘ names σ) rfl (fun _ => rfl) (soundCtx h.fst σ ctx)
 
 variable (ss rs ps more : List Fm) {cost : Nat}
-  (closed : ∀ a ∈ more, ∀ i, a.free i = false) (paid : Added.Paid more cost)
+  (closed : ∀ a ∈ more, ∀ i, a.free i = false) (paid : TOP3.Command.Heredity.Expiry.Added.Paid more cost)
 include closed paid
 
 theorem firstFive (φ : Nat → Term 8) : Fixed.Start (output ss rs ps more) φ retained := by

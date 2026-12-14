@@ -21,7 +21,7 @@ variable {M : Type} [Ops M] [IsPA M] {s t h b i j k v d H X x y n r l z U E R V 
 
 
 open LTF.B (Fm)
-open LTF.TOP2.Branch (Merge)
+open LTF.TOP2.Branch
 
 theorem rawCode (f : Fm) :
     (num (Merge.powerFor f).code : M) = command (num f.code) := by

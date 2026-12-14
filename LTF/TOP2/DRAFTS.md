@@ -85,3 +85,21 @@ is not inherited from7d7b705. All exact gates remain.
 - BranchMerge: 684a2aefd57d87962453186a2244518931d52ada
 - LanguageGatherInstall: d3aa772f1779e95e31c67cf052c2858ed0149c96
 - LanguagePowerInstall: e1f0120caff69e71725770aa8e6aff67b94754e0
+
+### Exact original-context adapter and default-budget repairs
+
+- LanguageGatherPaid: dc53fd9c29acc72e373ba1add2020932df93db31
+- LanguagePowerPaid: afe240d9e7d8f1c466fac949e54f168068604918
+- BranchMergeCuts: 20de1aec37d5c00d880cd58fb75ae35691d22888
+- BranchGrowLimit: 841f9102be824cd3dff4eddfb9660d4159be55b8
+- LanguageMergeStream: 7986138020fbed854b5283b81c5b8595809b68c2
+- LanguageMergeStart: 0382f41d18fa84ac3d25f5255e4d2f07090ef701
+- LanguageMergeSupply: 207e3652b7549b6c4a7e4eafda36e77846a5f492
+- LanguageMergeFront: 0f8a879b856673af9c6bff8e2d2a1fe1b87ec328
+- LanguageMergeReady: 3429d5fb3e3a2eb65badb402ce19d7c5596dcaba
+- LanguageMergeWidth: f29d3c9bb17b5c880e396dde0de2e6b2cc819e3c
+- LanguageMergeOriginal: 4a0f298b5a84b179f5a3d3432a9b9e42ecc5fe8b
+- LanguageMergeLive: 79f45dcbeccd04538674801069e259b7b05b747c
+- LanguageMergeIdle: c30e383a0c2057b4b5791aef83d02bf9de0e9efc
+- LanguageMergeTests: 50940d088b0c3de05e9f9df2e02461a4784d4e78
+- LanguageMergeTop: 3326c84931b9741774b0885dbf3992a960d7dc69
