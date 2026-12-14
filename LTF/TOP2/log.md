@@ -31,3 +31,8 @@
   congruence, with the exact seven PA sequents characterized in the
   original six-witness context. Root and both reviewers checked the
   semantic direction, original slots and explicit residual assumptions.
+
+- T2-Q, 2026-12-14 12:24 UTC: CI8 compiled every new structural, pairing,
+  typed-reading and finite-record module; repaired only LanguageSigns'
+  empty-list branch and cons-predicate normalization. Submitted the
+  minimal fix before adding new substantive constructions.

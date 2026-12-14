@@ -31,18 +31,26 @@ private theorem valid_iff {r : V → V → Prop} {θ : Nat → V} (a : B.ZAx) :
   rw [B.ZAx.closed] at hi
   contradiction
 
+private theorem valid_cons (P : B.Fm → Prop) (q : B.Fm) (qs : List B.Fm) :
+    (P q ∧ ∀ a ∈ qs, P a) ↔ ∀ a ∈ q :: qs, P a := by
+  constructor
+  · rintro ⟨head,tail⟩ a ha
+    rcases List.mem_cons.mp ha with rfl | ha
+    · exact head
+    · exact tail a ha
+  · exact fun h => ⟨h q (.head _),fun a ha => h a (.tail _ ha)⟩
+
 theorem holds_sentence {r : V → V → Prop} {θ : Nat → V} (qs : List B.Fm) :
     Holds r θ (sentence qs) ↔ ∀ q ∈ qs, B.Valid r (B.ZAx.sep q).form := by
   induction qs with
-  | nil => exact ⟨fun _ _ h => by cases h,fun _ _ => rfl⟩
+  | nil =>
+    constructor
+    · intro h q hq
+      cases hq
+    · exact fun _ _ => rfl
   | cons q qs ih =>
     rw [sentence,B.holds_andF,valid_iff (.sep q),ih]
-    constructor
-    · rintro ⟨head,tail⟩ a ha
-      rcases List.mem_cons.mp ha with rfl | ha
-      · exact head
-      · exact tail _ ha
-    · exact fun h => ⟨h _ (.head _),fun a ha => h a (.tail _ ha)⟩
+    exact valid_cons (fun a => B.Valid r (B.ZAx.sep a).form) q qs
 
 /-- The schedule needs to decide only this one open Raw formula.
 Its sole free name carries the designated zero of the record reading. -/

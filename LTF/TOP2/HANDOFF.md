@@ -227,3 +227,17 @@ seven sequents and both actual rank histories are still to be supplied.
 The finite E record and all local pair/typed changes are in the same next
 candidate. No successful check or unconditional TOP-2 delivery is claimed
 until the corresponding run and original-context inputs are established.
+
+## CI8 diagnostics
+
+Candidate a487cef0b28de1a5cab656a14364b82cf8485926, run 49284713668,
+job 151636267776, compiled the factored LanguageCuts, local pairing,
+TableLow, compatible Interface, InterfaceTyped, InterfaceQuotient,
+InterfacePA, RecordCuts and LanguageRecord. LanguageSigns alone failed:
+the empty-list Iff proof had a tactic parsing issue, and the cons case
+normalized the large separation predicate while splitting membership.
+
+The repair separates the two empty-list branches and factors the cons
+equivalence over an abstract predicate before specializing it. All
+budgets, formula definitions and mathematical statements are unchanged.
+RecordFailure and the joint audit/replays still await this next run.
