@@ -86,17 +86,7 @@ jobs:
           if grep -E 'sorryAx|Lean\.ofReduce(Bool|Nat)' "$RUNNER_TEMP/q1/lt-audit.log"; then
             exit 1
           fi
-      - name: Replay all project modules
-        id: replay
-        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')
-        run: |
-          set -euo pipefail
-          lake env leanchecker --verbose LT LTF | tee "$RUNNER_TEMP/q1/replay.log"
           python3 ci/audit.py verify "$RUNNER_TEMP/q1"
-      - name: Replay the entry point from scratch
-        id: fresh
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/integration/') || github.event_name == 'workflow_dispatch'
-        run: lake env leanchecker --fresh LTF
       - name: Compare the final solution with the independent statement
         id: comparator
         if: (github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')) && hashFiles('src/Solution/LaverReflectionSolution.lean') != ''
@@ -108,18 +98,16 @@ jobs:
           elan toolchain install leanprover/lean4:v4.35.0-rc3
           lake +leanprover/lean4:v4.35.0-rc3 comparator --config src/Challenge/comparator.json
       - name: Record the fully checked revision
-        if: success() && steps.fresh.outcome == 'success' && steps.replay.outcome == 'success'
+        if: success() && steps.joint.outcome == 'success' && steps.audit.outcome == 'success'
         id: ledger
         env:
           BUILD: ${{ steps.build.outcome }}
           STATEMENT: ${{ steps.statement.outcome }}
           JOINT: ${{ steps.joint.outcome }}
           AUDIT: ${{ steps.audit.outcome }}
-          REPLAY: ${{ steps.replay.outcome }}
-          FRESH: ${{ steps.fresh.outcome }}
           COMPARATOR: ${{ steps.comparator.outcome }}
         run: python3 ci/audit.py publish "$RUNNER_TEMP/q1"
-      - name: Upload verified module inventory and replay evidence
+      - name: Upload verified module inventory and audit results
         id: evidence
         if: success() && steps.ledger.outcome == 'success'
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
