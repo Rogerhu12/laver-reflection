@@ -231,6 +231,8 @@ U1 sources below passed **separate** branch checks. They still require a joint c
 
 **JOIN review.** The LA6 revision below changes `maxHeartbeats` in six files, including [Erase.lean](https://github.com/Rogerhu12/laver-reflection/blob/e339290e139a6747c4efffee42cf43230d707e06/LTF/LA6/Erase.lean#L16). The same settings appear in the chain starting with `ce52b9a`. Check at the library defaults before promotion or omit the superseded H5 proof and keep the other packages. Preserve all published commits. Check UG1, UG2, LA34, LA5 and LT1 for overrides if reusing them.
 
+**Audit coverage.** The [JOIN-I3 run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49179307193/job/151288120818) replayed the library and reported 562 modules for the root axiom audit out of 836 project modules. Verify that Q1 covers the full Git inventory on the final JOIN revision. On a failed audit, keep the earlier proofs and fix the audit or import coverage on the proof branch.
+
 The following branch revisions passed their own checks. Prefer a more recent checked version if it preserves the result. An original owner may still be extending a package. Keep that work intact. Skip any revision already incorporated into the current base.
 
 | Package | Proof commit | Branch check |
