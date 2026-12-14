@@ -49,6 +49,7 @@ theorem fullIffAt (ok : WF a) (small : lt (output a) d) (low : lt (precondition 
     (orig : trackName w rep.1 (output a) (num 1) u)
     (step : Point.Step (num 27) u o) :
     (verdict c g p v hi (imageClause a)).pos o := by
+  change (Point.frame c.series (Env.slots (finite g p) d)).Step (num 27) u o at step
   obtain ⟨v',h₁,h₂⟩ := Frame.parts (i := 25) (j := 2) step
   apply logic.andYes bound h₂
   · obtain ⟨r,e,k⟩ := Frame.parts (i := 5) (j := 20) h₁

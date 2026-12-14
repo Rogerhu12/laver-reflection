@@ -29,7 +29,7 @@ variable {E : Rows P raw} {A : Look P raw} {J : Scale L E A (S K)}
 theorem sight {P' : Slots T h M} {w : StateAt L P' K j} (low : le r H) :
     Relative.Seen L r w.1.col := by
   obtain ⟨q,m,a⟩ := w.1.src
-  exact ⟨w.1.time,q,w.1.bound,m,a,(w.1.active low m a).2.2.1⟩
+  exact ⟨w.1.time,q,w.1.bound,m,a,w.1.front.bound low⟩
 
 theorem namesLow (h : lt (equal x y) d) : lt x d ∧ lt y d :=
   ⟨lt_trans (lt_trans (fst_lt_pair ..) (snd_lt_pair ..)) h,

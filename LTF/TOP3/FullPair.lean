@@ -1,3 +1,4 @@
+import LTF.TOP3.ActivationPair
 import LTF.TOP3.FullApply
 import LTF.TOP3.FullOr
 import LTF.TOP3.NameDouble

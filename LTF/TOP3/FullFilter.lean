@@ -64,6 +64,7 @@ theorem fullFilterBack (mark : le (num 2) d)
     rw [b.comp.action]
     exact T.act_mono track.fits
   have pair := Full.act g eq b.row lim
+  change P.push q z = z at fixed
   rw [fixed] at pair
   rw [numeral 1,numeral 0] at sm
   apply no q b.row sm

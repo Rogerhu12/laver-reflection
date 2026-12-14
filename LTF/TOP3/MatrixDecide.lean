@@ -60,12 +60,12 @@ theorem Spare.parts (f : Spare j (arrow a b)) : Spare j a ∧ Spare j b := by
 theorem Keeps.decideAt (p : Keeps L P K R i U) (q : le (add R j) H)
     (l : le (S (S i)) j) (e : (Space L P K j).Step (S n) w z) :
     ∃ u v, Further R w u ∧ (Space L P K j).Step n u v ∧
-      (Shown i U u ∨ Shown (S i) (deny L P K R i U) u) := by
+      (Shown i U u ∨ Shown (S i) (Matrix.deny L P K R i U) u) := by
   have l₁ := le_trans (le_of_lt (lt_succ_self _)) l
   have b := le_trans (add_le_add_left l₁ R) q
   have b' := le_trans (add_le_add_left l R) q
   rw [add_succ] at b b'
-  by_cases h : Shown (S i) (deny L P K R i U) z
+  by_cases h : Shown (S i) (Matrix.deny L P K R i U) z
   · have a := (p.deny b).denied b' l
     have no := a.clash (w := z) h
     obtain ⟨u,v,x,y,d,t,f,g,r⟩ :=

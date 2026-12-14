@@ -51,7 +51,7 @@ theorem correspondsDef (c : Chain T h H l X) (p : Env.Finite P b)
       exact Rank.value u
     rintro ⟨i,j,h,k,t⟩
     obtain ⟨rfl,rfl⟩ := Rank.unique (Rank.value a) h
-    exact ⟨Rank.unique h (Rank.value u),t⟩
+    exact ⟨Rank.unique k (Rank.value u),t⟩
   rw [eq]
   unfold Definable₂
   repeat' first

@@ -40,6 +40,7 @@ theorem fullImage (mark : le (num 2) d)
     (total : (verdict c g p v hi (precondition a)).pos w)
     (step : Point.Step (num 31) w o) :
     (verdict c g p v hi (existsC (output a) (quant (num 1) (imageClause a)))).pos o := by
+  change (Point.frame c.series (Env.slots (finite g p) d)).Step (num 31) w o at step
   obtain ⟨u,time,rest⟩ := Frame.parts (i := 1) (j := 30) step
   have h := Point.forward time zero_lt_one
   have endAt := lt_of_le_of_lt (succ_le_of_lt h.sep) (h.dst.bound (zero_le _))

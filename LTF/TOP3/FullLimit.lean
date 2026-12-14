@@ -25,6 +25,7 @@ theorem fullNext (pos : lt (num 0) h)
     (a : atOld w i (omega M)) (b : atNumber w j n)
     (e : Point.Step (num 11) w o) :
     (verdict c g p v hi (nextPoint i j k r)).pos o := by
+  change (Point.frame c.series (Env.slots (finite g p) d)).Step (num 11) w o at e
   obtain ⟨w',e₁,e₂⟩ := Frame.parts (i := 1) (j := 10) e
   have h₀ := (Names.betaNext b.1.2).1
   have m := succ_le_of_lt ((Point.forward e₁ zero_lt_one).before (zero_le _) (zero_le _))

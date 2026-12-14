@@ -1,6 +1,6 @@
 # Dynamic Matrix candidate — exact scope
 
-The44 Matrix/Rank modules are an intermediate candidate, not T18–T29 delivery. Root read the main domain, table, Book, run/row, denial/clash, choice, Rates, price and selected consumers. Two independent cross-reviews cover the base table and profile reuse/payment. No changed Command.depth, axiom or budget override is introduced.
+The Matrix/Rank modules are an intermediate candidate, not T18–T29 delivery. Root read the main domain, table, Book, run/row, denial/clash, choice, Rates, price and selected consumers. Two independent cross-reviews cover the base table and profile reuse/payment. No changed Command.depth, axiom or budget override is introduced.
 
 ## One internally coded table
 
@@ -34,3 +34,11 @@ MatrixFacing/Index/Signs read both genuine atomic signs through the same project
 MatrixAlpha/Change/Literal/Register/Immediate/Instance/Refl/Source retain the actual syntactic side conditions, variable updates and literal or raw Register.source branches. logicalCases rules out their negative readings except the original logical equality-replacement form: q=arrow(equal x y)(arrow a u), with WF a, Safe x y a and Subst x y a u. This is the logical replacement rule below outertag7, not the ZF replacement scheme. Its arbitrary-formula congruence and payment are still being proved; the eight files do not close all logical origins.
 
 Cross-review verified the same original state/Book/Lines and occurrence in the logical rule reduction. Atomic negative reading first obtains the real Link1, uses Trace.openAt for one-step narrowing, and pays1+4 or1+3. No constant transitivity of E_(k+1) is assumed. These changes remain uncompiled.
+
+## Paid full-formula logical closure and actual terminal
+
+The next9 files prove ClosesAt, a paid conflict between positive and negative readings on pointwise E-related assignments at the same time, column and age. Joint.install clones the binder witness using the original Off slots. Joint.share applies the same Span row on both sides. A universal binder spends one actual Choice, then uses the child conflict or the original universal denial. A fixed consequent u ensures arrow(child,u)<d and supplies the needed Rank.spare for every child.
+
+MatrixTransport.layered is a definable PA induction over every internal code within the tower bound. Its width recurrence pays the child's actual depth plus its recursive comparison. MatrixEquality.equalityPaid and logicalPaid fit this cost inside the already fixed stages(d), retain WF/Safe/Subst, and cover every original logical singleton. This supersedes the earlier eight-file residual logical-replacement gap; it is not a zero-cost truth equivalence. Independent cross-review found no semantic gap; actual CI is pending.
+
+MatrixNonlogical/Focus remove these logical cases from the original LostOrigin and retain only actual outertag7 ZF programs or outertag8 embedding. MatrixOrdinary.fromSource derives the original ordinary translation and no Accept from the same selected Host/Source. MatrixPositiveOutput spends the real initial Choice interval and preserves the full paid proof continuation. selectedTerminal uses the same actual hierarchy/Book/table for StillOpen or for both LostOutput and PositiveOutput. The latter positive point is a Further extension of the original all-beta0 starting assignment, not asserted to be the identical original point. No arithmetic sign contradiction is yet concluded.

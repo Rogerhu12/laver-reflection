@@ -91,6 +91,20 @@ theorem spare {b : M} (l : lt (arrow a b) d) :
   rw [e]
   exact ⟨Wire.succMono (t.1 v),Wire.succMono (t.2 (lt_trans v (higher _)))⟩
 
+theorem checkedSpare (hp : lt (num 0) (Syntax.peak d)) (ok : I.References.Checked d c) :
+    le (S (yes c)) (S (Syntax.peak d)) ∧ le (S (no c)) (S (Syntax.peak d)) := by
+  have k := Syntax.below (a := c) (le_refl _)
+    (Syntax.below (Syntax.checkedPrice ok) (Syntax.peakBound d))
+  rcases zero_or_succ (Syntax.peak d) with e|⟨u,e⟩
+  · rw [e] at hp
+    exact (not_lt_zero _ hp).elim
+  rw [e,succ_add,add_succ] at k
+  have t := within c _ _ (value c) u _ _ rfl rfl
+  have v : lt c (tower (cap u)) := lt_trans k (higher _)
+  rw [e]
+  exact ⟨Wire.succMono (t.1 v),Wire.succMono (t.2 (lt_trans v (higher _)))⟩
+
+#print axioms checkedSpare
 #print axioms spare
 #print axioms fits
 end LTF.TOP3.Command.Age.Rank

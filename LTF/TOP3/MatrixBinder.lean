@@ -20,7 +20,7 @@ def Update (e : Edit P) (k : M) (w z : StateAt L P K j) :=
   e.under k w.1 z.1 ∧ w.2 = z.2
 
 theorem Keeps.update (f : Keeps L P K R i U) (q : le (add R i) H) :
-    Shown i (counter L e R i k U) w ↔
+    Shown i (Matrix.counter L e R i k U) w ↔
       ∃ z, Update e k w z ∧ Shown i U z := by
   constructor
   · rintro ⟨x,t,r,row,col,yes⟩

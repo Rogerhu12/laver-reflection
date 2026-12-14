@@ -18,7 +18,7 @@ theorem Gate.live (t : Gate K i x y) : Live K i y := by
 
 theorem Keeps.noAt (f : Keeps L P K R i U) (b : le (S (add R i)) H)
     (w : Point L P) :
-    InRow (deny L P K R i U) w x ↔
+    InRow (Matrix.deny L P K R i U) w x ↔
       ∀ y, Gate K i x y → (hull L P
         (le_trans (le_of_lt (lt_succ_self _)) b) (U y)).deny.holds w.arg w.col := by
   have low := le_trans (le_of_lt (lt_succ_self _)) b
