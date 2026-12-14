@@ -17,13 +17,59 @@ def keep (w : Nat) := ex 54 (ex 55 (conj (cell 30 w 54 55) (value 54 55)))
 def lawAt (w : Nat) := iff (mem w 88) (conj (mem w 67) (keep w))
 def law := all 0 (lawAt 0)
 
-def collect : Tree (ex 88 law) := by
-  let p := keep 0
-  let s := all p.domain (ex p.subset p.defining)
-  have h : Seq [] s := ⟨Tree.omitBind s s.bound (.leaf (.separation p))⟩
-  have m : Seq [] (ex p.subset (all 0 (iff (mem 0 p.subset) (conj (mem 0 67) p)))) :=
-    h.inst 67 (by decide +kernel)
-  exact (fastAlign m (q := ex 88 law) (by decide +kernel)).proof
+/- Keep the bound instance and its alpha certificate in independent
+closed declarations so collection uses two named proof trees. -/
+private def collectMatrix := keep 0
+private def collectSeparationBody := ex collectMatrix.subset collectMatrix.defining
+private def collectUniversal := all collectMatrix.domain collectSeparationBody
+
+private def collectAxiom : Tree (closed collectUniversal) :=
+  .leaf (.separation collectMatrix)
+
+private def collectUnbound : Tree collectUniversal :=
+  Tree.omitBind collectUniversal collectUniversal.bound collectAxiom
+
+private theorem collectSafe :
+    collectSeparationBody.allowed collectMatrix.domain 67 = true := by
+  decide +kernel
+
+private def collectInstance :
+    Tree (collectSeparationBody.change collectMatrix.domain 67) :=
+  (Seq.inst (Γ := []) (i := collectMatrix.domain) (p := collectSeparationBody)
+    ⟨collectUnbound⟩ 67 collectSafe).proof
+
+private def collectAtBound := ex collectMatrix.subset
+  (all 0 (iff (mem 0 collectMatrix.subset) (conj (mem 0 67) collectMatrix)))
+
+private theorem collectInstanceFormula :
+    collectSeparationBody.change collectMatrix.domain 67 = collectAtBound := by
+  decide +kernel
+
+private def collectAtBoundProof : Tree collectAtBound :=
+  Eq.mp (congrArg Tree collectInstanceFormula) collectInstance
+
+private def collectAlphaBound := max collectAtBound.bound (ex 88 law).bound
+
+private theorem collectAlphaLeft : collectAtBound.bound ≤ collectAlphaBound :=
+  Nat.le_max_left _ _
+
+private theorem collectAlphaRight : (ex 88 law).bound ≤ collectAlphaBound :=
+  Nat.le_max_right _ _
+
+private theorem collectAlphaNorm :
+    FastAlpha.norm collectAlphaBound id collectAtBound =
+      FastAlpha.norm collectAlphaBound id (ex 88 law) := by
+  decide +kernel
+
+private theorem collectAlphaAgrees :
+    FastAlpha.agrees collectAlphaBound collectAtBound (ex 88 law) :=
+  ⟨collectAlphaLeft,collectAlphaRight,collectAlphaNorm⟩
+
+private def collectRename : Tree (imp collectAtBound (ex 88 law)) :=
+  FastAlpha.convert collectAlphaBound collectAtBound (ex 88 law) collectAlphaAgrees
+
+def collect : Tree (ex 88 law) :=
+  Tree.mp collectRename collectAtBoundProof
 
 def cleanResult : Rule law (clean 88) := by
   let Γ := [mem 0 88,law]

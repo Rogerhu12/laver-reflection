@@ -42,10 +42,87 @@ private def checked : Tree general :=
   .generalize _ (.generalize _ (.generalize _ (.generalize _ (.generalize _
     (.generalize _ (.generalize _ (Fixed.move sentence admissible)))))))
 
+/- Keep each normalization certificate independent. In particular, the
+large elementarity context is not checked again inside either reading.
+The seven exterior binders have the fixed normal names 256 through 262. -/
+private def rename (ρ : Nat → Nat) (i n x : Nat) := if x = i then n else ρ x
+private def oldNames :=
+  rename (rename (rename (rename (rename (rename (rename id 3 256) 4 257)
+    5 258) 31 259) 32 260) 41 261) 42 262
+private def newNames :=
+  rename (rename (rename (rename (rename (rename (rename id 84 256) 85 257)
+    86 258) 60 259) 61 260) 62 261) 64 262
+private def relocated (p : Formula) := ((p.change 3 84).change 4 85).change 5 86
+
+private theorem congrFormula (f : Formula → Formula → Formula)
+    {p q r s : Formula} (a : p = q) (b : r = s) : f p r = f q s := by
+  cases a
+  cases b
+  rfl
+
+private theorem normalizeLow :
+    FastAlpha.norm 263 oldNames (Endpoint.trans 3) =
+      FastAlpha.norm 263 newNames (relocated (Endpoint.trans 3)) := by
+  decide +kernel
+
+private theorem normalizeHigh :
+    FastAlpha.norm 263 oldNames (Endpoint.trans 4) =
+      FastAlpha.norm 263 newNames (relocated (Endpoint.trans 4)) := by
+  decide +kernel
+
+private theorem normalizeElementary :
+    FastAlpha.norm 263 oldNames OpenB.elementary =
+      FastAlpha.norm 263 newNames (relocated OpenB.elementary) := by
+  decide +kernel
+
+private theorem normalizeHypothesis :
+    FastAlpha.norm 263 oldNames Fixed.context =
+      FastAlpha.norm 263 newNames hypothesis :=
+  congrFormula conj normalizeLow (congrFormula conj normalizeHigh normalizeElementary)
+
+private theorem normalizeGraphs :
+    FastAlpha.norm 263 oldNames Coordinate.graphs =
+      FastAlpha.norm 263 newNames graphs := by
+  decide +kernel
+
+private theorem normalizeLeft :
+    FastAlpha.norm 263 oldNames (((Fixed.Rel sentence 3).change 100 31).change 101 32) =
+      FastAlpha.norm 263 newNames (Fixed.Rel (stage 60 61) 84) := by
+  decide +kernel
+
+private theorem normalizeRight :
+    FastAlpha.norm 263 oldNames (((Fixed.Rel sentence 4).change 100 41).change 101 42) =
+      FastAlpha.norm 263 newNames (Fixed.Rel (stage 62 64) 85) := by
+  decide +kernel
+
+private theorem normalizeReadings :
+    FastAlpha.norm 263 oldNames
+        (iff (((Fixed.Rel sentence 3).change 100 31).change 101 32)
+          (((Fixed.Rel sentence 4).change 100 41).change 101 42)) =
+      FastAlpha.norm 263 newNames readings :=
+  congrFormula iff normalizeLeft normalizeRight
+
+private theorem normalizeBody :
+    FastAlpha.norm 263 oldNames (Fixed.target sentence) =
+      FastAlpha.norm 263 newNames trial :=
+  congrFormula imp normalizeHypothesis (congrFormula imp normalizeGraphs normalizeReadings)
+
+private theorem normalizeAll :
+    FastAlpha.norm 256 id general = FastAlpha.norm 256 id expected :=
+  congrArg (fun p => all 256 (all 257 (all 258 (all 259 (all 260 (all 261
+    (all 262 p))))))) normalizeBody
+
+private theorem generalBound : general.bound ≤ 256 := by decide +kernel
+private theorem expectedBound : expected.bound ≤ 256 := by decide +kernel
+
+private theorem selectionNames : FastAlpha.agrees 256 general expected :=
+  ⟨generalBound,expectedBound,normalizeAll⟩
+
+private def selection : Tree (imp general expected) :=
+  FastAlpha.convert 256 general expected selectionNames
+
 private def selected : Tree trial := by
-  have d : Seq [] expected :=
-    ⟨(FastAlpha.convert (max general.bound expected.bound) general expected
-      (by decide +kernel)).mp checked⟩
+  have d : Seq [] expected := ⟨selection.mp checked⟩
   exact d.spec.spec.spec.spec.spec.spec.spec.proof
 
 def compare : Rule restricted (imp graphs readings) := by

@@ -145,12 +145,55 @@ private theorem evidenceOK : passes xs (normalize ρ 106 (evidence 100 101)) := 
   have b := byConj lowOK a (by decide +kernel)
   exact byConj langOK b (by decide +kernel)
 
-private theorem syntaxProof : passes [100,101] sentence := by
-  have a := byEx 105 evidenceOK (by decide +kernel)
-  have b := byEx 104 a (by decide +kernel)
-  have c := byEx 103 b (by decide +kernel)
-  have d := byImp natOK c (by decide +kernel)
-  exact byAll 102 d (by decide +kernel)
+private def normEvidence := normalize ρ 106 (evidence 100 101)
+private def bind105 := ex 105 normEvidence
+private def bind104 := ex 104 bind105
+private def bind103 := ex 103 bind104
+private def normNatural := normalize [(102,102)] 103 natTest
+private def rawBody := imp normNatural bind103
+
+private theorem bind105Names :
+    (negOK xs normEvidence && quantOK [104,103,102,100,101] 105 (neg normEvidence) &&
+      negOK [104,103,102,100,101] (all 105 (neg normEvidence))) = true := by
+  decide +kernel
+
+private theorem bind105Proof : passes [104,103,102,100,101] bind105 :=
+  byEx 105 evidenceOK bind105Names
+
+private theorem bind104Names :
+    (negOK [104,103,102,100,101] bind105 &&
+      quantOK [103,102,100,101] 104 (neg bind105) &&
+      negOK [103,102,100,101] (all 104 (neg bind105))) = true := by
+  decide +kernel
+
+private theorem bind104Proof : passes [103,102,100,101] bind104 :=
+  byEx 104 bind105Proof bind104Names
+
+private theorem bind103Names :
+    (negOK [103,102,100,101] bind104 &&
+      quantOK [102,100,101] 103 (neg bind104) &&
+      negOK [102,100,101] (all 103 (neg bind104))) = true := by
+  decide +kernel
+
+private theorem bind103Proof : passes [102,100,101] bind103 :=
+  byEx 103 bind104Proof bind103Names
+
+private theorem rawBodyNames : arrOK [102,100,101] normNatural bind103 = true := by
+  decide +kernel
+
+private theorem rawBodyProof : passes [102,100,101] rawBody :=
+  byImp natOK bind103Proof rawBodyNames
+
+private theorem outerNames : quantOK [100,101] 102 rawBody = true := by
+  decide +kernel
+
+private theorem outerProof : passes [100,101] (all 102 rawBody) :=
+  byAll 102 rawBodyProof outerNames
+
+private theorem sentenceShape : sentence = all 102 rawBody := rfl
+
+private theorem syntaxProof : passes [100,101] sentence :=
+  sentenceShape.symm ▸ outerProof
 
 private theorem admissible : Fixed.check [100,101] sentence = true := by
   unfold Fixed.check
@@ -162,10 +205,60 @@ private def checked : Tree general :=
   .generalize _ (.generalize _ (.generalize _ (.generalize _ (.generalize _
     (.generalize _ (.generalize _ (Fixed.move sentence admissible)))))))
 
+private def updateName (r : Nat → Nat) (i j x : Nat) := if x = i then j else r x
+
+private def oldNames := updateName (updateName (updateName (updateName
+  (updateName (updateName (updateName id 3 256) 4 257) 5 258) 31 259) 32 260) 41 261) 42 262
+private def newNames := updateName (updateName (updateName (updateName
+  (updateName (updateName (updateName id 84 256) 85 257) 86 258) 60 259) 61 260) 62 261) 63 262
+
+private def sourceReading := ((Rel sentence 3).change 100 31).change 101 32
+private def targetReading := ((Rel sentence 4).change 100 41).change 101 42
+
+private theorem hypothesisNames :
+    FastAlpha.norm 263 oldNames Fixed.context = FastAlpha.norm 263 newNames hypothesis := by
+  decide +kernel
+
+private theorem graphNames :
+    FastAlpha.norm 263 oldNames Coordinate.graphs = FastAlpha.norm 263 newNames graphs := by
+  decide +kernel
+
+private theorem sourceNames :
+    FastAlpha.norm 263 oldNames sourceReading =
+      FastAlpha.norm 263 newNames (Rel (raw 60 61) 84) := by
+  decide +kernel
+
+private theorem targetNames :
+    FastAlpha.norm 263 oldNames targetReading =
+      FastAlpha.norm 263 newNames (Rel (raw 62 63) 85) := by
+  decide +kernel
+
+private theorem bodyNames :
+    FastAlpha.norm 263 oldNames (Fixed.target sentence) =
+      FastAlpha.norm 263 newNames trial :=
+  congrArg₂ Formula.imp hypothesisNames
+    (congrArg₂ Formula.imp graphNames (congrArg₂ Formula.iff sourceNames targetNames))
+
+private def prefix (p : Formula) :=
+  all 256 (all 257 (all 258 (all 259 (all 260 (all 261 (all 262 p))))))
+
+private theorem normalizedNames :
+    FastAlpha.norm 256 id general = FastAlpha.norm 256 id expected := by
+  change prefix (FastAlpha.norm 263 oldNames (Fixed.target sentence)) =
+    prefix (FastAlpha.norm 263 newNames trial)
+  exact congrArg prefix bodyNames
+
+private theorem generalBound : general.bound ≤ 256 := by decide +kernel
+private theorem expectedBound : expected.bound ≤ 256 := by decide +kernel
+
+private theorem selectedNames : FastAlpha.agrees 256 general expected :=
+  ⟨generalBound,expectedBound,normalizedNames⟩
+
+private def renamed : Tree expected :=
+  (FastAlpha.convert 256 general expected selectedNames).mp checked
+
 private def selected : Tree trial := by
-  have d : Seq [] expected :=
-    ⟨(FastAlpha.convert (max general.bound expected.bound) general expected
-      (by decide +kernel)).mp checked⟩
+  have d : Seq [] expected := ⟨renamed⟩
   exact d.spec.spec.spec.spec.spec.spec.spec.proof
 
 def transport : Rule restricted (imp graphs readings) := by
