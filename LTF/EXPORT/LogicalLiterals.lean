@@ -146,10 +146,11 @@ theorem literalReplaced (a : B.Fm) (x y : Nat) (safe : a.safe x y = true) :
       simp only [B.Fm.sub,if_pos rfl,codeAll]
       exact Replaced.absent (Absent.bound _ _) (num y)
     · by_cases iy : i = y
-      · have ax : a.free x = false := by
-          have h : (!a.free x && a.safe x y) = true := by
-            simpa [B.Fm.safe,ix,iy] using safe
-          simpa using (Bool.and_eq_true.mp h).1
+      · have yx : y ≠ x := fun e => ix (iy.trans e)
+        have ax : a.free x = false := by
+          have parts : a.free x = false ∧ a.safe x y = true := by
+            simpa [B.Fm.safe,iy,yx] using safe
+          exact parts.1
         have allFresh : (B.Fm.all i a).free x = false := by simp [B.Fm.free,ax]
         have same := literalSubAbsent (B.Fm.all i a) x y allFresh
         rw [same]

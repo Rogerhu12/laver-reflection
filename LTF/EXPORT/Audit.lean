@@ -1,5 +1,7 @@
 import LTF.EXPORT.Interface
+import LTF.TRACE.Upper
 import LTF.EXPORT.Outputs
+import LTF.EXPORT.SchemeNumeralsBack
 import LTF.EXPORT.TranslationWriter
 import LTF.EXPORT.TranslationNames
 import LTF.EXPORT.SchemeBodyNatural
@@ -53,6 +55,13 @@ example {M : Type} [A.Model.Ops M] [A.Model.IsPA M] :
 #check SchemeNumerals.numeralLink
 #check SchemeBody.chainBack
 #check Translation.instanceWritten
+example {M : Type} [A.Model.Ops M] [A.Model.IsPA M] :
+    B.Recode.SchemeRows M := Scheme.rows
+
+#check Scheme.link
+#check Scheme.rows
+#print axioms Scheme.link
+#print axioms Scheme.rows
 #check outputs
 #check uniformFrom
 #print axioms Logical.zfAxioms
@@ -63,4 +72,13 @@ example {M : Type} [A.Model.Ops M] [A.Model.IsPA M] :
 #print axioms Translation.instanceWritten
 #print axioms outputs
 #print axioms uniformFrom
+example : TRACE.input = PERIOD.joinedUpper TRACE.geometry :=
+  TRACE.joinedInput
+example : B.check .zf TRACE.input.tape (B.X.upper B.embedding B.sigmaHat) = true :=
+  TRACE.checkedInput
+
+example (translation : ∀ (M : Type) [A.Model.Ops M] [A.Model.IsPA M],
+    FixedTranslation (M := M)) : A.Period.Uniform :=
+  uniformFrom TRACE.input translation
+
 end LTF.EXPORT.Audit

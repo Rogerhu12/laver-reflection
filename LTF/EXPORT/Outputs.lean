@@ -1,6 +1,7 @@
 import LTF.EXPORT.Interface
 import LTF.EXPORT.Ground
 import LTF.EXPORT.Synchronized
+import LTF.EXPORT.Scheme
 
 /-! The selected generator conclusion and its numeral certificate feed
 the independent translation of the original arithmetic instance. -/
@@ -24,20 +25,18 @@ def FixedTranslation : Prop :=
 /-- Check the remaining child types against the unchanged A4 consumer,
 using one synchronized output and retaining the original u. -/
 theorem outputs (input : B.UpperInput)
-    (scheme : ∀ (D : Type) [Ops D] [IsPA D], B.Recode.SchemeRows D)
     (translation : ∀ (D : Type) [Ops D] [IsPA D], FixedTranslation (M := D)) :
     OutputConstruction := by
   intro D _ _ k u hi
   obtain ⟨d,q,a,b,_,built,ticket,eqn⟩ :=
-    Synchronized.generated input Ground.closedRows (scheme D) k
+    Synchronized.generated input Ground.closedRows Scheme.rows k
   obtain ⟨v,move,tr⟩ := translation D k u a b hi ticket
   exact ⟨v,builtMP move (eqn ▸ built),tr⟩
 
 theorem uniformFrom (input : B.UpperInput)
-    (scheme : ∀ (D : Type) [Ops D] [IsPA D], B.Recode.SchemeRows D)
     (translation : ∀ (D : Type) [Ops D] [IsPA D], FixedTranslation (M := D)) :
     A.Period.Uniform :=
-  ofOutputs (outputs input scheme translation)
+  ofOutputs (outputs input translation)
 
 #check outputs
 #check uniformFrom

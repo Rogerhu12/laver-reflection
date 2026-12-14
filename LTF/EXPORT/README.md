@@ -47,9 +47,16 @@ constructs the translation for the original instance u using its substitution
 certificate. `SchemeNumerals.numeralLink` compares the two independently
 encoded numeral formulas at that same internal index.
 
-The remaining construction work is the body implication for the scheme
-and the proof connecting the generated conclusion to that translation.
-`outputs` and `uniformFrom` expose exactly these two remaining inputs.
+`Scheme.rows` closes the same-index scheme conversion. Its fixed body
+implication is a pure ZF Hilbert tree replayed by `Ground.closedRows`;
+`SchemeNumeralsBack.numeralLink` also constructs the converse comparison
+for the same two internal numeral certificates.
+
+The remaining construction work is the proof connecting the generated
+conclusion to the translation. `outputs` and `uniformFrom` expose only
+that remaining proof input besides the shared upper tape. The verified
+`TRACE.input` is retained from the accepted TRACE parent for the closed
+consumer; its theorem still uses only the individual E(k+2) instance.
 Standard finite ZF tapes must be compiled by a proved construction;
 a successful standard-number test cannot replace internal numeral or
 translation proofs. The ordinary, unrestricted implementation recoder is

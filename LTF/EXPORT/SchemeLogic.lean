@@ -1,5 +1,6 @@
 import LTF.EXPORT.LogicalRules
 import LTF.EXPORT.LogicalDefined
+import LTF.A.DefTerm
 
 /-! Propositional deductions and quantifier congruence over arbitrary
 internal formula codes, compiled to the independent checker. -/
@@ -55,7 +56,8 @@ theorem contra (ha : Formed a) (hb : Formed b) :
   .leaf ((hb.not.arrow ha.not).arrow (ha.arrow hb)) (builtC ha hb)
 
 theorem ident (ha : Formed a) : Local Γ (arrow a a) := by
-  have p := (s ha (ha.arrow ha) ha).app (k ha (ha.arrow ha))
+  have p : Local Γ (arrow (arrow a (arrow a a)) (arrow a a)) :=
+    (s ha (ha.arrow ha) ha).app (k ha (ha.arrow ha))
     ((ha.arrow (ha.arrow ha)).arrow (ha.arrow ha))
   exact p.app (k ha ha) (ha.arrow ha)
 
@@ -64,7 +66,7 @@ private theorem dischargeAux (p : Local Γ b) :
   induction p with
   | leaf w p =>
     intro Δ a _ ha
-    exact (k w ha).app (.leaf w p) (ha.arrow w)
+    exact (k w ha).app (Local.leaf w p) (ha.arrow w)
   | hyp w =>
     intro Δ a eq ha
     cases eq
@@ -114,7 +116,7 @@ theorem turn (ha : Formed a) (hb : Formed b) (f : Local Γ (arrow a b)) :
     Local Γ (arrow (notCode b) (notCode a)) := by
   have x : Local (notCode (notCode a) :: Γ) a :=
     (dne ha).app (.hyp ha.not.not) ha
-  have y : Local (notCode (notCode a) :: Γ) b := (.weak _ f).app x hb
+  have y : Local (notCode (notCode a) :: Γ) b := (Local.weak _ f).app x hb
   have z := (dni hb).app y hb.not.not
   exact (contra hb.not ha.not).app (discharge ha.not.not z) (hb.not.arrow ha.not)
 
@@ -128,13 +130,13 @@ theorem refl (ha : Formed a) : Implies a a :=
 theorem trans (ab : Implies a b) (bc : Implies b c) : Implies a c := by
   obtain ⟨wa,wb,f⟩ := ab
   obtain ⟨_,wc,g⟩ := bc
-  have h : Local [a] c := (.leaf (wb.arrow wc) g).app
-    ((.leaf (wa.arrow wb) f).app (.hyp wa) wb) wc
+  have h : Local [a] c := (Local.leaf (wb.arrow wc) g).app
+    ((Local.leaf (wa.arrow wb) f).app (.hyp wa) wb) wc
   exact ⟨wa,wc,(Local.discharge wa h).closed⟩
 
 theorem neg (ab : Implies a b) : Implies (notCode b) (notCode a) := by
   obtain ⟨wa,wb,f⟩ := ab
-  exact ⟨wb.not,wa.not,(Local.turn wa wb (.leaf (wa.arrow wb) f)).closed⟩
+  exact ⟨wb.not,wa.not,(Local.turn wa wb (Local.leaf (wa.arrow wb) f)).closed⟩
 
 theorem imp (ca : Implies c a) (bd : Implies b d) :
     Implies (arrow a b) (arrow c d) := by
@@ -142,10 +144,10 @@ theorem imp (ca : Implies c a) (bd : Implies b d) :
   obtain ⟨wb,wd,g⟩ := bd
   have wab := wa.arrow wb
   have hca : Local [c,arrow a b] a :=
-    (.leaf (wc.arrow wa) f).app (.hyp wc) wa
+    (Local.leaf (wc.arrow wa) f).app (.hyp wc) wa
   have hab : Local [c,arrow a b] (arrow a b) := .weak _ (.hyp wab)
   have h : Local [c,arrow a b] d :=
-    (.leaf (wb.arrow wd) g).app (hab.app hca wb) wd
+    (Local.leaf (wb.arrow wd) g).app (hab.app hca wb) wd
   exact ⟨wab,wc.arrow wd,(Local.discharge wab (Local.discharge wc h)).closed⟩
 
 theorem dne (ha : Formed a) : Implies (notCode (notCode a)) a :=
