@@ -330,3 +330,8 @@
   column LocalExt through three cuts. Bound/LocalExt are open inputs.
   Matrix8af2b2e now tests its original Foundation limitation on real Route,
   incorporating the accepted owner cafe4213 repairs without T3 edits.
+
+- T2-Q: CI43 compiled Uniform/Fixed/Diagonal/Inductive. Qualify namespace
+  LTF.B.Valid/ZAx in BranchColumns' two annotations shadowed by a set B.
+  Statements and proofs unchanged. Resume workers from preserved objects
+  after another metadata refresh; native host offline, remote work continues.

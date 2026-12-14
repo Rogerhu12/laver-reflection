@@ -195,3 +195,14 @@ These six reviewed modules still require exact current-policy validation.
 Matrix8af2b2e/run49366261370 now uses accepted cafe4213 fixes, preserves all
 other owner's source, and tests the exact original Foundation-rate limitation
 on a real Route. Full362f877/run49364226252 and finite4891cf6 remain separate.
+
+## Latest exact repair
+
+CI43 at2d9dc77/run49367511951/job151931112216 compiled Uniform, Fixed,
+Diagonal and Inductive. Its only root errors are BranchColumns lines54/70:
+local set B shadows namespace B in two type annotations. Qualify Valid/ZAx
+with LTF.B, preserving every type and proof. Remaining columns/history
+still require the new exact run. No budget or dependency definition changed.
+A second environment refresh stopped transient workers; saved Git sources
+and DRAFTS preserved all returned work. Three new reviewers resumed exact
+objects. Native host is now offline; cloud Git/Actions work continues.

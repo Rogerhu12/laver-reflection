@@ -51,7 +51,7 @@ private theorem inside (incl : r P B) (cl : G.Closed r B) (h : Entry r P i x) : 
   exact cl b bb x ((two x).mpr (.inr rfl))
 
 theorem column (big : Bound r t P) (incl : r P B) (cl : G.Closed r B)
-    (cut : B.Valid r (B.ZAx.sep single.body).form) (i : α) :
+    (cut : LTF.B.Valid r (LTF.B.ZAx.sep single.body).form) (i : α) :
     ∃ X, Column r t i X := by
   let θ := setAt (fun _ => t) 2 i
   obtain ⟨X,row⟩ := separate (p := single.body) cut θ B
@@ -67,7 +67,7 @@ theorem inLast (big : Bound r t P) (hi : r i t) {X : α} (h : Column r t i X) :
 
 theorem collect (rows : G.Rows r) (big : Bound r t P)
     (incl : r P B) (cl : G.Closed r B) (base : r t B)
-    (cut : B.Valid r (B.ZAx.sep graph.body).form) (W : α) :
+    (cut : LTF.B.Valid r (LTF.B.ZAx.sep graph.body).form) (W : α) :
     ∃ H, (∀ p, r p H → ∃ i X, Pair r p i X ∧ Select r t W i X) ∧
       ∀ i X, Entry r H i X ↔ Select r t W i X := by
   obtain ⟨w,one⟩ := rows.two W W
