@@ -111,7 +111,7 @@ theorem padded_edge {u : Form 9}
   change sat (ext x (ext y ρ)) (.imp (.neg (.and (un 2 u 0) (.and (un 2 u 1) a.edge)))
     (.and (.eq (.var 0) (.var 1)) (.neg (un 2 u 0)))) ↔ _
   rw [sat,sat,← Classical.or_iff_not_imp_left,sat_and,sat_and,sat_and]
-  simp only [atUn 2]
+  simp only [sat, atUn 2]
   change (sat (ext x ρ) u ∧ sat (ext y ρ) u ∧ LTF.L1.Rows.edge a ρ x y) ∨
     (x = y ∧ ¬ sat (ext x ρ) u) ↔ _
   exact or_congr (and_congr (cut x) (and_congr (cut y) (mem x y)))

@@ -38,6 +38,9 @@ Construct fixes already verified at 56b7eb9 and qualifies the two
 different Holds/edge names in the new Offset modules. The OffsetRows
 arithmetic predicate is assembled explicitly. No theorem statement,
 semantic input or resource budget is strengthened by these repairs.
+The 00f97bb follow-up reached only one remaining Padding error: the
+equality and negation clauses had not been unfolded before comparing
+the literal edge expression. They are now reduced explicitly.
 
 ## Reading and internal histories
 
