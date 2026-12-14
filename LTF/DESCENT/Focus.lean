@@ -136,9 +136,27 @@ theorem packDigits {e t : M}
     ∃ z, w.PackedDigits e t z := by
   let P := fun j => le j t → ∃ z, w.PackedDigits e j z
   have dp : Definable P := by
-    have d := w.digitAtDef e
-    unfold P PackedDigits Gets Drops DropClosed mark bit pair S le
-    definable
+    have dd : Definable₄ (fun x y z (_ : M) => Drops x y z) := by
+      unfold Definable₄ Drops DropClosed mark bit pair S
+      definable
+    have gd : Definable₄ (fun x y z (_ : M) => Gets x y z) := by
+      unfold Definable₄ Gets Drops DropClosed mark bit pair S
+      definable
+    unfold Definable P PackedDigits
+    apply dp_imp
+    · unfold le
+      definable
+    apply dp_ex
+    apply dp_and
+    · exact app₄ dd (dt_var 0) (dt_var 1) (dt_const _) (dt_const (num 0))
+    apply dp_all
+    apply dp_all
+    apply dp_imp
+    · unfold S
+      definable
+    apply dp_ex
+    exact dp_and (app₄ gd (dt_var 3) (dt_var 2) (dt_var 0) (dt_const (num 0)))
+      (app₂ (w.digitAtDef e) (dt_var 1) (dt_var 0))
   have start : P (num 0) := by
     intro _
     refine ⟨num 0,drops_start _,?_⟩
@@ -193,9 +211,9 @@ The local laws below are precisely the term and bounded-matrix fields
 of I.Translate.Internal.Laws; no unrestricted omega range is asserted. -/
 namespace LTF.DESCENT.BoundedReading
 open LTF.A.Model LTF.I.Translate LTF.I.Translate.Internal
-open LTF.I.Translate.PAInd LTF.A.Model.Source
+open LTF.I.Translate.PAInd LTF.I.Translate.Source
 open Laver.Arith (Term Form Proof Context)
-open LTF.B.Internal Program
+open LTF.B.Internal LTF.I.Program
 variable {M : Type} [Ops M] [IsPA M] {R : Reading M}
 variable {a b c d p q k j z : M}
 
@@ -222,7 +240,7 @@ structure MatrixLaws (R : Reading M) : Prop where
   ex : ∀ d p q a v (P : M → Prop), Drops a d (num 0) → R.graph p a (high (S d)) v →
     (∀ i, R.claim q (pair i a) (P i)) → R.claim (exAt d p q) a (∃ i, lt i v ∧ P i)
 
-def boundedInv (R : Reading M) : Inv M :=
+def boundedInv (R : Reading M) : LTF.I.Translate.PAInd.Inv M :=
   ⟨Val R, Mat R, fun _ _ _ _ => True, fun _ _ => True⟩
 
 theorem boundedDefined (hd : Coded R) : Defined (boundedInv R) := by
@@ -422,7 +440,7 @@ private theorem stableFormulas (L : MatrixLaws R) (c : Clause) (hc : c ∈ formu
 
 
 theorem matrix (L : MatrixLaws R) (hd : Coded R) {c d p : M}
-    (h : Derived Translate.program (matrixRow c d p)) : Mat R c d p := by
+    (h : Derived LTF.I.Translate.program (matrixRow c d p)) : Mat R c d p := by
   apply (matrix_iff (boundedInv R) c d p).mp
   apply horn (boundedDefined hd).good (.inl rfl) ?_ (ext (matrixRow c d p) Fin.elim0) (.var 0) h
   intro cl hc
