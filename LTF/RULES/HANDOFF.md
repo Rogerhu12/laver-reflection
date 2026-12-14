@@ -1115,3 +1115,23 @@ are now explicit simplifications, and its cofinal witness uses the actual
 Family.restrict theorem rather than an incompletely applied familyClosed.
 The exact batch-first-cut statement is unchanged. This repair is submitted
 for complete gates; 88f96f3 remains the full accepted checkpoint.
+
+## Actual image counters and cofinal common-table maxima
+
+ImageHistory preserves every old image prefix bit, including nonsemantic
+bits. ImageReading proves internal Boolean locality along a real original
+prefix. BatchImage lifts a real image history, constructs its original
+counter, and re-encodes it preserving the whole image history. Its response
+identity applies only to visible universal degrees at most q.
+
+BatchEventual makes own-clause and gap-body consumers eventual over all
+late actual family members, yielding a real image response for a pinned
+positive parent. CofinalBatch instead maximizes finite eligible key sets
+whose own clauses all coexist on one original table at every requested
+cut. memberOfCofinal absorbs every further eligible coexisting key.
+PinnedCofinalBatch proves nonemptiness from the actual pinned chosen key.
+
+The remaining cut needs a gap for actual failed positive sources in every
+preassigned query window, not just a minimum among fixed-graph points.
+Pinning an input source must not force competing repaired tables to keep
+its former false bit. Both are live mathematical obligations.
