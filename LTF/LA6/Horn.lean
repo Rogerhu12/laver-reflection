@@ -15,7 +15,6 @@ open LTF.B.Internal
 open LTF.B.HeadCheck (satBit satLe table nonzero)
 variable {M : Type} [Ops M] {n : Nat}
 set_option maxRecDepth 2048
-set_option maxHeartbeats 240000
 set_option pp.proofs false
 
 private def atom (cs : List Clause) (x : M) :=

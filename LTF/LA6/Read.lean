@@ -12,7 +12,6 @@ open LTF.F.Internal
 open LTF.F.Joint.Decode (coordinate emptyEq)
 open LaverReflection (slot inc plus someF both each arr eqn)
 set_option maxRecDepth 2048
-set_option maxHeartbeats 240000
 set_option pp.proofs false
 
 variable {M : Type} [Ops M] {n : Nat}

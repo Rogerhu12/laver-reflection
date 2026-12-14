@@ -13,7 +13,6 @@ open LTF.D.Internal.Coordinates (edgeSub hitSub actionSub)
 open LTF.D.Internal.Supply (hide column adjacent radix)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 500000
 
 variable {n m : Nat}
 
