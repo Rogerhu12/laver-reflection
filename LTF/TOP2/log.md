@@ -140,3 +140,9 @@
   The potential finite-height obstruction to the original limit ranks
   is being checked against existing regressions before registration.
   This candidate is not claimed as a valid common rank representation.
+
+- T2-Q: CI at a028ef3 and 1336643 shared one LabelProfiles diagnostic.
+  Replaced the over-unfolding definable macro by explicit existential
+  and argument composition of the already-proved profileDef. This is
+  the only proof-code change. Native retry at 14:38 again returned
+  an exec-server 502; remote Git operations continue.

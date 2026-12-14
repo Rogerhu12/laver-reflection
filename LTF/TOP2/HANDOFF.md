@@ -564,3 +564,14 @@ the actual original rank inputs and fixed selected high are open.
 Rules were remotely rechecked at 14:18 UTC: main remains c28bca6 and
 the root README is unchanged. Last successful native pull was 13:36.
 The host is offline again; no later remote read is described as pull.
+
+## Shared profile-definition repair
+
+Both a028ef3 (run 49304454681) and 1336643 (run 49310867678)
+failed at LabelProfiles line 81. The definable tactic unfolded
+Profile past its existing binary definability theorem and left an
+unproved shifted-satisfaction atom. The next revision composes that
+existing theorem explicitly with dp_ex and app at slots zero/one.
+No statement, assumption, formula or budget changes.
+TagRecord, TagLevel and TagTwins had compiled in the candidate.
+The other dependent new modules still require their own validation.
