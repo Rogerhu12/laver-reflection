@@ -54,7 +54,8 @@ theorem obey (laws : Free.Laws cut t)
     (step : Step i j cut (pair major premise) target)
     (first : bit t major) (second : bit t premise) : bit t target := by
   obtain ⟨x,a,b,selected,wa,_,absent,small,eq,rfl⟩ := step
-  obtain ⟨rfl,rfl⟩ := pair_inj eq
+  obtain ⟨majorEq,premiseEq⟩ := pair_inj eq
+  subst major premise
   have rule : bit t (DistGeneral.code x a b) := by
     rcases selected with rfl | rfl
     · exact left a b wa absent small
@@ -65,7 +66,8 @@ theorem Step.lower (step : Step i j cut (pair major premise) target) :
     ∃ r, KeyDegree.Degree major r ∧
       RankBoolean.Hull r (atom 3 premise target) := by
   obtain ⟨x,a,b,_,wa,wb,_,_,eq,rfl⟩ := step
-  obtain ⟨rfl,rfl⟩ := pair_inj eq
+  obtain ⟨majorEq,premiseEq⟩ := pair_inj eq
+  subst major premise
   obtain ⟨r,degree⟩ := KeyDegree.total (atom 4 x (atom 3 a b))
   exact ⟨r,degree,DistRank.consequent wa wb degree⟩
 
@@ -121,7 +123,8 @@ theorem otherViolation (old : Stable.Live (names h) (chart selector) p s)
   obtain ⟨major,premise,target,_,step,first,second,denied⟩ :=
     InternalHorn.violation member starts (negativeBit table admitted member.1 negative)
   obtain ⟨x,a,b,selected,wa,wb,absent,small,eq,rfl⟩ := step
-  obtain ⟨rfl,rfl⟩ := pair_inj eq
+  obtain ⟨majorEq,premiseEq⟩ := pair_inj eq
+  subst major premise
   rcases selected with rfl | rfl
   · exact (denied (fire table.1 small (dist a b wa absent small) first second)).elim
   · exact ⟨t,table,compatible,self,inst,dist,equality,
