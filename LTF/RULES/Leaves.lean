@@ -43,8 +43,9 @@ theorem noImp (left : Free.Leaf a) (right : Free.Leaf d) (ne : a ≠ d)
       · exact Free.separate m c e old no
       · obtain ⟨rfl,_⟩ := (hv c e).mp added
         exact noPos old
-    · obtain ⟨rfl,_⟩ := (hu c e).mp added
-      rcases (ht a e).mp neg with no|added
+    · obtain ⟨eq,_⟩ := (hu c e).mp added
+      have negAt : mark t a e := eq ▸ neg
+      rcases (ht a e).mp negAt with no|added
       · exact noNeg no
       · exact ne ((hv a e).mp added).1
   obtain ⟨w,comp⟩ := Free.completeCut r t (S (atom 3 a d)) e leaves separate
