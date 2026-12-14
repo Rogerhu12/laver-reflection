@@ -19,6 +19,25 @@ variable {J : Setup T η H ℓ X n r}
 open LTF.I.Translate.Internal (relationAt botCode allAt exAt)
 open LTF.I.Translate (formulas terms)
 
+private theorem rowValue (γ : Fin 10 → M) (t d j z p : I.Program.T) :
+    val γ (I.Translate.value t d j z p) =
+      termRow (val γ t) (val γ d) (val γ j) (val γ z) (val γ p) := rfl
+
+private theorem existsValue (γ : Fin 10 → M) (i p : I.Program.T) :
+    val γ (I.Program.exF i p) = I.Translate.Internal.someAt (val γ i) (val γ p) := rfl
+
+private theorem andValue (γ : Fin 10 → M) (p q : I.Program.T) :
+    val γ (I.Program.andF p q) = I.Translate.Internal.conj (val γ p) (val γ q) := rfl
+
+private theorem localizedValue (γ : Fin 10 → M) (i : Nat) (x p : I.Program.T) :
+    val γ (I.Translate.localize i x p) = I.Translate.Internal.loc i (val γ x) (val γ p) := rfl
+
+private theorem headBinary (tag : Nat) (g : B.ArithGraph.Ternary) (γ : Fin 10 → M) :
+    val γ (I.Translate.binary tag g).head =
+      termRow (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+        (opAt g (γ 3) (γ 4) (γ 5) (γ 6)) := by
+  simp only [I.Translate.binary,I.Program.two,rowValue,existsValue,andValue,localizedValue] <;> rfl
+
 private theorem binaryVerified (tag : Nat) (op : B.ArithGraph.Ternary)
     (run : ∀ {x y d j z p q : M},
       TermOK J x d (S (S j)) (high j) p →
@@ -30,10 +49,12 @@ private theorem binaryVerified (tag : Nat) (op : B.ArithGraph.Ternary)
   let U := verified J
   have a := (term_iff U (γ 0) (γ 2) (S (S (γ 3))) (high (γ 3)) (γ 5)).mp l
   have b := (term_iff U (γ 1) (γ 2) (S (S (γ 3))) (high (S (γ 3))) (γ 6)).mp m
-  exact (term_iff U (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+  have out := (term_iff U (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
     (opAt op (γ 3) (γ 4) (γ 5) (γ 6))).mpr
     (run (x := γ 0) (y := γ 1) (d := γ 2) (j := γ 3) (z := γ 4)
       (p := γ 5) (q := γ 6) a b)
+  have eq := congrArg (I.Translate.PAInd.Good U) (headBinary tag op γ).symm
+  exact Eq.mp eq out
 
 private theorem termsVerified (K : Kernels J.chain.series J.base r J.high)
     (c : B.Internal.Clause) (hc : c ∈ terms) : Stable (I.Translate.PAInd.Good (verified J)) c := by
