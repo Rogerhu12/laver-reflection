@@ -342,12 +342,12 @@ private theorem rowLocEval (σ : Fin 10 → M) (i : Nat) (x p : T) :
 /-- Normalize the clause while its arithmetic template is abstract,
 so the fixed template code remains an atomic numeral. -/
 private theorem binary_row (tag : Nat) (op : B.ArithGraph.Ternary)
-    (hc : binary tag op ∈ program) {j z p q : M}
+    (hc : I.Translate.binary tag op ∈ program) {j z p q : M}
     (hp : Derives (H.pack 3 [a,d,S (S j),high j,p]))
     (hq : Derives (H.pack 3 [b,d,S (S j),high (S j),q])) :
     Derives (H.pack 3 [A.Model.node tag a b,d,j,z,opAt op j z p q]) := by
-  have h := fire (binary tag op) hc (assignment a b d j z p q) hp hq
-  dsimp only [binary,I.Program.two] at h
+  have h := fire (I.Translate.binary tag op) hc (assignment a b d j z p q) hp hq
+  dsimp only [I.Translate.binary,I.Program.two] at h
   simp only [rowValueEval,rowExEval,rowAndEval,rowLocEval] at h
   exact h
 
