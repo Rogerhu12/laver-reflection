@@ -317,3 +317,9 @@
   Main9220719 and TOP-2 01645ee native pulls had empty README diffs; queue
   row30b51d15 preserves new conversion acceptance. Restarted research
   workers from saved Git objects after an environment metadata refresh.
+
+- T2-Q: f99a021 accepted all current library gates, run49363391400,
+  job151916342026, artifact16795912475:1447/53404/36197, three allowed
+  axioms, no replay, comparator skipped. Full log and real ledger checked.
+  Full362f877/run49364226252 separately validates one-table rows and the
+  exact common upper-stage test. Original counter-selected e preserved.

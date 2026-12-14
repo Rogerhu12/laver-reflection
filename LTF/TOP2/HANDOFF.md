@@ -4,15 +4,14 @@ Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
 
 ## Accepted evidence and rules
 
-Accepted proof: d165dd5d49c7afe99feb422063e23a9f17e05517.
-Run49359072843, job151900820030, artifact16795056084 passed default build,
+Accepted proof: f99a02102bada76d91b90dafb1cdfa46c8da4101.
+Run49363391400, job151916342026, artifact16795912475 passed default build,
 independent statement, exact all-module joint imports and declaration/axiom
-audit: 1437 modules, 53274 safe declarations, 36094 theorems, only propext,
+audit: 1447 modules, 53404 safe declarations, 36197 theorems; only propext,
 Classical.choice and Quot.sound. Root read the full archived log and real
-ledger. Artifact SHA256:
-80e459f050012be80227ceeb2f360cbad90463e363d60f8a438e3ebf8884fbe5.
-No replay. Final comparator SKIPPED; no final solution or full TOP-2 delivery.
-Public acceptance and coordination: issue1 comment7709684593.
+ledger. Digest102df6275ad38b9415082a1dd271a4f7f305e9961ab3667d5ca3e2c85dc9e3b6.
+No replay; final comparator SKIPPED. No full TOP-2 delivery.
+Public receipt: issue1 comment7710127474.
 
 Native public partial clone/pull resumed. Main read/pulled at
 bbd3d1db31f505b567e38660caf3bd06e0637cff; root README blob
@@ -85,7 +84,7 @@ not genuine ranks or full separation. Schemes has exact original scheme7/8
 Runs certificates; Queries gives six fixed Five/Previous matrices.
 The positive common root and its genuine K/history remain open.
 
-## Current ten-module candidate, not yet accepted
+## Accepted ten-module original-context refinement
 
 BranchPrograms adds closed positive extras, actual union from one cover
 and fixed flatten separation, and literal join.
@@ -113,7 +112,7 @@ extra Late, extensionality or Motion input. tablesOfLimits yields the
 original Components on any arity-14 context from exactly the original two
 limit and two rank sequents. Their genuine construction is still required.
 Root and both sibling reviews checked the same-program/name boundaries.
-All ten modules require exact Actions validation.
+All ten modules passed exact Actions validation at f99a021.
 
 ## Isolated finite and graded work
 
@@ -158,7 +157,8 @@ CI39 at01645ee/run49361678508/job151910203304 compiled Programs,
 Replacement, Products, InterfaceAsymm and LanguageLive. Its sole root
 failure is BranchTables: a doc comment appeared before `include ... in`.
 Move that include before the doc comment; no statement or proof changed.
-Dependent same-history modules still need their actual checks.
+The repaired f99a021 and every dependent same-history module passed all
+current gates, as recorded above.
 
 Native main pull at922071976fdb481c59868d4a6cec0fa21ae48c71 and native
 TOP-2 pull at01645ee were completed at18:34 UTC; both root/task README
@@ -168,3 +168,12 @@ IMPORT/EXPORT and UPPER are accepted; COORD handles remaining integration.
 An environment refresh discarded transient tool metadata and stopped the
 three research workers. Pushed sources and native checkout survived;
 resumed three reviewers from these exact commits and saved draft blobs.
+
+## Active isolated Full candidate
+
+362f877a1cac6d6bf119bf720cd1ef55b47549d1 on integration/TOP-2-full-c147-1845,
+run49364226252, combines accepted T3cafe4213 and TOP2f99a021, only TOP2 edits.
+Actual same-table cover/copies/boxes, independent-K payment and upperCut
+are pending combined validation. DRAFTS.md preserves all draft object SHAs.
+The diagonal graph proves existential truth only; the original e remains
+counter-selected. Genuine common upper Stage, action/high and delivery open.
