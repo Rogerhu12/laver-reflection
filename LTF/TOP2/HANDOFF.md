@@ -136,3 +136,15 @@ Run49389705847 then found only two whnf timeouts in BranchGrowUpper.
 Factor the unchanged argument into generic relation-level history, extension
 and bound lemmas, split the cut lists abstractly, and specify all formula
 arguments. Root and both peers reviewed; no new premise or budget change.
+
+## Constructor-code repair after runner interruption
+
+At b162ea85319264368853a63100b15148f1cafeef, run49391357317,
+job152016155612 ended with runner shutdown/exit143, without a Lean error.
+MergeLive, MergeIdle, MergeTests and MergeSupply had built; no completed
+whole-tree gate is claimed. The outstanding LanguagePowerPaid source now
+composes numeral-code equalities one constructor at a time through Quotes.
+This avoids eager normalization of the full closed matrix; rawCode, general,
+paid, both polarities and the twenty-step charge have unchanged statements.
+Root read the source and both independent peers reviewed it. DEFAULT
+budgets remain. The exact new tree still needs all four gates.

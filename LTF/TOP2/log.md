@@ -374,3 +374,9 @@
   only GrowUpper specialization timed out. Factor generic history/higher/
   atTop helpers and explicit matrix arguments. All original signatures,
   cuts, default budgets and gates preserved; exact enlarged CI pending.
+
+- T2-Q, 21:10 UTC: root read full b162 job152016155612 log. The runner
+  shut down with exit143 and no Lean diagnostic. Record this as incomplete,
+  not accepted. Applied only the independently reviewed PowerPaid code
+  composition refactor, preserving every statement and default budget.
+  Exact original-context T13–17 and Top.top adapters remain pending gates.

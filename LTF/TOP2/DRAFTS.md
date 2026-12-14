@@ -103,3 +103,9 @@ is not inherited from7d7b705. All exact gates remain.
 - LanguageMergeIdle: c30e383a0c2057b4b5791aef83d02bf9de0e9efc
 - LanguageMergeTests: 50940d088b0c3de05e9f9df2e02461a4784d4e78
 - LanguageMergeTop: 3326c84931b9741774b0885dbf3992a960d7dc69
+
+### Further default-budget repairs
+
+- BranchMergeCuts: 5bb9d66e2cbb4b1d70c690bcbb9a16c472bbfcd1
+- BranchGrowUpper: c0c2b4c12813973135ac2636af34669baffe29f2
+- LanguagePowerPaid: d6f10b915d5898c021c4334c9d7ae38fced2d815
