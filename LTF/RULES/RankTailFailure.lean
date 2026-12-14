@@ -93,7 +93,8 @@ theorem circular (h root cut e : M)
     intro c f hit
     have positive : mark p c f := hit.resolve_right
       (fun bad => not_lt_zero _ (Names.bit_lt bad))
-    obtain ⟨rfl,rfl⟩ := (singleton c f).mp positive
+    obtain ⟨sameCode,sameEnv⟩ := (singleton c f).mp positive
+    subst c f
     refine ⟨headWF,⟨num 1,body,.inr (.inr rfl)⟩,?_,?_⟩
     · intro i j x y _ _
       constructor
@@ -144,7 +145,8 @@ theorem slicedNotForced
     (left : RankSlice.Slice p r u) (right : RankSlice.Slice (num 0) r v) :
     ¬ Forces h root cut u v (body : M) e True := by
   intro forced
-  have complete := slicedCompletion singleton rank left right
+  have complete : Completion h root cut u v (num 0) :=
+    slicedCompletion singleton rank left right
   have yes := (forced (num 0) complete).mpr trivial
   exact notBody (KeyArchive.emptySafe h root) admitted yes
 

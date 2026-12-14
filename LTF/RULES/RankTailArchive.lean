@@ -1,5 +1,6 @@
 import LTF.RULES.RankTailTable
 import LTF.RULES.RankTailAtomic
+import LTF.RULES.RankTailAtomicLive
 import LTF.RULES.MultiArchiveTable
 
 /-! Actual joint completions for original persistent WF supports and
@@ -114,6 +115,22 @@ theorem clippedJoint (source : Mask h b p s)
   lowJoint (source.clip left right)
     (fun _ _ hit => hit.elim left.member right.member) cut
 
+theorem Live.atomicJoint (source : Live h p s) (onlyAtoms : AtomicSupport p s) (cut : M) :
+    ∃ t, GlobalFiniteTable h p s cut t :=
+  oldJoint (source.atomicOriginal onlyAtoms) (fun _ _ hit => source.formed hit) cut
+
+theorem Live.lowJoint (source : Live h p s)
+    (below : ∀ c e, mark p c e ∨ mark s c e → RankSlice.Family (num 16) c)
+    (cut : M) : ∃ t, GlobalFiniteTable h p s cut t :=
+  source.atomicJoint (source.belowAtomic below) cut
+
+theorem Live.clippedJoint (source : Live h p s)
+    (left : RankSlice.Slice p (num 16) u) (right : RankSlice.Slice s (num 16) v)
+    (cut : M) : ∃ t, GlobalFiniteTable h u v cut t :=
+  (source.clip left right).lowJoint
+    (fun _ _ hit => hit.elim left.member right.member) cut
+
+#print axioms Live.clippedJoint
 #print axioms archiveLocal
 #print axioms oldJoint
 #print axioms atomicJoint

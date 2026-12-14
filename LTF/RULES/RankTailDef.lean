@@ -121,7 +121,7 @@ private theorem atomsDef (dp : DT p) (ds : DT s) (dc : DT c) (de : DT e) :
   | ⟨2,_⟩ => exact dc
   | ⟨3,_⟩ => exact de
 
-private theorem nextDef (de : DT e) (di : DT i) (dx : DT x) (dz : DT z) :
+theorem nextDef (de : DT e) (di : DT i) (dx : DT x) (dz : DT z) :
     DP (fun ρ => Choice.Next (e ρ) (i ρ) (x ρ) (z ρ)) := by
   let σ : (Fin n → M) → Fin 4 → M :=
     fun ρ => ext (e ρ) (ext (i ρ) (ext (x ρ) (ext (z ρ) Fin.elim0)))
@@ -137,7 +137,7 @@ private theorem nextDef (de : DT e) (di : DT i) (dx : DT x) (dz : DT z) :
   | ⟨2,_⟩ => exact dx
   | ⟨3,_⟩ => exact dz
 
-private theorem selectorDef (di : DT i) (da : DT a) (de : DT e) (dx : DT x) :
+theorem selectorDef (di : DT i) (da : DT a) (de : DT e) (dx : DT x) :
     DP (fun ρ => chart selector (i ρ) (a ρ) (e ρ) (x ρ)) := by
   let σ : (Fin n → M) → Fin 4 → M :=
     fun ρ => ext (i ρ) (ext (a ρ) (ext (e ρ) (ext (x ρ) Fin.elim0)))

@@ -36,35 +36,52 @@ theorem originalDefined (p s e : M) :
     | apply dp_iff
     | apply dp_all
 
+private theorem atomDef {n : Nat} {a b : (Fin n → M) → M}
+    (tag : Nat) (da : DT a) (db : DT b) :
+    DT (fun ρ => atom tag (a ρ) (b ρ)) :=
+  dt_pair (dt_const (num tag))
+    (dt_pair da (dt_pair db (dt_const (num 0))))
+
+private theorem safeDef {n : Nat} {x y a : (Fin n → M) → M}
+    (dx : DT x) (dy : DT y) (da : DT a) :
+    DP (fun ρ => LA2.Checker.Safe (x ρ) (y ρ) (a ρ)) :=
+  app₂ (RawRec.runDef (M := M) B.Raw.safe)
+    (dt_pair dx (dt_pair dy da)) (dt_const (num 1))
+
+private theorem substDef {n : Nat} {x y a d : (Fin n → M) → M}
+    (dx : DT x) (dy : DT y) (da : DT a) (dd : DT d) :
+    DP (fun ρ => LA2.Checker.Subst (x ρ) (y ρ) (a ρ) (d ρ)) :=
+  app₂ (RawRec.runDef (M := M) B.Raw.subst)
+    (dt_pair dx (dt_pair dy da)) dd
+
 theorem instDefined : Definable₂ (KeyTruth.InstLaw (M := M)) := by
-  unfold Definable₂ KeyTruth.InstLaw KeyTruth.instCode
-    LTF.LA2.Checker.Safe LTF.LA2.Checker.Subst atom
-  repeat' first
-    | apply app₁ NormImages.wfDefined
-    | apply app₂ (RawRec.runDef (M := M) B.Raw.safe)
-    | apply app₂ (RawRec.runDef (M := M) B.Raw.subst)
-    | apply dp_bit
-    | apply dt_pair
-    | apply dt_var
-    | apply dt_const
-    | apply dp_lt
-    | apply dp_imp
-    | apply dp_all
+  unfold Definable₂ KeyTruth.InstLaw
+  apply dp_all
+  apply dp_all
+  apply dp_all
+  apply dp_all
+  have code : DT (fun ρ : Fin 6 → M => KeyTruth.instCode (ρ 3) (ρ 1) (ρ 0)) :=
+    atomDef 3 (atomDef 4 (dt_var 3) (dt_var 1)) (dt_var 0)
+  exact dp_imp (dp_lt code (dt_var 4))
+    (dp_imp (app₁ NormImages.wfDefined (dt_var 1))
+      (dp_imp (safeDef (dt_var 3) (dt_var 2) (dt_var 1))
+        (dp_imp (substDef (dt_var 3) (dt_var 2) (dt_var 1) (dt_var 0))
+          (dp_bit (dt_var 5) code))))
 
 theorem equalityDefined : Definable₂ (EqualityCompletion.Law (M := M)) := by
-  unfold Definable₂ EqualityCompletion.Law Norm.substitution
-    LTF.LA2.Checker.Safe LTF.LA2.Checker.Subst atom
-  repeat' first
-    | apply app₁ NormImages.wfDefined
-    | apply app₂ (RawRec.runDef (M := M) B.Raw.safe)
-    | apply app₂ (RawRec.runDef (M := M) B.Raw.subst)
-    | apply dp_bit
-    | apply dt_pair
-    | apply dt_var
-    | apply dt_const
-    | apply dp_lt
-    | apply dp_imp
-    | apply dp_all
+  unfold Definable₂ EqualityCompletion.Law
+  apply dp_all
+  apply dp_all
+  apply dp_all
+  apply dp_all
+  have code : DT (fun ρ : Fin 6 → M => Norm.substitution (ρ 3) (ρ 2) (ρ 1) (ρ 0)) :=
+    atomDef 3 (atomDef 0 (dt_var 3) (dt_var 2))
+      (atomDef 3 (dt_var 1) (dt_var 0))
+  exact dp_imp (dp_lt code (dt_var 4))
+    (dp_imp (app₁ NormImages.wfDefined (dt_var 1))
+      (dp_imp (safeDef (dt_var 3) (dt_var 2) (dt_var 1))
+        (dp_imp (substDef (dt_var 3) (dt_var 2) (dt_var 1) (dt_var 0))
+          (dp_bit (dt_var 5) code))))
 
 theorem selfDefined : Definable₂ (ArchiveTable.CheckedSelfLaw (M := M)) := by
   unfold Definable₂ ArchiveTable.CheckedSelfLaw atom

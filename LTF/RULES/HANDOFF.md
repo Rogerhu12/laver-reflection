@@ -400,6 +400,38 @@ These latest sources await remote compilation, audit and both replays at
 one SHA. They do not identify the new reading with H6 Good, establish the
 new recursive masks, or close any of the three exact Origin inputs.
 
+## Strict lower support and actual joint queries
+
+The new `RankTail` masks query `CheckedTables.Family` only through
+strict degree slices for each binder body. Their structural operations
+preserve actual mask extensions. `RankTailAtomic` proves a real nonempty
+base (the actual degree cutoff 16 has no universal leaves), and
+`RankTailAtomicLive` extracts that base from a persistent atomic seed
+without pretending its extensions have no additional universal rows.
+
+`RankTailTable.GlobalFiniteTable` uses one pair-coded table for all
+bounded queries. Every query has an actual checked prefix through its
+successor code agreeing with that same table. Actual value-key aliases
+at admitted assignments agree. `RankTailArchive` constructs this joint
+table for original persistent WF supports, then for new atomic masks and
+persistent atomic seeds. It does not extend that theorem to all new masks.
+
+`RankTailPersistent` keeps the strict degree condition on every
+challenge extension. `RankTailLocalize.positiveBody` extracts a genuinely
+persistent lower support from an actually asserted positive parent.
+`RankTailDeny.negativeBody` first fixes a negative selector witness by
+internal finite persistence and then extracts its lower support.
+The reverse constructions in `RankTailGen` and `RankTailNegative`
+actually append a parent to collected lower certificates. They preserve
+the exact degree slices and the original selector.
+
+The remaining general joint step is stronger than same-key separation.
+A false universal bit in an arbitrary checked lower table need not
+supply a negative certificate compatible with its other Boolean choices.
+This conditional rank-elimination or compatible-counter repair step is
+still open. No such witness or higher-level joint table is assumed by
+the results above. These latest modules await their own full remote checks.
+
 ## Remaining work
 
 1. Prove consistency and simultaneous finite-query completion for the
