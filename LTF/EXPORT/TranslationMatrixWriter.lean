@@ -60,8 +60,8 @@ theorem matrixComparison {C k : M} {r n d : Nat}
   | bot =>
     rw [Bd.code,numNode]
     have ne : (num d : M) ≠ num r := fun e => (Nat.ne_of_lt room) (num_inj.mp e)
-    have wf := (Formed.all (num d) (Formed.equal (num d) (num d))).not
-    have sf := (Self.all (num d) (Self.equal (num d) (num d))).not
+    have wf := (Formed.all (num d : M) (Formed.equal (num d) (num d))).not
+    have sf := (Self.all (num d : M) (Self.equal (num d) (num d))).not
     have af := (Absent.all (num d) (Absent.equal ne ne)).not
     exact ⟨_,Inst.emit (Inst.leaf _) (.inr (.inr ⟨rfl,.inl ⟨rfl,rfl⟩⟩)),
       _,matrix_bot _,Related.refl input.named.1 wf sf af⟩
