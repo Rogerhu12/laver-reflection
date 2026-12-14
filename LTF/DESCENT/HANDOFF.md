@@ -19,6 +19,12 @@ full replay and fresh replay passed. The comparator was skipped.
   `oneRow` preserves arbitrary internal matrix codes, the actual host
   proof, both priors, and the singleton check.
 
+[cb19e0a](https://github.com/Rogerhu12/laver-reflection/commit/cb19e0ae823881021ab1603b6aadd8cc1657204c)
+passed [run 49310153647](https://github.com/Rogerhu12/laver-reflection/actions/runs/49310153647).
+All library gates including both replays passed. The audit covered
+1,306 modules with 49,579 safe declarations, including 33,528 theorems.
+The final comparator was skipped.
+
 ## Adjacent readings
 
 1. `interiorPA` shows that the occurrence is strictly behind the head
@@ -43,18 +49,40 @@ full replay and fresh replay passed. The comparator was skipped.
    the original bounded arithmetic hit. Nothing identifies a new set
    with a nonexistent old H6 name.
 
+## Records and the largest required iterate
+
+* `Tests` and `Records` express the collection predicates at actual
+  assignment slots. Restriction keeps the higher parameter.
+* `LiftEnv` constructs an upper assignment before any formula is
+  specified. `Tarski` and `Shift` use the elementary shift of G's raw
+  arena to bring upper witnesses back to the bottom cut. The test
+  name must have a preimage only when all parameters are old.
+* `Dial`, `Numeral`, `Digits`, `Value` read the two alternating numeral
+  programs at every PA index, prove uniqueness and derive naturalness.
+  `Packed` and `Adapter` present the very same quotient to TOP3.
+* `Peak` finds a largest checked E index actually occurring, using
+  induction bounded by the original proof code. `Orbit` constructs the
+  critical sequence by PA induction, using TOP3's invariant.
+  `Motion` uses one pair of stages and one action to validate every
+  required E instance at or below that index. The language, both full
+  tables and the same graph are retained at every internal width.
+* `Assembly` combines the above. A ZF-only host needs no embedding.
+  `recordLine` has exactly the original ZF origin as its conclusion.
+
 ## Outstanding construction
 
-For each remaining failed singleton context `Need`, produce
-`Realization (tail ρ)` on the same trial, index, proof, assignment and
-block. This requires adjacent raw levels, definable compositional
-readings of their quotients, elementary inclusion and the specified
-raw slices. It also requires witnesses for the E instances actually
-present on this tape, and bounded arithmetic readout for the translated
-closed input. A single trial has the prescribed count. Unbounded
-trial availability cannot be inferred from that hypothesis.
+`RecordSupply` remains open. For each residual `Need` on the same
+trial, count, proof, assignment and block one needs the raw arena,
+the compositional readings and test names, motion data at the largest
+occurring E index if any, and arithmetic readout for the translated
+input. The largest index is a maximum in the model, not a claim that
+the matrix or rank data already exist. A single trial has the
+prescribed count. Unbounded trial availability cannot be inferred
+from that hypothesis.
 
 `LTF/TOP3/Leaf.lean` is the unchanged shared dependency from
 `56b7eb952cd0`. The raw checker and Horn register lemmas under
 `LTF/RULES` are unchanged dependencies from `eec5a1a12624`.
+The raw instance inversion, full matrix dependencies and definability
+proof in TOP3 and TOP2 are unchanged from `dd447365a05b`.
 Package tests use `lake build LTF.DESCENT.Audit` and joint remote CI.

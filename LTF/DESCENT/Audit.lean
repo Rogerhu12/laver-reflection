@@ -50,9 +50,59 @@ import LTF.DESCENT.Logical
 import LTF.DESCENT.Tape
 import LTF.DESCENT.Soundness
 import LTF.DESCENT.Bridge
+import LTF.DESCENT.Tests
+import LTF.DESCENT.Records
+import LTF.DESCENT.LiftEnv
+import LTF.DESCENT.Tarski
+import LTF.DESCENT.Shift
+import LTF.DESCENT.Dial
+import LTF.DESCENT.Numeral
+import LTF.DESCENT.Digits
+import LTF.DESCENT.Value
+import LTF.DESCENT.Packed
+import LTF.DESCENT.Adapter
+import LTF.DESCENT.Orbit
+import LTF.DESCENT.Peak
+import LTF.DESCENT.Motion
+import LTF.DESCENT.Assembly
 
 open Laver.Arith LTF.H6.Pieces.ZF LTF.B.Raw.ZACode
 open LTF.DESCENT
+
+#check LTF.DESCENT.World.represent
+#print axioms LTF.DESCENT.World.represent
+#check LTF.DESCENT.fromRecords
+#print axioms LTF.DESCENT.fromRecords
+#check LTF.DESCENT.LabelMap.transport
+#print axioms LTF.DESCENT.LabelMap.transport
+#check LTF.DESCENT.tarski
+#print axioms LTF.DESCENT.tarski
+#check LTF.DESCENT.reflected
+#print axioms LTF.DESCENT.reflected
+#check LTF.DESCENT.Dial.next
+#print axioms LTF.DESCENT.Dial.next
+#check LTF.DESCENT.World.NumberOps.total
+#print axioms LTF.DESCENT.World.NumberOps.total
+#check LTF.DESCENT.World.NumberOps.natural
+#print axioms LTF.DESCENT.World.NumberOps.natural
+#check LTF.DESCENT.World.presentation
+#print axioms LTF.DESCENT.World.presentation
+#check LTF.DESCENT.World.NumberOps.chain
+#print axioms LTF.DESCENT.World.NumberOps.chain
+#check LTF.DESCENT.lastIndex
+#print axioms LTF.DESCENT.lastIndex
+#check LTF.DESCENT.World.NumberOps.Motion.valid
+#print axioms LTF.DESCENT.World.NumberOps.Motion.valid
+#check LTF.DESCENT.Slices.instances
+#print axioms LTF.DESCENT.Slices.instances
+#check LTF.DESCENT.Readings.pure
+#print axioms LTF.DESCENT.Readings.pure
+#check LTF.DESCENT.Readings.realize
+#print axioms LTF.DESCENT.Readings.realize
+#check LTF.DESCENT.recordLine
+#print axioms LTF.DESCENT.recordLine
+#check (LTF.DESCENT.recordLine : RecordSupply →
+  LTF.H6.Pieces.Origin (LTF.I.Instruction.zf (.var 0)))
 
 #check LTF.DESCENT.World.substitute
 #print axioms LTF.DESCENT.World.substitute
