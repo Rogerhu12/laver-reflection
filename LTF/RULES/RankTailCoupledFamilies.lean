@@ -66,7 +66,7 @@ theorem lift (defined : Definable₃ R) (closed : Closed R)
   let cut := add requested k
   obtain ⟨input,⟨output,paired,history⟩,continued⟩ :=
     ExtendibleTables.complete (projectionDefined defined k old)
-      (projectionClosed (k := k) (old := old) closed)
+      (projectionClosed (R := R) (k := k) (old := old) closed)
       (projectionInhabited closed stable) cut
   exact ⟨cut,input,output,le_add_right requested k,le_add_left requested k,
     paired,history,continued⟩

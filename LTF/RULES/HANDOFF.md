@@ -1233,3 +1233,27 @@ retaining every atom and the actual selector/Next data. SyntaxResponses
 proves that every original table has such a representation, preserving
 the entire finite table family and all extendible histories. Assignment
 and selector value bounds are not inferred from the syntax bound.
+
+## Actual a933917 build repair and dependency pruning
+
+Archived Integration 49334341326/job 151811873932 reported three roots:
+Tag6Context used an unqualified Code.below; CoupledFamilies.lift needed
+an explicit relation parameter on projectionClosed; ObservationTarget's
+headKept application needed its actual patch degree. These changes only
+fix name/type elaboration. The full accepted checkpoint remains 2b9d3be.
+
+RankTailLocality isolates the exact lower-code, same-assignment assertions
+read by a strict tail. RankTailReach builds the genuine internal least
+closure of actual permitted positive and negative Next queries. ReachPath
+constructs internal finite paths to original seed points, with strict
+source-code and degree descent at every edge. ReachMask preserves every
+retained row and both quantifier signs; ReachResponses proves equality of
+the entire original finite-table families and all extendible histories.
+Outside-window assignment values are not bounded by source-code descent.
+
+MinimalMask independently minimizes the sum of the actual signed support
+codes among genuine submasks preserving the original seed. Removing any
+non-seed signed assertion then destroys the actual Mask. The same given
+joint table is retained using exact strict slices. These new sources are
+pending CI; the essential-parent extraction is still under development.
+All three original Origin targets remain open.

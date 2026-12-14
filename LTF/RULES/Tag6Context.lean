@@ -72,7 +72,7 @@ theorem context {ρ : Fin 6 → M} {head : M}
     (localCtx : SatCtx ρ (Time.localCtx r.plan)) :
     SatCtx (ext (pair head (num 0)) ρ) Pieces.ctx := by
   have segments : sat (ext (pair head (num 0)) ρ)
-      (Code.below (I.References.segmentValid truth)) := by
+      (F.Internal.Code.below (I.References.segmentValid truth)) := by
     apply (I.Lines.below_iff ρ _ _).mpr
     intro t smaller
     apply (satSegment ρ t truth).mpr
@@ -82,7 +82,7 @@ theorem context {ρ : Fin 6 → M} {head : M}
     rw [same] at smaller
     exact (lt_irrefl _ smaller).elim
   have suffixes : sat (ext (pair head (num 0)) ρ)
-      (Code.below (I.Lines.valid truth)) := by
+      (F.Internal.Code.below (I.Lines.valid truth)) := by
     apply (I.Lines.below_iff ρ _ _).mpr
     intro t smaller
     exact Pieces.suffix ρ t

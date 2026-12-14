@@ -84,7 +84,7 @@ theorem distributionFlip
   obtain ⟨rank,targetRank⟩ := KeyDegree.total (atom 4 i b)
   have lower := DistRank.targetBelow atRank targetRank
   have bounded : le rank priority := le_trans (.inl lower) within
-  have unchanged := headKept predicate invisible wb origin targetRank bounded targetVisible
+  have unchanged := headKept (degree := degree) predicate invisible wb origin targetRank bounded targetVisible
   have oldFalse : ¬ Truncate.Read P (atom 4 i b) e :=
     fun yes => denied (unchanged.mpr yes)
   have oldCondition : ¬ Truncate.Read P a e :=
