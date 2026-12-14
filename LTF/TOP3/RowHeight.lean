@@ -71,7 +71,7 @@ private def formula : Fm → Tree
   | .all x p => two 4 (.leaf x) (formula p)
 
 private theorem readFm (p : Fm) : read (formula p) = p.code := by
-  induction p <;> simp only [formula,one,two,read,Fm.code,node,B.encList,id_eq,*]
+  induction p <;> simp only [formula, one, two, read, Fm.code, node, B.encList, id_eq, *]
 
 private def record (z : ZAx) :=
   Tree.cell (two 0 (formula z.form) (one 0 (one 7 (.leaf z.code)))) (.leaf 0)
@@ -112,10 +112,15 @@ private theorem branchBound (p : Fm) : tower (branch p) ≤ p.code := by
 
 private theorem atMost {x y : Nat} (h : 2*x+4 ≤ y) : x < y := by omega
 
-private theorem groundSmall : (ground 0).code < B.tapeCode (tail 0) := by
-  have w := B.child_lt_node (x := (ground 0).code) (xs :=
-    [(ground 0).code,(B.Rule.ax (.scheme 0)).code]) 0 (by exact .head _)
+private theorem singleLarger (p : Fm) (o : B.Origin) :
+    p.code < B.tapeCode (B.single o p) := by
+  have w := B.child_lt_node (x := p.code)
+    (xs := [p.code, (B.Rule.ax o).code]) 0 (by exact .head _)
+  change p.code < cons (node 0 [p.code, (B.Rule.ax o).code]) 0
   exact Nat.lt_trans w (B.left_lt_cons _ _)
+
+private theorem groundSmall : (ground 0).code < B.tapeCode (tail 0) := by
+  simpa only [tail] using singleLarger (ground 0) (.scheme 0)
 
 private theorem compare (z : ZAx) (v : peak (record z) ≤ 16) (h : height (record z) ≤ 56) :
     literal z < B.tapeCode (tail 0) := by
@@ -126,11 +131,59 @@ private theorem compare (z : ZAx) (v : peak (record z) ≤ 16) (h : height (reco
     (Nat.le_trans (up (Nat.le_trans h large)) (branchBound _))) groundSmall
 
 theorem unionSmall : literal .union < B.tapeCode (tail 0) :=
-  compare .union (by decide) (by decide)
+  compare .union (by decide) (by
+    simp [record, formula, one, two, height, ZAx.form,
+      B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF])
 
 theorem powerSmall : literal .power < B.tapeCode (tail 0) :=
-  compare .power (by decide) (by decide)
+  compare .power (by decide) (by
+    simp [record, formula, one, two, height, ZAx.form,
+      B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF])
 
 #print axioms unionSmall
 #print axioms powerSmall
+
+/-- A generator certificate in the new row has syntax of its own.
+This tree counts the occurrences both in the conclusion and in the
+annotation. -/
+private def annotation : ZAx → Tree
+  | .sep p => one 7 (formula p)
+  | .repl p => one 8 (formula p)
+  | z => .leaf z.code
+
+private theorem annotationEq (z : ZAx) : read (annotation z) = z.code := by
+  cases z <;> simp only [annotation,one,read,readFm,ZAx.code,node,B.encList,id_eq]
+
+private def schemaRecord (z : ZAx) :=
+  Tree.cell (two 0 (formula z.form) (one 0 (one 7 (annotation z)))) (.leaf 0)
+
+private theorem schemaEq (z : ZAx) : read (schemaRecord z) = literal z := by
+  simp only [schemaRecord,one,two,read,readFm,annotationEq,literal,B.tapeCode,
+    B.single,B.Line.code,B.Rule.code,B.Origin.code,node,B.encList,id_eq]
+
+def peakOf (z : ZAx) := peak (schemaRecord z)
+def heightOf (z : ZAx) := height (schemaRecord z)
+
+theorem schemaSmall {z : ZAx} (v : peakOf z ≤ 16) (h : heightOf z ≤ 80) :
+    literal z < B.tapeCode (tail 0) := by
+  have large : 80 ≤ branch (ground 0) := by decide
+  have bound := treeBound (schemaRecord z) v
+  rw [schemaEq] at bound
+  exact Nat.lt_trans (Nat.lt_of_lt_of_le (atMost bound)
+    (Nat.le_trans (up (Nat.le_trans h large)) (branchBound _))) groundSmall
+
+theorem differenceSmall : literal (.sep (.neg (.eq 0 1))) < B.tapeCode (tail 0) :=
+  schemaSmall (by decide) (by decide)
+
+theorem aboveZeroSmall : literal (.sep (.mem 1 0)) < B.tapeCode (tail 0) :=
+  schemaSmall (by decide) (by decide)
+
+theorem nonemptySmall : literal (.sep (.neg (B.emptyAt 0))) < B.tapeCode (tail 0) :=
+  schemaSmall (by decide) (by decide)
+
+theorem successorSmall : literal (.repl (B.succAt 0 1)) < B.tapeCode (tail 0) :=
+  schemaSmall (by decide) (by decide)
+
+#print axioms schemaSmall
+#print axioms successorSmall
 end LTF.TOP3.High.RowHeight

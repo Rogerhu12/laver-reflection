@@ -6,7 +6,8 @@ recognized period matrix with both witnesses below its level. Apply
 this to the projection just above the first surviving action. -/
 namespace LTF.TOP3.High
 open Laver.Arith LTF.A.Model
-open LTF.F.Internal LTF.F.Live (failed)
+open LTF.F.Internal
+open LTF.F.Live (failed)
 open LTF.H6.Special (Instance)
 open LTF.D.Internal.Supply (slots)
 open LTF.E.Coded.PAQuery (Act)
