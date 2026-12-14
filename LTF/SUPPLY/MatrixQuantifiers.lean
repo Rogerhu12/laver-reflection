@@ -107,7 +107,8 @@ theorem allReflection {P : M → Prop}
     have du := Assignment.preserves adm dv next.1
     have iu := input.fresh (le_of_lt (lt_succ_self d)) next.1
     obtain ⟨tip,lit⟩ := TranslateSignedGraph.termLiteral proof
-    have separate := MatrixLiteral.termBinderDifferent proof lit (MatrixLiteral.workDifferent d)
+    have separate := MatrixLiteral.termBinderDifferent
+      (r := bin 3 (guardAt d) q) proof lit (MatrixLiteral.workDifferent d)
     have direct : Free.Leaf (bin 4 (high d) (bin 3 (guardAt d) q)) :=
       ⟨_,_,.inr (.inr rfl)⟩
     have read := TranslateFinite.twoConjDirect lit direct separate
@@ -128,7 +129,8 @@ theorem existsReflection {P : M → Prop}
     have du := Assignment.preserves adm dv next.1
     have iu := input.fresh (le_of_lt (lt_succ_self d)) next.1
     obtain ⟨tip,lit⟩ := TranslateSignedGraph.termLiteral proof
-    have separate := MatrixLiteral.termBinderDifferent proof lit (MatrixLiteral.workDifferent d)
+    have separate := MatrixLiteral.termBinderDifferent
+      (r := unary 2 (conj (guardAt d) q)) proof lit (MatrixLiteral.workDifferent d)
     have other := TranslateSignedGraph.someLiteral (high d) (conj (guardAt d) q)
     have read := TranslateFinite.twoConj lit other separate
       (bound u iu du (beta v) next.1.1) (innerExists children iu du next.1.1)
