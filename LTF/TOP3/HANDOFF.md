@@ -54,3 +54,5 @@ Late4 tree 478799a15c3291668be3b783d5473e77d7cade8d gives an actual same-Synced 
 ## Coordination
 Owner update 7704919700 is read; complete the owned assignment before directed transfer. Public issue #1 records 7704191562, 7704613753 and 7705243001 and 7705612612 (current table, activation and raw-separation scope). TOP-2's primitive carriers remain withdrawn as ranks; their later candidate is not imported without review. Edit only T3-R's queue row by fresh CAS.
 The executor retry at 16:38 UTC failed. Authorized small-text API work continues; Lean is confined to Actions. Never accept partial/failed CI or a skipped final comparator as completion.
+
+CI follow-up 17:11 UTC: c2863aeb run 49338268391 / job 151826302626 failed at RelativeGround.oldDisjoint (shadowed row/time witnesses); no gates accepted. This patch gives those witnesses distinct names and preserves the proof statement.

@@ -32,9 +32,9 @@ theorem oldDisjoint (J : Tower L R g m) (d : le (S i) m) (e : Trace L n C D)
   have t := (e.start.cut l).map u
   have o := t.bound (zero_le _)
   have seen : Seen L (add i i) (image T j C) := by
-    obtain ⟨a,b,v,g,rfl,_⟩ := e.starts (J.low d)
-    obtain ⟨q,c⟩ := compose T j b
-    exact ⟨a,q,v,c.row w g,(c.image_eq _).symm,t.bound (le_of_lt (lt_succ_self _))⟩
+    obtain ⟨time,row,bound,rowOk,rfl,_⟩ := e.starts (J.low d)
+    obtain ⟨q,c⟩ := compose T j row
+    exact ⟨time,q,bound,c.row w rowOk,(c.image_eq _).symm,t.bound (le_of_lt (lt_succ_self _))⟩
   change (J.mem i).holds (P.push j x,P.push j y) (image T j C) at p
   rw [J.original.step a w o,J.original.step b w o] at p
   have l := le_of_lt (lt_of_lt_of_le (lt_succ_self _) d)
