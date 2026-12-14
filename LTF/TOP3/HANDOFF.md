@@ -19,7 +19,7 @@ Root reviewed each complete job log. All six library gates, including both repla
 ## Branches and current checks
 
 integration/TOP-3 retains 30f4c19 plus evidence-only e1b87cf5835701db7d8db9dd44a2fe9639acfecc. integration/TOP-3-internal retains 6ef3e84 plus 42c695b585b2f3ce26b39818f4b90742bae8311b. integration/TOP-3-host retains accepted 584e9a7.
-Joint branch integration/TOP-3-finite preserves accepted Stage/Unit. Parent 1f3c22f80f6537b1bf5e06a5cc0b632dca40ad5d failed run 49334078360/job 151810927533 only at NameCompiler. This revision factors verification and supplies exact arguments/qualified environment constructors, at default budgets. Prior activation, separation, collision and kernel roots compiled. Full joint acceptance is pending.
+Joint branch integration/TOP-3-finite preserves accepted Stage/Unit. Parent fa73951346d41ac1d86274be636f18ea4a03dae3 failed run 49336231881/job 151818705049 only at NameCompiler. This revision adds small syntax-head evaluation lemmas to avoid the final deep unfolding, at default budgets. Prior activation, separation, collision and kernel roots compiled. Full joint acceptance is pending.
 
 ## Original scope and payment
 Host selection uses original singleton sigma1, not host sigma5. E0 append preserves checking/references and recounts. Command keeps the internal tape, register ticket and equality-code bound; Orbit/Fiber keep full truncations. Finite reconstruction retains explicit Family/Fits, Rows, catalog, table, ranks and forward inputs. LabelMinimum is not Stage.Minimal.
