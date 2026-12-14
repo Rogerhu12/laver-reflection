@@ -1562,10 +1562,23 @@ QuantifierFree supplies an actual response-to-certificate rank cut for an intern
 QuantifierFree awaits remote checks. All three original Origin endpoints remain open under C2-374e. Main and shared CI are unchanged.
 
 
-## RULES C2-374e: accepted quantifier-free cut; simultaneous actual targets (2026-12-14 20:06 UTC)
+## RULES C2-374e: accepted quantifier-free cut; simultaneous actual targets (2026-12-14 20:02 UTC)
 
 The full archived log for `dd9064521a601f42c13c7ad622f3424548a5845e`, run `49379161532`, job `151972773937`, accepts QuantifierFree at default budgets. Build, independent statement, exact joint imports and declaration/axiom audit agree on 2086 modules, 276321 source lines, 73983 safe declarations and 51206 theorems. Only `Quot.sound`, `Classical.choice`, `propext`; no replay; actual final comparator skipped. Artifact `16804115755`, SHA256 `536b1da813349f93e9968c964acf1e682959eb45f0e6b7cf4139aa329f4fa007`.
 
 QuantifierFreeBatch first encodes all true quantifier-free-body universal targets below the fixed query cut and strict source rank. Their unbounded AllValues condition retains the actual names domain. Internal finite point-index induction merges the actual genLower certificates into one RankedLive support. After merging this support with the original seed, Joint at the original lower ceiling chooses one actual stable table. Every covered fresh distribution from an original positive parent with a quantifier-free right body is true in that same table. The stronger seed is explicitly forgotten through the actual Includes map, so the output family is exactly the original AtomicResponses family. No arbitrary old prefix is asserted to survive; the table is chosen afresh. General quantified right bodies remain open.
 
 The batch module awaits remote checks. These accepted and pending constructions do not close the three original Origins or change ownership. Main and shared CI are unchanged.
+
+
+## RULES C2-374e: accepted simultaneous QF family; actual graded repair (2026-12-14 20:04 UTC)
+
+The complete archived log for `dd71c6bade2fa05db7bcd11d724b1cbe2ff6c39c`, run `49379926632`, job `151975498946`, accepts QuantifierFreeBatch at default budgets: 2087 modules, 276536 source lines, 73995 safe declarations, 51214 theorems. Build, statement, exact joint imports and declaration/axiom audit passed; only `Quot.sound`, `Classical.choice`, `propext`, no replay, actual final comparator skipped. Artifact `16802927635`, SHA256 `76e8406e328f108c52307a86a795f54bccfae8fd726cbbb9458db2a913bdf13e`.
+
+GradedProfile weakens the realized matching requirement to exactly the strict rank-window observations consumed by the finite exits. Its inhabitedness is constructed from the previously checked actual SeedProfile family, retaining the fixed original signed seed and AtomicResponses family. Observed.above exposes a genuine representative in a strictly higher-grade window, rather than just a bound on its key code.
+
+GradedRepair constructs an actual same-family trim at any selected rank, retaining all observed truths and all original positive sources. Below the ceiling, every retained head is true in the actual table by coherence or the actual source slice, and the lower tail is a graded observation. This proves the three raw rule families for the trim and therefore lowerValid for the actual finite maximum, without adding raw validity as an assumption.
+
+GradedRaise adds only one unobserved universal key and keeps the same stable table. In the proved candidate family, a false unobserved key has a real negative source or actual BadTail. The unrestricted alternative has three branches: Observed, negative source, or BadTail. The observed false branch is explicitly unresolved. This is not an unrestricted Coded.Best or a conversion of abstract nonextension into a counterrequest.
+
+The three graded modules await remote checks. All three original Origin endpoints remain open, with unchanged targets and ownership. Main and shared CI are unchanged.
