@@ -1294,3 +1294,25 @@ shared update. README and tasks/README were reread at 0ba7f5b. The new
 workflow disables both kernel replay jobs; future acceptance records will
 report the checks actually run. The older 2b9d3be full replay evidence is
 historical and is not claimed for these new sources.
+
+## Actual 1f07351 build result and canonical parent keys
+
+Archived Integration 49338583804/job 151827176250 compiled Essential,
+ReachResponses, RepairInitial, PinnedRepair and ObservationKey with the
+three permitted axioms. Its only root error was a remaining definitional
+row equality in Tag6Padded after rewriting the head. An explicit rfl now
+closes that exact equality. The extracted priors/failureShape preserve the
+old interface and feed a reduced-context model on the same two-row tape.
+
+Tag6AcceptedPriors constructs actual original acceptance, a true original
+arithmetic payload and both exact below priors together with tag 6 and a
+failed old reading. The full Time context is not claimed: Tag6Trial's
+independent noFinal result rules it out for these same coordinates.
+
+ParentCatalogue constructs a bounded finite code before the later mask.
+Actual Next and bound-variable erasure transport the original parent key
+to the fixed child assignment. EssentialKeys feeds the actual minimal-mask
+positive or negative deletion witness into this catalogue and keeps its
+same checked countertable. Its finite parent index contains the parent
+formula and key, never its possibly unbounded source assignment. These
+new sources await CI. The three original Origin endpoints remain open.

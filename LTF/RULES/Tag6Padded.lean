@@ -70,10 +70,12 @@ private theorem checkedPair {t c : M} (check : Checked t c) :
 
 /-- The newer row carries logical tag zero. No assumption on its
 claimed output or on the old row is needed for the two priors. -/
-theorem context {ρ : Fin 6 → M} {head out args : M}
-    (source : ρ 3 = row out (one 0 (pair (num 0) args)) (pair head (num 0)))
-    (localCtx : SatCtx ρ (Time.localCtx r.plan)) :
-    SatCtx (ext (pair head (num 0)) ρ) Pieces.ctx := by
+theorem priors {ρ : Fin 6 → M} {head out args : M}
+    (source : ρ 3 = row out (one 0 (pair (num 0) args)) (pair head (num 0))) :
+    sat (ext (pair head (num 0)) ρ)
+        (F.Internal.Code.below (I.References.segmentValid truth)) ∧
+      sat (ext (pair head (num 0)) ρ)
+        (F.Internal.Code.below (I.Lines.valid truth)) := by
   have segments : sat (ext (pair head (num 0)) ρ)
       (F.Internal.Code.below (I.References.segmentValid truth)) := by
     apply (I.Lines.below_iff ρ _ _).mpr
@@ -90,6 +92,7 @@ theorem context {ρ : Fin 6 → M} {head out args : M}
       have first := (pair_inj eq).1
       have shape : pair entry tail = row out (one 0 (pair (num 0) args)) tail := by
         rw [← first]
+        rfl
       have proof := (I.Lines.prf (ext c (ext (pair entry tail) ρ))
         (.var 1) (.var 0)).mpr check
       have good := (Pieces.Logic.classify (ext c (ext (pair entry tail) ρ))
@@ -114,6 +117,13 @@ theorem context {ρ : Fin 6 → M} {head out args : M}
     intro t smaller
     exact Pieces.suffix ρ t
       ((I.Lines.below_iff ρ _ _).mp segments t smaller)
+  exact ⟨segments,suffixes⟩
+
+theorem context {ρ : Fin 6 → M} {head out args : M}
+    (source : ρ 3 = row out (one 0 (pair (num 0) args)) (pair head (num 0)))
+    (localCtx : SatCtx ρ (Time.localCtx r.plan)) :
+    SatCtx (ext (pair head (num 0)) ρ) Pieces.ctx := by
+  obtain ⟨segments,suffixes⟩ := priors source
   exact (((raise_iff (pair head (num 0))).mpr localCtx).cons suffixes).cons segments
 
 private theorem kRowCode (a b c : B.Fm) (p : B.Tape) :
@@ -130,6 +140,12 @@ private theorem singleSubstCode (x y : Nat) (a c : B.Fm) :
   simp only [B.single,B.tapeCode,B.Line.code,B.Rule.code,B.Origin.code,
     B.node,B.encList,id_eq,numCons]
   <;> rfl
+
+theorem failureShape :
+    (num (B.tapeCode SubstFailure.tape) : M) =
+      row (num SubstFailure.sentence.code)
+        (one 0 (three 6 (num 6) (num 7) (num (SubstFailure.subject 6).code))) (num 0) :=
+  singleSubstCode 6 7 (SubstFailure.subject 6) SubstFailure.sentence
 
 theorem shape :
     (num (B.tapeCode tape) : M) =
@@ -182,6 +198,7 @@ theorem noTrial (origin : Pieces.Origin (Pieces.Logic.tag 6))
   exact bad (soundCtx origin _ ctx tag)
 
 #print axioms checked
+#print axioms priors
 #print axioms context
 #print axioms countercontext
 end LTF.RULES.Tag6Padded
