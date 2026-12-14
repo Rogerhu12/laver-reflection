@@ -1,6 +1,7 @@
 import LTF.RULES.RankTailRepairFamily
 import LTF.RULES.RankTailOwnSafety
 import LTF.RULES.RankTailBatchRefutationCut
+import LTF.RULES.RankTailRefutationCompletion
 
 /-! The repaired relation has actual members. One original table
 satisfies the whole batch of own clauses. A uniform budget excludes
@@ -109,7 +110,8 @@ theorem initial
     exact (histories stage input original (pair c e) point).trans
       (oldRead c e formed typed (lt_of_lt_of_le point prefixRoom)).symm
   have raised : ResponsePrefixes.Raises h k columns q chosen old output :=
-    (FiniteRefutation.batchRaiseBits ranked chosenIn initialRead record).realizes
+    FiniteRefutation.RaiseBits.realizes
+      (FiniteRefutation.batchRaiseBits (columns := columns) ranked chosenIn initialRead record)
       (ranked chosen chosenIn) visible qRoom
       (fun c e _ _ point => reading c e (lt_of_lt_of_le point prefixRoom))
   refine ⟨output,input,goal,p,s,u,v,requestRoom,prefixRoom,

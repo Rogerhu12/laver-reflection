@@ -1257,3 +1257,40 @@ non-seed signed assertion then destroys the actual Mask. The same given
 joint table is retained using exact strict slices. These new sources are
 pending CI; the essential-parent extraction is still under development.
 All three original Origin targets remain open.
+
+## Actual c402b1b build repair and essential-parent extraction
+
+Archived Integration 49336808077/job 151820733627 compiled MinimalMask,
+Reach, ReachPath, the prior CoupledFamilies fix and Tag6Context. Three
+new roots remained: Pruned.mask accidentally resolved its own short name;
+ObservationKey omitted the actual patch degree at priorityRead;
+RepairInitial needed the defining RefutationCompletion import and an
+explicit RaiseBits.realizes call. These are repaired without changing
+any statement. Full acceptance remains 2b9d3be.
+
+Essential now extracts a specific retained universal parent and actual
+allowed/selected Next query when deleting a non-seed mark destroys a
+minimal Mask. The deleted assertion is at that exact updated assignment,
+inside the body cutoff and strict rank slice. Failure supplies a real
+checked countertable on the exact post-deletion slices. This is stronger
+than potential syntactic reachability, but its countertable is not silently
+assumed to have unasserted semantic atomic values.
+
+ReachEnvironment transports actual admissibility and gives an actual
+seed ancestor whose complete lookup data outside the fixed seed syntax
+window are unchanged. It does not bound newly written values.
+
+Tag6Padded/Accepted construct a checked two-row ordinary translation tape
+containing the old failed replacement row and prove original acceptance
+in arbitrary PA models. Tag6Trial separately proves the actual finalAt
+premise impossible for these coordinates: the zero-witness tautological
+payload is hit by every actual trial. Thus this accepted tape is not an
+Origin countermodel. No original context assumption has been discarded.
+New sources still await CI; all three original Origin goals remain open.
+
+The coordinator merged shared workflow revision cd67a7d through 0ba7f5b
+while this package was being prepared. This commit retains that entire
+shared update. README and tasks/README were reread at 0ba7f5b. The new
+workflow disables both kernel replay jobs; future acceptance records will
+report the checks actually run. The older 2b9d3be full replay evidence is
+historical and is not claimed for these new sources.

@@ -159,7 +159,7 @@ theorem Pruned.mask {seedP seedS : M}
     (part : Pruned h b p s seedP seedS u v) (source : Mask h b p s) :
     Mask h b u v := by
   obtain ⟨seed,reached,_,code,left,right⟩ := part
-  exact mask source code left right
+  exact _root_.LTF.RULES.RankTail.Dependency.mask source code left right
 
 theorem Pruned.keeps {seedP seedS : M}
     (part : Pruned h b p s seedP seedS u v)

@@ -24,7 +24,7 @@ theorem keyKept (predicate : Definable P)
   have actualRank : Degree d rank := same.symm ▸ otherRank
   have member : RankBoolean.Hull (S priority) d :=
     RankBoolean.base ⟨formed,rank,actualRank,lt_succ.mpr within⟩
-  have atVisible := priorityRead predicate invisible member typed point
+  have atVisible := priorityRead (degree := degree) predicate invisible member typed point
   have newSame :
       Truncate.Read (Terminal P h nodes priority degree chosen) c e ↔
         Truncate.Read (Terminal P h nodes priority degree chosen) d f :=
