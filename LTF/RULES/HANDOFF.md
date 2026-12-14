@@ -641,3 +641,16 @@ produces a complete GlobalFiniteTable through Truncate.complete, with
 real substitution, reflexivity and same-key coherence. The remaining
 satisfiability/conditional-demand argument is explicit, not an additional
 field hidden in the catalogue or mask. These sources await remote checks.
+
+## Actual conditional responses and the window-rule code
+
+RankTailConditionalResponses uses the same lower table throughout.
+A real positive major, literal freshness and the table's antecedent bit
+supply every selected descendant's raw instance/self consequent, with
+actual update, substitution and alias transport. The antecedent is not
+added as a support mark. RankTailWindowCut constructs one finite code
+for the actual rank-window rule requests and proves its satisfaction
+equivalent to all three original MajorWindow.Valid families. Neither
+result supplies the open preservation of simultaneous conditional
+demands under repeated cofactoring. The complete Joint step and Origins
+remain open; these sources are not yet remotely accepted.
