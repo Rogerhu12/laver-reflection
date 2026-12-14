@@ -41,6 +41,22 @@ and independent lower implication. Acceptance requires the closed
 recoder, the complete declaration audit and both kernel replays.
 The live queue records the accepted commit and run.
 
+## Structural alignment
+
+The `WitnessNormal*Index` modules read the original builders into small
+`Formula` constructors and compose index equalities at each binder.
+The seven alignment statements, `omegaSame`, `lowSame`, `highSame`,
+`domainSame`, `targetSame`, `chainSame` and `elementSame`, retain their
+exact types, as does the `dataSame` assembly. Their finite name bounds
+and index correspondences are discharged before constructing the
+original embedding tape. The proof conversion retains the original
+`u` and `d` and its induction over internal codes and tape lengths in
+arbitrary PA models.
+
+The constructor comparisons have compiled in the remote integration
+build. Package acceptance still requires the complete build, declaration
+and axiom audits, and both kernel replay gates at the same revision.
+
 ## Repaired intermediate identity
 
 The original `Iterate.addShape` asserted literal equality between
