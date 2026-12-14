@@ -464,6 +464,126 @@ theorem graphZero (d j z a : M) (ha : Drops a d (num 0))
 #print axioms claimBottom
 #print axioms graphZero
 
+
+open LTF.I.Translate.Internal (Operation opAt)
+open LTF.B.ArithGraph (Ternary AddGraph MulGraph PowGraph)
+
+private theorem highStrictNe {i j : M} (h : lt i j) : high i ≠ high j := by
+  intro eq
+  have id : i = j := add_right_cancel eq
+  subst j
+  exact lt_irrefl _ h
+
+theorem readLocalTwo (x y e : M) (f : B.Fm)
+    (hx : num 0 ≠ x) (hy₀ : num 0 ≠ y) (hy₁ : num 1 ≠ y) :
+    w.reads (loc 0 x (loc 1 y (num f.code))) e ↔
+      B.Fm.Holds w.mem
+        (B.Fm.setAt (B.Fm.setAt (w.env e) 0 (w.value e x)) 1 (w.value e y)) f := by
+  rw [w.readLoc 0 x _ _ hx,w.readLoc 1 y _ _ hy₁]
+  simp only [w.other _ _ (Ne.symm hy₀)]
+  rw [reads,Repair.sameCode (wfNumeral _),w.standard]
+  simp only [w.changeAt]
+
+theorem graphSucc (d j z a p v : M) (ha : Drops a d (num 0))
+    (fresh : LTF.I.Translate.Internal.Fresh d j z)
+    (hp : (w.numericReading k).graph p a (high j) v) :
+    (w.numericReading k).graph (LTF.I.Translate.Internal.succAt j z p) a z (S v) := by
+  intro e he
+  obtain ⟨i,rfl,di,ij⟩ := fresh
+  have dj := le_trans di (le_of_lt ij)
+  have first (x : X) : w.reads p (w.put e (high j) x) ↔ x = k.number v := by
+    rw [hp _ (w.envHigh k ha he dj x),w.here]
+  have next (x : X) :
+      w.reads (loc 0 (high j) (loc 1 (high i) (num (B.succAt 0 1).code)))
+        (w.put e (high j) x) ↔ G.Next w.mem x (w.value e (high i)) := by
+    rw [w.readLocalTwo _ _ _ _ (scratchSmall j 0 (by decide))
+      (scratchSmall i 0 (by decide)) (scratchSmall i 1 (by decide)),B.holds_succAt]
+    change G.Next w.mem (w.value (w.put e (high j) x) (high j))
+      (w.value (w.put e (high j) x) (high i)) ↔ _
+    rw [w.here,w.other _ _ (highStrictNe ij)]
+  simp only [LTF.I.Translate.Internal.succAt,w.readInternalSome,w.readInternalBoth,first,next]
+  constructor
+  · rintro ⟨_,rfl,h⟩
+    exact k.ext _ _ fun x => (h x).trans (k.increase v x).symm
+  · intro h
+    refine ⟨_,rfl,?_⟩
+    rw [h]
+    exact k.increase v
+
+/-- The arithmetic graph uses the old output and the two fresh operand
+slots in one environment. Both operand writes preserve the old input. -/
+theorem graphOperation (g : Ternary) (f : M → M → M) (R : X → X → X → Prop)
+    (sem : ∀ s : Nat → X, B.Fm.Holds w.mem s (g (j := 3) 0 1 2).body ↔
+      R (s 0) (s 1) (s 2))
+    (law : ∀ i j x, R (k.number i) (k.number j) x ↔ x = k.number (f i j)) :
+    Operation (w.numericReading k) g f := by
+  intro d j z a p q v u ha fresh hp hq e he
+  obtain ⟨i,rfl,di,ij⟩ := fresh
+  have dj := le_trans di (le_of_lt ij)
+  rw [opAt,w.readTwoNumeric k _ ha he dj hp hq]
+  let E := w.put (w.put e (high j) (k.number v)) (high (S j)) (k.number u)
+  change w.reads (loc 0 (high j) (loc 1 (high (S j))
+    (loc 2 (high i) (num (g (j := 3) 0 1 2).body.code)))) E ↔ _
+  rw [w.readLocalThree _ _ _ _ _
+    (scratchSmall j 0 (by decide)) (scratchSmall (S j) 0 (by decide))
+    (scratchSmall (S j) 1 (by decide)) (scratchSmall i 0 (by decide))
+    (scratchSmall i 1 (by decide)) (scratchSmall i 2 (by decide)),sem]
+  change R (w.value E (high j)) (w.value E (high (S j))) (w.value E (high i)) ↔ _
+  have left : w.value E (high j) = k.number v := by
+    unfold E
+    rw [w.other _ _ (highStepNe j),w.here]
+  have right : w.value E (high (S j)) = k.number u := w.here _ _ _
+  have old : w.value E (high i) = w.value e (high i) := by
+    unfold E
+    rw [w.other _ _ (highStrictNe (lt_trans ij (lt_succ_self j))),
+      w.other _ _ (highStrictNe ij)]
+  rw [left,right,old,law]
+
+theorem graphPlus (C : w.NumberCopy k) :
+    Operation (w.numericReading k) B.ArithGraph.addition add :=
+  w.graphOperation k _ _ (AddGraph w.mem)
+    (fun _ => B.ArithGraph.holds_addition (m := 3) 0 1 2) C.addition
+
+theorem graphTimes (C : w.NumberCopy k) :
+    Operation (w.numericReading k) B.ArithGraph.multiplication mul :=
+  w.graphOperation k _ _ (MulGraph w.mem)
+    (fun _ => B.ArithGraph.holds_multiplication (m := 3) 0 1 2) C.multiplication
+
+theorem graphPower (C : w.NumberCopy k) :
+    Operation (w.numericReading k) B.ArithGraph.exponentiation pow :=
+  w.graphOperation k _ _ (PowGraph w.mem)
+    (fun _ => B.ArithGraph.holds_exponentiation (m := 3) 0 1 2) C.exponentiation
+
+/-- The bounded Horn reading uses all of its actual local laws on this
+single numeric layout. No unbounded-prefix law is asserted here. -/
+theorem numericMatrixLaws (C : w.NumberCopy k) :
+    BoundedReading.MatrixLaws (w.numericReading k) where
+  var := fun l i _ z a v ha _ hv => w.graphVar k l i a z v ha hv
+  zero := w.graphZero k
+  succ := w.graphSucc k
+  plus := w.graphPlus k C
+  times := w.graphTimes k C
+  power := w.graphPower k C
+  eq := w.claimRelationEq k C
+  mem := w.claimRelationMem k C
+  imp := fun _ _ _ _ _ hp hq => w.claimImp k hp hq
+  both := fun _ _ _ _ _ hp hq => w.claimBoth k hp hq
+  bot := w.claimBottom k
+  all := w.claimBoundAll k C
+  ex := w.claimBoundEx k C
+
+theorem numericHit (C : w.NumberCopy k) {t c p e : M}
+    (row : LTF.I.Translate.PAInd.Derived LTF.I.Translate.program
+      (LTF.I.Translate.PAInd.matrixRow c t p))
+    (slots : w.NumericSlots k e t) (yes : w.reads p e) :
+    LTF.I.Translate.PrefixPA.Accept t c (num 0) :=
+  w.matrixFromSlots k (w.numericMatrixLaws k C) row slots yes
+
+#print axioms graphSucc
+#print axioms graphOperation
+#print axioms numericMatrixLaws
+#print axioms numericHit
+
 #print axioms lengthUnique
 #print axioms layoutExtend
 #print axioms layoutTail
