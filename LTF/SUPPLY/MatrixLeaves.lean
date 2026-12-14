@@ -1,6 +1,7 @@
 import LTF.SUPPLY.OutputLeaf
 import LTF.SUPPLY.BooleanValues
 import LTF.H6.FreeIntro
+import LTF.H6.Binding
 
 /-! A common value for each primitive leaf of an internal matrix.
 Unrelated leaves retain their positive reading. The construction

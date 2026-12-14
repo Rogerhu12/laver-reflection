@@ -154,6 +154,10 @@ private theorem answerAt (e : Fin 10 → M) (t p : T) :
     Good invariant (val e (nodeT 6 [t,p])) ↔ True :=
   answer_iff invariant (val e t) (val e p)
 
+private theorem evalValue (e : Fin 10 → M) (t d j z p : I.Program.T) :
+    val e (value t d j z p) =
+      termRow (val e t) (val e d) (val e j) (val e z) (val e p) := rfl
+
 private theorem evalEx (e : Fin 10 → M) (i p : T) :
     val e (exF i p) = someAt (val e i) (val e p) := rfl
 
@@ -170,12 +174,12 @@ private theorem stableBinary (tag : Nat) (g : B.ArithGraph.Ternary)
       TermSound b d (S (S j)) (high (S j)) q →
       ∀ z, TermSound (node tag a b) d j z (opAt g j z p q)) :
     Stable (Good (invariant (M := M))) (LTF.I.Translate.binary tag g) := by
-  change ∀ e : Fin 10 → M,
-    Good invariant (termRow (e 0) (e 2) (S (S (e 3))) (high (e 3)) (e 5)) →
-    Good invariant (termRow (e 1) (e 2) (S (S (e 3))) (high (S (e 3))) (e 6)) →
-    Good invariant (termRow (node tag (e 0) (e 1)) (e 2) (e 3) (e 4)
-      (opAt g (e 3) (e 4) (e 5) (e 6)))
   intro e left right
+  change Fin 10 → M at e
+  dsimp only [LTF.I.Translate.binary,LTF.I.Program.two] at left right ⊢
+  simp only [evalValue,evalEx,evalAnd,evalLoc] at left right ⊢
+  change Good invariant (termRow (node tag (e 0) (e 1)) (e 2) (e 3) (e 4)
+    (opAt g (e 3) (e 4) (e 5) (e 6)))
   exact (term_iff invariant _ _ _ _ _).mpr
     (h (j := e 3) ((term_iff invariant _ _ _ _ _).mp left)
       ((term_iff invariant _ _ _ _ _).mp right) (e 4))
