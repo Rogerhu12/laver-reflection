@@ -78,7 +78,7 @@ def Closed (L : Series T h H l) (P : Slots T h M) (r : M) (u : M → Prop) :=
   ∀ a b, Reach L P r a b → u a → u b
 
 def Rep (L : Series T h H l) (A : Prefix P r) (u : M → Prop) :=
-  ∀ {i j x}, Active L P r i j x → (u (addr i j x) ↔ A.holds x (image T j (L.col i)))
+  ∀ ⦃i j x⦄, Active L P r i j x → (u (addr i j x) ↔ A.holds x (image T j (L.col i)))
 
 variable {U V : M → Prop} {A : Prefix P r}
 

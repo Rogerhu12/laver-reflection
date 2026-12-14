@@ -84,7 +84,7 @@ theorem rep (hd : lt d H) (hc : lt c d) :
 
 theorem repNeg (hd : lt d H) (hc : lt c d) :
     Rep L (hull L P (le_of_lt (affordable hd hc)) (Pos v c)).deny (Neg v c) :=
-  ((g.rep hd hc).deny (succ_le_of_lt (affordable hd hc))).change (g _ hc).2.2
+  Rep.change (Rep.deny (g.rep hd hc) (succ_le_of_lt (affordable hd hc))) (g _ hc).2.2
 
 theorem neg (hc : lt c d) (f : Active L P (S (depth c)) i j x) :
     Neg v c (addr i j x) ↔ Denied L P (S (depth c)) (Pos v c) (addr i j x) :=

@@ -1,4 +1,5 @@
 import LTF.TOP3.NameImage
+import LTF.A.DefTerm
 
 /-! T3-R. Moving an arbitrary name across an order map of the
 bounded ordinal blocks. There is no standardness assumption on
@@ -18,8 +19,9 @@ private theorem image (f : Faithful R) (na : normal a) (l : lt m d)
   let P := fun y => ∃ x, bit a x ∧ Move R x y
   have dm := moveDef f.defin
   have dp : Definable P := by
-    unfold P bit pair S
-    definable
+    unfold P Definable
+    exact dp_ex (dp_and (dp_bit (dt_const a) (dt_var 0))
+      (app₂ dm (dt_var 0) (dt_var 1)))
   have good : ∀ y, P y → Depth v m y := by
     rintro y ⟨x,h,t⟩
     obtain ⟨z,e,q⟩ := ih x h
@@ -43,8 +45,10 @@ theorem moveTotal (f : Faithful R) (l : le u v)
   have dv := depthDef v
   have dm := moveDef f.defin
   have dp : Definable P := by
-    unfold P
-    definable
+    unfold P Definable
+    exact dp_all (dp_imp (app₂ du (dt_var 1) (dt_var 0))
+      (dp_ex (dp_and (app₂ dm (dt_var 1) (dt_var 0))
+        (app₂ dv (dt_var 2) (dt_var 0)))))
   have t : P d := by
     apply strong_induction_on d dp
     intro n ih x h
@@ -60,8 +64,9 @@ theorem moveFixed (dr : Definable₂ R) (ordinals : ∀ i, lt i u → R i i)
   have du := depthDef u
   have dm := moveDef dr
   have dp : Definable P := by
-    unfold P
-    definable
+    unfold P Definable
+    exact dp_all (dp_imp (app₂ du (dt_var 1) (dt_var 0))
+      (app₂ dm (dt_var 0) (dt_var 0)))
   have t : P d := by
     apply strong_induction_on d dp
     intro n ih x h
