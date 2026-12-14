@@ -57,7 +57,7 @@ theorem norm_change (p : Formula) (n : Nat) (ρ : Nat → Nat) (x y : Nat)
     exact congrArg Formula.neg (ih n ρ h)
   | imp p q ih jh =>
     have hs : p.allowed x y = true ∧ q.allowed x y = true :=
-      Bool.and_eq_true.mp h
+      Bool.and_eq_true_iff.mp h
     exact congrFormula Formula.imp (ih n ρ hs.1) (jh n ρ hs.2)
   | all k p ih =>
     by_cases kx : k = x
