@@ -1,5 +1,6 @@
 import LTF.DESCENT.ActualMatrix
 import LTF.I.ReadingDef
+import LTF.TOP3.NumeralArithmetic
 
 /-! The only arithmetic comparison needed on the upper interpretation
 is for one bounded matrix, fixed by the original block and parameters.
@@ -451,3 +452,51 @@ theorem matrix (L : MatrixLaws R) (hd : Coded R) {c d p : M}
 #print axioms boundedDefined
 #print axioms matrix
 end LTF.DESCENT.BoundedReading
+
+namespace LTF.DESCENT.World
+open LTF.A.Model LTF.TOP3
+variable {M X : Type} [Ops M] [IsPA M] (w : World M X)
+
+theorem sameNumerals (k : w.NumberOps) {a : I.Levels} {ρ : Fin 8 → M}
+    {R : Reading a ρ w.mem} (N : R.Numbers)
+    (link : ∀ d x, R.link d x ↔ w.read d = x) (i : M) :
+    k.number i = N.obj i := by
+  obtain ⟨q,dq,hq⟩ := N.linkDef
+  let P := fun i => k.number i = N.obj i
+  have test (i : M) : P i ↔ ∃ u, w.Digit i u ∧ q i u := by
+    constructor
+    · intro eq
+      obtain ⟨u,hu⟩ := k.total i
+      exact ⟨u,hu,(hq i u).mpr ((link u _).mpr ((k.value hu).symm.trans eq))⟩
+    · rintro ⟨u,hu,hn⟩
+      exact (k.value hu).trans ((link u _).mp ((hq i u).mp hn))
+  have dp : Definable P := by
+    unfold Definable
+    simp only [test]
+    apply dp_ex
+    exact dp_and (app₂ w.digitDef (dt_var 1) (dt_var 0))
+      (app₂ dq (dt_var 1) (dt_var 0))
+  have base : P (num 0) := by
+    apply k.ext
+    intro z
+    exact iff_of_false (k.first z) (N.zero z)
+  have step (j : M) (h : P j) : P (S j) := by
+    apply k.ext
+    intro z
+    have left := k.increase j z
+    change k.number j = N.obj j at h
+    rw [h] at left
+    exact left.trans (N.succ j z).symm
+  exact induction_on i dp base step
+
+theorem numberPresentation (k : w.NumberOps)
+    (adjoin : Critical.Adjoin w.mem) :
+    ∃ a ρ, ∃ R : Reading (M := M) a ρ w.mem, ∃ N : R.Numbers,
+      (∀ d x, R.link d x ↔ w.read d = x) ∧ ∀ i, k.number i = N.obj i := by
+  obtain ⟨a,ρ,R,link⟩ := w.presentation
+  obtain ⟨N⟩ := Reading.Numbers.existsAt R k.zero (fun h => k.ext _ _ h) adjoin
+  exact ⟨a,ρ,R,N,link,fun i => w.sameNumerals k N link i⟩
+
+#print axioms sameNumerals
+#print axioms numberPresentation
+end LTF.DESCENT.World
