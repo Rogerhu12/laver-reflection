@@ -36,7 +36,7 @@ theorem activePair (a : Active L P r i j x) (d : Active L P r i j y) :
   ⟨a.1,a.2.1,a.2.2.1,_,_,rfl,a.2.2.2,d.2.2.2⟩
 
 def Reads (L : Series T h H l) (A : Relation P r) (U : M → Prop) :=
-  ∀ {i j x y}, Active L P r i j x → Active L P r i j y →
+  ∀ ⦃i j x y⦄, Active L P r i j x → Active L P r i j y →
     (U (addr i j (pair x y)) ↔ A.holds (x,y) (image T j (L.col i)))
 
 theorem Reads.rep (d : Reads L A U) : Rep L (packed A) U := by

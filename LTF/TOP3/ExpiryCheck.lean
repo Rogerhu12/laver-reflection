@@ -76,6 +76,7 @@ theorem requestDef (T : Table s t) (h : M) : Definable₄ (Request T h) := by
     | apply dp_iff
     | apply dp_lt
     | apply dp_eq
+    | apply dt_pair
     | apply dt_add
     | apply dt_const
     | apply dt_var

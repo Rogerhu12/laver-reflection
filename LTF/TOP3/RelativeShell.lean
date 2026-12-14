@@ -44,7 +44,8 @@ theorem fixShell (o : Original P raw rank) (pos : lt (num 0) h)
     (o.step (d.member a e) w k).symm.trans (r.fixed l (d.member a e) (d.child e) w k)
   rw [o.step a w k]
   have f := Names.action pos a w k
-  apply H6.Names.extensional f.2.2.real a.2.real
+  have up := T.act_ge (le_of_lt a.1) j
+  apply H6.Names.extensional f.2.2.real (a.2.mono up up).real
   intro z
   constructor
   · intro t

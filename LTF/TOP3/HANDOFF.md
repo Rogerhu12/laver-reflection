@@ -45,13 +45,15 @@ Extensional equality across layers, its arithmetic bridge, compatible replacemen
 
 ## Active combined candidate
 
-integration/TOP-3-graded now combines graded repairs with replacement c3e8659dd2d26f9537323952b72c225f33f0edf5 (including semantic ed9eb3d4fb24fead016082bd04b7c5a9dc7bfb70), plus ten Age and twenty Syntax modules. All additions were source-reviewed; full CI is pending. Exact statements and exclusions remain in OPEN_SEMANTICS.md.
+integration/TOP-3-graded now combines graded repairs with replacement c3e8659dd2d26f9537323952b72c225f33f0edf5 (including semantic ed9eb3d4fb24fead016082bd04b7c5a9dc7bfb70), plus ten Age, fifteen Stack/Rank and twenty-seven Syntax modules. All additions were source-reviewed; full CI is pending. Exact statements and exclusions remain in OPEN_SEMANTICS.md.
 
-Combined 79b140d7 run 49345661619/job151852642251 failed at SyntaxTower, RelativeBox, RelativeShell and ExpiryIndex. This revision supplies explicit definable graph parameters, expands unique existence, and disambiguates Names predicates and Matrix.Written. Earlier Ground/Transit/Index repairs compiled. Previous isolated builds do not certify this revision.
+Latest completed candidate 44c6399a run 49347382543/job151858885909 failed at RelativeShell, RelativeLocation, SyntaxBand and ExpiryCheck. This revision raises both old-domain bounds together, uses strict implicit indices for Reads, writes the definable least-search relation explicitly, and supplies the pair term constructor. All earlier base repairs passed; this combined revision still awaits CI.
 
 Tower/Readable remains subject to 2*m<H. LayerCode and Expiry construct real restricted names and Mirror representatives, but their allowance s-(E-U) is not H/2. Look separates numerals; Scale/Readable needs 2*m+1<H. Actual replA/uniqA is now read from one literal Good table with its WF matrix; noConflictAt pays 23 steps and rejects Scale membership denial. It is not full mixed-table replacement Valid.
 
 Age.actualStart constructs the same selected trial, full LayerCode hierarchy, Look/Readable and a PA-coded synchronized clock. Guard3 and countdown2^(n+3) fit under 2^(n+4)<=d+256; four steps always fit. Syntax bounds actual depth and checked segments, codes finite constructor/equality profiles, and transfers Binary.Valid between equal records at the same price and times, including binders and junk leaves. Six further modules count first appearances of profiles by actual PA induction. Syntax.onTable gives price o+4*count(2*peak d), retaining the common actual singleton-origin price o. Neither full age-table syntax nor total original payment follows. Command.depth and depthLeaf are unchanged.
+
+Stack.frame/ordered/available/projects are constructed for every PA-internal guard depth; Rank gives actual two-sign structural ranks. Syntax.selectedPeak derives peak(d)>=9 directly from the original selected embedding occurrence. Syntax.stackReady and fitsTime retain explicit terminal/origin/inference prices, each bounded by the profile count; no full-price conclusion follows without those bounds.
 
 Extensionality, compatible full separation/replacement, mixed arithmetic-source rejection, origin payments and fixed high remain open. No T18–T29 delivery.
 

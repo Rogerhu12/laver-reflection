@@ -29,7 +29,9 @@ private theorem least (k c : M) : ∃ r, Fits k c r ∧ ∀ i, Fits k c i → le
   let A := fun n => (∃ x, lt x n ∧ P x) → ∃ x, P x ∧ ∀ y, P y → le x y
   have d : Definable A := by
     unfold Definable A le
-    definable
+    exact dp_imp (dp_ex (dp_and (dp_lt (dt_var 0) (dt_var 1)) (app₁ f (dt_var 0))))
+      (dp_ex (dp_and (app₁ f (dt_var 0)) (dp_all (dp_imp (app₁ f (dt_var 0))
+        (dp_or (dp_lt (dt_var 1) (dt_var 0)) (dp_eq (dt_var 1) (dt_var 0)))))))
   have l : le c (add k (add c c)) := le_trans (le_add_right c c) (le_add_left ..)
   have low : lt c (tower (index k c)) :=
     lt_of_lt_of_le (lt_succ.mpr l) (towerLow _)
