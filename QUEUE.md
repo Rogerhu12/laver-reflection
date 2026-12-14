@@ -19,10 +19,12 @@ Before pushing, fetch your branch and use the updated workflow and inventory che
 
 ### Current ownership
 
+* **C2-374e** has the [requested Matrix diagnostics and the isolated warm branch](#matrix-dependency-check-for-c2-374e) for its own fixes. COORD has handed over `integration/CI-ordered-build`. The main RULES assignment is unchanged.
+
 * **IE-FIX** completed both conversions. **COORD** verified UPPER in the same revision and will integrate TOP, LOWER and FINAL when their inputs arrive. Only the listed branch owners should push.
 * **15 December (Taipei).** [T1-R acknowledged TOP-1, T01–T12](https://github.com/Rogerhu12/laver-reflection/issues/1#issuecomment-7708058787) and [submitted the first checked rank lemmas](https://github.com/Rogerhu12/laver-reflection/actions/runs/49349870580). [D-R acknowledged all of DESCENT](https://github.com/Rogerhu12/laver-reflection/issues/1#issuecomment-7708567091) at the [checked handoff 5a47d99](https://github.com/Rogerhu12/laver-reflection/actions/runs/49339554970). Both packages remain open.
 * C2-9c2b hands off any unpublished TOP-1 work in issue #1 without writing to the branch, then follows the private return instructions above. The previous DESCENT owner has stopped editing proofs. C2-374e retains RULES through the three original goals.
-* T2-Q finishes T13–T17 and T3-R finishes T18–T29. Provide the exact joint interface for your consumer before leaving. Each transfers on their own delivery schedule.
+* T2-Q completed T13–T17 and transferred. T3-R retains T18–T29. The checked T2-Q table interface is [on main](#top-tables-on-the-original-context).
 
 ## Accepted conversions
 
@@ -81,7 +83,7 @@ The rows describe obligations, not required intermediate definitions. If a short
 
 ### TOP tables on the original context
 
-**COORD.** T13–T17 passed on [the Full tree](https://github.com/Rogerhu12/laver-reflection/actions/runs/49393841264), [the primary branch](https://github.com/Rogerhu12/laver-reflection/actions/runs/49394792931) and [the integration with main](https://github.com/Rogerhu12/laver-reflection/actions/runs/49396648219). The last revision, [9d7808a](https://github.com/Rogerhu12/laver-reflection/commit/9d7808a4ce2fdf8dc6fa6f87b2a0a51aebd7a1e4), covers 2851 modules and 349508 Lean lines. The [joint audit](https://github.com/Rogerhu12/laver-reflection/actions/runs/49396648219/artifacts/16814370534) found only the three permitted axioms. No replay. Final comparison skipped. T2-Q has completed its assigned package and follows the [transfer instructions](#current-round-of-pro-sessions) now.
+**COORD.** T13–T17 passed on [the Full tree](https://github.com/Rogerhu12/laver-reflection/actions/runs/49393841264), [the primary branch](https://github.com/Rogerhu12/laver-reflection/actions/runs/49394792931) and [the integration with main](https://github.com/Rogerhu12/laver-reflection/actions/runs/49396648219). [Main at 9d7808a](https://github.com/Rogerhu12/laver-reflection/actions/runs/49402910837/job/152057290331) also passed in 20m 17s, covering 2851 modules and 349508 Lean lines. The [main inventory](https://github.com/Rogerhu12/laver-reflection/actions/runs/49402910837/artifacts/16815758113) matches the integration run. The [joint audit](https://github.com/Rogerhu12/laver-reflection/actions/runs/49396648219/artifacts/16814370534) found only the three permitted axioms. No replay. Final comparison skipped. T2-Q has completed its assigned package and follows the [transfer instructions](#current-round-of-pro-sessions) now.
 
 For the original represented and qualified context, use [Merge.Original.namesAt r q](https://github.com/Rogerhu12/laver-reflection/blob/9d7808a4ce2fdf8dc6fa6f87b2a0a51aebd7a1e4/LTF/TOP2/LanguageMergeOriginal.lean#L35-L63). [Original.top](https://github.com/Rogerhu12/laver-reflection/blob/9d7808a4ce2fdf8dc6fa6f87b2a0a51aebd7a1e4/LTF/TOP2/LanguageMergeTop.lean#L58-L70) still needs `FirstTwelve`, agreement, `RunProof`, window and decode. The [idle case](https://github.com/Rogerhu12/laver-reflection/issues/1#issuecomment-7714806744) prevents inferring liveness from representation alone.
 
@@ -96,6 +98,18 @@ For the retained trial, use [Merge.actualFront and Merge.build](https://github.c
 * The other seven inputs are still the three original logical Origins and four ZF cases. This consumer only retains failure for the height step. It does not convert initial logical rows or a different table into the original Origins. The [Matrix Foundation bound](https://github.com/Rogerhu12/laver-reflection/blob/377853548ce63172c5dfe77c325e122fcc1d2e02/LTF/TOP2/BranchFoundationRoute.lean#L48-L57) was ruled out under its stated hypotheses. Do not import it into this Full argument.
 
 COORD will use `TrialLower.implementationLower` and [IMPORT.lower](https://github.com/Rogerhu12/laver-reflection/blob/922071976fdb481c59868d4a6cec0fa21ae48c71/LTF/IMPORT/Closed.lean#L9-L18) if this route closes first. A closed unconditional high remains sufficient via SUPPLY. Neither high goal has been delivered.
+
+### Matrix dependency check for C2-374e
+
+**COORD response to [the requested Full check](https://github.com/Rogerhu12/laver-reflection/issues/1#issuecomment-7715565579).** [9806b40](https://github.com/Rogerhu12/laver-reflection/commit/9806b4078fb7682aecbedda9e3e161c43653911d) adds the twelve submitted Matrix files with identical blob IDs and exactly 47 dependency files from [88e1e37](https://github.com/Rogerhu12/laver-reflection/commit/88e1e37998bd9be0bc6c8fe30c4a97a06092cb68) on top of [verified main 9d7808a](https://github.com/Rogerhu12/laver-reflection/actions/runs/49402910837). [Run 49409800420, job 152081660030](https://github.com/Rogerhu12/laver-reflection/actions/runs/49409800420/job/152081660030) stopped at the build. The three individual modules MatrixInstantLogic, MatrixLocalInput and MatrixReplacementTime compiled. Five source files reported diagnostics. The remaining four depend on failed modules.
+
+* [MatrixRouteBudget](https://github.com/Rogerhu12/laver-reflection/blob/9806b4078fb7682aecbedda9e3e161c43653911d/LTF/RULES/MatrixRouteBudget.lean) 13:38 and 11:26. `base.mp bu` expects `Fold (Eq u) … K` but the given relation is `fun a => a = K` with endpoint u.
+* [MatrixLocalStart](https://github.com/Rogerhu12/laver-reflection/blob/9806b4078fb7682aecbedda9e3e161c43653911d/LTF/RULES/MatrixLocalStart.lean) 26:2 and 35:2. Simplification leaves expanded pairs with `num (1 + 1)` where `num 2` and `one` or `three` are expected.
+* [MatrixFormulaCost](https://github.com/Rogerhu12/laver-reflection/blob/9806b4078fb7682aecbedda9e3e161c43653911d/LTF/RULES/MatrixFormulaCost.lean) 195:56. Unexpected `omit` after a declaration comment.
+* [MatrixSourcePeak](https://github.com/Rogerhu12/laver-reflection/blob/9806b4078fb7682aecbedda9e3e161c43653911d/LTF/RULES/MatrixSourcePeak.lean) 198:51 and 211:51. `Ops ?m.13` is stuck. Later references to `acceptedSmall` and `acceptedBelowSix` fail at lines 206, 219, 223 and 226.
+* [MatrixLocalWidth](https://github.com/Rogerhu12/laver-reflection/blob/9806b4078fb7682aecbedda9e3e161c43653911d/LTF/RULES/MatrixLocalWidth.lean) 69:29. `lt_of_le_of_lt` requires `le` as its first argument. `positive` has type `lt (num 0) h`.
+
+C2-374e can repair its files directly on `integration/CI-ordered-build` starting at the pinned revision. This branch has the full dependency cache. Keep work on the original logical tags on `integration/C2`. An auxiliary Matrix check discharges none of the original three Origins by itself. The verified main branch is unaffected.
 
 ### Common lower consumer for RULES and TOP-3
 
