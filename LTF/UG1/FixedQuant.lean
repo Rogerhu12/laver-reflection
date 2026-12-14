@@ -17,18 +17,18 @@ def matchesAt : List Nat → Formula → Formula → Bool
   | n::ns, all k f, b => f.allowed k n && matchesAt ns (f.change k n) b
   | _::_, _, _ => false
 
-def useAt (ys : List Nat) (d : Seq Γ p) (ok : matchesAt ys p q = true) : Seq Γ q := by
-  match ys with
-  | [] =>
-    have h : p = q := of_decide_eq_true ok
+def useAt : (ys : List Nat) → {p : Formula} → Seq Γ p →
+    matchesAt ys p q = true → Seq Γ q
+  | [], a, d, ok => by
+    have h : a = q := of_decide_eq_true ok
     exact h ▸ d
-  | n::ns =>
-    match p with
-    | .all k f =>
-      have u := Bool.and_eq_true_iff.mp ok
-      exact useAt ns (d.inst n u.1) u.2
-    | .eq _ _ | .mem _ _ | .neg _ | .imp _ _ => simp [matchesAt] at ok
-termination_by structural ys
+  | n::ns, .all k f, d, ok => by
+    have u := Bool.and_eq_true_iff.mp ok
+    exact useAt ns (p := f.change k n) (d.inst n u.1) u.2
+  | _::_, .eq _ _, _, ok
+  | _::_, .mem _ _, _, ok
+  | _::_, .neg _, _, ok
+  | _::_, .imp _ _, _, ok => by simp [matchesAt] at ok
 
 def updateInterface := all 50 (all 51 (all 52 (all 53 (imp (maps 50 6 51)
   (imp (mem 52 6) (imp (mem 53 51) (ex 40
