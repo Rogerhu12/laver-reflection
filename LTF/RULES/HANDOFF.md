@@ -1085,3 +1085,19 @@ The archived 06785d3 log failed on GapPatch's inferred field notation
 for RankBoolean.mono and ReadyRefutation's unqualified Queries, which
 resolved to H6.Queries. Both now use their exact namespaces; the same
 mono spelling is repaired in GapBatch. No statement is weakened.
+
+## Actual consumers of the fixed response batch
+
+PinnedBatchCut consumes one real batchAnswer in the unchanged family.
+The original chosen key is proved to belong to the complete batch from
+its actual pinned response; all batch keys fit the original key bound.
+Its certificate consumer obtains the same literal higher Used-0 source,
+with both source code and old reading supplied by the same actual Mask.
+No independent catalogue truth or negative-exclusion premise is added.
+
+PinnedGapBatch consumes the actual least source-degree gap, the complete
+batch and its one actual continuation. After fixing point/value windows,
+it constructs a real bounded reading of that table and proves all seeded
+same-degree parent bodies simultaneously true at their actual Next updates.
+This supplies bounded parent responses; it does not yet close the full
+conditional cut or the three exact Origin goals.
