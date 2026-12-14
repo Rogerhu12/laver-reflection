@@ -1,4 +1,5 @@
 import LTF.TOP3.Leaf
+import LTF.I.ReferenceSegment
 
 /-! T3-R. Reading a positive reference after the older part of a
 clean tape is extended. Both indices and tape lengths may be nonstandard.

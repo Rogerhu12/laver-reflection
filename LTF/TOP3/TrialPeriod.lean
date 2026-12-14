@@ -84,7 +84,10 @@ theorem periodMatrix (h : Table s c) (a : Act s c (num 1) t v)
   simp only [matrix,certF,BForm.toForm,sat_and]
   refine ⟨tab.1,tab.2.2.1,tab.2.2.2,not_lt_of_le (pow_le_pow_two lim),?_⟩
   intro u hu pos zero
-  exact noReturn h a (lt_of_lt_of_le hu (pow_le_pow_two b)) pos zero
+  have z : Entry s c (num 1) u (num 0) :=
+    (sat_entry (ext u (ext c (ext s (ext k Fin.elim0)))) (.var 2) (.var 1)
+      (.num 1) (.var 0) (.num 0)).mp zero
+  exact noReturn h a (lt_of_lt_of_le hu (pow_le_pow_two b)) pos z
 
 /-- Read the last step of the original orbit. The input is at least
 the requested count, even in a nonstandard PA model. -/

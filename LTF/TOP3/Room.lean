@@ -23,7 +23,8 @@ def Room (e p b : M) :=
 
 theorem init (p b : M) : ∃ e, Room e p b := by
   let y := Names.ord (num 0) (add b (num 1))
-  let h := Assignment.admissibleNil (D := names (num 0)) (Assignment.defaultDomain (num 0))
+  have h : Admissible (names (num 0)) (num 0 : M) :=
+    Assignment.admissibleNil (Assignment.defaultDomain (num 0 : M))
   obtain ⟨e,he,ae⟩ := Assignment.changeIn h (Names.finite_dom (add b (num 1)) (num 0)) (S p)
   refine ⟨e,ae,S p,y,lt_succ_self _,he.1,?_,?_⟩
   · exact lt_of_le_of_lt (le_add_left _ _) (snd_lt_pair _ _)

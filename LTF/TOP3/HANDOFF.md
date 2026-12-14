@@ -30,8 +30,13 @@ This candidate includes the twenty original-host files from
 ee39431c76bade560395d7bc17db74d57112f423, whose separate
 [run 49298966547](https://github.com/Rogerhu12/laver-reflection/actions/runs/49298966547)
 remains preserved, and adds 27 arithmetic game and compiler modules.
-The new sources have been read and independently reviewed; their own
-complete CI is still required. No budget, input or checking exclusion
+The first full candidate e3cbc4d079bb3dd26453d6c5500605d50f877bb3,
+[run 49302658402](https://github.com/Rogerhu12/laver-reflection/actions/runs/49302658402),
+failed compilation. This follow-up fixes the missing reference-segment
+import, a substituted equality, the actual entry decoder and a model
+annotation. Row-height bounds now use a generic singleton lemma and
+small tree simplification, avoiding evaluation of enormous codes.
+Complete CI is still required. No budget, input or checking exclusion
 has been changed.
 
 ## Accepted transfer and critical interface

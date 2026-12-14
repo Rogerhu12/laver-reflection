@@ -115,8 +115,8 @@ theorem atSlot (f : Inst.Valid (pair k (num 0)) s) (g : Inst.Valid a t)
     rw [he] at lt'
     exact (lt_irrefl l lt').elim
   have he : d = l := (node_inj id).2.1
-  subst l
-  have j0 : j = num 0 := add_left_cancel (e.symm.trans (add_zero _).symm)
+  have j0 : j = num 0 :=
+    add_left_cancel (e.symm.trans (he.symm.trans (add_zero _).symm))
   subst j
   have mk : m = k := gets_unique read (gets_first ..)
   subst m
