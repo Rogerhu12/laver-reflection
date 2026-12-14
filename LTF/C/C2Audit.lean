@@ -1,8 +1,10 @@
 import LTF.C.GeometryReduced
 import LTF.C.RecognitionEmptyPool
+import LTF.C.Complete
+import LTF.C.ClosedUpper
 
 /-! Literal checks of the guarded source, the closed local ZF rules,
-the reduced input and the original upper tape consumer. -/
+the closed segment, the reduced input and the original upper tape consumer. -/
 namespace LTF.C.Hilbert.C2.Audit
 open Formula
 open Recognition
@@ -55,6 +57,25 @@ example : Checked (closed
 
 #print axioms Junk.emptyIff
 #print axioms Junk.emptyIffChecked
+
+example : Tree Direct.segmentInput := Closed.tree
+example : Checked Direct.segmentInput := Closed.segment
+example : B.UpperInput := Closed.upper
+example : B.check .zf Closed.segment.val (toB Direct.segmentInput) = true :=
+  Closed.accepted
+example : B.uses Closed.segment.val = [] := Closed.pure
+example :
+    Closed.upper = Direct.withTail Closed.segment LTF.PERIOD.readout := rfl
+
+#print axioms Closed.geometry
+#print axioms Closed.tree
+#print axioms Closed.segment
+#print axioms Closed.accepted
+#print axioms Closed.pure
+#print axioms Closed.upper
+#print axioms Closed.checkedUpper
+#print axioms Closed.pureUpper
+#print axioms Closed.consume
 
 #print axioms Geometry.recognize
 #print axioms Junk.contradictionTree

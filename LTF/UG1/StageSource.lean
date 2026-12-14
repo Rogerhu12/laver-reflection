@@ -1,0 +1,93 @@
+import LTF.UG1.StageAbsolute
+import LTF.UG1.StageSmall
+import LTF.UG1.FixedHere
+
+/-! Read the two supplied rank witnesses and also supply small hierarchies
+at arbitrary indices below the domain height. -/
+namespace LTF.UG1.Stage
+open LTF.C LTF.C.Hilbert LTF.U1
+open LTF.C.Hilbert.Formula
+open EntryCanon (query)
+open Limit (fresh)
+set_option maxRecDepth 16384
+
+open U1.Geometry (restricted)
+open OpenB (read)
+open Compare (localStage closedUnder)
+
+private def erase : Rule OpenB.domainStage (stage 1 3) := by
+  have g := (Seq.mp.liftTree Nested.hierarchy).mp
+    (Seq.top : Seq [OpenB.domainStage] OpenB.domainStage)
+  have w : Seq [OpenB.domainStage] (ex RankRule.H (core 1 3 RankRule.H)) := by
+    apply Seq.obtainEx g _ (fresh (by decide +kernel)) (by decide +kernel)
+    have h : Seq [Nested.graph RankRule.H, OpenB.domainStage] (Nested.graph RankRule.H) := Seq.top
+    exact Seq.witness RankRule.H (Seq.pair h.second.first (Seq.pair h.second.second h.first))
+  have d : Seq [OpenB.domainStage] (stage 1 3) := Limit.fastRename w (by decide +kernel)
+  exact d.intro.proof
+
+def endpoints : Rule restricted (conj (stage 27 30) (stage 90 91)) := by
+  have h : Seq [restricted] restricted := Seq.top
+  have l := h.first.second.second
+  have t := Tree.generalize 1 (Tree.generalize 3 erase)
+  have a : Seq [restricted] (imp ((OpenB.domainStage.change 1 27).change 3 30) (stage 27 30)) :=
+    ((Seq.mp.liftTree t).inst 27 (by decide +kernel)).inst 30 (by decide +kernel)
+  have b : Seq [restricted] (imp ((OpenB.domainStage.change 1 90).change 3 91) (stage 90 91)) :=
+    ((Seq.mp.liftTree t).inst 90 (by decide +kernel)).inst 91 (by decide +kernel)
+  exact (Seq.pair (a.mp (Limit.fastRename l.first (by decide +kernel)))
+    (b.mp (Limit.fastRename l.second.first (by decide +kernel)))).intro.proof
+
+def level (a v : Nat) := ((conj OpenB.low OpenB.domainStage).change 1 a).change 3 v
+
+def contextLevels : Rule restricted (conj (level 82 84) (level 83 85)) := by
+  have h : Seq [restricted] restricted := Seq.top
+  have r := h.first.first.second.first
+  have l : Seq [restricted] (level 82 84) :=
+    Limit.fastRename (Seq.pair r.first r.second.second.second.second.first) (by decide +kernel)
+  have u : Seq [restricted] (level 83 85) :=
+    Limit.fastRename (Seq.pair r.second.first r.second.second.second.second.second) (by decide +kernel)
+  exact (Seq.pair l u).intro.proof
+
+private def closing : Rule (conj OpenB.low OpenB.domainStage) (closedUnder 3) := by
+  have h : Seq [conj OpenB.low OpenB.domainStage] (conj OpenB.low OpenB.domainStage) := Seq.top
+  exact (Seq.pair ((Seq.mp.liftTree OpenB.transitiveDomain).mp h)
+    ((Seq.mp.liftTree FixedCut.domain).mp h).second.first).intro.proof
+
+def bothClosed : Rule restricted (conj (closedUnder 84) (closedUnder 85)) := by
+  have h : Seq [restricted] restricted := Seq.top
+  have d := (Seq.mp.liftTree contextLevels).mp h
+  have t := Tree.generalize 1 (Tree.generalize 3 closing)
+  have a : Seq [restricted] (imp (level 82 84) (closedUnder 84)) :=
+    ((Seq.mp.liftTree t).inst 82 (by decide +kernel)).inst 84 (by decide +kernel)
+  have b : Seq [restricted] (imp (level 83 85) (closedUnder 85)) :=
+    ((Seq.mp.liftTree t).inst 83 (by decide +kernel)).inst 85 (by decide +kernel)
+  exact (Seq.pair (a.mp d.first) (b.mp d.second)).intro.proof
+
+def source := ex 61 (conj (mem 61 84) (localStage 84 60 61))
+
+def getSmall : Rule restricted (imp (mem 60 82) source) := by
+  let Γ := [mem 60 82,restricted]
+  have d := (Seq.mp.liftTree contextLevels).mp (Seq.top.weak : Seq Γ restricted)
+  have t := Tree.generalize 1 (Tree.generalize 3 (Tree.generalize 31 small))
+  have u : Seq Γ (imp (conj (level 82 84) (mem 60 82))
+      (ex 32 (conj (mem 32 84) (localStage 84 60 32)))) :=
+    (((Seq.mp.liftTree t).inst 82 (by decide +kernel)).inst 84 (by decide +kernel)).inst 60 (by decide +kernel)
+  have g : Seq Γ source := Limit.fastRename (u.mp (Seq.pair d.first Seq.top)) (by decide +kernel)
+  exact g.intro.intro.proof
+
+def existsRank := all 60 (imp (mem 60 82) (ex 61 (conj (mem 61 84) (stage 60 61))))
+
+private def dropBound : Rule (localStage 84 60 61) (stage 60 61) := by
+  have d : Seq [localStage 84 60 61] (stage 60 61) := by
+    apply Seq.obtainEx Seq.top _ (fresh (by decide +kernel)) (by decide +kernel)
+    exact Seq.witness 52 Seq.top.second
+  exact d.intro.proof
+
+def supplyRanks : Rule restricted existsRank := by
+  let Γ := [mem 60 82,restricted]
+  have w : Seq Γ source := ((Seq.mp.liftTree getSmall).mp Seq.top.weak).mp Seq.top
+  have d : Seq Γ (ex 61 (conj (mem 61 84) (stage 60 61))) := by
+    apply Seq.obtainEx w _ (fresh (by decide +kernel)) (by decide +kernel)
+    exact Seq.witness 61 (Seq.pair Seq.top.first ((Seq.mp.liftTree dropBound).mp Seq.top.second))
+  exact (Seq.gen 60 d.intro (fresh (by decide +kernel))).intro.proof
+
+end LTF.UG1.Stage
