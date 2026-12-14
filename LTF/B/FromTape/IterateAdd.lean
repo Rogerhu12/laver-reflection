@@ -104,6 +104,17 @@ private theorem fromThree {p : T → T → T → Z}
               (LaverReflection.inc (LaverReflection.inc i)) ()
               (LaverReflection.inc (LaverReflection.inc (LaverReflection.inc i)))).val))) := rfl
 
+private theorem fromKitThree {p : T → T → T → Z}
+    (a : ∀ x : T, syntaxKit.name x → ∀ y : T, syntaxKit.name y →
+      ∀ z : T, syntaxKit.name z → syntaxKit.out (p x y z)) (i : T) :
+    fromB ((syntaxKit.e3 a i).val) =
+      ex (Body.read (i 0))
+        (ex (Body.read (LaverReflection.inc i 0))
+          (ex (Body.read (LaverReflection.inc (LaverReflection.inc i) 0))
+            (fromB (a i () (LaverReflection.inc i) ()
+              (LaverReflection.inc (LaverReflection.inc i)) ()
+              (LaverReflection.inc (LaverReflection.inc (LaverReflection.inc i)))).val))) := rfl
+
 private theorem fromOn (x : T) {p : T → Z}
     (a : ∀ y : T, Unit → Exact (p y)) (i : T) :
     fromB ((syntaxKit.onS (a := x) () a i).val) =
@@ -152,13 +163,24 @@ private theorem fromBody (x y z d f o i : T) :
     fromNeg,fromMem,fromEx,fromEq,fromEntry,fromTail]
   rfl
 
+private theorem fromAdd (x y z i : T) :
+    fromB ((makeAdd syntaxKit (x := x) (y := y) (z := z) () () () i).val) =
+      ex (Body.read (i 0))
+        (ex (Body.read (LaverReflection.inc i 0))
+          (ex (Body.read (LaverReflection.inc (LaverReflection.inc i) 0))
+            (bodyRead (Body.read (x 0)) (Body.read (y 0)) (Body.read (z 0))
+              (Body.read (i 0)) (Body.read (LaverReflection.inc i 0))
+              (Body.read (LaverReflection.inc (LaverReflection.inc i) 0))
+              (Body.read (LaverReflection.inc (LaverReflection.inc
+                (LaverReflection.inc i)) 0))))) := by
+  unfold makeAdd
+  rw [fromKitThree]
+  rw [fromBody]
+
 theorem rawAdd_shape : fromB rawAdd = ex 1 (ex 2 (ex 3 (fromB rawBody))) := by
-  exact fromThree
-    (p := fun d f o => addBody (N 31) (N 0) (N 32) d f o)
-    (fun d (_ : Unit) f (_ : Unit) o (_ : Unit) =>
-      makeBody syntaxKit (x := N 31) (y := N 0) (z := N 32)
-        (d := d) (f := f) (o := o) () () () () () ())
-    (N 1)
+  unfold rawAdd term rawBody inside
+  rw [fromAdd,fromBody]
+  rfl
 
 private def chain {p q r : Formula} (a : Arrow p q) (b : Arrow q r) : Arrow p r := by
   have h : Seq [p] q := (Seq.mp.liftTree a).mp Seq.top

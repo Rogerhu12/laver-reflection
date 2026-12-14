@@ -75,10 +75,12 @@ theorem exSmall (h : lt (exS x a) t) : lt x t ∧ lt a t := by
 private theorem mapRow (nx : x ≠ i) (ny : y ≠ i) (keep : Result i t c c)
     (h : Shift i t (row x y f g c) u) :
     ∃ a b, u = row x y a b c ∧ Shift i t f a ∧ Shift i t g b := by
-  obtain ⟨_,rfl,h⟩ := Change.pullEx nx h
-  obtain ⟨_,rfl,h⟩ := Change.pullEx ny h
-  obtain ⟨a,_,rfl,ha,h⟩ := Change.pullConj h
-  obtain ⟨b,r,rfl,hb,hr⟩ := Change.pullConj h
+  obtain ⟨_,rfl,outer⟩ := Change.pullEx (i := x)
+    (a := exS y (andS f (andS g c))) nx h
+  obtain ⟨_,rfl,inner⟩ := Change.pullEx (i := y)
+    (a := andS f (andS g c)) ny outer
+  obtain ⟨a,_,rfl,ha,rest⟩ := Change.pullConj (a := f) (c := andS g c) inner
+  obtain ⟨b,r,rfl,hb,hr⟩ := Change.pullConj (a := g) (c := c) rest
   have e := keep r hr
   subst r
   exact ⟨a,b,rfl,ha,hb⟩

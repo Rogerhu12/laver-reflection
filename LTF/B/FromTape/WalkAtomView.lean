@@ -22,10 +22,12 @@ theorem changeRelation (rel : R = equal ∨ R = member)
 private theorem mapAtom (rel : R = equal ∨ R = member) (nx : x ≠ i) (ny : y ≠ i)
     (h : Shift i t (exS x (exS y (andS f (andS g (R x y))))) s) :
     ∃ a b, s = exS x (exS y (andS a (andS b (R x y)))) ∧ Shift i t f a ∧ Shift i t g b := by
-  obtain ⟨_,rfl,h⟩ := Change.pullEx nx h
-  obtain ⟨_,rfl,h⟩ := Change.pullEx ny h
-  obtain ⟨a,_,rfl,ha,h⟩ := Change.pullConj h
-  obtain ⟨b,r,rfl,hb,hr⟩ := Change.pullConj h
+  obtain ⟨_,rfl,outer⟩ := Change.pullEx (i := x)
+    (a := exS y (andS f (andS g (R x y)))) nx h
+  obtain ⟨_,rfl,inner⟩ := Change.pullEx (i := y)
+    (a := andS f (andS g (R x y))) ny outer
+  obtain ⟨a,_,rfl,ha,rest⟩ := Change.pullConj (a := f) (c := andS g (R x y)) inner
+  obtain ⟨b,r,rfl,hb,hr⟩ := Change.pullConj (a := g) (c := (R x y)) rest
   have e := stableAtomRelation rel nx ny t r hr
   subst r
   exact ⟨a,b,rfl,ha,hb⟩

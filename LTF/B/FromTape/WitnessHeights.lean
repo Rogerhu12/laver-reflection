@@ -29,6 +29,21 @@ def guard (x n : Nat) :=
 private def formalAt (i : Nat) := Natural.formal.change 0 i
 private def originalAt (i : Nat) := Natural.original.change 0 i
 
+private theorem readSub (p : Fm) (i j : Nat) :
+    fromB (p.sub i j) = (fromB p).change i j := by
+  have h := change_toB i j (fromB p)
+  rw [roundtrip] at h
+  exact (congrArg fromB h).trans (OpenB.back _)
+
+private theorem readNatural {n : Nat} (i : Fin n)
+    (safe : (B.X.natFm 0).safe 0 i.val = true) :
+    fromB (B.ArithGraph.natural i).body = formalAt i.val := by
+  change fromB ((B.X.natFm 0).subCA 0 i.val) =
+    (fromB ((B.X.natFm 0).subCA 0 0)).change 0 i.val
+  rw [B.Fm.subCA_eq_sub safe,
+    B.Fm.subCA_eq_sub (B.Fm.safe_self 0 (B.X.natFm 0)),B.Fm.sub_self]
+  exact readSub _ _ _
+
 private def toGuard (i j : Nat)
     (ok : (imp Natural.formal Natural.original).allowed 0 i = true)
     (check : Index.indices id (originalAt i) = Index.indices id (guard i j)) :
@@ -47,8 +62,9 @@ def natural4Back : Arrow (guard 4 5) (formalAt 4) := fromGuard 4 5 (by decide) r
 /-- This is the other use of naturalness, at the universal name
 for the arity of a set-theoretic assignment. -/
 def natural6Back : Arrow (guard 6 7)
-    (fromB (B.ArithGraph.natural (6 : Fin 7)).body) :=
-  fromGuard 6 7 (by decide) rfl
+    (fromB (B.ArithGraph.natural (6 : Fin 7)).body) := by
+  rw [readNatural (6 : Fin 7) (by decide)]
+  exact fromGuard 6 7 (by decide) rfl
 
 private def omegaFormula (w : Nat) : Reify.Exact (LaverReflection.omegaZ (N w)) :=
   Reify.syntaxKit.omegaSet (a := N w) ()
@@ -64,8 +80,13 @@ def omegaData := conj (mem 3 1) (fromB (omegaAt 4 3))
 private theorem readOmega :
     fromB (omegaAt 4 3) = all 4 (iff (mem 4 3) (guard 4 5)) := rfl
 
+private theorem aboveParts :
+    OpenB.aboveω = ex 3 (conj (mem 3 1)
+      (all 4 (iff (mem 4 3) (fromB (B.ArithGraph.natural (4 : Fin 5)).body)))) := rfl
+
 private theorem readAbove :
-    OpenB.aboveω = ex 3 (conj (mem 3 1) (all 4 (iff (mem 4 3) (formalAt 4)))) := rfl
+    OpenB.aboveω = ex 3 (conj (mem 3 1) (all 4 (iff (mem 4 3) (formalAt 4)))) := by
+  rw [aboveParts,readNatural (4 : Fin 5) (by decide)]
 
 def above : Arrow OpenB.aboveω (ex 3 omegaData) := by
   rw [readAbove,omegaData,readOmega]
