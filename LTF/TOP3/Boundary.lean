@@ -22,7 +22,7 @@ theorem represented (rep : sat ρ a.represented) : ∃ W, R.Boundary W := by
   obtain ⟨W,hW⟩ := (R.typed w).mp typed
   exact ⟨W,w,hW,rep.2.1⟩
 
-private theorem rawAt (w b : M) (h : sat (ext w ρ) a.raw) :
+theorem rawAt (w b : M) (h : sat (ext w ρ) a.raw) :
     sat (ext b (ext w ρ)) a.edge ↔
       (∃ d, sat (ext d (ext b ρ)) a.copy) ∧ sat (ext b ρ) a.upper := by
   rw [I.Levels.raw,sat] at h

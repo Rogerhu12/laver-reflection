@@ -1,0 +1,51 @@
+import LTF.TOP2.InterfacePA
+import LTF.TOP2.TableArena
+import LTF.TOP2.QuotientSeparation
+import LTF.TOP2.LanguageCompare
+import LTF.TOP2.TableCoding
+import LTF.TOP2.TableShift
+import LTF.TOP2.QuotientPower
+import LTF.TOP2.QuotientReading
+
+/-! The literal templates, internal constructions and representation inputs. -/
+#check LTF.TOP2.holds_language
+#check LTF.TOP2.holds_tarski
+#check LTF.TOP2.languageOfSeparation
+#check LTF.TOP2.tableCutsOfSeparation
+#check LTF.TOP2.fullTableOfBox
+#check LTF.TOP2.rankMember
+#check LTF.TOP2.Assignments.ofRows
+#check LTF.TOP2.Update.bothPA
+#check LTF.TOP2.lowSourceOfStage
+#check LTF.TOP2.TableShift.tables
+#check LTF.TOP2.Quotient.arenaPowers
+#check LTF.TOP2.Interpretation.Realization.reading
+#print axioms LTF.TOP2.fullTableOfBox
+#print axioms LTF.TOP2.tableCutsOfSeparation
+#print axioms LTF.TOP2.rankMember
+#print axioms LTF.TOP2.Update.bothPA
+#print axioms LTF.TOP2.TableShift.tables
+#print axioms LTF.TOP2.Quotient.arenaPowers
+#print axioms LTF.TOP2.Interpretation.Realization.reading
+
+#check LTF.TOP2.Interpretation.readingRaw
+#print axioms LTF.TOP2.Interpretation.readingRaw
+#print axioms LTF.TOP2.Interpretation.noFixedReading
+
+#check LTF.TOP2.Interface.components
+#check LTF.TOP2.Interface.tableProof
+#print axioms LTF.TOP2.Interface.hidden
+#print axioms LTF.TOP2.TableArena.existsTests
+#print axioms LTF.TOP2.Quotient.quotientSeparation
+
+#check LTF.TOP2.Interface.componentsOfRaw
+#print axioms LTF.TOP2.Interface.componentsOfRaw
+#print axioms LTF.TOP2.Quotient.levelOfSeparation
+
+#check LTF.TOP2.Interface.RawPA.components
+#print axioms LTF.TOP2.Interface.RawPA.components
+
+#check LTF.TOP2.Assignments.inLimit
+#check LTF.TOP2.tablesAtLimits
+#print axioms LTF.TOP2.Assignments.inLimit
+#print axioms LTF.TOP2.tablesAtLimits

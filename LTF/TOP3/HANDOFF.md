@@ -1,130 +1,128 @@
-# TOP-3: full transfer, critical sequence and high sign
+# TOP-3: full transfer, critical sequence and the exact high premise
 
-Owner: T3-R. Branch: `integration/TOP-3`. Assignment: T18–T29.
+Owner: T3-R. Assignment: T18–T29. Branch: integration/TOP-3.
+TOP-3 remains DOING. No complete T18–T29 delivery is claimed.
 
-## Read revisions and checking
+## Read revision and checked base
 
-The checked starting revision is `c28bca64892ab7a1ceb7cb9462b22888b868ab88`.
-The root README, the live queue, H6 and L1 task descriptions, the independent
-Challenge, the exact `SUPPLY.Output.implementationLower` consumer and the
-complete audit workflow have been read. The Challenge remains unchanged.
-
-The queue claim is `3489f21f64c7629bb1c2c1f7c3385faa05fc4cd2`.
-Queue progress is `11031f1a854fa5cd5aba639f45da1c77bc36e54c`.
+Latest main read: c28bca64892ab7a1ceb7cb9462b22888b868ab88.
+The root README, live queue, H6/L1 task interfaces, independent Challenge,
+exact SUPPLY.Output.implementationLower consumer and checking workflow
+have been read. The Challenge and comparison configuration are unchanged.
 [Issue #1](https://github.com/Rogerhu12/laver-reflection/issues/1)
-coordinates the common representation and the high-sign interface.
+coordinates the common representation and the original high consumer.
 
-The root README was re-read at main
-`c28bca64892ab7a1ceb7cb9462b22888b868ab88`; its blob is
-`e62f246756f7f7c6f9f3c04f5b532c16b1c164e6`.
+b331b2478fec78dca2a2e2df20344dd438bef225 passed
+[run 49277555488](https://github.com/Rogerhu12/laver-reflection/actions/runs/49277555488):
+1272 modules, 49083 safe declarations, 33131 theorems; whole build,
+independent statement, exact joint import, axiom audit, full replay and
+fresh replay all succeeded. Only propext, Quot.sound and Classical.choice
+occur. The final comparator was skipped; the final equivalence is absent.
 
-Initial candidate `18324de1f9215aba2698bf28d1e273443d0eed4e` failed
-[full run 49270261704](https://github.com/Rogerhu12/laver-reflection/actions/runs/49270261704)
-only in the adjunction proof's rewrite. The correction
-`579249132ea15240a016bf690c2005255bf6faae` failed
-[run 49274097897](https://github.com/Rogerhu12/laver-reflection/actions/runs/49274097897)
-because the pinned Lean's `or_self` is an equality, while the composition
-requires an equivalence. This revision supplies that equivalence directly.
-Exchange, Reading, Sign and High compiled in those runs; the whole package
-has not yet passed, and neither run reached the audit or kernel replay.
+This candidate combines that checked TOP-3 revision with TOP-2
+a569c9052ff8600d06154c571d9d10093c9a0b8e and the modules below.
+Its joint check is required before acceptance. Compilation is through
+GitHub Actions with existing budgets. No new axioms, placeholders,
+checking exclusions or budget overrides are introduced.
+TOP-1 was last read at c28bca6, with no new common witness interface.
 
-Candidate `58b724e469c67eac3f62168dff8690e466f878b4` submitted the
-internal-history and local rank modules below.
-[Run 49277082008](https://github.com/Rogerhu12/laver-reflection/actions/runs/49277082008)
-compiled all submitted modules except Enumerate, whose assignment update
-left an `if True` expression unreduced. This revision rewrites the exact
-reflexive condition before using the entry witness. It also adds the raw
-boundary diagnostic below. The complete check is pending. All compilation uses GitHub
-Actions with the existing budgets, whole-project audit and both kernel
-replays. Every submitted module is included in the generated joint import
-and audit inventory. A passing package would still leave the independent
-final equivalence open.
+## Reading and internal histories
 
-TOP-2 is being checked on its own integration branch and has not yet been
-integrated here. Its public table-shift and quotient interfaces are the
-basis of the next transfer batch. TOP-1's branch was last read at the
-starting revision, with no new common witness declaration published.
+Reading.interpret and part read the actual fixed templates, including
+the membership formula's change of representative. History, ofName and
+name_iff retain the T04 list and its literal last code at PA-internal m.
+BuildHistory constructs this list by PA induction from definable
+zero/successor rows, without a definable Skolem function assumption.
 
-## Submitted declarations and limits
+Reading.inductHistory, ofAction and Critical.fromName eliminate the
+separate omega-cut separation premise using that same list.
+Critical.holds_critical, Reading.runAt and RunPA keep the four hidden
+witnesses, the value at K, and all seven fields of Top.RunProof.
 
-- `LTF.TOP3.atoms`, `away`, and `binder` in `Exchange.lean` prove the
-  atomic and quantifier comparison for an arbitrary relation. The initial
-  binder proof retains source updates and the explicit target witness
-  condition `Counter`. These inputs have not been supplied for the common
-  representation.
-- `Critical.viaCut` constructs one graph through the last internal index
-  K, including its value at K. The same K, l and e are retained. Inputs are
-  adjunction, the first moved point, a band invariant, its one-step
-  advancement, the natural and omega tests and one indicated separation row.
-- `Reading.interpret` and `Reading.part` read the actual fixed templates
-  in an arbitrary represented upper domain, including the membership
-  formula's change of representative. This does not interpret arbitrary
-  PA-internal syntax by external formula induction.
-- `Critical.holds_critical` reads the actual critical-sequence formula.
-  `Reading.runAt`, `Critical.hidden` and `Critical.runProof` return the
-  exact four hidden witnesses and the seven fields of `Top.RunProof`.
-  Their common-representation and action input `Critical.Input` remains.
-- `Sign.matrixFalse` and `Sign.noInstance` extend the known H6 rank
-  obstruction to the fixed embedding matrix and each raw internal instance.
-  `High.codeAt` retains the actual checked conclusion of the scheme row.
-  `High.noHeight` then rejects the fixed sign in `Pieces.selected` at
-  every arithmetic height term.
-- `High.high_iff` identifies the exact requested high premise with
-  `Proof Pieces.selected (.neg (.eq (.num 0) (.num 0)))`. It does not prove
-  or refute that exclusion. No consistency of this context is assumed.
+## Full internal formula transfer
 
-- `Reading.History`, `ofName` and `name_iff` read exactly the original
-  T04 list, including its literal final code at the internal index m.
-  `BuildHistory` constructs such lists by PA induction from definable
-  zero and successor rows; it assumes no definable Skolem function.
-- `Check` supplies the definable predicates used by internal induction.
-  `Reading.inductHistory`, `ofAction` and `Critical.fromName` use the
-  same history to remove the separate omega-cut separation premise.
-  The actual embedding action and its band invariant remain inputs.
-- `Separator` proves absoluteness of the fixed ordinal-cut formula and
-  reads its consequence from transfer. It consumes that instance of full
-  transfer and does not prove full transfer from a finite test fragment.
-- `Segments`, `Tower` and `Local` relate the internal stage history to
-  the critical action. The local route replaces global rank-law assumptions
-  by the actual rank-stage recursion, definable bands, the first moved
-  point and its lower ordinal bound. Supplying these from the common
-  representation remains open.
-- `Enumerate` constructs codes for fixed external formulas and finite
-  slot assignments, for extracting consequences of full table agreement.
-  It does not replace the required internal syntax argument.
-- `Boundary` reads the original raw boundary through the same reading.
-  `lowerOfExclusion` checks the exact downstream lower consumer under the
-  seven original proof arguments and the still-open selected exclusion.
+Unique, Shift, Staged and Assembly give the main new route.
 
-- `BoundaryTest.noRows` and `noLevel` in `Raw` isolate a pairing
-  obstruction for the untyped raw adjacent edge. More strongly,
-  `noClosure` and `noCover` show that any Reading of the fixed adjacent
-  upper domain lacks a closed cover for its top boundary, so it cannot
-  provide ambient `G.Rows`. These are diagnostics of that fixed
-  interpretation, not a refutation of the requested equivalence.
+- commonEntries/tableUnique use the least internal language and one
+  indicated comparison separation row. The full universal clause is
+  included, at every update assignment.
+- shiftAt chooses h(s) before the formula. At nonempty width, a reflexive
+  atom in the actual source table puts s in the lower domain. At width
+  zero the original graph is used and the language is empty.
+- Staged.fixedLanguage fixes every internal code via a diagonal
+  separation row and all actual syntax constructors.
+- Staged.Data.agreement, agreesPA and transferPA consume the same TOP-2
+  cut and its chosen language/source/target tables. The target tuple
+  precedes the formula. This route assumes neither Counter nor full
+  internal transfer.
 
-These are candidate intermediate proofs, not completion claims.
-The old H6 rank and satisfaction-table obstructions remain in force.
-A new rank construction under another relation cannot by itself discharge
-the fixed H6 high-sign premise.
+The remaining structural inputs are the common rank histories and map,
+separation/pairing, extensionality/minimality, and the fixed shift tests.
+TestPA expresses the latter as seven fixed PA checks plus domain, image
+and restriction. They have not yet been derived from the selected trial.
+The older Exchange/Compare Counter route remains an unused alternative.
 
-## Continuing work
+Bounds, Action, Chart and OnNames construct a graph from a named raw
+shift scan in an abstract Arena. Their cut index is external Nat, and
+Arena's shift laws remain assumptions. They do not by themselves supply
+the original internal height or instantiate the selected trial.
 
-The full-language route uses TOP-2's actual least language and both full
-tables at each internal width. The core transport is being reduced to the
-fixed language and table existence formulas, table and entry shift laws,
-and one comparison separation template. The target assignment is chosen
-before the formula. Full transfer itself is never supplied as an input.
+## Critical point and body on the same witnesses
 
-The submitted critical-sequence route reads the same T04 internal numeral
-history and uses PA induction to eliminate the additional separation row.
-The next construction must supply its action from the exact T12 map and
-the same segment family through internal m, without adding a new history
-or assuming the critical sequence.
+Instance extracts fixed formulas from already supplied full agreement;
+it does not replace the internal syntax proof by external induction.
+Stage proves ordinal-cut/comparison/first-moved-point facts by minimal
+counterexamples. Guard and LocalJoin derive the action from the actual
+T19 tables, an internal level trace and an initial growth test.
+Critical.shared returns T05, TableProof and RunProof with the same
+T04 history and T12 graph.
 
-The exact body and high consumer are being connected only with the common
-witnesses and original contexts. The selected-context exclusion in
-`High.high_iff` is still open. The shared H6 reading, actual height,
-independent Challenge, proof checker and acceptance criteria are unchanged.
+Unit and Low construct the trace by PA induction on m from definable
+low rows. Their first row, initial slice and specified raw shift tests
+remain inputs in this candidate. The LocalJoin route does not require
+global RankLaws.
 
-TOP-3 remains DOING. No T18–T29 package is marked complete.
+Matrix, Unpack and Pack decode and reconstruct the fixed embedding
+matrix and the exact six labels. Reading.hide_iff additionally retains
+the original raw representative of W and the actual history of K.
+Construct supplies the corresponding Top.Construction consumer; its
+segment route retains the explicit rank/action inputs in its type.
+
+## The original high premise
+
+Sign.matrixFalse/noInstance extend the fixed H6 rank obstruction to the
+embedding matrix and each accepted raw internal instance. High.codeAt
+keeps the actual scheme row and checked conclusion. The checked
+High.high_iff equates the required high sequent with
+Proof Pieces.selected (.neg (.eq (.num 0) (.num 0))).
+It neither proves nor refutes this selected-context exclusion.
+
+Leaf and Singleton further reduce the obligation on the original host
+tape. Leaf.shorten checks the same internal conclusion on its one-row
+origin. High.selected_iff uses a literal Segment.cut and strict
+shortening to eliminate a nonzero older tail. High.high_iff_noWire keeps
+the original height and all PA models, leaving an exact one-row
+occurrence exclusion open. No arbitrary shorter proof is substituted
+for the required segment.
+
+Raw records the fixed adjacent edge's untyped pairing obstruction and
+its typed boundary's lack of a closed cover. This excludes the G.Rows
+realization route on that reading, not the reduced TOP2.Support
+interface by itself. lowerOfExclusion checks the exact SUPPLY lower
+application with the original seven other arguments and the still-open
+selected exclusion. A different representation does not automatically
+supply the fixed high premise.
+
+## Active construction and remaining obligations
+
+The next internal construction uses m from the original PA environment:
+source cut m+1, target cut m+2, ambient height m+3. Its induction
+predicates must be arithmetically definable. A finite shift-test list is
+being used instead of an assumed full Arena shift. Off-cut names carry
+isolated self-loops so the well-foundedness test excludes them.
+
+Open inputs: the actual common representation/rank witnesses, the
+finite query/output/shift-scan laws, and their connection to the
+original selected one-row exclusion. Offset and further row-construction
+drafts are not a completion claim. The independent final equivalence
+remains open.
