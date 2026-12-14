@@ -27,8 +27,9 @@ private theorem allChange (n : Nat) (hn : 33 ≤ n) (p : Formula) :
   have h31 : n ≠ 31 := by omega
   have h0 : n ≠ 0 := by omega
   have h32 : n ≠ 32 := by omega
-  simp only [run,child,change,if_neg h0,if_neg h32]
-  rw [if_neg h31]
+  change change 32 11 (change 0 31 (change 31 10 (all n p))) =
+    all n (change 32 11 (change 0 31 (change 31 10 p)))
+  simp only [change,if_neg h31,if_neg h0,if_neg h32]
 
 private theorem allResult (n : Nat) (hn : 33 ≤ n) {p q : Formula}
     (h : run child p = q) : run child (all n p) = all n q :=

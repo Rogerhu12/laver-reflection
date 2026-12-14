@@ -1,67 +1,173 @@
 # EXPORT: independent writer for the fixed period block
 
-The target is a closed `LTF.A.Period.Uniform`, then the literal
-`A.Period.Tape c` used by `A.Period.upper`. For each internal exponent k,
-the output must contain an independent translation v and a proof e of
-the **same original arithmetic instance u**.
+## Status and closed entry points
 
-## Reused construction library
+The closed construction and its upper-direction consumers have been
+submitted on `integration/EXPORT`. Complete remote acceptance remains
+pending for the branch's exact candidate commit, including the full build
+and the kernel and axiom audits.
 
-The nineteen Lean files under `LTF/B/Recode/` are copied from
-`ltf/b3@d8d6a52e23f127d5af602c05d02288278c36a503`. That source passed its
-historical branch build, not this integration check. Its tape digit
-construction, append/join, MP, generalization and internal numeral
-production are reused. No old root audit or configuration is copied.
+[Assembly.lean](Assembly.lean) supplies the construction and its final
+consumers. The following names are in namespace `LTF.EXPORT`:
 
-## Exact consumer
+| Declaration | Exact result type |
+| --- | --- |
+| `outputConstruction` | `OutputConstruction` |
+| `uniform` | `A.Period.Uniform` |
+| `tape` | `A.Period.Tape TRACE.input` |
+| `upper` | `Laver.Arith.PA (.imp LaverReflection.RFN LaverReflection.LT)` |
 
-`outputEnv k u e v` has slots `(v,u,e,[k],fixed)`.
-`ofOutputs` uses `Built.out` and proves the original two-slot writer.
-`tapeOfOutputs` and `upperOfOutputs` test the literal A4 consumers.
-These three declarations still take `OutputConstruction`; this
-construction is an explicit remaining proof obligation, not a completed
-writer or a new axiom.
+Here `A.Period.Uniform` is the original two-slot statement
+`Laver.Arith.PA (.all (.all A.Period.writer))`. These four declarations have
+no remaining writer, translation, bridge, recoding or upper-tape argument.
+The concrete tape is `TRACE.input`.
 
-## Constructed parts and remaining inputs
+The model-level entries `LTF.EXPORT.fixedBodyBridge` and
+`LTF.EXPORT.fixedTranslation` likewise supply
+`Translation.FixedBodyBridge (M := M)` and `FixedTranslation (M := M)` for
+every `M` with `A.Model.Ops M` and `A.Model.IsPA M`.
 
-`Logical.logicalRows` constructs the five fixed logical leaf patterns
-from their actual Ready rows. Its numeral invariant is definable and
-eliminates the original Horn derivation at arbitrary internal indices.
-It has no Scan or LogicalRows argument.
+## Arbitrary internal exponent and the same original instance
 
-`Logical.zfAxioms` constructs the independent rows for every B ZF origin,
-including the actual finite separation and replacement bodies.
-`Ground.closedRows` follows the real earlier references of a finite B tape
-and consumes this closed construction. `Catalogue.generated` then retains
-the internally generated proof/conclusion pair on the same trace; its
-inputs are GroundRows, SchemeRows and the now constructed LogicalRows.
+The model-level construction quantifies over `k u : M` in every PA model.
+Thus the exponent, instance code, numeral codes, translated formula and
+proof code may all be internal, nonstandard elements.
 
-`SchemeCode.equation` fixes the independent scheme formula at the same
-numeral code. `SchemeReader.numeralRows` reads the two numeral rows from
-one actual tape. `Translation.written_iff` identifies the constructed
-last row with the original five-slot translation relation.
+The input is the original instance certificate:
 
-`Synchronized.generated` retains the chosen output and the numeral ticket
-from the same trace, at arbitrary internal k. `Translation.instanceWritten`
-constructs the translation for the original instance u using its substitution
-certificate. `SchemeNumerals.numeralLink` compares the two independently
-encoded numeral formulas at that same internal index.
+```lean
+sat (ext u (ext k Fin.elim0))
+  (A.Outer.instanceGraph A.Outer.fixed
+    (A.Outer.single (.var 1)) (.var 0))
+```
 
-`Scheme.rows` closes the same-index scheme conversion. Its fixed body
-implication is a pure ZF Hilbert tree replayed by `Ground.closedRows`;
-`SchemeNumeralsBack.numeralLink` also constructs the converse comparison
-for the same two internal numeral certificates.
+`LTF.EXPORT.checkedOutput k u` retains those exact `k` and `u` and, from
+this certificate, produces:
 
-The remaining construction work is the proof connecting the generated
-conclusion to the translation. `outputs` and `uniformFrom` expose only
-that remaining proof input besides the shared upper tape. The verified
-`TRACE.input` is retained from the accepted TRACE parent for the closed
-consumer; its theorem still uses only the individual E(k+2) instance.
-Standard finite ZF tapes must be compiled by a proved construction;
-a successful standard-number test cannot replace internal numeral or
-translation proofs. The ordinary, unrestricted implementation recoder is
-not needed for this fixed-instance writer.
+```lean
+∃ e v,
+  sat (outputEnv k u e v) I.Direct.independent.translate ∧
+  sat (outputEnv k u e v) I.Direct.independent.proof
+```
 
-All new proof files use the default budgets. The independent Challenge
-and final target stay unchanged. Only the exact candidate's complete
-remote build, joint audit and both kernel replay gates can verify it.
+Both predicates are the original independent predicates. The translation
+is `v`, and the proof code `e` checks that translation. Their common
+five-slot environment is defined in [Interface.lean](Interface.lean):
+
+| Slot | Value |
+| --- | --- |
+| `0` | `v`, the independent translation |
+| `1` | `u`, the original arithmetic instance |
+| `2` | `e`, the independent proof code |
+| `3` | `pair k (num 0)`, the singleton parameter list `[k]` |
+| `4` | `val Fin.elim0 (A.Outer.fixed : Laver.Arith.Term 0)` |
+
+`Translation.instanceWritten` and `Translation.instanceComparison` read the
+input substitution certificate and use `Inst.cert_unique` to identify
+their constructed instance with this same `u`. `Translation.written_iff`
+then returns to the original five-slot translation predicate.
+`FixedTranslation` supplies that predicate for every value of the proof
+slot; `B.Recode.Built.out` subsequently supplies the checked proof code.
+
+## The finite pure-ZF bridge
+
+The fixed formula comparison is an actual `LTF.C.Hilbert.Tree`.
+`Shared.Origin.forward` relates the capture-avoiding shift of
+`B.sigmaHat.body` to the source graph syntax. `Shared.Fixed.comparison`
+relates that syntax to `Shared.body Shared.parameter`, retaining its
+natural-number guard.
+
+Their composition is `fixedBodyTree`, whose exact type is:
+
+```lean
+Tree (imp (fromB Translation.FixedNames.natural)
+  (imp (fromB Translation.FixedNames.shifted)
+    (fromB (Shared.body Shared.parameter))))
+```
+
+`Shared.parameter` is the fixed fresh name `4096`. The natural-number
+formula is the capture-avoiding substitution
+`(B.X.natFm 0).subCA 0 Shared.parameter`.
+
+`fixedBodyChecked` exposes the original `B.check .zf ... = true`
+certificate obtained from `LTF.C.Hilbert.compile fixedBodyTree`.
+`Ground.closedRows` replays the checked finite tape through the independent
+construction rules. `Translation.Quote.body` identifies the structurally
+quoted body code, giving the exact `Translation.FixedBodyBridge`.
+
+The guard is discharged in the internal numeral chain:
+`Translation.numeralNatural` and `Translation.naturalNumerals` derive it
+from the chosen `NumeralPair`. It is therefore internal to the construction
+of `fixedTranslation`, with no extra naturality premise on the closed
+writer.
+
+Finite syntax and name checks serve this fixed Tree construction.
+Uniformity in the model's exponent is supplied by the internal numeral,
+substitution and generation proofs below.
+
+## Internal generation and translation chain
+
+1. `Synchronized.generated` retains the generated proof/conclusion pair
+   and the numeral ticket from one trace, at the same arbitrary internal
+   `k`. With `Ground.closedRows` and `Scheme.rows`, it supplies
+   `Built q`, `NumeralTicket k a b`, and the exact equation
+
+   ```lean
+   q = Logical.packCode (num 0) a (num B.sigmaHat.body.code)
+   ```
+
+2. `B.Recode.numerals k` produces the independent internal numeral pair.
+   `SchemeNumeralsBack.numeralLink` connects the chosen ticket's numeral
+   to that pair at the same internal index. The localization, uniqueness
+   and naturality proofs supply the shared value used by the fixed matrix.
+
+3. `Translation.instanceComparison` constructs `Written` for the original
+   instance `u` and compares it with the shared body. In
+   [TranslationAssemble.lean](TranslationAssemble.lean),
+   `Translation.fixedTranslation` composes the numeral link, the actual
+   capture-avoiding substitution, the guarded body bridge and that
+   comparison. Its result contains `Built (arrow q v)` and the original
+   translation predicate on `outputEnv k u e v`.
+
+4. [Outputs.lean](Outputs.lean) combines `Built q` with this implication
+   through `builtMP`, obtaining `Built v`. `ofOutputs` uses `Built.out`
+   and the exact slot substitution to establish `A.Period.Uniform`.
+   Assembly supplies `TRACE.input` and the closed fixed translation,
+   then calls `A.Period.tapeOfUniform` and `A.Period.upper`.
+
+The underlying logical and ZF rows are supplied by
+`Logical.logicalRows`, `Logical.zfAxioms`, `Ground.closedRows` and
+`Scheme.rows`. Their constructors are part of the candidate's import
+closure.
+
+## Interfaces and reused library
+
+`OutputConstruction`, `FixedTranslation` and `FixedBodyBridge` remain
+named interfaces. The adapters `ofOutputs`, `tapeOfOutputs`,
+`upperOfOutputs`, `outputs` and `uniformFrom` retain their explicit inputs
+so their types can be checked independently. Assembly now supplies those
+inputs. In particular, `Translation.fixedTranslation` is the constructor
+parameterized by the body bridge; `LTF.EXPORT.fixedTranslation` supplies
+that bridge and is the closed model-level entry.
+
+The construction library under `LTF/B/Recode/` was introduced from
+`ltf/b3@d8d6a52e23f127d5af602c05d02288278c36a503`. Its tape construction,
+append/join, MP, generalization and internal numeral production are reused.
+`TRACE.input` supplies the concrete upper tape; `TRACE.checkedInput`,
+`TRACE.pureInput` and `TRACE.internalInstances` expose its checker,
+purity and uniform PA-generation contracts. This EXPORT assembly consumes
+the fixed period writer interface directly.
+
+## Acceptance
+
+[Audit.lean](Audit.lean) contains closed examples for the original
+two-slot writer, `A.Period.Tape TRACE.input`, and
+`PA (.imp LaverReflection.RFN LaverReflection.LT)`. It also checks the
+five slots explicitly and requests the axioms of the final entries.
+
+Complete acceptance remains to be established by the exact candidate's
+remote build, joint audit, axiom checks and kernel-replay gates under the
+default budgets. The closed source types documented here record the
+implemented dependency chain; their presence alone does not record a
+successful remote run. The independent Challenge predicates and the
+final target remain unchanged.
