@@ -1,5 +1,5 @@
 # T3-R — TOP-3 / T18–T29
-Last main and integration/TOP instructions read: c28bca64892ab7a1ceb7cb9462b22888b868ab88 (2026-12-14 13:49 UTC).
+Last main and integration/TOP instructions read: c28bca64892ab7a1ceb7cb9462b22888b868ab88 (2026-12-14 14:48 UTC).
 
 ## Fixed goal and ownership
 The target remains the original internal-width statement, both full tables, assignment fixed before formula, original K,l,r,V,W,e and PA-internal m+1 critical sequence. The consumer is SUPPLY.Output.implementationLower with its original seven origins/cases and high input. T29 is not discharged by an additional conditional Display. No weakened target, new axioms, budget changes, or final comparator changes. Work is confined to LTF/TOP3; other teams retain their own obligations.
@@ -8,13 +8,13 @@ Final acceptance requires the unconditional LaverReflection.pa_equivalence in sr
 
 ## Accepted evidence
 - dd447365a05bb9b0b8b0480ba1c2eaaa317db932: original trial/host base. Run 49296102664, job 151675810184, evidence 16760136322. All library gates and both replays passed: 1333 modules, 50727 safe declarations, 34351 theorems. Only the three permitted axioms. Final comparator skipped.
-- 390eef2dbd157035a2e93320c1a87ebd59601a72: internal reconstruction base. Run 49296711316, job 151677927267, evidence 16759966872. All library gates and both replays passed: 1346 modules, 51024 safe declarations, 34511 theorems. Only the three permitted axioms. Final comparator skipped.
+- 6ef3e84b45b529d1fb6448ffbf111b2583d702ab: finite-table and internal-numeral reconstruction, extending accepted 390eef2. Run 49306955362, job 151713867353, evidence 16762429894. All library gates and both replays passed: 1371 modules, 51703 safe declarations, 34899 theorems. Only the three permitted axioms. Final comparator skipped. Full log reviewed; fresh replay completed 14:39:45 UTC.
 These are intermediate libraries, not completion.
 
 ## Current validation
-- integration/TOP-3: 214a0b0f909d9ac91566c35e80a06d4537d64375, run 49310488566. Original game and arithmetic compilation candidate. Prior rounds exposed ordinary elaboration/import errors; the latest round fixes the PA binder in Kernels and preserves all arguments of the recursive operation hypothesis. No acceptance is claimed.
-- integration/TOP-3-internal: 6ef3e84b45b529d1fb6448ffbf111b2583d702ab, run 49306955362, job 151713867353. Whole build, statement, exact joint import and audit passed; full replay was still running at 14:34 UTC. Keep this run alive. Full and fresh replay remain required.
-- This integration/TOP-3-host candidate adds the reviewed Command/Orbit core, actual Fiber transport and four concrete schema exclusions on the latest game tree. It has not been compiled at creation. Root retains corrected RowHeight code and appends only the schema comparison extension.
+- integration/TOP-3: 30f4c19eee4067298cfb83c2c6a6384b96b44316, run 49311614390, job 151730407207. Whole build, statement, exact joint import and audit passed; full replay is running. Keep this run alive. No full acceptance is claimed yet.
+- integration/TOP-3-internal: accepted proof revision 6ef3e84b45b529d1fb6448ffbf111b2583d702ab, with the evidence above. This documentation revision does not change that accepted proof SHA.
+- integration/TOP-3-host: preceding revision 02e3e63bd92603ab00c1265e0716d6fed1afe288 failed only in CommandWire (run 49313675571, job 151737731669). This revision preserves the checked core and repairs world-parameter application, origin-certificate naming and the raw mp/gen case patterns. It awaits all gates and both replays. The corrected RowHeight uses explicit syntax simplification at default budgets.
 
 ## Original game scope
 Host means accepted proof with exact batch count, on the same original local context. Numerical proof-code order, not tape position, determines earlier hosts. Appending the E0 tail preserves the raw checker and references while recomputing the count.
