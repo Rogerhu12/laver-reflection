@@ -14,7 +14,6 @@ open LTF.U1 (Rule)
 open LTF.U1.Geometry (carrierData ready acts)
 open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 2000000
 
 def left := all 41 (imp (elt 41) (mul I 41 41))
 private def value := conj (elt 43) (conj (mul 41 I 43)

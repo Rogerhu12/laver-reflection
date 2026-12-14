@@ -11,7 +11,6 @@ open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 (Rule)
 open LTF.U1.Junk (clearSlots add adjoin)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 def names : List Nat := [7,8,9,10,11,12,15,16,76,77,79,81,82,83,84,87,110,111,112,113]
 def key (x : Nat) := 300+x

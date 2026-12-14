@@ -10,7 +10,6 @@ open Relativize (rel)
 open Relation (fresh)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 30000000
 
 def inside (u : Nat) := conj (mem small u) (conj (mem 119 u) (rel u low))
 def witnesses (u : Nat) := ex small (ex 119 (inside u))

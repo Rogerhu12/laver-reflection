@@ -13,7 +13,6 @@ open Height (D K i small)
 open EntryCanon (query)
 open Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 open Small (agreesAt cuts covers)
 
 private def atStage : Rule (conj (Endpoint.trans 1) OpenB.domainStage)

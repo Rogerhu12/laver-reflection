@@ -13,7 +13,6 @@ open Descent (I)
 open Stage (elt mul)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 def fixedTransfers : InternalTests.Input := by
   have d : Rule (valid 73 106) InternalTests.matrix :=

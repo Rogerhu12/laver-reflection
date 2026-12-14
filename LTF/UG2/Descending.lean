@@ -12,7 +12,6 @@ open EntryCanon (query)
 open Relation (fresh)
 open PrefixStage (raw)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 18000000
 
 private def renameWide {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
     (h : Alpha.check 96 p q = true) : Seq Γ q :=

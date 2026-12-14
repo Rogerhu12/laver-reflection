@@ -13,7 +13,6 @@ open Descent (edge I)
 open EntryCanon (query)
 open Extension (align)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 2000000
 
 private def readSource := conj identity (describes D I 92)
 

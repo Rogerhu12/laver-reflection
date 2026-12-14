@@ -93,7 +93,6 @@ private def specialize : Rule named (agreement 92 30 91) := by
       92 (by decide +kernel)).inst 91 (by decide +kernel)).inst 30 (by decide +kernel)
   exact h.proof
 
-set_option maxHeartbeats 12000000 in
 def comparison : Rule Geometry.inclusion (agreement 92 30 91) :=
   cut (Canonical.verified Geometry.inclusion named
     (by decide +kernel) (by decide +kernel) (by decide +kernel)) specialize

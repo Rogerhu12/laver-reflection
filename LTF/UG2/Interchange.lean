@@ -14,7 +14,6 @@ open Distribution (args)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def comparison := tests D (iff (query 41 46) (query 44 45))
 def productsAt := conj (acts 41 42 44) (conj (acts 41 43 45) (acts 42 43 46))

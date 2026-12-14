@@ -11,7 +11,6 @@ open Height (small)
 open Descent (edge)
 open Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 open Small (agreesAt comparisons body existsIn low)
 
 def boundData := conj (edge 108 116 small) (conj (mem small 91) (Small.ordinal small))

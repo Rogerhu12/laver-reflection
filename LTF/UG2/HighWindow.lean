@@ -14,7 +14,6 @@ open Focus (sub)
 open Agreement (level)
 open Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 private def mapped := conj layered (conj behavior (agrees F 73))
 private def seen := conj (edge F 117 V) (edge F 118 Height.B)

@@ -14,7 +14,6 @@ open EntryCanon (query)
 open RankRule (H sub)
 open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 private def data := conj RankCover.input (Endpoint.rule 70)
 private def input (a v x y : Nat) := conj (query H a v) (conj (sub x v) (query 70 x y))

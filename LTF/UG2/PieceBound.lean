@@ -9,7 +9,6 @@ open LTF.C.Hilbert.Formula
 open Height (pairAt D inSquare cell)
 open PairEnvelope (cover)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 private theorem fresh {i : Nat} {Γ : List Formula}
     (h : Γ.all (fun p => !p.occurs i) = true) : Fresh i Γ := by

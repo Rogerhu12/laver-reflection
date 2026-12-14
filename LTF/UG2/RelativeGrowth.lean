@@ -13,7 +13,6 @@ open TransferCell (admissible)
 open Relativize (boundedTwo bounded ident together)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 7000000
 
 def base := triangle 81 86 85
 

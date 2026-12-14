@@ -12,7 +12,6 @@ open Ordered (op)
 open OpenB (read)
 open Junk (clearSlots)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 24000000
 
 def natural := read (B.ArithGraph.natural (100 : Fin 101))
 def language := read (B.EmbeddingFormula.language (100 : Fin 104) 101)

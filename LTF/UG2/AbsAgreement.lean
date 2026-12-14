@@ -13,7 +13,6 @@ open Relation (fresh)
 open Relativize (equiv together bounded boundedEx)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 private def sameRead : Rule region (imp (here 7) (imp (bothHere 8 9)
     (imp (bothHere 10 11) (reads agreement)))) := by

@@ -15,7 +15,6 @@ open Ordered (op)
 open OpenB (read)
 open Junk (clearSlots)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 namespace Truth
 open RelSyntax (atomRule three denial arrow universal quantify)

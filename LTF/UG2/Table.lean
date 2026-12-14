@@ -15,7 +15,6 @@ open Bounds (fresh)
 open Rows (entry row rows)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 namespace Table
 

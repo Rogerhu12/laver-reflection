@@ -12,7 +12,6 @@ open FixedFormula (params result uses slots)
 open Sat (legal)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 20000000
 
 def allowedNames : Formula → Bool
   | .eq i j | .mem i j => decide (i ∈ Alphabet.names) && decide (j ∈ Alphabet.names)

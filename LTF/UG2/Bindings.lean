@@ -15,7 +15,6 @@ open Sat (legal eval ports)
 open Relativize (rel)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 15000000
 
 def render (b : Nat) : Formula → Formula
   | .mem i j => mem (b+i) (b+j)

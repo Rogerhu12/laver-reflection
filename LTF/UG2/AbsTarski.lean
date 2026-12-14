@@ -14,7 +14,6 @@ open Relativize (rel ident together negative arrow equiv bounded boundedEx)
 open Small (witnessRel obtainRel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 open AtomicClause (maps sat₀ sat₁)
 
 private def given := conj model (conj (objects 3) (here 8))

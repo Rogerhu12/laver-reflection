@@ -9,7 +9,6 @@ open LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.U1
 open EntryCanon (query)
 open Relation (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def maps (s v : Nat) := Tuple.maps s 6 v
 def off (i s t : Nat) := all 200 (all 201 (imp

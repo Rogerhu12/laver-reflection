@@ -15,7 +15,6 @@ open Stage (elt g)
 open Height (clean describes D)
 open EntryCanon (query)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 private def mapAt (j : Fin 100) :=
   OpenB.read (B.EmbeddingFormula.elementary j 30 91)

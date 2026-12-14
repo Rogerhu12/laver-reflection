@@ -10,7 +10,6 @@ open Relation (fresh)
 open Height (D describes cell inSquare memberOfValue)
 open Descent (edge)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 open Small (agreesAt level)
 
 def condition := conj (layer 116 117) (conj (OpenB.read (LTF.B.EmbeddingFormula.limit (116 : Fin 140)))

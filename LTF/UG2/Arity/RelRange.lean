@@ -14,7 +14,6 @@ open Ordered (op)
 open OpenB (read)
 open Junk (clearSlots)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 def graph (f d : Nat) := conj
   (all 36 (imp (mem 36 f) (ex 37 (ex 38 (conj (mem 37 d) (op 36 37 38))))))

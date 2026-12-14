@@ -16,7 +16,6 @@ open Relativize (rel boundedEx ident)
 open TransferCell (probe)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def good (u : Nat) := Stable.closed u
 def reads (u : Nat) (p : Formula) := iff p (rel u p)

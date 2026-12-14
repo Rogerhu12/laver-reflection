@@ -10,7 +10,6 @@ open Height (cut tests clean cell pairAt keep D B T K V F lookup describes
 open LTF.U1 (Rule)
 open LTF.U1.Geometry (ticket request interpolationBody ready)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 2000000
 
 private theorem fresh {n : Nat} {Γ : List Formula}
     (h : Γ.all (fun p => !p.occurs n) = true) : Fresh n Γ := by

@@ -14,7 +14,6 @@ open Descent (edge)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
 
 variable {Γ : List Formula} {p q r : Formula}
 

@@ -18,7 +18,6 @@ open TransferCell (chain flip)
 open TupleTransport (entries)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 20000000
 
 def domain := conj (mem 610 3) (conj (mem 611 3) (conj (mem 612 3) (mem 613 3)))
 def edges := conj (query 5 610 710) (conj (query 5 611 711)

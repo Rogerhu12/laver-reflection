@@ -14,7 +14,6 @@ open RankRule (sub)
 open Bounds (layers fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 def small (s : Nat) := all 112 (imp (Height.clean 112) (mem 112 s))
 

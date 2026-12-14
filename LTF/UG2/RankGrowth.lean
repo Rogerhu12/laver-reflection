@@ -14,7 +14,6 @@ open Relation (fresh)
 open TransferImage (value)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 10000000
 
 def below (x y : Nat) := all 76 (imp (mem 76 x) (mem 76 y))
 def cover (b a : Nat) := all 77 (imp (below 77 b) (mem 77 a))

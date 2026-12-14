@@ -13,7 +13,6 @@ open EntryCanon (query)
 open AtomicClause (maps)
 open Alphabet (key)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 def entries (s a b c d : Nat) :=
   conj (query s (key 110) a) (conj (query s (key 111) b)

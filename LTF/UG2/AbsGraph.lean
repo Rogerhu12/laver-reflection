@@ -12,7 +12,6 @@ open Relativize (rel ident together negative arrow equiv bounded boundedEx)
 open Small (witnessRel obtainRel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 open AtomicClause (maps)
 
 def functionOn (g d : Nat) := conj (all 36 (imp (mem 36 g)

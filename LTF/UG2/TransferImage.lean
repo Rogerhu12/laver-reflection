@@ -11,7 +11,6 @@ open Relation (fresh)
 open TransferCell (same probe reads flip)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def value (t v : Nat) := conj (mem t D) (conj (edge 73 t v)
   (all 18 (imp (edge 73 t 18) (eq 18 v))))

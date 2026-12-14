@@ -29,12 +29,10 @@ open Relativize (rel ident together negative arrow equiv bounded boundedEx)
 open Small (witnessRel obtainRel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 open Geometry (layered)
 open Height (D i V j K small)
 open Small (actual inputs locations observations)
 
-set_option maxHeartbeats 40000000
 
 private def eta : Rule layered (structureAt.change 250 91) := by
   let p := rankData.change 250 91

@@ -10,7 +10,6 @@ open Relation (fresh)
 open Relativize (rel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 40000000
 
 private def test := TransferCell.reads 110 111 112 113
 

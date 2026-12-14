@@ -12,7 +12,6 @@ open Relation (fresh)
 open Descent (edge)
 open EntryCanon (query)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 
 private def point := conj (edge 108 116 small) (mem small 107)
 

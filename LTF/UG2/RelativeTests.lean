@@ -10,7 +10,6 @@ open TransferCell (probe)
 open Relativize (boundedTwo)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 7000000
 
 def same : Rule (triangle 81 82 83) (reads 101 (TransferCell.same 81 82 83)) := by
   let s := triangle 81 82 83

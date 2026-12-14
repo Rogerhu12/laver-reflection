@@ -17,7 +17,6 @@ open Descent (edge)
 open Focus (sub)
 open Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 private def upper := Small.level 35 40
 private def lower := conj (mem 27 i) (Small.rank 27 30)

@@ -9,7 +9,6 @@ open Height (F D K V small i j)
 open Relativize (rel)
 
 set_option maxRecDepth 32768
-set_option maxHeartbeats 80000000
 
 def core (d v : Fin 140) (b g : Nat) := conj (level d v)
   (conj (ordinal b) (conj (covers d.val b g) (conj (cuts d.val g) (comparisons d.val g))))

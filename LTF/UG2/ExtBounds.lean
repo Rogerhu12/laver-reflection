@@ -10,7 +10,6 @@ open LTF.U1.Junk (clearSlots)
 open RankRule (sub)
 open Descent (edge)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 2000000
 
 def downClosed := LevelSubset.result.change 31 84
 def powerClosed := RankPower.exactPower.change 31 84

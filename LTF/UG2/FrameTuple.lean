@@ -12,7 +12,6 @@ open Descent (edge)
 open EntryCanon (query)
 open Height (D)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 def test :=
   (((conj TupleTransport.domain TupleTransport.edges).change 5 73).change 3 D).change 4 107

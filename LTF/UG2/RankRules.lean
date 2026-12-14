@@ -10,7 +10,6 @@ open LTF.UG2.Relation (fresh)
 open EntryCanon (query)
 open Relativize (rel bounded ident together every)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 def bilateral {Γ : List Formula} {p q : Formula} (i : Nat) (f : Fresh i Γ)
     (a : Seq (p::Γ) (here i)) (b : Seq (q::Γ) (here i))

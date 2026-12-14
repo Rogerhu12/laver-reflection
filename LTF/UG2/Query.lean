@@ -11,7 +11,6 @@ open Height (D F inSquare tests cell lookup describes available)
 open Descent (edge)
 open Relation (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 6000000
 
 private def ordered := Lift.ordered 123 15 16
 private def pieceData := conj (pieceAt 41 121 122) (inSquare 121)

@@ -14,7 +14,6 @@ open Descent (edge)
 open RankRule (H)
 open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 18000000
 
 private def heightData := conj (Column.RankHeight.frame 1)
   (conj (LimitPair.down.change 30 1) (OpenB.domainStage.change 3 290))

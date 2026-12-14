@@ -12,7 +12,6 @@ open Ordered (op)
 open OpenB (read)
 open Junk (clearSlots)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 def padded (s t d v : Nat) := conj (Tuple.maps t 70 v)
   (conj (query t 100 d) (agreesOn s t 100))

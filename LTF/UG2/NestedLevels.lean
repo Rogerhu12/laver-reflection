@@ -11,7 +11,6 @@ open Height (D)
 open Square (orderData)
 open Bounds (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def sub (x y : Nat) := all 84 (imp (mem 84 x) (mem 84 y))
 

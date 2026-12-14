@@ -12,7 +12,6 @@ open TransferCell (same probe reads preserves admissible expands atLevel flip)
 open Focus (sub)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def fits (v : Nat) := tests v (all 79 (imp (Lift.ordered 79 15 16) (mem 79 61)))
 private def cellFits := all 79 (imp (Lift.ordered 79 15 16) (mem 79 61))

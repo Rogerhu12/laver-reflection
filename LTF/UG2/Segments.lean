@@ -13,7 +13,6 @@ open Height (D segments)
 open Descent (edge)
 open Relation (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 6000000
 
 private def coord (x s : Nat) := ex 126 (conj (pieceAt 41 126 s) (mem x 126))
 

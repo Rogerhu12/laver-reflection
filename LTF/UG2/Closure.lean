@@ -17,7 +17,6 @@ open Height (D K T F cut clean describes cell tests inSquare segments lookup tra
 open LTF.UG2.Relation (fresh)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 10000000
 
 def result (x y : Nat) := ex 112 (conj (elt 112) (acts x y 112))
 private def base := conj layered (conj traces (coords 41))

@@ -14,7 +14,6 @@ open Relativize (rel)
 open RelativeCell (reads)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 12000000
 
 def typed := all 62 (all 66 (imp (edge 73 62 66) (conj (mem 62 D) (mem 66 107))))
 def frame := conj (Stable.closed D) (conj (Stable.closed 107) typed)

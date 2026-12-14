@@ -10,7 +10,6 @@ open LTF.U1 (Rule)
 open LTF.UG2.Relation (fresh)
 open Relativize (rel bounded boundedEx ident negative together every)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
 
 namespace LimitTest
 private def lower := all 36 (imp (mem 36 64) (Endpoint.trans 36))

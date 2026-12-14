@@ -8,7 +8,6 @@ open LTF.U1 (Rule)
 open LTF.UG2.Relation (fresh)
 open CodeLaws (unary)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 def single (f : Nat) :=
   all 50 (all 52 (imp (conj (mem 50 f) (unary 50 52)) (mem 52 f)))

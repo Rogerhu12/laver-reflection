@@ -14,7 +14,6 @@ open Relation (fresh)
 open PrefixStage (raw chosen)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def joint := conj (ex 128 (layer 128 121)) (conj (mem 121 D) (inSquare 121))
 

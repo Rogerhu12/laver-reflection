@@ -9,7 +9,6 @@ open Height (D)
 open EntryCanon (query)
 open Descent (edge)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 
 def positionsAtCut := conj (conj (mem 64 D) (mem 68 D))
   (conj (conj (query 108 64 70) (query 108 68 73)) (conj (mem 70 107) (mem 73 107)))

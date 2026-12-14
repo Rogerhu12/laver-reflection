@@ -14,7 +14,6 @@ open EntryCanon (query)
 open PairEnvelope (cover)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 2000000
 
 theorem fresh {i : Nat} {Γ : List Formula}
     (h : Γ.all (fun p => !p.occurs i) = true) : Fresh i Γ := by

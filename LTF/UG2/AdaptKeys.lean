@@ -11,7 +11,6 @@ open EntryCanon (query)
 open Alphabet (key names)
 open Assignment (maps)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 private theorem high (i : Nat) : 300 ≤ key i := by
   unfold key

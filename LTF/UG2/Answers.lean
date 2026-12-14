@@ -12,7 +12,6 @@ open Stage (mul elt)
 open Ordered (op)
 open Relation (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 private def relation (d x y : Nat) := conj (conj (mem x d) (mem y d))
   (((query 116 117).change 15 x).change 16 y)

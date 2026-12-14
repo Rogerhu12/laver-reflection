@@ -14,7 +14,6 @@ open Relation (fresh)
 open Agreement (wallet)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 8000000
 
 def localMaps := all 41 (imp (elt 41) (ex 73 Agreement.mapData))
 def witness := conj Window.observations (conj Window.stage Window.moved)

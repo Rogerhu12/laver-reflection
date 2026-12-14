@@ -10,7 +10,6 @@ open LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.U1
 open EntryCanon (query)
 open OpenB (read)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 40000000
 
 private def ambient (f u v : Fin 120) :=
   read (LTF.B.EmbeddingFormula.elementary f u v)

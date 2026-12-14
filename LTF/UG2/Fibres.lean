@@ -12,7 +12,6 @@ open Stage (elt)
 open Relation (fresh)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 3000000
 
 private def back {Γ : List Formula} {i j : Nat} {p : Formula}
     (e : Seq Γ (eq i j)) (d : Seq Γ (p.change i j)) (ok : p.allowed i j = true) :

@@ -14,7 +14,6 @@ open Height (D small)
 open Absolute (room)
 open Relation (fresh)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 60000000
 
 def located : Rule layered (imp condition Small.inputs) := by
   let Γ := [condition,layered]

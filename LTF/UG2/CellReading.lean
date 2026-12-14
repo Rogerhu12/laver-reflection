@@ -13,7 +13,6 @@ open Relation (fresh)
 open SquareLaws (maps localEq closedPairs sameCells)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 private def place {i : Nat} {p : Formula} {Γ : List Formula} (v : Nat)
     (h : Seq Γ (p.change i v)) (ok : p.allowed i v = true) : Seq Γ (ex i p) := by

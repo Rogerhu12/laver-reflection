@@ -13,7 +13,6 @@ open Relation (fresh)
 open Stage (elt mul)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 12000000
 
 def transfers := conj Agreement.transport
   (conj CommonSquare.elementaryAt RankGrowth.transport)

@@ -9,7 +9,6 @@ open Height (tests inSquare cell)
 open RankRule (H D G)
 open OpenB (low domainStage)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 private theorem fresh {i : Nat} {Γ : List Formula}
     (h : Γ.all (fun p => !p.occurs i) = true) : Fresh i Γ := by

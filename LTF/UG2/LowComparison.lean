@@ -13,7 +13,6 @@ open Coordinate (total)
 open Relation (fresh)
 open OpenB (read)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 open Small (agreesAt truthOn)
 
 def sourceCut := conj (mem 64 27) (conj (Small.level 64 68)

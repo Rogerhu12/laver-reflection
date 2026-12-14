@@ -11,7 +11,6 @@ open Relation (fresh)
 open Small (level rank)
 
 set_option maxRecDepth 32768
-set_option maxHeartbeats 24000000
 
 def subset (x y : Nat) := all 15 (imp (mem 15 x) (mem 15 y))
 

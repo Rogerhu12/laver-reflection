@@ -11,7 +11,6 @@ open EntryCanon (query)
 open Relativize (rel together)
 open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 5000000
 
 namespace RankTest
 private def atGraph : Seq (bothHere 69 70::ctx) (reads matrix) := by

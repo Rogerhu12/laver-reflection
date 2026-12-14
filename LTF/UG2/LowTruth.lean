@@ -13,7 +13,6 @@ open EntryCanon (query)
 open Descent (edge)
 open Relation (fresh)
 set_option maxRecDepth 24576
-set_option maxHeartbeats 30000000
 
 private def entries : Rule (Small.agreesAt 68 108 74) (Arity.agreesOn 74 108 68) := by
   let p := Small.agreesAt 68 108 74

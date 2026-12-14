@@ -7,7 +7,6 @@ by depth. The conversion itself is a pair of Hilbert derivations. -/
 namespace LTF.UG2.Canonical
 open LTF.C.Hilbert LTF.C.Hilbert.Formula
 set_option maxRecDepth 16384
-set_option maxHeartbeats 2000000
 
 private def put (σ : Nat → Nat) (i k x : Nat) := if x = i then k else σ x
 

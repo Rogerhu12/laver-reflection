@@ -12,7 +12,6 @@ open Relativize (rel ident together negative arrow equiv bounded boundedEx)
 open Small (witnessRel obtainRel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 open CodeLaws (unary)
 
 def three := allHere 50 51 52

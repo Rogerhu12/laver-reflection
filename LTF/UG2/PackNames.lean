@@ -12,7 +12,6 @@ open AppliedFormula (freeNames allowedNames checkedFree checkedNames)
 open FixedFormula (params result)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 20000000
 
 private def pool := Alphabet.names.filter (fun i => decide (i < 110))
 

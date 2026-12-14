@@ -9,7 +9,6 @@ open LTF.C LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.U1 LTF.U1.Geometry
 open Height (D)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 
 /-- Membership on the actual comparison map of a pool representative.
     First move the three free parameters to their independent names,

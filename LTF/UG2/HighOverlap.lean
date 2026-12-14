@@ -18,7 +18,6 @@ open TransferImage (pairs)
 open Agreement (level)
 open Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 def behavior := conj Agreement.transport Agreement.sites
 

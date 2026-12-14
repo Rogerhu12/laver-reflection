@@ -14,7 +14,6 @@ open Relativize (rel ident together negative arrow equiv bounded boundedEx)
 open Small (witnessRel obtainRel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 open Height (D F V j i K small)
 open Geometry (layered)
 

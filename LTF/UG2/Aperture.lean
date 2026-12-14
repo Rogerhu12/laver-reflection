@@ -15,7 +15,6 @@ open Focus (sub)
 open TransferImage (pairs)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 10000000
 
 private def rename {p q : Formula} {Γ : List Formula} (d : Seq Γ p)
     (ok : Alpha.check 96 p q = true) : Seq Γ q :=

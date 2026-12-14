@@ -12,7 +12,6 @@ open Ordered (op)
 open OpenB (read)
 open Junk (clearSlots)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 4000000
 
 /-- At either level, the distinguished parameter occupies coordinate n.
 This relates two readings on one side and says nothing about the embedding. -/

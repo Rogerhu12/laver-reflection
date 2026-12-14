@@ -15,7 +15,6 @@ open Natural (natAt)
 open Relativize (together bounded)
 
 set_option maxRecDepth 32768
-set_option maxHeartbeats 40000000
 
 private def number : Rule num (natAt 6) :=
   Canonical.verified _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel)

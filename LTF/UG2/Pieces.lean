@@ -11,7 +11,6 @@ open Ordered (op)
 open Relation (fresh)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 3000000
 
 private def atValue (d x y : Nat) := conj (conj (mem x d) (mem y d))
   (conj (conj (mem x 121) (mem y 121)) (edge 41 x y))

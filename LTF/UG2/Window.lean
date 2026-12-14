@@ -14,7 +14,6 @@ open Agreement (level localLaw wallet)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 7000000
 
 def descent := conj (level 60) (conj included nested)
 def stream (x y t : Nat) := conj descent

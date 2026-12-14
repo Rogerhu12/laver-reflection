@@ -10,7 +10,6 @@ open Lift (ordered)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
 
 def maps := all 110 (all 112 (iff (edge 92 110 112) (conj (mem 110 D) (eq 110 112))))
 def closedPairs := tests D (all 123 (imp (ordered 123 15 16) (mem 123 D)))

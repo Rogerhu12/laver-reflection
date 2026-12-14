@@ -15,7 +15,6 @@ open Distribution (args equalityData readings)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 private def data := conj (all 47 CellReading.available)
   (conj Distribution.typed (conj law deterministic))

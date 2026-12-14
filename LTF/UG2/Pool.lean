@@ -8,7 +8,6 @@ open LTF.U1 LTF.U1.Geometry
 open Relation (fresh)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 8000000
 
 namespace Pool
 

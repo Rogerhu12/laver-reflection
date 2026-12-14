@@ -12,7 +12,6 @@ open EntryCanon (query)
 open Descent (edge)
 open Relativize (rel bounded boundedEx arrow negative together equiv ident)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 5000000
 
 def edgeIn : Seq [] (all 253 (all 254 (all 255 (imp region (imp (here 253)
     (imp (edge 253 254 255) (bothHere 254 255))))))) := by

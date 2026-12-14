@@ -7,7 +7,6 @@ open Sat (legal eval ports unused)
 open Relativize (rel)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 variable {p : Formula} {b s t v r i x : Nat}
 

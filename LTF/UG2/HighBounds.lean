@@ -11,7 +11,6 @@ open Height (K j)
 open RankRule (H)
 open Relation (fresh)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 24000000
 
 private def targetData := conj (Column.RankHeight.frame 90)
   (conj (LimitPair.down.change 30 90) ((OpenB.domainStage.change 1 90).change 3 91))

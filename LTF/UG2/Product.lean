@@ -16,7 +16,6 @@ open Height (F D i V small j K traceData)
 open Descent (edge)
 open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 24000000
 
 namespace Product
 

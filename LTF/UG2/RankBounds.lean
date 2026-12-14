@@ -12,7 +12,6 @@ open LTF.UG2.Relation (fresh)
 open Ordered (op)
 open EntryCanon (query)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 def sub (x y : Nat) := all 76 (imp (mem 76 x) (mem 76 y))
 def earlier (a x b v : Nat) := conj (mem b a) (conj (query 70 b v) (sub x v))

@@ -11,7 +11,6 @@ open Focus (sub common)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 def included := all 81 (imp (level 81) (sub 81 D))
 def nested := all 121 (imp (level 121) (imp (neg (sub 121 60)) (sub 60 121)))

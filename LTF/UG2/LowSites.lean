@@ -14,7 +14,6 @@ open EntryCanon (query)
 open Descent (edge)
 open Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 open Small (agreesAt)
 
 def domainLevel : Rule layered (Small.level 27 30) := by

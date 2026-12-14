@@ -13,7 +13,6 @@ open Relativize (rel ident together negative arrow equiv bounded boundedEx)
 open Small (witnessRel obtainRel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 open Restriction (unordered)
 
 private def unBounds : Rule region

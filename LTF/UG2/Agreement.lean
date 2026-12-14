@@ -13,7 +13,6 @@ open TransferCell (same probe atLevel flip)
 open TransferImage (description pairs value given)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 4000000
 
 def entries := conj (edge 73 81 84) (conj (edge 73 82 85) (edge 73 83 86))
 def transport := all 81 (all 82 (all 83 (all 84 (all 85 (all 86

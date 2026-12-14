@@ -11,7 +11,6 @@ open Relation (fresh)
 open CodeLaws
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 10000000
 
 abbrev View := Nat → Nat → Nat → Nat → Formula
 def item (s v r c : Nat) (p : Formula) :=

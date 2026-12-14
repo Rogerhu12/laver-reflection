@@ -14,7 +14,6 @@ open Stage (elt g)
 open Relation (fresh)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 3000000
 
 namespace Carrier
 

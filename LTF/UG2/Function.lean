@@ -10,7 +10,6 @@ open Stage (elt mul)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 6000000
 
 namespace Function
 

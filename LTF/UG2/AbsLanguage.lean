@@ -10,7 +10,6 @@ open LTF.UG2.Relation (fresh)
 open Relativize (rel bounded ident)
 open AtomicClause (lang)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 namespace Meet
 def least := all 8 (imp (grammar 8) (sub 7 8))

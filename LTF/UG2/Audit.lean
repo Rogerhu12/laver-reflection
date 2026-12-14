@@ -234,7 +234,6 @@ import Lean
 
 /-! Audit the full G08–G18 dependency set, including helper rules
 that are not reachable from the final projections. -/
-set_option maxHeartbeats 40000000 in
 open Lean in
 run_cmd do
   let env ← getEnv

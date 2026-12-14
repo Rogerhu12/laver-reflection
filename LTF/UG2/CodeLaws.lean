@@ -15,7 +15,6 @@ open SyntaxTags (label)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 18000000
 
 def binary (k x y c : Nat) := ex 14 (conj (op 14 x y) (ex 15 (conj (label k) (op c 15 14))))
 def unary (x c : Nat) := ex 15 (conj (label 2) (op c 15 x))

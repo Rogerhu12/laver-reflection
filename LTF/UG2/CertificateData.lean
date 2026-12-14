@@ -11,7 +11,6 @@ open Descent (edge)
 open EntryCanon (query)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 30000000
 
 def elementaryAt (e v : Nat) := ((OpenB.elementary.change 5 e).change 3 D).change 4 v
 def points (g a b c d x y z w : Nat) :=

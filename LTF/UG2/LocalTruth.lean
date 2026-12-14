@@ -9,7 +9,6 @@ namespace LTF.UG2.Arity
 open LTF.C.Hilbert LTF.C.Hilbert.Formula LTF.U1
 open Junk (clearSlots)
 set_option maxRecDepth 24576
-set_option maxHeartbeats 24000000
 
 def target := all 37 (imp (mem 37 91) (mem 37 85))
 def evidence := conj original (conj inside (conj target

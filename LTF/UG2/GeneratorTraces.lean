@@ -12,7 +12,6 @@ open Restriction (unordered)
 open Relation (fresh)
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 3000000
 
 private def twice := unordered 8 15 15 10
 private def rest := conj (unordered 9 15 16 11) (unordered 0 8 9 12)

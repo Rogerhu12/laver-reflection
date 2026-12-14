@@ -14,7 +14,6 @@ open Relation (fresh)
 open Ordered (op)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
 
 private def pairs := (RankPair.result.change 31 D)
 private def subsets := (LevelSubset.result.change 31 D)

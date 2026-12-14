@@ -43,7 +43,6 @@ open TransferCell (reads preserves flip)
 open Focus (sub)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 8000000
 
 def readEdges := conj (edge 73 60 69) (conj (edge 73 64 67)
   (conj (edge 73 65 68) (edge 73 62 66)))

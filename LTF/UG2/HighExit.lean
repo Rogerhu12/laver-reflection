@@ -14,7 +14,6 @@ open Descent (edge)
 open Relation (fresh)
 open Small (le)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 40000000
 
 private def comparison := conj (OpenB.read (LTF.B.EmbeddingFormula.limit (106 : Fin 120)))
   (conj (OpenB.read (LTF.B.EmbeddingFormula.rankStage (106 : Fin 120) 107))

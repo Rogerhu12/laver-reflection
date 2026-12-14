@@ -13,7 +13,6 @@ open Relativize (rel)
 open Relation (fresh)
 open Absolute (space)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 40000000
 
 private def lowerCheck : Rule (space D) (imp (mem 64 D) (imp (mem 68 D)
     (iff (level 64 68) (rel D (level 64 68))))) := by

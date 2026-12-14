@@ -12,7 +12,6 @@ open RankRule (sub)
 open Ordered (op)
 open Relation (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 /-- Adapted from TruncatedMap.exactDomain, retaining the old edge too. -/
 private def restricts : Rule definition (imp (query 53 1 3)

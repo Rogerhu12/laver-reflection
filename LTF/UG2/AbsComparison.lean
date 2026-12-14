@@ -12,7 +12,6 @@ open Relativize (rel ident together negative arrow equiv bounded boundedEx)
 open Small (witnessRel obtainRel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 open Descent (edge)
 
 private def one := all 109 (imp (edge 39 27 109) (eq 109 106))

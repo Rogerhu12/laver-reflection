@@ -13,7 +13,6 @@ open EntryCanon (query)
 open Descent (edge)
 open Height (D)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 
 private def common : Rule Square.rankData (ex 20 Square.levelRules) := by
   have h : Seq [Square.rankData] Square.rankData := Seq.top

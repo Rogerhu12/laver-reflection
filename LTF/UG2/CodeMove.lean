@@ -9,7 +9,6 @@ open Sat (eval legal cert unused quiet absent)
 open Relation (fresh)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 12000000
 
 private theorem allows {x y : Nat} {p : Formula} (h : p.occurs x = false) :
     p.allowed x y = true := by

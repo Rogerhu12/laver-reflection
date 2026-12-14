@@ -11,7 +11,6 @@ open LTF.U1.Geometry
 open Height (F D i)
 open Descent (edge)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 def premises := conj carrierData (conj Height.source (conj (Stage.elt 41) (coords 41)))
 def actual := conj ((valid 108 1).change 107 290) (agrees F 108)

@@ -16,7 +16,6 @@ open Descent (edge)
 open EntryCanon (query)
 open Height (D)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 private def align {Γ : List Formula} {p q : Formula} (d : Seq Γ p)
     (h : Alpha.check 80 p q = true) : Seq Γ q :=

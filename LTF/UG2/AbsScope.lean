@@ -13,7 +13,6 @@ open Relativize (rel ident together negative arrow equiv bounded boundedEx)
 open Small (witnessRel obtainRel)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 def here (x : Nat) := mem x 250
 def bothHere (x y : Nat) := conj (here x) (here y)

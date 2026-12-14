@@ -11,7 +11,6 @@ open Height (D)
 open Small (points elementaryAt level)
 open Relativize (rel)
 set_option maxRecDepth 32768
-set_option maxHeartbeats 60000000
 
 private def packed := PackNames.pack (level 64 68) 64 68 68 68
 private def entries := points 108 64 68 68 68 70 73 73 73

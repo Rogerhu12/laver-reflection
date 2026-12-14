@@ -13,7 +13,6 @@ open PairEnvelope (cover)
 open RankRule (sub)
 open Bounds (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def bound := conj (ex 128 (layer 128 61))
   (conj (mem 60 61) (conj (tests 60 (all 79 (imp (Lift.ordered 79 15 16) (mem 79 61))))

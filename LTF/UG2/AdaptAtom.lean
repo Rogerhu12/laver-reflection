@@ -11,7 +11,6 @@ open EntryCanon (query)
 open Alphabet (key)
 open TupleAtom (atom)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 private def matrix (r : Nat → Nat → Formula) (s v x y a b : Nat) :=
   imp (AtomicClause.maps s 6 v) (imp (query s a x) (imp (query s b y)

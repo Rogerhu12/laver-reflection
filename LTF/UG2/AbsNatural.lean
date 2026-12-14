@@ -14,7 +14,6 @@ open Induction (natBase natStep)
 open Relation (fresh)
 open Height (D)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12500000
 
 def natAt (n : Nat) := Statement.inductiveAtZero.change 0 n
 def closed (r : Nat) := all 0 (imp Statement.inductiveAtZero (mem 0 r))

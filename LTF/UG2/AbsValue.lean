@@ -15,7 +15,6 @@ open Relation (fresh)
 open Relativize (rel together bounded)
 
 set_option maxRecDepth 16384
-set_option maxHeartbeats 12000000
 
 private def atomRead (r : Nat → Nat → Formula) (e : rel 250 (r 220 221) = r 220 221) :
     Rule region (imp (here 210) (imp (bothHere 50 51) (reads (atom r 210 50 51)))) := by

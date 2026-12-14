@@ -14,7 +14,6 @@ open Descent (edge H)
 open Stage (elt mul)
 open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 
 private def situation := conj Closure.origin (acts 3 41 3)
 private def record := conj (clean 3) (describes D 3 K)

@@ -13,7 +13,6 @@ open AtomicClause (maps)
 open EntryCanon (query)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 8000000
 
 variable {p q : Formula} {b s t v r i : Nat}
 

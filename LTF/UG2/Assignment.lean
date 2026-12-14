@@ -8,7 +8,6 @@ open EntryCanon (query)
 open Relation (fresh)
 open Coordinate (total)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def atIndex : Rule (maps 210 50) (all 211 (all 212 (imp (query 210 211 212) (mem 211 6)))) := by
   have h : Seq [maps 210 50] (imp (maps 210 50) (imp (query 210 211 212) (mem 211 6))) :=

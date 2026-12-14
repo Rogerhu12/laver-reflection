@@ -12,7 +12,6 @@ open Height (D inSquare tests cell)
 open Descent (edge I)
 open Relation (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 6000000
 
 namespace Left
 

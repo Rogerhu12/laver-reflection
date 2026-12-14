@@ -12,7 +12,6 @@ open LTF.U1.Geometry (layered valid)
 open RankRule (sub H)
 open LTF.UG2.Relation (fresh)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 8000000
 
 private def args := conj (mem 51 31) (mem 54 31)
 private def upper := conj (mem 60 31) (conj (sub 51 60) (sub 54 60))

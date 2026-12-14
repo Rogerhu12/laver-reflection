@@ -13,7 +13,6 @@ open Height (D)
 open AtomicClause (maps)
 open Relation (fresh)
 set_option maxRecDepth 16384
-set_option maxHeartbeats 16000000
 open Small (agreesAt)
 
 private def existsContainer : Tree (ex 31 (mem 53 31)) := by

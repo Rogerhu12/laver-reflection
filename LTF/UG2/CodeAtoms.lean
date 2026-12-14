@@ -10,7 +10,6 @@ open CodeRecord (record atom item)
 open Sat (cert keyLow)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 12000000
 
 def base := conj conditions laws
 

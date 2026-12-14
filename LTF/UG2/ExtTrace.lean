@@ -10,7 +10,6 @@ open LTF.U1.Junk (clearSlots)
 open Height (memberOfValue inSquare D describes cell)
 open Descent (edge)
 set_option maxRecDepth 8192
-set_option maxHeartbeats 2000000
 
 private def contextAt := conj (agrees 63 66) (describes D 67 66)
 

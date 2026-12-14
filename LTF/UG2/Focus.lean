@@ -11,7 +11,6 @@ open Relation (fresh)
 open TransferCell (probe same atLevel flip)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 5000000
 
 def sub (v w : Nat) := all 84 (imp (mem 84 v) (mem 84 w))
 def common (x v : Nat) := conj (inSquare v)

@@ -16,7 +16,6 @@ open Stage (elt)
 open Aperture (selectedSets choice)
 
 set_option maxRecDepth 8192
-set_option maxHeartbeats 10000000
 
 def members := all 62 (all 61 (all 66 (all 70
   (imp (edge 73 62 66) (imp (edge 73 61 70) (imp (mem 62 61) (mem 66 70)))))))
