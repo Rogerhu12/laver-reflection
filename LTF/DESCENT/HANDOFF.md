@@ -7,7 +7,28 @@ The package audit checks each of the four exact `Case` types separately.
 There is no unconditional delivery, result on main or final comparison yet.
 
 
-## D-R — latest checked arithmetic interface
+
+## D-R — bottom-cut arithmetic boundary
+
+Checked [ae27abc](https://github.com/Rogerhu12/laver-reflection/commit/ae27abc40e3b9ff574c88e0652e6828a532cda7f), [run 49396200981](https://github.com/Rogerhu12/laver-reflection/actions/runs/49396200981/job/152033361609). Normal build, independent statement, joint imports, declaration/axiom audit and ledger/evidence succeeded: 1461 modules, 52621 safe declarations, 35739 theorems, only propext, Classical.choice, Quot.sound. No replay; comparator skipped. Predecessor 8eba560 failed solely on an open-command syntax error, repaired here.
+
+* `World.omegaInside` and `Prepared.inductiveAtZero` use the exact initial cut already used by `Prepared.checked`. `Prepared.omegaAtZero` puts every represented natural in that cut. `Prepared.zeroPrefix` supplies the original MatrixAt for arity zero directly from Prepared, with no independent NumberCopy input.
+* `World.labelNameDef` proves the external raw-name predicate for belonging to the numeric copy is PA-definable. `World.omegaOfLocalLabels` proves that representing that predicate as a set-language test even only on the inductive cut would imply coverage of every InOmega object.
+* `Prepared.positiveAtZero` takes the original ClosedInput, host, same Prepared world, original derived matrix and positive Words tuple. It locates an occupied slot already in cut zero but outside every labelled numeral. `Prepared.positiveNoLocalCopy` rules out even a local represented-label test under these same hypotheses. Thus moving down the cut alone, or applying set separation directly to the externally PA-definable label predicate, cannot supply the missing comparison.
+
+Remaining: same-trial Prepared and conditional TopTests construction, and the single-input acceptance implication for arbitrary arity. Do not infer internal set-language representability from raw PA definability. All four original H6 cases remain 0/4.
+
+### Further paper observation (not a Lean-checked declaration)
+
+Full omega coverage would actually be incompatible with a World carrying NumberOps and NumberCopy and the existing PA-definable compositional satisfaction. This follows from the ordinary diagonal argument, even allowing nonstandard parameters in DP.
+
+To see it, suppose every InOmega object is labelled. By the checked membership, injection and arithmetic graph laws, the numeral map interprets the PA domain and its arithmetic on exactly that omega. For each *standard* first-order arithmetic formula translate terms by their finite graph formulas (variables by their designated slots, standard constants by finitely iterated successor of the empty set, addition/multiplication/power by the fixed graph templates), atomic relations by equality and membership, Boolean connectives by their set-language versions, and all quantifiers by quantifiers guarded by InOmega. Allocate fresh names syntactically. This is a primitive recursive translation of finite standard formula codes, with a PA-representable graph; at every standard input PA proves its correct unique output. Structural induction using World.standard, NumberCopy and the assumed coverage gives agreement for all standard formulas with arbitrary PA parameter values. For standard finite arity the corresponding NumericEnv exists: begin with the nil environment and write the finitely many labelled values to their distinct high slots. NumericEnv fixes the occupied slots and is PA-definable; the translated formula has no other free slots. Consequently the predicate saying that a standard arithmetic formula code has a true translation at a coded arithmetic assignment is PA-definable, by existentially quantifying the translation code and such an environment and using World.readsDef. It agrees with truth for all standard formulas at all actual assignments.
+
+DP (LTF/A/Definable.lean) permits a finite list of parameters. Write the resulting standard truth formula as T(e,a,y) with the finite parameter tuple y evaluated at its actual value. Let pack(y) code its values in the free-variable order. The diagonal lemma with free parameters gives a standard formula L(y) for which PA proves L(y) iff not T(code(L),pack(y),y). In detail, use the PA-representable diagonal substitution function on formula codes, leaving y free: apply its graph to the distinguished code variable in the formula expressing the negated T test, and substitute that formula's own standard code. Its unique standard output is the code of L. In the given PA model, at the actual parameters, truth agreement for L gives the reverse equivalence L(y) iff T(code(L),pack(y),y), a contradiction. No external well-foundedness or standardness of the PA model is needed.
+
+This observation requires formalizing the unrestricted finite-syntax compiler and the parameterized diagonal step before being entered as a checked theorem. It does not disprove the required single-input MatrixAt or provide an H6 case.
+
+## D-R — earlier checked arithmetic interface
 
 * `bb685379ed0898364c848a670067a7de00b6c7db` ([49373832601](https://github.com/Rogerhu12/laver-reflection/actions/runs/49373832601)): `numberCopy`, `numericSlots_iff_bounded`, `packBelow`, `missingSlot` and local scratch reads.
 * `8279579101a39011891230b59983354427f95488` ([49384149283](https://github.com/Rogerhu12/laver-reflection/actions/runs/49384149283)): length uniqueness, actual assignment layout and graphVar/claimBoth/claimImp.
