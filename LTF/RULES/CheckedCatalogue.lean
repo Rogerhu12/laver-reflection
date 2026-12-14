@@ -1,5 +1,5 @@
 import LTF.RULES.CheckedForcing
-import LTF.RULES.RawCatalogue
+import LTF.RULES.CatalogueTable
 
 /-! Both actual logical-checker channels are read by the same checked
 table family. The fixed-rule channel uses RawCatalogue.Built, whose
@@ -15,21 +15,9 @@ open CheckedTables (Family)
 variable {M : Type} [Ops M] [IsPA M]
 variable {p s e k t o c : M}
 
-private theorem tautology (table : Family p s e k t) (small : lt c k)
-    (taut : Free.Tautology c) : bit t c :=
-  taut t (fun d low => table.1.1 d (lt_of_lt_of_le low (succ_le_of_lt small)))
-
 theorem built (table : Family p s e k t)
-    (source : RawCatalogue.Built o c) (small : lt c k) : bit t c := by
-  cases source with
-  | k a b => exact tautology table small (Free.tautK a b)
-  | s a b c => exact tautology table small (Free.tautS a b c)
-  | contra a b => exact tautology table small (Free.tautContra a b)
-  | selfInst x a formed =>
-    have headSmall := lt_trans (Choice.leftSmall 3 (atom 4 x a) a) small
-    apply ((table.1.1 _ small (atom 4 x a)).2 a rfl).mpr
-    exact table.2.2.2.2.1 x a formed headSmall
-  | dist x a b wa wb absent => exact table.2.2.1 x a b wa wb absent small
+    (source : RawCatalogue.Built o c) (small : lt c k) : bit t c :=
+  CatalogueTable.built table.1.1 table.2.2.1 table.2.2.2.2.1 source small
 
 /-- The same tape row and conclusion pass through raw verification,
 fixed-rule emission, and the splice exclusion in RawCatalogue.source. -/

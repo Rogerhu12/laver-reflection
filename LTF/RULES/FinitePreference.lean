@@ -46,26 +46,26 @@ theorem maximize (dp : Definable P) (dv : Definable₂ V)
     by_cases better : ∃ u, P u ∧ Agree V k t u ∧ V u k
     · obtain ⟨u,valid,keep,yes⟩ := better
       refine ⟨u,valid,?_⟩
-      intro v candidate c low prefix bitAt
+      intro v candidate c low agreement bitAt
       rcases lt_succ.mp low with lower | equal
       · apply (keep c lower).mp
         apply best v candidate c lower
         · intro d below
-          exact (keep d (lt_trans below lower)).trans (prefix d below)
+          exact (keep d (lt_trans below lower)).trans (agreement d below)
         · exact bitAt
       · subst c
         exact yes
     · refine ⟨t,present,?_⟩
-      intro v candidate c low prefix bitAt
+      intro v candidate c low agreement bitAt
       rcases lt_succ.mp low with lower | equal
-      · exact best v candidate c lower prefix bitAt
+      · exact best v candidate c lower agreement bitAt
       · subst c
-        exact (better ⟨v,candidate,prefix,bitAt⟩).elim
+        exact (better ⟨v,candidate,agreement,bitAt⟩).elim
 
 theorem Preferred.noRepair (best : Preferred P V k t) (candidate : P u)
-    {c : M} (small : lt c k) (prefix : Agree V c t u)
+    {c : M} (small : lt c k) (agreement : Agree V c t u)
     (old : ¬ V t c) (new : V u c) : False :=
-  old (best.2 u candidate c small prefix new)
+  old (best.2 u candidate c small agreement new)
 
 /-- A candidate which never loses a true observed bit cannot gain a
 false bit over the preferred candidate. The proof is internal code
@@ -206,8 +206,8 @@ theorem Ranked.monotoneRow {rows r : M} (dv : Definable₂ V)
       · apply dt_var
   have preferred : Preferred Q W k t := by
     refine ⟨⟨best.1,fun _ _ _ _ => Iff.rfl⟩,?_⟩
-    intro v valid d low prefix yes
-    exact best.2 v valid.1 r d smallR low valid.2 prefix yes
+    intro v valid d low agreement yes
+    exact best.2 v valid.1 r d smallR low valid.2 agreement yes
   exact Preferred.monotone dw preferred ⟨candidate,earlier⟩ keep
 
 #print axioms maximize

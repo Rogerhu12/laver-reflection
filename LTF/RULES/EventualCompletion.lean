@@ -111,6 +111,18 @@ theorem eventually (dq : Definable Q)
   obtain ⟨t,table,yes⟩ := complete p s live
   exact bad t table yes
 
+theorem criterion (dq : Definable Q) :
+    (∀ p s, Live (names h) (chart w) p s →
+      ∃ t, Free.Compatible p s cut e t ∧ Q t) ↔
+    (∃ b, ∀ p s, Free.Mask (names h) (chart w) b p s →
+      ∃ t, Free.Compatible p s cut e t ∧ Q t) := by
+  constructor
+  · exact eventually dq
+  · rintro ⟨b,completion⟩ p s live
+    obtain ⟨u,v,mask,keep⟩ := live b
+    obtain ⟨t,table,yes⟩ := completion u v mask
+    exact ⟨t,table.pull keep,yes⟩
+
 theorem eventuallyAbove (dq : Definable Q)
     (complete : ∀ p s, Live (names h) (chart w) p s →
       ∃ t, Free.Compatible p s cut e t ∧ Q t) :
@@ -123,5 +135,6 @@ theorem eventuallyAbove (dq : Definable Q)
 
 #print axioms extractBad
 #print axioms eventually
+#print axioms criterion
 #print axioms eventuallyAbove
 end LTF.RULES.EventualCompletion

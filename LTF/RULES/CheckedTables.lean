@@ -147,7 +147,7 @@ theorem complete (old : Stable.Live (names h) (chart selector) p s)
       ExtendibleTables.Extendible (Family p s e) cut t :=
   ExtendibleTables.complete (defined p s e) closed (inhabited old admitted) cut
 
-theorem continue (stable : ExtendibleTables.Extendible (Family p s e) k t) (cut : M) :
+theorem extendPrefix (stable : ExtendibleTables.Extendible (Family p s e) k t) (cut : M) :
     ∃ u, Family p s e cut u ∧ ExtendibleTables.Prefix k t u ∧
       ExtendibleTables.Extendible (Family p s e) cut u :=
   ExtendibleTables.Extendible.extend (defined p s e) closed stable cut
@@ -155,5 +155,5 @@ theorem continue (stable : ExtendibleTables.Extendible (Family p s e) k t) (cut 
 #print axioms defined
 #print axioms inhabited
 #print axioms complete
-#print axioms continue
+#print axioms extendPrefix
 end LTF.RULES.CheckedTables

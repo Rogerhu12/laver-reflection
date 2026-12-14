@@ -37,7 +37,7 @@ theorem Compatible.atCode (table : Compatible p s k e t) (small : lt c k) :
 
 theorem Compatible.extend (table : Compatible p s k e t) (cut : M) :
     ∃ u, Compatible p s cut e u ∧ ExtendibleTables.Prefix k t u := by
-  obtain ⟨u,good,matching,stable⟩ := CheckedTables.continue table.2 cut
+  obtain ⟨u,good,matching,stable⟩ := CheckedTables.extendPrefix table.2 cut
   exact ⟨u,⟨good,stable⟩,matching⟩
 
 theorem complete (old : Stable.Live (names h) (chart selector) p s)

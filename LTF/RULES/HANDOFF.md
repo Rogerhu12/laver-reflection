@@ -362,6 +362,28 @@ later cut in a definable, downward-closed table family. `ExtendibleForcing`
 proves Boolean combination and MP by extending only those prefixes. It
 does not assume that every law-compatible prefix extends.
 
+`CheckedTables` supplies the concrete downward-closed logical family.
+`CheckedForcing` and `CheckedCatalogue` use only its genuinely extendible
+prefixes and retain the actual accepted tape and strengthened catalogue
+conditions. `EventualCompletion.criterion` proves that completion for
+every original Live seed is equivalent to a uniform sufficiently high
+challenge for every original Mask at one fixed query cutoff.
+`EventualChecked` applies it to all logical families together. Its bound
+may depend on that cutoff; it does not provide one finite challenge for
+all later cutoffs.
+
+`RankTailFailure.circular` constructs an explicit self-supporting
+certificate for a proposed global-archive recursive Mask. This particular
+recipe has no completion although its body forcing is vacuous at every
+challenge. Strict degree slicing removes the ancestor and all its key
+aliases and supplies an explicit nonvacuous empty-archive completion.
+
+`MultiArchive` and its Reading, Safety, Forward and Candidate modules
+extend the verified design to actual source pairs at several assignments.
+The lower-degree comparison and insertion are genuine joint constructions.
+They do not infer a global model from separate finite query completions.
+Consistency of the proposed new recursive support remains open.
+
 These latest sources await remote compilation, audit and both replays at
 one SHA. They do not identify the new reading with H6 Good, establish the
 new recursive masks, or close any of the three exact Origin inputs.
