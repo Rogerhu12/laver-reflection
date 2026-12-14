@@ -66,9 +66,9 @@ private theorem fixedAfter (old : i ≠ y) (start : Shift i y a a) :
       | apply dp_all
   suffices h : P a from h start
   apply strong_induction_on a dp
-  intro n ih g x t b new h
-  rcases h.view.2.2.2 with ⟨r,s,u,v,p,q,e⟩|⟨r,u,rfl,rfl,h⟩|
-    ⟨r,s,u,v,rfl,rfl,hr,hs⟩|⟨j,r,u,rfl,rfl,h⟩
+  intro n ih g x t b new whole
+  rcases whole.view.2.2.2 with ⟨r,s,u,v,p,q,e⟩|⟨r,u,rfl,rfl,negChild⟩|
+    ⟨r,s,u,v,rfl,rfl,hr,hs⟩|⟨j,r,u,rfl,rfl,allChild⟩
   · obtain ⟨m,hm⟩ := pick i y r
     obtain ⟨k,hk⟩ := pick i y s
     rcases e with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
@@ -76,17 +76,17 @@ private theorem fixedAfter (old : i ≠ y) (start : Shift i y a a) :
       exact fun _ => Result.eqF (keep p hm e.1 old new) (keep q hk e.2 old new)
     · have e := binary (k := 1) (Result.mem hm hk _ g)
       exact fun _ => Result.mem (keep p hm e.1 old new) (keep q hk e.2 old new)
-  · obtain ⟨m,e,p⟩ := Change.pullNeg g
+  · obtain ⟨m,e,p⟩ := Change.pullNeg (a := r) g
     have z : r = m := (pair_inj (pair_inj e).2).1
     subst m
     have low : lt r (negS r) := lt_trans (fst_lt_pair _ _) (snd_lt_pair _ _)
-    exact fun v => (ih r low p x t u new h v).neg
-  · obtain ⟨m,k,e,p,q⟩ := Change.pullImp g
+    exact fun v => (ih r low p x t u new negChild v).neg
+  · obtain ⟨m,k,e,p,q⟩ := Change.pullImp (a := r) (c := s) g
     have ⟨em,ek⟩ := binary (k := 3) e
     subst m k
     exact fun w => (ih r (bound₁ (k := 3) _ _) p x t u new hr w).imp
       (ih s (bound₂ (k := 3) _ _) q x t v new hs w)
-  · obtain ⟨m,e,p⟩ := Change.pullAll g
+  · obtain ⟨m,e,p⟩ := Change.pullAll (i := j) (a := r) g
     have em := (binary (k := 4) e).2
     subst m
     intro w
@@ -95,9 +95,9 @@ private theorem fixedAfter (old : i ≠ y) (start : Shift i y a a) :
     rcases p with ⟨e,_⟩|⟨_,p⟩
     · exact (ne e).elim
     have child := ih r (bound₂ (k := 4) _ _) p
-    rcases h with ⟨_,rfl⟩|⟨_,h⟩
+    rcases allChild with ⟨_,rfl⟩|⟨_,shiftChild⟩
     · exact child i y r old p w
-    exact child x t u new h w
+    exact child x t u new shiftChild w
 
 theorem Stable.after (p : Stable i a) (new : i ≠ t) (h : Shift x t a b) : Stable i b := by
   obtain ⟨c,hc⟩ := Fresh.openAt i h.view.2.1 (fst_lt_pair a i)

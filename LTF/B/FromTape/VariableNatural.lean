@@ -35,7 +35,7 @@ private theorem replaceGuard (low : lt (S (S (S k))) r) (rt : lt r t) :
   have move : Source.Change r t r t := .inl ⟨rfl,rfl⟩
   exact through ((start.conj step).imp (ChangeNames.memF move (hold a))) a rt
 
-theorem Guarded.move (g : Guarded C r) (rt : lt r t) : Under C (equal t r) (localized t) := by
+theorem Guarded.move (g : Guarded C r) (rt : lt r t) : Under C (equal t r) (Natural.localized t) := by
   obtain ⟨k,lo,bound,h⟩ := g
   have test := (Change.compareGuard (lt_trans lo rt) (lt_trans bound rt)).1
   have p := (replaceGuard bound rt).rename
@@ -52,7 +52,7 @@ theorem Guarded.move (g : Guarded C r) (rt : lt r t) : Under C (equal t r) (loca
 
 theorem variableNatural (room : Paired.Room d z j y) (hl : lt l d)
     (h : Run d (equal z l) (equal (high l) (high y)) C a b)
-    (p : Shift z t a u) : Under C u (localized t) := by
+    (p : Shift z t a u) : Under C u (Natural.localized t) := by
   obtain ⟨r,rz,_,rfl,_,g⟩ := variableImages room hl h
   have rt : lt r t := lt_trans (lt_trans (fst_lt_pair _ _)
     (lt_trans (snd_lt_pair _ _) (snd_lt_pair _ _))) p.view.1

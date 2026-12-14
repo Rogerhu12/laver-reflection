@@ -68,7 +68,16 @@ theorem rawAdd_code : rawAdd.code =
 theorem rawStep_code : rawStep.code =
     Body.read (addTail (N 0) (N 2) (N 4) 0) := (part (N 4)).property
 
-theorem rawAdd_shape : fromB rawAdd = ex 1 (ex 2 (ex 3 (fromB rawBody))) := rfl
+private def existsFm (i : Nat) (p : Fm) : Fm := .neg (.all i (.neg p))
+
+private theorem fromExists (i : Nat) (p : Fm) :
+    fromB (existsFm i p) = ex i (fromB p) := rfl
+
+private theorem rawAdd_formula :
+    rawAdd = existsFm 1 (existsFm 2 (existsFm 3 rawBody)) := rfl
+
+theorem rawAdd_shape : fromB rawAdd = ex 1 (ex 2 (ex 3 (fromB rawBody))) := by
+  rw [rawAdd_formula,fromExists,fromExists,fromExists]
 
 private def chain {p q r : Formula} (a : Arrow p q) (b : Arrow q r) : Arrow p r := by
   have h : Seq [p] q := (Seq.mp.liftTree a).mp Seq.top
@@ -76,9 +85,17 @@ private def chain {p q r : Formula} (a : Arrow p q) (b : Arrow q r) : Arrow p r 
 
 def matchStep : Arrow (fromB rawStep) (samples addition) := sound rfl
 
+private def matchFunctionNames :
+    Arrow (Body.Witness.newFunction 4 2 1) (Body.Witness.newFunction 9 2 1) :=
+  sound rfl
+
+private def functionValues : Arrow (Body.Witness.newFunction 9 2 1) values := by
+  rw [← Body.Witness.independentFunction 9 2 1]
+  exact chain (Body.Witness.functionBack (2 : Fin 9) 1) fromFunction
+
 private def matchFunction : Arrow (fromB (functionAt 4 2 1)) values := by
-  have a : Arrow (fromB (functionAt 4 2 1)) (fromB (functionAt 9 2 1)) := sound rfl
-  exact chain a (chain (Body.Witness.functionBack (2 : Fin 9) 1) fromFunction)
+  rw [Body.Witness.independentFunction]
+  exact chain matchFunctionNames functionValues
 
 private def matchSucc : Arrow (Body.Witness.successor 0 1 4) (Formula.succAt 0 1) := sound rfl
 

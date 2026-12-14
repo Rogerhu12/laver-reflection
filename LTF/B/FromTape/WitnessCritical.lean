@@ -97,9 +97,14 @@ private theorem independentPieces (n e l m : Nat) :
 private theorem independentSuccessor (n e l m : Nat) :
     fromB (firstPart (chainCore n e l m)) = successor m n (n+2) := rfl
 
+private theorem independentMappingSyntax (n e l m : Nat) :
+    firstPart (restPart (chainCore n e l m)) =
+      mapAt (n+2) (n+1) n l := rfl
+
 private theorem independentMapping (n e l m : Nat) :
     fromB (firstPart (restPart (chainCore n e l m))) =
-      fromB (mapAt (n+2) (n+1) n l) := rfl
+      fromB (mapAt (n+2) (n+1) n l) :=
+  congrArg fromB (independentMappingSyntax n e l m)
 
 private theorem independentInitial (n e l m : Nat) :
     fromB (firstPart (restPart (restPart (chainCore n e l m)))) =
