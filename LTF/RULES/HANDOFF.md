@@ -839,3 +839,13 @@ catalogue and later Mask. Any satisfying assignment would construct an
 atomic Family on that Mask's exact slices and contradict blockRaise.
 Thus the resulting finite problem is genuinely unsatisfiable; its
 failure graph and elimination are subsequent proof obligations.
+
+RefutationGraph now constructs the entire internally bounded graph
+from each finite assignment to its unique least failed constraint,
+with a proved seven-case exhaustive failure classification and no
+junk graph entries. RefutationBound chooses a real key universe for
+all catalogue formulas and priority columns before the response Mask.
+It feeds the actual blocked-improvement theorem into that graph; the
+graph bound contains only the fixed cuts, catalogue and priority data.
+Stabilizing this finite refutation and eliminating its quantified
+constraints remain open; the graph alone does not prove Joint.
