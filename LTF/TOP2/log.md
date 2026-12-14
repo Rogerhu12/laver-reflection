@@ -123,3 +123,7 @@
   Queue CAS lost a race at 710ccf1, then reread 4be9a8d and succeeded
   at ecb441f, changing only the TOP-2 row. Read the new RULES and
   DESCENT records without changing those assignments.
+
+- T2-Q: fixed the one actual LabelProfiles diagnostic by explicit
+  composition of its existing binary definability theorem. This
+  focused layer check is separate from the primary later modules.

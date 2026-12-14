@@ -442,3 +442,12 @@ other owners and records 017's full check plus the guard repair.
 Issue comment 7701314839 describes the exact Coded obstruction and
 guard scope. Common rank histories and the fixed high consumer remain
 open, and no unconditional T13–T17 or final equivalence is claimed.
+
+## Profile-definition repair
+
+a028ef3, run 49304454681, failed only at LabelProfiles line 81:
+the definable tactic unfolded past profileDef and left a shifted
+satisfaction atom. Replace that macro with explicit dp_ex/app
+composition. The same repair is in the primary 27b05f7 candidate.
+All types, formulas and budgets are unchanged. Full validation of
+this focused layer revision is still required.

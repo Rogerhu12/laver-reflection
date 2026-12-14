@@ -80,8 +80,9 @@ theorem encode {A F : M → Prop} (dA : Definable A) (dF : Definable F)
   let accepted := fun v => ∃ y, A y ∧ F y ∧ Profile p ρ d y v
   have desc : Definable accepted := by
     have dp := profileDef p ρ d
-    unfold accepted
-    definable
+    exact dp_ex (R := fun e : Fin 1 → M => fun y => A y ∧ F y ∧ Profile p ρ d y (e 0))
+      (dp_and (app₁ dA (dt_var 0))
+        (dp_and (app₁ dF (dt_var 0)) (app₂ dp (dt_var 0) (dt_var 1))))
   obtain ⟨s,_,table⟩ := comprehension desc (pow (num 2) d)
   refine ⟨pair d s,fun x hx => ?_⟩
   rw [sat_reader]
