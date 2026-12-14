@@ -29,7 +29,7 @@ theorem historyRel_row {x y : M} (sh : RowShape y) :
 theorem historyRel_history {x i k : M} (hi : lt (num 0) i) :
     HistoryRel x (historyTag i k) ↔ HistoryMember i k x := by
   constructor
-  · rintro (⟨a,b,e,_⟩ | ⟨s,e,_⟩ | ⟨a,b,_,e,_⟩) | ⟨a,b,_,e,h⟩
+  · rintro ((⟨a,b,e,_⟩ | ⟨s,e,_⟩ | ⟨a,b,_,e,_⟩) | ⟨a,b,_,e,h⟩)
     · exact (Names.graph_ne_ord e).elim
     · exact (Names.graph_ne_bag e).elim
     · exact (Names.graph_ne_bound e).elim
