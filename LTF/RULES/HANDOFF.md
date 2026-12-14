@@ -1101,3 +1101,10 @@ it constructs a real bounded reading of that table and proves all seeded
 same-degree parent bodies simultaneously true at their actual Next updates.
 This supplies bounded parent responses; it does not yet close the full
 conditional cut or the three exact Origin goals.
+
+Run 49319470816/job 151758370450 compiled the batch cut, both gap
+consumers, prepared-priority application and the response-batch proofs.
+Its single reported build root was ImageFamily.complete, where implicit
+higher-order arguments to familyClosed were misinferred. The exact
+h/F/Eval parameters are now explicit. The run did not pass as a whole;
+88f96f3 remains the last fully accepted checkpoint.

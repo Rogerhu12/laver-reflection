@@ -118,7 +118,7 @@ theorem complete
     ∃ table, Family h F Eval cut table ∧
       ExtendibleTables.Extendible (Family h F Eval) cut table :=
   ExtendibleTables.complete (familyDefined h family defined)
-    (familyClosed closed) (inhabited defined actual every) cut
+    (familyClosed (h := h) (F := F) (Eval := Eval) closed) (inhabited defined actual every) cut
 
 /-- A finite image history is lifted to a genuinely extendible old
 history. The original family remains fixed, including every pinned
