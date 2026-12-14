@@ -1,5 +1,6 @@
 import LTF.RULES.RankTailWindowSources
 import LTF.RULES.RankTailProtectedPatch
+import LTF.RULES.RankTailTruncate
 
 /-! Protect actual positive sources only inside their own degree
 windows. The resulting patch preserves every relevant positive slice
@@ -119,6 +120,30 @@ theorem negativeGain (predicate : Definable P)
       ((BooleanValue.truthLeaf predicate (Key.leaf graph leaf)).mpr previous))).elim
   · exact same ▸ graph
 
+/-- Atomic equality is unchanged by either the window protection
+or the raised universal class. -/
+theorem equality (predicate : Definable P) (selected : Patch.Universal chosen)
+    (atomic : Truncate.AtomicAt P e) :
+    Truncate.AtomicAt (Terminal P h p plan top r chosen) e := by
+  intro x y z w left right
+  obtain ⟨key,graph⟩ := Key.total e (atom 0 x y) (num 0)
+  have leaf := Key.leaf graph ⟨x,y,Or.inl rfl⟩
+  have ordinary := Patch.equalKeyOrdinary graph
+  have different : key ≠ chosen := fun same => ordinary (same.symm ▸ selected)
+  have terminal : Terminal P h p plan top r chosen key ↔ P key := by
+    constructor
+    · rintro (⟨yes,_⟩ | same)
+      · exact yes
+      · exact (different same).elim
+    · exact fun yes => .inl ⟨yes,.inl ordinary⟩
+  have before : Truncate.Read P (atom 0 x y) e ↔ P key :=
+    (Truncate.readAt graph).trans (BooleanValue.truthLeaf predicate leaf)
+  have after : Truncate.Read (Terminal P h p plan top r chosen) (atom 0 x y) e ↔
+      Terminal P h p plan top r chosen key :=
+    (Truncate.readAt graph).trans
+      (BooleanValue.truthLeaf (terminalDefined predicate h p plan top r chosen) leaf)
+  exact after.trans (terminal.trans (before.symm.trans (atomic x y z w left right)))
+
 /-- The second alternative names a real positive source key. Its
 higher rank is proved, and its substituted target was true before the
 patch but is false afterwards. -/
@@ -171,5 +196,6 @@ theorem instanceFailure (predicate : Definable P)
 #print axioms sourceKept
 #print axioms slicePositiveKept
 #print axioms negativeGain
+#print axioms equality
 #print axioms instanceFailure
 end LTF.RULES.RankTail.WindowPatch

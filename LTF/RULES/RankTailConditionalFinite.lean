@@ -224,6 +224,63 @@ theorem BoundedMinimal.ownInstanceCounterOfAgreement
       (selected.descendant.2.2.2.2 value updated updated domain next next yes)
   exact ⟨value,updated,lookup,domain,next,falseSource,falseMiddle⟩
 
+/-- The separately stored self law is handled at its head cutoff.
+No larger raw instance formula is required to lie in the window. -/
+theorem BoundedMinimal.ownSelfCounterOfAgreement
+    (selected : BoundedMinimal P h i sourceBody sourceEnv)
+    {Q : M → Prop}
+    (agreement : ∀ c f, RankBoolean.Hull selected.degree c →
+      (Read Q c f ↔ Read P c f))
+    {j a f : M}
+    (wf : WF a) (admitted : Assignment.Admissible (names h) f)
+    (graph : Key.Graph (num 0) f (atom 4 j a) selected.key)
+    (failed : ¬ (Read Q (atom 4 j a) f → Read Q a f)) :
+    ∃ value updated, Lookup f i value ∧ names h value ∧
+      Next sourceEnv i value updated ∧
+      ¬ Read P sourceBody updated ∧ ¬ Read P selected.body updated := by
+  have binders := Patch.sameBinder selected.graph graph
+  subst j
+  obtain ⟨aliasDegree,aliasRank⟩ := KeyDegree.total (atom 4 i a)
+  have same := Key.measureCoincide
+    (RawTree.wfAllIntro i selected.descendant.1)
+    selected.graph graph selected.descendant.2.2.1 aliasRank
+  obtain ⟨bodyDegree,bodyRank⟩ := KeyDegree.total a
+  have member : RankSlice.Family selected.degree a := by
+    have lower := KeyDegree.forallBody wf aliasRank bodyRank
+    refine ⟨wf,bodyDegree,bodyRank,?_⟩
+    rwa [← same] at lower
+  have falseBody : ¬ Read P a f := fun yes =>
+    failed (fun _ => (agreement a f (RankBoolean.base member)).mpr yes)
+  obtain ⟨value,lookup⟩ := Diagonal.existsLookup f i
+  have domain : names h value := admitted i value lookup
+  obtain ⟨updated,next⟩ := Choice.nextExists sourceEnv i value
+  have selfChange : Assignment.Change f i value f :=
+    ⟨lookup,fun _ _ _ old => old⟩
+  obtain ⟨scope,protectedKey,header,adds,rootBody⟩ := selected.graph.all
+  have aliasHead : Key.Graph (num 0) f (atom 4 i a)
+      (atom 4 (Key.boundKey i) protectedKey) := by
+    rw [header] at graph
+    exact graph
+  obtain ⟨d,aliasScope,shape,aliasAdds,aliasBody⟩ := aliasHead.outputAll
+  have bodies : a = d := (pair_inj (pair_inj (pair_inj shape).2).2).1
+  subst d
+  have aligned := aliasBody.changeScope
+    (fun n => (aliasAdds n).trans (adds n).symm)
+  obtain ⟨leftKey,leftGraph⟩ := Key.total updated selected.body (num 0)
+  obtain ⟨rightKey,rightGraph⟩ := Key.total f a (num 0)
+  have equal := Key.release selected.descendant.1 adds next.1 selfChange
+    rootBody aligned leftGraph rightGraph
+  have falseMiddle : ¬ Read P selected.body updated := by
+    intro yes
+    apply falseBody
+    apply (Patch.readAt rightGraph).mpr
+    rw [← equal]
+    exact (Patch.readAt leftGraph).mp yes
+  have falseSource : ¬ Read P sourceBody updated := fun yes =>
+    falseMiddle
+      (selected.descendant.2.2.2.2 value updated updated domain next next yes)
+  exact ⟨value,updated,lookup,domain,next,falseSource,falseMiddle⟩
+
 private theorem pairLeft (z : M) {a b : M} (small : lt a b) :
     lt (pair a z) (pair b z) := by
   unfold pair
@@ -266,6 +323,7 @@ theorem BoundedMinimal.belowSource
 #print axioms rightHead
 #print axioms chooseBounded
 #print axioms BoundedMinimal.ownDistribution
+#print axioms BoundedMinimal.ownSelfCounterOfAgreement
 #print axioms BoundedMinimal.pointSmall
 #print axioms BoundedMinimal.belowSource
 end LTF.RULES.RankTail.Conditional
