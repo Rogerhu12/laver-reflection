@@ -270,7 +270,8 @@ theorem actualBoundary (h : M) :
   have basic := AtomicResponses.toResponse stable
   have parentHit : mark p (parent (M := M)) (num 0) :=
     (records _ _).mpr ⟨rfl,rfl⟩
-  have typed := Assignment.admissibleNil (Assignment.defaultDomain h)
+  have typed : Assignment.Admissible (names h) (num 0) :=
+    Assignment.admissibleNil (Assignment.defaultDomain h)
   refine ⟨p,r,k,t,rank,records,masks,trace.family records rank masks,
     stable,raisedResponds h r p k t,
     ResponsePrefixes.parentResponds parentHit rank typed,?_⟩

@@ -1,9 +1,9 @@
 import LTF.RULES.RankTailRefutationCompletion
 import LTF.RULES.RankTailRefutationGraph
 
-/-! Fix the finite assignment universe before choosing the response
+/-! Fix the finite assignment keyScope before choosing the response
 Mask. Every value-key of every catalogue formula is inside this
-universe, as are all priority columns. The resulting actual refutation
+keyScope, as are all priority columns. The resulting actual refutation
 graph has a bound independent of the source-mask codes. -/
 namespace LTF.RULES.RankTail.FiniteRefutation
 open LTF.A.Model LTF.H6
@@ -24,18 +24,18 @@ theorem keyUniverse (cut columns : M) :
     (le_add_left columns bound)
 
 theorem KeyUniverse.catalogue {cut rows keyCut c e key : M}
-    (universe : KeyUniverse cut columns keyCut)
+    (keyScope : KeyUniverse cut columns keyCut)
     (catalog : FiniteCut.Catalogue cut rows)
     {head tail : M} (row : FiniteCut.At rows head tail e)
     (position : c = head ∨ c = tail)
     (graph : Key.Graph (num 0) e c key) : lt key keyCut := by
   obtain ⟨first,second,env,_⟩ := (catalog head tail e).mp row
-  exact universe.2 c e key
+  exact keyScope.2 c e key
     (position.elim (fun equal => equal.symm ▸ first)
       (fun equal => equal.symm ▸ second)) env graph
 
 /-- All arbitrary finite assignments over the actual catalogue keys
-are covered. The catalogue and key universe precede the later source,
+are covered. The catalogue and key keyScope precede the later source,
 and the sole subsequent graph bound omits p, s, u and v. -/
 theorem blockedGraph
     (best : ResponsePrefixes.Best h r seedP seedS k columns levels old)
@@ -56,8 +56,8 @@ theorem blockedGraph
     blocked best lower small atDegree denied visible bigger below
   refine ⟨bound,?_⟩
   intro cut after
-  obtain ⟨keyCut,universe⟩ := keyUniverse cut columns
-  refine ⟨keyCut,universe,?_⟩
+  obtain ⟨keyCut,keyScope⟩ := keyUniverse cut columns
+  refine ⟨keyCut,keyScope,?_⟩
   intro rows catalog challenge p s u v source enough keep left right
   exact build keyCut
     (fun z _ => reject cut after rows catalog challenge p s u v

@@ -26,12 +26,12 @@ theorem fixedProblem
     lt_of_lt_of_le (lt_succ_self q) (le_add_left r (S q))
   obtain ⟨bound,ready⟩ :=
     blockedGraph best lower small atDegree denied visible bigger inside
-  obtain ⟨keyCut,universe,certificates⟩ := ready bound (le_refl bound)
+  obtain ⟨keyCut,keyScope,certificates⟩ := ready bound (le_refl bound)
   obtain ⟨rows,catalog⟩ := FiniteCut.catalogue bound
   obtain ⟨graph,bounded,actual⟩ := stabilizeCofinal best.atomicStable
     (fun later p s u v enough source keep left right =>
       certificates rows catalog later p s u v source enough keep left right)
-  exact ⟨bound,rows,keyCut,graph,universe,catalog,bounded,actual⟩
+  exact ⟨bound,rows,keyCut,graph,keyScope,catalog,bounded,actual⟩
 
 #print axioms fixedProblem
 end LTF.RULES.RankTail.FiniteRefutation

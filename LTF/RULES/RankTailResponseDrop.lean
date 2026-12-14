@@ -190,20 +190,20 @@ theorem directQuery
     obtain ⟨value,lookup⟩ := Diagonal.existsLookup aliasEnv i
     obtain ⟨updated,next⟩ := Choice.nextExists sourceEnv i value
     obtain ⟨other,otherNext⟩ := Choice.nextExists aliasEnv i value
-    have limits := box i body a sourceEnv aliasEnv sourceSmall aliasSmall
-      value (Tower.available i a aliasEnv i value lookup) updated other next otherNext
+    have limits := box i body tail sourceEnv aliasEnv sourceSmall aliasSmall
+      value (Tower.available i tail aliasEnv i value lookup) updated other next otherNext
     have own : Assignment.Change aliasEnv i value aliasEnv :=
       ⟨lookup,fun _ _ _ hit => hit⟩
     obtain ⟨scope,protectedKey,header,adds,bodyGraph⟩ := first.all
-    have shaped : Key.Graph (num 0) aliasEnv (atom 4 i a)
+    have shaped : Key.Graph (num 0) aliasEnv (atom 4 i tail)
         (atom 4 (Key.boundKey i) protectedKey) := header ▸ second
     obtain ⟨otherBody,otherScope,shape,otherAdds,otherGraph⟩ := shaped.outputAll
-    have bodies : a = otherBody := (pair_inj (pair_inj (pair_inj shape).2).2).1
+    have bodies : tail = otherBody := (pair_inj (pair_inj (pair_inj shape).2).2).1
     subst otherBody
     have moved := otherGraph.changeScope
       (fun index => (otherAdds index).trans (adds index).symm)
     obtain ⟨bodyKey,updatedGraph⟩ := Key.total updated body (num 0)
-    obtain ⟨otherKey,aliasGraph⟩ := Key.total aliasEnv a (num 0)
+    obtain ⟨otherKey,aliasGraph⟩ := Key.total aliasEnv tail (num 0)
     have same := Key.release formed adds next.1 own bodyGraph moved updatedGraph aliasGraph
     exact ⟨value,updated,bodyKey,admitted i value lookup,limits.1,next,limits.2.1,
       updatedGraph,same.symm ▸ aliasGraph⟩

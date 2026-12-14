@@ -892,3 +892,24 @@ under later actual table continuations when the patch data are fixed.
 The next refinement separates the original observation prefix from a
 larger actual condition prefix. This must precede using any larger
 conditional-demand certificate in cofinal source stabilization.
+
+## Subsequent actual build repair
+
+Candidate 2d78f3a2592c2e0c47c320bb90daf881f0d8b22a failed
+[Integration 49302736415](https://github.com/Rogerhu12/laver-reflection/actions/runs/49302736415/job/151699029018).
+The actual diagnostics were an eliminated temporary name in directQuery,
+an underconstrained nil-domain argument in ActivationFailure, and a
+reserved binder name in RefutationBound. Those exact sites are repaired;
+the same reserved name in its downstream consumer is also removed.
+No budget or workflow change is made. The newly built refutation modules
+from that failed run are not recorded as fully accepted.
+
+RefutationSeedAt and RefutationPrescribed now separate the original
+certificate observation prefix from the larger genuine condition prefix.
+Actual cofinal responses, fixed source extraction and adjoining preserve
+the latter; the old single-prefix interfaces remain available.
+AtomicCounter supplies real arbitrarily late body counterexamples only
+from failure of the atomic response predicate, and retains an extendible
+counterexample prefix. AtomicTruth and AtomicExclusion provide the
+matching positive response, alias, rule and bounded exclusion consumers.
+No false universal bit alone is used as a counterexample certificate.
