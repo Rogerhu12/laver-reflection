@@ -193,8 +193,9 @@ include tr hp pos in
 /-- There must be a fixed cell, primitive mask and probe bound
 that distinguish some arbitrarily high modifications, even when
 all the inspected initial bits of the two masks agree. -/
-theorem required
-    (valid : B.Valid (relation f P ρ) (B.ZAx.sep diagonal.body).form) :
+theorem requiredOfSingleton
+    (singleton : ∀ t u, G.Double (relation f P ρ) u u t →
+      G.Slice (relation f P ρ) (G.Scan (relation f P ρ) (G.Trim (relation f P ρ) t Eq))) :
     ∃ m b d, ∀ e, ∃ R S i, lt e R ∧ lt e S ∧
       (∀ j, lt j e → (bit R j ↔ bit S j)) ∧ lt i d ∧
       ¬ (sat (ext (code m (TagFresh.tail (num 0)) b R) (ext i ρ)) P ↔
@@ -207,8 +208,9 @@ theorem required
   obtain ⟨a,op⟩ := rows.op u u
   obtain ⟨m,b,w,good,copied⟩ := clone f P ρ p hp pos a
   let k := code m tail b w
-  obtain ⟨d,law⟩ := ProfileCut.ofSeparation f P ρ tr p hp pos diagonal.body valid
-    (fun _ => t) k
+  obtain ⟨a₀,layer⟩ := TagLevel.layer f P ρ p hp pos k
+  obtain ⟨c,row⟩ := singleton t u ht a₀
+  obtain ⟨d,law⟩ := Probes.support f reader P ρ tr c.val c.property
   refine ⟨m,b,d,fun e => ?_⟩
   obtain ⟨R,S,bigR,bigS,lowBits,copy,empty⟩ := masks f P ρ p hp pos m b w d e good
   let x := label f ρ p hp pos m b R
@@ -217,17 +219,15 @@ theorem required
   have hs := lt_of_le_of_lt (le_add_right d e) bigS
   have opX : G.OP r u u x := copyPair copy (copyPair copied op)
   have hit := (ht u).mpr (.inl rfl)
-  have yes := (diagonalAt r t x).mpr ⟨u,u,⟨hit,hit,rfl⟩,opX⟩
-  have no : ¬ Holds r (setAt (fun _ => t) 0 y) diagonal.body := miss empty
+  have yes : G.Scan r (G.Trim r t Eq) x := ⟨u,u,⟨hit,hit,rfl⟩,opX⟩
+  have no : ¬ G.Scan r (G.Trim r t Eq) y := fun h => miss empty ((diagonalAt r t y).mpr h)
   have low (s : M) : Level (TagCut.prior f reader ρ) k (code m tail b s) :=
     (TagTwins.level _ k m tail b w s).mp (TagLevel.atSelf _ k)
   have diff : ¬ Same P ρ d x.val y.val := by
     intro agree
     have all := together f P ρ m tail b R S d hr hs agree
-    have stable := law x y (low R) (low S)
-      (lt_asymm (lt_trans hr (large m tail b R)))
-      (lt_asymm (lt_trans hs (large m tail b S))) all
-    exact no (stable.mp yes)
+    have stable : r x c ↔ r y c := law x.val y.val all
+    exact no ((row y).mp (stable.mp ((row x).mpr ⟨(layer x).mpr (low R),yes⟩))).2
   apply Classical.byContradiction
   intro none
   apply diff
@@ -236,6 +236,18 @@ theorem required
   intro off
   exact none ⟨R,S,i,lt_of_le_of_lt (le_add_left d e) bigR,
     lt_of_le_of_lt (le_add_left d e) bigS,lowBits,hi,off⟩
+
+include tr hp pos in
+theorem required
+    (valid : B.Valid (relation f P ρ) (B.ZAx.sep diagonal.body).form) :
+    ∃ m b d, ∀ e, ∃ R S i, lt e R ∧ lt e S ∧
+      (∀ j, lt j e → (bit R j ↔ bit S j)) ∧ lt i d ∧
+      ¬ (sat (ext (code m (TagFresh.tail (num 0)) b R) (ext i ρ)) P ↔
+        sat (ext (code m (TagFresh.tail (num 0)) b S) (ext i ρ)) P) := by
+  apply requiredOfSingleton f P ρ p hp pos tr
+  intro t _ _ A
+  obtain ⟨c,row⟩ := separate (p := diagonal.body) valid (fun _ => t) A
+  exact ⟨c,fun x => (row x).trans (and_congr Iff.rfl (diagonalAt _ t x))⟩
 
 include tr hp pos in
 /-- A probe insensitive to changes of the range mask fails the
@@ -263,6 +275,7 @@ theorem constantProbe :
   noTen f (.eq (.var 0) (.var 0)) ρ p hp pos tr (fun _ _ _ _ _ _ =>
     ⟨fun _ => rfl,fun _ => rfl⟩)
 
+#print axioms requiredOfSingleton
 #print axioms required
 #print axioms noDiagonal
 #print axioms noTen

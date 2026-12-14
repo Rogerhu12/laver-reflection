@@ -1,9 +1,11 @@
 # TOP-2: internal language and both satisfaction relations
 
 Owner: T2-Q. Primary branch: integration/TOP-2. Scope: T13–T17.
-This candidate is on integration/TOP-2-seven-1415. The primary guard
-and preceding layer checks remain on their original branches.
+This candidate returns to integration/TOP-2 after the preceding guard
+revision completed all library checks. The layer and seven-test runs
+remain on their separate branches.
 Status: DOING. No unconditional TOP-2 delivery or final equivalence.
+Latest fully checked library revision: 7ca491e8007b8678f47b13fb3bd75cc1fd34591b.
 
 ## Rules, coordination and checked baseline
 
@@ -486,3 +488,79 @@ query and the same six names. R05 already holds in the eight-slot
 context. The seven tests and the original five Premises including
 both genuine rank histories remain to be supplied. This candidate
 awaits its own complete Actions checks; T13–T17 remain open.
+
+## Guard accepted and actual certified-row candidate
+
+7ca491e8007b8678f47b13fb3bd75cc1fd34591b passed the full build,
+independent statement, joint import, axiom/type audit, full replay
+and fresh entry replay in run 49303399492, job 151701410317.
+Root read both the completed job and logs. The audit has 1319 modules,
+50766 safe declarations and 34319 theorems, using only the three
+permitted axioms. Evidence artifact 16761089350. The final comparator
+was skipped. No unconditional TOP or final equivalence follows.
+
+The following candidate extends 8b51803; its own check is pending.
+Its graph is an experimental producer, not an accepted common
+representation or supplier of the original rank histories.
+
+TagAdmit uses a finite internal certificate of old labels.
+Numeric labels are admitted directly; a shaped label records its
+two actual members, and an unshaped nonnumeric label has three
+distinct certified members. Every numeric label and primitive level
+is retained. rehead changes the unused composite tail without
+changing any incoming edge. trace classifies an actual restricted
+row as empty, a singleton/doubleton, or at least three members,
+and gives it a certified representative. double_iff proves that
+fixed arithmetic metadata recognizes ALL doubletons on the domain.
+TagDomain supplies the literal original-eight-slot Form 9 and its
+certificate equivalence, definability and inherited internal minimum.
+
+Path encodes a finite internal left/right direction list and a node.
+Its PA table shift/prepend and induction proofs work at arbitrary
+internal lengths. The fixed D of LanguageShape reads only syntax,
+independent of the final edge. The certified doubleton theorem
+identifies D with the actual ordered-pair structure. The additional
+static reflexive bit distinguishes coincident components.
+
+TagExact constructs an actual ordered pair at a specified first
+primitive level and above any internal code bound. The zero-level
+case uses an actual numeric anchor. TagRecode and TagReads use these
+names, the small-label cases and the path lift to prove a finite
+two-coordinate support for every SPECIFIC raw Reads row, with one
+additional equality bit. No stability of full Sim is assumed.
+
+Scan.select/slice constructs actual rows for definable stable
+predicates, including all duplicate pair labels. TagRel reverses and
+composes specific Reads witnesses. Its middle-point lemma extends
+a two-point profile correspondence while preserving both equality
+tests; it needs no infinite profile class. G.bis_local then supplies
+actual reflexivity, symmetry and transitivity of Sim. There is no
+extended-cut, G.Level or full separation input to this equivalence.
+
+TagExtended also strengthens the negative probe result. On a
+singleton bound, Trim Extra(u,u) is exactly Trim Eq. The existing
+twins therefore exclude even the extended test for range-mask-blind
+P; the refined argument reuses Diagonal.requiredOfSingleton.
+
+## Remaining mathematical obstruction, not a completed supplier
+
+The original common K,l,r,V,W,e and fixed high still belong to the
+same TOP consumers. A candidate that has rows and Sim equivalence
+does not automatically have either genuine limit rank.
+
+Both current candidate carriers have every incoming row bounded by
+an internal primitive level. A new precise rank obstruction is being
+checked against the existing H6 and fixed-reading regressions before
+registration. Specific unneeded global table matrices also appear to
+fail for this carrier. Do not claim that the six-test conditional
+interface supplies those tests, and do not continue treating an
+incompatible finite-height carrier as the required common model.
+
+The active positive work retains the actual parameter order while
+using PA induction on genuine numeric names for the structured table
+uses. Reusable row, interpretation and profile facts remain valid;
+the actual original rank inputs and fixed selected high are open.
+
+Rules were remotely rechecked at 14:18 UTC: main remains c28bca6 and
+the root README is unchanged. Last successful native pull was 13:36.
+The host is offline again; no later remote read is described as pull.

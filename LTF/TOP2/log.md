@@ -130,3 +130,13 @@
   needs seven concrete tests, with no raw diagonal or G.Level input.
   The seven tests and original rank premises remain open. Full
   validation of this exact revision is still required.
+
+- T2-Q: root verified complete 7ca491e success, run 49303399492,
+  artifact 16761089350; 1319 modules, three permitted axioms, final
+  comparator skipped. Preserved both auxiliary builds. Submitted the
+  independently reviewed certified-row/path/Reads constructions and
+  actual Sim equivalence. No cut or full separation is an input to
+  that last theorem. A stronger range-mask-blind obstruction is saved.
+  The potential finite-height obstruction to the original limit ranks
+  is being checked against existing regressions before registration.
+  This candidate is not claimed as a valid common rank representation.

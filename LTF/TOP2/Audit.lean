@@ -1,3 +1,14 @@
+import LTF.TOP2.TagAdmit
+import LTF.TOP2.LanguageDiagonal
+import LTF.TOP2.TagExtended
+import LTF.TOP2.TagDomain
+import LTF.TOP2.TagExact
+import LTF.TOP2.LanguageShape
+import LTF.TOP2.LanguagePath
+import LTF.TOP2.LanguageScan
+import LTF.TOP2.TagRecode
+import LTF.TOP2.TagReads
+import LTF.TOP2.TagRel
 import LTF.TOP2.TagTwins
 import LTF.TOP2.LanguageDiagonal
 import LTF.TOP2.TagBisim
@@ -317,3 +328,53 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.TagInput.input
 #check LTF.TOP2.TagInput.components
 #print axioms LTF.TOP2.TagInput.components
+
+/-! Certified rows, fixed path observations, and actual similarity laws. -/
+#check LTF.TOP2.TagAdmit.certify
+#print axioms LTF.TOP2.TagAdmit.certify
+#check LTF.TOP2.TagAdmit.rehead
+#print axioms LTF.TOP2.TagAdmit.rehead
+#check LTF.TOP2.TagAdmit.trace
+#print axioms LTF.TOP2.TagAdmit.trace
+#check LTF.TOP2.TagAdmit.double_iff
+#print axioms LTF.TOP2.TagAdmit.double_iff
+#check LTF.TOP2.TagAdmit.rows
+#print axioms LTF.TOP2.TagAdmit.rows
+#check LTF.TOP2.TagAdmit.admitAt
+#print axioms LTF.TOP2.TagAdmit.admitAt
+#check LTF.TOP2.TagAdmit.definableMinimum
+#print axioms LTF.TOP2.TagAdmit.definableMinimum
+#check LTF.TOP2.TagAdmit.well
+#print axioms LTF.TOP2.TagAdmit.well
+#check LTF.TOP2.Diagonal.requiredOfSingleton
+#print axioms LTF.TOP2.Diagonal.requiredOfSingleton
+#check LTF.TOP2.TagExtended.noExtension
+#print axioms LTF.TOP2.TagExtended.noExtension
+#check LTF.TOP2.TagExtended.noSeven
+#print axioms LTF.TOP2.TagExtended.noSeven
+#check LTF.TOP2.TagExact.ordered
+#print axioms LTF.TOP2.TagExact.ordered
+#check LTF.TOP2.Path.shift
+#print axioms LTF.TOP2.Path.shift
+#check LTF.TOP2.Path.unique
+#print axioms LTF.TOP2.Path.unique
+#check LTF.TOP2.Path.children
+#print axioms LTF.TOP2.Path.children
+#check LTF.TOP2.Scan.orderedAt
+#print axioms LTF.TOP2.Scan.orderedAt
+#check LTF.TOP2.Scan.lift
+#print axioms LTF.TOP2.Scan.lift
+#check LTF.TOP2.Scan.select
+#print axioms LTF.TOP2.Scan.select
+#check LTF.TOP2.Scan.slice
+#print axioms LTF.TOP2.Scan.slice
+#check LTF.TOP2.TagRecode.movePair
+#print axioms LTF.TOP2.TagRecode.movePair
+#check LTF.TOP2.TagReads.represented
+#print axioms LTF.TOP2.TagReads.represented
+#check LTF.TOP2.TagReads.support
+#print axioms LTF.TOP2.TagReads.support
+#check LTF.TOP2.TagRel.compositeSupport
+#print axioms LTF.TOP2.TagRel.compositeSupport
+#check LTF.TOP2.TagRel.equivalence
+#print axioms LTF.TOP2.TagRel.equivalence
