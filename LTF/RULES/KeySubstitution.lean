@@ -120,8 +120,10 @@ theorem substitution (wf : WF a) (safe : Safe x y a) (sub : Subst x y a d)
     obtain ⟨_,_,rfl,yi,yj⟩ := right.imp
     rw [ih i (Choice.leftSmall 3 i j) p u w _ _ wi si sp scope vx vy xi yi,
       ih j (Choice.rightSmall 3 i j) q u w _ _ wj sj sq scope vx vy xj yj]
-  · rcases RawTree.substAll sub with ⟨rfl,rfl⟩ | ⟨different,p,sp,rfl⟩
-    · obtain ⟨u',_,rfl,au,xi⟩ := left.all
+  · rcases RawTree.substAll sub with ⟨atName,output⟩ | ⟨different,p,sp,rfl⟩
+    · subst i
+      subst d
+      obtain ⟨u',_,rfl,au,xi⟩ := left.all
       obtain ⟨w',_,rfl,aw,yi⟩ := right.all
       obtain ⟨z,_,change⟩ := relation
       have hidden : bit u' x := (au x).mpr (.inr rfl)

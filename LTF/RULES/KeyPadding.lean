@@ -38,7 +38,39 @@ theorem eligibleAfterUpdate {f v x : M}
     chart selector j a v z :=
   Tower.available j a v (atom 4 i y) z (paddingRetained padding update)
 
+theorem graphFresh {f u d : M} (wf : WF c)
+    (absent : LTF.LA2.Checker.Absent i c) (change : Assignment.Change e i z f) :
+    Key.Graph u e c d ↔ Key.Graph u f c d := by
+  constructor
+  · intro graph
+    obtain ⟨r,other⟩ := Key.total f c u
+    have eq := Key.absentChange wf absent change graph other
+    rwa [← eq] at other
+  · intro graph
+    obtain ⟨r,other⟩ := Key.total e c u
+    have eq := Key.absentChange wf absent change other graph
+    rwa [eq] at other
+
+/-- One wholly internal fresh index lies above both the source code
+and any specified binder. The chosen update is the actual least one. -/
+theorem paddingFresh (wf : WF c)
+    (admitted : Assignment.Admissible (names h) e) (domain : names h z) :
+    ∃ j f, lt c j ∧ lt i j ∧ LTF.LA2.Checker.Absent j c ∧
+      Choice.Next e j z f ∧ Assignment.Admissible (names h) f ∧
+      (∀ d, Key.Graph (num 0) e c d ↔ Key.Graph (num 0) f c d) ∧
+      chart selector i y f z := by
+  let j := S (add c i)
+  have sourceLow : lt c j := lt_of_le_of_lt (le_add_right c i) (lt_succ_self _)
+  have binderLow : lt i j := lt_of_le_of_lt (le_add_left c i) (lt_succ_self _)
+  have absent := RawTree.freshAbove wf (.inl sourceLow)
+  obtain ⟨f,next⟩ := Choice.nextExists e j z
+  exact ⟨j,f,sourceLow,binderLow,absent,next,
+    Assignment.preserves admitted domain next.1,
+    fun _ => graphFresh wf absent next.1,
+    Tower.available i y f j z next.1.1⟩
+
 #print axioms padding
 #print axioms paddingRetained
 #print axioms eligibleAfterUpdate
+#print axioms paddingFresh
 end LTF.RULES.KeyReading

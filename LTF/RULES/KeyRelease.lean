@@ -79,7 +79,8 @@ theorem Refines.more {u' v' : M} (h : Refines u e f v e' f')
   · subst a
     have ki := left.bound ((old i).mpr (.inr rfl))
     rw [ki] at right
-    obtain rfl := right.boundName
+    have names : b = i := right.boundName
+    subst b
     exact (left'.bound ((new i).mpr (.inr rfl))).trans
       (right'.bound ((new i).mpr (.inr rfl))).symm
   · have bi : b ≠ i := by
@@ -96,7 +97,8 @@ theorem Refines.release (adds : Adds u i v)
     Refines v e f u e' f' := by
   intro a b k p q oldLeft oldRight newLeft newRight
   rcases oldLeft with ⟨hidden,rfl⟩ | ⟨visible,t,read,rfl⟩
-  · obtain rfl := oldRight.boundName
+  · have names : b = a := oldRight.boundName
+    subst b
     by_cases stays : bit u a
     · exact (newLeft.bound stays).trans (newRight.bound stays).symm
     · have ai : a = i := ((adds a).mp hidden).resolve_left stays

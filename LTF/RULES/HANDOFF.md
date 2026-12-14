@@ -28,10 +28,10 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 It fixes the two roots found at `874bf79cdc9a45cb1b4a2711d27429f0c8f27550`:
 explicit sign-predicate unfolding in `LiveExtract`, and directed definability
 composition in `RawPaired.paired`. No heartbeat or recursion limit was raised.
-That preceding run compiled the fixed-support extraction itself, internal
-formation including substitution well-formedness, and the fixed-substitution
-branch. Its declaration audit covered 1673 modules, 69274 safe declarations and
-47524 theorems, with only the three permitted axioms. The full module replay
+The fixed-support extraction, internal formation including substitution
+well-formedness, and fixed-substitution branch now compile at f88256a.
+The f88256a declaration audit covered 1673 modules, 69274 safe declarations
+and 47524 theorems, with only the three permitted axioms. The full module replay
 finished, but the subsequent fresh replay was canceled. A rerun of the same
 commit has been requested; full acceptance still requires that final replay.
 
@@ -163,6 +163,45 @@ to recursive forcing requires a further proof: ordinary instantiation can
 invalidate extension of an arbitrary earlier prefix table. Tail forcing
 also needs strict support filtering; otherwise an ancestor universal mark
 and instantiation could certify that ancestor's own bodies circularly.
+
+
+## Lower-degree support and fixed-binder rule families
+
+`RankSlice` filters both signs by the proved structural degree. It
+preserves the original Boolean forcing and mask clauses within that
+family. `substitutedBody` uses the actual raw WF, Safe and Subst runs;
+the output code may grow while its degree remains below the universal
+root. `keyExcluded` also removes every source spelling having the same
+actual-value key as that root.
+
+`RankPersistent` carries this through fixed persistent supports.
+For each internal challenge there is an actual mask extension entirely
+inside the same lower family. Every such chosen extension excludes
+all aliases of the root, at every assignment. Its forcing preservation
+requires the original Live seed, not the stronger and generally
+unavailable assumption that this seed itself is a mask.
+
+`KeyPaddingBatch` bounds the actual least-update image of a whole
+finite support. It recodes both signs at one fresh internal coordinate,
+preserving admitted assignments and their keys and making the stored
+witness available to the actual selector. `RankPadding` composes this
+with the degree filter and retains the exact source relation.
+**Neither result claims that the padded masks are valid.**
+
+`BinderFilter` constructs a common Boolean table for one arbitrary
+internal binder i, retaining the original persistent support.
+`BinderDistribution` supplies every well-formed fresh antecedent
+and every consequent for that same i in that table. `BinderAlignment`
+compares its actual-value keys across the relevant assignment class.
+`BinderRules` adds every raw safe instantiation for i and every
+raw equality-substitution clause to that same table.
+
+The finite object here is the code-prefix bit table. The definable
+assignment class used in its clauses is not treated as an internally
+finite table of all assignments. Other binders retain the seed
+interpretation; no simultaneous all-binder law or new generalization
+theorem follows from independent fixed-binder constructions.
+All files in this section are candidates pending remote verification.
 
 ## Remaining work
 

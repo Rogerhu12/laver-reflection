@@ -34,12 +34,16 @@ theorem freeNameSmall (wf : WF c)
   intro c ih wf free
   obtain ⟨i,j,kind⟩ := wfCases wf
   rcases kind with rfl | rfl | ⟨rfl,wi⟩ | ⟨rfl,wi,wj⟩ | ⟨rfl,wj⟩
-  · rcases freeEqIff.mp free with rfl | rfl
-    · exact Choice.leftSmall 0 i j
-    · exact Choice.rightSmall 0 i j
-  · rcases freeMemIff.mp free with rfl | rfl
-    · exact Choice.leftSmall 1 i j
-    · exact Choice.rightSmall 1 i j
+  · rcases freeEqIff.mp free with atLeft | atRight
+    · rw [atLeft]
+      exact Choice.leftSmall 0 i j
+    · rw [atRight]
+      exact Choice.rightSmall 0 i j
+  · rcases freeMemIff.mp free with atLeft | atRight
+    · rw [atLeft]
+      exact Choice.leftSmall 1 i j
+    · rw [atRight]
+      exact Choice.rightSmall 1 i j
   · exact lt_trans (ih i (Choice.negSmall i) wi (freeNegIff.mp free))
       (Choice.negSmall i)
   · rcases freeImpIff.mp free with left | right
