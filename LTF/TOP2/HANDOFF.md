@@ -61,11 +61,33 @@ The unchanged `LTF/TOP3/Reading.lean` is reused from TOP-3 commit
 `18324de1f9215aba2698bf28d1e273443d0eed4e`; its generic interpretation
 proof is not reimplemented. Common interface coordination is in issue #1.
 
+## Further draft and second build
+
+The complete construction batch is in `cda07d0396bb7a49292dcdcb5809121385b315ed`.
+The next candidate, `2ded47e33943d322e41b3fd8ea61b79180189d41`, ran as
+`49272799667`. It compiled the initial update repair, quotient reading,
+partial table compatibility, pure table tests and seven language modules.
+It found a reserved local identifier in TableBuild and a proof-irrelevant
+equality simplified to True in Quotient. Both are repaired in this batch.
+The entire package still awaits successful compilation, audit and replay.
+
+`Interface.hidden` constructs the exact PA three-witness choice from
+`Premises` and `Input`. `Interface.components` supplies T13–T17 in one
+shared cut; `Interface.tableProof` leaves exactly T18 on that same cut.
+The input contains representation and set/action resources, not a truth
+relation. The unchanged TOP3 Critical, CriticalTest and RunPA modules are
+reused from the same 18324de revision for its existing binder helpers.
+
+`QuotientSeparation` expresses each quotient cut as one literal raw
+separation matrix. `TableArena` derives the four TableShift tests from
+the actual raw arena action and its range representation. The raw arena
+premises and the connection to the fixed high sign remain open inputs.
+
 ## Remaining obligations
 
 1. Fix every Actions diagnostic and record exact successful checks.
-2. Complete the internal PA three-witness binder and component proofs for
-   the exact `Top.width :: raiseCtx` context, using the above construction.
+2. Check the internal PA binder and specialize its exact Input to the
+   supplied raw representation, discharging every construction resource.
 3. Obtain the actual TOP-1 interpretation and limit-rank witnesses for the
    same K, l, r, V, W, e. Discharge the raw closure/naming/action inputs.
 4. Let TOP-3 use these very relations and one transported assignment chosen

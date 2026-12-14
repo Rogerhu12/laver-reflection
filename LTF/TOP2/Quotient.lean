@@ -61,9 +61,9 @@ theorem pureRaw (p : B.Fm) (v : Γ → Nat → α)
     apply ih (fun z : α × Γ => setAt (v z.2) x z.1)
     intro i
     by_cases e : i = x
-    · simp only [setAt,if_pos e]
+    · simp only [setAt,ite_eq_left e]
       exact .top
-    · simp only [setAt,if_neg e]
+    · simp only [setAt,ite_eq_right e]
       exact .wk (hv i)
 
 variable (L : G.Level r)
@@ -80,9 +80,9 @@ theorem rebind (h : Names L σ θ) (k : Nat) (x : α) (hx : W r x) :
     Names L (setAt σ k x) (setAt θ k (L.cls x hx)) := by
   intro i
   by_cases e : i = k
-  · simp only [setAt,if_pos e]
-    exact ⟨hx,rfl⟩
-  · simp only [setAt,if_neg e]
+  · simpa only [setAt,ite_eq_left e] using
+      (show ∃ h : W r x, L.cls x h = L.cls x hx from ⟨hx,rfl⟩)
+  · simp only [setAt,ite_eq_right e]
     exact h i
 
 theorem raw_iff (p : B.Fm) (h : Names L σ θ) :
@@ -118,9 +118,9 @@ theorem pullSlice (C : G.Comprehension r) (p : B.Fm) (θ : Nat → L.World) (k :
     apply pureRaw p (fun x => setAt σ k x)
     intro i
     by_cases e : i = k
-    · simp only [setAt,if_pos e]
+    · simp only [setAt,ite_eq_left e]
       exact .root
-    · simp only [setAt,if_neg e]
+    · simp only [setAt,ite_eq_right e]
       exact .param (σ i)
   intro b
   obtain ⟨t,ht⟩ := C _ d b
@@ -156,7 +156,8 @@ private theorem bindValid {p : B.Fm} (v : B.Valid r p) (k : Nat) :
 
 /-- The closure and the two temporary variables are those of the
 original pure set axiom. No restriction is placed on the other names. -/
-theorem separationValid (C : G.Comprehension r) (p : B.Fm) :
+theorem validOfSlices (p : B.Fm)
+    (slices : ∀ θ, G.Slice L.mem (fun X => Holds L.mem (setAt θ 0 X) p)) :
     B.Valid L.mem (B.ZAx.sep p).form := by
   change B.Valid L.mem (bindBelow (separation p) (span (separation p)))
   apply bindValid
@@ -166,7 +167,7 @@ theorem separationValid (C : G.Comprehension r) (p : B.Fm) :
   change ∀ D : L.World, Holds L.mem (setAt θ a D) (exF b
     (.all 0 (iffF (.mem 0 b) (andF (.mem 0 a) p))))
   intro D
-  obtain ⟨Y,row⟩ := formulaSlice L C p θ 0 D
+  obtain ⟨Y,row⟩ := slices θ D
   rw [B.holds_exF]
   refine ⟨Y,?_⟩
   intro x
@@ -192,14 +193,18 @@ theorem separationValid (C : G.Comprehension r) (p : B.Fm) :
   have ib : i ≠ b := by unfold b a; omega
   simp only [τ,setAt,ite_eq_right ib,ite_eq_right ia]
 
+theorem separationValid (C : G.Comprehension r) (p : B.Fm) :
+    B.Valid L.mem (B.ZAx.sep p).form :=
+  validOfSlices L p (fun θ => formulaSlice L C p θ 0)
+
 end Separation
 
 /-- A raw bound need not itself be well founded. Trim its elements by
 the first-order well-foundedness test before taking the quotient. -/
-theorem filtered (C : G.Comprehension r) (b : α) :
+private theorem filteredGood (cut : G.Slice r (W r)) (b : α) :
     ∃ D : L.World, ∀ X, L.mem X D ↔
       ∃ x, ∃ hx : W r x, r x b ∧ L.cls x hx = X := by
-  obtain ⟨d,hd⟩ := C _ (Pure.good _) b
+  obtain ⟨d,hd⟩ := cut b
   have wd : W r d := G.W.up (fun x e => ((hd x).mp e).2)
   refine ⟨L.cls d wd,fun X => ⟨?_,?_⟩⟩
   · intro e
@@ -208,12 +213,12 @@ theorem filtered (C : G.Comprehension r) (b : α) :
   · rintro ⟨x,hx,g,eq⟩
     exact L.mem_cls.mpr ⟨x,hx,(hd x).mpr ⟨g,hx⟩,eq⟩
 
-theorem join (C : G.Comprehension r) (X Y : L.World) :
+private theorem joinGood (cut : G.Slice r (W r)) (X Y : L.World) :
     G.Row L.mem (fun U => L.mem U X ∨ L.mem U Y) := by
   obtain ⟨x,hx,rfl⟩ := L.rep X
   obtain ⟨y,hy,rfl⟩ := L.rep Y
   obtain ⟨d,hd⟩ := L.join x y
-  obtain ⟨D,hD⟩ := filtered L C d
+  obtain ⟨D,hD⟩ := filteredGood L cut d
   refine ⟨D,fun U => ⟨?_,?_⟩⟩
   · intro e
     obtain ⟨u,hu,g,rfl⟩ := (hD U).mp e
@@ -226,22 +231,22 @@ theorem join (C : G.Comprehension r) (X Y : L.World) :
     · obtain ⟨u,hu,g,q⟩ := L.mem_cls.mp e
       exact (hD U).mpr ⟨u,hu,(hd u).mpr (.inr g),q⟩
 
-theorem cover (C : G.Comprehension r) (X : L.World) :
+private theorem coverGood (cut : G.Slice r (W r)) (X : L.World) :
     ∃ D, L.mem X D ∧ G.Closed L.mem D := by
   obtain ⟨x,hx,rfl⟩ := L.rep X
   obtain ⟨d,xd,tr⟩ := L.cover x
-  obtain ⟨D,hD⟩ := filtered L C d
+  obtain ⟨D,hD⟩ := filteredGood L cut d
   refine ⟨D,(hD _).mpr ⟨x,hx,xd,rfl⟩,?_⟩
   intro U e V g
   obtain ⟨u,hu,ud,rfl⟩ := (hD U).mp e
   obtain ⟨v,hv,vu,q⟩ := L.mem_cls.mp g
   exact (hD V).mpr ⟨v,hv,tr u ud v vu,q⟩
 
-theorem box (C : G.Comprehension r) (T : L.World) :
+private theorem boxGood (cut : G.Slice r (W r)) (T : L.World) :
     ∃ D, ∀ X Y, L.mem X T → L.mem Y T → ∃ P, L.mem P D ∧ G.OP L.mem X Y P := by
   obtain ⟨t,ht,rfl⟩ := L.rep T
   obtain ⟨d,hd⟩ := L.box t
-  obtain ⟨D,hD⟩ := filtered L C d
+  obtain ⟨D,hD⟩ := filteredGood L cut d
   refine ⟨D,?_⟩
   intro X Y e f
   obtain ⟨x,hx,xt,rfl⟩ := L.mem_cls.mp e
@@ -249,6 +254,26 @@ theorem box (C : G.Comprehension r) (T : L.World) :
   obtain ⟨p,pd,g⟩ := hd x y xt yt
   obtain ⟨hp,o⟩ := L.projectPair hx hy g
   exact ⟨L.cls p hp,(hD _).mpr ⟨p,hp,pd,rfl⟩,o⟩
+
+theorem rowsOfGood (cut : G.Slice r (W r)) : G.Rows L.mem :=
+  ⟨L.pairing,joinGood L cut,coverGood L cut,boxGood L cut⟩
+
+theorem filtered (C : G.Comprehension r) (b : α) :
+    ∃ D : L.World, ∀ X, L.mem X D ↔
+      ∃ x, ∃ hx : W r x, r x b ∧ L.cls x hx = X :=
+  filteredGood L (C _ (Pure.good _)) b
+
+theorem join (C : G.Comprehension r) (X Y : L.World) :
+    G.Row L.mem (fun U => L.mem U X ∨ L.mem U Y) :=
+  joinGood L (C _ (Pure.good _)) X Y
+
+theorem cover (C : G.Comprehension r) (X : L.World) :
+    ∃ D, L.mem X D ∧ G.Closed L.mem D :=
+  coverGood L (C _ (Pure.good _)) X
+
+theorem box (C : G.Comprehension r) (T : L.World) :
+    ∃ D, ∀ X Y, L.mem X T → L.mem Y T → ∃ P, L.mem P D ∧ G.OP L.mem X Y P :=
+  boxGood L (C _ (Pure.good _)) T
 
 theorem rows (C : G.Comprehension r) : G.Rows L.mem :=
   ⟨L.pairing,join L C,cover L C,box L C⟩

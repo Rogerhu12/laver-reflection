@@ -1,3 +1,6 @@
+import LTF.TOP2.Interface
+import LTF.TOP2.TableArena
+import LTF.TOP2.QuotientSeparation
 import LTF.TOP2.LanguageCompare
 import LTF.TOP2.TableCoding
 import LTF.TOP2.TableShift
@@ -28,3 +31,9 @@ import LTF.TOP2.QuotientReading
 #check LTF.TOP2.Interpretation.readingRaw
 #print axioms LTF.TOP2.Interpretation.readingRaw
 #print axioms LTF.TOP2.Interpretation.noFixedReading
+
+#check LTF.TOP2.Interface.components
+#check LTF.TOP2.Interface.tableProof
+#print axioms LTF.TOP2.Interface.hidden
+#print axioms LTF.TOP2.TableArena.existsTests
+#print axioms LTF.TOP2.Quotient.quotientSeparation

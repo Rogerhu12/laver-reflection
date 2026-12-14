@@ -60,7 +60,7 @@ theorem correct (p : B.Fm) (bound : span p ≤ d) (v : Fin (d+1) → α)
       by_cases e : j = i
       · subst j
         simp [put,setAt]
-      · simp only [put,setAt,if_neg (distinct hj (by omega : i ≤ d) e),if_neg e]
+      · simp only [put,setAt,ite_eq_right (distinct hj (by omega : i ≤ d) e),ite_eq_right e]
         exact agree j hj
     constructor
     · intro f X
@@ -165,15 +165,15 @@ theorem holds_formula (p : B.Fm) (v : Nat → Fin m) :
     apply forall_congr'
     intro z
     rw [holds_arr,holds_good,read_new,ih]
-    have same : (fun i => setAt θ m z (if i = x then fresh m else u (v i))) =
+    have same : (fun i => setAt θ m z (if i = x then fresh m else u (v i) : Fin (m+1))) =
         setAt (fun i => θ (v i)) x z := by
       funext i
       by_cases h : i = x
       · subst i
         simp [setAt,fresh]
-      · rw [if_neg h,read_old]
-        simp [setAt,h]
-    rw [same]
+      · simp only [ite_eq_right h,read_old]
+        <;> simp [setAt,h]
+    exact imp_congr Iff.rfl (Iff.of_eq (congrArg (fun env => raw r env p) same))
 
 end Code
 
