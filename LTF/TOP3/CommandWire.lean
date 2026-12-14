@@ -31,20 +31,25 @@ private theorem annotation (q o : M) : lt o (singleton q o) := by
   have e := lt_trans c (snd_lt_pair q _)
   exact lt_trans (lt_trans e (snd_lt_pair ..)) (fst_lt_pair ..)
 
-theorem logical (g : Logic d D s R) (t : Transport d D s R)
+theorem logicalAt (g : Logic d D s R) (t : Transport d D s R)
     (hi : lt i (num 7)) (hit : Wire.Occurs d q (pair i b))
     (ok : Checked (singleton q (pair i b)) q) :
-    Valid D s (singleton q (pair i b)) q := by
+    Valid D s (num 5) q := by
   let r := singleton q (pair i b)
   let ρ : Fin 8 → M := ext q (ext r (fun _ => num 0))
   have pass : sat ρ (B.prfAt (.var 1) (.var 0)) :=
     (I.Lines.prf ρ (.var 1) (.var 0)).mpr ok
   have l := lt_of_lt_of_le (Wire.checkedLow ok) (belowHost hit)
-  refine Closes.weaken (A := D.both (s q).neg) ?_ (costFloor q (pair i b))
   obtain ⟨_,h|h⟩ := Register.source ρ pass q (num 0) i b hi rfl
   · exact direct g t (LA2.Checker.splitLogical h) l
       (lt_of_lt_of_le (annotation q (pair i b)) (belowHost hit))
   · exact compiled g t h l
+
+theorem logical (g : Logic d D s R) (t : Transport d D s R)
+    (hi : lt i (num 7)) (hit : Wire.Occurs d q (pair i b))
+    (ok : Checked (singleton q (pair i b)) q) :
+    Valid D s (singleton q (pair i b)) q :=
+  Closes.weaken (logicalAt g t hi hit ok) (costFloor q (pair i b))
 
 def Origin (d : M) (D : Test F) (s : M → Sign F) (k : Nat) :=
   ∀ q z, Wire.Occurs d q (one k z) → Checked (singleton q (one k z)) q →

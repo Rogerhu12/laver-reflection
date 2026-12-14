@@ -46,9 +46,9 @@ theorem Arrow.modus (arr : Arrow A B C)
     (major : Closes n (D.both C.neg))
     (minor : Closes m (D.both A.neg)) :
     Closes (Wire.bill n m) (D.both B.neg) := by
-  have bad := Reject.recover (C := C) arr major
-  have denies : Closes (S n) ((D.both B.neg).both A.pos) :=
-    fun g r => bad g ⟨r.1.1,r.2,r.1.2⟩
+  have denies : Closes (S n) ((D.both B.neg).both A.pos) := by
+    intro w z e yes
+    exact Reject.recover (C := C) arr major e ⟨yes.1.1,yes.2,yes.1.2⟩
   intro w v g p
   rw [Wire.bill,← succ_add,← succ_add] at g
   obtain ⟨u,l,r⟩ := F.split g

@@ -83,11 +83,11 @@ theorem push_def (s t : M) : Definable₄ (fun j x y (_ : M) => push s t j x = y
   rw [e]
   unfold Definable₄
   apply dp_or
-  · exact app₄ (graph_def s t) (dt_var 0) (dt_var 1) (dt_var 2) (dt_var 3)
+  · exact app₄ (R := fun j x y (_ : M) => Graph s t j x y) (graph_def s t) (dt_var 0) (dt_var 1) (dt_var 2) (dt_var 3)
   apply dp_and
   · apply dp_not
     apply dp_ex
-    exact app₄ (graph_def s t) (dt_var 1) (dt_var 2) (dt_var 0) (dt_var 4)
+    exact app₄ (R := fun j x y (_ : M) => Graph s t j x y) (graph_def s t) (dt_var 1) (dt_var 2) (dt_var 0) (dt_var 4)
   · exact dp_eq (dt_var 1) (dt_var 2)
 
 #print axioms push_eq

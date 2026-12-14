@@ -33,6 +33,7 @@ private theorem origin {n : Nat} (ρ : Fin n → M) (l H s t B X : Term n)
   have a := (sat_column ..).mp good
   obtain ⟨x,z,dx,dz,gap⟩ := edge_gap _ _ _ _ _ _ edge
   simp only [radix,Laver.Arith.next,val_lift,val] at db a dx dz
+  change Digit (val ρ s) b (num 0) z at dz
   rw [dx.unique endAt] at gap
   exact ⟨b,db,a,by rw [read_eq dz]; exact succ_le_of_lt gap⟩
 
@@ -50,6 +51,8 @@ private theorem stepAt {n : Nat} (ρ : Fin n → M) (l H s t p X : Term n)
   rw [moved,sat_and,sat_below] at ok
   obtain ⟨edge,move⟩ := ok
   simp only [radix,Laver.Arith.next,val_lift,val] at du dv move
+  change Digit (pow (val ρ s) (S (val ρ H))) (val ρ X) i u at du
+  change Digit (pow (val ρ s) (S (val ρ H))) (val ρ X) (S i) v at dv
   obtain ⟨p₀,d₀,c₀,h₀⟩ := a i (le_of_lt b)
   obtain ⟨p₁,d₁,c₁,h₁⟩ := a _ (succ_le_of_lt b)
   have xu := d₀.unique du
@@ -68,6 +71,8 @@ private theorem stepAt {n : Nat} (ρ : Fin n → M) (l H s t p X : Term n)
   have y := move j (lt_succ.mpr hj)
   simp only [LTF.D.Internal.hitF,sat_ex,sat_and,sat_read,sat_action,val_lift,val,ext_zero] at y
   obtain ⟨x,z,dx,dz,hit⟩ := y
+  change Digit (val ρ s) u j x at dx
+  change Digit (val ρ s) v j z at dz
   rw [read_eq dx,read_eq dz]
   exact ((T.graph small _ _).mp hit).2.2
 

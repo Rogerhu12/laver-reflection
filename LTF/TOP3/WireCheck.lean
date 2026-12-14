@@ -22,7 +22,7 @@ def Each (d : M) (C : M → M → Prop) :=
   ∀ q o, Occurs d q o → Checked (row q (one 0 o) (num 0)) q →
     C (row q (one 0 o) (num 0)) q
 
-private def Earlier (d : M) (C : M → M → Prop) (n : M) :=
+def Earlier (d : M) (C : M → M → Prop) (n : M) :=
   ∀ t, lt t n → Segment d t → ∀ q, Checked t q → C t q
 
 omit [IsPA M] in
@@ -49,7 +49,7 @@ private theorem origin (r : Rules d C) (leaf : Each d C)
   obtain ⟨_,_,v,_,_,onTape,_⟩ := hit.wire (drops_start _)
   exact r.weaken (leaf q o ⟨_,v,onTape⟩ h) (singleLe ..)
 
-private theorem majorUse (r : Rules d C) (prev : Earlier d C t)
+theorem majorUse (r : Rules d C) (prev : Earlier d C t)
     (place : Place t t p i u) (hit : Segment d t)
     (side : LeftCase (fun _ => True) t u b) :
     lt b d ∧ C (bill p p) b := by
@@ -73,7 +73,7 @@ private theorem majorUse (r : Rules d C) (prev : Earlier d C t)
   exact r.mp bound (r.weaken (prev f hf.1 sf _ hf.2.1) (le_trans (lt_succ.mp drop.2.1) lp))
     (r.weaken (prev g hg.1 sg _ hg.2.1) (le_trans (le_add_right ..) lp))
 
-private theorem minorUse (r : Rules d C) (prev : Earlier d C t)
+theorem minorUse (r : Rules d C) (prev : Earlier d C t)
     (place : Place t t p j v) (hit : Segment d t)
     (side : RightCase (fun _ => True) t u v a) :
     C p a := by
