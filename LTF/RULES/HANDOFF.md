@@ -23,21 +23,13 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-`2b9d3be3c4e43015b341535363ab12fe7644eebb` is the latest fully accepted checkpoint.
-[Integration 49321466693](https://github.com/Rogerhu12/laver-reflection/actions/runs/49321466693/job/151765631672)
-was read in full at 16:17 UTC. Build, statement, joint imports, audit,
-full replay and fresh replay passed. Inventories agree: 1994 modules,
-260416 source lines, 72884 safe declarations and 50351 theorems.
-Only propext, Classical.choice and Quot.sound occur.
-[Evidence 16779600534](https://github.com/Rogerhu12/laver-reflection/actions/runs/49321466693/artifacts/16779600534)
-has ZIP SHA256 `9dcdf406a3f913633a12431739feaa066dc36d7301d6f21de56c7c4c0f5f4fdd`.
-Comparator skipped; all three original Origin goals remain open.
+The latest fully accepted checkpoint is `a4d2e562ccbf54c1a690fd936dc7bdd4876064d7`.
+[Integration 49402230967](https://github.com/Rogerhu12/laver-reflection/actions/runs/49402230967/job/152054866809)
+was checked against its actual archived logs: build, independent statement, joint imports and declaration/axiom audit passed at default limits. Exact inventory: 2130 modules, 284194 source lines, 74614 safe declarations, 51704 theorems. Only Quot.sound, Classical.choice and propext occur. No kernel replay was run. The actual final comparator was skipped; the original three Origin targets remain open.
+[Evidence 16814410801](https://github.com/Rogerhu12/laver-reflection/actions/runs/49402230967/artifacts/16814410801)
+has ZIP SHA256 `d98a8f91d2c623af574f0b5697d8a35635839db2b7da75b33ab88800303f8d6c`.
 
-Later image, own-batch, paired-repair, finite-response and observation
-proofs await their own remote check. Historical pending/uncompiled labels
-below describe their construction at that time; this exact-SHA record
-and archived inventories control acceptance. Workflow, shared definitions
-and default proof budgets are unchanged.
+Historical checkpoints below retain their contemporaneous limits and are not the current acceptance record.
 
 ## Established obstruction, with exact scope
 
@@ -1788,3 +1780,10 @@ Accepted `6bb6029adfb5463057c92e626f73a0e7c7d72b80`: run `49401117182`, job `152
 `RankTailAliasedMarkedDist` joins actual persistent positive and negative sources whose spellings both differ from the displayed distribution. The actual positive source is split into its canonical two children. Its left child is connected to the displayed fresh guard before and after the same actual binder update by proved key equations, without assuming syntactic freshness of that canonical spelling. Genuine positive and negative body supports are merged strictly below the positive parent's degree. The common resulting table excludes the displayed guard and may retain any original persistent support at that degree. It does not shrink to the negative target degree or preserve an arbitrary previously selected history.
 
 WindowEscape.selectorCounter strengthens the same actual counter: it lies outside the selector of every same-binder anchor inside the failed major's window. The previous escapingCounter type remains unchanged as a specialization. General small-witness recovery and all three original Origins remain open. This batch awaits remote CI.
+
+
+## 2026-12-14 — actual alias counter batch accepted; height-zero numeric boundary
+
+The a4d2e562 checkpoint above accepts WindowFiniteCounter, AliasedMarkedDist and the stronger WindowEscape.selectorCounter without extra axioms. FiniteExit now consumes actual earlier rows at negative endpoints; genuine positive/negative aliases give a strict-parent guard obstruction; one actual escaped value is excluded from every same-binder selector anchor in the failed major window. These statements retain their stated candidate, rank, window and source hypotheses.
+
+RankTailWindowEscapeZero separates the remaining boundary at the original height zero. A names(0) certificate already gives membership at every later height by Names.mono. Thus the actual selector is exactly its numerical lim bound. First.numericCounter preserves the same actual false-body update and proves that its value is below the old bottom but at or above the lim of every small same-binder anchor. Plan.coverBelow bounds those anchor limits above by the bottom; this is compatible with the displayed interval and supplies no contradiction. No smaller witness, full window transport, edited-terminal maximality or original Origin is inferred. The zero-height refinement awaits remote checking.
