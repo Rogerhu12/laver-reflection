@@ -23,12 +23,12 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-The latest fully accepted checkpoint is `4b67f5b583792ab2b5d993dbd0c4cc6d0642c74f`.
-[Integration 49403939876](https://github.com/Rogerhu12/laver-reflection/actions/runs/49403939876/job/152060922710)
-was checked against its actual archived logs. Build, independent statement, joint imports and declaration/axiom audit passed at default limits: 2132 modules, 284417 source lines, 74622 safe declarations, 51712 theorems. Only Quot.sound, Classical.choice and propext. No kernel replay. Actual final comparator skipped; original three Origins remain open.
-[Evidence 16814602120](https://github.com/Rogerhu12/laver-reflection/actions/runs/49403939876/artifacts/16814602120)
-has ZIP SHA256 `920c1ae32b5dc5e2d2f93750abaa1df5d67541784f817c50e265c45400f19408`.
-The checkpoint accepts the zero-height numeric selector boundary and actual persistent QF-guard support consumer as well as all previous checked core work.
+Latest accepted checkpoint: `c7e614864f99c61ab87f1476f4d481d52b56d248`.
+[Integration 49404996777](https://github.com/Rogerhu12/laver-reflection/actions/runs/49404996777/job/152064669940)
+was checked in its actual archive: build, independent statement, joint imports and declaration/axiom audit passed at default limits. Exact project: 2135 modules, 284954 lines, 74640 safe declarations, 51728 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
+[Evidence 16814607986](https://github.com/Rogerhu12/laver-reflection/actions/runs/49404996777/artifacts/16814607986)
+has ZIP SHA256 `706e1fda1cb94f95ab3c1ca66b65827ae6fef19a1143563f2b0ef9ddbff154a0`.
+EqualityCounter, QuantifierFreeMask and BoundedNames are accepted, including the actual new small counter and internal finite-name construction.
 
 Historical sections retain their contemporaneous limits, not the current acceptance record.
 
@@ -1806,3 +1806,12 @@ RankTailQuantifierFreeMask removes the Live premise from the preceding QF-guard 
 RankTailBoundedNames constructs an actual name for every bounded definable family of admitted names, using internal PA certificate collection and the least code, with an explicit cap bound. replica keeps an old membership pattern below a chosen bound and adds a fresh ordinal marker while omitting its predecessor; this ensures a nonordinal name strictly above that bound and below its lim. nonordinalDiagram preserves both membership directions against old small names, inequalities, and absence of self-membership for a large bottom nonordinal. These are new witness constructions, not assumptions of small witnesses.
 
 This batch awaits remote CI. The general mixed case, full same-trial replay and all three original Origins remain open. Latest main 9d7808a4 has unchanged root/task instructions and the identical workflow/audit test files already adopted here.
+
+
+## 2026-12-14 — complete height-zero atomic replica and First consumer
+
+RankTailOrdinalReplica completes the name construction for a bottom ordinal. Domain membership bounds its column to 0 or 1. A value at or above lim(bound) must have ordinal index at least bound; replacing it by the same column at successor(bound) preserves comparisons with every old name below bound and lies below the original numeric selector. The nonordinal and ordinal cases combine in smallDiagram for every admitted bottom value outside that limit, retaining both membership directions, equality and self-membership. The actual updated QF formula is the next consumer; no arbitrary quantified diagram is claimed.
+
+RankTailQuantifierFreeFirst.prepareQuantifierFreeFirst selects its threshold before any later response Mask. It consumes the existing First.distribution, retains that very failed row and both actual displayed keys, and rules out a genuine negative target source when the displayed guard is in Hull 16. The theorem derives its own bottom bounds and weakens the later challenge; it never turns a false target bit into a negative source.
+
+Both modules await remote CI. General mixed rows, missing negative sources, full same-trial replay and the original three Origins remain open.
