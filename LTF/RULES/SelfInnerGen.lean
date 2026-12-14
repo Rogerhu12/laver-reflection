@@ -9,7 +9,7 @@ separation or nonempty-completion assumption. -/
 namespace LTF.RULES.SelfInner
 open Laver.Arith
 open LTF.A.Model LTF.H6
-open Choice (chart chooseF sat_choose sat_next Next nextExists nextUnique)
+open Choice (chart atomT chooseF sat_choose sat_next Next nextExists nextUnique)
 open Tower (names selector lim eligible)
 open Diagonal (atom)
 open Names.Code (domF sat_dom alt sat_alt)

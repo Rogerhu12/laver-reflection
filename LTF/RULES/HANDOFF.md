@@ -1,6 +1,6 @@
 # RULES handoff — C2-374e
 
-## Exact goal
+## Exact goal and current status
 
 Owner: C2-374e, proof branch `integration/C2`. Queue claim:
 `5b24351307621bb34ccf2f794ca014fc3ba4c806`.
@@ -17,87 +17,149 @@ LTF.H6.Pieces.Origin (LTF.H6.Pieces.Logic.tag 6)
 ```
 
 They feed `Pieces.Logic.line` and the first three arguments of
-`LTF.SUPPLY.Output.implementationLower`. All three remain open.
-No H6 reading, checker, target, workflow or consumer has been changed.
+`LTF.SUPPLY.Output.implementationLower`. **All three remain open.**
+The candidate semantic constructions below have not been substituted
+for the actual H6 reading. Its checker and independent target remain fixed.
 
-## Compiled obstruction
+## Remote verification
 
-At `28529ea1f926730d50b62f6662b40de2433fc2a1),
+`f88256a18c7698532ed88067bc49c1c500a307d3` completed its build and declaration audit in
+[Integration 49229162446](https://github.com/Rogerhu12/laver-reflection/actions/runs/49229162446/job/151448744311).
+It fixes the two roots found at `874bf79cdc9a45cb1b4a2711d27429f0c8f27550`:
+explicit sign-predicate unfolding in `LiveExtract`, and directed definability
+composition in `RawPaired.paired`. No heartbeat or recursion limit was raised.
+That preceding run compiled the fixed-support extraction itself, internal
+formation including substitution well-formedness, and the fixed-substitution
+branch. Its declaration audit covered 1673 modules, 69274 safe declarations and
+47524 theorems, with only the three permitted axioms. The full module replay
+finished, but the subsequent fresh replay was canceled. A rerun of the same
+commit has been requested; full acceptance still requires that final replay.
+
+The new files in this delivery still require remote compilation, complete
+declaration audit and both kernel replays. Source inspection is not acceptance.
+
+## Established obstruction, with exact scope
+
+At `28529ea1f926730d50b62f6662b40de2433fc2a1`,
 [run 49226282136, job 151439356317](https://github.com/Rogerhu12/laver-reflection/actions/runs/49226282136/job/151439356317)
-compiled the following under default settings:
+compiled actual original-checker instantiation, fresh distribution and
+safe substitution failures under global `H6.Pieces.Good`, together with
+the normalization and every fixed-standard-budget obstruction.
+`DistCompletion` exhibits a challenge-zero old mask for which adding the
+distribution axiom empties the completion class.
 
-- `InstFailure.checkedFailure`: an actual self-instantiation row whose
-  conclusion is not globally `H6.Pieces.Good`.
-- `Dist.checkedFailure`: an actual fresh distribution instance.
-- `SubstFailure.checkedFailure`: an actual safe replacement instance,
-  retaining the original equality antecedent.
-- `InstNorm.notSignedPA`: assignment normalization alone leaves the
-  self-instantiation obstruction.
-- `BoundedInst.fails`: any fixed standard number of cap iterations has
-  a corresponding longer denial-chain obstruction.
-- `DistCompletion.conflict` and `noLogicalCompletion`: an original
-  challenge-zero mask forces a genuine fresh distribution axiom false.
-  Adding that axiom to every old completion can make the class empty.
+**These are not countermodels to the Origin sequents.** Origin includes
+the actual trial, valuation, accepted tape and earlier-segment context.
+No model of that whole context has been constructed by these regressions.
 
-Ground examples retain original `B.Fm`, `B.check` and `B.prfAt`,
-not a weakened catalogue condition. Arithmetic proofs quantify over
-arbitrary PA models. Printed axiom sets contain only `propext`,
-`Classical.choice` and `Quot.sound`.
+## Persistent support and simultaneous completion
 
-**This does not refute the Origin sequents.** Origin includes the actual
-trial, valuation, accepted tape and earlier-segment context. A global
-Good counterexample does not construct a model of that context.
+`LiveCollect` extracts one bounded pair of supports satisfying an arbitrary
+definable challenge-independent property. `LiveSaturate.selfSaturated`
+uses it after recoding and projection, then restores every original mark
+by exact union. All self-instantiation constraints below an arbitrary
+internal cutoff share one persistent enlarged support.
 
-## Compiled repair steps
+`CodeMapCompletion`, `LiveMap` and `DoubleMap` build synchronized Boolean
+tables for possibly noninjective images. The last uses two distinct code
+maps and checks same-source and cross-source sign conflicts separately.
+Non-well-formed source leaves are not silently discarded.
 
-The same run compiled:
+`DistAgreement` handles actual free-variable agreement across assignments.
+`DistCommon` gives a common table for all fresh binders and all consequents
+for one fixed well-formed antecedent. Simultaneous arbitrary antecedents
+remain a further obligation; individual nonfalsity does not imply joint
+completion.
 
-- `DistConstraints.criterion`: eventual nonempty completion for each
-  sufficiently challenged old mask is equivalent to absence of persistent
-  falsity, for arbitrary internal constraint, query and assignment.
-- `DistConstraints.preserve`: source challenge amplification preserves
-  arbitrary old positive information with an actual constraint-satisfying
-  completion.
-- `SelfSaturation.saturate`, `allSelf`, `positive`: all unchanged
-  updates share a least spelling. One copy closes positive universal
-  marks; one compatible table then satisfies every self-instantiation
-  below an arbitrary internal cut, retaining original forcing.
-- `DistRecovery.jointLater`, `jointPreserve`: one completion for the
-  distribution obstruction family below any internal prefix, including
-  nonstandard binder indices. This is a family-specific result.
-- `RawRec`, `RawRun`, `RawAccess`, `RawFold`, `RawFoldGraph`,
-  `RawTree`, `RawWF`: PA induction relates actual raw program
-  execution to internal graph certificates. `RawTree.wfCases` retains
-  original WF predicates for children, without externalizing syntax.
+`NormCanonical`, `EqualityCompletion` and `SelfEquality` construct a common
+table for all self instances and actual checked equality substitutions
+below the cutoff. This is not general tag-3 instantiation.
+`DistCanonicalFailure.actual` and `DistCanonicalChecked` exhibit an inhabited
+persistent source for which the extra old-positive-origin policy forces
+a genuine distribution axiom false. The regression concerns that policy,
+not normalization alignment or all possible completion constructions.
 
-`DistFinite` handles an external standard `B.Fm` constraint, with
-internal query and assignment unrestricted. It is not a solution for
-nonstandard raw instances. Its first run failed on reserved binder
-`matches`; this revision renames it `matching`.
+## Repair inside quantifier bodies
 
-## Next proof work
+The outer-only `SelfLogic` repair proves self instantiation but fails
+generalization; `SelfLogicBoundary` records the exact failure.
+`SelfInner` applies the self-instantiation-compatible forcing in every
+binder body at its exact successor cutoff.
 
-1. Invert actual free, safe and substitution programs and relate them
-   to the internal formation graph.
-2. Prove cross-sign agreement under fresh updates and safe substitutions.
-   Do not assume different normalized codes are equal.
-3. Prove joint logical completion and extension preserving a given old
-   table. Nonfalsity of individual constraints alone is insufficient.
-4. Return to exact Origin or repair shared reading and all its consumers
-   while preserving the independent target. New truth is not old Good.
+The candidate chain `SelfInnerCopy`, `Saturate`, `Live`, `Extract`, `Collect`,
+`LiveSaturate`, `Persistent`, `Completion` and `Coherence` proves consistency
+at admissible assignments by source-code induction. A conflict at a
+universal mark descends to one common actual update of its smaller body.
+Admissibility is preserved explicitly. Completion and prefix extension
+then give MP without a new separation hypothesis.
 
-This revision adds `SelfExtension` (extension retaining old bits and
-all self constraints), `RawValues`, `RawSubst`, `RawSafe`.
-Remote verification of these additions is pending.
+`SelfInnerGen` constructs bounded simultaneous answers, prunes below
+the new binder, and proves generalization for arbitrary internal indices.
+`SelfInnerCanonical` extracts an actual persistent positive leaf mark and
+proves positive universal instantiation at every admissible assignment
+change. `SelfInnerCounter` handles negative universals by either a marked
+counterexample or a forced-false body at the current assignment. It does
+not assume that every negative universal has a negative root mark.
 
-## Acceptance
+`SelfInnerAtoms` keeps exact equality and membership readings.
+`SelfInnerRegression` validates the unchanged original self-instance tape
+and every internal universal wrapper. `SelfInnerRestrict` and
+`SelfInnerTower` transport the corrected reading through the actual
+successor-height filtering and give its backward and bottom sequents.
+`SelfInnerSupport`, `SelfInnerRealize` and `SelfInnerReadback` also supply
+a candidate fixed-B-formula soundness theorem at admissible assignments.
+Their standard support includes the Boolean leaves inside every universal
+body; its actual truth is encoded before PA induction.
 
-The cited run compiled all new modules except DistFinite's reserved-name
-error. It did not reach successful full audit or kernel replay.
-The independent comparator remains open.
+**SelfInner itself still fails fresh distribution.** `DistInnerFailure`
+constructs an actual checked dist(6, not denial4, not denial4) instance.
+Placing a membership-route endpoint into unused register 6 exposes a
+selector witness at the enlarged assignment. Valid distribution would,
+by MP and actual universal elimination, transport the decision back to
+the smaller assignment where `SelfInnerPaths` rules it out. These remain
+uncompiled candidate proofs; their scope is global validity, not Origin.
+The coherent self-only reading must therefore be extended before adoption.
 
-Original C2 is independently accepted:
+## Actual raw substitution
+
+`KeyNames` and `KeyGraph` distinguish protected variable names from
+unprotected lookup values. `KeyUnique` treats all internal Boolean
+constructors and proves protected-change invariance.
+`KeyAgreement` uses exactly the actual raw free occurrences.
+`KeySubstitution.substituted` proves equality of keys at the two correct
+assignments from the original internal WF, Safe and Subst runs.
+The stopped-binder and capture branches are handled explicitly.
+
+`KeyShape`, `KeyRelease` and `KeyMeasure` give reverse constructors,
+common-value release and a decreasing structural measure independent of
+actual free values. `BooleanValue` supplies a definable Boolean valuation
+with internal finite certificates for an arbitrary definable terminal
+predicate, including overlap agreement at different internal cutoffs.
+
+Turning that syntactic agreement into a common compatible table for the
+corrected masks remains essential. The old Boolean map completion alone
+does not supply the new self laws.
+
+## Remaining work
+
+1. Close general raw instantiation, fresh distribution and equality
+   substitution simultaneously for a sound candidate reading.
+2. Establish its fixed-formula readback and all affected line/block/height
+   consumers before adopting any shared-definition change.
+3. Return to the exact three Origin inputs and their unchanged independent
+   lower target. A new validity predicate is not the old Good predicate.
+4. Verify the complete inventory, declaration closure, full replay and fresh
+   replay at the same proof commit; keep RULES open until its exact test passes.
+
+## Original C2 acceptance
+
+Original C2 is independently accepted at
 `374ea859ab22f9fb210badd1228f045871ad4e1b`,
 [run 49206198125 attempt 2](https://github.com/Rogerhu12/laver-reflection/actions/runs/49206198125/attempts/2).
-Its closed geometry, pure ZF segment, upper input and PA consumer are
-recorded in `LTF/C/C2.md`. RULES does not reopen that result.
+`C2.Closed.segment : Checked Direct.segmentInput`,
+`C2.Closed.upper : B.UpperInput` and the PA upper consumer are closed.
+The full inventory and both replays passed for 1559 modules;
+the audit covered 67516 safe declarations and 46114 theorems, using
+only `propext`, `Classical.choice`, and `Quot.sound`.
+See `LTF/C/C2.md` for the exact evidence. The independent final comparator
+was skipped; RULES does not reopen the accepted geometry.
