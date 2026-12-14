@@ -686,3 +686,15 @@ be merged with real masks. Covers.tableAtoms supplies the exact premise
 of TableCode's encoder. No shared H6 definition is changed.
 Patch extendibility and simultaneous conditional demands remain open;
 these sources await the next remote check.
+
+## Maximization over actual extendible prefixes
+
+RankTailPrefixChoice constructs a finite ranked maximum of the actual
+ResponsePrefixes family using seed Live and the strict Joint input.
+It observes admitted well-formed universal key values in the fixed
+prefix and proves their agreement with each source spelling via a
+real continuation table. Its noRaise consumer explicitly requires the
+competing prefix to remain in that actual extendible family. This
+requirement is not discharged by the maximization theorem; proving
+patch extendibility while preserving simultaneous conditions remains
+the central open step.
