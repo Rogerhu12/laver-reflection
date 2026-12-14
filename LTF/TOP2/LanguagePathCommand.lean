@@ -101,8 +101,9 @@ private theorem atCode {q : M} (tbl : Certified c g p v d) (logic : Legal c g p 
   rw [eq] at lo ⊢
   rw [numeral 1,numeral 0] at pos
   have ne {a b : Nat} (q : a ≠ b) : (num a : M) ≠ num b := fun e => q (num_inj.mp e)
+  intro w z path no
   exact openAt tbl logic pos lo (ne (by decide)) (ne (by decide)) (ne (by decide))
-    (ne (by decide)) (ne (by decide)) (ne (by decide))
+    (ne (by decide)) (ne (by decide)) (ne (by decide)) path no
 
 theorem pathPaid (tbl : Certified c g p v d) (logic : Legal c g p v hi)
     (pos : lt (num 2) h) (lo : lt (num formula.code) d) :

@@ -84,3 +84,11 @@ README61f174c8 and tasks README24cf9e5 rechecked. Queue98c077 and later
 RULES changes read; the exact common replacement consumer retains original
 host, suffix costs, BlockRules and same-plan cover. No failed native pull
 is claimed successful.
+
+## Repair after the enlarged-tree check
+
+Run49380336262 at f3ff7ba failed in LanguageBlocks.closed and the two
+abstract-code Valid wrappers only. Split the six possible bound names
+explicitly, and bind both endpoints before applying the existing paid
+proofs. Every formula, cost, hypothesis and default budget is unchanged.
+The enlarged tree is still pending its complete four-gate check.

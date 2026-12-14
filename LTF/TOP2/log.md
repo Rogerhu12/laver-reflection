@@ -334,3 +334,9 @@
   the exact diff and independent review; retain default200000 budgets.
 
 - T2-Q: Fullce354 accepted all current gates, run49378132160/job151969056680/artifact16803121121,2137/61040/41629, three permitted axioms, no replay, comparator skipped. Root checked archived log and real ledger. Submit twenty-six reviewed modules: exact accepted primary least-column core, original three-slot/omega consumers, actual same-stream three limits and first two ambient powers. Higher Power/Bound and complete delivery remain open.
+
+- T2-Q: inspected full run49380336262 logs for f3ff7ba. Only root diagnostics
+  were LanguageBlocks.closed (unresolved free-variable cases) and explicit
+  Valid endpoint binders in Blocks/PathCommand. Split the six name cases
+  and bind w,z,path,no; statements, costs, default budgets and gates remain.
+  Exact repaired tree requires fresh complete CI. Full ce354 remains accepted.

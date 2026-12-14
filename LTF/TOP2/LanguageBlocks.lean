@@ -43,8 +43,26 @@ def formulaAt (i j k a e r : Nat) : B.Fm :=
 def formula : B.Fm := formulaAt 0 1 2 3 4 5
 
 theorem closed (i : Nat) : formula.free i = false := by
-  simp [formula,formulaAt,ordinalF,closedF,orderF,riseF,exF,andF,orF,B.Fm.free]
-  <;> grind
+  by_cases h0 : i = 0
+  · subst i
+    decide
+  by_cases h1 : i = 1
+  · subst i
+    decide
+  by_cases h2 : i = 2
+  · subst i
+    decide
+  by_cases h3 : i = 3
+  · subst i
+    decide
+  by_cases h4 : i = 4
+  · subst i
+    decide
+  by_cases h5 : i = 5
+  · subst i
+    decide
+  simp [formula,formulaAt,ordinalF,closedF,orderF,riseF,exF,andF,orF,B.Fm.free,
+    h0,h1,h2,h3,h4,h5]
 
 private theorem ordinalCode (i j k r : Nat) :
     (num (ordinalF i j k r).code : M) = ordinalC (num i) (num j) (num k) (num r) := by
@@ -73,10 +91,11 @@ private theorem atCode (tbl : Certified c g p v d) (logic : Legal c g p v hi)
     LTF.TOP3.Command.Valid (Test.top _) (verdict c g p v hi) (num 21) q := by
   rw [eq] at lo ⊢
   have ne {a b : Nat} (h : a ≠ b) : (num a : M) ≠ num b := fun e => h (num_inj.mp e)
+  intro w z path no
   exact chainAt tbl logic lo
     ⟨ne (by decide),ne (by decide),ne (by decide),ne (by decide),ne (by decide),
      ne (by decide),ne (by decide),ne (by decide),ne (by decide),ne (by decide),
-     ne (by decide),ne (by decide),ne (by decide),ne (by decide)⟩ small
+     ne (by decide),ne (by decide),ne (by decide),ne (by decide)⟩ small path no
 
 theorem fullChain (tbl : Certified c g p v d) (logic : Legal c g p v hi)
     (small : lt (num 3) h) (lo : lt (num formula.code) d) :
