@@ -224,7 +224,11 @@ use the actual selector and least-update counterexample.
 seed are persistent, for a nondefault stored value at least one.
 `filteredBatch` retains the exact source relation and supplies actual mask
 extensions confined to the same lower-degree family at every challenge.
-The image itself is not asserted to be a mask.
+The image itself is not asserted to be a mask. `PaddingForces` and
+`PaddingBoolean` transfer the original forcing to these exact images and
+then to an actual mask extension at every challenge. `SamePadding` aligns
+multiple source spellings with the same complete lookup function at one
+common least padding; it does not identify different lookup values.
 
 `RankBoolean.Hull` has an internally finite visit certificate. It closes
 the lower-degree family under Boolean operations, proves internal
