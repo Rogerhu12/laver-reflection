@@ -1316,3 +1316,30 @@ positive or negative deletion witness into this catalogue and keeps its
 same checked countertable. Its finite parent index contains the parent
 formula and key, never its possibly unbounded source assignment. These
 new sources await CI. The three original Origin endpoints remain open.
+
+## Actual e5d6182 build repair and exact pinned minimal witnesses
+
+Archived Integration 49339964419/job 151832178683 compiled ParentCatalogue,
+EssentialKeys and Tag6Padded. Its only root failure was default recursion
+depth while specializing Upper.check directly to the large grounded tape.
+Tag6Accepted now proves that exact interface once on arbitrary Term
+parameters, then specializes; all statements and budgets are unchanged.
+
+PinnedMinimal gives a four-argument actual witness relation on requested
+cut, original table and the very same signed support codes. The original
+seed and both complete pinned projections are fixed roots. Every original
+table has a minimal representation, preserving the entire failure graph,
+exact source projections, strict slices, atomic table, original histories,
+own clauses and negative safety. This proves equality with the original
+pinned table family and preserves all extendible histories. The witness
+predicate is definable and downward closed without changing its table or
+supports. These proofs require the actual goalCut <= limit from prepared.
+
+EraseCounter extracts the reversed child sign and failed parent body on
+one and the same actual checked table. EraseConditional derives all four
+exact signed implications on the erased slices, proving membership in the
+strict Boolean hull without claiming the conditional's complete degree is
+smaller or that the erased support is a Mask. ReachDegree propagates actual
+seed degree bounds along the internal dependency closure. Its application
+to every minimal support is being connected. New sources await CI; all
+three original Origin goals remain open.

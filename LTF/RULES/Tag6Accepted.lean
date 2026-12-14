@@ -220,6 +220,19 @@ private theorem instantiated {n : Nat} (ρ : Fin n → M) :
   rw [matrixCode]
   exact impCert (botCert _ _) (impCert (botCert _ _) (botCert _ _))
 
+/-- Perform the backend conversion while the five terms are variables.
+Specialization does not unfold the enormous checked tape numeral. -/
+private theorem acceptFrom {n : Nat} {Γ : Context n}
+    (b a d u q : Term n)
+    (shape : Proof Γ (A.Outer.shape b a))
+    (inst : Proof Γ (A.Outer.instanceGraph b a u))
+    (translation : Proof Γ (A.Outer.bin I.fixedBackend.translate u q))
+    (verified : Proof Γ (B.prfAt d q)) :
+    Proof Γ (A.Outer.accepted I.fixedBackend b a d) := by
+  have checked : Proof Γ (A.Outer.bin I.fixedBackend.prfTE d q) := verified
+  exact .pair shape
+    (I.Upper.check I.fixedBackend b a d u q inst translation checked)
+
 theorem accepted :
     PA (A.Outer.accepted I.fixedBackend (.num source.code) (.num 0)
       (.num (B.tapeCode Tag6Padded.tape))) := by
@@ -237,9 +250,9 @@ theorem accepted :
     apply I.consequence
     intro N ops pa ρ _
     exact translate ρ
-  exact .pair shape (I.Upper.check I.fixedBackend _ _ _
+  exact acceptFrom (.num source.code) (.num 0) (.num (B.tapeCode Tag6Padded.tape))
     (.num source.code) (.num Tag6Padded.tautology.code)
-    inst translation Tag6Padded.verified)
+    shape inst translation Tag6Padded.verified
 
 private theorem acceptedNumerals {n : Nat} (ρ : Fin n → M) :
     sat ρ (A.Outer.accepted I.fixedBackend (.num source.code) (.num 0)
