@@ -2,10 +2,10 @@
 
 ## Status and closed entry points
 
-The closed construction and its upper-direction consumers have been
-submitted on `integration/EXPORT`. Complete remote acceptance remains
-pending for the branch's exact candidate commit, including the full build
-and the kernel and axiom audits.
+The closed construction and its upper-direction consumers passed the
+[integration job](https://github.com/Rogerhu12/laver-reflection/actions/runs/49359160457/job/151901132481)
+at `c0aab9f7f04a561ca8cf3a361ee4c0a87640ffc2`. This result covers the
+upper implication. The final equivalence still needs the lower implication.
 
 [Assembly.lean](Assembly.lean) supplies the construction and its final
 consumers. The following names are in namespace `LTF.EXPORT`:
@@ -127,8 +127,8 @@ Only these small integer and DAG-name checks are evaluated at use sites.
 
 The same structural approach supplies the 19 outside-name statements,
 four complete-name bounds and 22 natural-guard relocations in `SharedFixed`.
-Every original declaration signature is retained. The new candidates remain
-subject to the full remote build, axiom audit and both kernel replays.
+Every original declaration signature is retained. The integration job
+includes these certificates in its joint import and axiom audit.
 
 ## Internal generation and translation chain
 
@@ -190,9 +190,8 @@ two-slot writer, `A.Period.Tape TRACE.input`, and
 `PA (.imp LaverReflection.RFN LaverReflection.LT)`. It also checks the
 five slots explicitly and requests the axioms of the final entries.
 
-Complete acceptance remains to be established by the exact candidate's
-remote build, joint audit, axiom checks and kernel-replay gates under the
-default budgets. The closed source types documented here record the
-implemented dependency chain; their presence alone does not record a
-successful remote run. The independent Challenge predicates and the
-final target remain unchanged.
+Each merged revision must pass the remote build, joint import, type checks
+and axiom audit under the default budgets. The run above reports only
+`propext`, `Classical.choice` and `Quot.sound` for `uniform`, `tape` and
+`upper`. It skipped the final solution comparison. The independent Challenge
+predicates and the final target remain unchanged.

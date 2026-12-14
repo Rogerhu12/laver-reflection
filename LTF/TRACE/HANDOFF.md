@@ -51,7 +51,8 @@ yielding actual internal PA proofs for the same generated proof and goal.
 
 Source revision `059efb9c5acb4ac594bd6fc626689ea4ad45bbde` passes
 the full build, joint import and type/axiom audit in run 49205554477.
-The merged revision still needs its own full and fresh entry-point replay.
+Each merged revision requires its own build, joint import, type checks
+and axiom audit.
 The verification record must be read at its exact source revision.
 The independent writer A.Period.Tape TRACE.input is still owned by EXPORT.
 The independent comparator is therefore not a completion claim for TRACE.
