@@ -102,3 +102,11 @@
   anchored finite intersections and exact bounded comparison. All new
   row laws refer to the modified edge. The ten final-edge requests,
   common rank histories and fixed high consumer remain open.
+
+- T2-Q: CI15 034bdc8, run 49302425723, job 151697940719,
+  failed only in LanguageGuard. The record-update layout terminated
+  the visit field before the second conjunction argument at line 23;
+  the line 47 change error followed from that parse failure.
+  Root placed visit on its own indented line and parenthesized the
+  complete expression. No type, premise, budget or proof was changed.
+  This minimal syntax repair is checked before the next layer batch.

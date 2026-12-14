@@ -19,9 +19,8 @@ variable (f : Form 10) (o : Form 13)
 variable {M : Type} [Ops M]
 
 def guarded : Data :=
-  { data f o with visit :=
-      .and (reading o)
-        (.imp truthTag.lift.lift.lift.lift (q f o).record.lift.lift.lift.lift) }
+  { data f o with
+    visit := (.and (reading o) (.imp truthTag.lift.lift.lift.lift (q f o).record.lift.lift.lift.lift)) }
 
 def levels (lower upper : Form 9) (sim : Form 10) : I.Levels :=
   (guarded f o).levels lower upper sim

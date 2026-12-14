@@ -370,3 +370,11 @@ Its finite Scheme retains all actual sources, same ranks and positive
 Forward tests. Its original-host branch retains the actual trial bound.
 Neither reports unconditional high. Preserve the shared six witnesses
 and do not treat an alternative Display as the fixed H6 consumer.
+
+## CI15 parse repair
+
+Run 49302425723 at 034bdc8 ended during build. LanguageGuard line 23
+had a record-update layout parse error; its later change error was a
+consequence. The next revision changes only that field layout, with
+the complete conjunction parenthesized. All statements are unchanged.
+The new guard and dependent modules still require full validation.
