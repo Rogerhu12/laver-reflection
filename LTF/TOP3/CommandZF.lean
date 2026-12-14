@@ -75,7 +75,8 @@ theorem pay (a : B.ZAx) (k : Nat) (cheap : k < 2^5)
   have l : le (num k) (Wire.price q (one 7 z)) :=
     le_trans (le_of_lt (num_lt.mpr cheap)) (Wire.baseRoom _ _)
   rw [(literal a run).2] at low l ⊢
-  exact Closes.weaken (f low) l
+  intro w v path bad
+  exact Closes.weaken (f low) l path bad
 
 #print axioms narrow
 #print axioms pay

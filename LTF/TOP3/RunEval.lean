@@ -27,11 +27,11 @@ theorem iterDef (f : Raw.A) (x d : M) : Definable₂ (fun k y => iter f x d k = 
   exact loopDef f x d
 
 theorem iterZero (f : Raw.A) (x d : M) : iter f x d (num 0) = d :=
-  loopUnique (iterSpec ..) (loopZero ..)
+  loopUnique (iterSpec f x d (num 0)) (loopZero f x d)
 
 theorem iterNext (f : Raw.A) (x d k : M) :
     iter f x d (S k) = eval f (pair x (pair k (iter f x d k))) :=
-  loopUnique (iterSpec ..) (loopStep (iterSpec ..) (run ..))
+  loopUnique (iterSpec f x d (S k)) (loopStep (iterSpec f x d k) (run f (pair x (pair k (iter f x d k)))))
 
 theorem atId (x : M) : eval .id x = x := runId (run ..)
 theorem atLit (n : Nat) (x : M) : eval (.lit n) x = num n := runLit (run ..)
@@ -58,7 +58,7 @@ theorem atIf (a b c f : Raw.A) (x : M) :
 
 theorem atPrim (a b f : Raw.A) (x : M) :
     eval (.prim a b f) x = iter f x (eval a x) (eval b x) :=
-  value (fromLoop (run ..) (run ..) (iterSpec ..))
+  value (fromLoop (run a x) (run b x) (iterSpec f x (eval a x) (eval b x)))
 
 theorem hdPair (x y : M) : hd (pair x y) = x := fstOf (run ..)
 theorem tlPair (x y : M) : tl (pair x y) = y := sndOf (run ..)

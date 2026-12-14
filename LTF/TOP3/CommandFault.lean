@@ -48,10 +48,12 @@ theorem traceBack (g : written c.series p v d) (hd : lt d H)
   refine terminal f tr ?_ ?_ proof path trivial (fun z e => neg w z time arg e)
   · intro u z hit ok
     rcases Names.literals g hd f p₁ no hit ok with pass|src
-    · exact pass
-    exact useOrigin _ _ hit ok (.inl ⟨z,rfl,src⟩)
-  · intro u m hit ok
-    exact useOrigin _ _ hit ok (.inr ⟨m,rfl,instanceRun ok⟩)
+    · intro w v step bad
+      exact pass step bad
+    intro w v step bad
+    exact useOrigin _ _ hit ok (.inl ⟨z,rfl,src⟩) step bad
+  · intro u m hit ok w v step bad
+    exact useOrigin _ _ hit ok (.inr ⟨m,rfl,instanceRun ok⟩) step bad
 
 #print axioms instanceRun
 #print axioms traceBack

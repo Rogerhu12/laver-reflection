@@ -25,6 +25,7 @@ theorem sheetDef (s t : M) : Definable₂ (sheet s t) := by
     | apply dt_add
     | apply dt_mul
     | apply dt_pow
+    | apply app₁ dn
     | apply dpAct
     | apply dp_mark
     | apply dp_bit
@@ -32,10 +33,11 @@ theorem sheetDef (s t : M) : Definable₂ (sheet s t) := by
     | apply dp_lt
     | apply dp_and
     | apply dp_or
+    | apply dp_not
     | apply dp_imp
     | apply dp_all
     | apply dp_ex
-    | (apply app₁; assumption)
+
 
 theorem transportDef (s t : M) :
     Definable₄ (fun j x y (_ : M) => Move (Act s t j) x y) := by
@@ -62,7 +64,7 @@ theorem push_iff : push s t j x = y ↔
   · rename_i g
     have e := Classical.choose_spec g
     exact ⟨fun h => .inl (h ▸ e),fun h =>
-      single (defAct ..) (actSingle ..) _ _ _ e (h.resolve_right (fun d => d.1 g))⟩
+      single (defAct s t j) (actSingle s t j) _ _ _ e (h.resolve_right (fun d => d.1 g))⟩
   · rename_i g
     exact ⟨fun h => .inr ⟨g,h⟩,fun h => (h.resolve_left (fun d => g ⟨y,d⟩)).2⟩
 

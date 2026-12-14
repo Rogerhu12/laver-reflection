@@ -31,9 +31,9 @@ theorem readyDef (c : Chain T h H l X) (p : Finite P b) (d v x : M) :
     | apply app₂ (relationDef c p d v (offDef d b x))
     | apply app₁ (proved_def fixedRules)
     | apply dp_all
+    | apply dp_not
     | apply dp_imp
     | apply dp_and
-    | apply dp_not
     | apply dp_eq
     | apply dp_lt
     | apply dt_pair

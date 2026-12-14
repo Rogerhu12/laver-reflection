@@ -28,7 +28,7 @@ theorem dpReach (u : DT a) (v : DT b) (w : DT f) :
   app₄ D.reach u v w (dt_const (num 0))
 
 theorem readPos : Definable₄ (ReadPos L e atom) := by
-  unfold Definable₄ ReadPos Denied Projected Height.Nonleaf opposite arrow quant H.pack S
+  unfold Definable₄ ReadPos Denied Projected Height.Nonleaf opposite arrow quant LTF.H.pack S
   simp only [List.foldr]
   repeat' first
     | apply dpPos
@@ -40,8 +40,8 @@ theorem readPos : Definable₄ (ReadPos L e atom) := by
     | apply dp_or
     | apply dp_ex
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_eq
     | apply dt_pair
     | apply dt_add
@@ -58,9 +58,9 @@ theorem written : Definable₄ (fun v c r (_ : M) => Written L e atom v c r) := 
     | apply app₄ D.readPos
     | apply dp_and
     | apply dp_all
+    | apply dp_not
     | apply dp_imp
     | apply dp_iff
-    | apply dp_not
     | apply dt_add
     | apply dt_var
     | apply dt_const
@@ -74,6 +74,7 @@ theorem good : Definable₂ (Good L e atom) := by
   unfold Definable₂
   repeat' first
     | apply dp_all
+    | apply dp_not
     | apply dp_imp
     | apply dp_lt
     | apply app₄ D.written (l := fun _ => (num 0 : M))
@@ -86,8 +87,8 @@ theorem denial {R : M → Prop} (u : Definable R) (r : M) :
   unfold Definable Denied
   repeat' first
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply D.dpReach
     | apply app₁ u
     | apply dt_var
