@@ -146,11 +146,69 @@ theorem First.negativeResponse
   exact ⟨body,env,value,updated,marked,wf,graph,domain,allowed,
     valueSmall,next,forced,denied⟩
 
-/-- The unresolved lower-window alias supplies an actual counter,
-but its value cannot be permitted at the short displayed target.
-In particular it is not the value of any register in that assignment.
-This is an obstruction to reusing this witness, not a claim that no
-other smaller counter can exist. -/
+/-- One actual counter avoids the selector of every universal
+anchor whose source point lies in the failed major's window. The
+anchor need not be an asserted or even well-formed formula: it is
+used only in the fixed, already available selector/update box. -/
+theorem First.selectorCounter
+    {seed n start bottom i a d key targetKey : M}
+    (first : First (edited h p plan top raised chosen z) h plan top)
+    (candidate : Coded.Candidate h p s plan top bound z)
+    (source : Mask h b p s)
+    (built : Windows.Plan (Windows.Cover seed) n start plan)
+    (within : le top n) (atBottom : Lookup plan (num 0) bottom) (large : le bottom b)
+    (selected : Truncate.Universal chosen)
+    (safe : ¬ Windows.Source h s plan top chosen)
+    (wa : WF a) (wd : WF d) (fresh : Absent i a)
+    (rank : Degree (atom 4 i (atom 3 a d)) first.degree)
+    (rowPoint : lt (pair (DistGeneral.code i a d) first.env) first.window)
+    (head : Key.Graph (num 0) first.env (atom 4 i (atom 3 a d)) key)
+    (positive : Windows.Source h p plan top key)
+    (condition : Truncate.Read (edited h p plan top raised chosen z) a first.env)
+    (target : Key.Graph (num 0) first.env (atom 4 i d) targetKey)
+    (negative : Windows.Source h s plan top targetKey) :
+    ∃ value updated, names h value ∧ lt value bottom ∧
+      Next first.env i value updated ∧
+      ¬ Truncate.Read (edited h p plan top raised chosen z) d updated ∧
+      ∀ anchorBody anchorEnv,
+        lt (pair (atom 4 i anchorBody) anchorEnv) first.window →
+        ¬ chart selector i anchorBody anchorEnv value := by
+  obtain ⟨degree,targetRank⟩ := KeyDegree.total (atom 4 i d)
+  have lower := DistRank.targetBelow rank targetRank
+  obtain ⟨negativeBody,negativeEnv,value,negativeUpdate,marked,wf,negativeGraph,
+    domain,allowed,valueSmall,negativeNext,_,denied⟩ :=
+    first.negativeResponse candidate source built within atBottom selected safe
+      lower targetRank target negative
+  obtain ⟨updated,next⟩ := Choice.nextExists first.env i value
+  obtain ⟨bodyKey,targetBodyGraph,negativeBodyGraph⟩ :=
+    _root_.LTF.RULES.RankTail.releaseHeads wd target negativeGraph next negativeNext
+  have falseBody :
+      ¬ Truncate.Read (edited h p plan top raised chosen z) d updated := by
+    intro yes
+    exact denied ((Truncate.readAt negativeBodyGraph).mpr
+      ((Truncate.readAt targetBodyGraph).mp yes))
+  have outside : ∀ anchorBody anchorEnv,
+      lt (pair (atom 4 i anchorBody) anchorEnv) first.window →
+      ¬ chart selector i anchorBody anchorEnv value := by
+    intro anchorBody anchorEnv point available
+    obtain ⟨body,env,sourceUpdate,formed,sourceGraph,sourceNext,yes⟩ :=
+      sourceAtSelector candidate source built within atBottom large selected safe
+        first.earlier first.atWindow positive head rank point domain available
+    obtain ⟨released,sourceBodyGraph,majorBodyGraph⟩ :=
+      _root_.LTF.RULES.RankTail.releaseHeads formed sourceGraph head sourceNext next
+    have implication : Truncate.Read (edited h p plan top raised chosen z)
+        (atom 3 a d) updated :=
+      (Truncate.readAt majorBodyGraph).mpr ((Truncate.readAt sourceBodyGraph).mp yes)
+    have conditionAtUpdate :=
+      (Truncate.fresh wa fresh next.1).mp condition
+    exact falseBody ((Truncate.implication
+      (WindowPatch.terminalDefined (Coded.terminalDefined z) h p plan top raised chosen)
+      a d updated).mp implication conditionAtUpdate)
+  exact ⟨value,updated,domain,valueSmall,next,falseBody,outside⟩
+
+/-- In particular the counter is not permitted at the displayed
+target and is not any register value in that assignment. The
+statement does not exclude another, independently certified counter. -/
 theorem First.escapingCounter
     {seed n start bottom i a d key targetKey : M}
     (first : First (edited h p plan top raised chosen z) h plan top)
@@ -173,43 +231,19 @@ theorem First.escapingCounter
       ¬ Truncate.Read (edited h p plan top raised chosen z) d updated ∧
       ¬ chart selector i d first.env value ∧
       ∀ name, ¬ Lookup first.env name value := by
-  obtain ⟨degree,targetRank⟩ := KeyDegree.total (atom 4 i d)
-  have lower := DistRank.targetBelow rank targetRank
-  obtain ⟨negativeBody,negativeEnv,value,negativeUpdate,marked,wf,negativeGraph,
-    domain,allowed,valueSmall,negativeNext,_,denied⟩ :=
-    first.negativeResponse candidate source built within atBottom selected safe
-      lower targetRank target negative
-  obtain ⟨updated,next⟩ := Choice.nextExists first.env i value
-  obtain ⟨bodyKey,targetBodyGraph,negativeBodyGraph⟩ :=
-    _root_.LTF.RULES.RankTail.releaseHeads wd target negativeGraph next negativeNext
-  have falseBody :
-      ¬ Truncate.Read (edited h p plan top raised chosen z) d updated := by
-    intro yes
-    exact denied ((Truncate.readAt negativeBodyGraph).mpr
-      ((Truncate.readAt targetBodyGraph).mp yes))
+  obtain ⟨value,updated,domain,valueSmall,next,falseBody,outside⟩ :=
+    first.selectorCounter candidate source built within atBottom large selected safe
+      wa wd fresh rank rowPoint head positive condition target negative
   have smaller : lt (atom 4 i d) (DistGeneral.code i a d) :=
     lt_trans (Choice.rightSmall 3 a (atom 4 i d))
       (Choice.rightSmall 3 (atom 4 i (atom 3 a d)) (atom 3 a (atom 4 i d)))
   have point := MultiArchiveMax.pointSmall (.inl smaller) rowPoint
-  have outside : ¬ chart selector i d first.env value := by
-    intro available
-    obtain ⟨body,env,sourceUpdate,formed,sourceGraph,sourceNext,yes⟩ :=
-      sourceAtSelector candidate source built within atBottom large selected safe
-        first.earlier first.atWindow positive head rank point domain available
-    obtain ⟨released,sourceBodyGraph,majorBodyGraph⟩ :=
-      _root_.LTF.RULES.RankTail.releaseHeads formed sourceGraph head sourceNext next
-    have implication : Truncate.Read (edited h p plan top raised chosen z)
-        (atom 3 a d) updated :=
-      (Truncate.readAt majorBodyGraph).mpr ((Truncate.readAt sourceBodyGraph).mp yes)
-    have conditionAtUpdate :=
-      (Truncate.fresh wa fresh next.1).mp condition
-    exact falseBody ((Truncate.implication
-      (WindowPatch.terminalDefined (Coded.terminalDefined z) h p plan top raised chosen)
-      a d updated).mp implication conditionAtUpdate)
-  exact ⟨value,updated,domain,valueSmall,next,falseBody,outside,
-    fun name lookup => outside (Tower.available i d first.env name value lookup)⟩
+  have excluded := outside d first.env point
+  exact ⟨value,updated,domain,valueSmall,next,falseBody,excluded,
+    fun name lookup => excluded (Tower.available i d first.env name value lookup)⟩
 
 #print axioms sourceAtSelector
 #print axioms First.negativeResponse
+#print axioms First.selectorCounter
 #print axioms First.escapingCounter
 end LTF.RULES.RankTail.LocalObstruction.Window
