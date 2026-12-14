@@ -1,3 +1,4 @@
+import LTF.C.LimitProof
 import LTF.C.LimitIndex
 import LTF.C.FirstDiagonal
 import LTF.C.OverlapImages
@@ -31,7 +32,6 @@ open Height (D segments)
 set_option maxRecDepth 8192
 
 structure Remaining where
-  limitTests : Rule seed LimitMotion.tests
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
   readings : Rule ready Distribution.readings
@@ -155,7 +155,7 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have l : Rule restricted frame :=
     retain (parallelRules a.includeLevels (parallelRules a.restrictMap Escape.build))
   have b := bindStep [92,53] (by decide) maps (compose l d)
-  exact compose (retain (LimitIndex.build a.limitTests)) (bindStep [30,91] (by decide) levelsAt b)
+  exact compose (retain LimitProof.build) (bindStep [30,91] (by decide) levelsAt b)
 
 
 def segmentTree (a : Remaining) : Tree Direct.segmentInput := by

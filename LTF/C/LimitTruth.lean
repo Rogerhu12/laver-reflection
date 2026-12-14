@@ -77,9 +77,11 @@ private def universal := all 40 (imp (update 23 10 3) (query 8 64 40))
 private def atChange : Seq ctx (imp (update 23 10 3) (iff (query 8 65 40) (neg (query 8 64 40)))) := by
   have g : Seq ctx guards := Seq.top.weak
   have f : Seq ctx (clauses 3 8) := Seq.top.weak.weak
-  have t : Seq ctx (all 10 (imp (maps 10 6 3) (Quantified.negation 10 8))) :=
-    Seq.gen 10 (Seq.intro (f.second.first.spec.weak.mp Seq.top).first) (fresh (by decide +kernel))
-  have d : Seq ctx (imp (maps 40 6 3) (Quantified.negation 40 8)) := t.inst 40 (by decide)
+  have p : Seq [clauses 3 8] (clauses 3 8) := Seq.top
+  have t : Seq [clauses 3 8] (all 10 (imp (maps 10 6 3) (Quantified.negation 10 8))) :=
+    Seq.gen 10 (Seq.intro (p.second.first.spec.weak.mp Seq.top).first) (fresh (by decide +kernel))
+  have d : Seq ctx (imp (maps 40 6 3) (Quantified.negation 40 8)) :=
+    ((Seq.mp.liftTree t.intro.proof).mp f).inst 40 (by decide)
   have u : Seq (update 23 10 3::ctx) (update 23 10 3) := Seq.top
   have v := d.weak.mp u.first
   exact (((v.inst 64 (by decide)).inst 65 (by decide)).mp g.second.second.second.second.second.first.weak).intro

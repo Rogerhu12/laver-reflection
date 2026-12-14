@@ -72,7 +72,7 @@ def fromTotal : Rule (Coordinate.total 86 D) (ex 53 restricts) := by
 private def outer := conj (OpenB.read (B.EmbeddingFormula.limit (82 : Fin 100)))
   (OpenB.read (B.EmbeddingFormula.rankStage (82 : Fin 100) 84))
 
-private def trans : Rule outer (Endpoint.trans 84) := by
+def trans : Rule outer (Endpoint.trans 84) := by
   have h : Seq [outer] outer := Seq.top
   let l := OpenB.low.change 1 82
   let v := (OpenB.domainStage.change 1 82).change 3 84
