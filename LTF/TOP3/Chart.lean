@@ -20,7 +20,7 @@ open LTF.TOP3.TestPA (step allowed block left right)
 open LTF.TOP3.Reading (index)
 open LTF.TOP2.TableArena (push)
 open LTF.B.ArithGraph
-open LTF.B.Fm (Holds setAt)
+open LTF.B.Fm (setAt)
 
 variable {M α τ : Type} [Ops M] {a : I.Levels} {ρ : Fin 8 → M}
     {j : Form 10} {σ : Fin 14 → M} {A : G.Arena α τ} {D : A.Language} {n : Nat}
@@ -46,13 +46,13 @@ theorem Coding.preserves (C : Coding a j ρ A n) :
   | imp p q ih jh => exact imp_congr (ih v) (jh v)
   | all i p ih =>
     have atName (d : M) :
-        Holds (edge a ρ) (setAt v i d) p ↔
-          Holds (A.rel (n+1)) (setAt (C.label ∘ v) i (C.label d)) p := by
+        B.Fm.Holds (edge a ρ) (setAt v i d) p ↔
+          B.Fm.Holds (A.rel (n+1)) (setAt (C.label ∘ v) i (C.label d)) p := by
       have eq : C.label ∘ setAt v i d = setAt (C.label ∘ v) i (C.label d) := by
         funext l
         by_cases e : l = i <;> simp [Function.comp,setAt,e]
-      exact (ih _).trans (Iff.of_eq (congrArg (fun f => Holds (A.rel (n+1)) f p) eq))
-    rw [Holds,Holds]
+      exact (ih _).trans (Iff.of_eq (congrArg (fun f => B.Fm.Holds (A.rel (n+1)) f p) eq))
+    rw [B.Fm.Holds,B.Fm.Holds]
     constructor
     · intro h x
       obtain ⟨d,rfl⟩ := C.onto x
@@ -66,7 +66,7 @@ variable (C : Coding a j ρ A n)
 
 theorem Coding.good (upper : a.upper = Endpoint.Raw.well a.edge) (d : M) :
     sat (ext d ρ) a.upper ↔ G.W (A.rel (n+1)) (C.label d) := by
-  have h := C.preserves (good (m := 1) 0).body (fun _ => d)
+  have h := C.preserves (TOP2.Quotient.Code.good (m := 1) 0).body (fun _ => d)
   rw [holds_good,holds_good] at h
   rw [upper]
   exact (LV.wellAt a.edge ρ d).trans h
@@ -104,7 +104,7 @@ end Guards
 
 def close (a : I.Levels) (j : Form 10) : Form 10 :=
   .ex (.ex (.and (un 4 a.upper 1) (.and (un 4 a.upper 0)
-    (.and (rel 4 a.sim 3 1) (.and (rel 4 a.sim 2 0) (rel 4 j 1 0))))))
+    (.and (rel 4 a.sim 2 1) (.and (rel 4 a.sim 3 0) (rel 4 j 1 0))))))
 
 theorem atClose {γ : Type} {r : γ → γ → Prop} {d b : M} {X Y : γ}
     (R : Reading a (env 6 σ) r) (hd : R.link d X) (hb : R.link b Y) :
@@ -234,9 +234,9 @@ theorem check (exactly : Exact (n := n) (A := A) (D := D) (σ := σ) R j)
     obtain ⟨U,rfl,rfl⟩ := (exactly _ _ X Z hX hZ).mp pair.2.2.2
     exact ⟨_,hX,(Bounds.onOld A D raw U).symm ▸ hZ,small⟩
   let v := fun i => Classical.choose (detail i)
-  have source := (R.interpret p ρ left v base
+  have source := (R.interpret (j := 14) p ρ left v base
     (fun i => (Classical.choose_spec (detail i)).1)).mp first
-  apply (R.interpret p ρ right (h ∘ v) base
+  apply (R.interpret (j := 14) p ρ right (h ∘ v) base
     (fun i => (Classical.choose_spec (detail i)).2.1)).mpr
   apply (Bounds.transfer A D high raw p v
     (fun i => (Classical.choose_spec (detail i)).2.2)).mp

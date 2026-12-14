@@ -134,3 +134,10 @@ finite query/output/shift-scan laws, and their connection to the
 original selected one-row exclusion. Offset and further row-construction
 drafts are not a completion claim. The independent final equivalence
 remains open.
+
+The b1fb97049ef642e76f73454241068e3e042dee8b follow-up exposed
+three remaining adapter errors in run 49283527908. This revision spells
+out Unit's arithmetic definability, uses the correct two-binder slots
+in Chart's similarity closure, and abstracts Construct's separation
+matrix before quotient evaluation. Leaf and Singleton compiled in that
+run; the exact selected one-row exclusion is still unproved.

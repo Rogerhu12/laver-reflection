@@ -133,8 +133,11 @@ theorem Steps.reach (T : Steps R m e) (i : M) (hi : le i m) :
   have d : Definable U := by
     have d₁ := T.known
     have d₂ : Definable₂ A := rowDef a ρ T.known
-    unfold U le S
-    definable
+    unfold Definable U
+    apply dp_imp (dp_or (dp_lt (dt_var 0) (dt_const m)) (dp_eq (dt_var 0) (dt_const m)))
+    apply dp_ex
+    exact dp_and (app₂ d₁ (dt_add (dt_var 1) (dt_const (num 1))) (dt_var 0))
+      (app₂ d₂ (dt_var 1) (dt_var 0))
   have step : ∀ j, U j → U (S j) := by
     intro j ih jsmall
     have below := lt_of_lt_of_le (lt_succ_self j) jsmall
