@@ -43,10 +43,10 @@ theorem tripleAt (cert : Traced v (Evidence zs ps)) (t : Traced v Equalities)
 
 variable {w : Form 9} {φ : Nat → Term 8} {Γ : Context 8}
 
+include contains in
 /-- The query program and its quotient are interpreted already at
 the original eight slots. The move sees all six names and their
 rank evidence before the width is read. -/
-include contains in
 theorem components (root : Root w φ Γ)
     (supply : ∀ (N : Type) [Ops N] [IsPA N] (ρ : Fin 8 → N), SatCtx ρ Γ →
       ∃ t : Traced (signal w ρ) Equalities,

@@ -310,3 +310,10 @@
   without retained fails or an extra Late input. The original four rank/
   limit sequents remain to be constructed; exact CI is pending. Read T3's
   cafe4213 acceptance and the latest queue acceptance changes.
+
+- T2-Q: CI39 compiled original leftLimit -> same-program Late -> seven tests
+  and the Cartesian-square proof. Move the sole misplaced BranchTables
+  doc comment after its include directive; original statements unchanged.
+  Main9220719 and TOP-2 01645ee native pulls had empty README diffs; queue
+  row30b51d15 preserves new conversion acceptance. Restarted research
+  workers from saved Git objects after an environment metadata refresh.

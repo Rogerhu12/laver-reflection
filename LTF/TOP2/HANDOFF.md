@@ -151,3 +151,20 @@ Represented-set foundation is not an arbitrary-label PA minimum.
 Continue genuine common rank supply, original T13–T17 consumer, actual
 action/high and the unchanged final equivalence. A green conditional
 library or skipped comparator never constitutes completion.
+
+## Latest validation and synchronization
+
+CI39 at01645ee/run49361678508/job151910203304 compiled Programs,
+Replacement, Products, InterfaceAsymm and LanguageLive. Its sole root
+failure is BranchTables: a doc comment appeared before `include ... in`.
+Move that include before the doc comment; no statement or proof changed.
+Dependent same-history modules still need their actual checks.
+
+Native main pull at922071976fdb481c59868d4a6cec0fa21ae48c71 and native
+TOP-2 pull at01645ee were completed at18:34 UTC; both root/task README
+diffs are empty. Read the queue conversion acceptance/rule update and
+changed only our row at30b51d15bf59fb91d2f81ae27c1d21e5a57b3ea0.
+IMPORT/EXPORT and UPPER are accepted; COORD handles remaining integration.
+An environment refresh discarded transient tool metadata and stopped the
+three research workers. Pushed sources and native checkout survived;
+resumed three reviewers from these exact commits and saved draft blobs.
