@@ -45,7 +45,7 @@ theorem historyStageRule {i k a b A x : M}
       rcases jw with e | h
       · rw [← e] at qj
         exact Names.irrefl_ord c d qj
-      · exact Names.irrefl_ord c d (Names.transOrd h qj)
+      · exact Names.irrefl_ord c d (Names.transOrd qj h)
     apply Arow.mpr
     refine ⟨v,hv,?_⟩
     rcases compare (valueOrd hv) (show OrdCode (ord a b) from ⟨a,b,rfl⟩)
