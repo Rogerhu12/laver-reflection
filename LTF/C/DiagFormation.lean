@@ -19,11 +19,11 @@ def formation : Rule (conj LimitCodes.structureLaws DiagCodes.eqForms)
   have x1 := s.second.second.first
   have x2 := s.second.second.second.first
   have g60 : Seq Γ guard60 := Seq.pair x0 (Seq.pair x0 c.first)
-  have f60 : Seq Γ (mem 60 7) := ((((e.inst 20 (by decide)).inst 20 (by decide)).inst 60 (by decide)).mp g60
+  have f60 : Seq Γ (mem 60 7) := (((e.inst 20 (by decide)).inst 20 (by decide)).inst 60 (by decide)).mp g60
   have g61 : Seq Γ guard61 := Seq.pair f60 c.second.first
   have f61 : Seq Γ (mem 61 7) := ((n.inst 60 (by decide)).inst 61 (by decide)).mp g61
   have g62 : Seq Γ guard62 := Seq.pair x0 (Seq.pair x2 c.second.second.first)
-  have f62 : Seq Γ (mem 62 7) := ((((a.inst 20 (by decide)).inst 23 (by decide)).inst 62 (by decide)).mp g62
+  have f62 : Seq Γ (mem 62 7) := (((a.inst 20 (by decide)).inst 23 (by decide)).inst 62 (by decide)).mp g62
   have g63 : Seq Γ guard63 := Seq.pair f62 (Seq.pair f61 c.second.second.second.first)
   have f63 : Seq Γ (mem 63 7) := (((i.inst 62 (by decide)).inst 61 (by decide)).inst 63 (by decide)).mp g63
   have g64 : Seq Γ guard64 := Seq.pair x0 (Seq.pair f63 c.second.second.second.second.first)
@@ -31,11 +31,11 @@ def formation : Rule (conj LimitCodes.structureLaws DiagCodes.eqForms)
   have g65 : Seq Γ guard65 := Seq.pair f64 c.second.second.second.second.second.first
   have f65 : Seq Γ (mem 65 7) := ((n.inst 64 (by decide)).inst 65 (by decide)).mp g65
   have g66 : Seq Γ guard66 := Seq.pair x1 (Seq.pair x0 c.second.second.second.second.second.second.first)
-  have f66 : Seq Γ (mem 66 7) := ((((a.inst 21 (by decide)).inst 20 (by decide)).inst 66 (by decide)).mp g66
+  have f66 : Seq Γ (mem 66 7) := (((a.inst 21 (by decide)).inst 20 (by decide)).inst 66 (by decide)).mp g66
   have g67 : Seq Γ guard67 := Seq.pair x2 (Seq.pair x1 c.second.second.second.second.second.second.second.first)
-  have f67 : Seq Γ (mem 67 7) := ((((e.inst 23 (by decide)).inst 21 (by decide)).inst 67 (by decide)).mp g67
+  have f67 : Seq Γ (mem 67 7) := (((e.inst 23 (by decide)).inst 21 (by decide)).inst 67 (by decide)).mp g67
   have g68 : Seq Γ guard68 := Seq.pair x2 (Seq.pair x0 c.second.second.second.second.second.second.second.second.first)
-  have f68 : Seq Γ (mem 68 7) := ((((a.inst 23 (by decide)).inst 20 (by decide)).inst 68 (by decide)).mp g68
+  have f68 : Seq Γ (mem 68 7) := (((a.inst 23 (by decide)).inst 20 (by decide)).inst 68 (by decide)).mp g68
   have g69 : Seq Γ guard69 := Seq.pair f68 (Seq.pair f67 c.second.second.second.second.second.second.second.second.second.first)
   have f69 : Seq Γ (mem 69 7) := (((i.inst 68 (by decide)).inst 67 (by decide)).inst 69 (by decide)).mp g69
   have g70 : Seq Γ guard70 := Seq.pair x2 (Seq.pair f69 c.second.second.second.second.second.second.second.second.second.second.first)
@@ -65,7 +65,7 @@ def formation : Rule (conj LimitCodes.structureLaws DiagCodes.eqForms)
   have g82 : Seq Γ guard82 := Seq.pair f81 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
   have f82 : Seq Γ (mem 82 7) := ((n.inst 81 (by decide)).inst 82 (by decide)).mp g82
   have g83 : Seq Γ guard83 := Seq.pair x0 (Seq.pair x1 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
-  have f83 : Seq Γ (mem 83 7) := ((((a.inst 20 (by decide)).inst 21 (by decide)).inst 83 (by decide)).mp g83
+  have f83 : Seq Γ (mem 83 7) := (((a.inst 20 (by decide)).inst 21 (by decide)).inst 83 (by decide)).mp g83
   have g84 : Seq Γ guard84 := Seq.pair f83 (Seq.pair f61 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
   have f84 : Seq Γ (mem 84 7) := (((i.inst 83 (by decide)).inst 61 (by decide)).inst 84 (by decide)).mp g84
   have g85 : Seq Γ guard85 := Seq.pair x0 (Seq.pair f84 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
@@ -73,7 +73,7 @@ def formation : Rule (conj LimitCodes.structureLaws DiagCodes.eqForms)
   have g86 : Seq Γ guard86 := Seq.pair f85 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
   have f86 : Seq Γ (mem 86 7) := ((n.inst 85 (by decide)).inst 86 (by decide)).mp g86
   have g87 : Seq Γ guard87 := Seq.pair x1 (Seq.pair x2 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
-  have f87 : Seq Γ (mem 87 7) := ((((e.inst 21 (by decide)).inst 23 (by decide)).inst 87 (by decide)).mp g87
+  have f87 : Seq Γ (mem 87 7) := (((e.inst 21 (by decide)).inst 23 (by decide)).inst 87 (by decide)).mp g87
   have g88 : Seq Γ guard88 := Seq.pair f66 (Seq.pair f87 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
   have f88 : Seq Γ (mem 88 7) := (((i.inst 66 (by decide)).inst 87 (by decide)).inst 88 (by decide)).mp g88
   have g89 : Seq Γ guard89 := Seq.pair x1 (Seq.pair f88 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
@@ -105,7 +105,7 @@ def formation : Rule (conj LimitCodes.structureLaws DiagCodes.eqForms)
   have g102 : Seq Γ guard102 := Seq.pair f101 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first
   have f102 : Seq Γ (mem 102 7) := ((n.inst 101 (by decide)).inst 102 (by decide)).mp g102
   have g103 : Seq Γ guard103 := Seq.pair x2 (Seq.pair x1 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
-  have f103 : Seq Γ (mem 103 7) := ((((a.inst 23 (by decide)).inst 21 (by decide)).inst 103 (by decide)).mp g103
+  have f103 : Seq Γ (mem 103 7) := (((a.inst 23 (by decide)).inst 21 (by decide)).inst 103 (by decide)).mp g103
   have g104 : Seq Γ guard104 := Seq.pair f103 (Seq.pair f102 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
   have f104 : Seq Γ (mem 104 7) := (((i.inst 103 (by decide)).inst 102 (by decide)).inst 104 (by decide)).mp g104
   have g105 : Seq Γ guard105 := Seq.pair x2 (Seq.pair f104 c.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.second.first)
