@@ -1,3 +1,14 @@
+import LTF.TOP2.BranchPosition
+import LTF.TOP2.BranchCompiler
+import LTF.TOP2.BranchFinite
+import LTF.TOP2.BranchCodes
+import LTF.TOP2.BranchFresh
+import LTF.TOP2.BranchBound
+import LTF.TOP2.LanguagePrice
+import LTF.TOP2.LanguagePriceSigns
+import LTF.TOP2.BranchSlots
+import LTF.TOP2.BranchDemand
+import LTF.TOP2.BranchChecked
 import LTF.TOP2.BranchClause
 import LTF.TOP2.BranchQuotient
 import LTF.TOP2.BranchReading
@@ -680,3 +691,49 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.TrialLower.implementationLower
 #check LTF.TOP2.TrialLower.fromBranch
 #print axioms LTF.TOP2.TrialLower.fromBranch
+
+/-! Fixed finite checks and paid observations on the original checked trial. -/
+#check LTF.TOP2.Branch.Compile.atPos
+#print axioms LTF.TOP2.Branch.Compile.atPos
+#check LTF.TOP2.Branch.Compile.atArgs
+#print axioms LTF.TOP2.Branch.Compile.atArgs
+#check LTF.TOP2.Branch.Compile.atSigned
+#print axioms LTF.TOP2.Branch.Compile.atSigned
+#check LTF.TOP2.Branch.Compile.atRanks
+#print axioms LTF.TOP2.Branch.Compile.atRanks
+#check LTF.TOP2.Branch.Atoms.asymm
+#print axioms LTF.TOP2.Branch.Atoms.asymm
+#check LTF.TOP2.Branch.Raw.determined
+#print axioms LTF.TOP2.Branch.Raw.determined
+#check LTF.TOP2.Branch.Raw.fresh
+#print axioms LTF.TOP2.Branch.Raw.fresh
+#check LTF.TOP2.Branch.Raw.freshBody
+#print axioms LTF.TOP2.Branch.Raw.freshBody
+#check LTF.TOP2.Branch.Raw.commandAt
+#print axioms LTF.TOP2.Branch.Raw.commandAt
+#check LTF.TOP2.Branch.Raw.witness
+#print axioms LTF.TOP2.Branch.Raw.witness
+#check LTF.TOP2.Price.paidAt
+#print axioms LTF.TOP2.Price.paidAt
+#check LTF.TOP2.Price.Book.pay
+#print axioms LTF.TOP2.Price.Book.pay
+#check LTF.TOP2.Price.Book.payWith
+#print axioms LTF.TOP2.Price.Book.payWith
+#check LTF.TOP2.Price.Signed.arrow
+#print axioms LTF.TOP2.Price.Signed.arrow
+#check LTF.TOP2.Price.Signed.universal
+#print axioms LTF.TOP2.Price.Signed.universal
+#check LTF.TOP2.Branch.Slots.bridge
+#print axioms LTF.TOP2.Branch.Slots.bridge
+#check LTF.TOP2.Branch.Slots.price
+#print axioms LTF.TOP2.Branch.Slots.price
+#check LTF.TOP2.Branch.Demand.supply
+#print axioms LTF.TOP2.Branch.Demand.supply
+#check LTF.TOP2.Branch.Demand.realize
+#print axioms LTF.TOP2.Branch.Demand.realize
+#check LTF.TOP2.Branch.Demand.columnFloor
+#print axioms LTF.TOP2.Branch.Demand.columnFloor
+#check LTF.TOP2.Branch.Demand.highHead
+#print axioms LTF.TOP2.Branch.Demand.highHead
+#check LTF.TOP2.Branch.Demand.checked
+#print axioms LTF.TOP2.Branch.Demand.checked

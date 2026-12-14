@@ -256,3 +256,11 @@
   1408 modules, 52525 safe declarations, 35641 theorems, three allowed
   axioms. No kernel replay ran; final comparator skipped. Conditional
   theorem library accepted, actual rank/Stage supply and goal still open.
+
+- T2-Q: native public partial clone and main pull resumed at bbd3d1d.
+  Read the root/task README diff; it confirms the adopted no-replay
+  policy. Submit reviewed fixed PA finite checks, raw-code/freshness
+  bounds, internal simultaneous price and two shared steps, actual
+  witness installation, and independent-cutoff checked trial bounds.
+  The new code needs its own gates; accepted proof baseline remains
+  f8fe215. Actual Signed/rank/StageRows positive supply remains open.
