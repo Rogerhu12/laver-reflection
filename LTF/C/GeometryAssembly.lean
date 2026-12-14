@@ -1,8 +1,3 @@
-import LTF.C.DiagInspect
-import LTF.C.LimitProof
-import LTF.C.LimitIndex
-import LTF.C.FirstDiagonal
-import LTF.C.OverlapImages
 import LTF.C.TableClosure
 import LTF.C.Absorption
 import LTF.C.GeometryEscape
@@ -33,11 +28,13 @@ open Height (D segments)
 set_option maxRecDepth 8192
 
 structure Remaining where
+  limit : Rule seed limits
   includeLevels : Rule restricted inclusion
   restrictMap : Rule restricted elementarity
   readings : Rule ready Distribution.readings
   interpolate : Rule Before.input Before.needed
-  transferCuts : Rule carrierData Overlap.laws
+  agree : Rule Before.body Height.compatible
+  transport : Rule system Diagonal.transport
 
 section
 variable {p q r : Formula}
@@ -79,7 +76,7 @@ def graphStep (a : Remaining) : Rule ready LocalProduct.graphs := by
   have c := h.first.first
   have ends := Seq.pair ((Seq.mp.liftTree unit).mp c) ((Seq.mp.liftTree generator).mp c)
   have m := (Seq.mp.liftTree total).mp h
-  have u := (Seq.mp.liftTree (units a.readings (Before.later a.interpolate) (Before.laterAgree (Overlap.agree a.transferCuts)))).mp h
+  have u := (Seq.mp.liftTree (units a.readings (Before.later a.interpolate) (Before.laterAgree a.agree))).mp h
   have r := (Seq.mp.liftTree a.readings).mp h
   have b := (Seq.mp.liftTree cover).mp c
   exact (Seq.pair ends (Seq.pair m (Seq.pair u (Seq.pair r b)))).intro.proof
@@ -115,7 +112,7 @@ def criticalStep (a : Remaining) : Rule system Stage.criticalData := by
   have p := h.first
   have c : Seq [system] carrierData := p.first.first.first.first.first.first
   have d : Rule system Diagonal.localLaws := parallelRules (action generator)
-    (parallelRules restrictDiagonal (parallelRules common (FirstDiagonal.derive DiagInspect.atSeed)))
+    (parallelRules restrictDiagonal (parallelRules common a.transport))
   exact (Seq.pair ((Seq.mp.liftTree diagonalFree).mp c)
     (Seq.pair ((Seq.mp.liftTree start).mp p)
     (Seq.pair ((Seq.mp.liftTree below).mp p)
@@ -130,8 +127,8 @@ def setup (a : Remaining) : Rule system LocalProduct.setup := by
     r.first.first.first.first.first.first.first.first.first
   have m := Seq.pair ((Seq.mp.liftTree (graphStep a)).mp r)
     ((Seq.mp.liftTree orbitStep).mp h.first)
-  have l := (Seq.mp.liftTree (localStep (Before.later a.interpolate) (Before.laterAgree (Overlap.agree a.transferCuts)))).mp t
-  have u := (Seq.mp.liftTree (familyStep (Before.later a.interpolate) (Before.laterAgree (Overlap.agree a.transferCuts)))).mp r
+  have l := (Seq.mp.liftTree (localStep (Before.later a.interpolate) (Before.laterAgree a.agree))).mp t
+  have u := (Seq.mp.liftTree (familyStep (Before.later a.interpolate) (Before.laterAgree a.agree))).mp r
   exact (Seq.pair n (Seq.pair m (Seq.pair l
     (Seq.pair u ((Seq.mp.liftTree (criticalStep a)).mp h))))).intro.proof
 
@@ -148,14 +145,14 @@ def build (a : Remaining) : Rule seed LocalProduct.input := by
   have i := bindStep [Right.L,Orbit.Q,X] (by decide) Iteration.Build.buildQ j
   have h := bindStep [R,segments] (by decide) (chooseG generator) i
   have m : Rule products ready := retain (parallelRules
-    (Before.closure (Before.early a.interpolate (Overlap.agree a.transferCuts))) single)
+    (Before.closure (Before.early a.interpolate a.agree)) single)
   have f := bindStep [Stage.table] (by decide) table (compose m h)
   have e := bindStep [Stage.carrier,H,A,I,g] (by decide) carrier f
   have d := bindStep [Height.pool] (by decide) Pool.derive e
   have l : Rule restricted frame :=
     retain (parallelRules a.includeLevels (parallelRules a.restrictMap Escape.build))
   have b := bindStep [92,53] (by decide) maps (compose l d)
-  exact compose (retain LimitProof.build) (bindStep [30,91] (by decide) levelsAt b)
+  exact compose (retain a.limit) (bindStep [30,91] (by decide) levelsAt b)
 
 
 def segmentTree (a : Remaining) : Tree Direct.segmentInput := by

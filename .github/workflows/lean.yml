@@ -5,6 +5,7 @@ on:
     branches: [main, 'ltf/**', 'integration/**']
     paths:
       - '**/*.lean'
+      - 'ci/**'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
@@ -42,6 +43,7 @@ jobs:
         id: lake-cache
         uses: Rogerhu12/hecke-seven-eighths/.github/actions/restore-lake-cache@c77efa9237c4635ed61933fbca98722c359c984a
       - name: Build all project modules
+        id: build
         env:
           CACHE_ENTRY: ${{ steps.lake-cache.outputs.branch-cache-key }}
         run: |
@@ -52,32 +54,51 @@ jobs:
             exit 1
           fi
       - name: Check independent statement when present
+        id: statement
         if: hashFiles('src/Challenge/LaverReflectionChallenge.lean') != ''
         run: lake env lean src/Challenge/LaverReflectionChallenge.lean
       - name: Import every submitted module together
+        id: joint
         if: github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')
         run: |
           set -euo pipefail
-          {
-            echo 'import LTF'
-            git ls-files 'LTF/*.lean' | LC_ALL=C sort | sed 's@/@.@g; s/\.lean$//; s/^/import /'
-          } > "$RUNNER_TEMP/Joint.lean"
-          lake env lean "$RUNNER_TEMP/Joint.lean"
+          python3 ci/test_audit.py
+          python3 ci/audit.py prepare "$RUNNER_TEMP/q1"
+          lake env lean "$RUNNER_TEMP/q1/Joint.lean"
       - name: Inspect types and axiom dependencies
+        id: audit
         if: github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')
         run: |
           set -euo pipefail
-          lake env lean Audit.lean | tee "$RUNNER_TEMP/lt-audit.log"
-          if grep -E 'sorryAx|Lean\.ofReduce(Bool|Nat)' "$RUNNER_TEMP/lt-audit.log"; then
+          # Exercise the actual Lean command with every LTF import removed.
+          sed '/^import LTF/d' Audit.lean > "$RUNNER_TEMP/Omitted.lean"
+          if lake env lean "$RUNNER_TEMP/Omitted.lean" > "$RUNNER_TEMP/omitted.log" 2>&1; then
+            echo 'Audit accepted an incomplete project'
+            exit 1
+          fi
+          if ! grep -Fq 'Missing project import LTF' "$RUNNER_TEMP/omitted.log"; then
+            cat "$RUNNER_TEMP/omitted.log"
+            exit 1
+          fi
+          echo 'Lean rejected the incomplete project as expected'
+          export LT_AUDIT_REPORT="$RUNNER_TEMP/q1/audited.txt"
+          lake env lean "$RUNNER_TEMP/q1/WholeAudit.lean" | tee "$RUNNER_TEMP/q1/lt-audit.log"
+          if grep -E 'sorryAx|Lean\.ofReduce(Bool|Nat)' "$RUNNER_TEMP/q1/lt-audit.log"; then
             exit 1
           fi
       - name: Replay all project modules
+        id: replay
         if: github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')
-        run: lake env leanchecker --verbose LT LTF
+        run: |
+          set -euo pipefail
+          lake env leanchecker --verbose LT LTF | tee "$RUNNER_TEMP/q1/replay.log"
+          python3 ci/audit.py verify "$RUNNER_TEMP/q1"
       - name: Replay the entry point from scratch
+        id: fresh
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/integration/') || github.event_name == 'workflow_dispatch'
         run: lake env leanchecker --fresh LTF
       - name: Compare the final solution with the independent statement
+        id: comparator
         if: (github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')) && hashFiles('src/Solution/LaverReflectionSolution.lean') != ''
         run: |
           set -euo pipefail
@@ -86,3 +107,26 @@ jobs:
           sudo apt-get install -y bubblewrap
           elan toolchain install leanprover/lean4:v4.35.0-rc3
           lake +leanprover/lean4:v4.35.0-rc3 comparator --config src/Challenge/comparator.json
+      - name: Record the fully checked revision
+        if: success() && steps.fresh.outcome == 'success' && steps.replay.outcome == 'success'
+        id: ledger
+        env:
+          BUILD: ${{ steps.build.outcome }}
+          STATEMENT: ${{ steps.statement.outcome }}
+          JOINT: ${{ steps.joint.outcome }}
+          AUDIT: ${{ steps.audit.outcome }}
+          REPLAY: ${{ steps.replay.outcome }}
+          FRESH: ${{ steps.fresh.outcome }}
+          COMPARATOR: ${{ steps.comparator.outcome }}
+        run: python3 ci/audit.py publish "$RUNNER_TEMP/q1"
+      - name: Upload verified module inventory and replay evidence
+        id: evidence
+        if: success() && steps.ledger.outcome == 'success'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: lean-audit-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/q1/
+          if-no-files-found: error
+      - name: Publish the verified ledger
+        if: success() && steps.evidence.outcome == 'success'
+        run: cat "$RUNNER_TEMP/q1/ledger.md" >> "$GITHUB_STEP_SUMMARY"

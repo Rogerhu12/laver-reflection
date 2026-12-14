@@ -8,6 +8,31 @@ formulas. Choice, Wholeness, forcing, other large-cardinal comparisons and
 growth bounds are outside this project. Module counts track compilation.
 The mathematical obligations below track what remains to prove.
 
+## Verified revisions
+
+Open the [Lean workflow](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml)
+and select the successful **Integration** run for the commit of interest.
+The job summary gives its full checkout SHA, module and line counts by package,
+and gate outcomes. Download `lean-audit-<sha>-<attempt>` from that run for the
+module inventory, audited names, replay log, check results and Markdown ledger.
+A branch build alone has no acceptance ledger. A skipped solution comparator
+means that the solution file is absent. The [independent statement tests](https://github.com/Rogerhu12/laver-reflection/actions/workflows/statement.yml)
+have their own runs.
+
+The [inventory script](../ci/audit.py) counts tracked `LT.lean`, `LTF.lean`
+and all Lean sources below both trees, including package audits. Each physical
+source line counts once, including the last line without a newline. The root
+audit driver and isolated Challenge are outside that count. The [driver](../Audit.lean)
+checks the three-axiom allowlist for all safe declarations against the actual
+imports. The workflow reconciles the exact module lists after joint import,
+declaration audit and kernel replay and requires the fresh entry-point replay.
+
+For current obligations see the [live queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md).
+[JOIN](../LTF/JOIN/Audit.lean) uses the guarded source in the geometric tape,
+the period and code consumers, and separate tests for H5 and H6. The H5
+obstructions below are historical regression results. The current lower
+consumer is [H6.Pieces.implementationLower](../LTF/H6/SupplyEnd.lean).
+
 ## Joint verification on 2026-12-13
 
 [GitHub Actions](https://github.com/Rogerhu12/laver-reflection/actions/runs/49108932794)
