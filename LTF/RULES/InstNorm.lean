@@ -101,7 +101,7 @@ theorem denialFree (n j : Nat) (zero : j ≠ 0) :
 
 theorem formulaFree (j : Nat) (zero : j ≠ 0) :
     InstFailure.formula.free j = false := by
-  simp [InstFailure.formula,B.Fm.free,denialFree 14 j zero]
+  simp [InstFailure.formula,InstFailure.family,B.Fm.free,denialFree 14 j zero]
 
 theorem fixedFormula (e u : M) :
     Norm.Graph u e (num InstFailure.formula.code) (num InstFailure.formula.code) := by

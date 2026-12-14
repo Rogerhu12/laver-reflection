@@ -39,13 +39,25 @@ theorem raw :
 
 variable {M : Type} [Ops M] [IsPA M]
 
+private def family (n : Nat) : B.Fm :=
+  .imp (.all 6 (.imp (KFailure.denial n) (KFailure.denial n)))
+    (.imp (KFailure.denial n) (.all 6 (KFailure.denial n)))
+
+/-- Keep the path depth symbolic while translating its code. -/
+private theorem familyCode (n : Nat) :
+    (num (family n).code : M) =
+      atom 3 (atom 4 (num 6) (atom 3 (Paths.denial n) (Paths.denial n)))
+        (atom 3 (Paths.denial n) (atom 4 (num 6) (Paths.denial n))) := by
+  simp only [family,KFailure.denial,B.Fm.code,B.node,B.encList,
+    id_eq,B.HeadCheck.numCons,KFailure.pathCode]
+  <;> rfl
+
 theorem formulaCode :
     (num formula.code : M) =
       atom 3 (atom 4 (num 6) (atom 3 (Paths.denial 4) (Paths.denial 4)))
         (atom 3 (Paths.denial 4) (atom 4 (num 6) (Paths.denial 4))) := by
-  simp only [formula,source,KFailure.denial,B.Fm.code,B.node,B.encList,
-    id_eq,B.HeadCheck.numCons,KFailure.pathCode]
-  <;> rfl
+  rw [show formula = family 4 from rfl]
+  exact familyCode 4
 
 theorem actual :
     ¬ Free.Valid (names (num 0 : M)) (chart selector) (num formula.code) := by

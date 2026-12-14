@@ -12,14 +12,16 @@ open Diagonal (atom Lookup)
 open Choice (chart)
 open Tower (names selector cap lim)
 
-def formula : B.Fm :=
-  .imp (.all 1 (KFailure.denial 14)) (KFailure.denial 14)
+def family (n : Nat) : B.Fm :=
+  .imp (.all 1 (KFailure.denial n)) (KFailure.denial n)
+
+def formula : B.Fm := family 14
 
 def tape : B.Tape := B.single (.inst 1 1 (KFailure.denial 14)) formula
 
 theorem checked (t : B.Theory) : B.check t tape formula = true := by
   apply B.single_correct
-  simp [B.Origin.read,formula]
+  simp [B.Origin.read,formula,family]
 
 theorem oneLine :
     PA (B.prfAt (.num (B.tapeCode tape)) (.num formula.code)) := by
@@ -32,11 +34,17 @@ variable {x t v w c : M}
 
 def denial : M := atom 4 (num 1) (KFailure.body 14)
 
-theorem formulaCode :
-    (num formula.code : M) = atom 3 (atom 4 (num 1) denial) denial := by
-  simp only [formula,KFailure.denial,B.Fm.code,B.node,B.encList,id_eq,
+theorem familyCode (n : Nat) :
+    (num (family n).code : M) =
+      atom 3 (atom 4 (num 1) (atom 4 (num 1) (KFailure.body n)))
+        (atom 4 (num 1) (KFailure.body n)) := by
+  simp only [family,KFailure.denial,B.Fm.code,B.node,B.encList,id_eq,
     B.HeadCheck.numCons,KFailure.pathCode]
   rfl
+
+theorem formulaCode :
+    (num formula.code : M) = atom 3 (atom 4 (num 1) denial) denial :=
+  familyCode 14
 
 private theorem zero_ne_one : (num 0 : M) ≠ num 1 :=
   fun h => Nat.zero_ne_one (num_inj.mp h)
