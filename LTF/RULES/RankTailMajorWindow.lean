@@ -51,8 +51,9 @@ private theorem substDef {n : Nat} {x y a d : (Fin n → M) → M}
 
 private theorem absentDef {n : Nat} {x a : (Fin n → M) → M}
     (dx : DT x) (da : DT a) :
-    DP (fun ρ => Absent (x ρ) (a ρ)) :=
-  app₂ (RawRec.runDef (M := M) B.Raw.free)
+    DP (fun ρ => Absent (x ρ) (a ρ)) := by
+  unfold Absent
+  exact app₂ (RawRec.runDef (M := M) B.Raw.free)
     (dt_pair dx da) (dt_const (num 0))
 
 private theorem admittedDefined (h : M) :

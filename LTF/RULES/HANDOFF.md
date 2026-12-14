@@ -587,3 +587,28 @@ conditionally least descendant: only negative-source exclusion and the
 chosen instantiation/self tails remain. These three obligations, the
 general Joint step and all three exact Origin inputs remain open.
 The new sources await remote compilation, inventory audit and both replays.
+
+## Both branches, an attained maximum and one real lower response
+
+The archived run 49279430758 / job 151618083502 for
+`7d2cf928e05a2335dc94b651a0fe33f440617d70` found a missing RankTailDef
+import in ConditionalChoice and early relation inference in the Absent
+DP helper. The import and explicit unfolding are corrected; the latter
+correction is also applied to CodedObservations.
+
+`RankTailFiniteDelete` deletes exactly the selected value-key class and
+proves that every strictly lower Boolean query retains its value.
+`FiniteCut.eliminate` now constructs both exact cofactors with the same
+internally coded residual clauses. `RankTailCutMaximum.highest` obtains
+the highest major degree from an actual nonempty finite row code, with
+a real attaining row and no external enumeration or assumed rank bound.
+
+`RankTailFiniteResponses.prepare` fixes the query bound and challenge
+before the response mask. For each strict-rank slice pair it constructs
+one actual GlobalFiniteTable which simultaneously satisfies all
+instantiation and WF-self tails of all actual positive source parents
+within the fixed prefix. Actual updates, substitution and same-key
+coherence are proved. The table is not reselected for each tail.
+Artificial conditional descendants are not treated as actual parents;
+distribution demands and the general conditional-cut/Joint step remain
+open. All new declarations await remote verification.

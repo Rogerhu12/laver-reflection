@@ -1,3 +1,4 @@
+import LTF.RULES.RankTailDef
 import LTF.RULES.RankTailInstCounter
 import LTF.RULES.RankTailPatchDist
 
