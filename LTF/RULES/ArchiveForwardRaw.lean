@@ -42,7 +42,7 @@ theorem forwardDefined (h e : M) : Definable (Forward h e) := by
     exact dp_imp
       (Assignment.dpLookup (dt_const e) (dt_var 1) (dt_var 0))
       (Assignment.dpLookup (dt_var 2) (dt_var 1) (dt_var 0))
-  exact app₄ (readUniform h e)
+  exact app₄ (R := fun archive c f (_ : M) => Read h e archive c f) (readUniform h e)
     (dt_var 4) (dt_var 2) (dt_var 0) (dt_const (num 0))
 
 theorem emptyForward (h e : M) : Forward h e (num 0 : M) :=

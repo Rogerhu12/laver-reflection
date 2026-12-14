@@ -24,8 +24,8 @@ theorem agreesBelowDefined (h r : M) : Definable₂ (AgreesBelow h r) := by
   apply dp_imp
   · exact app₁ (RankBoolean.defined r) (dt_var 1)
   exact dp_iff
-    (app₄ (readUniform h) (dt_var 3) (dt_var 1) (dt_var 0) (dt_const (num 0)))
-    (app₄ (readUniform h) (dt_var 2) (dt_var 1) (dt_var 0) (dt_const (num 0)))
+    (app₄ (R := fun archive c f (_ : M) => Read h archive c f) (readUniform h) (dt_var 3) (dt_var 1) (dt_var 0) (dt_const (num 0)))
+    (app₄ (R := fun archive c f (_ : M) => Read h archive c f) (readUniform h) (dt_var 2) (dt_var 1) (dt_var 0) (dt_const (num 0)))
 
 theorem AgreesBelow.refl (h r archive : M) : AgreesBelow h r archive archive :=
   fun _ _ _ => Iff.rfl
