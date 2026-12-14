@@ -983,3 +983,14 @@ bounded negative safety. Its degree can be below the graph's fixed q;
 this is not silently substituted into the graph's priority constraints.
 The priority-minimal preparation needed to remove that mismatch remains
 under construction.
+
+OwnCofinalDef supplies a uniform arithmetic predicate for the full actual
+response factory. ReadyPriority applies PA leastness to real prepared
+responses over the fixed original seed and observation prefix, allowing
+a larger compatible condition prefix. Every original point-key bound
+is explicit when its witness is consumed by the actual prefix maximum.
+PinnedCofinal maps a minimum's same-family answer back to this original
+factory. It restricts the actual Mask and table to the prefix already
+proved extendible, rather than claiming the larger representing prefix
+is extendible. This supplies the real descent witness needed to keep the
+original refutation priority fixed.
