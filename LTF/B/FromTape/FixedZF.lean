@@ -70,13 +70,59 @@ theorem insert {a : Formula} (tree : Tree a) (hp : Scan.Valid p) :
   rw [ZFAx.structural_num]
   exact Scan.appendNum hp (lift_check embedding (LTF.C.Hilbert.compile tree).property)
 
+private theorem codeNum (k : Nat) :
+    (Source.closedCode (LaverReflection.N k) : M) = num k := rfl
+
+private theorem codeInc (x : LaverReflection.T) :
+    (Source.closedCode (LaverReflection.inc x) : M) = S (Source.closedCode x) := rfl
+
+private theorem codeCons (x y : LaverReflection.T) :
+    (Source.closedCode (LaverReflection.cons x y) : M) =
+      pair (Source.closedCode x) (Source.closedCode y) := rfl
+
+private theorem codeList (xs : List LaverReflection.T) :
+    (Source.closedCode (xs.foldr LaverReflection.cons (LaverReflection.N 0)) : M) =
+      (xs.map (Source.closedCode (M := M))).foldr pair (num 0) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [List.foldr_cons, List.map_cons, codeCons, ih]
+
+private theorem codeTag (k : Nat) (xs : List LaverReflection.T) :
+    (Source.closedCode (LaverReflection.tag k xs) : M) =
+      H.pack k (xs.map (Source.closedCode (M := M))) := by
+  change pair (num k) (Source.closedCode
+    (xs.foldr LaverReflection.cons (LaverReflection.N 0))) = _
+  exact congrArg (pair (num k)) (codeList xs)
+
+/-- Preserve each syntax tag while comparing the source infinity entry
+with the compiled Hilbert formula. This avoids expanding its whole
+arithmetic pairing term during elaboration. -/
+private theorem infinityCode :
+    (Source.closedCode
+      ((LaverReflection.fixedZF[5]'(by decide)) (LaverReflection.N 0)) : M) =
+      ZFAx.structural (toB infiniteForm) := by
+  change Source.closedCode
+    (LaverReflection.exZ LaverReflection.inductiveSet (LaverReflection.N 0)) =
+      ZFAx.structural (toB infiniteForm)
+  simp only [LaverReflection.exZ, LaverReflection.inductiveSet,
+    LaverReflection.inSet, LaverReflection.onSet, LaverReflection.emptyZ,
+    LaverReflection.succZ, LaverReflection.allZ, LaverReflection.notZ,
+    LaverReflection.joinZ, LaverReflection.memZ, LaverReflection.eqZ,
+    LaverReflection.exS, LaverReflection.allS, LaverReflection.andS,
+    LaverReflection.iffS, LaverReflection.orS, LaverReflection.negS,
+    LaverReflection.impS, LaverReflection.member, LaverReflection.equal,
+    codeTag, List.map_cons, List.map_nil, codeNum, codeInc,
+    infiniteForm, Formula.ex, Formula.conj, Formula.iff, toB, ZFAx.structural] <;> rfl
+
 /-- The seven cases are discharged with no parameter for ZF. -/
 theorem fixed (h : Source.Fixed q) (hw : Scan.WF q) (hp : Scan.Valid p) : Adds p q := by
   rcases ZFAx.splitFixed h with ⟨o,ho⟩ | rest
   · exact Scan.ax hp hw ho
   rcases rest with rfl | rfl | rfl
   · exact insert emptyProof hp
-  · exact insert infinityProof hp
+  · rw [infinityCode]
+    exact insert infinityProof hp
   · exact insert regularProof hp
 
 end LTF.B.FromTape.FixedZF

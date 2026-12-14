@@ -17,10 +17,14 @@ variable {M : Type} [Ops M] {p a b i : M}
 def Peels (a b : M) : Prop := Formed b ∧ ∀ p, Adds p b → Adds p a
 
 theorem peels_def (a : M) : Definable (Peels a) := by
-  have df := Syntax.formed_def (M := M)
-  have da := adds_def (M := M)
-  unfold Peels
-  definable
+  change DP (fun e : Fin 1 → M =>
+    Formed (e 0) ∧ ∀ p, Adds p (e 0) → Adds p a)
+  apply dp_and
+  · exact app₁ (Syntax.formed_def (M := M)) (dt_var 0)
+  · apply dp_all
+    exact dp_imp
+      (app₂ (adds_def (M := M)) (dt_var 0) (dt_var 1))
+      (app₂ (adds_def (M := M)) (dt_var 0) (dt_const a))
 
 variable [IsPA M]
 
