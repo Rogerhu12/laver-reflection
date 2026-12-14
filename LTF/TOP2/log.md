@@ -11,3 +11,8 @@
   The preceding a569c90 build/joint/audit passed and replay is running.
   Temporary disk exhaustion and host disconnect prevented native git;
   verified draft objects are preserved remotely while work continues.
+
+- T2-Q, 2026-12-14 11:49 UTC: drafted the exact FGConsumer query compiler
+  and the common closed-test sign reduction. Record availability and actual
+  negative-sign exclusion remain open. Preserve the preceding replay while
+  checking the next candidate on an auxiliary TOP-2 integration branch.

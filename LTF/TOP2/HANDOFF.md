@@ -134,3 +134,19 @@ trial resources, specialize the same binder to TOP-1's K,l,r,V,W,e, and let
 TOP-3 prove agreement for those very tables with one target assignment
 chosen before the formula. The fixed high-sign connection remains open.
 T13–T17, TOP and the final equivalence are unfinished.
+
+## Record and sign draft
+
+The finite batch is preserved at 8ca0dbaae85da56e9db5b143f30372ff79c77174
+on checkpoints/TOP-2-20261214-1146. RecordCuts now compiles B.Fm to the
+actual FGConsumer.Names signed Raw syntax, using its zero and explicit
+Rows premise for equality. query_iff identifies each bounded matrix;
+rawTests and support consume the actual Available histories for those
+eleven queries. quotientPreserves uses exactly Names.shift from graphInLevel.
+
+LanguageSigns forms one closed conjunction of the eleven separation axioms.
+RecordSigns.common reads its positive and negative statuses on every late
+D.run realization. ofCutoff needs a real negative-sign exclusion on trials
+of the original condition. Neither theorem proves that exclusion. Independent
+review checked that stable decision has not been confused with positive truth.
+These two new modules and the finite descriptor reduction await Actions.
