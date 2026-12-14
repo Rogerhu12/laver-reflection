@@ -1582,3 +1582,16 @@ GradedRepair constructs an actual same-family trim at any selected rank, retaini
 GradedRaise adds only one unobserved universal key and keeps the same stable table. In the proved candidate family, a false unobserved key has a real negative source or actual BadTail. The unrestricted alternative has three branches: Observed, negative source, or BadTail. The observed false branch is explicitly unresolved. This is not an unrestricted Coded.Best or a conversion of abstract nonextension into a counterrequest.
 
 The three graded modules await remote checks. All three original Origin endpoints remain open, with unchanged targets and ownership. Main and shared CI are unchanged.
+
+
+## RULES C2-374e: accepted graded repairs; actual observations and internal universal prefixes (2026-12-14 20:11 UTC)
+
+The complete log for `683f0a96d2b79715991fb5661be06281947bb181`, run `49380279397`, job `151976766559`, accepts GradedProfile, GradedRepair and GradedRaise at default budgets. Build, independent statement, exact joint imports and declaration/axiom audit agree on 2090 modules, 277317 lines, 74033 safe declarations and 51247 theorems; only `Quot.sound`, `Classical.choice`, `propext`. No replay; actual comparator skipped. Artifact `16804085908`, SHA256 `0ed34dd11c8ea2841f77da5b93136db5161e52c378618ee5896780225e8660d8`.
+
+GradedObserved reconstructs an actual same-binder universal representative from the observed key, its genuine higher-grade window and own rank. The original geometric Cover then bounds its literal selector updates at the own window, where the same graded table reads the actual body. Candidate.realizedStable returns an actual member and stable witness together, retaining the original family. Response-window stabilization is only in that fixed family: it is not asserted for a subfamily additionally conditioned on distant lower-rank profile values. No false observed head is made into a body counterexample.
+
+UniversalPrefix extends the true response rank cut to an internally finite positive universal prefix over a QF matrix. Its visit certificate and source induction are inside PA; there is no external standard-depth bound. At each binder, actual checked self and key transport yield inner responses in the same family and history, the induction gives a real strictly lower support, and genLower constructs the outer mark. No arbitrary negative witness or selector change is introduced.
+
+PositiveSaturation internally collects every actually available lower-rank positive mark in the fixed finite query prefix, proves their joint RankedLive support by genuine finite merging, then selects one stable table. UniversalPrefix.distributionParent shows that every covered fresh-distribution target of this fragment was already included in that collection. Explicit Includes maps return the very same table to the original seed family. The table is selected afresh; arbitrary old-prefix preservation remains unproved. General mixed quantified bodies and observed-key repair remain open.
+
+These three new modules await remote checks. The original three Origin goals remain open and assigned to C2-374e. Main and shared CI are unchanged.
