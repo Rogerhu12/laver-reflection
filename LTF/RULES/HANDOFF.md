@@ -482,6 +482,36 @@ by a previously chosen finite challenge. Candidate-family closure and the
 complete internal Joint step are still open. All additions here are
 pending their own remote checks.
 
+## Actual response signs and finite candidate preparation
+
+`RankTailWindowSources` protects actual response marks with their own
+structural degree, actual window lookup and source-pair bound. Every
+relevant positive mark of an exact strict slice belongs to this family.
+Its source extraction keeps the degree of a same-key raw major, without
+using the later response's code as a challenge budget.
+`RankTailWindowPatch` consumes this family in a separate protected patch;
+the original Protected interfaces remain available.
+
+`RankTailWindowJoint.uniformBound` uses internal bounded collection to
+select one challenge for all strict-rank joint hypotheses at one specified
+query prefix. `RankTailWindowSeparation.prepareSeparation` first expands
+the source prefix by the actual queryBox, then applies that uniform bound.
+It separates queried positive and negative keys in every subsequent
+closed-rank mask response. `KeyPointBound.pointBound` supplies one bound
+for the actual keys of all formula-assignment pairs in the source prefix.
+
+`RankTailMajorWindow` selects an actual least failing major only after
+requiring all three raw families (instantiation, distribution and WF
+self-instance) in each degree's real query window. Its lower-row consumer
+requires the body query to lie in those lower windows.
+`RankTailConditionalFinite` restricts the chosen conditional descendant
+to the original assignment and a proper subcode of its body. This bounds
+the chosen source point. `RankTailChosenCounter` recovers its actual
+counter-query with a prescribed Box bound. The return to the original
+parent degree still requires that parent's lower laws at the returned
+query; selected-degree minimality is not substituted for them.
+These candidates remain pending remote compilation and full replay.
+
 ## Remaining work
 
 1. Prove consistency and simultaneous finite-query completion for the
