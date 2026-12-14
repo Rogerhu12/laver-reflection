@@ -6,6 +6,16 @@ and returns the original `Pieces.Origin (I.Instruction.zf (.var 0))`.
 The package audit checks each of the four exact `Case` types separately.
 There is no unconditional delivery, result on main or final comparison yet.
 
+
+## D-R — latest checked arithmetic interface
+
+* `bb685379ed0898364c848a670067a7de00b6c7db` ([49373832601](https://github.com/Rogerhu12/laver-reflection/actions/runs/49373832601)): `numberCopy`, `numericSlots_iff_bounded`, `packBelow`, `missingSlot` and local scratch reads.
+* `8279579101a39011891230b59983354427f95488` ([49384149283](https://github.com/Rogerhu12/laver-reflection/actions/runs/49384149283)): length uniqueness, actual assignment layout and graphVar/claimBoth/claimImp.
+* `c1634e2da5903e29b70a7796f7cc7d6c3c4a0187` ([49384612752](https://github.com/Rogerhu12/laver-reflection/actions/runs/49384612752)): `numericCoded` supplies the actual PA definability predicates. `matrixFromSlots` uses `BoundedReading.matrix`, the concrete numeric environment and the *same* positive tuple to derive `PrefixPA.Accept t c (num 0)`, conditional on the bounded local laws and NumericSlots. All three revisions passed normal build, statement, joint imports and declaration/axiom audit; comparator skipped, no replay.
+* Candidate `38ca171c2f2b847f3c1d41074029c3ceebb94ce3` adds the bounded quantifier laws using exhaustive membership in one labelled numeral, not in omega. It repairs namespace and guard-rewrite errors from [49384838313](https://github.com/Rogerhu12/laver-reflection/actions/runs/49384838313). Check its own CI before accepting.
+
+Remaining: complete MatrixLaws on the exact numericReading; establish positivity in the numeric copy from the same original trial, and construct Prepared and conditional TopTests. No assertion of full omega surjectivity or unbounded trial availability. MatrixSupply/offsetLine remain conditional; original cases 0/4. Keep the original signatures and default budgets.
+
 ## Handoff to D-R, 15 December 2026 (Taipei)
 
 Continue on `integration/DESCENT`. The coordinator has stopped editing the
