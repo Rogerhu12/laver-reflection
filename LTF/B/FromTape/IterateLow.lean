@@ -1,5 +1,6 @@
 import LTF.B.FromTape.IterateReverse
 import LTF.B.FromTape.GraphTemplate
+import LTF.B.FromTape.OperationSyntax
 
 /-! The three slots used at the graph interface are 0, 1 and 2.
 First move the independent binders out of those slots. Then use
@@ -61,8 +62,76 @@ private theorem clearImplementation : Clear Assemble.implementation :=
 private def lower {p : Formula} (s : Clear p) (d : Tree p) : Tree (move p) :=
   specialize 32 2 (specialize 31 0 (specialize 0 1 d s.a) s.b) s.c
 
-private def project : Arrow (move Assemble.implementation) target := sound rfl
-private def embed : Arrow target (move Assemble.implementation) := sound rfl
+private theorem implementationSyntax :
+    Assemble.implementation = OperationSyntax.addition 33 31 0 32 :=
+  OperationSyntax.additionEq (31 : Fin 33) 0 32
+
+private theorem targetSyntax : target = OperationSyntax.addition 3 0 1 2 :=
+  OperationSyntax.additionEq (0 : Fin 3) 1 2
+
+private theorem indexPair {σ τ : Nat → Nat} {p q r s : Formula}
+    (a : Body.Witness.Index.indices σ p = Body.Witness.Index.indices τ q)
+    (b : Body.Witness.Index.indices σ r = Body.Witness.Index.indices τ s) :
+    Body.Witness.Index.indices σ (conj p r) = Body.Witness.Index.indices τ (conj q s) :=
+  congrArg Formula.neg (congrArg2 Formula.imp a (congrArg Formula.neg b))
+
+private theorem indexImp {σ τ : Nat → Nat} {p q r s : Formula}
+    (a : Body.Witness.Index.indices σ p = Body.Witness.Index.indices τ q)
+    (b : Body.Witness.Index.indices σ r = Body.Witness.Index.indices τ s) :
+    Body.Witness.Index.indices σ (imp p r) = Body.Witness.Index.indices τ (imp q s) :=
+  congrArg2 Formula.imp a b
+
+private theorem indexAll {σ τ : Nat → Nat} {p q : Formula} (i j : Nat)
+    (h : Body.Witness.Index.indices (Body.Witness.Index.atBinder i σ) p =
+      Body.Witness.Index.indices (Body.Witness.Index.atBinder j τ) q) :
+    Body.Witness.Index.indices σ (all i p) = Body.Witness.Index.indices τ (all j q) :=
+  congrArg (all 0) h
+
+private theorem indexEx {σ τ : Nat → Nat} {p q : Formula} (i j : Nat)
+    (h : Body.Witness.Index.indices (Body.Witness.Index.atBinder i σ) p =
+      Body.Witness.Index.indices (Body.Witness.Index.atBinder j τ) q) :
+    Body.Witness.Index.indices σ (ex i p) = Body.Witness.Index.indices τ (ex j q) :=
+  congrArg Formula.neg (congrArg (all 0) (congrArg Formula.neg h))
+
+/-- Every leaf here contains one natural predicate, table clause,
+initial value or entry. Scoped proof records are no longer unfolded
+during the bound-name comparison. -/
+private theorem normalizedNames :
+    Body.Witness.Index.indices id (move (OperationSyntax.addition 33 31 0 32)) =
+      Body.Witness.Index.indices id (OperationSyntax.addition 3 0 1 2) := by
+  apply indexPair
+  · decide +kernel
+  · apply indexPair
+    · decide +kernel
+    · apply indexEx 33 3
+      apply indexPair
+      · decide +kernel
+      · apply indexPair
+        · decide +kernel
+        · apply indexPair
+          · decide +kernel
+          · apply indexPair
+            · apply indexAll 34 4
+              apply indexImp
+              · decide +kernel
+              · apply indexAll 35 5
+                apply indexImp
+                · decide +kernel
+                · apply indexAll 36 6
+                  apply indexImp
+                  · decide +kernel
+                  · apply indexAll 37 7
+                    apply indexImp <;> decide +kernel
+            · decide +kernel
+
+private theorem targetNames :
+    Body.Witness.Index.indices id (move Assemble.implementation) =
+      Body.Witness.Index.indices id target := by
+  rw [implementationSyntax,targetSyntax]
+  exact normalizedNames
+
+private def project : Arrow (move Assemble.implementation) target := sound targetNames
+private def embed : Arrow target (move Assemble.implementation) := sound targetNames.symm
 
 private theorem sameGuard : move args = guard := rfl
 private theorem sameOutput : move (nat 32) = strong 2 := rfl
