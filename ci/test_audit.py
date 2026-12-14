@@ -10,8 +10,20 @@ from unittest.mock import patch
 import audit
 
 
+class WorkflowTest(unittest.TestCase):
+    def test_workflows_do_not_invoke_kernel_replay(self):
+        directory = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+        workflows = [*directory.glob("*.yml"), *directory.glob("*.yaml")]
+        self.assertTrue(workflows)
+        for workflow in workflows:
+            with self.subTest(workflow=workflow.name):
+                self.assertNotIn("leanchecker", workflow.read_text(encoding="utf-8").lower())
+
+
 class AuditTest(unittest.TestCase):
     def setUp(self):
+        # Synthetic gate outcomes belong only in temporary test artifacts.
+        self.enterContext(patch("builtins.print"))
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.addCleanup(os.chdir, Path.cwd())
