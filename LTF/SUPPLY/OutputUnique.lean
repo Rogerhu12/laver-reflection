@@ -196,7 +196,7 @@ private theorem matrixDef :
     | apply dt_var
     | apply dt_const
 
-def uniqueInv : Inv M where
+def uniqueInv : PAInd.Inv M where
   term := TermUnique
   matrix := MatrixUnique
   block := fun _ _ _ _ => (num 0 : M) = num 0

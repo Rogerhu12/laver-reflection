@@ -114,7 +114,7 @@ private theorem trueDef {n : Nat} : DP (M := M) (n := n) (fun _ => True) := by
   have d := dp_eq (n := n) (dt_const (num 0 : M)) (dt_const (num 0 : M))
   simpa using d
 
-private def valueInv : Inv M where
+private def valueInv : PAInd.Inv M where
   term := fun _ _ _ _ _ => True
   matrix := MatrixValue
   block := fun _ _ _ _ => True

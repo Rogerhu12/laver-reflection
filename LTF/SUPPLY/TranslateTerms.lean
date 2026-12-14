@@ -85,7 +85,7 @@ theorem powerRule
     .inr (.inr ⟨x,.inr ⟨y,.inr (.inr ⟨rfl,rfl⟩)⟩⟩)),
     exponentiationGraph (below hz) hz g h⟩
 
-private def invariant : Inv M :=
+private def invariant : LTF.I.Translate.PAInd.Inv M :=
   ⟨TermSound,fun _ _ _ => True,fun _ _ _ _ => True,fun _ _ => True⟩
 
 private theorem positiveDef : Definable₂ (Binders.Pos (M := M)) := by
@@ -102,7 +102,7 @@ private theorem dpDrops {n : Nat} {f g h : (Fin n → M) → M}
     (a : DT f) (b : DT g) (c : DT h) :
     DP (fun e => Drops (f e) (g e) (h e)) := by
   have d : Definable₄ (fun x y z (_ : M) => Drops x y z) := by
-    unfold Definable₄ Drops DropClosed mark bit pair S
+    unfold Definable₄ Drops DropClosed LTF.A.Model.mark LTF.A.Model.bit pair S
     definable
   exact app₄ d a b c c
 

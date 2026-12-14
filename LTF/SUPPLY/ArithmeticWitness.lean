@@ -164,8 +164,10 @@ theorem negativeAddition {e x y z a b : M}
   have g := (Free.Sound.soundBoth
     (B.ArithGraph.addition (j := 3) 0 1 2).body matchE).2 no
   apply g
-  rw [B.ArithGraph.holds_addition,numeralAt matchE 0 hx ex,
-    numeralAt matchE 1 hy ey,numeralAt matchE 2 hz ez]
+  rw [B.ArithGraph.holds_addition]
+  change AddGraph rel (θ 0) (θ 1) (θ 2)
+  rw [numeralAt matchE 0 hx ex,numeralAt matchE 1 hy ey,
+    numeralAt matchE 2 hz ez]
   exact addition (num 0) a b
 
 theorem negativeMultiplication {e x y z a b : M}
@@ -180,8 +182,10 @@ theorem negativeMultiplication {e x y z a b : M}
   have g := (Free.Sound.soundBoth
     (B.ArithGraph.multiplication (j := 3) 0 1 2).body matchE).2 no
   apply g
-  rw [B.ArithGraph.holds_multiplication,numeralAt matchE 0 hx ex,
-    numeralAt matchE 1 hy ey,numeralAt matchE 2 hz ez]
+  rw [B.ArithGraph.holds_multiplication]
+  change MulGraph rel (θ 0) (θ 1) (θ 2)
+  rw [numeralAt matchE 0 hx ex,numeralAt matchE 1 hy ey,
+    numeralAt matchE 2 hz ez]
   exact multiplication (num 0) a b
 
 theorem negativeExponentiation {e x y z a b : M}
@@ -196,8 +200,10 @@ theorem negativeExponentiation {e x y z a b : M}
   have g := (Free.Sound.soundBoth
     (B.ArithGraph.exponentiation (j := 3) 0 1 2).body matchE).2 no
   apply g
-  rw [B.ArithGraph.holds_exponentiation,numeralAt matchE 0 hx ex,
-    numeralAt matchE 1 hy ey,numeralAt matchE 2 hz ez]
+  rw [B.ArithGraph.holds_exponentiation]
+  change PowGraph rel (θ 0) (θ 1) (θ 2)
+  rw [numeralAt matchE 0 hx ex,numeralAt matchE 1 hy ey,
+    numeralAt matchE 2 hz ez]
   exact exponentiation (num 0) a b
 
 #print axioms table

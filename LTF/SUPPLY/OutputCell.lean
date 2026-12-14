@@ -87,7 +87,7 @@ theorem exCanonical {x y d p : M}
   obtain ⟨v,hv,_⟩ := TranslateTerms.termSound l a ha (rightFresh d)
   exact (exCell hv (fun i => r _ (drops_next i ha))).canonical
 
-private def cellInv : Inv M where
+private def cellInv : PAInd.Inv M where
   term := fun _ _ _ _ _ => True
   matrix := fun c d _ => Canonical c d
   block := fun _ _ _ _ => True

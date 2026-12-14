@@ -38,15 +38,15 @@ private theorem valAgree (t : Term n) (j : Nat) (ρ σ : Fin n → M)
   | add x y ih jh =>
     intro h
     have both := Bool.and_eq_true_iff.mp h
-    exact congrArg₂ add (ih both.1) (jh both.2)
+    exact congr (congrArg add (ih both.1)) (jh both.2)
   | mul x y ih jh =>
     intro h
     have both := Bool.and_eq_true_iff.mp h
-    exact congrArg₂ mul (ih both.1) (jh both.2)
+    exact congr (congrArg mul (ih both.1)) (jh both.2)
   | pow x y ih jh =>
     intro h
     have both := Bool.and_eq_true_iff.mp h
-    exact congrArg₂ pow (ih both.1) (jh both.2)
+    exact congr (congrArg pow (ih both.1)) (jh both.2)
 
 private theorem extAgree (j : Nat) (ρ σ : Fin n → M)
     (same : ∀ i, i.val ≠ j → ρ i = σ i) (x : M) :

@@ -1,3 +1,4 @@
+import LTF.SUPPLY.OutputClosed
 import LTF.SUPPLY.OutputReading
 import LTF.SUPPLY.OutputCases
 import LTF.SUPPLY.MatrixRelations
@@ -46,6 +47,32 @@ example (read : Blank.MatrixInput) :
     Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)) :=
   Blank.cover read
 
+example :
+    Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)) :=
+  Output.closedCover
+
+example : H6.r.plan.Extend :=
+  extend_iff_cover.mpr Output.closedCover
+
+open H6 H6.Pieces
+open I.Lines (Reading)
+open B.Raw.ZACode (fixed scheme sepA replA)
+
+example
+    (inst : Origin (Logic.tag 3))
+    (dist : Origin (Logic.tag 4))
+    (subst : Origin (Logic.tag 6))
+    (unions : ZF.Case (fixed .union))
+    (powers : ZF.Case (fixed .power))
+    (sep : ZF.Case (scheme 7 sepA))
+    (repl : ZF.Case (scheme 8 replA))
+    (high : Proof (Route.Observed :: qualified)
+      (atHeight.inst Reading.height)) :
+    PA (.imp ltSentence I.reflection) :=
+  Output.implementationLower inst dist subst unions powers sep repl high
+
+#check Output.closedCover
+#print axioms Output.closedCover
 #check TranslateSignedTerms.sound
 #check Output.codeReads
 #check MatrixQuantifiers.allHolds
