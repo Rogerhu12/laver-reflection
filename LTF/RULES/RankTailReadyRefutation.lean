@@ -20,7 +20,7 @@ theorem Minimum.firstRefutation (selected : Minimum h r seedP seedS k old)
       Key.Graph (num 0) e c key → lt key columns)
     (requestedWindow : M) :
     ∃ goalCut rows queryCut keyCut graph a d,
-      Queries rows goalCut k queryCut ∧
+      FiniteRefutation.Queries rows goalCut k queryCut ∧
       le selected.conditionCut queryCut ∧ le requestedWindow queryCut ∧
       FiniteCut.Catalogue goalCut rows ∧ le columns keyCut ∧
       (∀ c e key, lt (pair c e) queryCut →

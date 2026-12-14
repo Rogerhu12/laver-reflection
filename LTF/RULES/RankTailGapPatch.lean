@@ -135,7 +135,7 @@ theorem clause (predicate : Definable P)
   obtain ⟨degree,atDegree⟩ := KeyDegree.total (atom 4 i a)
   rcases (Patch.head predicate wf graph atDegree).mp yes with ⟨before,lower⟩ | same
   · exact (Patch.lowerRead predicate (RawTree.wfAllIntro binder formed) rank origin
-      ((law.lower atDegree).mono lower)).mpr (old before)
+      (RankBoolean.mono (law.lower atDegree) lower)).mpr (old before)
   · have chosenGraph : Key.Graph (num 0) e (atom 4 i a) chosen := same ▸ graph
     have ranks := Key.measureCoincide (RawTree.wfAllIntro binder formed)
       origin chosenGraph rank atDegree

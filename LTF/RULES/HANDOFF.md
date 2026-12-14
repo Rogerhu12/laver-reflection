@@ -1080,3 +1080,8 @@ code. The image is not asserted to be an original or checked family.
 Full prefix-preserving image re-encoding and its response consumers are
 being connected separately. The conditional cut and Origin goals remain
 open; these new modules need their own remote verification.
+
+The archived 06785d3 log failed on GapPatch's inferred field notation
+for RankBoolean.mono and ReadyRefutation's unqualified Queries, which
+resolved to H6.Queries. Both now use their exact namespaces; the same
+mono spelling is repaired in GapBatch. No statement is weakened.

@@ -96,7 +96,7 @@ theorem clause (predicate : Definable P) (ranked : BatchPatch.AtRank q batch)
   obtain ⟨key,graph⟩ := Key.total e (atom 4 i a) (num 0)
   obtain ⟨degree,atDegree⟩ := KeyDegree.total (atom 4 i a)
   rcases (PlainBatch.head predicate wf graph atDegree).mp yes with ⟨before,lower⟩ | added
-  · exact (PlainBatch.lowerRead predicate ranked ((law.lower atDegree).mono lower)).mpr
+  · exact (PlainBatch.lowerRead predicate ranked (RankBoolean.mono (law.lower atDegree) lower)).mpr
       (old before)
   · obtain ⟨_,root,rootEnv,formed,origin,rank⟩ := ranked key added
     have ranks := Key.measureCoincide formed origin graph rank atDegree
