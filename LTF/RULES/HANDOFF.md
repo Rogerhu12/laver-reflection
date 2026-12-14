@@ -1415,3 +1415,14 @@ The new WindowCoded consumer constructs the actual finite table from raw lower r
 `5d2946a160e03fe127a18df9a7aa867953ccc54c` passed the ordinary four gates in run `49353785415`, job `151881924670`. The archived final ledger agrees on 2064 modules, 271701 source lines, 73721 safe declarations and 50995 theorems, with the three permitted axioms only. No replay; actual comparator skipped. Artifact `16791074684`, SHA256 `2a12e455a3b22317015d62a276d9601b4eaf27af912d457327980950f0edc827`. WindowCoded is therefore accepted as an intermediate consumer.
 
 ZeroJoint directly constructs a common table when every positive source is atomic, even if negative universal sources have arbitrary internal degrees. It keeps the actual equality and membership readings and makes all universal keys false. Raw instantiation, distribution and self rows are proved from that actual reading; all signs, coherence and atomic values refer to the same resulting finite table. No Joint or Live premise is used. This new base awaits CI; it does not resolve the remaining positive-universal branch or any of the three original Origins.
+
+
+## RULES C2-374e: accepted one-sided completion and canonical seed goals (2026-12-14 18:05 UTC)
+
+`f3d3e3a28b1f5ba7d4b62f058f65ca4532787e48` has a complete successful archived log: run `49354733413`, job `151885360523`, 2065 modules, 271813 source lines, 73726 safe declarations and 51000 theorems. Ordinary build, independent statement, exact joint imports and declaration/axiom audit all passed with only the permitted three axioms. No replay; actual final comparator skipped. Artifact `16789499510`, SHA256 `adcdbee8f08d2f902d50bd1534cb167effb334e7e18f72c994560ba1a72d1682`. ZeroJoint is accepted.
+
+ZeroSeed applies that real reading to any original seed with atomic positive assertions. Its single actual response may contain arbitrary auxiliary positive universals; their signs are not needed in the final seed table. This gives an unconditional seed completion for Live with atomic positives and unrestricted negative degrees, including all purely negative seeds.
+
+SeedDistributions transports the complete consequent of every actual fresh same-key distribution row back to the original seed assignment. A single-valued syntactic map bounds its internally finite canonical goal code using only the original positive seed, before any later Mask or catalogue. Goals.readingIff proves both directions of the exact finite reduction, and Goals.tableRows consumes one actual shared table to discharge every alias. No goal bit is called a source assertion, and satisfiability of these positive Boolean goals is still open.
+
+The two new modules await remote checks. All three original Origin endpoints remain open and owned by C2-374e.
