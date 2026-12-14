@@ -68,16 +68,95 @@ theorem rawAdd_code : rawAdd.code =
 theorem rawStep_code : rawStep.code =
     Body.read (addTail (N 0) (N 2) (N 4) 0) := (part (N 4)).property
 
-private def existsFm (i : Nat) (p : Fm) : Fm := .neg (.all i (.neg p))
+private theorem fromConj {p q : Z} (a : Exact p) (b : Exact q) (i : T) :
+    fromB ((syntaxKit.conj a b i).val) =
+      conj (fromB (a i).val) (fromB (b i).val) := rfl
 
-private theorem fromExists (i : Nat) (p : Fm) :
-    fromB (existsFm i p) = ex i (fromB p) := rfl
+private theorem fromNeg {p : Z} (a : Exact p) (i : T) :
+    fromB ((syntaxKit.neg a i).val) = neg (fromB (a i).val) := rfl
 
-private theorem rawAdd_formula :
-    rawAdd = existsFm 1 (existsFm 2 (existsFm 3 rawBody)) := rfl
+private theorem fromEq (x y i : T) :
+    fromB ((syntaxKit.eqn (x := x) (y := y) () () i).val) =
+      eq (Body.read (x 0)) (Body.read (y 0)) := rfl
+
+private theorem fromMem (x y i : T) :
+    fromB ((syntaxKit.mem (x := x) (y := y) () () i).val) =
+      mem (Body.read (x 0)) (Body.read (y 0)) := rfl
+
+private theorem fromAll {p : T → Z}
+    (a : ∀ x : T, Unit → Exact (p x)) (i : T) :
+    fromB ((syntaxKit.univ a i).val) =
+      all (Body.read (i 0)) (fromB (a i () (LaverReflection.inc i)).val) := rfl
+
+private theorem fromEx {p : T → Z}
+    (a : ∀ x : T, Unit → Exact (p x)) (i : T) :
+    fromB ((syntaxKit.exist a i).val) =
+      ex (Body.read (i 0)) (fromB (a i () (LaverReflection.inc i)).val) := rfl
+
+private theorem fromThree {p : T → T → T → Z}
+    (a : ∀ x : T, Unit → ∀ y : T, Unit → ∀ z : T, Unit → Exact (p x y z))
+    (i : T) :
+    fromB ((syntaxKit.e3 a i).val) =
+      ex (Body.read (i 0))
+        (ex (Body.read (LaverReflection.inc i 0))
+          (ex (Body.read (LaverReflection.inc (LaverReflection.inc i) 0))
+            (fromB (a i () (LaverReflection.inc i) ()
+              (LaverReflection.inc (LaverReflection.inc i)) ()
+              (LaverReflection.inc (LaverReflection.inc (LaverReflection.inc i)))).val))) := rfl
+
+private theorem fromOn (x : T) {p : T → Z}
+    (a : ∀ y : T, Unit → Exact (p y)) (i : T) :
+    fromB ((syntaxKit.onS (a := x) () a i).val) =
+      all (Body.read (i 0)) (imp (mem (Body.read (i 0)) (Body.read (x 0)))
+        (fromB (a i () (LaverReflection.inc i)).val)) := rfl
+
+private theorem fromSuccessor (x y i : T) :
+    fromB ((syntaxKit.succ (a := x) (b := y) () () i).val) =
+      Body.Witness.successor (Body.read (x 0)) (Body.read (y 0)) (Body.read (i 0)) := rfl
+
+private theorem fromEntry (f x y i : T) :
+    fromB ((syntaxKit.entry (f := f) (x := x) (y := y) () () () i).val) =
+      Body.Witness.entry (Body.read (i 0)) (Body.read (f 0))
+        (Body.read (x 0)) (Body.read (y 0)) := rfl
+
+private theorem fromFunctionValue (f d i : T) :
+    fromB ((syntaxKit.func (f := f) (d := d) () () i).val) =
+      Body.Witness.newFunction (Body.read (i 0)) (Body.read (f 0)) (Body.read (d 0)) := rfl
+
+private def tailRead (y f i : Nat) :=
+  all i (imp (mem i y) (ex (i+1) (ex (i+2) (ex (i+3)
+    (conj (Body.Witness.successor i (i+1) (i+4))
+      (conj (Body.Witness.entry (i+4) f i (i+2))
+        (conj (Body.Witness.entry (i+4) f (i+1) (i+3))
+          (Body.Witness.successor (i+2) (i+3) (i+4)))))))))
+
+private theorem fromTail (y f i : T) :
+    fromB ((makeTail syntaxKit (y := y) (f := f) () () i).val) =
+      tailRead (Body.read (y 0)) (Body.read (f 0)) (Body.read (i 0)) := by
+  simp only [makeTail,fromOn,fromThree,fromConj,fromSuccessor,fromEntry]
+  rfl
+
+private def bodyRead (x y z d f o i : Nat) :=
+  conj (Body.Witness.successor y d i)
+    (conj (Body.Witness.newFunction i f d)
+      (conj (all i (neg (mem i o)))
+        (conj (ex i (conj (eq x i) (Body.Witness.entry (i+1) f o i)))
+          (conj (Body.Witness.entry i f y z) (tailRead y f i)))))
+
+private theorem fromBody (x y z d f o i : T) :
+    fromB ((makeBody syntaxKit (x := x) (y := y) (z := z) (d := d)
+      (f := f) (o := o) () () () () () () i).val) =
+      bodyRead (Body.read (x 0)) (Body.read (y 0)) (Body.read (z 0))
+        (Body.read (d 0)) (Body.read (f 0)) (Body.read (o 0)) (Body.read (i 0)) := by
+  simp only [makeBody,fromConj,fromSuccessor,fromFunctionValue,fromAll,
+    fromNeg,fromMem,fromEx,fromEq,fromEntry,fromTail]
+  rfl
 
 theorem rawAdd_shape : fromB rawAdd = ex 1 (ex 2 (ex 3 (fromB rawBody))) := by
-  rw [rawAdd_formula,fromExists,fromExists,fromExists]
+  unfold rawAdd term makeAdd rawBody inside
+  rw [fromThree]
+  simp only [fromBody]
+  rfl
 
 private def chain {p q r : Formula} (a : Arrow p q) (b : Arrow q r) : Arrow p r := by
   have h : Seq [p] q := (Seq.mp.liftTree a).mp Seq.top

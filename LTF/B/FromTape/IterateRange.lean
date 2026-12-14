@@ -44,7 +44,8 @@ def base : Tree (imp (conj values start) (Induction.base (good 0))) := by
   have n : Seq (first 21::Δ) (nat 21) :=
     eqMove (x := 31) (y := 21) (p := nat 31) a.first h.second.first.weak (by decide)
   have d := (((Seq.mp.liftTree unique).mp p.weak).mp q).mp v.weak
-  have k : Seq (first 21::Δ) (nat 18) := eqMove d n (by decide)
+  have k : Seq (first 21::Δ) (nat 18) :=
+    eqMove (x := 21) (y := 18) (p := nat 21) d n (by decide)
   have r := Seq.obtainEx h.second.second.second k (fresh (by decide)) (by decide)
   have w := Seq.gen 18 r.intro (fresh (by decide))
   exact (Seq.gen 4 w.intro.intro (fresh (by decide))).intro.proof

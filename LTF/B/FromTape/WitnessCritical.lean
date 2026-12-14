@@ -97,9 +97,41 @@ private theorem independentPieces (n e l m : Nat) :
 private theorem independentSuccessor (n e l m : Nat) :
     fromB (firstPart (chainCore n e l m)) = successor m n (n+2) := rfl
 
+private def chainMap (n e l m : Nat) :=
+  firstPart (restPart (chainCore n e l m))
+
+private theorem chainMapParts (n e l m : Nat) :
+    chainMap n e l m =
+      .neg (.imp
+        (.neg (.imp (firstPart (firstPart (chainMap n e l m)))
+          (.neg (restPart (firstPart (chainMap n e l m))))))
+        (.neg (restPart (chainMap n e l m)))) := rfl
+
+private theorem targetMapParts (n l : Nat) :
+    mapAt (n+2) (n+1) n l =
+      .neg (.imp
+        (.neg (.imp (firstPart (firstPart (mapAt (n+2) (n+1) n l)))
+          (.neg (restPart (firstPart (mapAt (n+2) (n+1) n l))))))
+        (.neg (restPart (mapAt (n+2) (n+1) n l)))) := rfl
+
+private theorem mappingGraph (n e l m : Nat) :
+    firstPart (firstPart (chainMap n e l m)) =
+      firstPart (firstPart (mapAt (n+2) (n+1) n l)) := rfl
+
+private theorem mappingValues (n e l m : Nat) :
+    restPart (firstPart (chainMap n e l m)) =
+      restPart (firstPart (mapAt (n+2) (n+1) n l)) := rfl
+
+private theorem mappingRange (n e l m : Nat) :
+    restPart (chainMap n e l m) =
+      restPart (mapAt (n+2) (n+1) n l) := rfl
+
 private theorem independentMappingSyntax (n e l m : Nat) :
     firstPart (restPart (chainCore n e l m)) =
-      mapAt (n+2) (n+1) n l := rfl
+      mapAt (n+2) (n+1) n l := by
+  change chainMap n e l m = _
+  rw [chainMapParts,mappingGraph,mappingValues,mappingRange]
+  exact (targetMapParts n l).symm
 
 private theorem independentMapping (n e l m : Nat) :
     fromB (firstPart (restPart (chainCore n e l m))) =

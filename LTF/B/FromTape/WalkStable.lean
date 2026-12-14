@@ -96,7 +96,7 @@ private theorem fixedAfter (old : i ≠ y) (start : Shift i y a a) :
     · exact (ne e).elim
     have child := ih r (bound₂ (k := 4) _ _) p
     rcases allChild with ⟨_,rfl⟩|⟨_,shiftChild⟩
-    · exact child i y r old p w
+    · exact child i y _ old p w
     exact child x t u new shiftChild w
 
 theorem Stable.after (p : Stable i a) (new : i ≠ t) (h : Shift x t a b) : Stable i b := by
