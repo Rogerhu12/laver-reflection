@@ -233,26 +233,26 @@ theorem fromFalse {seed n start r key : M}
       Key.Graph (num 0) e c key → lt key bound)
     (catalog : FiniteCut.Catalogue bottom rows)
     (formed : WF body) (rank : Degree (atom 4 i body) r)
-    (lower : lt r top)
+    (lower : lt r top) (rankRoom : le r ceiling)
     (origin : Key.Graph (num 0) originEnv (atom 4 i body) key)
     (point : lt (pair (atom 4 i body) originEnv) bottom)
     (denied : ¬ Read (Coded.Terminal z) (atom 4 i body) originEnv) :
     ∃ base tests,
       (∀ a, bit base a ↔ lt a (S body) ∧
-        Endpoint (Coded.Terminal z) h s plan top rows r bottom i originEnv a) ∧
+        Endpoint (Coded.Terminal z) h s plan top rows ceiling bottom i originEnv a) ∧
       (∀ a, bit tests a ↔ InternalHorn.Derived
         (FiniteTests.Rule (Coded.Terminal z) h rows i originEnv) base (S body) a) ∧
       InternalHorn.Closed
         (FiniteTests.Rule (Coded.Terminal z) h rows i originEnv) base (S body) tests ∧
       bit tests body := by
   obtain ⟨base,tests,records,derived,closed⟩ :=
-    compile (Coded.terminalDefined z) h s plan top rows r bottom i originEnv (S body)
+    compile (Coded.terminalDefined z) h s plan top rows ceiling bottom i originEnv (S body)
   have no : ¬ Coded.Terminal z key :=
     fun yes => denied ((Coded.readLeaf
       (z := z) ⟨i,body,.inr (.inr rfl)⟩ origin).mpr yes)
   exact ⟨base,tests,records,derived,closed,(derived body).mpr
     (tested best built within first keys catalog records formed rank lower
-      (le_refl r) origin point (keys _ _ _ point origin) no (lt_succ_self body))⟩
+      rankRoom origin point (keys _ _ _ point origin) no (lt_succ_self body))⟩
 
 /-- Both endpoint branches are consumed by the same actual Mask and
 strict-ceiling table. The catalogue budget covers all direct lookup
