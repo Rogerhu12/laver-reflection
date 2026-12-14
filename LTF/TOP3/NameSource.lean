@@ -26,7 +26,7 @@ theorem source (J : Setup T η H ℓ X n r) (K : Kernels J.chain.series J.base r
     (signs J.chain.series J.base r J.high q).neg z := by
   obtain ⟨_,u,inst,tr⟩ := src
   have first : H6.Special.Instance b a u := H6.Special.decode _ _ _ _ inst
-  have no : ¬ sat (ext u (ext q Fin.elim0))
+  have no : ¬ sat (LTF.A.Model.ext u (LTF.A.Model.ext q Fin.elim0))
       (I.Translation.special (.var 0) (.var 1)) := by
     intro h
     rw [I.Translation.special,sat_ex] at h
@@ -34,16 +34,16 @@ theorem source (J : Setup T η H ℓ X n r) (K : Kernels J.chain.series J.base r
     have fixed : H6.Special.Instance (num A.sigmaBlock.code) (pair k (num 0)) u :=
       H6.Special.decode _ _ _ _ ((sat_and ..).mp t).1
     exact High.Host.noRecognized host first fixed
-  have std := (I.Lines.binary (ext u (ext q Fin.elim0)) I.Translate.ordinary
+  have std := (I.Lines.binary (LTF.A.Model.ext u (LTF.A.Model.ext q Fin.elim0)) I.Translate.ordinary
     (.var 0) (.var 1)).mp ((sat_and ..).mp (tr no)).2
-  change sat (ext u (ext q Fin.elim0)) I.Translate.ordinary at std
+  change sat (LTF.A.Model.ext u (LTF.A.Model.ext q Fin.elim0)) I.Translate.ordinary at std
   rw [sat_instanceGraph] at inst
   obtain ⟨l,len,formed,k,m,c,head,tag,cert⟩ := inst
   change b = pair k m at head
   change u = pair k c at tag
   rw [tag] at std
-  have result := ordinary (J := J) K std
-  have read : H6.Binders.InstanceAt (ext m (ext k (High.args b a n))) u := by
+  have result := ordinary (J := J) (k := k) (x := c) (p := q) K std
+  have read : H6.Binders.InstanceAt (LTF.A.Model.ext m (LTF.A.Model.ext k (High.args b a n))) u := by
     rw [H6.Binders.InstanceAt,sat_instanceGraph]
     exact ⟨l,len,formed,k,m,c,head,tag,cert⟩
   have bad : ¬ I.Translate.PrefixPA.Accept k c (num 0) :=

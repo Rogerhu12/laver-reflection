@@ -19,27 +19,49 @@ variable {J : Setup T η H ℓ X n r}
 open LTF.I.Translate.Internal (relationAt botCode allAt exAt)
 open LTF.I.Translate (formulas terms)
 
+private theorem binaryVerified (tag : Nat) (op : B.ArithGraph.Ternary)
+    (run : ∀ {x y d j z p q : M},
+      TermOK J x d (S (S j)) (high j) p →
+      TermOK J y d (S (S j)) (high (S j)) q →
+      TermOK J (node tag x y) d j z (opAt op j z p q)) :
+    Stable (I.Translate.PAInd.Good (verified J)) (I.Translate.binary tag op) := by
+  intro γ l m
+  change Fin 10 → M at γ
+  let U := verified J
+  have a := (term_iff U (γ 0) (γ 2) (S (S (γ 3))) (high (γ 3)) (γ 5)).mp l
+  have b := (term_iff U (γ 1) (γ 2) (S (S (γ 3))) (high (S (γ 3))) (γ 6)).mp m
+  exact (term_iff U (node tag (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
+    (opAt op (γ 3) (γ 4) (γ 5) (γ 6))).mpr
+    (run (x := γ 0) (y := γ 1) (d := γ 2) (j := γ 3) (z := γ 4)
+      (p := γ 5) (q := γ 6) a b)
+
 private theorem termsVerified (K : Kernels J.chain.series J.base r J.high)
     (c : B.Internal.Clause) (hc : c ∈ terms) : Stable (I.Translate.PAInd.Good (verified J)) c := by
   let U := verified J
   simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at hc
-  rcases hc with rfl|rfl|rfl|rfl|rfl|rfl <;> intro γ l m <;> change Fin 10 → M at γ
-  · exact (term_iff U (node 0 (γ 0) (num 0)) (add (γ 1) (S (γ 0))) (γ 2) (γ 3)
-      (bin 0 (high (γ 1)) (γ 3))).mpr (termVariable (J := J) ..)
-  · exact (term_iff U (node 1 (num 0) (num 0)) (γ 6) (γ 2) (γ 3)
-      (emptyAt (γ 3))).mpr (termZero (J := J) ..)
-  · have t := (term_iff U (γ 4) (γ 6) (S (γ 2)) (high (γ 2)) (γ 5)).mp l
+  rcases hc with rfl|rfl|rfl|rfl|rfl|rfl
+  · intro γ l m
+    change Fin 10 → M at γ
+    exact (term_iff U (node 0 (γ 0) (num 0)) (add (γ 1) (S (γ 0))) (γ 2) (γ 3)
+      (bin 0 (high (γ 1)) (γ 3))).mpr (termVariable (J := J) (γ 0) (γ 1) (γ 2) (γ 3))
+  · intro γ l m
+    change Fin 10 → M at γ
+    exact (term_iff U (node 1 (num 0) (num 0)) (γ 6) (γ 2) (γ 3)
+      (emptyAt (γ 3))).mpr (termZero (J := J) (γ 6) (γ 2) (γ 3))
+  · intro γ l m
+    change Fin 10 → M at γ
+    have t := (term_iff U (γ 4) (γ 6) (S (γ 2)) (high (γ 2)) (γ 5)).mp l
     exact (term_iff U (node 2 (γ 4) (num 0)) (γ 6) (γ 2) (γ 3)
       (succAt (γ 2) (γ 3) (γ 5))).mpr (TermOK.succ (J := J) t)
-  all_goals
-    have a := (term_iff U (γ 0) (γ 2) (S (S (γ 3))) (high (γ 3)) (γ 5)).mp l
-    have b := (term_iff U (γ 1) (γ 2) (S (S (γ 3))) (high (S (γ 3))) (γ 6)).mp m
-  · exact (term_iff U (node 3 (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
-      (opAt B.ArithGraph.addition (γ 3) (γ 4) (γ 5) (γ 6))).mpr (plus (J := J) K a b)
-  · exact (term_iff U (node 4 (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
-      (opAt B.ArithGraph.multiplication (γ 3) (γ 4) (γ 5) (γ 6))).mpr (times (J := J) K a b)
-  · exact (term_iff U (node 5 (γ 0) (γ 1)) (γ 2) (γ 3) (γ 4)
-      (opAt B.ArithGraph.exponentiation (γ 3) (γ 4) (γ 5) (γ 6))).mpr (power (J := J) K a b)
+  · exact binaryVerified (J := J) 3 B.ArithGraph.addition
+      (fun {x y d j z p q} a b => plus (J := J) (x := x) (y := y) (d := d) (j := j)
+        (z := z) (p := p) (q := q) K a b)
+  · exact binaryVerified (J := J) 4 B.ArithGraph.multiplication
+      (fun {x y d j z p q} a b => times (J := J) (x := x) (y := y) (d := d) (j := j)
+        (z := z) (p := p) (q := q) K a b)
+  · exact binaryVerified (J := J) 5 B.ArithGraph.exponentiation
+      (fun {x y d j z p q} a b => power (J := J) (x := x) (y := y) (d := d) (j := j)
+        (z := z) (p := p) (q := q) K a b)
 
 private theorem formulasVerified (c : B.Internal.Clause) (hc : c ∈ formulas) :
     Stable (I.Translate.PAInd.Good (verified J)) c := by
@@ -81,15 +103,19 @@ private theorem formulasVerified (c : B.Internal.Clause) (hc : c ∈ formulas) :
   have a := (block_iff U (γ 5) (γ 0) (num 0) (γ 3)).mp l
   exact (answer_iff U (pair (γ 5) (γ 0)) (γ 3)).mpr ⟨_,_,rfl,a⟩
 
+private theorem allVerified (K : Kernels J.chain.series J.base r J.high) :
+    ∀ c ∈ program, Stable (I.Translate.PAInd.Good (verified J)) c := by
+  intro c h
+  change c ∈ terms ++ formulas at h
+  rcases List.mem_append.mp h with c₁|c₂
+  · exact termsVerified (J := J) K c c₁
+  exact formulasVerified (J := J) c c₂
+
 theorem ordinary (K : Kernels J.chain.series J.base r J.high)
-    (read : sat (ext (pair k x) (ext p Fin.elim0)) I.Translate.ordinary) :
+    (read : sat (LTF.A.Model.ext (pair k x) (LTF.A.Model.ext p Fin.elim0)) I.Translate.ordinary) :
     BlockOK J k x (num 0) p := by
-  have ok : Answer J (pair k x) p := by
-    apply parallel (defined J) _ read
-    intro c h
-    rcases List.mem_append.mp h with c₁|c₂
-    · exact termsVerified (J := J) K c c₁
-    exact formulasVerified c c₂
+  have ok : Answer J (pair k x) p :=
+    parallel (R := verified J) (r := pair k x) (q := p) (defined J) (allVerified (J := J) K) read
   obtain ⟨a,b,e,h⟩ := ok
   obtain ⟨rfl,rfl⟩ := pair_inj e
   exact h
