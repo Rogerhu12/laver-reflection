@@ -122,3 +122,11 @@ The full Book/Scale, higher blocks and original Foundation remain open.
 - BranchMergeSeparation.lean: abd775444ee6b9deb5036eca48d0c8f2fc76e03c
 
 Exact raw text for these newest objects is preserved under drafts/*.md as development notes. These are not accepted Lean modules; their eventual .lean source requires the complete exact-tree gates before use. Shadow concerns the expressly amended stream; Horizon changes its observation. The least-label statements are pointwise, not yet branch foundation. Merge requires its own actual paid input and ranks.
+
+## Required extensional front source checkpoint
+
+The43 required source files are now committed together at
+[dee370bb](https://github.com/Rogerhu12/laver-reflection/commit/dee370bbda606d7bbeabd482b80feea6c9438090),
+with the exact per-file SHA manifest in its LTF/TOP2/DRAFTS.md. Every file
+was read by root and independently cross-reviewed; CI49384364745 remains
+pending. Earlier .md source notes retain their uncompiled status.

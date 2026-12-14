@@ -1,5 +1,24 @@
 # TOP-2: language and both satisfaction relations
 
+## Latest checked dependency and current delivery candidate
+
+Full7d7b7055054f57d2c49f62b390ec8003d7e1b4c8 passed all4 applicable gates,
+run49382457331,job151984506760,artifact16804717058:2163 modules,
+61435 safe declarations,41925 theorems, only the3 permitted axioms.
+Root read the archived log and real ledger; no replay, comparator skipped.
+Digest3f17529fc462e708c23e692fcbf02d475d0dfd26f94bee144cf4e31a8a9aa0c4.
+Accepted finiteb80c13a and Matrix3778535 keep their separate scopes.
+
+All43 required files for the represented extensional quotient, actual
+Collection, all-ambient subset bound and fresh well-founded limit growth
+are now pinned as source in dee370bbda606d7bbeabd482b80feea6c9438090 on
+integration/TOP-2-full-c147-1845. Root and both independent peers read the
+full required chain. Run49384364745 is pending; no T13–17 delivery yet.
+Merge.actual/levelsAt/namesAt preserve the original six names, selected e,
+eight parameter slots and arbitrary internal widths. Same-cut T18 and
+RunProof remain explicit; no Motion/final claim. Queue9faef72f records this.
+
+
 Owner T2-Q; scope T13–T17; branch integration/TOP-2; status DOING.
 
 ## Accepted evidence and rules

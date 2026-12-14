@@ -359,3 +359,8 @@
   Queue race reread preserved COORD's new exact lower-consumer instructions.
 
 - T2-Q: finiteb80 and Matrix3778535 accepted exact combined gates; receipt7711897295 records inventories and limits. Preserve complete pending source notes while Fullce354 repairs actual JointFull diagnostics. Native19:34 failed before git; API backoff recovered19:40, main/root/tasks rules unchanged. No replay or budget increase.
+
+- T2-Q: checked Full7d7b705 all4 gates,run49382457331/artifact16804717058.
+  Preserved required43 source files and exact T13–17 candidate at dee370bb;
+  all independent reviews complete, full CI49384364745 pending. Queue9faef72f.
+  Native20:20 retry failed before git; remote work and exact audits continue.
