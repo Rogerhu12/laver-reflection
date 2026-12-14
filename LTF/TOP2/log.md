@@ -89,3 +89,16 @@
   module except LabelSyntax. Its only diagnostic was an ambiguous
   unqualified Holds in one rewrite list. Root changed just that token
   to B.Fm.Holds and submitted the minimal repair before further work.
+
+- T2-Q: root read the completed CI14 job and log: 0175646 passed all
+  library gates and both replays, artifact 16757716170, 1306 modules,
+  50545 safe declarations, 34140 theorems and only the three permitted
+  axioms. The final comparator remains skipped. A fresh partial clone
+  and native main pull at 13:36 verified unchanged rules at c28bca6;
+  the host then disconnected again.
+  The next independently reviewed batch records the actual unguarded
+  Coded universal-row obstruction and the complete-record guard that
+  preserves selected query law. It adds actual fresh output labels,
+  anchored finite intersections and exact bounded comparison. All new
+  row laws refer to the modified edge. The ten final-edge requests,
+  common rank histories and fixed high consumer remain open.

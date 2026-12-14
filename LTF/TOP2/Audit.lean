@@ -1,3 +1,16 @@
+import LTF.TOP2.LanguageExtension
+import LTF.TOP2.TagFresh
+import LTF.TOP2.TagCut
+import LTF.TOP2.TagMarker
+import LTF.TOP2.LabelCollect
+import LTF.TOP2.TagBoxes
+import LTF.TOP2.TagNoUniversal
+import LTF.TOP2.TagObstruction
+import LTF.TOP2.TagCoordinates
+import LTF.TOP2.TagRecord
+import LTF.TOP2.LanguageGuard
+import LTF.TOP2.LanguageGuardCut
+import LTF.TOP2.LanguageIntersections
 import LTF.TOP2.LanguageHistory
 import LTF.TOP2.InterfaceTag
 import LTF.TOP2.LabelSyntax
@@ -166,3 +179,51 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Interface.Tag.components
 #print axioms LTF.TOP2.LabelSyntax.sat_evaluator
 #print axioms LTF.TOP2.LabelSyntax.lookup
+
+/-! Complete-record guard, actual obstruction, and anchored intersections. -/
+#check LTF.TOP2.Extension.output
+#print axioms LTF.TOP2.Extension.output
+#check LTF.TOP2.TagFresh.available
+#print axioms LTF.TOP2.TagFresh.available
+#check LTF.TOP2.TagCut.law
+#print axioms LTF.TOP2.TagCut.law
+#check LTF.TOP2.TagCut.source
+#print axioms LTF.TOP2.TagCut.source
+#check LTF.TOP2.TagMarker.strict
+#print axioms LTF.TOP2.TagMarker.strict
+#check LTF.TOP2.LabelCollect.both
+#print axioms LTF.TOP2.LabelCollect.both
+#check LTF.TOP2.TagBoxes.compare
+#print axioms LTF.TOP2.TagBoxes.compare
+#check LTF.TOP2.TagBoxes.rows
+#print axioms LTF.TOP2.TagBoxes.rows
+#check LTF.TOP2.Interface.escape
+#print axioms LTF.TOP2.Interface.escape
+#check LTF.TOP2.Interface.noUniversal
+#print axioms LTF.TOP2.Interface.noUniversal
+#check LTF.TOP2.TagTruth.noRequests
+#print axioms LTF.TOP2.TagTruth.noRequests
+#check LTF.TOP2.TagCoordinates.ordered
+#print axioms LTF.TOP2.TagCoordinates.ordered
+#check LTF.TOP2.TagRecord.record_fresh
+#print axioms LTF.TOP2.TagRecord.record_fresh
+#check LTF.TOP2.Guard.replies
+#print axioms LTF.TOP2.Guard.replies
+#check LTF.TOP2.Guard.law
+#print axioms LTF.TOP2.Guard.law
+#check LTF.TOP2.Guard.active
+#print axioms LTF.TOP2.Guard.active
+#check LTF.TOP2.Guard.top
+#print axioms LTF.TOP2.Guard.top
+#check LTF.TOP2.GuardCut.oldTruth
+#print axioms LTF.TOP2.GuardCut.oldTruth
+#check LTF.TOP2.GuardCut.requests
+#print axioms LTF.TOP2.GuardCut.requests
+#check LTF.TOP2.Intersections.subrow
+#print axioms LTF.TOP2.Intersections.subrow
+#check LTF.TOP2.Intersections.intersection
+#print axioms LTF.TOP2.Intersections.intersection
+#check LTF.TOP2.Intersections.cutPA
+#print axioms LTF.TOP2.Intersections.cutPA
+#check LTF.TOP2.Intersections.rows
+#print axioms LTF.TOP2.Intersections.rows

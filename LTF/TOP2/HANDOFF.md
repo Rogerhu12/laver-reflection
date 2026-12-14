@@ -5,9 +5,10 @@ Status: DOING. No unconditional TOP-2 delivery or final equivalence.
 
 ## Rules, coordination and checked baseline
 
-Main and root README were reread remotely at 2026-12-14 12:25 UTC,
-unchanged at c28bca64892ab7a1ceb7cb9462b22888b868ab88. Last native fetch
-was 11:29 UTC; the later remote read is not described as a native pull.
+Main and root README were rechecked remotely at 2026-12-14 13:22 UTC.
+A recovered partial clone completed native git pull --ff-only origin main
+at 13:36 UTC, unchanged at c28bca64892ab7a1ceb7cb9462b22888b868ab88;
+README blob e62f246756f7f7c6f9f3c04f5b532c16b1c164e6 is unchanged.
 Root README, queue, tasks/next/H6.md, tasks/next/L1.md, the exact Top
 consumer and fixed-H6 obstructions have been read. Read new rule diffs
 after each subsequent pull or remote check.
@@ -24,7 +25,7 @@ exact new 6cb5ce3 tip and rebuilt the child, without force.
 Issue #1 coordinates common witnesses; root comment 7699574507 records
 the checked compatible dependency and the subsequent producer drafts.
 
-The latest fully checked dependency is
+A prior fully checked dependency is
 28d1cb7cbf3820ff0aa1ca82fc9584c9c6c003a8 on
 integration/TOP-2-records-1149. Run 49287026173, job 151644296193:
 build, independent statement, joint import, axiom audit, full module
@@ -39,11 +40,12 @@ run 49285402102, job 151638631712, artifact 16752770551; 1290 modules,
 passed run 49276903274, artifact 16749191370. These are conditional
 constructions. Passing a branch does not discharge the missing sources.
 
-At approximately 11:41 UTC shared temporary storage filled and the
-execution host became unavailable. Repeated terminal retries returned
-502. Verified Git blobs, trees, commits and exact-lease ref updates
-preserve all submitted work remotely. Resume native git when available;
-do not cancel pending replays or delete others' files.
+The execution host recovered at 13:31 UTC. A fresh partial clone was
+created under /tmp, main was pulled at 13:36 and integration/TOP-2 was
+fetched and checked out. The workspace remained full; no other files
+were deleted. The host subsequently became unavailable again. Verified
+Git blobs, trees, commits and exact-lease ref updates preserve the work.
+Resume native git when available; retain pending complete replays.
 
 ## Exact consumer and compatibility
 
@@ -155,7 +157,7 @@ Comprehension at each model of the original eight-slot context.
 Source.closed and Source.laws prove R05 and the four Typed laws.
 Source.presented lowers the six-witness assignment and obtains its seed
 from the first typed witness. Source.components uses exactly context6.
-These modules compiled in CI12; complete combined replay is pending.
+These modules are included in the fully checked CI14 revision.
 
 ## Finite Tag producer replacing the full code scheme
 
@@ -181,7 +183,7 @@ eight parameters. input builds its quotient, Reading and supportOfTen;
 components uses the original six witnesses and Premises. It assumes
 neither padded Rows, arbitrary comprehension, a preselected Reading,
 nor global nonemptiness. For TOP-3 Display the three formula equalities
-are reflexive. This finite producer compiled in CI13; complete combined replay is pending.
+are reflexive. This finite producer is included in the fully checked CI14 revision.
 
 ## Actual record syntax, finite edges and signs
 
@@ -265,7 +267,7 @@ their observations has not been proved. The next substantive task is
 a legal same-trial construction forcing that comparison, together
 with actual source rows/finite requests, not a restatement of View or
 Readback as an assumed package. No single bounded table is asserted
-to cover an unbounded run. This history refinement compiled in CI13; complete combined replay is pending.
+to cover an unbounded run. This history refinement is included in the fully checked CI14 revision.
 
 ## Current integration and remaining obligations
 
@@ -309,3 +311,62 @@ failed: the rewrite token Holds could name B.Fm.Holds or Arith.Holds.
 The root repaired that single token to B.Fm.Holds. This is the complete
 code change in the next revision; no new construction is mixed into
 the repair. Complete audit and replays still need that revision.
+
+## CI14 fully checked; complete-record guard candidate
+
+01756463578c9fabe7288a5c2bc7d7245c43eec7 is the latest fully checked
+primary revision. Run 49295085782, job 151672213811 passed build,
+independent statement, joint import, type/axiom audit, complete module
+replay and fresh entry replay. Root read the completed job and logs.
+Inventory: 1306 modules, 50545 safe declarations, 34140 theorems;
+only Quot.sound, Classical.choice and propext. Artifact 16757716170.
+The final comparator was skipped. The final equivalence remains open.
+
+The following candidate has been independently reviewed but is not
+yet an accepted proof until its own Actions run completes.
+
+TagTruth.noRequests exposes a concrete incompatibility of the OLD
+unguarded Coded reader. The selected query law provides a truth visit.
+Its visit checks the cell's cut slot but not its seventh field.
+TagMarker.strict obtains a positive first marker from actual row
+pairing. TagTruth.replacement then retains the true visit while
+replacing that seventh field by zero, producing an OLD universal row.
+Interface.escape uses the actual ten raw tests to exclude any universal
+row. Thus G.Rows plus those ten requests cannot hold for this unguarded
+Coded.old component. This is not a statement about every TOP-1 Display.
+
+TagCoordinates proves the original internal orbit comparison.
+TagRecord.record_fresh uses the actual trial and complete history to
+show that a genuine record cannot be old. Guard.guarded adds that
+original record test to the truth branch. It retains the answer time,
+all eight parameters and copy formula. Guard.read/replies/law prove
+equivalence at the original selected record and query law; Guard.top
+still requires trim, well-foundedness, inclusion, invariance and TOP
+for the NEW edge. No old edge law is silently transferred.
+
+Extension.output constructs an actual fresh label for each query of
+one FIXED INDEPENDENT PA formula T, with unbounded original input x.
+The fresh seven-entry cell, actual trial descriptor and original
+parameter code are used. GuardCut.oldTruth eliminates the defective
+old truth branch. GuardCut.fromCut consumes R04 for this NEW extended
+edge, not R04 for the prior edge.
+
+Intersections constructs finite internally coded intersections of
+primitive edges/ranges. An active old composite must contain an actual
+old primitive anchor, rather than merely a nonempty mask. classify,
+subrow and below retain that anchor. Union of masks supplies the exact
+new-edge R04; rows supplies the fixed independent T slices. This does
+not justify setting T to the ten-test program of the resulting edge:
+that semantic dependency remains to be solved.
+
+TagBoxes.compare collects a candidate bound B before an observation
+bound X for all bounded query/parent choices and all candidates below B.
+Its finite PA tables have an exact global-row comparison. Passing a
+candidate certifies its entire row; existence of a passing candidate is
+not automatic, and no algorithmic bound is claimed.
+
+TOP-3 issue comments 7700596854, 7700920887 and 7701151566 were read.
+Its finite Scheme retains all actual sources, same ranks and positive
+Forward tests. Its original-host branch retains the actual trial bound.
+Neither reports unconditional high. Preserve the shared six witnesses
+and do not treat an alternative Display as the fixed H6 consumer.
