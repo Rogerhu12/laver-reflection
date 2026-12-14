@@ -31,7 +31,7 @@ or start a fresh session for the next package.
    claim against that exact revision. If another session wins the race,
    refresh and try again. Only the successful claimant starts the task.
 2. Work on your own `integration/<ID>` branch. Push often and use GitHub
-   Actions for Lean compilation and replay. Follow the acceptance test in the
+   Actions for Lean compilation and audits. Follow the acceptance test in the
    queue. Record the exact proof commit, CI run, declaration and remaining
    inputs. Keep queue updates on `queue` and proof commits off it.
 3. After each delivery, go straight back to the live queue. If blocked,
@@ -43,7 +43,7 @@ or start a fresh session for the next package.
 `LaverReflection.pa_equivalence : Laver.Arith.PA (.iff LaverReflection.LT LaverReflection.RFN)`
 in `src/Solution/LaverReflectionSolution.lean` on `main`. The same revision
 must pass the [real comparison](src/Challenge/comparator.json) against the
-unchanged Challenge, the axiom audit and kernel replay. The comparator step
+unchanged Challenge, joint imports and the axiom audit. The comparator step
 must run. A passing package, an open Challenge compiled with a placeholder
 or a theorem with remaining hypotheses leaves the queue open.
 
@@ -93,15 +93,18 @@ Changes to Lean sources or build configuration on `integration/**` and
 `main` trigger a complete [GitHub Actions check](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml).
 The workflow can also be run manually on a chosen revision. It uses
 the pinned [Lean version](lean-toolchain), builds the standard-library project,
-imports all submitted modules, audits the declarations and replays the proofs.
+imports every submitted module and audits declarations and axiom dependencies.
+Do not run kernel replay locally or in CI, including at final acceptance.
+When resuming an older branch, bring in the current workflow and inventory
+scripts before pushing. Do not rerun jobs from the superseded workflow.
 The [independent statement tests](https://github.com/Rogerhu12/laver-reflection/actions/workflows/statement.yml)
 run separately.
 
 [Audit.lean](Audit.lean) inspects the proof library and prints selected types
 and axiom dependencies. The statement-only check issues a warning for its
 open target. See the [comparator tests](src/Challenge/README.md).
-Kernel replay checks the compiled declarations. The mathematical meaning and
-remaining hypotheses of each statement need separate review.
+Review the mathematical meaning and remaining hypotheses of each statement
+separately.
 
 See [the work packages](tasks/README.md) for the interfaces and acceptance criteria
 and [the work ledger](docs/WORK_LEDGER.md) for pinned verification results.

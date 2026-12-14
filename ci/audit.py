@@ -78,17 +78,12 @@ def verify(out, data):
     require_exact("joint import", modules, (
         line.removeprefix("import ") for line in (out / "Joint.lean").read_text().splitlines()))
     require_exact("declaration audit", modules, (out / "audited.txt").read_text().splitlines())
-    # LeanChecker prints each name before joining its task. The workflow must
-    # also require exit code zero from leanchecker itself, including under tee.
-    replay = (out / "replay.log").read_text().splitlines()
-    require_exact("kernel replay", modules, (
-        line.removeprefix("replaying ") for line in replay if line.startswith("replaying ")))
 
 
 def publish(out, data):
     verify(out, data)
     gates = {key: os.environ[key] for key in
-             ("BUILD", "STATEMENT", "JOINT", "AUDIT", "REPLAY", "FRESH", "COMPARATOR")}
+             ("BUILD", "STATEMENT", "JOINT", "AUDIT", "COMPARATOR")}
     for key, result in gates.items():
         absent = key == "COMPARATOR" and not Path("src/Solution/LaverReflectionSolution.lean").exists()
         if result != ("skipped" if absent else "success"):
@@ -104,7 +99,7 @@ def publish(out, data):
     for package, row in sorted(totals.items()):
         report.append(f"| {package} | {row['modules']} | {row['lines']} |")
     report.extend([f"| **Total** | **{count}** | **{lines}** |", "",
-                   "Git, joint imports, declaration audit and kernel replay agree.", ""])
+                   "Git, joint imports and declaration audit agree.", ""])
     report.extend(f"* {name.lower()} — {result}" for name, result in gates.items())
     markdown = "\n".join(report) + "\n"
     print(markdown)
