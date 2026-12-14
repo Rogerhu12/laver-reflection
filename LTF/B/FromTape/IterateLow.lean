@@ -69,17 +69,23 @@ private theorem implementationSyntax :
 private theorem targetSyntax : target = OperationSyntax.addition 3 0 1 2 :=
   OperationSyntax.additionEq (0 : Fin 3) 1 2
 
+private theorem impCongr {p q r s : Formula} (a : p = q) (b : r = s) :
+    imp p r = imp q s := by
+  cases a
+  cases b
+  rfl
+
 private theorem indexPair {σ τ : Nat → Nat} {p q r s : Formula}
     (a : Body.Witness.Index.indices σ p = Body.Witness.Index.indices τ q)
     (b : Body.Witness.Index.indices σ r = Body.Witness.Index.indices τ s) :
     Body.Witness.Index.indices σ (conj p r) = Body.Witness.Index.indices τ (conj q s) :=
-  congrArg Formula.neg (congrArg2 Formula.imp a (congrArg Formula.neg b))
+  congrArg Formula.neg (impCongr a (congrArg Formula.neg b))
 
 private theorem indexImp {σ τ : Nat → Nat} {p q r s : Formula}
     (a : Body.Witness.Index.indices σ p = Body.Witness.Index.indices τ q)
     (b : Body.Witness.Index.indices σ r = Body.Witness.Index.indices τ s) :
     Body.Witness.Index.indices σ (imp p r) = Body.Witness.Index.indices τ (imp q s) :=
-  congrArg2 Formula.imp a b
+  impCongr a b
 
 private theorem indexAll {σ τ : Nat → Nat} {p q : Formula} (i j : Nat)
     (h : Body.Witness.Index.indices (Body.Witness.Index.atBinder i σ) p =
