@@ -200,7 +200,7 @@ theorem priceAt (full : ClosedInputs ps) (hp : Fm.all i p ∈ ps)
     intro j hj
     by_cases e : j = i
     · rw [setAt,if_pos e]
-      exact separate i u
+      exact Raw.separate i u
     · rw [setAt,if_neg e]
       change name (θ j) ≠ name u
       intro same
@@ -215,7 +215,7 @@ theorem priceAt (full : ClosedInputs ps) (hp : Fm.all i p ∈ ps)
     exact C.shiftedAt code r corr e
   refine price (P := P) (yes := positive ps pos) (request := request ps neg)
     (a := address (.all i p) θ) (body := neg (bodyCode i p θ))
-    R x ly (separate i u) (fun edit => (C.offAt code agree edit).2.mp)
+    R x ly (Raw.separate i u) (fun edit => (C.offAt code agree edit).2.mp)
     choose read (C.keep room full ha root) lift ?_
   rw [positiveAt pos (cmd hp θ)]
   exact split

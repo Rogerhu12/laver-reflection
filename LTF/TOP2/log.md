@@ -286,3 +286,9 @@
   1419 modules / 52873 safe declarations / 35863 theorems, three allowed
   axioms. Root retrieved the complete archived log and verified the real
   ledger (separate from its toy unit tests). No replay; comparator skipped.
+
+- T2-Q: CI36 compiled seven new core modules. Repair only Raw.separate
+  shadowing, closeNames parsing, finite evaluation/congruence and the
+  abstract fixed-matrix projection. No new IsPA input or budget change.
+  Isolated Matrix e899637 submits original extensionality on pending
+  T3 f08a9b2. Queue fd88136b and native c6d2aec README/task diff read.

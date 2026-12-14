@@ -79,7 +79,7 @@ theorem seedAt (η : Fin 33 → M) (k : M) :
 variable (ps : List Fm) (ρ : Fin 8 → M)
 
 theorem actual (bad : SatCtx (base ρ) I.Schedule.bad) (k : M) :
-    ∃ (η : Fin 33 → M) u, sat η slots.checked ∧
+    ∃ η : Fin 33 → M, ∃ u, sat η slots.checked ∧
       Good Trial.cover ρ (η 32) (pack (input η)) ∧ lt (amount ps ρ k k) (η 32) ∧
       (∀ i, le i (S (η 32)) → ∃ t, HeadM (η 26) (η 27) (η 29) i t ∧
         lt t (η 26) ∧ lt (η 21) t ∧ lt (depth ps ρ k) t ∧

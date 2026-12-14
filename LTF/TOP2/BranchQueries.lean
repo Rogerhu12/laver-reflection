@@ -29,15 +29,25 @@ theorem casesOfScheme {z : ZAx} {ss rs : List Fm} (h : z ∈ schemes ss rs) :
   · obtain ⟨p,hp,rfl⟩ := List.mem_map.mp f
     exact .inr ⟨p,hp,rfl⟩
 
+/-- Keep the matrix variable abstract while projecting the six proofs.
+In particular the kernel does not need to evaluate the closed stage
+separation sentence to find a head constructor. -/
+private theorem firstSix (P : Fm → Prop) (a b c d e f : Fm) (ss : List Fm)
+    (h : ∀ q ∈ a :: b :: c :: d :: e :: f :: ss, P q) :
+    P a ∧ P b ∧ P c ∧ P d ∧ P e ∧ P f :=
+  ⟨h a (.head _),
+   h b (.tail _ (.head _)),
+   h c (.tail _ (.tail _ (.head _))),
+   h d (.tail _ (.tail _ (.tail _ (.head _)))),
+   h e (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))),
+   h f (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))⟩
+
 theorem allCuts {α : Type} {r : α → α → Prop} (ss : List Fm)
-    (h : ∀ q ∈ queries ss, B.Valid r (ZAx.sep q).form) : Five r ∧ Previous r := by
-  have d := h _ (.head _)
-  have k := h _ (.tail _ (.head _))
-  have c := h _ (.tail _ (.tail _ (.head _)))
-  have s := h _ (.tail _ (.tail _ (.tail _ (.head _))))
-  have g := h _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))
-  have p := h _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))
-  exact ⟨⟨d,k,c,s,g⟩,p⟩
+    (h : ∀ q ∈ queries ss, B.Valid r (ZAx.sep q).form) : Five r ∧ Previous r :=
+  let u := firstSix (fun q => B.Valid r (ZAx.sep q).form)
+    (.neg (.mem 0 1)) restrict.body (B.EmbeddingFormula.subset (m := 2) 0 1).body
+    subsets.body onGraph.body previous.body ss h
+  ⟨⟨u.1,u.2.1,u.2.2.1,u.2.2.2.1,u.2.2.2.2.1⟩,u.2.2.2.2.2⟩
 
 def entries (ss rs : List Fm) := ZAx.pair :: schemes ss rs
 
@@ -73,6 +83,7 @@ theorem realized (ss rs ps : List Fm) (ρ : Fin 8 → M)
   exact ⟨t,f,p,pairs,empty,law,a⟩
 
 #print axioms casesOfScheme
+#print axioms firstSix
 #print axioms allCuts
 #print axioms consequences
 #print axioms realized

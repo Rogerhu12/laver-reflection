@@ -96,7 +96,7 @@ theorem align (p : Fm) :
 theorem closed (p : Fm) (θ : Nat → M) (quiet : ∀ i, p.free i = false) :
     Match (fun _ _ => False) (num p.code) (run p θ) := by
   apply align p _ (name ∘ θ)
-  · exact fun i j _ => (separate i (θ j)).symm
+  · exact fun i j _ => (Raw.separate i (θ j)).symm
   intro i hi
   rw [quiet i] at hi
   contradiction

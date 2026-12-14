@@ -34,7 +34,7 @@ def conditions : Scoped 6 :=
   eight (limit 1) (limit 2) (aboveOmega 1) (mem 1 2)
     (rankStage 1 3) (rankStage 2 4) (mem 3 4) (mapsTo 5 3 4)
 
-def goal : Fm := Picks.seal [1,2,3,4,5] conditions.body
+def goal : Fm := Picks.closeNames [1,2,3,4,5] conditions.body
 
 def terms (φ : Nat → Term 8) :=
   Picks.fill [1,2,3,4,5] conditions.body φ

@@ -152,7 +152,11 @@ Schemes supplies exact arithmetic Runs certificates for original scheme7
 separation and scheme8 replacement. Queries fixes the six actual Five/
 Previous matrices, pairing and optional separation/replacement lists.
 Its realized theorem concerns all operations on one quotient; the Late
-supplier is explicit. All eighteen new core modules need their own CI.
+supplier is explicit. CI36 c6d2aec (run49355707902/job151888822121) compiled Dispatch,
+Cells/Loaded, Bill/Roots, Square and Schemes. This patch repairs its six
+root diagnostics and the same downstream name shadowing. Statements and
+default budgets are preserved; DispatchPA retains Ops-only signatures.
+Complete acceptance remains pending.
 
 ## Isolated joint work and remaining mathematical obligations
 
@@ -184,3 +188,10 @@ Continue with actual finite Signed and positive set/rank supply, same-table
 Rows/SetExt, the original common ranks and Motion/act. Then discharge the
 unchanged high and actual T13–T17 consumer. Neither T13–T17 nor the final
 PA equivalence is delivered.
+
+Queue fd88136b was read; our row update is 20691b56. IE-FIX owns both
+conversions and COORD the remaining integration rows. Native pull to
+c6d2aec changed no root/task README. Isolated candidate e89963714c86a19cb2b82de666906dd60610dd99
+on integration/TOP-2-matrix-1815 adds four-step original Matrix
+extensionality and its Wire occurrence consumer to pending T3 f08a9b2.
+No T3 source changed. This is distinct from Full and needs exact CI.

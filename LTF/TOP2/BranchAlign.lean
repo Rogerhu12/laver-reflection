@@ -21,7 +21,7 @@ open LTF.A.Model
 open LTF.B (Fm)
 open LTF.B.Fm (setAt)
 open LTF.LA2.Checker (equal opposite arrow quant)
-open LTF.TOP2.Branch.Raw (binder name run compile separate)
+open LTF.TOP2.Branch.Raw (binder name run compile)
 variable {M : Type} [Ops M] {X Y d a b : M}
 
 def Cell (X Y i j : M) := (i ≠ X ∧ i = j) ∨ (i = X ∧ j = Y)
@@ -91,7 +91,7 @@ theorem Fixed.compileAt {C : M → Prop} (f : Fixed d (name Y) C)
     intro j hj
     by_cases e : j = i
     · rw [setAt,if_pos e]
-      exact separate i Y
+      exact Raw.separate i Y
     · rw [setAt,if_neg e]
       exact fresh j (by simp [Fm.free,e,hj])
 
@@ -133,7 +133,7 @@ private theorem align {C : M → M → Prop} {i : Nat}
           simp only [setAt,g]
       rw [same]
       exact f.shadow r
-    · refine f.under l r (binderNe e) (separate k Y)
+    · refine f.under l r (binderNe e) (Raw.separate k Y)
         (ih _ _ ?_ ?_ (rightOperand l) (rightOperand r))
       · intro j
         by_cases h : j = k
@@ -165,12 +165,12 @@ theorem Renaming.instanceAt {C : M → M → Prop} {i : Nat}
     · simp only [setAt,if_pos h]
       exact .inr ⟨rfl,rfl⟩
     · simp only [setAt,if_neg h]
-      exact .inl ⟨(separate i (θ j)).symm,rfl⟩
+      exact .inl ⟨(Raw.separate i (θ j)).symm,rfl⟩
   · intro j e
     by_cases h : j = i
     · exact h
     · rw [setAt,if_neg h] at e
-      exact (separate i (θ j) e.symm).elim
+      exact (Raw.separate i (θ j) e.symm).elim
 
 #print axioms Fixed.compileAt
 #print axioms Renaming.instanceAt

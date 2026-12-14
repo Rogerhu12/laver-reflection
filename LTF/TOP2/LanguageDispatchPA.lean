@@ -97,8 +97,17 @@ private theorem respect (f : Pick) (a c : M) (θ η : Nat → M)
   have eq := Compile.congrAddress (source f) h
   have out : result f θ a = result f η a := by
     cases f with
-    | plain p => exact determined eq
-    | instanceOf x p => exact determined (sameInstance eq (counter a))
+    | plain p =>
+      change run p θ = run p η
+      exact congrCompile p (φ := name ∘ θ) (ψ := name ∘ η)
+        (fun j hj => congrArg name (h j hj))
+    | instanceOf x p =>
+      change run p (setAt θ x (counter a)) = run p (setAt η x (counter a))
+      rw [atUpdate,atUpdate]
+      apply congrCompile
+      intro j hj
+      have e := h j (by simp only [source,span]; omega)
+      simp only [setAt,Function.comp_apply,e]
   rw [matchAt,matchAt,eq,out]
 
 private def row (f : Pick) (d : Nat) : Form (10+d) :=

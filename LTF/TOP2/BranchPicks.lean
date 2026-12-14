@@ -34,15 +34,16 @@ theorem evalPut (i : Nat) (p : Fm) (φ : Nat → Term 8) (ρ : Fin 8 → M) :
   funext j
   by_cases e : j = i
   · simp only [eval,put,setAt,if_pos e,atChallenge,atPos]
+    <;> rfl
   · simp only [eval,put,setAt,if_neg e]
 
-def seal : List Nat → Fm → Fm
+def closeNames : List Nat → Fm → Fm
   | [], p => p
-  | i :: xs, p => exF i (seal xs p)
+  | i :: xs, p => exF i (closeNames xs p)
 
 def fill : List Nat → Fm → (Nat → Term 8) → Nat → Term 8
   | [], _, φ => φ
-  | i :: xs, p, φ => fill xs p (put i (seal xs p) φ)
+  | i :: xs, p, φ => fill xs p (put i (closeNames xs p) φ)
 
 theorem untouched (xs : List Nat) (p : Fm) (φ : Nat → Term 8) (j : Nat)
     (off : j ∉ xs) : fill xs p φ j = φ j := by
@@ -93,7 +94,7 @@ theorem pick (s : Traced v (Has Q θ (exF i p))) :
   exact more.map (fun _ _ h => ⟨h.1.1,h.2⟩)
 
 theorem unpack (xs : List Nat) (p : Fm) (ρ : Fin 8 → M) (φ : Nat → Term 8)
-    (s : Traced v (Has Q (eval φ ρ) (seal xs p))) :
+    (s : Traced v (Has Q (eval φ ρ) (closeNames xs p))) :
     Traced v (Has Q (eval (fill xs p φ) ρ) p) := by
   induction xs generalizing φ with
   | nil => exact s
@@ -101,7 +102,7 @@ theorem unpack (xs : List Nat) (p : Fm) (ρ : Fin 8 → M) (φ : Nat → Term 8)
     rw [fill]
     apply ih
     rw [evalPut]
-    exact pick (i := i) (p := seal xs p) s
+    exact pick (i := i) (p := closeNames xs p) s
 
 theorem unpair (s : Traced v (Has Q θ (andF p q))) :
     Traced v (Has (Has Q θ p) θ q) := by
