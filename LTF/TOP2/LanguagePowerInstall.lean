@@ -63,7 +63,7 @@ theorem install (tbl : Certified c g p v d) (high : lt d H)
   have eq := same _ (zero_le _)
   have top := u'.front.bound (zero_le _)
   have lim : lt (T.action q (o.col (num 0))) s := by rw [← eq]; exact top
-  have fixed := P.fixed (oldOk g early) ret.witness.row
+  have fixed : P.push q (P.push j a) = P.push j a := P.fixed (oldOk g early) ret.witness.row
   have atA : Env.At d b u'.arg (num 4) (P.push j a) := by
     have was := (tr.later path).kept (num 4) (ne (by decide)) (ne (by decide)) _ src
     have moved : Env.At d b ((Env.slots (finite g p) d).push q o.arg) (num 4)

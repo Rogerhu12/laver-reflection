@@ -348,3 +348,11 @@
   by root and independently reviewed by both peers. They supply the exact
   original T13–17 front as a source candidate; full exact CI is still needed.
   The actual counter e remains, same-cut T18/RunProof are explicit.
+
+- T2-Q: run49384364745 failed at BranchMerge.sym relation inference,
+  GatherInstall's original endpoint inference, PowerInstall's push notation.
+  Three minimal fixes reviewed by root and both peers; no changed premise,
+  formula, budget or gate. Exact original-context review also found that
+  FullInput.retained is stronger than Top.top's represented/qualified context.
+  The current front is a retained-failure consumer, not completed original
+  T13–17. The missing actual context conversion is being investigated.

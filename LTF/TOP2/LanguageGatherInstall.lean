@@ -97,8 +97,8 @@ theorem install (tbl : Certified c g p v d) (high : lt d H)
   have prior : (verdict c g p v high r).pos a₀ :=
     (matrixAt_iff high sub.2 a₀).mp
       (unchanged (w := w) (u := u) (o := o) high sub.2 ret room size same yes)
-  exact fullSync (w := a₀) (u := a₁) tbl high sub.2 ok wide small rfl rfl
-    (synced (o := o) tr ret src inputAt e atZ eq arg fv off fz) prior
+  have rel := synced (w := w) (u := u) (o := o) (f := f) tr ret src inputAt e atZ eq arg fv off fz
+  exact fullSync (w := a₀) (u := a₁) tbl high sub.2 ok wide small rfl rfl rel prior
 
 #print axioms synced
 #print axioms install

@@ -79,3 +79,9 @@ is not inherited from7d7b705. All exact gates remain.
 | LanguagePowerPaid | de061bc8581cb12ed87fa87a6c01d2618c952747 |
 | LanguageMergeSupply | 313b844dd3e9ea960ec802bde278568d3b569083 |
 | LanguageMergeFront | c1c8c3a534a71efa14378f49e3111d53957b11de |
+
+### Minimal repairs after run49384364745
+
+- BranchMerge: 684a2aefd57d87962453186a2244518931d52ada
+- LanguageGatherInstall: d3aa772f1779e95e31c67cf052c2858ed0149c96
+- LanguagePowerInstall: e1f0120caff69e71725770aa8e6aff67b94754e0

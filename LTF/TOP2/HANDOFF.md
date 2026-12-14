@@ -48,9 +48,12 @@ not assumed.
 The translated Common.goal is signed on the SAME extended tape. Its five
 counterexample names, including the actual e, are fixed before K. The same
 six names and arithmetic wrapper supply the original widths and tables.
-LanguageMergeFront states literal T13–T17 with no additional theorem
-premises. This enlarged tree still needs all four exact gates; no completed
-delivery is claimed.
+LanguageMergeFront proves the five table-shaped sequents in the material
+FullInput.retained failed-trial context. That context differs from the
+original Top.top represented/qualified context. An actual conversion or
+accepted same-context joint consumer remains necessary for original T13–17
+delivery. Compiler success alone will NOT complete this assignment.
+The whole enlarged tree still needs all four exact gates.
 
 Merge.actual = Merge.display [] [] [] [].
 Merge.levelsAt = Branch.levels Merge.actual (Merge.fixedTerms 4).
@@ -78,3 +81,12 @@ failed at exec-server502 before git; no successful pull is claimed.
 Remote19:40 main9220719, root61f174c8 and tasks24cf9e5 were unchanged.
 Queue6d1ce1e and issue1 through7712479926 were read. Later RULES Matrix
 drafts are not imported here. All original ownership and goals remain.
+
+## Latest repair and rules check
+
+Run49384364745 at dee370bb built all seven Power comparison files and
+Collection's raw return core. Four root errors in three files were only
+relation/endpoint inference and the definitionally equal push notation.
+Three minimal patches were independently reviewed, preserving all statements.
+Native20:28 pull again failed before git. Remote public main9220719,
+root README61f174c8 and tasks24cf9e5 were rechecked unchanged.

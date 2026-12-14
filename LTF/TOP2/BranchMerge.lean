@@ -77,7 +77,7 @@ theorem matching (e : Same r x y) : MatchRow r (Same r) x y := by
   exact fun _ _ h => h.mono (fun _ _ k => introSame k)
 
 theorem sym (e : Same r x y) : Same r y x := by
-  refine inductionAt L.rows L.flip refl ?_ e
+  refine inductionAt (R := fun a b => Same r b a) (x := x) (y := y) L.rows L.flip refl ?_ e
   exact fun _ _ h => introSame ⟨h.2,h.1⟩
 
 theorem trans (e : Same r x y) (f : Same r y z) : Same r x z := by
