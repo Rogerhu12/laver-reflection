@@ -28,3 +28,54 @@ These new source modules are unaccepted until the entire candidate passes.
 - LanguageTwo.lean: 43012d6fd7e9423647fbd5e6da0082d3c52713bd
 
 BranchColumns and BranchLeastStage are exact accepted4a22e8c sources with the namespace fixes. The other seven primary modules inherit their accepted proofs, but their full joint tree still needs its own gates. Older Full dependency sources and repairs are retained in Git atce354530e9e1590c006d626fa448d6bc73a93909. Other raw development notes are at primary4b500e0aad088bbc41500a28d8591ba2ad690ba0, LTF/TOP2/drafts; they are not accepted modules here.
+
+## Same-trial extensional front: pending exact CI
+
+Required43-file candidate; read and independently reviewed. Acceptance
+is not inherited from7d7b705. All exact gates remain.
+
+| Module | Draft blob |
+| --- | --- |
+| BranchCollect | 3f10223c39752f2802be82d2ec12b566e3634b1a |
+| LanguageGatherTrack | 18ca5101c2945edf3348da2ddf29215fdd4a11aa |
+| LanguageGatherReturn | 8a3dcb1e56fd7a9b2a9644bc224e2a8092d16691 |
+| LanguageGatherInstall | 99fa7c6f35c331c69f790e87d7ba00600772142c |
+| LanguageGatherCommand | e0020c9d60a81cbf51081f7c311f8a4bb697e08d |
+| LanguagePowerEdge | 43e1114085177fd5922900dedddf8e64c467a692 |
+| LanguagePowerLink | b0665056e86a8ff543b9a70d0f200bbc00d841a7 |
+| LanguagePowerFree | 77a617ba72ca97527ea25c97bae0897d486a3928 |
+| LanguagePowerBinary | f71ef5718e9f0aaf2577204ad873f13557ac201f |
+| LanguagePowerBridge | 0456a1dc03619e335e9bb83ced94571be8d8b1dc |
+| BranchMerge | bd06b9b561d14567f66ca7e724d513429212eefb |
+| BranchMergeFormula | e3e4c50701abe294c3c0409b5e973b81cc954b65 |
+| BranchMergeCuts | df053534088681fb70cdf89e385220a593ff9a99 |
+| BranchMergeWorld | c52408a7134c8eca0b736e4e70e1515c14515411 |
+| BranchMergeRows | 8fd9bdb241bc79e63061b7d6982f0a526a3f857b |
+| BranchMergePull | 278f6b746917aea9c1d7706519609c2f15a274ad |
+| BranchMergeSeparation | abd775444ee6b9deb5036eca48d0c8f2fc76e03c |
+| LanguageMergeRead | d6ca06620c28d602a3b3adeb92d14fae9a7c2381 |
+| LanguageMergeStream | df08fb0a6c885dbff1c83c5aff7848f20888033b |
+| LanguageMergeStart | aab1388ec2df79a8529f28383cba7b20e8e10323 |
+| LanguageMergeSelect | 30a28e5e36389fe596b5bab3c97164bfc057aafc |
+| BranchMergeCollect | 589d255666d705a3f0117c0c35da0cf012f4f0a8 |
+| LanguageGatherPaid | 29664eea21306278cfacd8fc16a4a97d274042f8 |
+| LanguageGatherList | 45fa4ad980976502b1be3dd91632ab90ec22c83b |
+| LanguagePowerCarry | 6f5ef1a9b9f056e0d613680cee055ed685979734 |
+| LanguagePowerCompare | 7aa1f2a000ba9b8c5b3d296d9df4503478dc7c88 |
+| LanguagePowerWatch | daf532e0f65e6a2735da36915cd93a2266f3e529 |
+| LanguagePowerLogic | f016c03c6c1da17d63cef616062905409cb153d0 |
+| BranchPower | ad6c0a191f4e14955282adec29c9d86bba88441b |
+| BranchGrowBound | c3f68e7ff933ae7de4f326bc1c7f4a10d761a3b4 |
+| BranchGrowWell | bd637797da2605fc32b33f634cfea73678c59a6c |
+| BranchGrowOrder | 2dfa1fc83b6e4b84d5e1e2b6dd6cbb059d53bbbf |
+| BranchGrowTick | 0a02b53428e6fb81ae287850fd8ac1caf2b331f8 |
+| BranchGrowFormula | e72601767f958bdd2979057acf0d85c72e22ca2d |
+| BranchGrowInfinity | 5273ab0690e111265537925d72746a1e7a8385e7 |
+| BranchGrowLimit | d8d10cb8b40745ca9d5e9cfe009d4bd7eae78396 |
+| BranchGrowUpper | 21a4912bb06a529f2e1fee6a6c2ab89add790b28 |
+| LanguagePowerReject | cba98a831b3224053c4e46dc6755becd1a5287e6 |
+| LanguagePowerInstall | 3467fa0c56b861f3e05672ad65a00fedfefaf611 |
+| LanguagePowerCommand | 5077996fad3271266de5f262d8d63bb5b8540558 |
+| LanguagePowerPaid | de061bc8581cb12ed87fa87a6c01d2618c952747 |
+| LanguageMergeSupply | 313b844dd3e9ea960ec802bde278568d3b569083 |
+| LanguageMergeFront | c1c8c3a534a71efa14378f49e3111d53957b11de |

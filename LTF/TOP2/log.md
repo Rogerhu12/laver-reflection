@@ -340,3 +340,11 @@
   Valid endpoint binders in Blocks/PathCommand. Split the six name cases
   and bind w,z,path,no; statements, costs, default budgets and gates remain.
   Exact repaired tree requires fresh complete CI. Full ce354 remains accepted.
+
+- T2-Q: retrieved full run49382457331 and actual ledger for7d7b705:
+  four applicable gates passed,2163/61435/41925, three permitted axioms,
+  artifact16804717058, no replay, comparator skipped; receipt7712641350.
+  All43 required same-tape Merge/Collection/Power/growth files were read
+  by root and independently reviewed by both peers. They supply the exact
+  original T13–17 front as a source candidate; full exact CI is still needed.
+  The actual counter e remains, same-cut T18/RunProof are explicit.

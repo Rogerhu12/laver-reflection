@@ -1,3 +1,4 @@
+import LTF.TOP2.LanguageMergeFront
 import LTF.TOP2.LanguageUniform
 import LTF.TOP2.LanguageFixed
 import LTF.TOP2.BranchInductive
@@ -932,3 +933,31 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Branch.FirstTwo.Initial.pairBound
 #print axioms LTF.TOP2.Branch.FirstTwo.Initial.history
 #print axioms LTF.TOP2.Branch.FullInput.Nested.produce
+
+/-! Actual extensional table-front candidate. -/
+#check LTF.TOP2.Branch.Merge.Base.extensional
+#print axioms LTF.TOP2.Branch.Merge.Base.extensional
+#check LTF.TOP3.Command.Heredity.Expiry.Gather.paidAll
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Gather.paidAll
+#check LTF.TOP3.Command.Heredity.Expiry.Power.paid
+#print axioms LTF.TOP3.Command.Heredity.Expiry.Power.paid
+#check LTF.TOP2.Branch.Merge.Base.power
+#print axioms LTF.TOP2.Branch.Merge.Base.power
+#check LTF.TOP2.Branch.Grow.boundAt
+#print axioms LTF.TOP2.Branch.Grow.boundAt
+#check LTF.TOP2.Branch.Merge.Base.upper
+#print axioms LTF.TOP2.Branch.Merge.Base.upper
+#check LTF.TOP2.Branch.Merge.actualFront
+#print axioms LTF.TOP2.Branch.Merge.actualFront
+#check LTF.TOP2.Branch.Merge.T13
+#print axioms LTF.TOP2.Branch.Merge.T13
+#check LTF.TOP2.Branch.Merge.T14
+#print axioms LTF.TOP2.Branch.Merge.T14
+#check LTF.TOP2.Branch.Merge.T15
+#print axioms LTF.TOP2.Branch.Merge.T15
+#check LTF.TOP2.Branch.Merge.T16
+#print axioms LTF.TOP2.Branch.Merge.T16
+#check LTF.TOP2.Branch.Merge.T17
+#print axioms LTF.TOP2.Branch.Merge.T17
+#check LTF.TOP2.Branch.Merge.build
+#print axioms LTF.TOP2.Branch.Merge.build
