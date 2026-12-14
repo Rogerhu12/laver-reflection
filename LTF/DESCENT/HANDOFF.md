@@ -6,6 +6,42 @@ and returns the original `Pieces.Origin (I.Instruction.zf (.var 0))`.
 The package audit checks each of the four exact `Case` types separately.
 There is no unconditional delivery, result on main or final comparison yet.
 
+## Handoff to D-R, 15 December 2026 (Taipei)
+
+Continue on `integration/DESCENT`. The coordinator has stopped editing the
+proofs. Confirm pickup under the public alias D-R in [issue 1](https://github.com/Rogerhu12/laver-reflection/issues/1)
+and follow the [shared queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md).
+The last checked proof revision [b70dcdc](https://github.com/Rogerhu12/laver-reflection/commit/b70dcdc223ab62cdf3a066017131c3cfa4c14918)
+passed [run 49337469685](https://github.com/Rogerhu12/laver-reflection/actions/runs/49337469685)
+in 38 seconds. The audit covered 1,455 modules and 52,399 safe declarations,
+including 35,559 theorems. The comparator was skipped. Use branch CI for
+compilation and repairs. Never run or re-enable kernel replay, including
+on historical commits. Earlier run descriptions below are historical only.
+
+* Start in `Focus.lean` with `MatrixSupply.offset`. Preserve `Need`,
+  `AtIndex` and the unique `ClosedInput` at the **same** failed trial.
+  Construct `Focused ρ m s t c`, including `Prepared C U`, the conditional
+  top tests when the index is used, and `U.MatrixAt t c`.
+* The open arithmetic step must carry the derived internal bounded
+  reading at `Words t v` to an actual witness for
+  `PrefixPA.Accept t c (num 0)`. Use the fixed input and record.
+  No unbounded supply of trials or surjectivity onto the entire
+  represented omega is available.
+* One lead, **not yet imported or checked here**, is
+  [6ef3e84](https://github.com/Rogerhu12/laver-reflection/commit/6ef3e84b45b529d1fb6448ffbf111b2583d702ab)
+  in TOP3. Check the numeral path, order, graph and arithmetic files,
+  especially `Numbers.existsAt`, `Numbers.members` and the arithmetic
+  operations, against `World.presentation` in `Adapter.lean`.
+  See also `SUPPLY.Output.invertMatrixExact` and `I.Translate.Internal.Reading`.
+  Share exact dependencies with T1-R, T2-Q and T3-R before changing
+  any common interface.
+* Deliver all four original cases in
+  [PieceZF](https://github.com/Rogerhu12/laver-reflection/blob/b70dcdc223ab62cdf3a066017131c3cfa4c14918/LTF/H6/PieceZF.lean#L78-L99),
+  including the arbitrary internal scheme inputs at tags 7 and 8.
+  Apply `Pieces.ZF.line` at H6, remove outstanding supply hypotheses and
+  record the exact declaration types and green SHA. The current count
+  of unconditional cases is **0/4**.
+
 ## Verified baseline
 
 [52e4d1e](https://github.com/Rogerhu12/laver-reflection/commit/52e4d1e2fe1bc21153ce2bfbd5931a04b3cbcb58)
