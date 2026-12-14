@@ -39,7 +39,8 @@ theorem shift : ∃ e v : M,
   have negative : Free.Negative (names (num 0)) (chart selector) (Paths.denial 4) v :=
     Free.negativeAll dz selected inner (Free.Intro.deny path)
   have oldSix : Lookup e (num 6) (num 1) := by
-    change Lookup (pair x (num 0)) (S (num 5)) (num 1)
+    change Lookup (pair x (num 0)) (num 6) (num 1)
+    rw [numeral 5]
     exact (Assignment.tail _ _ _ _).mpr (Assignment.nilValue _)
   have back : Assignment.Change v (num 6) (num 1) e :=
     ⟨oldSix,fun j different y hit => (SubstitutionEnv.away next.1 different).mp hit⟩

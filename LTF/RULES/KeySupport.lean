@@ -56,22 +56,22 @@ def Reads (p s k t : M) :=
       (mark p a e → lt d k ∧ bit t d) ∧
       (mark s a e → lt d k ∧ ¬ bit t d)
 
-theorem assemble (prefix p s : M)
+theorem assemble (prefixTable p s : M)
     (positive : ∀ a e, WF a → Assignment.Admissible (names h) e →
       mark p a e → SelfInner.Positive (names h) (chart selector) a e)
     (negative : ∀ a e, WF a → Assignment.Admissible (names h) e →
       mark s a e → SelfInner.Negative (names h) (chart selector) a e) :
-    ∃ k t, le prefix k ∧
+    ∃ k t, le prefixTable k ∧
       BooleanValue.Table (KeyTruth.Origin h (num 0) (num 0)) k t ∧
       Reads (h := h) p s k t := by
   obtain ⟨old,bounded⟩ := bound p s
-  let k := add old prefix
+  let k := add old prefixTable
   have sourceBound (a e d : M) (hit : mark p a e ∨ mark s a e)
       (graph : Key.Graph (num 0) e a d) : lt d k :=
-    lt_of_lt_of_le (bounded a e d hit graph) (le_add_right old prefix)
+    lt_of_lt_of_le (bounded a e d hit graph) (le_add_right old prefixTable)
   obtain ⟨t,table⟩ := BooleanValue.complete
     (KeyTruth.originDef h (num 0) (num 0)) k
-  refine ⟨k,t,le_add_left old prefix,table,?_⟩
+  refine ⟨k,t,le_add_left old prefixTable,table,?_⟩
   intro a e d wf admitted graph
   constructor
   · intro hit
@@ -86,20 +86,20 @@ theorem assemble (prefix p s : M)
         (negative a e wf admitted hit) ((table.read low).mp yes)⟩
 
 theorem persistent (live : SelfInner.Live (names h) (chart selector) p s)
-    (prefix : M) :
-    ∃ k t, le prefix k ∧
+    (prefixTable : M) :
+    ∃ k t, le prefixTable k ∧
       BooleanValue.Table (KeyTruth.Origin h (num 0) (num 0)) k t ∧
       Reads (h := h) p s k t :=
-  assemble prefix p s
+  assemble prefixTable p s
     (fun _ _ _ _ hit => live.positive (SelfInner.byPositive hit))
     (fun _ _ _ _ hit => live.negative (SelfInner.byNegative hit))
 
 theorem original (live : Stable.Live (names h) (chart selector) p s)
-    (prefix : M) :
-    ∃ k t, le prefix k ∧
+    (prefixTable : M) :
+    ∃ k t, le prefixTable k ∧
       BooleanValue.Table (KeyTruth.Origin h (num 0) (num 0)) k t ∧
       Reads (h := h) p s k t :=
-  persistent (SelfInner.fromLive live) prefix
+  persistent (SelfInner.fromLive live) prefixTable
 
 #print axioms bound
 #print axioms assemble

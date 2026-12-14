@@ -39,7 +39,7 @@ theorem claimDefined (h i e k t : M) : Definable (Claim h i e k t) := by
     · apply dt_var
     · apply dt_const
   apply dp_imp
-  · unfold Except
+  · unfold DistFresh.Except
     apply dp_all
     apply dp_imp
     · apply dp_not

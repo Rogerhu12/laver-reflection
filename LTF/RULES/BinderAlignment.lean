@@ -46,7 +46,7 @@ theorem sameKey (table : Table h i e k t)
     Key.Graph (num 0) f c key → Key.Graph (num 0) g d key →
       (Eval h i t f c ↔ Eval h i t g d)
   have dp : Definable R := by
-    unfold Definable R Except
+    unfold Definable R DistFresh.Except
     repeat' first
       | apply app₁ NormImages.wfDefined
       | apply app₄ Key.defGraph

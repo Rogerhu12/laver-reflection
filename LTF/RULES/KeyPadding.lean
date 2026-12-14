@@ -28,8 +28,11 @@ theorem paddingRetained {f v x : M}
     (padding : Assignment.Change e (atom 4 i y) z f)
     (update : Assignment.Change f i x v) :
     Lookup v (atom 4 i y) z := by
-  have different : atom 4 i y ≠ i :=
-    fun eq => lt_irrefl i (eq ▸ Choice.leftSmall 4 i y)
+  have different : atom 4 i y ≠ i := by
+    intro eq
+    have smaller := Choice.leftSmall 4 i y
+    rw [eq] at smaller
+    exact lt_irrefl i smaller
   exact update.2 (atom 4 i y) different z padding.1
 
 theorem eligibleAfterUpdate {f v x : M}

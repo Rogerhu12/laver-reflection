@@ -164,7 +164,7 @@ def Reliable (h i e k t : M) :=
     (Free.Negative (names h) (chart selector) c f → ¬ bit t c)
 
 theorem reliableDefined (h i e : M) : Definable₂ (fun k t => Reliable h i e k t) := by
-  unfold Definable₂ Reliable Except
+  unfold Definable₂ Reliable DistFresh.Except
   repeat' first
     | apply app₂ ownDefined
     | apply SelfInner.admittedDef

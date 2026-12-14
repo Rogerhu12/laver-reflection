@@ -17,7 +17,7 @@ def AllBody (h i e t a : M) :=
   ∀ f, Except i e f → Assignment.Admissible (names h) f → Eval h i t f a
 
 theorem allBodyDefined (h i e : M) : Definable₂ (fun t a => AllBody h i e t a) := by
-  unfold Definable₂ AllBody Except
+  unfold Definable₂ AllBody DistFresh.Except
   repeat' first
     | apply app₄ (evalDefined h)
     | apply SelfInner.admittedDef
