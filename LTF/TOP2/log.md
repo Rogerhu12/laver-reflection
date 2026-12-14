@@ -162,3 +162,9 @@
   the original verified blob and anchored the replacement at union's
   dr declaration, with a uniqueness check and direct source review.
   All proof statements and budgets remain unchanged.
+
+- T2-Q: after d308 build ended, saved grounded tables, shared rank cuts,
+  bounded original reads, numeric/extended facts and local interpretation.
+  Applied only diagnosed Diagonal/Bisim proof-expression repairs.
+  Every statement, default budget and gate remains; exact CI pending.
+  Queue 35ea930 records the accepted baseline and pending rank proof.

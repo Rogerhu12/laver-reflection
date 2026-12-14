@@ -1,3 +1,21 @@
+import LTF.TOP2.LanguageCuts
+import LTF.TOP2.TableReliable
+import LTF.TOP2.TableStepCuts
+import LTF.TOP2.Interface
+import LTF.TOP2.InterfaceReliable
+import LTF.TOP2.TableGrounded
+import LTF.TOP2.TableGroundCuts
+import LTF.TOP2.InterfaceGrounded
+import LTF.TOP2.LanguageAlgebra
+import LTF.TOP2.LanguageCoordinates
+import LTF.TOP2.LanguageProjection
+import LTF.TOP2.LanguageRange
+import LTF.TOP2.LanguageRankTables
+import LTF.TOP2.LabelWitness
+import LTF.TOP2.LabelRuns
+import LTF.TOP2.LanguageNatural
+import LTF.TOP2.LanguageExtended
+import LTF.TOP2.LanguageLocal
 import LTF.TOP2.TagReading
 import LTF.TOP2.TagProjection
 import LTF.TOP2.TagResult
@@ -403,3 +421,39 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.TagLimit.noSourcePA
 #check LTF.TOP2.TagLimit.noPremises
 #print axioms LTF.TOP2.TagLimit.noPremises
+
+/-! Grounded calculations, original rank bounds, and bounded original-edge reads. -/
+#check LTF.TOP2.Interface.atWidthFrom
+#print axioms LTF.TOP2.Interface.atWidthFrom
+#check LTF.TOP2.Interface.hiddenUsing
+#print axioms LTF.TOP2.Interface.hiddenUsing
+#check LTF.TOP2.fullTableOfStep
+#print axioms LTF.TOP2.fullTableOfStep
+#check LTF.TOP2.tablesOfReliable
+#print axioms LTF.TOP2.tablesOfReliable
+#check LTF.TOP2.tablesOfGrounded
+#print axioms LTF.TOP2.tablesOfGrounded
+#check LTF.TOP2.GroundSeparation.compatible
+#print axioms LTF.TOP2.GroundSeparation.compatible
+#check LTF.TOP2.tablesOfRankCuts
+#print axioms LTF.TOP2.tablesOfRankCuts
+#check LTF.TOP2.Interface.componentsOfRankCuts
+#print axioms LTF.TOP2.Interface.componentsOfRankCuts
+#check LTF.TOP2.RangeCut.inLimit
+#print axioms LTF.TOP2.RangeCut.inLimit
+#check LTF.TOP2.RangeCut.Data.localRow
+#print axioms LTF.TOP2.RangeCut.Data.localRow
+#check LTF.TOP2.LabelWitness.boxes
+#print axioms LTF.TOP2.LabelWitness.boxes
+#check LTF.TOP2.LabelWitness.escape
+#print axioms LTF.TOP2.LabelWitness.escape
+#check LTF.TOP2.LabelRuns.selected
+#print axioms LTF.TOP2.LabelRuns.selected
+#check LTF.TOP2.LabelRuns.failure
+#print axioms LTF.TOP2.LabelRuns.failure
+#check LTF.TOP2.Natural.omegaRow
+#print axioms LTF.TOP2.Natural.omegaRow
+#check LTF.TOP2.Scan.diagonalValid
+#print axioms LTF.TOP2.Scan.diagonalValid
+#check LTF.TOP2.Scan.extended_iff
+#print axioms LTF.TOP2.Scan.extended_iff

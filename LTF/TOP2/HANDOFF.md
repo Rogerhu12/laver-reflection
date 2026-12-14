@@ -1,9 +1,8 @@
 # TOP-2: internal language and both satisfaction relations
 
 Owner: T2-Q. Primary branch: integration/TOP-2. Scope: T13–T17.
-This candidate returns to integration/TOP-2 after the preceding guard
-revision completed all library checks. The layer and seven-test runs
-remain on their separate branches.
+This candidate stays on integration/TOP-2 after the prior build ended.
+All common names, the original PA width and existing interfaces remain.
 Status: DOING. No unconditional TOP-2 delivery or final equivalence.
 Latest fully checked library revision: 7ca491e8007b8678f47b13fb3bd75cc1fd34591b.
 
@@ -634,3 +633,58 @@ proof and replace only the block anchored by unionRow's dr declaration.
 The intended explicit union proof now has explicit arity one. This
 repairs the editing mistake and the still-unfixed macro timeout;
 no mathematical statement or budget changes.
+
+## Grounded tables, shared rank cuts and original bounded reads
+
+This candidate follows d308eb7dd2da9fea429efa152826e85532948989.
+Run 49315396021 compiled TagLevelRows, LanguageProfileCut, TagFounded,
+TagAdmit, TagDomain, TagExact, TagRecode, TagReads, LanguageScan and
+TagRel. The diagnosed Diagonal hidden-let casts/label proof and two
+Bisim definability macros are repaired without changing statements or
+budgets. The latest FULLY checked revision remains 7ca491e, run
+49303399492, evidence 16761089350. This new candidate needs every gate.
+
+TableReliable builds a full table from a ready-domain and entry row.
+TableGrounded adds a NEW wrapper whose domains lie in every generated
+object. Its two fixed matrices produce one least language and both
+full tables. GroundSeparation.compatible compares arbitrary partial
+calculations. All updated assignments retain their actual internal
+domain. Existing Reliable/Ready/Step definitions remain unchanged.
+
+InterfaceReliable requires pairing plus four tests; InterfaceGrounded
+requires pairing plus three. LanguageRankTables uses Rows, SetExt,
+five existing Stage tests plus two grounded-table tests on one reading.
+Those five tests ARE inputs. None of these routes claims the old
+seven-test scheme from fewer tests. Original Support/Input/construct/
+atWidth/hidden/components/tableProof signatures remain unchanged;
+atWidthFrom/hiddenUsing factor the same PA width and simultaneous
+three-witness choice.
+
+LanguageAlgebra/Coordinates/Projection/Range bound original assignments
+using those five Stage tests and the entry test. Auxiliary coordinates
+have standard finite width; the original n and assignment are internal.
+The original s stays an OUTSIDE parameter until inLimit proves s in W.
+LanguageLocal interprets every fixed B.Fm with arbitrary ambient free
+parameters, restricting only bound variables to W.
+
+LabelWitness chooses original row names z(q,Y) and a common bound B
+AFTER Q,Y. An explicit name graph relates the old-relation table to the
+independent body table. LabelRuns.selected obtains both signed bottom
+observations in the same original run at k=165, without asserting the
+separate late copy guard. failure fixes the failed query before all
+bounds and shows witnesses escaping every fixed B as Y grows.
+Cofinality alone is not a contradiction or an unbounded fixed row.
+
+LanguageNatural saves the certified numeric row and no-crossing
+similarity. LanguageExtended saves its literal raw diagonal and exact
+per-level similarity-row characterization. These facts do not restore
+the failed limit-rank supplier. TagLimit remains the relevant candidate
+obstruction, still awaiting validation.
+
+Next work tries to remove the grounded-domain test using the same
+Stage tests plus entry matrix; no further reduction is claimed here.
+Queue update 35ea93085c6f2ba551db2af79fced2dee7945586 changed only TOP-2
+after rereading raced tip 592e6c3 and its TOP-3/DESCENT updates. Public
+main/root README were unchanged at 14:18 UTC, c28bca64892ab7a1ceb7cb9462b22888b868ab88.
+Native retry at 15:05 UTC still returned exec-server 502. Remote Git
+and Actions work continues; no local Lean compilation is used.

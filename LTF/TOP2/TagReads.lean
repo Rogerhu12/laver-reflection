@@ -81,9 +81,9 @@ theorem represented (q : Node f ρ) :
       ∀ x y : Node f ρ, B x.val y.val ↔ G.Reads (R f ρ) q x y :=
   ⟨_,desc f ρ q.val,readsAt f ρ p hp q⟩
 
-private def zeroCell : M := pair (pair (num 0) (num 0)) (num 0)
+def zeroCell : M := pair (pair (num 0) (num 0)) (num 0)
 
-private theorem atZero (x : M) :
+theorem atZero (x : M) :
     sat (ext x (ext zeroCell ρ)) (data f reader).range ↔ TagExact.Digit x := by
   have mark : sat (ext (num 0) (ext zeroCell ρ)) G.UnitPA.positive :=
     (positive_spec ..).mpr ⟨num 0,num 0,rfl⟩

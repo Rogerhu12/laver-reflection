@@ -160,9 +160,11 @@ theorem put (R : Reading a ρ r) (σ : Fin 15 → M) (θ : Nat → α)
     apply (holds_tarski ..).mpr
     exact tr.2.2
 
-theorem atWidthOfTests (R : Reading a ρ r) (σ : Fin 14 → M) (θ : Nat → α)
+/-- The width is read before the one simultaneous choice of F, S and T.
+The supplied construction applies at every internal natural. -/
+theorem atWidthFrom (R : Reading a ρ r) (σ : Fin 14 → M) (θ : Nat → α)
     (base : env 6 σ = ρ) (names : ∀ i, R.link (σ (index 6 i)) (θ i))
-    (H : Histories r θ) (C : TableSeparation r)
+    (build : ∀ n, InOmega r n → ∃ F S T, Triple r n (θ 3) (θ 4) F S T)
     (d : M) (width : sat (ext d σ) (Top.width a)) :
     sat (ext d σ) (hide 15 3 (cut a)) := by
   rw [Top.width,sat_and] at width
@@ -174,8 +176,15 @@ theorem atWidthOfTests (R : Reading a ρ r) (σ : Fin 14 → M) (θ : Nat → α
   let θ' := snoc 6 θ n
   have test := (R.part (B.ArithGraph.natural 6 (m := 7)) σ' θ' base more).mp width.2
   have nat : InOmega r n := (B.ArithGraph.holds_natural ..).mp test
-  obtain ⟨F,S,T,tr⟩ := constructOfTests H C nat
+  obtain ⟨F,S,T,tr⟩ := build n nat
   exact put R σ' θ' base more (F := F) (S := S) (T := T) tr
+
+theorem atWidthOfTests (R : Reading a ρ r) (σ : Fin 14 → M) (θ : Nat → α)
+    (base : env 6 σ = ρ) (names : ∀ i, R.link (σ (index 6 i)) (θ i))
+    (H : Histories r θ) (C : TableSeparation r)
+    (d : M) (width : sat (ext d σ) (Top.width a)) :
+    sat (ext d σ) (hide 15 3 (cut a)) :=
+  atWidthFrom R σ θ base names (fun _ hn => constructOfTests H C hn) d width
 
 theorem atWidth (R : Reading a ρ r) (σ : Fin 14 → M) (θ : Nat → α)
     (base : env 6 σ = ρ) (names : ∀ i, R.link (σ (index 6 i)) (θ i))
@@ -200,7 +209,16 @@ theorem readCut (R : Reading a ρ r) (σ : Fin 18 → M) (θ : Nat → α)
 
 end Models
 
-theorem hiddenOfTests (input : InputOfTests a Δ) (P : Premises a Δ) :
+/-- Assemble a proved set-theoretic construction with its own input
+condition. The reading and the rank histories are fixed before the
+width is decoded. -/
+theorem hiddenUsing {C : (A : Type) → (A → A → Prop) → Prop}
+    (build : ∀ (A : Type) (r : A → A → Prop) (θ : Nat → A),
+      Histories r θ → C A r → ∀ n, InOmega r n →
+        ∃ F S T, Triple r n (θ 3) (θ 4) F S T)
+    (input : ∀ (M : Type) [Ops M] [IsPA M] (σ : Fin 14 → M), SatCtx σ Δ →
+      ∃ (A : Type) (r : A → A → Prop), Nonempty (Reading a (env 6 σ) r) ∧ C A r)
+    (P : Premises a Δ) :
     Proof (widths a Δ) (hide 15 3 (cut a)) := by
   apply I.consequence
   intro M _ _ τ ctx
@@ -216,7 +234,12 @@ theorem hiddenOfTests (input : InputOfTests a Δ) (P : Premises a Δ) :
   have H := histories P σ prior R θ names
   have w : sat τ (Top.width a) := ctx _ (.head _)
   rw [e] at w ⊢
-  exact atWidthOfTests R σ θ rfl names H supply (τ 0) w
+  exact atWidthFrom R σ θ rfl names (build A r θ H supply) (τ 0) w
+
+theorem hiddenOfTests (input : InputOfTests a Δ) (P : Premises a Δ) :
+    Proof (widths a Δ) (hide 15 3 (cut a)) :=
+  hiddenUsing (C := fun _ r => TableSeparation r)
+    (fun _ _ _ h c _ hn => constructOfTests h c hn) input P
 
 theorem hidden (input : Input a Δ) (P : Premises a Δ) :
     Proof (widths a Δ) (hide 15 3 (cut a)) :=
@@ -229,10 +252,14 @@ structure Components (a : I.Levels) (Δ : Context 14) : Prop where
   source : Proof (selected a Δ) (Top.sourceTable a)
   target : Proof (selected a Δ) (Top.targetTable a)
 
-theorem componentsOfTests (input : InputOfTests a Δ) (P : Premises a Δ) : Components a Δ := by
+theorem componentsFromChoice (choice : Proof (widths a Δ) (hide 15 3 (cut a))) :
+    Components a Δ := by
   have h : Proof (selected a Δ) (cut a) := .here _ _
   unfold cut at h
-  exact ⟨hiddenOfTests input P,h.fst,h.snd.fst,h.snd.snd.fst,h.snd.snd.snd⟩
+  exact ⟨choice,h.fst,h.snd.fst,h.snd.snd.fst,h.snd.snd.snd⟩
+
+theorem componentsOfTests (input : InputOfTests a Δ) (P : Premises a Δ) : Components a Δ :=
+  componentsFromChoice (hiddenOfTests input P)
 
 theorem components (input : Input a Δ) (P : Premises a Δ) : Components a Δ :=
   componentsOfTests (Input.ofAll input) P
@@ -243,6 +270,9 @@ theorem tableProof (h : Components a Δ) (agree : Proof (selected a Δ) (Top.agr
     Top.TableProof a Δ :=
   ⟨cut a,h.choose,h.typed,h.syntaxSet,h.source,h.target,agree⟩
 
+#print axioms atWidthFrom
+#print axioms hiddenUsing
+#print axioms componentsFromChoice
 #print axioms constructOfTests
 #print axioms hiddenOfTests
 #print axioms componentsOfTests

@@ -87,9 +87,11 @@ theorem symmetric {x y : Point f ρ} (xy : G.Sim (relation f P ρ) x y) :
   let A := TagCut.prior f reader ρ
   have dA : Definable A := I.Translate.PAInd.definableAt ρ (data f reader).old
   let D := fun a => ∃ b, A b ∧ S a b ∧ ¬ S b a
-  have dD : Definable D := by
-    unfold D
-    definable
+  have dD : Definable D :=
+    dp_ex (R := fun e : Fin 1 → M => fun b => A b ∧ S (e 0) b ∧ ¬ S b (e 0))
+      (dp_and (app₁ dA (dt_var 0))
+        (dp_and (app₂ dS (dt_var 1) (dt_var 0))
+          (dp_not (app₂ dS (dt_var 0) (dt_var 1)))))
   have failedAt : D x.val := ⟨y.val,y.property,(sim x y).mpr xy,fun e => bad ((sim y x).mp e)⟩
   obtain ⟨a,⟨z,hz,az,no⟩,minimal⟩ := definableMinimum f P ρ tr p hp dD x failedAt
   let b : Point f ρ := ⟨z,hz⟩
@@ -120,9 +122,16 @@ theorem transitive {x y z : Point f ρ}
   let A := TagCut.prior f reader ρ
   have dA : Definable A := I.Translate.PAInd.definableAt ρ (data f reader).old
   let D := fun a => ∃ b c, A b ∧ A c ∧ S a b ∧ S b c ∧ ¬ S a c
-  have dD : Definable D := by
-    unfold D
-    definable
+  have dD : Definable D :=
+    dp_ex (R := fun e : Fin 1 → M => fun b =>
+      ∃ c, A b ∧ A c ∧ S (e 0) b ∧ S b c ∧ ¬ S (e 0) c)
+      (dp_ex (R := fun e : Fin 2 → M => fun c =>
+        A (e 0) ∧ A c ∧ S (e 1) (e 0) ∧ S (e 0) c ∧ ¬ S (e 1) c)
+        (dp_and (app₁ dA (dt_var 1))
+          (dp_and (app₁ dA (dt_var 0))
+            (dp_and (app₂ dS (dt_var 2) (dt_var 1))
+              (dp_and (app₂ dS (dt_var 1) (dt_var 0))
+                (dp_not (app₂ dS (dt_var 2) (dt_var 0))))))))
   have failedAt : D x.val := ⟨y.val,z.val,y.property,z.property,
     (sim x y).mpr xy,(sim y z).mpr yz,fun e => bad ((sim x z).mp e)⟩
   obtain ⟨a,⟨i,j,hi,hj,ai,ij,no⟩,minimal⟩ := definableMinimum f P ρ tr p hp dD x failedAt

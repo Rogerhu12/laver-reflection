@@ -59,8 +59,8 @@ private theorem together (m t b r s d : M) (hr : lt d r) (hs : lt d s)
     Same (Probes.probe f reader P) ρ d (code m t b r) (code m t b s) := by
   let x := code m t b r
   let y := code m t b s
-  have highX := lt_trans hr (large m t b r)
-  have highY := lt_trans hs (large m t b s)
+  have highX : lt d x := lt_trans hr (large m t b r)
+  have highY : lt d y := lt_trans hs (large m t b s)
   have eq : Same (.eq (.var 0) (.var 1)) ρ d x y := by
     intro z hz
     change x = z ↔ y = z
@@ -104,10 +104,17 @@ private theorem noRange (e x : M) :
 
 variable (p : M) (hp : sat (ext p ρ) (first path)) (pos : lt (num 0) p)
 
-private def label (m b r : M) : Point f ρ :=
+include hp pos in
+private theorem oldLabel (m b r : M) : TagCut.prior f reader ρ (code m tail b r) := by
   let c : Fin 7 → M := Fin.cases m (fun _ => num 0)
-  ⟨code m tail b r,
-    (TagFresh.oldAt f reader ρ p hp c (pair (num 1) (pair b r))).mpr pos⟩
+  let payload := pair (num 1) (pair b r)
+  have packed : code m tail b r = pair (A.Model.pack c) payload := rfl
+  rw [packed]
+  change sat (ext (pair (A.Model.pack c) payload) ρ) (data f reader).old
+  exact (TagFresh.oldAt f reader ρ p hp c payload).mpr pos
+
+private def label (m b r : M) : Point f ρ :=
+  ⟨code m tail b r,oldLabel f ρ p hp pos m b r⟩
 
 include hp pos in
 private theorem atLabel (m b r : M) (good : Intersections.anchored f reader ρ b)
