@@ -8,6 +8,17 @@ There is no unconditional delivery, result on main or final comparison yet.
 
 
 
+## D-R — one-place prefix barrier
+
+Checked proof revisions [d090e78](https://github.com/Rogerhu12/laver-reflection/commit/d090e78ebd33cbfe856c4510066fbaa2438f15de) ([run 49407852797](https://github.com/Rogerhu12/laver-reflection/actions/runs/49407852797/job/152074780347)) and [c0b99b2](https://github.com/Rogerhu12/laver-reflection/commit/c0b99b29400352b5be31e031d1e0bdba36b5988f) ([run 49408111408](https://github.com/Rogerhu12/laver-reflection/actions/runs/49408111408/job/152075695753)). Both passed build, independent statement, joint imports and declaration/axiom audit, ledger and evidence upload. Comparator skipped; no replay. First audit: 1461 modules, 52628 safe declarations, 35745 theorems, only the three permitted axioms.
+
+* `World.numericSlotsDef` and `appendNumeric` make the exact occupied-slot condition usable in PA induction, including internal/nonstandard prefix lengths.
+* `World.prefixBarrier` and `ClosedInput.prefixBarrier`: a positive ordinary translated block with no source Accept yields an actual residual row `Binders.Prov j c (S d) q` with `S j + d = t` (PA addition). The earlier occupied slots of its environment have numeral labels, its exact wrapper is positive, but every labelled choice at the next slot makes this residual body negative. `PrefixBarrier.unlabelled` supplies an actual positive InOmega choice outside the numeral copy. This is an existential barrier, not a claim of a unique least barrier or a trace from a predetermined environment.
+* `PrefixBarrier.boundedNegative` proves the same residual negative for every member of every labelled numeral, including nonstandard PA bounds.
+* `Prepared.failedTrialBarrier` consumes the original Need and AtIndex, conditional TopTests and Prepared, derives the positive output from the actual checked host and keeps its ClosedInput. `Prepared.barrierAtZero` puts all earlier occupied slots and a positive next choice in the same bottom cut. Neither requires full omega coverage.
+
+Next: exclude the one-place barrier by an actual same-trial input (e.g. a targeted arithmetic witness/payment argument for the specific residual), or find a different route to the original contradiction. Ordinary bounds within the numeral copy alone do not exclude it. Prepared/conditional TopTests realization also remains open. All four original H6 inputs remain 0/4.
+
 ## D-R — bottom-cut arithmetic boundary
 
 Checked [ae27abc](https://github.com/Rogerhu12/laver-reflection/commit/ae27abc40e3b9ff574c88e0652e6828a532cda7f), [run 49396200981](https://github.com/Rogerhu12/laver-reflection/actions/runs/49396200981/job/152033361609). Normal build, independent statement, joint imports, declaration/axiom audit and ledger/evidence succeeded: 1461 modules, 52621 safe declarations, 35739 theorems, only propext, Classical.choice, Quot.sound. No replay; comparator skipped. Predecessor 8eba560 failed solely on an open-command syntax error, repaired here.
