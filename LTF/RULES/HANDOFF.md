@@ -262,8 +262,12 @@ when the two assignments agree on the actual free variables.
 `AgreementLive` constructs exact finite images at one target assignment.
 All source environments meeting these explicit conditions share the same
 persistent image pair, and every related Boolean forcing consequence
-survives. The image is not claimed to be a mask. Common-environment
-existence for arbitrary sources remains a separate construction.
+survives. The image is not claimed to be a mask. The subsequent `EnvironmentJoint` construction supplies the actual
+common target for two admitted sources, and `EnvironmentFinite` extends
+this to an internally finite bit-coded family. Free-variable agreement
+is required for each formula across its source family.
+`LocalEnvironments` instead builds a single finite graph with one common
+target per formula group. Different formula groups need not agree.
 
 `OldKeyReading` uses original Free-positive origins in its terminal seed.
 `BinderPatch` and `BinderMixed` compare arbitrary original-source codes
@@ -276,6 +280,41 @@ all checked raw instantiations, all checked equality substitutions and
 distribution for the one fixed binder. Distribution for all binders in
 one table, the new recursive reading and its consumers remain open.
 These are candidate statements pending the next remote checks.
+
+## Concrete repair of a remaining distribution row
+
+`InternalHorn` constructs the least closure of any definable two-premise
+relation on an internal interval and extracts an actual failed rule from
+a proposed table. `DistHorn` applies this to genuine WF/Absent-checked
+distribution rows. One fixed binder's complete closure is consistent
+with every original negative sign. With two binders, a putative conflict
+yields a specific second-binder failure in the first binder's existing
+table, retaining its instantiation, equality and original support.
+The lower-degree consequent is represented by actual sliced supports;
+its false bit is not promoted to an original negative sign.
+
+`BinderGlobal` extends the existing finite table to a common Boolean
+reading over value keys, using all admitted representatives in its
+fixed-binder assignment class. Only each requested key prefix is coded.
+It preserves every original signed source and proves forward universal
+evaluation at every binder. `BinderGlobalRules` supplies definability,
+exact Boolean and atomic readings, actual safe substitution, fresh-name
+invariance and the two whole raw instantiation/substitution families.
+
+`BinderRepair.fromBits` derives truth of a concrete failed row's body
+at every actual update and excludes every original negative source of
+the proposed universal key. `BinderRaise` may then set that key true,
+retain completions for every old persistent support, and preserve all
+Boolean combinations of strictly lower-degree leaves, at every source
+spelling and assignment. `GenericBinder`, `SeedFilter` and
+`SeedDistribution` reconstruct a fixed-binder table from an explicitly
+definable seed preserving old leaf signs and freshness. Table existence
+is proved by internal induction rather than added as a hypothesis.
+The raised seed is concrete; preserving the previous logical families
+through repeated repairs is still being proved. No simultaneous
+all-binder distribution, new generalization, or exact Origin input is
+claimed here. These latest sources remain candidates until remote
+compilation, audit and both replays have completed at one SHA.
 
 ## Remaining work
 
