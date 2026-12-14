@@ -19,15 +19,28 @@ theorem prov_def : Definable (Prov (M := M)) := by
   have dv := valid_def (M := M)
   have dh := has_def (M := M)
   unfold Definable Prov Extension
-  definable
+  apply dp_all
+  apply dp_imp
+  · exact app₁ dv (dt_var 0)
+  · apply dp_ex
+    apply dp_and
+    · exact app₁ dv (dt_var 0)
+    · apply dp_and
+      · exact app₂ dh (dt_var 0) (dt_var 2)
+      · apply dp_all
+        exact dp_imp (app₂ dh (dt_var 2) (dt_var 0))
+          (app₂ dh (dt_var 1) (dt_var 0))
 
 theorem derives_def : Definable₂ (Implies (M := M)) := by
   have ds := Syntax.formed_def (M := M)
   have dp := prov_def (M := M)
-  unfold Definable₂ Implies Link impS H.pack
-  simp only [List.foldr]
-  unfold pair S
-  definable
+  unfold Definable₂ Implies Link
+  apply dp_and
+  · exact app₁ ds (dt_var 0)
+  · apply dp_and
+    · exact app₁ ds (dt_var 1)
+    · exact app₁ dp (dPair (dt_const (num 3))
+        (dPair (dt_var 0) (dPair (dt_var 1) (dt_const (num 0)))))
 
 variable [IsPA M]
 
