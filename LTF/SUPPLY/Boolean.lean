@@ -30,7 +30,7 @@ theorem completeOn (r t n e : M) (mask : Mask D W b p s)
   let R := fun k : M => ∃ u, Compatible p s k e u ∧
     ∀ c, lt c k → bit r c → (bit u c ↔ bit t c)
   have dp : Definable R := by
-    unfold Definable R Compatible Laws negCode atom
+    unfold Definable R Compatible Laws negCode LTF.H6.Diagonal.atom
     repeat' first
       | apply dp_mark | apply dp_bit | apply dt_pair
       | apply dt_var | apply dt_const | apply dp_eq | apply dp_lt

@@ -50,18 +50,44 @@ theorem noHolds (ρ : Fin 3 → M) (h : sat ρ I.datum.fails)
   rw [sat_and,headAt,sat_and,suffixAt,matrixAt]
   exact ⟨hb,hz,holds⟩
 
+/-- Removing a skipped slot is an equality of environments. Keep the
+formula abstract so that its compiled arithmetic body is never unfolded. -/
+private theorem skipAt {n : Nat} (ρ : Fin n → M) (z w : M)
+    (p : Form (n+1)) :
+    sat (ext z (ext w ρ)) (skip p) ↔ sat (ext z ρ) p := by
+  rw [skip,sat_sub]
+  have e : (fun i => val (ext z (ext w ρ)) ((Sub.shift n).up i)) =
+      ext z ρ := by
+    funext i
+    refine Fin.cases ?_ (fun j => ?_) i <;> rfl
+  rw [e]
+
+/-- Distribution over the two binders is proved with abstract fields. -/
+private theorem widenBody (P : Payload.Pieces) :
+    skip (skip P.body) =
+      .ex (.ex (.and (Payload.widen P.header)
+        (.and (Payload.widen P.suffix) (Payload.widen P.matrix)))) := rfl
+
+private theorem originalBody : I.datum.payload = I.pieces.body := rfl
+
+private theorem widenedPayloadAt (ρ : Fin 6 → M) :
+    sat ρ (skip (skip I.datum.payload)) ↔
+      ∃ t m, ρ 5 = pair t m ∧ Drops (ρ 0) t (ρ 4) ∧ Holds m (ρ 0) := by
+  rw [originalBody,widenBody,sat_ex]
+  apply exists_congr
+  intro t
+  rw [sat_ex]
+  apply exists_congr
+  intro m
+  rw [sat_and,headAt,sat_and,suffixAt,matrixAt]
+  rfl
+
 theorem payloadAt (ρ : Fin 3 → M) (z : M) :
     sat (ext z ρ) I.datum.payload ↔
       ∃ t m, ρ 2 = pair t m ∧ Drops z t (ρ 1) ∧ Holds m z := by
-  let σ := ext z (ext (num 0) (ext (num 0) ρ))
-  have e : sat σ (skip (skip I.datum.payload)) ↔ sat (ext z ρ) I.datum.payload := by
-    rw [skip,sat_sub,skip,sat_sub]
-    rfl
-  rw [← e]
-  change sat σ (.ex (.ex (.and (Payload.widen I.pieces.header)
-    (.and (Payload.widen I.pieces.suffix) (Payload.widen I.pieces.matrix))))) ↔ _
-  simp only [sat_ex,sat_and,headAt,suffixAt,matrixAt]
-  rfl
+  have e := (skipAt (ext (num 0) ρ) z (num 0) (skip I.datum.payload)).trans
+    (skipAt ρ z (num 0) I.datum.payload)
+  exact e.symm.trans (widenedPayloadAt (ext z (ext (num 0) (ext (num 0) ρ))))
 
 theorem noPayload (ρ : Fin 3 → M) (h : sat ρ I.datum.fails) :
     ¬ sat ρ I.datum.truth := by

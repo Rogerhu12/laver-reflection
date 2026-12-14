@@ -1,3 +1,9 @@
+import LTF.SUPPLY.OutputBoolean
+import LTF.SUPPLY.OutputKernel
+import LTF.SUPPLY.OutputName
+import LTF.SUPPLY.TranslateNatural
+import LTF.SUPPLY.TranslateFinite
+import LTF.SUPPLY.MatrixLeaves
 import LTF.SUPPLY.Stages
 import LTF.SUPPLY.BlankCover
 import LTF.SUPPLY.BlankUnroll
@@ -35,6 +41,10 @@ example (read : Blank.MatrixInput) :
     Proof I.Schedule.bad (.all (.ex H6.r.plan.schedule.batch.cover)) :=
   Blank.cover read
 
+#check Output.matrixValue
+#check Output.matrixInjective
+#check TranslateNatural.guards
+#check MatrixLeaves.common
 #check Blank.implementationLower
 #check H6.Pieces.implementationLower
 #print axioms extend_iff_cover

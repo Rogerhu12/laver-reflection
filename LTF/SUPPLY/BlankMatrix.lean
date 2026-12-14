@@ -40,7 +40,7 @@ theorem terminal {ρ : Fin 5 → M} {e : M} (trial : ∃ u, TrialAt ρ u)
 private theorem finalEvidenceAt (σ : Fin 11 → M) :
     sat σ (H6.Binders.evidence (slot 5) (slot 8) (slot 9)
       (H6.worldAt (N 0)) 11) ↔ Realizes (σ 5) (σ 2) (σ 1) := by
-  simp only [H6.Binders.evidence,binds,assignment,H6.worldAt,H6.Diagonal.world,value,get,
+  simp only [H6.Binders.evidence,binds,assignment,H6.worldAt,H6.Diagonal.world,value,LTF.Endpoint.Signs.get,
     each,arr,eitherF,no,eqn,both,someF,sat_ex,sat_and,sat,sat_read,sat_suffix,
     H6.Read.positive,H6.Free.sat_positive,H6.Names.Code.sat_dom]
   <;> rfl
