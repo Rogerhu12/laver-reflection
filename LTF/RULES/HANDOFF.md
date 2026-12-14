@@ -23,28 +23,20 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-`fd7f50ffee40ef8b8c90b257e6a141596865c06d` is accepted at
-[Integration 49268234466](https://github.com/Rogerhu12/laver-reflection/actions/runs/49268234466/job/151579447963).
-The build, independent statement test, joint import, declaration audit,
-all 1865 module replays and fresh entry-point replay passed at this SHA.
-The replay inventory matches all 1865 tracked LT/LTF modules exactly.
-The audit covers 240805 source lines, 71450 safe declarations and 49326
-theorems, using only `propext`, `Classical.choice` and `Quot.sound`.
-[Evidence 16745687634](https://github.com/Rogerhu12/laver-reflection/actions/runs/49268234466/artifacts/16745687634)
-has ZIP SHA-256
-`f11d1ac50ca058aad290e32c25351780eeac8ff351f93160232a61eb27050d4d`.
-No workflow, heartbeat or recursion limit was changed. The independent
-comparator was skipped; this acceptance does not close RULES or FINAL.
+`eec5a1a1262443b47f332b9da0e7e70b2106a2bd` is the latest fully accepted checkpoint:
+[Integration 49280971310](https://github.com/Rogerhu12/laver-reflection/actions/runs/49280971310/job/151623411743).
+Build, independent statement, joint imports, declaration audit, complete
+replay and fresh replay all passed. The exact inventory contains
+1901 modules, 246537 source lines, 71942 safe declarations
+and 49676 theorems. Only propext, Classical.choice and Quot.sound occur.
+[Evidence 16751254806](https://github.com/Rogerhu12/laver-reflection/actions/runs/49280971310/artifacts/16751254806)
+has ZIP SHA256 `d363239f7969ce5061cb9d0bc7cb82cabe972207e0eba28ef706285423618bbf`.
+The comparator was skipped and no exact Origin is closed.
 
-This verifies every source tracked at that commit, including the
-archive, actual raw-ticket catalogue, extendible tables, strict-degree
-mask, actual persistent body extraction, first-layer key comparison,
-and the first critical-patch instance reduction. Historical pending
-labels in earlier research notes do not override this exact-SHA result.
-The later truncation, rank-window, finite conditional choice and coded
-candidate additions in this batch still require their own remote checks.
-All three exact Origin inputs remain open; H6's shared reading is unchanged.
-The previous accepted checkpoint was `62ba2b2e8befb4142b005bdb31c4833d175caf59`.
+Later response-prefix additions and the actual finite obstruction below
+await their own successful remote run. Historical pending labels refer
+to their named old revisions; this exact-SHA record controls acceptance.
+Workflow, shared H6 definitions and default proof budgets are unchanged.
 
 ## Established obstruction, with exact scope
 
@@ -756,3 +748,23 @@ from one actual atomic table and its exact response slices. Bounded
 auxiliary negative exclusion supplies both signed source conditions
 for the actual recoded candidate. This candidate satisfies the window
 source invariant; full logical Family/extendibility is still to prove.
+
+## One uniform finite obstruction and simultaneous active demands
+
+ExtendibleProperties proves internal compactness for any definable
+property invariant under the fixed prefix. If no bounded extendible
+prefix has the property, eventuallyExcluded obtains one cutoff above
+which every actual table fails it. RankTailFiniteObstruction applies this
+to the exact earlier-rank/same-rank/new-key improvement conditions of
+Best.noRaise. The resulting cutoff is chosen before any responding Mask.
+A contradiction now needs one actual atomic response table beyond that
+cutoff with the improvement conditions, rather than a separately
+constructed infinite sequence of changed prefixes.
+
+ResponseSaturation constructs an internally finite Horn closure of all
+actual positive seed parents and currently active distribution demands,
+including every binder and same-key alias. Its invariant proves a real
+continuation response at every derived head. Every direct consequent and
+negative-source exclusion is supplied for this one simultaneous family.
+Conditions newly made true by a change still require further work; they
+are not identified with old true conditions.
