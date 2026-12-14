@@ -913,3 +913,11 @@ from failure of the atomic response predicate, and retains an extendible
 counterexample prefix. AtomicTruth and AtomicExclusion provide the
 matching positive response, alias, rule and bounded exclusion consumers.
 No false universal bit alone is used as a counterexample certificate.
+
+RefutationQueries fixes a query prefix containing each entire raw-rule
+formula, the source-sign prefix and the observation prefix before a
+later table is chosen. RefutationPrepared also covers the independent
+condition prefix and chooses the real finite key bound before graph
+stabilization. Its encodedResponse consumes the same actual atomic table
+and exact graph sources to supply the old reading, both signs and all
+old raw clauses required by the first cut.
