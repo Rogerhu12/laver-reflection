@@ -12,8 +12,9 @@ open LTF.B.FromTape.Body.Witness.Index (indices sound)
 abbrev N := Environment.natural
 
 def formal (k : Operations.Kind) (z : Nat) : Formula :=
-  fromB ((Operations.operation k) (j := z + 3)
-    ⟨z+1,by omega⟩ ⟨z+2,by omega⟩ ⟨z,by omega⟩).body
+  fromB ((Operations.operation k)
+    (⟨z+1,by omega⟩ : Fin (z+3))
+    ⟨z+2,by omega⟩ ⟨z,by omega⟩).body
 
 def raw (k : Operations.Kind) (z : Nat) : Formula :=
   fromB (match k with

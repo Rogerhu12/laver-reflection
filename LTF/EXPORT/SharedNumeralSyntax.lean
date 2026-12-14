@@ -175,7 +175,8 @@ conversion changes only its bound output name. -/
 def existence (k x : Nat) : Tree (ex x (formal k x)) := by
   have source : Tree (ex 15 (formal k 15)) := SyntaxTags.labelExists k
   have e : indices id (ex 15 (formal k 15)) = indices id (ex x (formal k x)) := by
-    simp only [ex,indices,formalIndices,atBinder,if_pos rfl]
+    have bound (y : Nat) : atBinder y id y = 0 := by simp [atBinder]
+    simp only [ex,indices,formalIndices,bound]
   exact Tree.mp (sound e) source
 
 def sharedExistence (k x : Nat) : Tree (ex x (value k x)) :=
