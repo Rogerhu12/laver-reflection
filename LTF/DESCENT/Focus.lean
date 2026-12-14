@@ -1,4 +1,5 @@
 import LTF.DESCENT.ActualMatrix
+import LTF.I.ReadingDef
 
 /-! The only arithmetic comparison needed on the upper interpretation
 is for one bounded matrix, fixed by the original block and parameters.
@@ -185,3 +186,250 @@ theorem packValues (k : w.NumberOps) {e t : M}
 end World
 
 end LTF.DESCENT
+
+/-! Bounded part of the ordinary translation. The original PA induction
+is reused with no invariant on the unbounded-prefix or result rows.
+The local laws below are precisely the term and bounded-matrix fields
+of I.Translate.Internal.Laws; no unrestricted omega range is asserted. -/
+namespace LTF.DESCENT.BoundedReading
+open LTF.A.Model LTF.I.Translate LTF.I.Translate.Internal
+open LTF.I.Translate.PAInd LTF.A.Model.Source
+open Laver.Arith (Term Form Proof Context)
+open LTF.B.Internal Program
+variable {M : Type} [Ops M] [IsPA M] {R : Reading M}
+variable {a b c d p q k j z : M}
+
+structure MatrixLaws (R : Reading M) : Prop where
+  var : ∀ l i j z a v, Drops a (add l (S i)) (num 0) → Fresh (add l (S i)) j z →
+    Gets a i v → R.graph (bin 0 (high l) z) a z v
+  zero : ∀ d j z a, Drops a d (num 0) → Fresh d j z → R.graph (emptyAt z) a z (num 0)
+  succ : ∀ d j z a p v, Drops a d (num 0) → Fresh d j z → R.graph p a (high j) v →
+    R.graph (succAt j z p) a z (S v)
+  plus : Operation R B.ArithGraph.addition add
+  times : Operation R B.ArithGraph.multiplication mul
+  power : Operation R B.ArithGraph.exponentiation pow
+  eq : ∀ d a p q v w, Drops a d (num 0) →
+    R.graph p a (high d) v → R.graph q a (high (S d)) w →
+    R.claim (relationAt 0 d p q) a (v = w)
+  mem : ∀ d a p q v w, Drops a d (num 0) →
+    R.graph p a (high d) v → R.graph q a (high (S d)) w →
+    R.claim (relationAt 1 d p q) a (lt v w)
+  imp : ∀ p q a P Q, R.claim p a P → R.claim q a Q → R.claim (bin 3 p q) a (P → Q)
+  both : ∀ p q a P Q, R.claim p a P → R.claim q a Q → R.claim (conj p q) a (P ∧ Q)
+  bot : ∀ a, R.claim (botCode M) a False
+  all : ∀ d p q a v (P : M → Prop), Drops a d (num 0) → R.graph p a (high (S d)) v →
+    (∀ i, R.claim q (pair i a) (P i)) → R.claim (allAt d p q) a (∀ i, lt i v → P i)
+  ex : ∀ d p q a v (P : M → Prop), Drops a d (num 0) → R.graph p a (high (S d)) v →
+    (∀ i, R.claim q (pair i a) (P i)) → R.claim (exAt d p q) a (∃ i, lt i v ∧ P i)
+
+def boundedInv (R : Reading M) : Inv M :=
+  ⟨Val R, Mat R, fun _ _ _ _ => True, fun _ _ => True⟩
+
+theorem boundedDefined (hd : Coded R) : Defined (boundedInv R) := by
+  have h := hd.defined
+  refine ⟨h.term,h.matrix,?_,?_⟩
+  all_goals
+    change DP (fun _ => True)
+    simpa using (dp_eq (dt_const (num 0 : M)) (dt_const (num 0 : M)))
+
+private theorem below {d j z : M} (h : Fresh d j z) : le d j := by
+  obtain ⟨i,_,l,r⟩ := h
+  exact le_of_lt (lt_of_le_of_lt l r)
+
+private theorem left (h : le d j) : Fresh d (S (S j)) (high j) :=
+  ⟨j,rfl,h,lt_trans (lt_succ_self j) (lt_succ_self _)⟩
+
+private theorem right (h : le d j) : Fresh d (S (S j)) (high (S j)) :=
+  ⟨S j,rfl,le_of_lt (lt_of_le_of_lt h (lt_succ_self j)),lt_succ_self _⟩
+
+theorem varRule (L : MatrixLaws R) (i l j z : M) :
+    Val R (node 0 i (num 0)) (add l (S i)) j z (bin 0 (high l) z) := by
+  intro a ha hz
+  obtain ⟨v,hv⟩ := get_of_drop ha
+    (lt_of_lt_of_le (lt_succ_self i) (le_add_left l (S i)))
+  exact ⟨v,leaf (x := i) (fun _ => .inr (.inl ⟨rfl,hv⟩)), L.var l i j z a v ha hz hv⟩
+
+theorem zeroRule (L : MatrixLaws R) (d j z : M) :
+    Val R (node 1 (num 0) (num 0)) d j z (emptyAt z) := by
+  intro a ha hz
+  exact ⟨num 0,leaf (x := num 0) (fun _ => .inl ⟨rfl,rfl⟩), L.zero d j z a ha hz⟩
+
+theorem succRule (L : MatrixLaws R) (h : Val R c d (S j) (high j) p) (z : M) :
+    Val R (node 2 c (num 0)) d j z (succAt j z p) := by
+  intro a ha hz
+  obtain ⟨v,hv,g⟩ := h a ha ⟨j,rfl,below hz,lt_succ_self _⟩
+  exact ⟨S v,joinSteps hv hv (fun _ u _ => .inr (.inr ⟨u,.inl ⟨rfl,rfl⟩⟩)),
+    L.succ d j z a p v ha hz g⟩
+
+theorem plusRule (L : MatrixLaws R)
+    (l : Val R a d (S (S j)) (high j) p) (r : Val R b d (S (S j)) (high (S j)) q)
+    (z : M) : Val R (node 3 a b) d j z (opAt B.ArithGraph.addition j z p q) := by
+  intro e he hz
+  obtain ⟨v,hv,g⟩ := l e he (left (below hz))
+  obtain ⟨w,hw,h⟩ := r e he (right (below hz))
+  exact ⟨add v w, joinSteps hv hw (fun _ x y =>
+    .inr (.inr ⟨x,.inr ⟨y,.inl ⟨rfl,rfl⟩⟩⟩)),
+    L.plus d j z e p q v w he hz g h⟩
+
+theorem timesRule (L : MatrixLaws R)
+    (l : Val R a d (S (S j)) (high j) p) (r : Val R b d (S (S j)) (high (S j)) q)
+    (z : M) : Val R (node 4 a b) d j z (opAt B.ArithGraph.multiplication j z p q) := by
+  intro e he hz
+  obtain ⟨v,hv,g⟩ := l e he (left (below hz))
+  obtain ⟨w,hw,h⟩ := r e he (right (below hz))
+  exact ⟨mul v w, joinSteps hv hw (fun _ x y =>
+    .inr (.inr ⟨x,.inr ⟨y,.inr (.inl ⟨rfl,rfl⟩)⟩⟩)),
+    L.times d j z e p q v w he hz g h⟩
+
+theorem powerRule (L : MatrixLaws R)
+    (l : Val R a d (S (S j)) (high j) p) (r : Val R b d (S (S j)) (high (S j)) q)
+    (z : M) : Val R (node 5 a b) d j z (opAt B.ArithGraph.exponentiation j z p q) := by
+  intro e he hz
+  obtain ⟨v,hv,g⟩ := l e he (left (below hz))
+  obtain ⟨w,hw,h⟩ := r e he (right (below hz))
+  exact ⟨pow v w, joinSteps hv hw (fun _ x y =>
+    .inr (.inr ⟨x,.inr ⟨y,.inr (.inr ⟨rfl,rfl⟩)⟩⟩)),
+    L.power d j z e p q v w he hz g h⟩
+
+private theorem align {P : Prop} (h : Cell c a P) (g : R.claim p a P) :
+    Cell c a (Holds c a) ∧ R.claim p a (Holds c a) := by
+  refine ⟨h.canonical,?_⟩
+  rw [h.truth]
+  exact g
+
+theorem eqRule (L : MatrixLaws R)
+    (l : Val R a d (S (S d)) (high d) p) (r : Val R b d (S (S d)) (high (S d)) q) :
+    Mat R (node 6 a b) d (relationAt 0 d p q) := by
+  intro e he
+  obtain ⟨v,hv,g⟩ := l e he (left (le_refl _))
+  obtain ⟨w,hw,h⟩ := r e he (right (le_refl _))
+  exact align (eqCell hv hw) (L.eq d e p q v w he g h)
+
+theorem memRule (L : MatrixLaws R)
+    (l : Val R a d (S (S d)) (high d) p) (r : Val R b d (S (S d)) (high (S d)) q) :
+    Mat R (node 7 a b) d (relationAt 1 d p q) := by
+  intro e he
+  obtain ⟨v,hv,g⟩ := l e he (left (le_refl _))
+  obtain ⟨w,hw,h⟩ := r e he (right (le_refl _))
+  exact align (ltCell hv hw) (L.mem d e p q v w he g h)
+
+theorem impRule (L : MatrixLaws R) (l : Mat R a d p) (r : Mat R b d q) :
+    Mat R (node 8 a b) d (bin 3 p q) := by
+  intro e he
+  obtain ⟨hl,g⟩ := l e he
+  obtain ⟨hr,h⟩ := r e he
+  exact align (impCell hl hr) (L.imp p q e _ _ g h)
+
+theorem bothRule (L : MatrixLaws R) (l : Mat R a d p) (r : Mat R b d q) :
+    Mat R (node 9 a b) d (conj p q) := by
+  intro e he
+  obtain ⟨hl,g⟩ := l e he
+  obtain ⟨hr,h⟩ := r e he
+  exact align (conjCell hl hr) (L.both p q e _ _ g h)
+
+theorem botRule (L : MatrixLaws R) (d : M) :
+    Mat R (node 10 (num 0) (num 0)) d (botCode M) :=
+  fun e _ => align (Source.bot e) (L.bot e)
+
+theorem allRule (L : MatrixLaws R)
+    (l : Val R a d (S (S d)) (high (S d)) p) (r : Mat R b (S d) q) :
+    Mat R (node 11 a b) d (allAt d p q) := by
+  intro e he
+  obtain ⟨v,hv,g⟩ := l e he (right (le_refl _))
+  exact align (allCell hv (fun i => (r _ (drops_next i he)).1))
+    (L.all d p q e v (fun i => Holds b (pair i e)) he g
+      (fun i => (r _ (drops_next i he)).2))
+
+theorem exRule (L : MatrixLaws R)
+    (l : Val R a d (S (S d)) (high (S d)) p) (r : Mat R b (S d) q) :
+    Mat R (node 12 a b) d (exAt d p q) := by
+  intro e he
+  obtain ⟨v,hv,g⟩ := l e he (right (le_refl _))
+  exact align (exCell hv (fun i => (r _ (drops_next i he)).1))
+    (L.ex d p q e v (fun i => Holds b (pair i e)) he g
+      (fun i => (r _ (drops_next i he)).2))
+
+
+private theorem termAt (R : Reading M) (e : Fin 10 → M) (t d j z p : T) :
+    Good (boundedInv R) (val e (value t d j z p)) ↔
+    Val R (val e t) (val e d) (val e j) (val e z) (val e p) :=
+  term_iff (boundedInv R) (val e t) (val e d) (val e j) (val e z) (val e p)
+
+private theorem matAt (R : Reading M) (e : Fin 10 → M) (t d p : T) :
+    Good (boundedInv R) (val e (matrix t d p)) ↔ Mat R (val e t) (val e d) (val e p) :=
+  matrix_iff (boundedInv R) (val e t) (val e d) (val e p)
+
+private theorem blkAt (R : Reading M) (e : Fin 10 → M) (k t d p : T) :
+    Good (boundedInv R) (val e (block k t d p)) ↔ True :=
+  block_iff (boundedInv R) (val e k) (val e t) (val e d) (val e p)
+
+private theorem answerAt (R : Reading M) (e : Fin 10 → M) (t p : T) :
+    Good (boundedInv R) (val e (nodeT 6 [t,p])) ↔ True :=
+  answer_iff (boundedInv R) (val e t) (val e p)
+
+omit [IsPA M] in
+private theorem evalEx (e : Fin 10 → M) (i p : T) :
+    val e (exF i p) = someAt (val e i) (val e p) := rfl
+
+omit [IsPA M] in
+private theorem evalAnd (e : Fin 10 → M) (p q : T) :
+    val e (andF p q) = conj (val e p) (val e q) := rfl
+
+omit [IsPA M] in
+private theorem evalLoc (e : Fin 10 → M) (i : Nat) (x p : T) :
+    val e (localize i x p) = loc i (val e x) (val e p) := rfl
+
+omit [IsPA M] in
+private theorem evalNum (e : Fin 10 → M) (k : Nat) : val e (.num k) = num k := rfl
+
+private theorem stableBinary (R : Reading M) (tag : Nat) (g : B.ArithGraph.Ternary)
+    (h : ∀ {a b d j p q}, Val R a d (S (S j)) (high j) p →
+      Val R b d (S (S j)) (high (S j)) q → ∀ z, Val R (node tag a b) d j z (opAt g j z p q)) :
+    Stable (Good (boundedInv R)) (binary tag g) := by
+  simp only [Stable,binary,two,termAt,evalEx,evalAnd,evalLoc,evalNum]
+  exact fun e l r => h (j := e 3) l r (e 4)
+
+private theorem stableTerms (L : MatrixLaws R) (c : Clause) (hc : c ∈ terms) :
+    Stable (Good (boundedInv R)) c := by
+  simp only [terms,List.mem_cons,List.not_mem_nil,or_false] at hc
+  rcases hc with rfl|rfl|rfl|rfl|rfl|rfl
+  · simp only [fact,Stable,termAt]
+    exact fun e _ _ => varRule L (e 0) (e 1) (e 2) (e 3)
+  · simp only [fact,Stable,termAt]
+    exact fun e _ _ => zeroRule L (e 6) (e 2) (e 3)
+  · simp only [one,Stable,termAt]
+    exact fun e l _ => succRule (j := e 2) L l (e 3)
+  · exact stableBinary R 3 B.ArithGraph.addition (plusRule L)
+  · exact stableBinary R 4 B.ArithGraph.multiplication (timesRule L)
+  · exact stableBinary R 5 B.ArithGraph.exponentiation (powerRule L)
+
+private theorem stableFormulas (L : MatrixLaws R) (c : Clause) (hc : c ∈ formulas) :
+    Stable (Good (boundedInv R)) c := by
+  simp only [formulas,List.mem_cons,List.not_mem_nil,or_false] at hc
+  rcases hc with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  all_goals simp only [Stable,fact,one,relation,bounded,two,termAt,matAt,blkAt,answerAt,
+    Bool.false_eq_true,ite_true,ite_false]
+  · exact fun e l r => eqRule (d := e 2) L l r
+  · exact fun e l r => memRule (d := e 2) L l r
+  · exact fun _ l r => impRule L l r
+  · exact fun _ l r => bothRule L l r
+  · exact fun e _ _ => botRule L (e 2)
+  · exact fun e l r => allRule (d := e 2) L l r
+  · exact fun e l r => exRule (d := e 2) L l r
+  · exact fun _ _ _ => True.intro
+  · exact fun _ _ _ => True.intro
+  · exact fun _ _ _ => True.intro
+
+
+theorem matrix (L : MatrixLaws R) (hd : Coded R) {c d p : M}
+    (h : Derived Translate.program (matrixRow c d p)) : Mat R c d p := by
+  apply (matrix_iff (boundedInv R) c d p).mp
+  apply horn (boundedDefined hd).good (.inl rfl) ?_ (ext (matrixRow c d p) Fin.elim0) (.var 0) h
+  intro cl hc
+  rcases List.mem_append.mp hc with l | r
+  · exact stableTerms L cl l
+  · exact stableFormulas L cl r
+
+#print axioms boundedDefined
+#print axioms matrix
+end LTF.DESCENT.BoundedReading
