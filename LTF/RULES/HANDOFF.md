@@ -1693,3 +1693,14 @@ These three new files await their own whole-tree remote validation. Original tag
 ### Exact e2723 build repair
 
 Run `49392422727`, job `152019938748`, compiled `RankTailNegativeSource` and `OnePoint` and printed only the three permitted axioms for their endpoints. It failed in `OnePointLogic.lean:36` because this import environment does not provide the `by_contra` tactic. The single contraposition proof is changed to explicit `Classical.byContradiction` followed by `intro`; all theorem statements and budgets are unchanged. Dependent temporary `sorryAx` messages in that failed build are not acceptance evidence. Full gates await the corrected commit.
+
+
+## 2026-12-14 — exact cutoff counterexample and one-point ZF classification
+
+Accepted `0687b31444991868bcb581f65e4c0c66eda9b578`: run `49393085263`, job `152022265163`, artifact `16808898439`; SHA256 `9c675542d845cbac50acad08820b357819ce19e6e5995435461c166c16cbd834`. Archived exact-project evidence: 2110 modules / 280556 lines / 74252 safe declarations / 51426 theorems. Build, statement, all-module imports and declaration/axiom audit passed; only `Quot.sound`, `Classical.choice`, `propext`; no kernel replay; actual comparator skipped. General negative-source witness extraction and the original raw one-point logical kernel are accepted.
+
+`RankTailCutoffMP` constructs an actual ranked singleton for Q = forall i U, with U = forall 0 (0=0). It genuinely forces Q and Q -> U. One actual six-field checked table at S U nevertheless makes U false because the sole original source Q lies beyond that cutoff. The same theorem also constructs a real fresh ranked support asserting and forcing U. This is a counterexample to same-support MP across raw cutoffs, not to existential new-support repair or to an original Origin. The next source transport must construct such fresh supports, rather than claim the old target table extends automatically.
+
+`OnePointZF` evaluates the actual internal separation/replacement programs and their closeA loop by PA induction over RawRec.History. It validates extensionality, empty set, union and foundation at their fixed literal codes, and classifies every actual raw ZF origin as either true in the diagnostic interpretation or literally one of pairing, power set or infinity. The external syntax induction is used only to read fixed standard templates; the schemes and closure loop retain arbitrary internal inputs. It does not claim a full ZF model. Actual proof-source bounds and arithmetic/final-trial consumers are still being built.
+
+The two new modules await their own CI. Original tags 3, 4 and 6 remain open with unchanged H6 definitions and user targets.
