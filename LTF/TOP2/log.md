@@ -369,3 +369,8 @@
   Abstract validity and use point-free explicit generic payCode. No formula,
   mathematical premise or default budget changed. COORD retained-trial High
   route read; no claim to actual high, agreement/run or original Origins.
+
+- T2-Q: run49389705847/job152010251834 built corrected Cuts/Stream/Start;
+  only GrowUpper specialization timed out. Factor generic history/higher/
+  atTop helpers and explicit matrix arguments. All original signatures,
+  cuts, default budgets and gates preserved; exact enlarged CI pending.

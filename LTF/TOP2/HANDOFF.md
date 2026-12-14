@@ -128,3 +128,11 @@ TrialLower.implementationLower can consume original-H6 High with failure
 retained in its implication; selected need not imply failure. Same-name
 agreement/critical run/body-to-high and the seven original Origins remain.
 The original-context table adapters remain additional exact interfaces.
+
+## Next default-budget repair
+
+At be004bc, BranchMergeCuts, MergeStream and MergeStart built successfully.
+Run49389705847 then found only two whnf timeouts in BranchGrowUpper.
+Factor the unchanged argument into generic relation-level history, extension
+and bound lemmas, split the cut lists abstractly, and specify all formula
+arguments. Root and both peers reviewed; no new premise or budget change.
