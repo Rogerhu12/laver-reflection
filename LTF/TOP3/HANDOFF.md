@@ -1,155 +1,57 @@
-# TOP-3: original arithmetic games and full transfer
+# T3-R — TOP-3 / T18–T29
+Last main and integration/TOP instructions read: c28bca64892ab7a1ceb7cb9462b22888b868ab88 (2026-12-14 14:48 UTC).
 
-Owner: T3-R. Assignment: T18–T29. Branch: integration/TOP-3.
-TOP-3 remains DOING. The original fixed high premise remains open.
+## Fixed goal and ownership
+The target remains the original internal-width statement, both full tables, assignment fixed before formula, original K,l,r,V,W,e and PA-internal m+1 critical sequence. The consumer is SUPPLY.Output.implementationLower with its original seven origins/cases and high input. T29 is not discharged by an additional conditional Display. No weakened target, new axioms, budget changes, or final comparator changes. Work is confined to LTF/TOP3; other teams retain their own obligations.
 
-## Read revision and verification
+Final acceptance requires the unconditional LaverReflection.pa_equivalence in src/Solution/LaverReflectionSolution.lean on main, with whole build, independent statement, exact all-module joint import, declaration/type and axiom audit, full replay, fresh replay and actually executed independent comparator all passing at one SHA. Allowed axioms are propext, Quot.sound, Classical.choice. Lean runs only in GitHub Actions, at default budgets.
 
-Latest main read: c28bca64892ab7a1ceb7cb9462b22888b868ab88.
-Root README, live queue, H6/L1 interfaces, Challenge, checking workflow
-and the exact SUPPLY.Output.implementationLower consumer have been read.
-[Issue #1](https://github.com/Rogerhu12/laver-reflection/issues/1)
-coordinates shared witnesses. TOP-1, TOP-2, RULES and DESCENT retain
-their live owners.
+## Accepted evidence
+All entries below passed build, independent statement, exact joint import, declaration/axiom audit, full replay and fresh replay. Only propext, Quot.sound and Classical.choice occurred. The final comparators were skipped, so these are intermediate libraries.
+- dd447365a05bb9b0b8b0480ba1c2eaaa317db932, original trial base: run 49296102664, job 151675810184, artifact 16760136322; 1333 modules / 50727 safe declarations / 34351 theorems.
+- 6ef3e84b45b529d1fb6448ffbf111b2583d702ab, finite/numeral reconstruction: run 49306955362, job 151713867353, artifact 16762429894; 1371 / 51703 / 34899. Fresh replay finished 14:39:45 UTC.
+- 30f4c19eee4067298cfb83c2c6a6384b96b44316, original-game extension: run 49311614390, job 151730407207, artifact 16768866641; 1380 / 51454 / 34946. Full log reviewed; fresh replay finished 15:08:18 UTC. Host.exactHost and Host.noRecognized have only the three permitted axioms.
 
-Accepted original-trial parent: dd447365a05bb9b0b8b0480ba1c2eaaa317db932,
-[run 49296102664](https://github.com/Rogerhu12/laver-reflection/actions/runs/49296102664),
-[evidence 16760136322](https://github.com/Rogerhu12/laver-reflection/actions/runs/49296102664/artifacts/16760136322).
-All library gates and full/fresh replay passed: 1333 modules,
-50727 safe declarations, 34351 theorems; only propext, Quot.sound and
-Classical.choice. The final comparator was skipped.
+## Current validation
+- integration/TOP-3: accepted proof 30f4c19eee4067298cfb83c2c6a6384b96b44316, with the evidence above; subsequent documentation does not change that proof SHA.
+- integration/TOP-3-host: 584e9a7afedd1bb37de64d8ed1bbdaaacd222ac3, run 49315955942, job 151745926347: build/statement/joint/audit passed; full replay running. Preserve the run.
+- integration/TOP-3-finite: dbeea38a899fc65da65be74c8aed6cbecde6a97a, run 49318590120, pending. It repairs the RunLoop/OrbitRep/NameAct failures of c1852cc and adds the fixed-origin and exact separation-comparison batch. No whole-candidate acceptance is claimed.
 
-The separate conditional internal route is accepted at
-390eef2dbd157035a2e93320c1a87ebd59601a72,
-[run 49296711316](https://github.com/Rogerhu12/laver-reflection/actions/runs/49296711316),
-[evidence 16759966872](https://github.com/Rogerhu12/laver-reflection/actions/runs/49296711316/artifacts/16759966872):
-1346 modules, 51024 safe declarations, 34511 theorems, the same three
-axioms and all library gates/replays. Its final comparator also skipped.
+## Original game scope
+Host means accepted proof with exact batch count, on the same original local context. Numerical proof-code order, not tape position, determines earlier hosts. Appending the E0 tail preserves the raw checker and references while recomputing the count.
+The candidate proves Host exactly accepted plus Test plus failure of the interpreted arithmetic conclusion. Paid game responses use an explicit common reserve or the permitted local slot bound. Recursive addition, multiplication and exponentiation allow arbitrary proposed outputs, including malformed graph candidates. This is not an assumption that every graph is a bounded numeral.
+The candidate noRecognized theorem excludes special interpreted hosts. A smaller bad ordinary origin is still the remaining route; no high proof has been produced.
 
-This candidate includes the twenty original-host files from
-ee39431c76bade560395d7bc17db74d57112f423, whose separate
-[run 49298966547](https://github.com/Rogerhu12/laver-reflection/actions/runs/49298966547)
-remains preserved, and adds 27 arithmetic game and compiler modules.
-The first full candidate e3cbc4d079bb3dd26453d6c5500605d50f877bb3,
-[run 49302658402](https://github.com/Rogerhu12/laver-reflection/actions/runs/49302658402),
-failed compilation. This follow-up fixes the missing reference-segment
-import, a substituted equality, the actual entry decoder and a model
-annotation. Row-height bounds now use a generic singleton lemma and
-small tree simplification, avoiding evaluation of enormous codes.
-Complete CI is still required. No budget, input or checking exclusion
-has been changed.
+## Command/Orbit/Fiber candidate
+Command rejection is temporal and budgeted, rather than pointwise Boolean implication. The raw proof checker is handled by PA induction over its actual tape, with logical origin costs at most five and MP/generalization costs recorded explicitly. Only origins actually occurring in that tape are requested.
+Register and RegisterSource refine the original fixed Horn inversion: a compiled distribution leaf carries the actual numeral-register ticket. Transport.compiled requests this ticket; it does not assume arbitrary register values contain no hidden free variable. Transport.rename also requests the equality code bound, derived from the actual annotation for instantiation. Command.onTape still requires both original ZF and scheme origin families.
+Orbit chains retain the original table, original column codes and original internal column count. Composition and arbitrary internal distance are derived using definable induction. OrbitTrial reads the same selected trial data.
+Fiber bitTransport is proved from the same actual table and row action, including index zero. No claim is made about action-gap coordinates. FiberLift establishes congruence of full low truncations, including nonimage positions. FiberSlots realizes the slot identity, composition, fixedness, definability and finite bound using these exact table operations.
 
-## Accepted transfer and critical interface
+## Schema exclusions
+Four specific ordinary literals have been derived from genuine closed schema semantics. RowHeight compares the actual singleton proof numbers, including annotations, using explicit syntax simplification at default budgets. These do not supply general schemes or high.
 
-Staged/Assembly works on every internal formula and the full source
-and target tables, including all update assignments. One target
-assignment is chosen before the formula. Reading retains the actual
-T04 list and its last code at PA-internal m. Critical.shared, Pack and
-Construct keep the same six witnesses and the same graph.
+## Internal reconstruction and numeral scope
+The finite candidate keeps both full formula and assignment tables, including empty widths, and fixes target assignments before formulas. It makes the remaining actual Family/Fits, G.Rows, catalog, seven table matrices, Orbit, rank tests and forward inputs explicit; it does not manufacture them.
+The numeral candidate defines the PA-internal numeral copy, proves arithmetic and bounded-truth agreement, and separates strong LabelMinimum from Stage.Minimal on represented sets. LabelMinimum plus full standard-width truth tables contradicts diagonalization. This obstruction does not rule out nonglobal minima or prove the fixed high goal.
 
-High.high_iff_noWire reduces fixed high exactly to the original
-selected one-row occurrence exclusion. lowerOfExclusion uses that
-still-open exclusion and the seven other exact SUPPLY inputs.
+## Outstanding work
+Actual separation/replacement/embedding origin producers and the required negative arithmetic conclusion remain open. The original fixed high goal is not discharged. The arithmetic kernel/source-negative drafts remain under review. TOP-2 has withdrawn its primitive-level carriers as common rank suppliers; our original witness and rank obligations remain unchanged.
 
-The finite-input route is separate: 304920e7da9ccf41d1111ffa06af3f43894695e7,
-[run 49297821813](https://github.com/Rogerhu12/laver-reflection/actions/runs/49297821813),
-integrates checked TOP-2 fc54d90 and replaces global separation/Pure
-coding by seven table and eleven rank matrices. Its finite producers,
-common representation and identification with original high remain
-inputs. Its own handoff records the precise conditional scope.
+## Coordination
+Issue #1 and the queue branch record public work and exact validation status. Only the T3-R row is edited, against a freshly read queue head. There is no direct push to main. Failed or partial CI is never described as accepted. The executor is unavailable; authorized small text GitHub API operations are used, and all Lean execution remains in Actions.
 
-## Original trials and the retained proof tape
+## Sign-table extension candidate
+The joint branch preserves accepted Stage and Unit. EnvFinite through EnvMatch construct canonical bounded assignments at every internal width, with binder updates and actual row action. OrbitActive through OrbitLogic build PA-internal two-sign tables using arithmetic induction and comprehension. Partial unsaturated row addresses remain available to rejection. Assignments are fixed before formulas. Atomic covariance and reflexivity are now instantiated by the concrete name tables; no general scheme validity is assumed.
 
-ActionLocal/TrialRun/TrialBand use the actual checked table, original
-seven coordinates and paths through the last internal step. TrialCuts
-identifies the original cut. Raw Cell membership does not provide a
-legal comparison query.
+## Concrete-name candidate
+Fifteen reviewed source files add internal finite name certificates, a PA-recursive stage width, depth bounds, exact row-action transport and bounded Slots. FiberAtoms and FiberBelow add atom and full low-word covariance. Stage widths are closed under the required arithmetic at the next stage; this does not assert closure under arbitrary separation or replacement. The newer accepted Stage and Unit remain intact. These additional files have not yet compiled as a complete candidate.
 
-Host retains the complete accepted proof, original input and batch
-at Time.count, and is equivalent to the exact original localCtx.
-Earlier expresses fixed high as a smaller bad ordinary origin on
-that host. OneTrial constructs Host from Test and negative truth.
 
-Retape/Retag/Adjoin extend arbitrary PA-internal direct tapes while
-preserving actual references, the checker and the old bit-cut.
-ExactTrial appends the zeroth scheme and recomputes the count on the
-longer tape. Its smaller bad ordinary row comes from the original tape.
-Minimum proves the zeroth scheme singleton is least by PA induction.
-ZeroTest retains the precise selected-context priors and new Test.
+## Original raw syntax and assignment transport
+The reviewed extension proves total evaluation and exact recursive clauses of the original Raw programs over the whole PA model. Internal code induction establishes free-name invariance and capture-safe substitution on active row prefixes. Compiled numeral templates use the actual Register.Has certificate and carry both registers through internal induction. ColumnProof constructs Transport on the same sign table; noReject still explicitly requests the occurring original ZF/scheme origins. OrbitAtom/Origin and NameLogic instantiate atomic covariance and the initial assignment independently of the formula. All these new source files are pending joint compilation and complete replay.
 
-Schedule and TrialSentence distinguish one local Test from all-length
-trial availability, which is PA-equivalent to LT. Catalogue keeps
-the sign conditions in its finite candidate list. No trial existence
-or replacement of the original count is asserted.
 
-InverseThreshold proves k < b+a from the actual double substituted
-instance. ThresholdUse obtains arithmetic truth on the special branch
-from one Test at the original count. TrialProject/TrialCap record the
-projection and its code-size constraint; they are not a general size
-contradiction. PriorLiteral excludes the actual literal union/power
-rows from selected using BottomRow and symbolic RowHeight. These
-lemmas do not discharge the four DESCENT cases.
-
-## New original-game interpretation
-
-NoStart proves Host excludes an ordinary opening of the same closed
-instance. Block.transfer, compatible, the positive mask and readSame
-use the original loaded group, input, count, assignment and bound.
-
-Room places one large finite ordinal at a slot above the current
-formula code. Every legal binder update preserves that unused marker.
-This supplies space for a fixed reserve; it does not authorize an
-arbitrary response. FixedGame maps paid strategies to the actual
-H6.Free signs. A chosen response is either below the reserve or at
-most two successors above a current assigned label.
-
-GameDomain/Rename/Row/Omega/Natural give both signs for empty,
-successor and naturalness under actual capture-avoiding renaming.
-If an inductive candidate omits a numeral, PA induction finds a
-failed successor at an actual member; its successor costs exactly
-two in the current label. The fixed omega object refutes nonnumerals.
-
-GamePair/Total/Graph/Bounds/Step/Loop/Recursion handle the actual
-recursive arithmetic formulas, arbitrary candidate graphs and
-arbitrary proposed outputs. A malformed infinite graph has a paid
-empty-set counterexample. For small graphs, components and values
-are paid by the graph label. PA induction on a definable expected
-entry forces the correct final value. One reserve works for all
-input arguments in an internal interval; no output bound is assumed.
-
-Response and PayGraph/Binary/Bound compose these signs at internal
-formula codes. Incorrect operand witnesses fail their own conjunct.
-For bounded quantifiers the correct numerical bound is first fixed,
-then claimDef and internal collection supply one reserve for every
-child below it. Challenges outside that bound fail the guard.
-
-PayDef/Terms/Matrix use definable predicates and the original
-Grammar.formed_induction, not an external syntax induction.
-ProgramRows uses all fifteen actual ordinary-program clauses.
-PayBlock uses PA induction on the internal existential-prefix length;
-unbounded prefix witnesses require only their positive chosen path.
-PayPayload preserves the witness prefix while replacing the
-parameter suffix and transports the actual substitution truth bit.
-
-PayClosed supplies the arithmetic kernels and derives Host.noTruth.
-Its exactHost is
-Host τ ↔ accepted τ ∧ Test τ ∧ ¬truth τ.
-This is an equivalence with a remaining counterexample condition,
-not a proof that no Host exists. PayRead excludes every recognized
-special branch, gives noInterpreted in the original localCtx, and
-rewrites fixed high using accepted + one Test + negative truth
-and absence of the literal union/power rows. A smaller bad ordinary
-origin in every remaining case is still required.
-
-## Remaining target
-
-Exclude the negative-truth hosts under the exact selected priors, or
-supply a valid alternative reading together with every exact consumer
-input. Full-width tables and the same critical sequence remain
-mandatory. The finite representation alone does not solve original
-high. Do not count equivalences or conditional libraries as completion.
-
-Only GitHub Actions at existing budgets compile and replay the code.
-The finish line is unconditional LaverReflection.pa_equivalence on
-main with the unchanged independent comparator actually running and
-passing on the same revision as all other gates.
+## Literal origins and exact reading comparison
+The newly submitted literal batch validates the actual empty/extensionality/pairing/infinity/foundation codes with costs 3/7/11/17/8. Union and power are excluded by the original selected context. CommandPaid derives output-test room from the literal tape number without increasing the count. CommandFault retains the actual occurrence, checker, source and negative address; CommandSelected keeps the original valuation and chain. All are pending CI.
+SepLast through SepTransfer use one genuine standard separation matrix: x differs from j, j is in k, k is in a, and each member of k and of a has a larger member in that set. In the bottom reading every nonempty set except the first limit has a membership-maximal element below its own code, so the empty set witnesses bottom Good. In dynamic ordinal/bag names, zero, omega and the second limit require omega minus zero. Each candidate contains zero or misses the next available numeral. The draft gives a negative sign after 28 steps. Sep.atCount assumes an actual checked trial at the singleton tape's original count and derives failure of InitialCost on its same table. It constructs neither a trial nor an accepted/selected host. This exact comparison has been read and is pending CI. No bottom-Good-to-dynamic-Valid bridge is assumed.
