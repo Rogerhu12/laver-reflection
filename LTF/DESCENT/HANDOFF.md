@@ -181,3 +181,11 @@ proof in TOP3 and TOP2 are unchanged from `dd447365a05b`.
 The offset system and rank construction are unchanged from
 `390eef2dbd15`. The trial, inverse, positive game and arithmetic budget
 dependencies are unchanged from `30f4c19eee40`. Package tests use `lake build LTF.DESCENT.Audit` and joint remote CI.
+
+## D-R — 15 December 2026 (Taipei)
+
+Checked `82e657878c0b86aa514fe98cfa597019ac62fa3e`, [run 49362255674](https://github.com/Rogerhu12/laver-reflection/actions/runs/49362255674): build, independent statement, joint import and declaration/axiom audit passed; comparator skipped; no replay. In `Focus.lean`, `World.packDigits`/`packValues` pack the actual occupied slots in newest-first source order, with `Drops z t 0`. `BoundedReading.matrix` uses only bounded-matrix laws and coded predicates for the original derived Horn row, not the unbounded binder or answer invariant. These are not `MatrixAt` yet.
+
+Four unchanged TOP3 dependencies (NumeralPath, NumeralOrder, NumeralGraph, NumeralArithmetic) reused from `6ef3e84b45b529d1fb6448ffbf111b2583d702ab` at `c54c4e16d8b311386b1a86cc4353dce7226cece0`. Candidate `39da62fc27ab02051ce2a0d39ea13ac30ee1f749`, [run 49362858244](https://github.com/Rogerhu12/laver-reflection/actions/runs/49362858244), adds same-world digit alignment, awaiting CI as of this entry.
+
+Next: define concrete bounded Reading via actual occupied-slot alignment; prove Coded and local laws on this World. A bounded quantifier over a known numeral needs only Numbers.members. Words alone gives membership in the represented omega, not numeric labels: still obtain a positive tuple in the numeric copy for the same input and trial, without full omega cover. Construct Prepared and conditional TopTests for that trial. H6 cases remain 0/4. Current workflow only; no kernel replay.
