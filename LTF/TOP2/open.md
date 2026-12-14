@@ -1,17 +1,9 @@
 # TOP-2 current obligations
 
-Accepted baseline: 7ca491e8007b8678f47b13fb3bd75cc1fd34591b,
-run 49303399492, evidence 16761089350; comparator skipped.
+Accepted: 7ca491e, run 49303399492, evidence 16761089350; comparator skipped.
 
-1. Complete all Actions gates on the exact current source/image candidate
-   and its abstract-descriptor specialization repair.
-2. Replace the explicit LocalRows/CellRows input using actual Stage.previous,
-   Five and Minimal on a transitive H inside the already-given target.
-   Prove the real H bound for all subsets of V; no intermediate limit.
-3. Feed the same source/image tables to the original Catalog/Seven consumer
-   at the original internal width and common six names. Preserve every
-   updated assignment and the separate actual V∈W input.
-4. Coordinate the genuine common ranks and Reading with TOP-1, and the
-   unchanged joint transfer/high interface with TOP-3.
-5. Only complete T13–T17 delivery, accepted checks and actual consumer
-   handoff release this row under the live queue's directed-transfer rule.
+1. Complete all Actions gates on the Stage-test, PA Components and joint-width candidate at default budgets.
+2. Supply Interface.StageInput from the actual common arithmetic Reading and Catalog, with Motion after the same labels/histories/V∈W. No additional local or table separation scheme remains in this constructor.
+3. Hand off StageRows.widths to the original TOP-3 Offset.Scheme.body with its same tests.read/act and h/e. For the already chosen target use agreementAt and the actual disagreement query.
+4. Coordinate actual common ranks with TOP-1 and the unchanged high consumer with TOP-3. Distinguish Stage.Minimal on represented sets from LabelMinimum on arbitrary definable label classes.
+5. The live queue requires complete T13–T17 delivery, accepted checks and actual consumer handoff before directed transfer.

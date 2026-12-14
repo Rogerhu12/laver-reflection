@@ -132,11 +132,12 @@ theorem three {P : (A : Type) → (A → A → Prop) → A → A → A → A →
 
 theorem slice (h : LTF.B.Valid r (LTF.B.ZAx.sep entries.code.body).form) (n V F : α) :
     G.Slice r (G.Scan r (Table.Step r n V F)) := by
-  exact three entries h n V F
+  exact three (r := r) (P := fun _ r n V F w => G.Scan r (Table.Step r n V F) w)
+    entries h n V F
 
 theorem select (h : LTF.B.Valid r (LTF.B.ZAx.sep entries.code.body).form) (box : Table.Box r n V F B) :
     ∃ S, TableDomain r n V F S ∧ ∀ p s, Entry r S p s ↔ Table.Step r n V F p s :=
-  box.select (R := Table.Step r n V F) (fun _ _ e => ⟨e.1,e.2.1⟩) (slice h n V F)
+  box.select (R := Table.Step r n V F) (fun _ _ e => ⟨e.1,e.2.1⟩) (slice (r := r) h n V F)
 
 end StepCuts
 
@@ -150,15 +151,16 @@ namespace StepSeparation
 
 theorem domain (h : StepSeparation r) (n V F : α) :
     G.Row r (fun p => r p F ∧ Table.Ready r n V F p) := by
-  exact StepCuts.three StepCuts.ready (h StepCuts.ready.code.body (.head _)) n V F F
+  exact StepCuts.three (r := r) (P := fun _ r n V F p => Table.Ready r n V F p)
+    StepCuts.ready (h StepCuts.ready.code.body (.head _)) n V F F
 
 theorem entries (h : StepSeparation r) (n V F : α) :
     G.Slice r (G.Scan r (Table.Step r n V F)) :=
-  StepCuts.slice (h StepCuts.entries.code.body (.tail _ (.head _))) n V F
+  StepCuts.slice (r := r) (h StepCuts.entries.code.body (.tail _ (.head _))) n V F
 
 theorem select (h : StepSeparation r) (box : Table.Box r n V F B) :
     ∃ S, TableDomain r n V F S ∧ ∀ p s, Entry r S p s ↔ Table.Step r n V F p s :=
-  StepCuts.select (h StepCuts.entries.code.body (.tail _ (.head _))) box
+  StepCuts.select (r := r) (h StepCuts.entries.code.body (.tail _ (.head _))) box
 
 end StepSeparation
 

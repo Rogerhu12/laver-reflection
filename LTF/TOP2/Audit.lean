@@ -1,3 +1,17 @@
+import LTF.TOP2.LanguageAntichain
+import LTF.TOP2.LanguagePalette
+import LTF.TOP2.TableShallow
+import LTF.TOP2.TableAtom
+import LTF.TOP2.LanguageOmissions
+import LTF.TOP2.LanguageCharts
+import LTF.TOP2.LanguageChartsProject
+import LTF.TOP2.LanguageChartsRestrict
+import LTF.TOP2.LanguageChartsAtom
+import LTF.TOP2.LanguageChartsLocal
+import LTF.TOP2.InterfaceStage
+import LTF.TOP2.TableUnique
+import LTF.TOP2.InterfaceMotion
+import LTF.TOP2.InterfaceWidths
 import LTF.TOP2.TableInternal
 import LTF.TOP2.TableImage
 import LTF.TOP2.InterfaceSource
@@ -538,3 +552,49 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Interface.source_iff_cells
 #check LTF.TOP2.Interface.hiddenSourceOfCells
 #print axioms LTF.TOP2.Interface.hiddenSourceOfCells
+
+/-! Actual Stage tests, PA Components and joint widths. -/
+#check LTF.TOP2.RangeCut.Data.freeRow
+#print axioms LTF.TOP2.RangeCut.Data.freeRow
+#check LTF.TOP2.RangeCut.Data.up
+#print axioms LTF.TOP2.RangeCut.Data.up
+#check LTF.TOP2.RangeCut.asymmOfMinimal
+#print axioms LTF.TOP2.RangeCut.asymmOfMinimal
+#check LTF.TOP2.RangeCut.Data.palette
+#print axioms LTF.TOP2.RangeCut.Data.palette
+#check LTF.TOP2.RangeCut.Data.shallowRow
+#print axioms LTF.TOP2.RangeCut.Data.shallowRow
+#check LTF.TOP2.RangeCut.Data.atom
+#print axioms LTF.TOP2.RangeCut.Data.atom
+#check LTF.TOP2.RangeCut.Palette.frame
+#print axioms LTF.TOP2.RangeCut.Palette.frame
+#check LTF.TOP2.RangeCut.Chart.rows
+#print axioms LTF.TOP2.RangeCut.Chart.rows
+#check LTF.TOP2.RangeCut.Data.localOn
+#print axioms LTF.TOP2.RangeCut.Data.localOn
+#check LTF.TOP2.RangeCut.stepOn
+#print axioms LTF.TOP2.RangeCut.stepOn
+#check LTF.TOP2.RangeCut.subsetLevel
+#print axioms LTF.TOP2.RangeCut.subsetLevel
+#check LTF.TOP2.RangeCut.stepBelow
+#print axioms LTF.TOP2.RangeCut.stepBelow
+#check LTF.TOP2.RangeCut.sourceFromStage
+#print axioms LTF.TOP2.RangeCut.sourceFromStage
+#check LTF.TOP2.RangeCut.tablesFromStage
+#print axioms LTF.TOP2.RangeCut.tablesFromStage
+#check LTF.TOP2.RangeCut.Data.fullOverlap
+#print axioms LTF.TOP2.RangeCut.Data.fullOverlap
+#check LTF.TOP2.RangeCut.Data.fullUnique
+#print axioms LTF.TOP2.RangeCut.Data.fullUnique
+#check LTF.TOP2.RangeCut.StageRows.choose
+#print axioms LTF.TOP2.RangeCut.StageRows.choose
+#check LTF.TOP2.Interface.hiddenStage
+#print axioms LTF.TOP2.Interface.hiddenStage
+#check LTF.TOP2.Interface.componentsFromStage
+#print axioms LTF.TOP2.Interface.componentsFromStage
+#check LTF.TOP2.RangeCut.StageRows.agreementOfImage
+#print axioms LTF.TOP2.RangeCut.StageRows.agreementOfImage
+#check LTF.TOP2.RangeCut.StageRows.agreementAt
+#print axioms LTF.TOP2.RangeCut.StageRows.agreementAt
+#check LTF.TOP2.RangeCut.StageRows.widths
+#print axioms LTF.TOP2.RangeCut.StageRows.widths

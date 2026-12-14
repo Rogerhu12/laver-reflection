@@ -77,8 +77,20 @@ theorem local_congr {σ : Nat → α} (p : B.Fm)
     · simp only [setAt,ite_eq_right e]
       exact h j (by simp [B.Fm.free,e,hj])
 
-variable (d : Data r W)
-include d
+namespace Transitive
+variable (cl : G.Closed r W)
+include cl
+
+theorem components {p x y : α} (hp : r p W) (h : Pair r p x y) :
+    r x W ∧ r y W := by
+  obtain ⟨a,b,_,two,outer⟩ := h
+  have hb := cl p hp b ((outer b).mpr (.inr rfl))
+  exact ⟨cl b hb x ((two x).mpr (.inl rfl)),cl b hb y ((two y).mpr (.inr rfl))⟩
+
+private theorem argument {p a : α} {k : Nat} (hp : r p W)
+    (h : Tagged r k p a) : r a W := by
+  obtain ⟨_,_,pair⟩ := h
+  exact (components cl hp pair).2
 
 theorem inside_double (p x y : Point r W) :
     Doubleton (Inside r W) p x y ↔ Doubleton r p.val x.val y.val := by
@@ -86,7 +98,7 @@ theorem inside_double (p x y : Point r W) :
   · intro h z
     constructor
     · intro e
-      let t : Point r W := ⟨z,d.rank.closed p.val p.property z e⟩
+      let t : Point r W := ⟨z,cl p.val p.property z e⟩
       exact ((h t).mp e).imp (congrArg Subtype.val) (congrArg Subtype.val)
     · rintro (e|e)
       · subst z
@@ -101,20 +113,20 @@ theorem inside_pair (p x y : Point r W) :
     Pair (Inside r W) p x y ↔ Pair r p.val x.val y.val := by
   constructor
   · rintro ⟨a,b,s,t,h⟩
-    exact ⟨a.val,b.val,(inside_double d a x x).mp s,(inside_double d b x y).mp t,
-      (inside_double d p a b).mp h⟩
+    exact ⟨a.val,b.val,(inside_double cl a x x).mp s,(inside_double cl b x y).mp t,
+      (inside_double cl p a b).mp h⟩
   · rintro ⟨a,b,s,t,h⟩
-    let A : Point r W := ⟨a,d.rank.doubleton x.property x.property s⟩
-    let B : Point r W := ⟨b,d.rank.doubleton x.property y.property t⟩
-    exact ⟨A,B,(inside_double d A x x).mpr s,(inside_double d B x y).mpr t,
-      (inside_double d p A B).mpr h⟩
+    let A : Point r W := ⟨a,cl p.val p.property a ((h a).mpr (.inl rfl))⟩
+    let B : Point r W := ⟨b,cl p.val p.property b ((h b).mpr (.inr rfl))⟩
+    exact ⟨A,B,(inside_double cl A x x).mpr s,(inside_double cl B x y).mpr t,
+      (inside_double cl p A B).mpr h⟩
 
 theorem inside_numeral (k : Nat) (x : Point r W) :
     B.IsNum (Inside r W) k x ↔ B.IsNum r k x.val := by
   induction k generalizing x with
   | zero =>
     constructor
-    · exact fun h z e => h ⟨z,d.rank.closed x.val x.property z e⟩ e
+    · exact fun h z e => h ⟨z,cl x.val x.property z e⟩ e
     · exact fun h z => h z.val
   | succ k ih =>
     constructor
@@ -122,14 +134,14 @@ theorem inside_numeral (k : Nat) (x : Point r W) :
       refine ⟨a.val,(ih a).mp na,fun z => ?_⟩
       constructor
       · intro e
-        let t : Point r W := ⟨z,d.rank.closed x.val x.property z e⟩
+        let t : Point r W := ⟨z,cl x.val x.property z e⟩
         exact ((s t).mp e).imp (fun h => h) (congrArg Subtype.val)
       · rintro (e|e)
-        · exact (s ⟨z,d.rank.closed a.val a.property z e⟩).mpr (.inl e)
+        · exact (s ⟨z,cl a.val a.property z e⟩).mpr (.inl e)
         · subst z
           exact (s a).mpr (.inr rfl)
     · rintro ⟨a,na,s⟩
-      let A : Point r W := ⟨a,d.rank.numeral na⟩
+      let A : Point r W := ⟨a,cl x.val x.property a ((s a).mpr (.inr rfl))⟩
       refine ⟨A,(ih A).mpr na,fun z => ?_⟩
       exact (s z.val).trans
         ⟨fun e => e.imp id Subtype.ext,fun e => e.imp id (congrArg Subtype.val)⟩
@@ -138,19 +150,44 @@ theorem inside_tag (k : Nat) (p a : Point r W) :
     Tagged (Inside r W) k p a ↔ Tagged r k p.val a.val := by
   constructor
   · rintro ⟨t,n,h⟩
-    exact ⟨t.val,(inside_numeral d k t).mp n,(inside_pair d p t a).mp h⟩
+    exact ⟨t.val,(inside_numeral cl k t).mp n,(inside_pair cl p t a).mp h⟩
   · rintro ⟨t,n,h⟩
-    let T : Point r W := ⟨t,d.rank.numeral n⟩
-    exact ⟨T,(inside_numeral d k T).mpr n,(inside_pair d p T a).mpr h⟩
+    let T : Point r W := ⟨t,(components cl p.property h).1⟩
+    exact ⟨T,(inside_numeral cl k T).mpr n,(inside_pair cl p T a).mpr h⟩
 
 theorem inside_node (k : Nat) (p x y : Point r W) :
     Node (Inside r W) k p x y ↔ Node r k p.val x.val y.val := by
   constructor
   · rintro ⟨a,xy,h⟩
-    exact ⟨a.val,(inside_pair d a x y).mp xy,(inside_tag d k p a).mp h⟩
+    exact ⟨a.val,(inside_pair cl a x y).mp xy,(inside_tag cl k p a).mp h⟩
   · rintro ⟨a,xy,h⟩
-    let A : Point r W := ⟨a,d.rank.pair x.property y.property xy⟩
-    exact ⟨A,(inside_pair d A x y).mpr xy,(inside_tag d k p A).mpr h⟩
+    let A : Point r W := ⟨a,argument cl p.property h⟩
+    exact ⟨A,(inside_pair cl A x y).mpr xy,(inside_tag cl k p A).mpr h⟩
+
+end Transitive
+
+variable (d : Data r W)
+include d
+
+theorem inside_double (p x y : Point r W) :
+    Doubleton (Inside r W) p x y ↔ Doubleton r p.val x.val y.val :=
+  Transitive.inside_double d.rank.closed p x y
+
+theorem inside_pair (p x y : Point r W) :
+    Pair (Inside r W) p x y ↔ Pair r p.val x.val y.val :=
+  Transitive.inside_pair d.rank.closed p x y
+
+theorem inside_numeral (k : Nat) (x : Point r W) :
+    B.IsNum (Inside r W) k x ↔ B.IsNum r k x.val :=
+  Transitive.inside_numeral d.rank.closed k x
+
+theorem inside_tag (k : Nat) (p a : Point r W) :
+    Tagged (Inside r W) k p a ↔ Tagged r k p.val a.val :=
+  Transitive.inside_tag d.rank.closed k p a
+
+theorem inside_node (k : Nat) (p x y : Point r W) :
+    Node (Inside r W) k p x y ↔ Node r k p.val x.val y.val :=
+  Transitive.inside_node d.rank.closed k p x y
 
 theorem local_numeral (k : Nat) (x : Fin m) (hx : r (θ x) W) :
     Local r W θ (numeral k x).body ↔ B.IsNum r k (θ x) := by

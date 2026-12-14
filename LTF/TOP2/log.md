@@ -185,3 +185,9 @@
   Added a two-index local test criterion without asserting its supply.
   CI23 exposed deep concrete specialization; factor it at an abstract
   descriptor with unchanged formulas, default budgets and pending gates.
+
+- T2-Q: actual Stage.previous, Five and Minimal now construct local rows
+  on every transitive member, the source table and its target image.
+  Added original PA Components and joint widths, retaining all updates
+  and uniqueness for an already chosen target. Exact CI remains pending;
+  actual Catalog/Forward arithmetic supply remains open.

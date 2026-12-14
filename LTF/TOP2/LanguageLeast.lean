@@ -55,21 +55,15 @@ private def forcedCode (n p : Fin m) :
   exact .imp (closedCode (u₂ n) (u (fresh m)) (fresh (m+1)))
     (.mem (u₂ p) (fresh (m+1)))
 
-private theorem pairBelow (tr : G.Closed r A) (hp : r p A) (h : Pair r p x y) :
-    r x A ∧ r y A := by
-  obtain ⟨a,b,_,two,outer⟩ := h
-  have hb := tr p hp b ((outer b).mpr (.inr rfl))
-  exact ⟨tr b hb x ((two x).mpr (.inl rfl)),tr b hb y ((two y).mpr (.inr rfl))⟩
-
 private theorem tagBelow (tr : G.Closed r A) (hp : r p A) (h : Tagged r k p x) :
     r x A := by
   obtain ⟨_,_,pair⟩ := h
-  exact (pairBelow tr hp pair).2
+  exact (Transitive.components tr hp pair).2
 
 private theorem nodeBelow (tr : G.Closed r A) (hp : r p A) (h : Node r k p x y) :
     r x A ∧ r y A := by
   obtain ⟨_,pair,tag⟩ := h
-  exact pairBelow tr (tagBelow tr hp tag) pair
+  exact Transitive.components tr (tagBelow tr hp tag) pair
 
 private theorem below {c : Clause α} (tr : G.Closed r A) (hp : r p A)
     (v : c.Valid r n W p) (u : c.Uses x) : r x A := by
@@ -100,43 +94,58 @@ def ambient : Clause (Point r W) → Clause α
   | .imp a b => .imp a.val b.val
   | .all i a => .all i.val a.val
 
-variable (d : Data r W)
-include d
+section
+variable (cl : G.Closed r W)
+include cl
 
-theorem toPoints (n U p : Point r W) {c : Clause α} (v : c.Valid r n.val U.val p.val) :
+theorem toPointsOn (n U p : Point r W) {c : Clause α} (v : c.Valid r n.val U.val p.val) :
     ∃ b : Clause (Point r W), ambient b = c ∧ b.Valid (Inside r W) n U p := by
-  have atN (i : α) (hi : r i n.val) : r i W := d.rank.closed _ n.property i hi
-  have atU (a : α) (ha : r a U.val) : r a W := d.rank.closed _ U.property a ha
+  have atN (i : α) (hi : r i n.val) : r i W := cl _ n.property i hi
+  have atU (a : α) (ha : r a U.val) : r a W := cl _ U.property a ha
   cases c with
   | equal i j =>
     let a : Point r W := ⟨i,atN i v.1⟩
     let b : Point r W := ⟨j,atN j v.2.1⟩
-    exact ⟨.equal a b,rfl,v.1,v.2.1,(inside_node d 0 p a b).mpr v.2.2⟩
+    exact ⟨.equal a b,rfl,v.1,v.2.1,(Transitive.inside_node cl 0 p a b).mpr v.2.2⟩
   | member i j =>
     let a : Point r W := ⟨i,atN i v.1⟩
     let b : Point r W := ⟨j,atN j v.2.1⟩
-    exact ⟨.member a b,rfl,v.1,v.2.1,(inside_node d 1 p a b).mpr v.2.2⟩
+    exact ⟨.member a b,rfl,v.1,v.2.1,(Transitive.inside_node cl 1 p a b).mpr v.2.2⟩
   | neg a =>
     let x : Point r W := ⟨a,atU a v.1⟩
-    exact ⟨.neg x,rfl,v.1,(inside_tag d 2 p x).mpr v.2⟩
+    exact ⟨.neg x,rfl,v.1,(Transitive.inside_tag cl 2 p x).mpr v.2⟩
   | imp a b =>
     let x : Point r W := ⟨a,atU a v.1⟩
     let y : Point r W := ⟨b,atU b v.2.1⟩
-    exact ⟨.imp x y,rfl,v.1,v.2.1,(inside_node d 3 p x y).mpr v.2.2⟩
+    exact ⟨.imp x y,rfl,v.1,v.2.1,(Transitive.inside_node cl 3 p x y).mpr v.2.2⟩
   | all i a =>
     let j : Point r W := ⟨i,atN i v.1⟩
     let x : Point r W := ⟨a,atU a v.2.1⟩
-    exact ⟨.all j x,rfl,v.1,v.2.1,(inside_node d 4 p j x).mpr v.2.2⟩
+    exact ⟨.all j x,rfl,v.1,v.2.1,(Transitive.inside_node cl 4 p j x).mpr v.2.2⟩
 
-theorem fromPoints {n U p : Point r W} {c : Clause (Point r W)}
+theorem fromPointsOn {n U p : Point r W} {c : Clause (Point r W)}
     (v : c.Valid (Inside r W) n U p) :
     (ambient c).Valid r n.val U.val p.val := by
   cases c with
-  | equal i j => exact ⟨v.1,v.2.1,(inside_node d 0 p i j).mp v.2.2⟩
-  | member i j => exact ⟨v.1,v.2.1,(inside_node d 1 p i j).mp v.2.2⟩
-  | neg a => exact ⟨v.1,(inside_tag d 2 p a).mp v.2⟩
-  | imp a b => exact ⟨v.1,v.2.1,(inside_node d 3 p a b).mp v.2.2⟩
-  | all i a => exact ⟨v.1,v.2.1,(inside_node d 4 p i a).mp v.2.2⟩
+  | equal i j => exact ⟨v.1,v.2.1,(Transitive.inside_node cl 0 p i j).mp v.2.2⟩
+  | member i j => exact ⟨v.1,v.2.1,(Transitive.inside_node cl 1 p i j).mp v.2.2⟩
+  | neg a => exact ⟨v.1,(Transitive.inside_tag cl 2 p a).mp v.2⟩
+  | imp a b => exact ⟨v.1,v.2.1,(Transitive.inside_node cl 3 p a b).mp v.2.2⟩
+  | all i a => exact ⟨v.1,v.2.1,(Transitive.inside_node cl 4 p i a).mp v.2.2⟩
+
+end
+
+variable (d : Data r W)
+include d
+
+theorem toPoints (n U p : Point r W) {c : Clause α} (v : c.Valid r n.val U.val p.val) :
+    ∃ b : Clause (Point r W), ambient b = c ∧ b.Valid (Inside r W) n U p :=
+  toPointsOn d.rank.closed n U p v
+
+theorem fromPoints {n U p : Point r W} {c : Clause (Point r W)}
+    (v : c.Valid (Inside r W) n U p) :
+    (ambient c).Valid r n.val U.val p.val :=
+  fromPointsOn d.rank.closed v
 
 private theorem closedOnInside (n A U : Point r W) :
     ClosedOn (Inside r W) n A U ↔ ClosedOn r n.val A.val U.val := by

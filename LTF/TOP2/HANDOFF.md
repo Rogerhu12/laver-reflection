@@ -39,7 +39,7 @@ V∈W sequent Top.member a 6 2 1 is a separate input, not silently inferred.
 
 The current candidate adds TableInternal/Image, InterfaceSource,
 LanguageInside/Partial/Step, Pairs/Flip, and CellLocal/CellSource.
-Its exact Actions run still needs all gates.
+The subsequent Stage-test and PA-consumer candidate also needs every gate.
 
 LocalRows quantifies every fixed object-language formula, with all free
 parameters allowed outside W and only bound variables restricted to W.
@@ -131,16 +131,45 @@ four exact elaboration/name issues. Run 49324141183 additionally compiled
 TableReliable, Grounded, Master, Conflict, Height and Limit. Run
 49325700856 at dfa280017e113be17e5a2f9ebb8098b9abde8402 failed only at
 TableStepCuts parameter specialization with default recursion depth.
-The current repair proves that specialization first for an abstract
-descriptor, then applies it to the unchanged matrices. No budget changes.
+Run 49329422549 compiled TableImage but hit the same inference issue.
+The current repair gives r and the predicate explicitly at abstract
+specialization calls. No formula, axiom, budget or gate changes.
 
-Next use the actual Stage.previous and Minimal together with Five:
-independent colored tags and a height-two test read membership on a
-proper transitive H∈W. Then bound V and all subsets of V in such an H
-and construct its Step row. This work is separate from the current
-Cell-input candidate. It must not assume another limit between V,W.
-The precise original Catalog/Seven consumer and all joint names must
-be verified before claiming delivery.
+## Stage tests now construct the local rows
+
+Previous detects independent sets by a history exiting at 1, and the
+absence of two successive edges by a history exiting at 2. Minimal and
+Rows imply asymmetry. Actual disjoint colored tags over a transitive
+H∈W are bounded by the existing history. Two-color omissions and the
+height-two test read membership; Charts project precisely the chosen
+slots and prove LocalRows H, with all external parameters and empty H.
+
+subsetLevel constructs a real transitive H∈W containing every subset
+of V. Partial domains/tables are clipped into H, and every original
+updated assignment lies in V. sourceFromStage/tablesFromStage use Five,
+Previous, Minimal, both original histories, V∈W and the same forward
+action. No entryTest, CellRows or further limit rank is assumed.
+
+StageInput fixes Reading and StageRows at arity 14. After the same
+labels, histories and V∈W it chooses one Motion, before the width.
+hiddenStage/componentsFromStage retain the original simultaneous cut.
+The arithmetic supply of StageInput itself remains open.
+
+TableUnique detects any entry of a symmetric difference with the actual
+disagreement query and a two-valued constant graph; second coordinates
+are unrestricted. fullOverlap/fullUnique compare all assignments.
+InterfaceWidths.widths is definitionally TOP3.Matrix.Widths. Its image
+consumer uses tests.read and act for the same h/e. A true i=i entry
+makes h(s) a real target assignment, negation yields both directions,
+and width zero is handled separately. agreementAt compares an already
+chosen target via fullUnique.
+
+The source comment gives the exact Offset.Scheme.body replacement:
+Catalog.worldRows, Level.extensional, five stageCuts, previous and
+minimal form StageRows; the same graphAt supplies base/fixed/image;
+tests.member/truth form Motion; tests.read/act finish widths. The old
+seven-table-tests field is unused along this path. Actual Catalog,
+Forward and the common representation have not been supplied.
 
 Common K,l,r,V,W,e and their actual reading remain with TOP-1.
 The fixed high and transfer remain with TOP-3. T13–T17 and the unchanged

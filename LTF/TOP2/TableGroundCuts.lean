@@ -63,7 +63,8 @@ namespace GroundSeparation
 
 theorem domain (h : GroundSeparation r) (n V F : α) :
     G.Row r (fun p => r p F ∧ Table.GroundReady r n V F p) := by
-  exact StepCuts.three GroundCuts.ready (h GroundCuts.ready.code.body (.head _)) n V F F
+  exact StepCuts.three (r := r) (P := fun _ r n V F p => Table.GroundReady r n V F p)
+    GroundCuts.ready (h GroundCuts.ready.code.body (.head _)) n V F F
 
 theorem entries (h : GroundSeparation r) :
     LTF.B.Valid r (LTF.B.ZAx.sep StepCuts.entries.code.body).form :=
@@ -72,12 +73,12 @@ theorem entries (h : GroundSeparation r) :
 theorem language (h : GroundSeparation r) (gen : Generated r n F)
     (box : Table.Box r n V F B) : ∃ D, Language r n D := by
   obtain ⟨D,_,lang,_⟩ := groundedCalculation gen box (h.domain n V F)
-    (StepCuts.slice h.entries n V F)
+    (StepCuts.slice (r := r) h.entries n V F)
   exact ⟨D,lang⟩
 
 theorem table (h : GroundSeparation r) (lang : Language r n F)
     (box : Table.Box r n V F B) : ∃ S, FullTable r n V F S :=
-  fullTableOfGrounded lang box (h.domain n V F) (StepCuts.slice h.entries n V F)
+  fullTableOfGrounded lang box (h.domain n V F) (StepCuts.slice (r := r) h.entries n V F)
 
 /-- Compare any two calculations wherever their domains meet.
 Each is compared to the grounded calculation at the given code.
@@ -87,7 +88,7 @@ theorem compatible {D E : α} (h : GroundSeparation r) (lang : Language r n F)
     (tgt : Table.Partial r n V F E T) (p : α) (hp : r p F) :
     Table.Overlap r n V D S E T p := by
   obtain ⟨A,U,least,g,_⟩ := groundedCalculation lang.1 box (h.domain n V F)
-    (StepCuts.slice h.entries n V F)
+    (StepCuts.slice (r := r) h.entries n V F)
   have ha := lang.2 A least.1 p hp
   have agree := (g.1.2 p ha).2
   intro hd he s hs
