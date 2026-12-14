@@ -23,12 +23,12 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-Latest accepted checkpoint: `fa3c7039de842cc5d709332cc2fcb2e87237701f`.
-[Integration 49405617546](https://github.com/Rogerhu12/laver-reflection/actions/runs/49405617546/job/152066869111)
-was checked in its actual archive: all four default gates passed. Exact project: 2137 modules, 285169 lines, 74646 safe declarations, 51734 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
-[Evidence 16813924920](https://github.com/Rogerhu12/laver-reflection/actions/runs/49405617546/artifacts/16813924920)
-has ZIP SHA256 `f149334698700064e0ea3ecf56003ed45c331ed757f418801fce4c7acb8296a0`.
-The full bottom atomic-replica construction and the actual finite-Mask First QF-guard consumer are accepted.
+Latest accepted checkpoint: `49b95e8580032adcf7fb6e49922355f096ffe86b`.
+[Integration 49406546050](https://github.com/Rogerhu12/laver-reflection/actions/runs/49406546050/job/152070127350)
+was checked in its actual archive: all four default gates passed. Exact project: 2140 modules, 285581 lines, 74660 safe declarations, 51747 theorems. Only Quot.sound, Classical.choice and propext; no kernel replay. Actual comparator skipped. All three original Origins remain open.
+[Evidence 16816465114](https://github.com/Rogerhu12/laver-reflection/actions/runs/49406546050/artifacts/16816465114)
+has ZIP SHA256 `b46261be96d58758b89d9d019f30201ccfdd4a96123cc9590653f86f0069dd99`.
+The actual height-zero QF small counter, unrestricted negative-alias consumer, finite-prefix counter descent, and edited false-below-patch transport are accepted.
 
 Historical sections retain their contemporaneous limits, not the current acceptance record.
 
@@ -1826,3 +1826,14 @@ WindowFiniteCounter is refactored to expose exactly the lower rows it consumes: 
 RankTailEditedCounter.falseBelowPatch applies this to an actual edited First and the original unrestricted Best. For target degree at or below the raised degree, the edited false head is genuinely false in the original terminal. WindowLaws.below supplies the precise earlier rows needed by the real finite descent. Its actual counter is transported back to the edited body using lowerRead. This supplies a real counter without assuming a negative target source or treating the old terminal as the edited one.
 
 This batch awaits remote CI. Targets above the raised degree and general quantified-body/mixed rows remain open, as do the original three Origins and full same-trial replay.
+
+
+## 2026-12-14 22:28 UTC — collect actual QF truth before the mask
+
+Three new proof modules await this commit's own remote verification; the accepted record above remains the last checked checkpoint.
+
+- `RankTailQuantifierFreeWindowResponse` removes the negative-source premise from the actual body-response argument. Every bottom-domain update of the displayed QF body is true: a real false update is either already selected or is replaced by the previously accepted small atomic-diagram counter. The actual positive source, original mask, fresh true guard and earlier planned rows then contradict it. `quantifierFreeTargetBelowPatchAtZero` consumes the genuine original-Best counter transported through the low-degree patch; it does not make the edited predicate a Best.
+- `RankTailQuantifierFreeWindowSource` converts those actual responses into an internally certified QF value at every update, and a new genuine positive universal support below the major's degree. This alone does not extend arbitrary old support history.
+- `RankTailQuantifierFreeCandidate` instead installs the already proved finite `collectTrue` diagram before choosing the actual mask and original coded maximum. `prepareCandidate` merges the truth seed with the original persistent seed, returns an actual response with `TrueCover`, and retains every original mark. `quantifierFreeTargetOfCoverAtZero` proves that the target is a literal source of that same actual response and is therefore kept by the original window patch, even when its degree is above the raised degree. This does not enlarge a later response family or posit an arbitrary prefix extension.
+
+Scope: height zero, internally certified QF target bodies, arbitrary WF fresh guards, and the same original candidate/window/source data. The general mixed-body branch, higher names, and all three original `Origin` sequents remain open. No source completion, bestness, truth coverage, or total counter oracle is added as an axiom.
