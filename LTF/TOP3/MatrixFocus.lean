@@ -53,7 +53,8 @@ theorem selectedFocus {σ : Fin 8 → M} (sel : SatCtx σ H6.Pieces.selected) :
     selectedDispute sel
   refine ⟨q,h,t,η,ok,old,cnt,c,pos,hi,b,P,r,z,p,g,J,U,B,v,book,lines,?_⟩
   rcases dispute with r|r
-  · exact .inl (lostNonlogical c.toChain book lines hi (High.excludesLiterals σ sel) r)
+  · exact .inl (lostNonlogical c.toChain book lines
+      (le_trans hi (actualHeight ok cnt)) (High.excludesLiterals σ sel) r)
   exact .inr r
 
 #print axioms selectedFocus

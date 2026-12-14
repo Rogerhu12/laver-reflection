@@ -31,13 +31,15 @@ include g f
 theorem Book.eqHere (l : lt (equal x y) d) (a : Index w k)
     (h : At d b w.1.arg x u) (t : At d b w.1.arg y i) :
     Positive B v (equal x y) w ↔ (J.level (S k)).holds (u,i) w.1.col :=
-  positiveAt f l (notNode (by decide : 0 < 2) _ _) J.high a
+  positiveAt (Q := (J.level (S k)).weaken (spanLe (Scale.incLe (indexBound a))))
+    f l (notNode (by decide : 0 < 2) _ _) J.high a
     (g.eqRep p (indexBound a) d x y) h t
 
 theorem Book.memHere (l : lt (LTF.H.pack 1 [x,y]) d) (a : Index w k)
     (h : At d b w.1.arg x u) (t : At d b w.1.arg y i) :
     Positive B v (LTF.H.pack 1 [x,y]) w ↔ (J.mem k).holds (u,i) w.1.col :=
-  positiveAt f l (notNode (by decide : 1 < 2) _ _) J.high a
+  positiveAt (Q := (J.mem k).weaken (spanLe (le_trans (indexBound a) (le_of_lt (lt_succ_self _)))))
+    f l (notNode (by decide : 1 < 2) _ _) J.high a
     (g.memRep p (indexBound a) d x y) h t
 
 theorem Book.eqNo (l : lt (equal x y) d) (a : Index w k)

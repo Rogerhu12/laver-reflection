@@ -45,7 +45,7 @@ Extensional equality across layers, its arithmetic bridge, compatible replacemen
 
 ## Active combined candidate
 
-integration/TOP-3-graded combines the graded, semantic and replacement candidates with Age, Stack/Rank and Syntax modules. Exact statements remain in OPEN_SEMANTICS.md. Candidate6c94fa3 (run49354543998/job151884691602) failed at MatrixOppose, MatrixTwinDef, FullPair/Filter/Left. This revision fixes qualified predicates, the correct rank graph, actual imports and explicit Point/Frame conversions, including downstream instances. Complete CI remains pending.
+integration/TOP-3-graded combines the graded, semantic and replacement candidates with Age, Stack/Rank and Syntax modules. Exact statements remain in OPEN_SEMANTICS.md. Candidatef08a9b2 (run49356501330/job151891641562) failed at MatrixSigns, MatrixDispute and FullTerminal. This revision makes the actual weakened atomic relation explicit, derives actualHeight from the same checked eta/count, and qualifies Command.paid. Terminal keeps its original stronger length bound; only its internal consumers use actualHeight. Complete CI remains pending.
 
 Tower/Readable retains 2*m<H; Scale needs 2*m+1<H. Expiry's allowance s-(E-U) is not H/2. Literal noConflictAt pays23 for actual replA/uniqA, without claiming mixed-table Valid.
 
