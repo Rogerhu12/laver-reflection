@@ -47,8 +47,8 @@ variable [IsPA M]
 theorem marked_input {u : M} (m : Marked u) : Input u := by
   let η := ext u (M := M) Fin.elim0
   obtain ⟨k,hk⟩ := (sat_ex ..).mp (show sat η
-    (.ex (instanceGraph fixed (single (.var 0)) (.var 1))) from m)
-  exact ⟨_,_,A.Model.Sequence.convert (ext k η) fixed (single (.var 0)) (.var 1) hk⟩
+    (.ex (instanceGraph fixed (LTF.A.Outer.single (.var 0)) (.var 1))) from m)
+  exact ⟨_,_,A.Model.Sequence.convert (ext k η) fixed (LTF.A.Outer.single (.var 0)) (.var 1) hk⟩
 
 /-- This step uses the exact trace and proof equivalences. In particular,
 the proof number is d both before and after changing the assignment. -/
