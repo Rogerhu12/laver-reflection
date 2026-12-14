@@ -43,17 +43,23 @@ def multiplication : Tree (law LTF.B.ArithGraph.multiplication) :=
     (LTF.UD1.multiplication.mp LTF.UD1.addition) (by decide +kernel)
 
 
+private theorem impCongr {p q r s : Formula} (a : p = q) (b : r = s) :
+    imp p r = imp q s := by
+  cases a
+  cases b
+  rfl
+
 private theorem indexConj {σ τ : Nat → Nat} {p q r s : Formula}
     (a : Index.indices σ p = Index.indices τ q)
     (b : Index.indices σ r = Index.indices τ s) :
     Index.indices σ (conj p r) = Index.indices τ (conj q s) :=
-  congrArg Formula.neg (congrArg₂ Formula.imp a (congrArg Formula.neg b))
+  congrArg Formula.neg (impCongr a (congrArg Formula.neg b))
 
 private theorem indexImp {σ τ : Nat → Nat} {p q r s : Formula}
     (a : Index.indices σ p = Index.indices τ q)
     (b : Index.indices σ r = Index.indices τ s) :
     Index.indices σ (imp p r) = Index.indices τ (imp q s) :=
-  congrArg₂ Formula.imp a b
+  impCongr a b
 
 private theorem indexAll {σ τ : Nat → Nat} {p q : Formula} (i j : Nat)
     (h : Index.indices (Index.atBinder i σ) p =
@@ -143,6 +149,42 @@ private theorem canonicalPowerLaw :
     GraphNormal.exponentiationEq (0 : Fin 4) 1 3]
   rfl
 
+private theorem powerResultAdditionIndices :
+    Index.indices (Index.atBinder 169 (Index.atBinder 168 (Index.atBinder 167 (Index.atBinder 166 (Index.atBinder 165 (Index.atBinder 164 (Index.atBinder 163 (Index.atBinder 162 (Index.atBinder 161 (Index.atBinder 160 (Index.atBinder 142 (Index.atBinder 141 (Index.atBinder 140 id))))))))))))) (GraphNormal.addition 170 168 163 169) =
+      Index.indices (Index.atBinder 13 (Index.atBinder 12 (Index.atBinder 11 (Index.atBinder 10 (Index.atBinder 9 (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id))))))))))))) (GraphNormal.addition 14 12 7 13) := by
+  apply graphIndices (m := 170) (n := 14) (x := 168) (y := 163) (z := 169)
+    (a := 12) (b := 7) (c := 13)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 171) (n := 15) (f := 170) (g := 14) (y := 163) (b := 7)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · decide +kernel
+
+private theorem powerResultMultiplicationIndices :
+    Index.indices (Index.atBinder 164 (Index.atBinder 163 (Index.atBinder 162 (Index.atBinder 161 (Index.atBinder 160 (Index.atBinder 142 (Index.atBinder 141 (Index.atBinder 140 id)))))))) (GraphNormal.multiplication 165 163 140 164) =
+      Index.indices (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id)))))))) (GraphNormal.multiplication 9 7 0 8) := by
+  apply graphIndices (m := 165) (n := 9) (x := 163) (y := 140) (z := 164)
+    (a := 7) (b := 0) (c := 8)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 166) (n := 10) (f := 165) (g := 9) (y := 140) (b := 0)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact powerResultAdditionIndices
+  · decide +kernel
+
 private theorem powerResultIndices :
     Index.indices (Index.atBinder 142 (Index.atBinder 141 (Index.atBinder 140 id))) (GraphNormal.exponentiation 160 140 141 142) =
       Index.indices (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id))) (GraphNormal.exponentiation 4 0 1 2) := by
@@ -158,35 +200,43 @@ private theorem powerResultIndices :
     · decide +kernel
     · decide +kernel
     · decide +kernel
-    ·
-      apply graphIndices (m := 165) (n := 9) (x := 163) (y := 140) (z := 164)
-        (a := 7) (b := 0) (c := 8)
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · apply stepIndices (m := 166) (n := 10) (f := 165) (g := 9) (y := 140) (b := 0)
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        ·
-          apply graphIndices (m := 170) (n := 14) (x := 168) (y := 163) (z := 169)
-            (a := 12) (b := 7) (c := 13)
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · apply stepIndices (m := 171) (n := 15) (f := 170) (g := 14) (y := 163) (b := 7)
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-          · decide +kernel
-      · decide +kernel
+    · exact powerResultMultiplicationIndices
+  · decide +kernel
+
+private theorem powerOtherAdditionIndices :
+    Index.indices (Index.atBinder 169 (Index.atBinder 168 (Index.atBinder 167 (Index.atBinder 166 (Index.atBinder 165 (Index.atBinder 164 (Index.atBinder 163 (Index.atBinder 162 (Index.atBinder 161 (Index.atBinder 160 (Index.atBinder 143 (Index.atBinder 142 (Index.atBinder 141 (Index.atBinder 140 id)))))))))))))) (GraphNormal.addition 170 168 163 169) =
+      Index.indices (Index.atBinder 13 (Index.atBinder 12 (Index.atBinder 11 (Index.atBinder 10 (Index.atBinder 9 (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 3 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id)))))))))))))) (GraphNormal.addition 14 12 7 13) := by
+  apply graphIndices (m := 170) (n := 14) (x := 168) (y := 163) (z := 169)
+    (a := 12) (b := 7) (c := 13)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 171) (n := 15) (f := 170) (g := 14) (y := 163) (b := 7)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · decide +kernel
+
+private theorem powerOtherMultiplicationIndices :
+    Index.indices (Index.atBinder 164 (Index.atBinder 163 (Index.atBinder 162 (Index.atBinder 161 (Index.atBinder 160 (Index.atBinder 143 (Index.atBinder 142 (Index.atBinder 141 (Index.atBinder 140 id))))))))) (GraphNormal.multiplication 165 163 140 164) =
+      Index.indices (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 3 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id))))))))) (GraphNormal.multiplication 9 7 0 8) := by
+  apply graphIndices (m := 165) (n := 9) (x := 163) (y := 140) (z := 164)
+    (a := 7) (b := 0) (c := 8)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 166) (n := 10) (f := 165) (g := 9) (y := 140) (b := 0)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact powerOtherAdditionIndices
   · decide +kernel
 
 private theorem powerOtherIndices :
@@ -204,35 +254,7 @@ private theorem powerOtherIndices :
     · decide +kernel
     · decide +kernel
     · decide +kernel
-    ·
-      apply graphIndices (m := 165) (n := 9) (x := 163) (y := 140) (z := 164)
-        (a := 7) (b := 0) (c := 8)
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · apply stepIndices (m := 166) (n := 10) (f := 165) (g := 9) (y := 140) (b := 0)
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        ·
-          apply graphIndices (m := 170) (n := 14) (x := 168) (y := 163) (z := 169)
-            (a := 12) (b := 7) (c := 13)
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · apply stepIndices (m := 171) (n := 15) (f := 170) (g := 14) (y := 163) (b := 7)
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-          · decide +kernel
-      · decide +kernel
+    · exact powerOtherMultiplicationIndices
   · decide +kernel
 
 private theorem powerLawNames :
@@ -283,11 +305,45 @@ private def useOutput (f : LTF.B.ArithGraph.Ternary)
   exact (show Seq [] (canonicalOutput f) from
     (Seq.mp.liftTree converted).spec.spec.spec).proof
 
+private theorem powerOutputAdditionIndices :
+    Index.indices (Index.atBinder 32 (Index.atBinder 31 (Index.atBinder 30 (Index.atBinder 29 (Index.atBinder 28 (Index.atBinder 27 (Index.atBinder 26 (Index.atBinder 25 (Index.atBinder 24 (Index.atBinder 23 (Index.atBinder 22 (Index.atBinder 21 (Index.atBinder 20 id))))))))))))) (GraphNormal.addition 33 31 26 32) =
+      Index.indices (Index.atBinder 13 (Index.atBinder 12 (Index.atBinder 11 (Index.atBinder 10 (Index.atBinder 9 (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id))))))))))))) (GraphNormal.addition 14 12 7 13) := by
+  apply graphIndices (m := 33) (n := 14) (x := 31) (y := 26) (z := 32)
+    (a := 12) (b := 7) (c := 13)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 34) (n := 15) (f := 33) (g := 14) (y := 26) (b := 7)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · decide +kernel
+
+private theorem powerOutputMultiplicationIndices :
+    Index.indices (Index.atBinder 27 (Index.atBinder 26 (Index.atBinder 25 (Index.atBinder 24 (Index.atBinder 23 (Index.atBinder 22 (Index.atBinder 21 (Index.atBinder 20 id)))))))) (GraphNormal.multiplication 28 26 20 27) =
+      Index.indices (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id)))))))) (GraphNormal.multiplication 9 7 0 8) := by
+  apply graphIndices (m := 28) (n := 9) (x := 26) (y := 20) (z := 27)
+    (a := 7) (b := 0) (c := 8)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 29) (n := 10) (f := 28) (g := 9) (y := 20) (b := 0)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact powerOutputAdditionIndices
+  · decide +kernel
+
 private theorem powerOutputIndices :
-    Index.indices (Index.atBinder 22 (Index.atBinder 21 (Index.atBinder 20 id)))
-      (GraphNormal.exponentiation 23 20 21 22) =
-    Index.indices (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id)))
-      (GraphNormal.exponentiation 4 0 1 2) := by
+    Index.indices (Index.atBinder 22 (Index.atBinder 21 (Index.atBinder 20 id))) (GraphNormal.exponentiation 23 20 21 22) =
+      Index.indices (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id))) (GraphNormal.exponentiation 4 0 1 2) := by
   apply graphIndices (m := 23) (n := 4) (x := 20) (y := 21) (z := 22)
     (a := 0) (b := 1) (c := 2)
   · decide +kernel
@@ -300,35 +356,7 @@ private theorem powerOutputIndices :
     · decide +kernel
     · decide +kernel
     · decide +kernel
-    ·
-      apply graphIndices (m := 28) (n := 9) (x := 26) (y := 20) (z := 27)
-        (a := 7) (b := 0) (c := 8)
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · apply stepIndices (m := 29) (n := 10) (f := 28) (g := 9) (y := 20) (b := 0)
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        ·
-          apply graphIndices (m := 33) (n := 14) (x := 31) (y := 26) (z := 32)
-            (a := 12) (b := 7) (c := 13)
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · apply stepIndices (m := 34) (n := 15) (f := 33) (g := 14) (y := 26) (b := 7)
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-          · decide +kernel
-      · decide +kernel
+    · exact powerOutputMultiplicationIndices
   · decide +kernel
 
 private theorem powerOutputNames :
@@ -451,6 +479,42 @@ def multiplicationUnique : Tree (unique LTF.B.ArithGraph.multiplication) :=
     (by decide +kernel)
 
 
+private theorem powerUniqueFirstAdditionIndices :
+    Index.indices (Index.atBinder 169 (Index.atBinder 168 (Index.atBinder 167 (Index.atBinder 166 (Index.atBinder 165 (Index.atBinder 164 (Index.atBinder 163 (Index.atBinder 162 (Index.atBinder 161 (Index.atBinder 160 (Index.atBinder 145 (Index.atBinder 144 (Index.atBinder 141 (Index.atBinder 140 id)))))))))))))) (GraphNormal.addition 170 168 163 169) =
+      Index.indices (Index.atBinder 13 (Index.atBinder 12 (Index.atBinder 11 (Index.atBinder 10 (Index.atBinder 9 (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 3 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id)))))))))))))) (GraphNormal.addition 14 12 7 13) := by
+  apply graphIndices (m := 170) (n := 14) (x := 168) (y := 163) (z := 169)
+    (a := 12) (b := 7) (c := 13)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 171) (n := 15) (f := 170) (g := 14) (y := 163) (b := 7)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · decide +kernel
+
+private theorem powerUniqueFirstMultiplicationIndices :
+    Index.indices (Index.atBinder 164 (Index.atBinder 163 (Index.atBinder 162 (Index.atBinder 161 (Index.atBinder 160 (Index.atBinder 145 (Index.atBinder 144 (Index.atBinder 141 (Index.atBinder 140 id))))))))) (GraphNormal.multiplication 165 163 140 164) =
+      Index.indices (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 3 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id))))))))) (GraphNormal.multiplication 9 7 0 8) := by
+  apply graphIndices (m := 165) (n := 9) (x := 163) (y := 140) (z := 164)
+    (a := 7) (b := 0) (c := 8)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 166) (n := 10) (f := 165) (g := 9) (y := 140) (b := 0)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact powerUniqueFirstAdditionIndices
+  · decide +kernel
+
 private theorem powerUniqueFirstIndices :
     Index.indices (Index.atBinder 145 (Index.atBinder 144 (Index.atBinder 141 (Index.atBinder 140 id)))) (GraphNormal.exponentiation 160 140 141 144) =
       Index.indices (Index.atBinder 3 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id)))) (GraphNormal.exponentiation 4 0 1 2) := by
@@ -466,35 +530,43 @@ private theorem powerUniqueFirstIndices :
     · decide +kernel
     · decide +kernel
     · decide +kernel
-    ·
-      apply graphIndices (m := 165) (n := 9) (x := 163) (y := 140) (z := 164)
-        (a := 7) (b := 0) (c := 8)
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · apply stepIndices (m := 166) (n := 10) (f := 165) (g := 9) (y := 140) (b := 0)
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        ·
-          apply graphIndices (m := 170) (n := 14) (x := 168) (y := 163) (z := 169)
-            (a := 12) (b := 7) (c := 13)
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · apply stepIndices (m := 171) (n := 15) (f := 170) (g := 14) (y := 163) (b := 7)
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-          · decide +kernel
-      · decide +kernel
+    · exact powerUniqueFirstMultiplicationIndices
+  · decide +kernel
+
+private theorem powerUniqueSecondAdditionIndices :
+    Index.indices (Index.atBinder 169 (Index.atBinder 168 (Index.atBinder 167 (Index.atBinder 166 (Index.atBinder 165 (Index.atBinder 164 (Index.atBinder 163 (Index.atBinder 162 (Index.atBinder 161 (Index.atBinder 160 (Index.atBinder 145 (Index.atBinder 144 (Index.atBinder 141 (Index.atBinder 140 id)))))))))))))) (GraphNormal.addition 170 168 163 169) =
+      Index.indices (Index.atBinder 13 (Index.atBinder 12 (Index.atBinder 11 (Index.atBinder 10 (Index.atBinder 9 (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 3 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id)))))))))))))) (GraphNormal.addition 14 12 7 13) := by
+  apply graphIndices (m := 170) (n := 14) (x := 168) (y := 163) (z := 169)
+    (a := 12) (b := 7) (c := 13)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 171) (n := 15) (f := 170) (g := 14) (y := 163) (b := 7)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+  · decide +kernel
+
+private theorem powerUniqueSecondMultiplicationIndices :
+    Index.indices (Index.atBinder 164 (Index.atBinder 163 (Index.atBinder 162 (Index.atBinder 161 (Index.atBinder 160 (Index.atBinder 145 (Index.atBinder 144 (Index.atBinder 141 (Index.atBinder 140 id))))))))) (GraphNormal.multiplication 165 163 140 164) =
+      Index.indices (Index.atBinder 8 (Index.atBinder 7 (Index.atBinder 6 (Index.atBinder 5 (Index.atBinder 4 (Index.atBinder 3 (Index.atBinder 2 (Index.atBinder 1 (Index.atBinder 0 id))))))))) (GraphNormal.multiplication 9 7 0 8) := by
+  apply graphIndices (m := 165) (n := 9) (x := 163) (y := 140) (z := 164)
+    (a := 7) (b := 0) (c := 8)
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · decide +kernel
+  · apply stepIndices (m := 166) (n := 10) (f := 165) (g := 9) (y := 140) (b := 0)
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · decide +kernel
+    · exact powerUniqueSecondAdditionIndices
   · decide +kernel
 
 private theorem powerUniqueSecondIndices :
@@ -512,35 +584,7 @@ private theorem powerUniqueSecondIndices :
     · decide +kernel
     · decide +kernel
     · decide +kernel
-    ·
-      apply graphIndices (m := 165) (n := 9) (x := 163) (y := 140) (z := 164)
-        (a := 7) (b := 0) (c := 8)
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · decide +kernel
-      · apply stepIndices (m := 166) (n := 10) (f := 165) (g := 9) (y := 140) (b := 0)
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        · decide +kernel
-        ·
-          apply graphIndices (m := 170) (n := 14) (x := 168) (y := 163) (z := 169)
-            (a := 12) (b := 7) (c := 13)
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · decide +kernel
-          · apply stepIndices (m := 171) (n := 15) (f := 170) (g := 14) (y := 163) (b := 7)
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-            · decide +kernel
-          · decide +kernel
-      · decide +kernel
+    · exact powerUniqueSecondMultiplicationIndices
   · decide +kernel
 
 private theorem powerUniqueNames :

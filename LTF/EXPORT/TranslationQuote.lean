@@ -10,6 +10,12 @@ open LTF.B.FromTape.Translate
 open LTF.EXPORT.Logical
 variable {M : Type} [Ops M] [IsPA M]
 
+private theorem binaryCongr (f : M → M → M) {a b c d : M}
+    (left : a = b) (right : c = d) : f a c = f b d := by
+  cases left
+  cases right
+  rfl
+
 theorem conjunction (p q : Fm) :
     (num (B.ZFHelpers.andF p q).code : M) =
       Source.andS (num p.code) (num q.code) := by
@@ -63,19 +69,19 @@ private theorem andT {p q : GraphTemplate.Z} {P Q : Graph.Z M}
     (h : Template p P) (j : Template q Q) :
     Template (GraphTemplate.joinZ B.ZFHelpers.andF p q) (Graph.joinZ Source.andS P Q) := by
   intro i
-  exact (conjunction (p i) (q i)).trans (congrArg2 Source.andS (h i) (j i))
+  exact (conjunction (p i) (q i)).trans (binaryCongr Source.andS (h i) (j i))
 
 private theorem orT {p q : GraphTemplate.Z} {P Q : Graph.Z M}
     (h : Template p P) (j : Template q Q) :
     Template (GraphTemplate.joinZ B.ZFHelpers.orF p q) (Graph.joinZ Source.orS P Q) := by
   intro i
-  exact (disjunction (p i) (q i)).trans (congrArg2 Source.orS (h i) (j i))
+  exact (disjunction (p i) (q i)).trans (binaryCongr Source.orS (h i) (j i))
 
 private theorem iffT {p q : GraphTemplate.Z} {P Q : Graph.Z M}
     (h : Template p P) (j : Template q Q) :
     Template (GraphTemplate.joinZ B.ZFHelpers.iffF p q) (Graph.joinZ Source.iffS P Q) := by
   intro i
-  exact (biconditional (p i) (q i)).trans (congrArg2 Source.iffS (h i) (j i))
+  exact (biconditional (p i) (q i)).trans (binaryCongr Source.iffS (h i) (j i))
 
 private theorem allT {p : Nat → GraphTemplate.Z} {P : M → Graph.Z M}
     (h : ∀ x, Template (p x) (P (num x))) :

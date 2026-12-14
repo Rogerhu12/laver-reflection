@@ -157,6 +157,18 @@ private theorem numeralParts (cs : List Clause) (e : Unary) (k d q : M)
   rw [Logical.valPack] at equation
   exact equation
 
+/-- Change only the finite environment carrying the same numeral ticket.
+Both argument terms are explicit, so elaboration never searches inside the
+large catalogue while inferring a Horn argument. -/
+private theorem compactTicket (k d q a b : M)
+    (h : sat (ext b (ext a (ext q (ext d (ext k Fin.elim0)))))
+      (Horn.prov numeralRules (ticket (.var 4) (.var 1) (.var 0)))) :
+    NumeralTicket k a b := by
+  apply (ticketAt (ext b (ext a (ext k Fin.elim0)))
+    (ticket (.var 2) (.var 1) (.var 0))).mpr
+  exact (ticketAt (ext b (ext a (ext q (ext d (ext k Fin.elim0)))))
+    (ticket (.var 4) (.var 1) (.var 0))).mp h
+
 theorem generated (input : UpperInput) (ground : Catalogue.GroundRows M)
     (scheme : SchemeRows M) (k : M) :
     ∃ d q a b,
@@ -179,9 +191,7 @@ theorem generated (input : UpperInput) (ground : Catalogue.GroundRows M)
   have evidence := hornElim definableEvidence evidenceZero stable ρ
     (ticket (.var 4) (.var 1) (.var 0)) ticketIn
   have small := readTicket ρ (.var 4) (.var 1) (.var 0) evidence
-  have actual : NumeralTicket k a b := by
-    apply (ticketAt (ext b (ext a (ext k Fin.elim0))) _).mpr
-    exact (ticketAt ρ _).mp small
+  have actual : NumeralTicket k a b := compactTicket k d q a b small
   refine ⟨d,q,a,b,graph,built,actual,?_⟩
   exact eqn
 

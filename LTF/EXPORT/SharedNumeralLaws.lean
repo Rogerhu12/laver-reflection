@@ -10,6 +10,12 @@ open LTF.C.Hilbert LTF.C.Hilbert.Formula
 open LTF.B.FromTape.Body.Witness.Index
 open LTF.EXPORT.SchemeBody
 
+private theorem binaryCongr (f : Formula → Formula → Formula) {a b c d : Formula}
+    (left : a = b) (right : c = d) : f a c = f b d := by
+  cases left
+  cases right
+  rfl
+
 private def emptyCanonical :
     Arrow (formal 0 0) (imp (formal 0 1) (eq 0 1)) := by
   have source := Tree.generalize 8 (Tree.generalize 4 LTF.C.Hilbert.emptyUnique)
@@ -177,7 +183,7 @@ def natural (k x : Nat) (names : NaturalNames x) :
       (indices (atBinder 0 id) (oldNatural 0))) =
       all 0 (imp (indices (atBinder x id) (formal k x))
         (indices (atBinder x id) (Environment.natural x)))
-    exact congrArg (all 0) (congrArg2 imp f names)
+    exact congrArg (all 0) (binaryCongr imp f names)
   exact (Tree.mp (sound e) (Tree.generalize 0 (canonicalNatural k).1)).specSelf
 
 def strongExistence (k x : Nat) (names : NaturalNames x) :
