@@ -49,14 +49,18 @@ at k + 2. This assertion is about Lean's natural numbers.
 TRACE.internalInstances separately applies B.target_PA and B.finalRows_PA,
 yielding actual internal PA proofs for the same generated proof and goal.
 
-Source revision `2239f81c21a2c0b65ef677e52507ad0d96382d9a`,
-[run 49213109315](https://github.com/Rogerhu12/laver-reflection/actions/runs/49213109315),
-passed the full build, joint import, type/axiom audit and complete module
-replay. The audit covers 1585 modules, 66163 safe declarations and 45323
-theorems, with only `propext`, `Classical.choice` and `Quot.sound`.
-The entry-point fresh replay was cancelled at the 60-minute job limit.
-Attempt 2 uses the saved build cache on the same source; final success
-is still pending. No external model consequence is used in the syntactic proof.
+Source revision `2239f81c21a2c0b65ef677e52507ad0d96382d9a` passed
+[Integration, attempt 2](https://github.com/Rogerhu12/laver-reflection/actions/runs/49213109315/attempts/2):
+full build, joint import, type/axiom audit, complete module replay and
+entry-point fresh replay. The audit covers 1585 modules, 66163 safe
+declarations and 45323 theorems, with only `propext`, `Classical.choice`
+and `Quot.sound`. The verified inventory and replay evidence are in
+[artifact 16722986733](https://github.com/Rogerhu12/laver-reflection/actions/runs/49213109315/artifacts/16722986733).
+The pinned toolchain is Lean 4.34.1; heartbeats, toolchain and CI are unchanged.
+Attempt 1 timed out after complete module replay; attempt 2 reused its
+saved build cache and passed both replay gates on the identical source.
+The independent final comparator was skipped. No external model
+consequence is used in the syntactic proof.
 
 ## Independent writer
 
