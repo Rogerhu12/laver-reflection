@@ -78,14 +78,100 @@ private theorem elementMap :
 private theorem elementGuard :
     fromB (sourcePremise (sourceRight (elementaryAt 6 5 3 4))) = guard 6 7 := rfl
 
+open LaverReflection (N inc T)
+open LTF.B.FromTape.Body
+
+private def languageRead (n l i : Nat) :=
+  conj (Language.generated true i n l)
+    (all i (imp (Language.generated true (i+1) n i)
+      (all (i+1) (imp (mem (i+1) l) (mem (i+1) i)))))
+
+private theorem readLanguage (n l i : T) :
+    fromB ((Reify.syntaxKit.lang (n := n) (l := l) () () i).val) =
+      languageRead (Body.read (n 0)) (Body.read (l 0)) (Body.read (i 0)) := rfl
+
+private def truthAtom (i r : Nat) (rel : Formula) :=
+  iff (entry (i+4) r (i+3) i)
+    (ex (i+4) (ex (i+5) (conj (entry (i+6) i (i+1) (i+4))
+      (conj (entry (i+6) i (i+2) (i+5)) rel))))
+
+private def truthAgree (i : Nat) :=
+  all (i+5) (all (i+6)
+    (imp (conj (neg (eq (i+1) (i+5))) (entry (i+7) i (i+5) (i+6)))
+      (entry (i+7) (i+4) (i+5) (i+6))))
+
+private def truthValue (n v r i : Nat) :=
+  all (i+4) (imp (conj (Truth.maps true (i+5) (i+4) n v) (truthAgree i))
+    (entry (i+5) r (i+2) (i+4)))
+
+private def truthClauses (n v l r i : Nat) :=
+  conj (Language.doubleRule true 0 (i+1) n n
+      (truthAtom i r (eq (i+4) (i+5))))
+    (conj (Language.doubleRule true 1 (i+1) n n
+        (truthAtom i r (mem (i+4) (i+5))))
+      (conj (Language.singleRule true (i+1) l
+          (iff (entry (i+3) r (i+2) i) (neg (entry (i+3) r (i+1) i))))
+        (conj (Language.doubleRule true 3 (i+1) l l
+            (iff (entry (i+4) r (i+3) i)
+              (imp (entry (i+4) r (i+1) i) (entry (i+4) r (i+2) i))))
+          (Language.doubleRule true 4 (i+1) n l
+            (iff (entry (i+4) r (i+3) i) (truthValue n v r i))))))
+
+private def truthSupport (n v l r i : Nat) :=
+  all i (imp (mem i r) (ex (i+1)
+    (conj (mem (i+1) l) (ex (i+2)
+      (conj (Truth.maps true (i+3) (i+2) n v)
+        (ordered (i+3) i (i+1) (i+2)))))))
+
+private def truthRead (n v l r i : Nat) :=
+  conj (truthSupport n v l r i)
+    (all i (imp (Truth.maps true (i+1) i n v) (truthClauses n v l r i)))
+
+private theorem readTruth (n v l r i : T) :
+    fromB ((Reify.syntaxKit.satLang (n := n) (v := v) (l := l) (r := r)
+      () () () () i).val) =
+      truthRead (Body.read (n 0)) (Body.read (v 0)) (Body.read (l 0)) (Body.read (r 0))
+        (Body.read (i 0)) := rfl
+
+private theorem elementLanguageSyntax :
+    sourceLeft sourceRelations =
+      (Reify.syntaxKit.lang (n := N 6) (l := inc (N 6)) () ()
+        (inc (inc (inc (inc (N 6)))))).val := rfl
+
+private theorem elementTruthSyntax :
+    sourceLeft (sourceRight sourceRelations) =
+      (Reify.syntaxKit.satLang (n := N 6) (v := N 3) (l := inc (N 6))
+        (r := inc (inc (N 6))) () () () ()
+        (inc (inc (inc (inc (N 6)))))).val := rfl
+
+private theorem elementUpperTruthSyntax :
+    sourceLeft (sourceRight (sourceRight sourceRelations)) =
+      (Reify.syntaxKit.satLang (n := N 6) (v := N 4) (l := inc (N 6))
+        (r := inc (inc (inc (N 6)))) () () () ()
+        (inc (inc (inc (inc (N 6)))))).val := rfl
+
 private theorem elementLanguage :
-    fromB (sourceLeft sourceRelations) = Language.target := rfl
+    fromB (sourceLeft sourceRelations) = Language.target := by
+  change fromB (sourceLeft sourceRelations) =
+    fromB ((Reify.syntaxKit.lang (n := N 6) (l := N 7) () () (N 10)).val)
+  rw [elementLanguageSyntax,readLanguage,readLanguage]
+  rfl
 
 private theorem elementTruth :
-    fromB (sourceLeft (sourceRight sourceRelations)) = Truth.target 3 8 := rfl
+    fromB (sourceLeft (sourceRight sourceRelations)) = Truth.target 3 8 := by
+  change fromB (sourceLeft (sourceRight sourceRelations)) =
+    fromB ((Reify.syntaxKit.satLang (n := N 6) (v := N 3) (l := N 7)
+      (r := N 8) () () () () (N 10)).val)
+  rw [elementTruthSyntax,readTruth,readTruth]
+  rfl
 
 private theorem elementUpperTruth :
-    fromB (sourceLeft (sourceRight (sourceRight sourceRelations))) = Truth.target 4 9 := rfl
+    fromB (sourceLeft (sourceRight (sourceRight sourceRelations))) = Truth.target 4 9 := by
+  change fromB (sourceLeft (sourceRight (sourceRight sourceRelations))) =
+    fromB ((Reify.syntaxKit.satLang (n := N 6) (v := N 4) (l := N 7)
+      (r := N 9) () () () () (N 10)).val)
+  rw [elementUpperTruthSyntax,readTruth,readTruth]
+  rfl
 
 private theorem elementAgreement :
     fromB (sourceRight (sourceRight (sourceRight sourceRelations))) = agree true := rfl
