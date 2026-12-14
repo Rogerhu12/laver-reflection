@@ -437,3 +437,9 @@
   types. No replay; final comparator skipped. Merge exact checked sources
   into primary, adopting accepted owner cafe4213 outside TOP2 unchanged,
   preserving all33 prior draft notes and both historical handoffs/logs.
+
+- T2-Q: the primary merge 6d73f36 passed all four current gates in
+  run49394792931/job152028326266, artifact16814136040:2213 modules,
+  61939 safe declarations and42301 theorems, only three permitted axioms.
+  Actual final comparator skipped; no replay. Original T13–T17 are delivered.
+  T1-R's idle obstruction is compatible with the explicit FirstTwelve input.

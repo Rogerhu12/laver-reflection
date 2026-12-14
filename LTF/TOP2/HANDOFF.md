@@ -84,26 +84,34 @@ is required for FINAL and cannot be claimed passed if skipped.
 
 ## Accepted exact evidence
 
-Proof revision: f0d5a249642a2439460440e0f9b9669d6bc594cf.
-Run49393841264, job152024968690, artifact16810043478.
+Primary proof revision: 6d73f36cfee13f2e522765eca5950d36f94085aa.
+[Run 49394792931](https://github.com/Rogerhu12/laver-reflection/actions/runs/49394792931/job/152028326266),
+[artifact 16814136040](https://github.com/Rogerhu12/laver-reflection/actions/runs/49394792931/artifacts/16814136040).
 Default build, independent statement, exact all-module joint imports and
 declaration/axiom audit all passed: 2213 modules, 266323 source lines,
-61939 safe declarations, 42301 theorems. Root read the full archived job,
-the actual ledger and the printed Original.T13–T17/top declaration types.
-Only propext, Classical.choice, Quot.sound. No replay; final comparator
-SKIPPED. Artifact SHA256:
-8ca2cd3c62cfc13b22dcfafc755d2f37e343e4c9b9b21ba6830f5f48a1dad2e7.
+61939 safe declarations, 42301 theorems. The archived actual ledger and
+printed Original.T13–T17/top declaration types were inspected.
+Only propext, Classical.choice, Quot.sound. No replay; actual final
+comparator SKIPPED. This establishes the owned TOP-2 package, not FINAL.
 
-This primary merge changes no Lean source from that checked revision.
-Its own automatically triggered Actions run is tracked separately before
-updating the ownership queue. Historical HANDOFF records are preserved in
-HISTORY.md; they do not override this statement or current no-replay rules.
+The identical Lean sources first passed on Full revision
+f0d5a249642a2439460440e0f9b9669d6bc594cf, run49393841264,
+artifact16810043478. The primary merge preserves all33 draft notes and
+accepted owner cafe4213 dependencies outside TOP2. COORD has incorporated
+the package in integration revision9d7808a4ce2fdf8dc6fa6f87b2a0a51aebd7a1e4.
+
+T1-R's checked IdleRepresentation obstruction confirms the boundary:
+represented alone does not force Late or supply T09. The original table
+proofs handle the idle branch directly; FirstTwelve remains an explicit
+input to Original.top. The retained consumer preserves its retained
+antecedent, as required by COORD. These are separate consumer contexts.
+
+Historical records remain in HISTORY.md and Git history; they do not
+override the exact interface or current no-replay rule.
 
 ## Rules last read
 
-Native main9220719 and TOP-2 01645ee pulls succeeded at18:34 UTC, with
-empty root/tasks README diffs. Native retries19:34,20:20,20:28 returned
-exec-server502 before git. Remote20:28 main9220719, rootREADME61f174c8,
-tasksREADME24cf9e5 were unchanged. Queuee5e309b was read after its latest
-RULES update; retained-trial High and exact original Origins remain as
-specified by COORD. No source or ownership outside TOP2 is edited.
+Main root README and tasks README remain at the current no-replay rules;
+queue ownership and retained-trial High were read before delivery.
+Native terminal remains unavailable; scoped small-text repository
+operations preserved all other owners' files and branch history.
