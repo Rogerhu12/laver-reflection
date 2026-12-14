@@ -1381,3 +1381,12 @@ The complete archived Integration log for proof SHA `493bcdb7e76854011668ae6b393
 Evidence artifact: `16788784442`, SHA256 `fc056971b8d162050ed07bfc10c9fb3ba6cdad4a31816d070ca60cdd53b1c2a6`.
 
 Accepted additions now include the original-seed minimal response factory, unchanged exact support decomposition, signed essential ancestry, actual parent response families, protected-head responses and full protected-distribution preservation, the exact accepted/arithmetic/prior regression with its impossible final trial, and the conditional SameTrial lower interface. They do not inhabit any of the three original Origin goals. No source mark is inferred from arbitrary truth, no body counterexample is inferred from a false positive universal, and no response is promoted from a projection to the full original family. The RULES owner continues the remaining instance/self and coherent-reading construction.
+
+
+## RULES C2-374e: same-table failure descent (2026-12-14 17:39 UTC)
+
+The new SourceFailure/SourceDescent consumers start from an actual TailForces body failure and preserve the original joint table while extracting a strictly lower-degree failed signed source. Negative universal source failures provide their real selector/Next query automatically through coherence and the checked self rule. A false positive universal still requires its actual body counterquery.
+
+NegativeFromPositive constructs a real finite coverage bound from the two fixed support codes. With that coverage, one logical table, actual atomic values and all admitted positive source signs, PA-internal least-degree descent proves every admitted negative source sign and restores the full original GlobalFiniteTable on that same table. The bound is allowed to depend on this fixed mask; no future-mask bound or positive-sign construction is claimed. ReflexiveGuard verifies that the concrete all-inner-false reflexivity pattern cannot satisfy the original lower-response Minimum assumptions.
+
+These four modules are submitted for current-policy ordinary CI; accepted proof evidence remains `493bcdb7e76854011668ae6b39357bcba211f6e2`. All three original Origin endpoints remain open. C2-374e continues the actual positive-source and instance/self obligations.
