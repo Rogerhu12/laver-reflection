@@ -4,7 +4,7 @@ import LTF.H6.FreeInversion
 
 /-! Joint recovery for every fresh identity-distribution instance of
 an arbitrary internal WF formula. Both branches construct one common
-table for all internal binders in the requested prefix. -/
+table for all internal binders in the requested prefixTable. -/
 namespace LTF.RULES.DistIdentity
 open LTF.A.Model LTF.H6
 open Diagonal (atom)
@@ -40,32 +40,32 @@ theorem headsPossible (wf : WF a)
   obtain ⟨z,_,_,v,next,bad⟩ := Free.selectorCounter no
   exact DistFresh.crossChange wf fresh next.1 positive bad
 
-def prefix (k a : M) := S (add k (negCode a))
+def prefixTable (k a : M) := S (add k (negCode a))
 
 def Compatible (p s k e a t : M) :=
-  Free.Compatible p s (prefix k a) e t ∧
-  ∀ i, Absent i a → lt (DistGeneral.code i a a) (prefix k a) →
+  Free.Compatible p s (prefixTable k a) e t ∧
+  ∀ i, Absent i a → lt (DistGeneral.code i a a) (prefixTable k a) →
     bit t (DistGeneral.code i a a)
 
 private theorem fromFalse {p s k t : M}
-    (compatible : Free.Compatible p s (prefix k a) e t)
+    (compatible : Free.Compatible p s (prefixTable k a) e t)
     (no : ¬ bit t a) : Compatible p s k e a t := by
   refine ⟨compatible,?_⟩
   intro i _ low
-  have right : lt (atom 3 a (atom 4 i a)) (prefix k a) :=
+  have right : lt (atom 3 a (atom 4 i a)) (prefixTable k a) :=
     lt_trans (Choice.rightSmall 3 (atom 4 i (atom 3 a a)) (atom 3 a (atom 4 i a))) low
   exact (compatible.imp low).mpr fun _ =>
     (compatible.imp right).mpr fun yes => (no yes).elim
 
 private theorem fromHeads {p s k t : M}
-    (compatible : Free.Compatible p s (prefix k a) e t)
-    (heads : ∀ c, lt c (prefix k a) → Heads a c → bit t c) :
+    (compatible : Free.Compatible p s (prefixTable k a) e t)
+    (heads : ∀ c, lt c (prefixTable k a) → Heads a c → bit t c) :
     Compatible p s k e a t := by
   refine ⟨compatible,?_⟩
   intro i fresh low
-  have right : lt (atom 3 a (atom 4 i a)) (prefix k a) :=
+  have right : lt (atom 3 a (atom 4 i a)) (prefixTable k a) :=
     lt_trans (Choice.rightSmall 3 (atom 4 i (atom 3 a a)) (atom 3 a (atom 4 i a))) low
-  have small : lt (atom 4 i a) (prefix k a) :=
+  have small : lt (atom 4 i a) (prefixTable k a) :=
     lt_trans (Choice.rightSmall 3 a (atom 4 i a)) right
   exact (compatible.imp low).mpr fun _ =>
     (compatible.imp right).mpr fun _ => heads _ small ⟨i,rfl,fresh⟩
@@ -76,7 +76,7 @@ theorem jointLater (wf : WF a) (k : M) :
       ∃ t, Compatible p s k e a t := by
   by_cases positive : Free.Positive (names h) (chart selector) a e
   · obtain ⟨B,complete⟩ := DistLeafFamily.completeLater
-      (cut := prefix k a) (headsDef a)
+      (cut := prefixTable k a) (headsDef a)
       (fun c ⟨i,eq,_⟩ => ⟨i,a,.inr (.inr eq)⟩)
       (fun c _ fresh => headsPossible wf positive fresh)
     refine ⟨B,?_⟩
@@ -89,7 +89,7 @@ theorem jointLater (wf : WF a) (k : M) :
     refine ⟨B,?_⟩
     intro b high p s mask
     obtain ⟨t,compatible,yes⟩ := complete b high p s mask
-    have low : lt (negCode a) (prefix k a) := lt_succ.mpr (le_add_left _ _)
+    have low : lt (negCode a) (prefixTable k a) := lt_succ.mpr (le_add_left _ _)
     exact ⟨t,fromFalse compatible ((compatible.neg low).mp yes)⟩
 
 theorem jointPreserve (wf : WF a)
@@ -103,7 +103,7 @@ theorem jointPreserve (wf : WF a)
   refine ⟨p,s,Free.weakenBound mask (le_add_right _ _),
     complete _ (le_add_left _ _) p s mask,?_⟩
   intro t compatible
-  have low : lt q (prefix q a) := lt_succ.mpr (le_add_right _ _)
+  have low : lt q (prefixTable q a) := lt_succ.mpr (le_add_right _ _)
   exact (forced t (compatible.1.atCode low)).mpr trivial
 
 #print axioms headsPossible

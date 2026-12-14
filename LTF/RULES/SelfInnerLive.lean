@@ -31,7 +31,7 @@ theorem Live.merge (h : Live D W p s) (g : Live D W u v) :
   intro b
   obtain ⟨p',s',mh,ih⟩ := h b
   obtain ⟨u',v',mg,ig⟩ := g b
-  obtain ⟨x,y,mask,l,r,_,_⟩ := merge mh mg
+  obtain ⟨x,y,mask,l,r,_,_⟩ := _root_.LTF.RULES.SelfInner.merge mh mg
   refine ⟨x,y,mask,?_,?_⟩
   · intro c e hit
     exact ((ha c e).mp hit).elim

@@ -90,34 +90,34 @@ theorem excludesNegative (wf : WF a)
   have denied := DistEntails.transfer law good bad
   exact DistFresh.crossChange wf fresh next.1 positive denied
 
-def prefix (k a : M) := S (add k (negCode a))
+def prefixTable (k a : M) := S (add k (negCode a))
 
 def Compatible (p s k e a t : M) :=
-  Free.Compatible p s (prefix k a) e t ∧
-  ∀ i d, Absent i a → lt (DistGeneral.code i a d) (prefix k a) →
+  Free.Compatible p s (prefixTable k a) e t ∧
+  ∀ i d, Absent i a → lt (DistGeneral.code i a d) (prefixTable k a) →
     bit t (DistGeneral.code i a d)
 
 private theorem fromFalse {p s k t : M}
-    (compatible : Free.Compatible p s (prefix k a) e t)
+    (compatible : Free.Compatible p s (prefixTable k a) e t)
     (no : ¬ bit t a) : Compatible p s k e a t := by
   refine ⟨compatible,?_⟩
   intro i d _ low
-  have right : lt (atom 3 a (atom 4 i d)) (prefix k a) :=
+  have right : lt (atom 3 a (atom 4 i d)) (prefixTable k a) :=
     lt_trans (Choice.rightSmall 3 (atom 4 i (atom 3 a d)) (atom 3 a (atom 4 i d))) low
   exact (compatible.imp low).mpr fun _ =>
     (compatible.imp right).mpr fun yes => (no yes).elim
 
 private theorem fromPolicy {p s k t : M}
-    (compatible : Free.Compatible p s (prefix k a) e t)
-    (policy : ∀ c, lt c (prefix k a) → Scope a c → (bit t c ↔ Selected a h e c)) :
+    (compatible : Free.Compatible p s (prefixTable k a) e t)
+    (policy : ∀ c, lt c (prefixTable k a) → Scope a c → (bit t c ↔ Selected a h e c)) :
     Compatible p s k e a t := by
   refine ⟨compatible,?_⟩
   intro i d fresh low
-  have left : lt (atom 4 i (atom 3 a d)) (prefix k a) :=
+  have left : lt (atom 4 i (atom 3 a d)) (prefixTable k a) :=
     lt_trans (Choice.leftSmall 3 (atom 4 i (atom 3 a d)) (atom 3 a (atom 4 i d))) low
-  have right : lt (atom 3 a (atom 4 i d)) (prefix k a) :=
+  have right : lt (atom 3 a (atom 4 i d)) (prefixTable k a) :=
     lt_trans (Choice.rightSmall 3 (atom 4 i (atom 3 a d)) (atom 3 a (atom 4 i d))) low
-  have body : lt (atom 4 i d) (prefix k a) :=
+  have body : lt (atom 4 i d) (prefixTable k a) :=
     lt_trans (Choice.rightSmall 3 a (atom 4 i d)) right
   exact (compatible.imp low).mpr fun atLeft =>
     (compatible.imp right).mpr fun _ =>
@@ -130,7 +130,7 @@ theorem jointLater (wf : WF a) (k : M) :
       ∃ t, Compatible p s k e a t := by
   by_cases positive : Free.Positive (names h) (chart selector) a e
   · obtain ⟨B,complete⟩ := DistLeafPolicy.completeLater
-      (cut := prefix k a) (scopeDef a) (selectedDef a h e)
+      (cut := prefixTable k a) (scopeDef a) (selectedDef a h e)
       (fun c ⟨i,d,eq,_⟩ => ⟨i,d,.inr (.inr eq)⟩)
       (fun c _ scope selected => excludesNegative wf positive scope selected)
       (fun c _ scope notSelected yes => notSelected (containsPositive scope yes))
@@ -144,7 +144,7 @@ theorem jointLater (wf : WF a) (k : M) :
     refine ⟨B,?_⟩
     intro b high p s mask
     obtain ⟨t,compatible,yes⟩ := complete b high p s mask
-    have low : lt (negCode a) (prefix k a) := lt_succ.mpr (le_add_left _ _)
+    have low : lt (negCode a) (prefixTable k a) := lt_succ.mpr (le_add_left _ _)
     exact ⟨t,fromFalse compatible ((compatible.neg low).mp yes)⟩
 
 theorem jointPreserve (wf : WF a)
@@ -158,7 +158,7 @@ theorem jointPreserve (wf : WF a)
   refine ⟨p,s,Free.weakenBound mask (le_add_right _ _),
     complete _ (le_add_left _ _) p s mask,?_⟩
   intro t compatible
-  have low : lt q (prefix q a) := lt_succ.mpr (le_add_right _ _)
+  have low : lt q (prefixTable q a) := lt_succ.mpr (le_add_right _ _)
   exact (forced t (compatible.1.atCode low)).mpr trivial
 
 #print axioms closes

@@ -20,11 +20,11 @@ theorem equality (table : Table h i e k t)
     (low : lt (atom 0 x y) k) (hx : Lookup e x z) (hy : Lookup e y w) :
     bit t (atom 0 x y) ↔ z = w := by
   have wf := RawTree.wfEqIntro x y
-  have seed : Seed h (atom 0 x y) e ↔ KeyReading.Read h (atom 0 x y) e := by
+  have seed : Seed h (atom 0 x y) e ↔ OldKeyReading.Read h (atom 0 x y) e := by
     simp [Seed,wf]
   exact (table.read low).trans
     ((evalOther ⟨x,y,.inl rfl⟩ (BinderAlignment.notOwnEq i x y)).trans
-      (seed.trans (KeyReading.equality admitted hx hy)))
+      (seed.trans (OldKeyReading.equality admitted hx hy)))
 
 theorem instantiation (table : Table h i e k t)
     (admitted : Assignment.Admissible (names h) e)

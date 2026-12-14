@@ -17,9 +17,9 @@ variable {M : Type} [Ops M] [IsPA M]
 variable {h i e f g c d key k t : M}
 
 theorem seedKey (wf : WF c) (graph : Key.Graph (num 0) f c key) :
-    Seed h c f ↔ KeyTruth.Truth h (num 0) (num 0) key := by
-  have simple : Seed h c f ↔ KeyReading.Read h c f := by simp [Seed,wf]
-  exact simple.trans (KeyReading.readAt graph)
+    Seed h c f ↔ OldKeyReading.Truth h key := by
+  have simple : Seed h c f ↔ OldKeyReading.Read h c f := by simp [Seed,wf]
+  exact simple.trans (OldKeyReading.readAt graph)
 
 theorem notOwnEq (i j a : M) : ¬ Own i (atom 0 j a) := by
   rintro ⟨b,eq⟩

@@ -37,6 +37,7 @@ private theorem propertyDef (p s e cut : M) :
     | apply dp_imp
     | apply dp_iff
     | apply dp_all
+  all_goals (unfold S; definable)
 
 theorem sliceForcesBelow {P : Prop}
     (hp : Slice p cut e a) (hs : Slice s cut e d)

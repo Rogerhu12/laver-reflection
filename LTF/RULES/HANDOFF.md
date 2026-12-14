@@ -38,9 +38,14 @@ was canceled. The same-SHA retry completed both. No workflow, heartbeat or
 recursion limit was changed. The independent comparator was skipped;
 this acceptance does not close RULES or FINAL.
 
-The new source following that accepted checkpoint still needs remote
-compilation, declaration audit and both replays. Source review is not
-acceptance. All three exact Origin inputs remain open.
+The first remote build of the new batch at `15124a5ebf30b5aa4eee8de991a13ea945d89f43`
+(run 49247041415, job 151507455531) exposed seven root files with
+elaboration errors: a reserved identifier, omitted model types, five
+unfolded constructor equalities, a successor-definability goal and a
+same-name mask/live merge. This revision fixes those actual errors.
+The additional sources still require remote compilation, declaration
+audit and both replays. Source review is not acceptance.
+All three exact Origin inputs remain open.
 
 ## Established obstruction, with exact scope
 
@@ -244,6 +249,33 @@ principal leaf forall i (A -> B), while the whole consequent need not be.
 These sources await remote compilation and replay. They do not establish
 reverse padding, simultaneous all-binder validity, or any of the three
 original Origin declarations.
+
+## Common environments and the same-table instantiation family
+
+`EnvironmentOrder` represents a coordinatewise smaller assignment by a
+code below the target and proves the corresponding actual least-update
+bound. Its archive clause retains every original value at the same
+coordinate or beyond the protected cutoff. Thus the unchanged selector's
+all-level requirement survives every lower binder update.
+`AgreementSigns` transfers both original Free signs along this relation
+when the two assignments agree on the actual free variables.
+`AgreementLive` constructs exact finite images at one target assignment.
+All source environments meeting these explicit conditions share the same
+persistent image pair, and every related Boolean forcing consequence
+survives. The image is not claimed to be a mask. Common-environment
+existence for arbitrary sources remains a separate construction.
+
+`OldKeyReading` uses original Free-positive origins in its terminal seed.
+`BinderPatch` and `BinderMixed` compare arbitrary original-source codes
+with the fixed-binder table by actual target-code induction. The
+pullback family is all internally well-formed codes; the representative
+subset is not silently assumed closed under Boolean constructors.
+`BinderAllInst.joint` now supplies one actual table retaining the entire
+original support and satisfying self-instantiation for every binder,
+all checked raw instantiations, all checked equality substitutions and
+distribution for the one fixed binder. Distribution for all binders in
+one table, the new recursive reading and its consumers remain open.
+These are candidate statements pending the next remote checks.
 
 ## Remaining work
 

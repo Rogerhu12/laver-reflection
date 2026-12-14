@@ -63,6 +63,7 @@ theorem preimage (isolated : Isolated e) (a : B.Fm)
     rw [← tail] at fs
     rw [source,rigidAlias isolated (held i (by simp [B.Fm.free])) fr,
       rigidAlias isolated (held j (by simp [B.Fm.free])) fs]
+    rfl
   | mem i j =>
     simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] at graph ⊢
     obtain ⟨t,root,closed⟩ := graph
@@ -77,6 +78,7 @@ theorem preimage (isolated : Isolated e) (a : B.Fm)
     rw [← tail] at fs
     rw [source,rigidAlias isolated (held i (by simp [B.Fm.free])) fr,
       rigidAlias isolated (held j (by simp [B.Fm.free])) fs]
+    rfl
   | neg a ih =>
     simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] at graph ⊢
     obtain ⟨t,root,closed⟩ := graph
@@ -94,6 +96,7 @@ theorem preimage (isolated : Isolated e) (a : B.Fm)
       · exact fun j free => held j free
       · exact childGraph
     rw [source,childSame]
+    rfl
   | imp a b ih jh =>
     simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] at graph ⊢
     obtain ⟨t,root,closed⟩ := graph
@@ -119,6 +122,7 @@ theorem preimage (isolated : Isolated e) (a : B.Fm)
       · exact fun j free => held j (by simp [B.Fm.free,free])
       · exact gr
     rw [source,sameL,sameR]
+    rfl
   | all i a ih =>
     simp only [B.Fm.code,B.node,B.encList,id_eq,B.HeadCheck.numCons] at graph ⊢
     obtain ⟨t,root,closed⟩ := graph
@@ -138,6 +142,7 @@ theorem preimage (isolated : Isolated e) (a : B.Fm)
       · exact under held add
       · exact childGraph
     rw [source,childSame]
+    rfl
 
 #print axioms single
 #print axioms preimage

@@ -1,11 +1,11 @@
-import LTF.RULES.KeyReading
+import LTF.RULES.OldKeyReading
 import LTF.RULES.DistAgreement
 import LTF.RULES.DistCode
 import LTF.RULES.LiveExtract
 
 /-! A single binder is evaluated against one common prefix. Its own
 universal leaves read that prefix; all other terminals use the actual
-global value-key reading. Malformed leaves retain the old local
+global original-Free value-key reading. Malformed leaves retain the old local
 positive predicate solely to preserve arbitrary original supports. -/
 namespace LTF.RULES.BinderEval
 open Laver.Arith LTF.A.Model LTF.H6
@@ -18,7 +18,7 @@ variable {M : Type} [Ops M] [IsPA M]
 variable {h i e f g z c a k t u : M}
 
 def Seed (h c e : M) :=
-  (WF c ∧ KeyReading.Read h c e) ∨
+  (WF c ∧ OldKeyReading.Read h c e) ∨
     (¬ WF c ∧ Free.Positive (names h) (chart selector) c e)
 
 theorem seedDefined (h : M) : Definable₂ (Seed h) := by
@@ -27,7 +27,7 @@ theorem seedDefined (h : M) : Definable₂ (Seed h) := by
   · apply dp_and
     · apply app₁ NormImages.wfDefined
       apply dt_var
-    · apply app₂ (KeyReading.defined h) <;> apply dt_var
+    · apply app₂ (OldKeyReading.defined h) <;> apply dt_var
   · apply dp_and
     · apply dp_not
       apply app₁ NormImages.wfDefined
@@ -40,20 +40,20 @@ theorem seedDefined (h : M) : Definable₂ (Seed h) := by
 theorem seedPositive (admitted : Assignment.Admissible (names h) e)
     (yes : Free.Positive (names h) (chart selector) c e) : Seed h c e := by
   by_cases wf : WF c
-  · exact .inl ⟨wf,KeyReading.oldPositive wf admitted yes⟩
+  · exact .inl ⟨wf,OldKeyReading.oldPositive wf admitted yes⟩
   · exact .inr ⟨wf,yes⟩
 
 theorem seedNegative (admitted : Assignment.Admissible (names h) e)
     (no : Free.Negative (names h) (chart selector) c e) : ¬ Seed h c e := by
   rintro (⟨wf,yes⟩ | ⟨_,yes⟩)
-  · exact KeyReading.oldNegative wf admitted no yes
+  · exact OldKeyReading.oldNegative wf admitted no yes
   · exact Free.exclude yes no
 
 theorem seedFresh (wf : WF c) (absent : Absent i c)
     (step : Assignment.Change e i z f) : Seed h c e ↔ Seed h c f := by
-  have left : Seed h c e ↔ KeyReading.Read h c e := by simp [Seed,wf]
-  have right : Seed h c f ↔ KeyReading.Read h c f := by simp [Seed,wf]
-  exact left.trans ((KeyReading.fresh wf absent step).trans right.symm)
+  have left : Seed h c e ↔ OldKeyReading.Read h c e := by simp [Seed,wf]
+  have right : Seed h c f ↔ OldKeyReading.Read h c f := by simp [Seed,wf]
+  exact left.trans ((OldKeyReading.fresh wf absent step).trans right.symm)
 
 def Own (i c : M) := ∃ a, c = atom 4 i a
 

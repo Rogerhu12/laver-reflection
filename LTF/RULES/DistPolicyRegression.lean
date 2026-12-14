@@ -24,7 +24,7 @@ theorem actual : ∃ x : M,
       (Paths.denial 4) (pair x (num 0))) ∧
     (¬ Free.Positive (names (num 0)) (chart selector)
       (negCode (Paths.denial 4)) (pair x (num 0))) ∧
-    ¬ ∃ t, Free.Laws (S (negCode (Paths.denial 4))) t ∧
+    ¬ ∃ t : M, Free.Laws (S (negCode (Paths.denial 4))) t ∧
       ¬ bit t (Paths.denial 4) ∧ ¬ bit t (negCode (Paths.denial 4)) := by
   obtain ⟨x,dx,nonord,large⟩ := Chains.large (KFailure.body 4 : M)
   have undecided := Paths.noSigns4 dx nonord large

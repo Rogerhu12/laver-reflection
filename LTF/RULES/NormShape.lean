@@ -82,7 +82,7 @@ theorem aliasReads {i j : M} (h : Aliases.First u e i j) :
 
 /-- Normalization preserves the original internal WF checker. -/
 theorem formed (wf : WF a) (graph : Norm.Graph u e a d) : WF d := by
-  let P := fun a => ∀ u e d, WF a → Norm.Graph u e a d → WF d
+  let P := fun a : M => ∀ u e d, WF a → Norm.Graph u e a d → WF d
   have dp : Definable P := by
     unfold Definable P
     apply dp_all
