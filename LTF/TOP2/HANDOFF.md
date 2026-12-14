@@ -94,3 +94,24 @@ premises and the connection to the fixed high sign remain open inputs.
    before the formula, then check the fixed high-sign consumer.
 
 T13–T17, the H6 consumer and the final equivalence remain open.
+
+## Third build and narrowed input
+
+Candidate `de86b0aee1769c28c33bb09d88dad01a5dd071ee`, run `49273560579`,
+compiled the full table construction, its five literal separation matrices,
+rank comparison, quotient construction, quotient transfer and quotient powers.
+Remaining diagnostics were a target-bound name shadow, subtype type inference,
+a repeated upstream adjunction rewrite, and symbolic-matrix normalization in
+QuotientSeparation. The latter is factored through a separate formula parameter
+and an equality witness, with the original 200000-heartbeat budget unchanged.
+
+`Interface.componentsOfRaw` narrows the model input to raw rows, genuine raw
+separation, and either one raw subset collection of the named target W or
+four fixed action tests with the same graph/image. It constructs the raw
+G.Level from its four actual cut matrices, then the quotient Reading and
+both tables. The actual raw resources for the common TOP-1 relation and
+the fixed high-sign connection are still outstanding.
+
+The copied TOP3 Critical.adjoin proof needed the same beta-reduction repair
+as Update.exchange_of_rows. It is a direct equivalence-chain proof; the
+shared mathematical statement and all acceptance gates remain unchanged.

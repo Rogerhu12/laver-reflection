@@ -46,18 +46,19 @@ structure Premises (a : I.Levels) (Δ : Context 14) : Prop where
   target : Proof Δ (Top.targetRank a)
   maps : Proof Δ (Top.functionGraph a)
 
-/-- The two routes differ in how the target relation obtains a bound.
-The first supplies ambient power sets. The second uses the fixed tests
-of an action on W and regularity for comparison of the two histories. -/
+/-- Ambient powers suffice on their own. With regularity, comparison
+of the two histories allows a single power of W or the fixed tests
+of an action on W. -/
 structure Support (r : α → α → Prop) (V W e : α) : Prop where
   extensional : Update.SetExt r
   separation : ∀ p, B.Valid r (B.ZAx.sep p).form
   construction :
     (G.Rows r ∧ ∀ B, G.Row r (fun s => SubsetOf r s B)) ∨
-    ((∀ x y, ∃ w, Pair r w x y) ∧
-      (∀ D, (∃ i, r i D) → ∃ i, r i D ∧ ∀ j, r j i → ¬ r j D) ∧
-      ∃ h : α → α, TableShift.Tests r W h ∧
-        (∀ x, r x V → Entry r e x (h x)) ∧ h V = W)
+    ((∀ D, (∃ i, r i D) → ∃ i, r i D ∧ ∀ j, r j i → ¬ r j D) ∧
+      ((G.Rows r ∧ ∃ P, Assignments.Power r W P) ∨
+        ((∀ x y, ∃ w, Pair r w x y) ∧
+          ∃ h : α → α, TableShift.Tests r W h ∧
+            (∀ x, r x V → Entry r e x (h x)) ∧ h V = W)))
 
 /-- All representation inputs are supplied at the original six names,
 before the width binder. None is a language or table existence assertion. -/
@@ -82,7 +83,7 @@ def Triple (r : α → α → Prop) (n V W F S T : α) :=
 theorem construct {θ : Nat → α} (H : Histories r θ)
     (C : Support r (θ 3) (θ 4) (θ 5)) {n : α} (hn : InOmega r n) :
     ∃ F S T, Triple r n (θ 3) (θ 4) F S T := by
-  rcases C.construction with ⟨rows,powers⟩ | ⟨pairs,reg,h,tests,act,image⟩
+  rcases C.construction with ⟨rows,powers⟩ | ⟨reg,bound⟩
   · obtain ⟨F,lang⟩ := languageOfSeparation H.left H.source hn (C.separation _)
     have table (V : α) : ∃ S, FullTable r n V F S := by
       have tuples := Assignments.ofRows C.extensional rows powers
@@ -92,10 +93,13 @@ theorem construct {θ : Nat → α} (H : Histories r θ)
     obtain ⟨T,dst⟩ := table (θ 4)
     exact ⟨F,S,T,lang,src,dst⟩
   · have inside := rankMember H.right.1.1 H.order H.source H.target (C.separation _) reg
-    obtain ⟨_,_,F,S,_,_,_,_,_,lang,src,dst,_⟩ :=
-      TableShift.tables H.left H.source H.right H.target inside hn pairs
-        C.separation C.extensional tests H.maps act image
-    exact ⟨F,S,h S,lang,src,dst⟩
+    rcases bound with ⟨rows,P,power⟩ | ⟨pairs,h,tests,act,image⟩
+    · have sub := (rankBound H.right H.target).closed (θ 3) inside
+      exact tablesOfTargetPower H.right H.target sub hn rows power C.separation
+    · obtain ⟨_,_,F,S,_,_,_,_,_,lang,src,dst,_⟩ :=
+        TableShift.tables H.left H.source H.right H.target inside hn pairs
+          C.separation C.extensional tests H.maps act image
+      exact ⟨F,S,h S,lang,src,dst⟩
 
 section Models
 variable {M : Type} [Ops M] {ρ : Fin 8 → M}

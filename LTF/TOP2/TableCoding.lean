@@ -106,16 +106,20 @@ theorem internalCodingOfComprehension (lim : G.Limit r l) (stage : Stage r l A)
 section Low
 variable {base lo : α}
 
+private theorem lowParam {Γ : Type} {x D : α} (inside : r x D) :
+    G.Var (G.Incl r D) (fun _ : Γ => x) :=
+  G.Var.param (i := G.Incl r D) (Γ := Γ) ⟨x,inside⟩
+
 theorem languageIn (tv : G.TV r (G.Incl r base)) (hn : r n base)
     (existsF : ∃ F, Language r n F) : ∃ F, r F base ∧ Language r n F := by
   obtain ⟨F,hf⟩ := tv (fun F => Language r n F)
-    (pure_language (.param ⟨n,hn⟩) .root) existsF
+    (pure_language (lowParam hn) .root) existsF
   exact ⟨F.val,F.property,hf⟩
 
 theorem tableIn (tv : G.TV r (G.Incl r lo)) (hn : r n lo) (hv : r V lo) (hf : r F lo)
     (existsS : ∃ S, FullTable r n V F S) : ∃ S, r S lo ∧ FullTable r n V F S := by
   obtain ⟨S,hs⟩ := tv (fun S => FullTable r n V F S)
-    (pure_fullTable (.param ⟨n,hn⟩) (.param ⟨V,hv⟩) (.param ⟨F,hf⟩) .root) existsS
+    (pure_fullTable (lowParam hn) (lowParam hv) (lowParam hf) .root) existsS
   exact ⟨S.val,S.property,hs⟩
 
 theorem tuplesIn (tv : G.TV r (G.Incl r lo)) (hn : r n lo) (hv : r V lo)
@@ -123,7 +127,7 @@ theorem tuplesIn (tv : G.TV r (G.Incl r lo)) (hn : r n lo) (hv : r V lo)
     ∃ D, r D lo ∧ ∀ s, r s D ↔ G.MapsTo r s n V := by
   have defn : G.Pure r (G.Incl r lo) (fun D => ∀ s, r s D ↔ Maps r s n V) := by
     apply G.Pure.all
-    exact .iff' (.mem .top (.wk .root)) (pure_maps .top (.param ⟨n,hn⟩) (.param ⟨V,hv⟩))
+    exact .iff' (.mem .top (.wk .root)) (pure_maps .top (lowParam hn) (lowParam hv))
   obtain ⟨A,ra⟩ := row
   obtain ⟨D,hD⟩ := tv _ defn ⟨A,fun s => (ra s).trans (mapsTo_iff s n V)⟩
   exact ⟨D.val,D.property,fun s => (hD s).trans (mapsTo_iff s n V).symm⟩

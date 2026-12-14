@@ -13,9 +13,9 @@ namespace LTF.TOP2
 open LTF.B.ArithGraph (Pair InOmega)
 open LTF.H6.FiniteGraph (Maps)
 open LTF.H6.Rank (Stage SubsetOf)
-variable {α : Type} {r : α → α → Prop} {A B D F S V W l t n : α}
+variable {α : Type} {r : α → α → Prop} {A D F S V W l t n : α}
 
-theorem RankBound.containSubset (bound : RankBound r A)
+theorem RankBound.containSubset {B : α} (bound : RankBound r A)
     (hb : r B A) (sub : SubsetOf r D B) : r D A := by
   obtain ⟨C,_,tr,bc,_,put⟩ := bound.common B B hb hb
   exact put D (fun z hz => tr B bc z (sub z hz))
@@ -78,6 +78,30 @@ theorem lowSourceOfStage (left : G.Limit r l) (src : Stage r l V)
   obtain ⟨fw,sw,dw⟩ := sourceWithinTarget left src right tgt inside hn lang table row
   exact ⟨F,S,D,fw,sw,dw,lang,table,row⟩
 
+/-- A single power set of W bounds all formula codes and both kinds
+of assignment. Its pair box is chosen once, independently of the width.
+No power set of a separate tuple box is required. -/
+theorem tablesOfTargetPower {P : α} (lim : G.Limit r t) (stage : Stage r t W)
+    (sub : SubsetOf r V W) (hn : InOmega r n) (rows : G.Rows r)
+    (power : Assignments.Power r W P) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
+    ∃ F S T, Language r n F ∧ FullTable r n V F S ∧ FullTable r n W F T := by
+  obtain ⟨C,box⟩ := rows.box P
+  obtain ⟨F,lang⟩ := languageOfSeparation lim stage hn (sep languageMatrix.body)
+  have rank := rankBound lim stage
+  have names := rank.closed n (rank.natural hn)
+  have codes (p : α) (hp : r p F) : r p P :=
+    (power p).mpr (rank.closed p (lang.2 W (rank.generated hn) p hp))
+  have table (X : α) (below : SubsetOf r X W) : ∃ S, FullTable r n X F S := by
+    have pairs : Assignments.PairBox r n X W :=
+      fun i y hi hy _ pair => rank.pair (names i hi) (below y hy) pair
+    have small : Table.Box r n X F C := fun p s hp hs =>
+      box p s (codes p hp) ((power s).mpr (Assignments.subset_of_maps pairs hs))
+    exact fullTableOfSeparation lang small sep
+  obtain ⟨S,src⟩ := table V sub
+  obtain ⟨T,tgt⟩ := table W (fun _ h => h)
+  exact ⟨F,S,T,lang,src,tgt⟩
+
+#print axioms tablesOfTargetPower
 #print axioms TableDomain.inStage
 #print axioms sourceWithinTarget
 #print axioms lowSourceOfStage
