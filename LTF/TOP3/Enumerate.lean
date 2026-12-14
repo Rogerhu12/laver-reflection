@@ -107,7 +107,8 @@ theorem Lists.update {t : α} (h : Lists K n θ s) (hi : i < n)
   intro j hj
   by_cases same : j = i
   · subst j
-    simpa only [setAt,if_pos rfl,x] using entry
+    rw [setAt, if_pos (rfl : i = i)]
+    exact entry
   · have atj := off _ _ ⟨fun e => same (K.num_inj e),h.atIndex j hj⟩
     simpa only [setAt,if_neg same] using atj
 

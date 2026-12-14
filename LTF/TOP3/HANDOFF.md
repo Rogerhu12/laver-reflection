@@ -28,8 +28,13 @@ requires an equivalence. This revision supplies that equivalence directly.
 Exchange, Reading, Sign and High compiled in those runs; the whole package
 has not yet passed, and neither run reached the audit or kernel replay.
 
-This revision also submits the internal-history and local rank modules
-listed below. Its complete check is pending. All compilation uses GitHub
+Candidate `58b724e469c67eac3f62168dff8690e466f878b4` submitted the
+internal-history and local rank modules below.
+[Run 49277082008](https://github.com/Rogerhu12/laver-reflection/actions/runs/49277082008)
+compiled all submitted modules except Enumerate, whose assignment update
+left an `if True` expression unreduced. This revision rewrites the exact
+reflexive condition before using the entry witness. It also adds the raw
+boundary diagnostic below. The complete check is pending. All compilation uses GitHub
 Actions with the existing budgets, whole-project audit and both kernel
 replays. Every submitted module is included in the generated joint import
 and audit inventory. A passing package would still leave the independent
@@ -90,6 +95,13 @@ starting revision, with no new common witness declaration published.
 - `Boundary` reads the original raw boundary through the same reading.
   `lowerOfExclusion` checks the exact downstream lower consumer under the
   seven original proof arguments and the still-open selected exclusion.
+
+- `BoundaryTest.noRows` and `noLevel` in `Raw` isolate a pairing
+  obstruction for the untyped raw adjacent edge. More strongly,
+  `noClosure` and `noCover` show that any Reading of the fixed adjacent
+  upper domain lacks a closed cover for its top boundary, so it cannot
+  provide ambient `G.Rows`. These are diagnostics of that fixed
+  interpretation, not a refutation of the requested equivalence.
 
 These are candidate intermediate proofs, not completion claims.
 The old H6 rank and satisfaction-table obstructions remain in force.
