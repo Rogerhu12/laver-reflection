@@ -12,7 +12,7 @@ variable {M W : Type} [Ops M] [IsPA M] {F : Frame M W}
 theorem Frame.lastTwo (e : F.Step (S (S n)) w v) :
     ∃ z, F.Step n w z ∧ F.Step (num 2) z v := by
   apply F.split
-  rw [numeral 1,numeral 0,add_succ,add_succ,add_zero]
+  rw [LTF.A.Model.numeral 1,LTF.A.Model.numeral 0,add_succ,add_succ,add_zero]
   exact e
 
 theorem Test.after {A : Test F} (e : F.Step m w v) (l : le n m)

@@ -85,9 +85,12 @@ theorem existsGood (p : Env.Finite P B) (D : Addressed L e atom)
     (a : Atoms L P atom d) (h : lt d H) : ∃ v, Good L e atom v d := by
   let K (n : M) := le n d → ∃ v, Good L e atom v n
   have dk : Definable K := by
-    have u := D.good
-    unfold K le
-    definable
+    unfold Definable K
+    apply dp_imp
+    · unfold le
+      exact dp_or (dp_lt (dt_var 0) (dt_const d)) (dp_eq (dt_var 0) (dt_const d))
+    · apply dp_ex
+      exact app₂ (R := Good L e atom) D.good (dt_var 0) (dt_var 1)
   suffices g : K d from g (le_refl _)
   apply induction_on d dk
   · exact fun _ => ⟨num 0,fun _ z => (not_lt_zero _ z).elim⟩

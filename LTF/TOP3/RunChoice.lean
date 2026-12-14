@@ -54,7 +54,7 @@ theorem secondArg (i : Nat) (a b : M) (l : List M) :
 
 theorem tag (i : Nat) (l : List M) : hd (H.pack i l) = num i := hdPair ..
 
-theorem packNe (i : Nat) (l : List M) : H.pack i l ≠ num 0 := nonzero ..
+theorem packNe (i : Nat) (l : List M) : H.pack i l ≠ num 0 := nonzero _ _
 
 end Method
 #print axioms Method.atMux

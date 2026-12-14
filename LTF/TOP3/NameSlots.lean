@@ -57,7 +57,7 @@ noncomputable def slots (T : Table s t) (l : lt (num 0) h) : Slots T h M where
 
 theorem okDef (T : Table s t) (l : lt (num 0) h) : Definable₂ (slots T l).ok := by
   change Definable₂ (Ok s)
-  have d : Definable₂ (fun u x => Depth u u x) := by
+  have d : Definable₂ (fun u x : M => Depth u u x) := by
     have df := fitsDef (M := M)
     have dn := dpNormal (M := M)
     have db : Definable₂ (bit (M := M)) := by
