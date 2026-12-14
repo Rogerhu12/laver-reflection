@@ -18,7 +18,7 @@ def Kernel (g : B.ArithGraph.Ternary) (f : M → M → M) := ∀ a b : M,
   Large (fun c => ∀ (θ : Env M), θ 0 = beta a → θ 1 = beta b →
     Decides c θ (g (j := 3) 0 1 2).body (θ 2 = beta (f a b)))
 
-structure Kernels (M : Type) [Ops M] : Prop where
+structure Kernels (M : Type) [Ops M] [IsPA M] : Prop where
   plus : Kernel B.ArithGraph.addition (add (M := M))
   times : Kernel B.ArithGraph.multiplication (mul (M := M))
   power : Kernel B.ArithGraph.exponentiation (pow (M := M))

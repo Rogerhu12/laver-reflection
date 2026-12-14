@@ -75,7 +75,6 @@ theorem multiplicationThrough (n : M) : Through multiplication mul n := by
   refine ⟨add B C,?_⟩
   intro b hb a k ha hk
   have t := res.mono (le_trans (le_add_right B C) hb)
-  have p := prev b (le_trans (le_add_left B C) hb)
   have nm : le n m := le_add_right _ _
   have low (i) (hi : le i k) : le (mul a i) m :=
     le_trans (le_trans (mul_le_mul_right ha _) (mul_le_mul_left (le_trans hi hk) _))
@@ -87,7 +86,8 @@ theorem multiplicationThrough (n : M) : Through multiplication mul n := by
   have step : Advances b a k (mul a) (fun u v w => addition v u w) := by
     intro i hi j θ x v w hx hv
     rw [mul_succ]
-    exact p (low _ (le_of_lt hi)) (le_trans ha nm) θ v x w hv hx
+    exact prev b (le_trans (le_add_left B C) hb)
+      (low _ (le_of_lt hi)) (le_trans ha nm) θ v x w hv hx
   intro m₀ θ x y z hx hy
   exact recursionTest (by unfold Definable₂; definable)
     t (le_trans hk nm) low first step θ x y z hx hy
@@ -99,7 +99,6 @@ theorem exponentiationThrough (n : M) : Through exponentiation pow n := by
   refine ⟨add B C,?_⟩
   intro b hb a k ha hk
   have t := res.mono (le_trans (le_add_right B C) hb)
-  have p := prev b (le_trans (le_add_left B C) hb)
   have nm : le n m := le_add_right _ _
   have low (i) (hi : le i k) : le (pow a i) m :=
     le_trans (powBound ha (le_trans hi hk)) (le_add_left _ _)
@@ -110,7 +109,8 @@ theorem exponentiationThrough (n : M) : Through exponentiation pow n := by
   have step : Advances b a k (pow a) (fun u v w => multiplication v u w) := by
     intro i hi j θ x v w hx hv
     rw [pow_succ]
-    exact p (low _ (le_of_lt hi)) (le_trans ha nm) θ v x w hv hx
+    exact prev b (le_trans (le_add_left B C) hb)
+      (low _ (le_of_lt hi)) (le_trans ha nm) θ v x w hv hx
   intro m₀ θ x y z hx hy
   exact recursionTest (by unfold Definable₂; definable)
     t (le_trans hk nm) low first step θ x y z hx hy
