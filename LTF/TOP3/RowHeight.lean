@@ -173,16 +173,24 @@ theorem schemaSmall {z : ZAx} (v : peakOf z ≤ 16) (h : heightOf z ≤ 80) :
     (Nat.le_trans (up (Nat.le_trans h large)) (branchBound _))) groundSmall
 
 theorem differenceSmall : literal (.sep (.neg (.eq 0 1))) < B.tapeCode (tail 0) :=
-  schemaSmall (by decide) (by decide)
+  schemaSmall
+    (by simp [peakOf, schemaRecord, annotation, formula, one, two, peak, ZAx.form, B.ZFHelpers.close, B.ZFHelpers.bindBelow, B.ZFHelpers.span, B.ZFHelpers.separation, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF, B.ZFHelpers.orF, B.emptyAt, B.succAt, Fm.free])
+    (by simp [heightOf, schemaRecord, annotation, formula, one, two, height, ZAx.form, B.ZFHelpers.close, B.ZFHelpers.bindBelow, B.ZFHelpers.span, B.ZFHelpers.separation, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF, B.ZFHelpers.orF, B.emptyAt, B.succAt, Fm.free])
 
 theorem aboveZeroSmall : literal (.sep (.mem 1 0)) < B.tapeCode (tail 0) :=
-  schemaSmall (by decide) (by decide)
+  schemaSmall
+    (by simp [peakOf, schemaRecord, annotation, formula, one, two, peak, ZAx.form, B.ZFHelpers.close, B.ZFHelpers.bindBelow, B.ZFHelpers.span, B.ZFHelpers.separation, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF, B.ZFHelpers.orF, B.emptyAt, B.succAt, Fm.free])
+    (by simp [heightOf, schemaRecord, annotation, formula, one, two, height, ZAx.form, B.ZFHelpers.close, B.ZFHelpers.bindBelow, B.ZFHelpers.span, B.ZFHelpers.separation, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF, B.ZFHelpers.orF, B.emptyAt, B.succAt, Fm.free])
 
 theorem nonemptySmall : literal (.sep (.neg (B.emptyAt 0))) < B.tapeCode (tail 0) :=
-  schemaSmall (by decide) (by decide)
+  schemaSmall
+    (by simp [peakOf, schemaRecord, annotation, formula, one, two, peak, ZAx.form, B.ZFHelpers.close, B.ZFHelpers.bindBelow, B.ZFHelpers.span, B.ZFHelpers.separation, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF, B.ZFHelpers.orF, B.emptyAt, B.succAt, Fm.free])
+    (by simp [heightOf, schemaRecord, annotation, formula, one, two, height, ZAx.form, B.ZFHelpers.close, B.ZFHelpers.bindBelow, B.ZFHelpers.span, B.ZFHelpers.separation, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF, B.ZFHelpers.orF, B.emptyAt, B.succAt, Fm.free])
 
 theorem successorSmall : literal (.repl (B.succAt 0 1)) < B.tapeCode (tail 0) :=
-  schemaSmall (by decide) (by decide)
+  schemaSmall
+    (by simp [peakOf, schemaRecord, annotation, formula, one, two, peak, ZAx.form, B.ZFHelpers.close, B.ZFHelpers.bindBelow, B.ZFHelpers.span, B.ZFHelpers.separation, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF, B.ZFHelpers.orF, B.emptyAt, B.succAt, Fm.free])
+    (by simp [heightOf, schemaRecord, annotation, formula, one, two, height, ZAx.form, B.ZFHelpers.close, B.ZFHelpers.bindBelow, B.ZFHelpers.span, B.ZFHelpers.separation, B.ZFHelpers.replacement, B.ZFHelpers.uniqueOutput, B.ZFHelpers.exF, B.ZFHelpers.iffF, B.ZFHelpers.andF, B.ZFHelpers.orF, B.emptyAt, B.succAt, Fm.free])
 
 #print axioms schemaSmall
 #print axioms successorSmall

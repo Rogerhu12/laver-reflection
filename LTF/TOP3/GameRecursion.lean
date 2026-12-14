@@ -79,7 +79,7 @@ theorem multiplicationThrough (n : M) : Through multiplication mul n := by
   have low (i) (hi : le i k) : le (mul a i) m :=
     le_trans (le_trans (mul_le_mul_right ha _) (mul_le_mul_left (le_trans hi hk) _))
       (le_add_left _ _)
-  have first : Initial b a (mul a) (fun _ v => B.ArithGraph.numeral 0 v) := by
+  have first : Initial b a (mul a) (fun _ v => LTF.B.ArithGraph.numeral 0 v) := by
     intro j θ _ z _
     rw [mul_zero]
     exact decidesEmpty b t.1 θ z
@@ -102,7 +102,7 @@ theorem exponentiationThrough (n : M) : Through exponentiation pow n := by
   have nm : le n m := le_add_right _ _
   have low (i) (hi : le i k) : le (pow a i) m :=
     le_trans (powBound ha (le_trans hi hk)) (le_add_left _ _)
-  have first : Initial b a (pow a) (fun _ v => B.ArithGraph.numeral 1 v) := by
+  have first : Initial b a (pow a) (fun _ v => LTF.B.ArithGraph.numeral 1 v) := by
     intro j θ _ z _
     rw [pow_zero]
     exact decidesOne b t.1 θ z

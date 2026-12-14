@@ -45,7 +45,14 @@ private theorem equalRows (T : Table s t) (p q j : M) :
   let U := fun x z => T.projectedRow p q x = z
   have dr : Definable₂ R := T.defrow j
   have du : Definable₂ U := T.projected_def p q
-  have d : Definable (fun x => ∃ z, R x z ∧ U x z) := by definable
+  have d : Definable (fun x => ∃ z, R x z ∧ U x z) := by
+    unfold Definable
+    apply dp_ex
+    exact dp_and
+      (app₂ (R := R) (f := fun σ : Fin 2 → M => σ 1) (g := fun σ => σ 0) dr
+        (dt_var 1) (dt_var 0))
+      (app₂ (R := U) (f := fun σ : Fin 2 → M => σ 1) (g := fun σ => σ 0) du
+        (dt_var 1) (dt_var 0))
   have e : (fun x => ∃ z, R x z ∧ U x z) =
       (fun x => T.star j x = T.star p (T.star q x)) := by
     funext x

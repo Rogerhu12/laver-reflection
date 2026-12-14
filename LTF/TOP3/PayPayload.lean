@@ -61,7 +61,9 @@ theorem ordinaryStart (K : Signs.Kernels M) (τ : Fin 3 → M)
   obtain ⟨d,x,y,h,cert⟩ := Inst.internal_total len formed
   obtain ⟨z,d',x',head,drop,bit⟩ := (H.implementation_truth τ).mp yes
   have orig : τ 2 = pair d x := h
-  obtain ⟨rfl,rfl⟩ := pair_inj (head.symm.trans orig)
+  have same := pair_inj (head.symm.trans orig)
+  rw [same.1] at drop
+  rw [same.2] at bit
   have closed := trueInstance cert drop bit
   obtain ⟨p,pr,f⟩ := Signs.realize K (Inst.closed_result cert) closed
   refine ⟨_,_,pair d y,y,p,orig,?_,rfl,pr,f⟩

@@ -33,7 +33,7 @@ private theorem highPart (b : lt x (pow (num 2) (S i))) (p : bit x i) :
 
 theorem digits (b : lt x (pow (num 2) i)) (d : lt y (pow (num 2) i))
     (h : ∀ j, lt j i → (bit x j ↔ bit y j)) : x = y := by
-  let P := fun n => ∀ u v, lt u (pow (num 2) n) → lt v (pow (num 2) n) →
+  let P := fun n : M => ∀ u v : M, lt u (pow (num 2) n) → lt v (pow (num 2) n) →
     (∀ j, lt j n → (bit u j ↔ bit v j)) → u = v
   have db : Definable₂ (bit (M := M)) := by
     unfold Definable₂ bit pair S

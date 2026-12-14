@@ -25,12 +25,21 @@ def Each (d : M) (C : M → M → Prop) :=
 private def Earlier (d : M) (C : M → M → Prop) (n : M) :=
   ∀ t, lt t n → Segment d t → ∀ q, Checked t q → C t q
 
-private theorem stepDef (d : M) (r : Rules d C) : Definable (Earlier d C) := by
-  have s := segmentDef d
-  have v := r.expressed
-  have k := checkedDef (M := M)
-  unfold Earlier
-  definable
+omit [IsPA M] in
+private theorem earlierDef {S : M → Prop} {K : M → M → Prop}
+    (s : Definable S) (k : Definable₂ K) (v : Definable₂ C) :
+    Definable (fun n => ∀ t, lt t n → S t → ∀ q, K t q → C t q) := by
+  unfold Definable
+  apply dp_all
+  apply dp_imp
+  · exact dp_lt (dt_var 0) (dt_var 1)
+  apply dp_imp
+  · exact app₁ s (dt_var 0)
+  apply dp_all
+  exact dp_imp (app₂ k (dt_var 1) (dt_var 0)) (app₂ v (dt_var 1) (dt_var 0))
+
+private theorem stepDef (d : M) (r : Rules d C) : Definable (Earlier d C) :=
+  earlierDef (segmentDef d) (checkedDef (M := M)) r.expressed
 
 private theorem origin (r : Rules d C) (leaf : Each d C)
     (hit : Segment d (row u (one 0 o) p)) (ok : Checked (row u (one 0 o) p) q) :
