@@ -23,13 +23,14 @@ for the actual H6 reading. Its checker and independent target remain fixed.
 
 ## Remote verification
 
-The latest fully accepted checkpoint is `a4d2e562ccbf54c1a690fd936dc7bdd4876064d7`.
-[Integration 49402230967](https://github.com/Rogerhu12/laver-reflection/actions/runs/49402230967/job/152054866809)
-was checked against its actual archived logs: build, independent statement, joint imports and declaration/axiom audit passed at default limits. Exact inventory: 2130 modules, 284194 source lines, 74614 safe declarations, 51704 theorems. Only Quot.sound, Classical.choice and propext occur. No kernel replay was run. The actual final comparator was skipped; the original three Origin targets remain open.
-[Evidence 16814410801](https://github.com/Rogerhu12/laver-reflection/actions/runs/49402230967/artifacts/16814410801)
-has ZIP SHA256 `d98a8f91d2c623af574f0b5697d8a35635839db2b7da75b33ab88800303f8d6c`.
+The latest fully accepted checkpoint is `4b67f5b583792ab2b5d993dbd0c4cc6d0642c74f`.
+[Integration 49403939876](https://github.com/Rogerhu12/laver-reflection/actions/runs/49403939876/job/152060922710)
+was checked against its actual archived logs. Build, independent statement, joint imports and declaration/axiom audit passed at default limits: 2132 modules, 284417 source lines, 74622 safe declarations, 51712 theorems. Only Quot.sound, Classical.choice and propext. No kernel replay. Actual final comparator skipped; original three Origins remain open.
+[Evidence 16814602120](https://github.com/Rogerhu12/laver-reflection/actions/runs/49403939876/artifacts/16814602120)
+has ZIP SHA256 `920c1ae32b5dc5e2d2f93750abaa1df5d67541784f817c50e265c45400f19408`.
+The checkpoint accepts the zero-height numeric selector boundary and actual persistent QF-guard support consumer as well as all previous checked core work.
 
-Historical checkpoints below retain their contemporaneous limits and are not the current acceptance record.
+Historical sections retain their contemporaneous limits, not the current acceptance record.
 
 ## Established obstruction, with exact scope
 
@@ -1794,3 +1795,14 @@ RankTailWindowEscapeZero separates the remaining boundary at the original height
 RankTailQuantifierFreeGuard separates one genuine mixed-source subcase. An internally certified Boolean hull with only equality/membership leaves has a fixed actual atomic value, independent of the universal terminal bits. AliasedMarkedDistribution.guardFalse attaches the finite actual atomic diagram to the two persistent body supports before selecting one strict-major-rank Joint table. That same table forces the displayed guard false, so a true patched quantifier-free guard excludes an actual negative source even when its alias point lies outside the major window.
 
 The theorem takes Live on the actual marked sources and Joint at the strict parent degree. A finite response Mask is not silently promoted to Live. This result does not settle an arbitrary guard or the general response-mask case. Original Origins remain open. This module awaits the four default remote gates.
+
+
+## 2026-12-14 — actual small equality counters and finite-mask QF guards
+
+RankTailEqualityCounter constructs one fresh ordinal below the original selector, distinct from every old assignment value at every height. Real PA induction on the internal Hull 8 certificate proves that replacing an actually unnamed counter value by this ordinal preserves the full equality-Boolean body. First.equalityTarget then feeds the new actual Next back into the positive source response and rules out any negative alias, without Joint and with an arbitrary fresh WF guard.
+
+RankTailQuantifierFreeMask removes the Live premise from the preceding QF-guard result. uniformGuards chooses a fixed query box and lower-Joint challenge before the responding mask. It then attaches an actual atomic mask, takes strict-major slices, and uses one genuine table to consume both actual marked source bodies. uniformWindowGuards bounds both source aliases and the displayed row using the plan's zeroth window alone. The negative alias need not lie in the major's smaller window, and no response Mask is promoted to Live.
+
+RankTailBoundedNames constructs an actual name for every bounded definable family of admitted names, using internal PA certificate collection and the least code, with an explicit cap bound. replica keeps an old membership pattern below a chosen bound and adds a fresh ordinal marker while omitting its predecessor; this ensures a nonordinal name strictly above that bound and below its lim. nonordinalDiagram preserves both membership directions against old small names, inequalities, and absence of self-membership for a large bottom nonordinal. These are new witness constructions, not assumptions of small witnesses.
+
+This batch awaits remote CI. The general mixed case, full same-trial replay and all three original Origins remain open. Latest main 9d7808a4 has unchanged root/task instructions and the identical workflow/audit test files already adopted here.
