@@ -71,11 +71,11 @@ theorem graphDef (p : Definable P) : Definable₂ (Tally P) := by
     | apply app₁ p
     | apply dp_mark
     | apply dp_all
+    | apply dp_not
     | apply dp_imp
     | apply dp_ex
     | apply dp_or
     | apply dp_and
-    | apply dp_not
     | apply dp_lt
     | apply dp_eq
     | apply dt_add

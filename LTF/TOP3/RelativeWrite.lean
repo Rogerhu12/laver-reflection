@@ -27,7 +27,7 @@ theorem appendLine (hi : le (spanSize n) H)
   obtain ⟨w,copy,write⟩ := Assembly.insert d v n (lineDef c p R A d v n)
   have sync (z) (k : Admits c.series (box P) (spanSize n) z) :
       cell d w n z ↔ line c.series A d v n z :=
-    write z (k.low (finite p))
+    write z (k.low (Assembly.finite p))
   refine ⟨w,?_⟩
   intro i h
   rcases lt_succ.mp h with h|rfl

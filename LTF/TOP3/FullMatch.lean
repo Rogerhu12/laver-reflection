@@ -39,10 +39,7 @@ theorem Full.unpack (e : Full p raw u x y) :
     fullStep P raw (Full p raw) u x y :=
   post (fullMono P raw) (add s b) u x y e
 
-variable (g : Graded P raw rank m)
-include g
-
-theorem fullStepDef (p : Env.Finite P b) :
+theorem fullStepDef (g : Graded P raw rank m) (p : Env.Finite P b) :
     arithmetic (add s b) (fullStep P raw) := by
   have iffStep (c u x y : M) :
       (∀ j v, Row T h j → le (T.action j u) v → lt v s →
@@ -74,10 +71,10 @@ theorem fullStepDef (p : Env.Finite P b) :
     | apply dt_const
 
 
-theorem fullDef (p : Env.Finite P b) : expressed (Full p raw) :=
+theorem fullDef (g : Graded P raw rank m) (p : Env.Finite P b) : expressed (Full p raw) :=
   largestDef (fullStepDef g p)
 
-theorem introduceFull (o : fullStep P raw (Full p raw) u x y) :
+theorem introduceFull (g : Graded P raw rank m) (o : fullStep P raw (Full p raw) u x y) :
     Full p raw u x y := by
   have low (z : M) (e : P.ok u z) := lt_of_lt_of_le (p.small e) (le_add_left s b)
   exact introduce (fullStepDef g p) (fullMono P raw)

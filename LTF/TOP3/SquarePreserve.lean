@@ -36,14 +36,14 @@ theorem via (m : Preserves α d r U)
 
 theorem reject (m : Preserves α d r U) (low : le (S (num 0)) r) (high : le r H) :
     Preserves α d r (fun i j x => ByRow L (slots p d) r i j x (U i)) := by
-  intro i j e z a b h
+  intro i j e z a b same
   have t {q k : M} (hq : Row T h q) (comp : Compose T q j k)
       (sm : lt (T.action k (L.col i r)) s) :
       U i k ((slots p d).push q e) ↔ U i k ((slots p d).push q z) := by
     rw [comp.action] at sm
     have g := a.front high
     exact m i k _ _ (a.move high hq sm comp) (b.move high hq sm comp)
-      (h.act a.2.1 (g.cut low) a.2.2.2 b.2.2.2 hq comp ((g.map sm).bound low))
+      (same.act a.2.1 (g.cut low) a.2.2.2 b.2.2.2 hq comp ((g.map sm).bound low))
   exact ⟨fun h q w k c f n => h q w k c f ((t w c f).mpr n),
     fun h q w k c f n => h q w k c f ((t w c f).mp n)⟩
 

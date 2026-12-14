@@ -45,7 +45,7 @@ Extensional equality across layers, its arithmetic bridge, compatible replacemen
 
 ## Active combined candidate
 
-integration/TOP-3-graded combines the graded, semantic and replacement candidates with Age, Stack/Rank and Syntax modules. Exact statements remain in OPEN_SEMANTICS.md. Candidate bcdc14ed (run49348540330/job151863068192) failed in eight modules. This revision fixes the reported namespace shadowing, stale section parameters, definability and path guard simplification in ten files. Its full CI is pending.
+integration/TOP-3-graded combines the graded, semantic and replacement candidates with Age, Stack/Rank and Syntax modules. Exact statements remain in OPEN_SEMANTICS.md. Candidate696aadbb (run49351451076/job151873570864) passed the prior eight repaired roots but failed at SyntaxTally, SquarePreserve, RelativeWrite and FullMatch. This revision fixes the reported negation-definability order, shadowed row height, explicit Assembly.finite and explicit Graded argument; SyntaxSeen receives the same definability repair. Its full CI is pending.
 
 Tower/Readable retains 2*m<H; Scale needs 2*m+1<H. Expiry's allowance s-(E-U) is not H/2. Literal noConflictAt pays23 for actual replA/uniqA, without claiming mixed-table Valid.
 
