@@ -227,6 +227,8 @@ U1 sources below passed **separate** branch checks. They still require a joint c
 
 </details>
 
+**UG2 default-budget follow-up.** UG2-c57c removed every heartbeat override on `integration/UG2` and refactored `Aperture`, `ExtBounds`, `Arity.RelFixed` and `CertificateTransfer` after the first test. [c794360](https://github.com/Rogerhu12/laver-reflection/commit/c7943609979020f3141bfd5efba2c3e2aa009f36) is under [CI](https://github.com/Rogerhu12/laver-reflection/actions/runs/49188465406). TRACE's selected UG2 subset includes `Aperture`. Its owner can reuse that file after this test. The complete UG2 build also retains `clean 3` in its local interpolation bundle and supplies it from the same H edge. No change to any public G08–G18 field type.
+
 ## Inputs for JOIN
 
 **TRACE handoff.** The [first candidate](https://github.com/Rogerhu12/laver-reflection/blob/10f005c8ba4a4ac25550f633fb0b67d18b583773/LTF/TRACE/Segment.lean#L12-L24) descends from 3879632 and inherits the six LA6 option changes. Before promotion, incorporate the latest checked JOIN head, including [the default settings](https://github.com/Rogerhu12/laver-reflection/commit/3cecb526b2b0303063571662d493f2468d0f17c8), in the proof branch and rerun its consumer. Keep both histories. PERIOD can use [UD1.inputs](https://github.com/Rogerhu12/laver-reflection/blob/72f9ff54a81639935b79af3d72a91a8eb2420988/LTF/UD1/Assembly.lean) for the eleven fields of CodeTail.
