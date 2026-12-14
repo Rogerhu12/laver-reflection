@@ -213,7 +213,9 @@ theorem numericCoded : LTF.I.Translate.Internal.Coded (w.numericReading k) := by
     apply dp_all
     exact dp_imp (app₂ (w.numericEnvDef k) (dt_var 2) (dt_var 0))
       (dp_not (app₂ w.readsDef (dt_var 1) (dt_var 0)))
-  · exact app₂ w.readsDef (dt_var 0) (dt_const (num 0))
+  · change Definable (fun p => w.reads p (num 0))
+    unfold Definable
+    exact app₂ w.readsDef (dt_var 0) (dt_const (num 0))
 
 /-- On the actual tuple, bounded Horn interpretation gives acceptance
 when the occupied slots admit numerical labels. The extra condition
