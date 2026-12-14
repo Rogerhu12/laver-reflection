@@ -44,7 +44,7 @@ theorem checkedZero {n : Nat} (rho : Fin n → M) (b a d : Term n)
   have ordinary := SpecialBounds.ordinaryOfSmall translated short
   obtain ⟨c,shape,cells⟩ := Source.ordinarySmall ordinary short
   have fields := pair_inj (output.symm.trans shape)
-  have prefix : k = num 0 := fields.1
+  have prefixEq : k = num 0 := fields.1
   have matrix : y = c := fields.2
   subst k
   subst y
@@ -97,10 +97,11 @@ theorem noSmallLocal (p : I.Plan) (rho : Fin 6 → M)
   let current : Fin 5 → M := fun i => rho i.succ
   have accepted := ctx _ (.tail _ (.tail _ (.head _)))
   change sat rho I.datum.accepted.lift.lift.lift at accepted
-  rw [sat_lift,sat_lift,sat_lift] at accepted
+  simp only [Form.lift,sat_sub] at accepted
   have source := acceptedZero old accepted small
   have final := soundCtx (H6.Time.finalAt p) rho ctx
-  rw [sat_lift,Triple.finalAt,sat_and,Triple.batch,sat_and,sat_and] at final
+  simp only [Form.lift,sat_sub] at final
+  rw [Triple.finalAt,sat_and,Triple.batch,sat_and,sat_and] at final
   have trial : sat current I.datum.trial := final.2.1.1
   have miss : ¬ sat current I.datum.hit := final.2.1.2
   exact miss (zeroHit current trial source)

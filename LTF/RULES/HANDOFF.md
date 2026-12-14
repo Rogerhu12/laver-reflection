@@ -1766,3 +1766,14 @@ Accepted `e1866b18d9fbef0ea149ab4af1e506de715b3187`: run `49398980686`, job `152
 The principal new endpoint is:
 `Original.localBound (p : I.Plan) (rho : Fin 6 -> M) (ctx : SatCtx rho (H6.Time.localCtx p)) : le Bounds.proofLimit (rho 3)`.
 `Original.noSmallPA` states the same fixed tower(13) lower bound as a PA sequent in the unchanged Time.localCtx. It consumes the accepted source and failed final trial already present there, without adding schemeAt, LT, a different reader, or a new trial. The large-host clock consequences remain to be connected. These three new files await remote CI; none is claimed as one of the original three Origins.
+
+
+### Exact d4fa repairs; original trial reserve and escaping counter
+
+Run `49400318142`, job `152048041264`, compiled OnePointConclusion, OnePointSpecialBounds and Original.zeroHit using only the permitted three axioms. Original had a reserved-token local variable and attempted an ext-specific sat_lift rewrite at an arbitrary environment. The local name is changed and both actual lifts are unfolded with Form.lift/sat_sub; the context and conclusion are unchanged.
+
+`OnePointTrial` extracts the unchanged original count and checked 33-field trial realization. countLower gives proofLimit + 323 <= the actual count; originalFields retains eta[31] as the same trial and eta[32] as the same count, with count < eta[27]. No new trial or replacement field is introduced.
+
+`RankTailWindowEscape` reads a real negative source in its own lower-degree window by the actual least-window earlier rows and Candidate signs. It supplies a real selector witness and a false body in the same edited reading. If that witness were permitted at the short displayed target, the real positive major could answer it within its own window. Therefore escapingCounter returns an actual false-body update whose value is below the old bottom but outside the displayed selector and absent from every displayed lookup. It does not say another smaller witness cannot exist, and it still requires a real negative source. This new file does not replace the existing RankTailWindowCounter module.
+
+The unrestricted Best.falseAlternative also has a genuine BadTail branch. BadTail does not assert a true head, so lower-window logical validity does not eliminate it when that head is false. No negative source is inferred by that invalid shortcut. The existing FiniteExit internal recursion already preserves its direct and negative endpoints; the remaining work consumes those endpoints with the actual candidate and covers their precise queries. All original Origins remain open. This corrected batch awaits full remote CI.
