@@ -122,6 +122,66 @@ theorem boundedDigits (k : w.NumberOps) (e t : M)
 #print axioms digitAtEq
 #print axioms collectDigits
 #print axioms boundedDigits
+
+/-- The source assignment is newest-first. A source variable at index
+i has level l precisely when l+(i+1)=t, as in I.Translate.terms.
+The target environment is not replaced. -/
+def PackedDigits (e t z : M) : Prop :=
+  Drops z t (num 0) ∧ ∀ i l, add l (S i) = t →
+    ∃ n, Gets z i n ∧ w.DigitAt e l n
+
+theorem packDigits {e t : M}
+    (h : ∀ i, lt i t → ∃ n, w.DigitAt e i n) :
+    ∃ z, w.PackedDigits e t z := by
+  let P := fun j => le j t → ∃ z, w.PackedDigits e j z
+  have dp : Definable P := by
+    have d := w.digitAtDef e
+    unfold P PackedDigits Gets Drops DropClosed mark bit pair S le
+    definable
+  have start : P (num 0) := by
+    intro _
+    refine ⟨num 0,drops_start _,?_⟩
+    intro i l eq
+    rw [add_succ] at eq
+    exact (succ_ne_zero _ eq).elim
+  have step (j : M) (ih : P j) : P (S j) := by
+    intro small
+    have jt := lt_of_lt_of_le (lt_succ_self j) small
+    obtain ⟨z,drop,old⟩ := ih (le_of_lt jt)
+    obtain ⟨n,atJ⟩ := h j jt
+    refine ⟨pair n z,drops_next n drop,?_⟩
+    intro i l eq
+    rcases zero_or_succ i with rfl | ⟨i,rfl⟩
+    · rw [add_succ,add_zero] at eq
+      have same := succ_inj eq
+      subst l
+      exact ⟨n,gets_first n z,atJ⟩
+    · rw [add_succ] at eq
+      obtain ⟨v,read,hd⟩ := old i l (succ_inj eq)
+      exact ⟨v,gets_next n read,hd⟩
+  exact induction_on t dp start step (le_refl t)
+
+theorem PackedDigits.slot {e t z i l n : M} (h : w.PackedDigits e t z)
+    (k : w.NumberOps) (level : add l (S i) = t) (read : Gets z i n) :
+    w.value e (add l (num 3)) = k.number n := by
+  obtain ⟨v,read',hd⟩ := h.2 i l level
+  rw [gets_unique read read']
+  exact (w.digitAtEq k e l v).mp hd
+
+theorem packValues (k : w.NumberOps) {e t : M}
+    (h : ∀ i, lt i t → ∃ n, w.value e (add i (num 3)) = k.number n) :
+    ∃ z, Drops z t (num 0) ∧ ∀ i l n, add l (S i) = t → Gets z i n →
+      w.value e (add l (num 3)) = k.number n := by
+  obtain ⟨z,hz⟩ := w.packDigits (e := e) (t := t)
+    (fun i hi => by
+      obtain ⟨n,hn⟩ := h i hi
+      exact ⟨n,(w.digitAtEq k e i n).mpr hn⟩)
+  exact ⟨z,hz.1,fun _ _ _ level read => PackedDigits.slot w hz k level read⟩
+
+#print axioms packDigits
+#print axioms PackedDigits.slot
+#print axioms packValues
+
 end World
 
 end LTF.DESCENT
