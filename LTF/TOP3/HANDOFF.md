@@ -11,15 +11,13 @@ TOP-1 owns common representation/ranks, TOP-2 owns full tables, and T3-R works o
 
 ## Accepted intermediate libraries
 Root reviewed each complete job log. Historical gates and both then-required replays passed, with only the three allowed axioms. Final comparators were skipped.
-- Original trial dd447365a05bb9b0b8b0480ba1c2eaaa317db932: run 49296102664, job 151675810184, artifact 16760136322; 1333 modules / 50727 safe declarations / 34351 theorems.
-- Finite/numeral 6ef3e84b45b529d1fb6448ffbf111b2583d702ab: run 49306955362, job 151713867353, artifact 16762429894; 1371 / 51703 / 34899; fresh replay ended 14:39:45 UTC.
-- Original game 30f4c19eee4067298cfb83c2c6a6384b96b44316: run 49311614390, job 151730407207, artifact 16768866641; 1380 / 51454 / 34946; fresh replay ended 15:08:18 UTC.
-- Command/Orbit/Fiber 584e9a7afedd1bb37de64d8ed1bbdaaacd222ac3: run 49315955942, job 151745926347, artifact 16774030220; 1416 / 52190 / 35395; ledger 15:22:37 UTC. 
+- Historical accepted proofs: trial dd447365a05bb9b0b8b0480ba1c2eaaa317db932 (run 49296102664); finite/numeral 6ef3e84b45b529d1fb6448ffbf111b2583d702ab (49306955362); original game 30f4c19eee4067298cfb83c2c6a6384b96b44316 (49311614390); Command/Orbit/Fiber 584e9a7afedd1bb37de64d8ed1bbdaaacd222ac3 (49315955942). Their full evidence remains in pinned earlier handoffs.
 
 ## Branches and current checks
 
-integration/TOP-3 retains 30f4c19 plus evidence-only e1b87cf5835701db7d8db9dd44a2fe9639acfecc. integration/TOP-3-internal retains 6ef3e84 plus 42c695b585b2f3ce26b39818f4b90742bae8311b. integration/TOP-3-host retains accepted 584e9a7.
-Joint branch integration/TOP-3-finite preserves accepted Stage/Unit. Parent 1c9f5d51b01ffab6d7f0de7f6c4a7174081430b3 failed run 49336922149/job 151821137246 only at NameCompiler. This revision uses explicit equality transport for the evaluated rule head, at default budgets. Prior activation, separation, collision and kernel roots compiled. Full joint acceptance is pending.
+Accepted historical branches TOP-3, TOP-3-internal and TOP-3-host are preserved.
+
+Joint branch integration/TOP-3-finite is accepted at f64db49ebc28f3f5c9adf9ba4aba55e7135d026f under the current CI policy: run 49338110982, job 151825460751, artifact 16782424183. Root reviewed the complete log: build, independent statement, exact joint imports and audit passed; 1704 modules / 55566 safe declarations / 37709 theorems, only the three allowed axioms. Ledger completed 16:42:43 UTC. The final comparator was skipped, so this is an intermediate library delivery. Preserve this proof revision; later graded work remains separate.
 
 ## Original scope and payment
 Host selection uses original singleton sigma1, not host sigma5. E0 append preserves checking/references and recounts. Command keeps the internal tape, register ticket and equality-code bound; Orbit/Fiber keep full truncations. Finite reconstruction retains explicit Family/Fits, Rows, catalog, table, ranks and forward inputs. LabelMinimum is not Stage.Minimal.
@@ -47,10 +45,11 @@ Heredity.separation handles actual scheme7 sepA, span-selected variables, all in
 RelativeLiteral/Apart give old-component readings and delayed literal distinctions. RelativeAliases/Numbers require a single-layer Alias with an old representative: uniqueness costs 3, numeral alias nonmembership 4 and membership 1. A graph alias gives its old entry/value. Arbitrary new graphs need not be old; translated-source rejection in this table remains open.
 Extensional equality across layers, its arithmetic bridge, compatible replacement and embedding origins, common ranks and fixed high remain open. Further equality constructions must preserve original height/count and pass both the empty-alias singleton and moved-cut tests. No T18–T29 completion.
 
-## Graded candidate, not accepted
-Tower11 uses only the reviewed Pay/Levels dependencies; discarded Laws/Law are excluded. It keeps old-old literal equality, requires 2*m<H, and pays five steps per level with both endpoint grades bounded. RelativeAssembly.produce constructs Tower/Readable on the actual chain by PA induction; 2*m<H remains uninstantiated.
-Late4 tree 478799a15c3291668be3b783d5473e77d7cade8d gives an actual same-Synced K-height walk of S(m) steps when m+K<H, excluding the proposed late-anchor bound; arbitrary exponential iteration is not formalized. ExpiryRoom proves a gap-based allowance decrease, not an H/2 bound. OrbitTwin gives two simultaneous images, not low-grade representatives. PeakHalf/PeakRow give a same-table row fixing below U and sending U to the last unsaturated coordinate. These drafts and the seven-file producer are on integration/TOP-3-graded; current-policy CI is pending.
+## Active graded and semantic candidates
+Graded c2863aeb20b00fc81a10029bcfc0089764965d0d (run 49338268391) adds Tower/Readable under 2*m<H, the original-table short-walk obstruction, the peak-row construction and OrbitTwin. No full acceptance yet.
+integration/TOP-3-semantics adds forty source-reviewed files: an internally built hierarchy with separate grade/support, a dynamic domain and Mirror representatives, real positive-image names using the original variable numbers, rank-one chain observations distinguishing numerals, and Scale/Readable with 2*m+1<H and no endpoint-grade bound. Full CI is pending. Exact statements, scope and the greatest-fixed-point guard gap are recorded in OPEN_SEMANTICS.md.
+Expiry.images still uses literal equality and is not replacement Valid. The explicit representative allowance is not an H/2 bound. A genuine observation clock, mixed arithmetic-source reading, actual uniqA use, origin payments and fixed high remain open. No T18–T29 delivery.
 
 ## Coordination
-Owner update 7704919700 is read; complete the owned assignment before directed transfer. Public issue #1 records 7704191562, 7704613753 and 7705243001 and 7705612612 (current table, activation and raw-separation scope). TOP-2's primitive carriers remain withdrawn as ranks; their later candidate is not imported without review. Edit only T3-R's queue row by fresh CAS.
+Owner update 7704919700 is read; complete the owned assignment before directed transfer. Public issue #1 records 7704191562, 7704613753, 7705243001, 7705612612 and 7706561333 (current table, activation and raw-separation scope). TOP-2's primitive carriers remain withdrawn as ranks; their later candidate is not imported without review. Edit only T3-R's queue row by fresh CAS.
 The executor retry at 16:38 UTC failed. Authorized small-text API work continues; Lean is confined to Actions. Never accept partial/failed CI or a skipped final comparator as completion.
