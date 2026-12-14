@@ -65,9 +65,81 @@ import LTF.DESCENT.Orbit
 import LTF.DESCENT.Peak
 import LTF.DESCENT.Motion
 import LTF.DESCENT.Assembly
+import LTF.DESCENT.FinalLevel
+import LTF.DESCENT.History
+import LTF.DESCENT.Action
+import LTF.DESCENT.TopAction
+import LTF.DESCENT.Initial
+import LTF.DESCENT.Inductive
+import LTF.DESCENT.InitialZF
+import LTF.DESCENT.Travel
+import LTF.DESCENT.OffsetCuts
+import LTF.DESCENT.Repair
+import LTF.DESCENT.RepairWF
+import LTF.DESCENT.RepairOps
+import LTF.DESCENT.Clip
+import LTF.DESCENT.PartTruth
+import LTF.DESCENT.Part
+import LTF.DESCENT.OneSystem
+import LTF.DESCENT.SingleTrial
 
 open Laver.Arith LTF.H6.Pieces.ZF LTF.B.Raw.ZACode
 open LTF.DESCENT
+
+#check LTF.DESCENT.Dial.formed
+#print axioms LTF.DESCENT.Dial.formed
+#check LTF.DESCENT.Slices.descending
+#print axioms LTF.DESCENT.Slices.descending
+#check LTF.DESCENT.Aligned.last
+#print axioms LTF.DESCENT.Aligned.last
+#check LTF.DESCENT.motionOfSteps
+#print axioms LTF.DESCENT.motionOfSteps
+#check LTF.DESCENT.topMotion
+#print axioms LTF.DESCENT.topMotion
+#check LTF.DESCENT.Initial.cuts
+#print axioms LTF.DESCENT.Initial.cuts
+#check LTF.DESCENT.Initial.inductiveRow
+#print axioms LTF.DESCENT.Initial.inductiveRow
+#check LTF.DESCENT.Initial.zf
+#print axioms LTF.DESCENT.Initial.zf
+#check LTF.DESCENT.Initial.accepts
+#print axioms LTF.DESCENT.Initial.accepts
+#check LTF.DESCENT.Travel.reflect
+#print axioms LTF.DESCENT.Travel.reflect
+#check LTF.DESCENT.cutAtZero
+#print axioms LTF.DESCENT.cutAtZero
+#check LTF.DESCENT.lowerCut
+#print axioms LTF.DESCENT.lowerCut
+#check LTF.DESCENT.ambient
+#print axioms LTF.DESCENT.ambient
+#check LTF.DESCENT.witnessAtZero
+#print axioms LTF.DESCENT.witnessAtZero
+#check LTF.DESCENT.Repair.formed
+#print axioms LTF.DESCENT.Repair.formed
+#check LTF.DESCENT.Repair.sameCode
+#print axioms LTF.DESCENT.Repair.sameCode
+#check LTF.DESCENT.World.clipMap
+#print axioms LTF.DESCENT.World.clipMap
+#check LTF.DESCENT.World.partAll
+#print axioms LTF.DESCENT.World.partAll
+#check LTF.DESCENT.World.partElementary
+#print axioms LTF.DESCENT.World.partElementary
+#check LTF.DESCENT.Prepared.checked
+#print axioms LTF.DESCENT.Prepared.checked
+#check LTF.DESCENT.Prepared.checkedFormula
+#print axioms LTF.DESCENT.Prepared.checkedFormula
+#check LTF.DESCENT.selectIndex
+#print axioms LTF.DESCENT.selectIndex
+#check LTF.DESCENT.offsetCase
+#print axioms LTF.DESCENT.offsetCase
+#check LTF.DESCENT.offsetLine
+#print axioms LTF.DESCENT.offsetLine
+#check ((fun p => offsetCase (b := fixed .union) p .unions) : OffsetSupply → Case (fixed .union))
+#check ((fun p => offsetCase (b := fixed .power) p .powers) : OffsetSupply → Case (fixed .power))
+#check ((fun p => offsetCase (b := scheme 7 sepA) p .sep) : OffsetSupply → Case (scheme 7 sepA))
+#check ((fun p => offsetCase (b := scheme 8 replA) p .repl) : OffsetSupply → Case (scheme 8 replA))
+#check (LTF.DESCENT.offsetLine : OffsetSupply →
+  LTF.H6.Pieces.Origin (LTF.I.Instruction.zf (.var 0)))
 
 #check LTF.DESCENT.World.represent
 #print axioms LTF.DESCENT.World.represent

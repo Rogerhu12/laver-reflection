@@ -1,9 +1,10 @@
 # DESCENT
 
 The four original inputs in `LTF/H6/PieceZF.lean` are open.
-`LTF.DESCENT.line` constructs the original ZF origin under one remaining
-trial-to-interpretation hypothesis, `LTF.DESCENT.Supply`. No claim of
-unconditional delivery, result on main or final comparison is made.
+The current endpoint is `LTF.DESCENT.offsetLine`. It takes `OffsetSupply`
+and returns the original `Pieces.Origin (I.Instruction.zf (.var 0))`.
+The package audit checks each of the four exact `Case` types separately.
+There is no unconditional delivery, result on main or final comparison yet.
 
 ## Verified baseline
 
@@ -69,13 +70,41 @@ The final comparator was skipped.
 * `Assembly` combines the above. A ZF-only host needs no embedding.
   `recordLine` has exactly the original ZF origin as its conclusion.
 
+[fb1f34f](https://github.com/Rogerhu12/laver-reflection/commit/fb1f34f0bb8da69978ad8f2b9353f7a8e8a29947)
+passed [run 49316248791](https://github.com/Rogerhu12/laver-reflection/actions/runs/49316248791).
+All library gates and both replays passed. The audit counted 1,349
+modules, 50,522 safe declarations and 34,216 theorems under the three
+permitted axioms. The final comparator was skipped.
+
+## One offset system for the full tape
+
+* `FinalLevel`, `History`, `Action` and `TopAction` read the common
+  action at the actual index plus three. The raw TOP3 history and
+  the compiled numeral program name the same object. An upper E
+  instance transfers at its exact checked code.
+* `Initial`, `Inductive` and `InitialZF` use an initial segment closed
+  under membership and subsets. The segment itself is an inductive
+  set. All nine raw ZF tests and the entire tape follow.
+* `Travel.reflect` takes a higher witness with old parameters back to
+  cut zero by PA induction through the actual internal height. Two
+  one-place tests suffice at each step. `OffsetCuts` recovers the
+  boundary, closure and higher separation from the same TOP3 data.
+* `Repair`, `RepairWF` and `RepairOps` make the satisfaction equations
+  total on raw inputs. `Repair.sameCode` proves the identity on every
+  well-formed input. No proof code or checker is changed.
+* `Clip`, `PartTruth` and `Part` construct the lower naming and
+  satisfaction from the upper one. `Prepared.checked` now needs no
+  second truth predicate and no independent embedding, tables or
+  rank witnesses. `SingleTrial` keeps the original trial and the
+  maximal checked E line, using the current ZF line if E is absent.
+
 ## Outstanding construction
 
-`RecordSupply` remains open. For each residual `Need` on the same
-trial, count, proof, assignment and block one needs the raw arena,
-the compositional readings and test names, motion data at the largest
-occurring E index if any, and arithmetic readout for the translated
-input. The largest index is a maximum in the model, not a claim that
+`OffsetSupply` remains open. For the same `Need` and `AtIndex`,
+construct the TOP3 system and the single upper reading with the raw
+label agreement, old default name, local and moving tests of `Prepared`.
+Prove the rank tests if E occurs and read the translated arithmetic
+instance on this interpretation back into the original bounded hit. The largest index is a maximum in the model, not a claim that
 the matrix or rank data already exist. A single trial has the
 prescribed count. Unbounded trial availability cannot be inferred
 from that hypothesis.
@@ -85,4 +114,5 @@ from that hypothesis.
 `LTF/RULES` are unchanged dependencies from `eec5a1a12624`.
 The raw instance inversion, full matrix dependencies and definability
 proof in TOP3 and TOP2 are unchanged from `dd447365a05b`.
-Package tests use `lake build LTF.DESCENT.Audit` and joint remote CI.
+The offset system and rank construction are unchanged from
+`390eef2dbd15`. Package tests use `lake build LTF.DESCENT.Audit` and joint remote CI.
