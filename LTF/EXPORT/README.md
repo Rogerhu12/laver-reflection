@@ -22,8 +22,26 @@ These three declarations still take `OutputConstruction`; this
 construction is an explicit remaining proof obligation, not a completed
 writer or a new axiom.
 
-The construction work is split into actual independent logical rows,
-the same-index scheme bridge, and the translation of the fixed instance.
+## Constructed parts and remaining inputs
+
+`Logical.logicalRows` constructs the five fixed logical leaf patterns
+from their actual Ready rows. Its numeral invariant is definable and
+eliminates the original Horn derivation at arbitrary internal indices.
+It has no Scan or LogicalRows argument.
+
+`Ground.compile` follows the real earlier references of a finite B tape.
+Its remaining input is precisely `Ground.ZFAxioms`: the conversion of each
+B ZF axiom to an independent proof. `Catalogue.generated` then retains
+the internally generated proof/conclusion pair on the same trace; its
+inputs are GroundRows, SchemeRows and the now constructed LogicalRows.
+
+`SchemeCode.equation` fixes the independent scheme formula at the same
+numeral code. `SchemeReader.numeralRows` reads the two numeral rows from
+one actual tape. `Translation.written_iff` identifies the constructed
+last row with the original five-slot translation relation.
+
+The remaining construction work is the exact ZF axiom conversion, the
+same-index scheme implication and the translated fixed-instance proof.
 Standard finite ZF tapes must be compiled by a proved construction;
 a successful standard-number test cannot replace internal numeral or
 translation proofs. The ordinary, unrestricted implementation recoder is
