@@ -13,13 +13,21 @@ open LTF.B.FromTape.OperationFreshIndex (andAt arrowAt allAt exAt)
 private theorem unchangedOccurs {p : Formula} {v x y : Nat}
     (hx : v ≠ x) (hy : v ≠ y) :
     (p.change x y).occurs v = p.occurs v := by
+  have bx : (v == x) = false := by
+    cases h : (v == x) with
+    | false => rfl
+    | true => exact False.elim (hx (beq_iff_eq.mp h))
+  have byy : (v == y) = false := by
+    cases h : (v == y) with
+    | false => rfl
+    | true => exact False.elim (hy (beq_iff_eq.mp h))
   induction p with
   | eq a b =>
     by_cases ha : a = x <;> by_cases hb : b = x <;>
-      simp [Formula.change,Formula.occurs,ha,hb,hx,hy]
+      simp [Formula.change,Formula.occurs,ha,hb,bx,byy]
   | mem a b =>
     by_cases ha : a = x <;> by_cases hb : b = x <;>
-      simp [Formula.change,Formula.occurs,ha,hb,hx,hy]
+      simp [Formula.change,Formula.occurs,ha,hb,bx,byy]
   | neg p ih => exact ih
   | imp p q ih jh => simp only [Formula.change,Formula.occurs,ih,jh]
   | all a p ih =>
