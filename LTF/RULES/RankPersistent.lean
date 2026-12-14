@@ -43,6 +43,18 @@ theorem persistent (source : Stable.Live D W p s)
   · intro c e hit
     exact negative.keeps (right.member hit) (inc.2 c e (right.forget hit))
 
+/-- A live support already confined to the family has actual extensions
+in that same family without changing its seed. -/
+theorem fromClosed (source : Stable.Live D W p s) (family : Closed bound p s) :
+    RankedLive D W bound p s :=
+  persistent source
+    (fun c e => ⟨fun hit => ⟨hit,family c e (.inl hit)⟩,fun hit => hit.1⟩)
+    (fun c e => ⟨fun hit => ⟨hit,family c e (.inr hit)⟩,fun hit => hit.1⟩)
+
+theorem RankedLive.closed (source : RankedLive D W bound p s) : Closed bound p s := by
+  obtain ⟨u,v,_,inc,family⟩ := source (num 0)
+  exact fun c e hit => family c e (hit.imp (inc.1 c e) (inc.2 c e))
+
 private theorem identityDefined : Definable₂ (fun a d : M => a = d) := by
   unfold Definable₂
   exact dp_eq (dt_var 0) (dt_var 1)

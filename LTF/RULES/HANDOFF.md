@@ -186,7 +186,9 @@ finite support. It recodes both signs at one fresh internal coordinate,
 preserving admitted assignments and their keys and making the stored
 witness available to the actual selector. `RankPadding` composes this
 with the degree filter and retains the exact source relation.
-**Neither result claims that the padded masks are valid.**
+`PaddingMaskFailure` supplies an actual lower-degree challenge-zero mask
+whose exact padded image cannot be a mask at any challenge. This does not
+refute transport of a persistent seed.
 
 `BinderFilter` constructs a common Boolean table for one arbitrary
 internal binder i, retaining the original persistent support.
@@ -202,6 +204,38 @@ finite table of all assignments. Other binders retain the seed
 interpretation; no simultaneous all-binder law or new generalization
 theorem follows from independent fixed-binder constructions.
 All files in this section are candidates pending remote verification.
+
+## Actual persistent padding and Boolean consequences
+
+`SelectorTransport` proves reflection of all admitted levels and
+monotonicity of the actual selector budget. `PaddingOrder.erase` uses
+internal recursion on the real pair-list encoding to replace one coordinate
+by its default without increasing the code. Least-update minimality gives
+the source-to-target order after every common update elsewhere. The root
+order remains explicit; arbitrary least updates are not assumed monotone.
+
+`PaddingSigns.preserve` proves both original global signs transfer along
+this fresh padding. The induction ranges over actual internal formula codes.
+The Boolean step uses original `Stable.Finite.collectLeaves` and one target
+support. Positive universals use local `Free.genAt`; negative universals
+use the actual selector and least-update counterexample.
+
+`LivePadding.ofImages` proves that the exact two batch images of a persistent
+seed are persistent, for a nondefault stored value at least one.
+`filteredBatch` retains the exact source relation and supplies actual mask
+extensions confined to the same lower-degree family at every challenge.
+The image itself is not asserted to be a mask.
+
+`RankBoolean.Hull` has an internally finite visit certificate. It closes
+the lower-degree family under Boolean operations, proves internal
+well-formedness, and preserves forcing after filtering. `RankBooleanSubst`
+preserves it through the actual raw safe substitution. `DistRank` covers
+the full consequent A -> forall i B: its relevant leaves are below the
+principal leaf forall i (A -> B), while the whole consequent need not be.
+
+These sources await remote compilation and replay. They do not establish
+reverse padding, simultaneous all-binder validity, or any of the three
+original Origin declarations.
 
 ## Remaining work
 
