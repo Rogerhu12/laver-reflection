@@ -49,10 +49,46 @@ at k + 2. This assertion is about Lean's natural numbers.
 TRACE.internalInstances separately applies B.target_PA and B.finalRows_PA,
 yielding actual internal PA proofs for the same generated proof and goal.
 
-Source revision `059efb9c5acb4ac594bd6fc626689ea4ad45bbde` passes
-the full build, joint import and type/axiom audit in run 49205554477.
-The merged revision still needs its own full and fresh entry-point replay.
-The verification record must be read at its exact source revision.
-The independent writer A.Period.Tape TRACE.input is still owned by EXPORT.
-The independent comparator is therefore not a completion claim for TRACE.
-No external model consequence is used in the syntactic proof.
+Source revision `2239f81c21a2c0b65ef677e52507ad0d96382d9a`,
+[run 49213109315](https://github.com/Rogerhu12/laver-reflection/actions/runs/49213109315),
+passed the full build, joint import, type/axiom audit and complete module
+replay. The audit covers 1585 modules, 66163 safe declarations and 45323
+theorems, with only `propext`, `Classical.choice` and `Quot.sound`.
+The entry-point fresh replay was cancelled at the 60-minute job limit.
+Attempt 2 uses the saved build cache on the same source; final success
+is still pending. No external model consequence is used in the syntactic proof.
+
+## Independent writer
+
+EXPORT can consume the actual fixed tree
+`Tree.mp (Tree.mp Direct.newJoin (C2.Geometry.segmentTree TRACE.complete))
+PERIOD.readTree : Tree Direct.exactTarget`.
+Both source trees compile to the tapes used by TRACE.input. This avoids
+an inverse operation on arbitrary Checked values.
+
+The existing narrow consumer is `A.Period.Uniform`, equivalently
+`A.Period.Tape TRACE.input` by `A.Period.tape_iff_uniform`.
+It keeps the same closed arithmetic instance in the writer's output.
+The general Recode inputs Ordinary and ProgramRows are not needed for
+this fixed-period obligation.
+
+The checked B3 source `d8d6a52e23f127d5af602c05d02288278c36a503`
+supplies the independent Built, MP/generalization and internal numeral
+rows in ten Recode files: Branches, Bridge, Cut, Digits, Frame, Horn,
+Internal, Numerals, Place and Rows. It does not close the sixteen
+logical/ZF leaf producers required by a fixed Tree-to-Built compiler.
+The numeral formulas also differ from B's pack syntax; their common
+internal index alone does not give equality of codes.
+
+B4 source `ec5cb8de778af2acf7f5e01bf19f4af9866bc169` supplies actual
+pure ZF Trees `Natural.towardsFormal/towardsOriginal` and
+`Iterate.Low/MulLow/PowLow.forward/reverse`. Their existing compiler
+outputs implementation proofs. Reuse the Trees through the independent
+compiler. The existing `Body.Witness.direct` has direction E_B to the
+Challenge formula; EXPORT needs the reverse direction. The added range
+condition for its first critical point follows from the same sequence
+map and the same initial graph entry. The natural guard under
+elementarity and the omega biconditional require both natural bridges.
+
+The independent writer remains open. No independent final equivalence
+is claimed by TRACE, and the final comparator remains a separate gate.
