@@ -77,3 +77,20 @@ run49372979856/job151950537115, compiled Singleton. Its only next root is
 BranchFoundation line71, the identical unqualified Fits in a change
 annotation. Qualify Names.Fits. No formula, bound, proof or rate changes;
 the exact Foundation and Route statements remain pending full validation.
+
+## Accepted exact Matrix tree
+
+377853548ce63172c5dfe77c325e122fcc1d2e02 passed run49376165562,
+job151962005728, artifact16802251717:2145 modules,60911 safe declarations,
+41540 theorems; only propext, Classical.choice, Quot.sound. Build, independent
+statement, exact joint imports and declaration/axiom audit succeeded. Root
+read the archived log and real ledger. SHA256
+b99c4a6abdb9fdc30cf8d5eef7c6b97471b224e3e6fde1752a13e74bf73c67c5.
+No replay; final comparator skipped. The original Ext/empty/pair/infinity
+rates and residual Wire consumer are checked on this exact table.
+Book.foundationNegative and Book.notFoundationRate are also checked:
+with the stated original Book/Lines/height, 1<h and a genuine Route, the
+literal original Foundation cannot have RateCost(stages d). No selected
+Foundation occurrence, full selected countermodel, Full interpretation
+failure or original-goal counterexample follows. A changed interpretation
+needs its own proofs; this result does not apply automatically to it.
