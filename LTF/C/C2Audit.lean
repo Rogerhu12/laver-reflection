@@ -45,6 +45,17 @@ example : Checked
 #print axioms Junk.emptyPool
 #print axioms Junk.emptyPoolChecked
 
+
+example : Tree
+    (iff Guard.unguarded (all Height.F (neg (mem Height.F Height.pool)))) :=
+  Junk.emptyIff
+example : Checked (closed
+    (iff Guard.unguarded (all Height.F (neg (mem Height.F Height.pool))))) :=
+  Junk.emptyIffChecked
+
+#print axioms Junk.emptyIff
+#print axioms Junk.emptyIffChecked
+
 #print axioms Geometry.recognize
 #print axioms Junk.contradictionTree
 #print axioms Junk.regression

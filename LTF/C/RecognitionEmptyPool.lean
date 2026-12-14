@@ -200,4 +200,29 @@ def emptyPoolChecked : Checked
 
 #print axioms emptyPool
 #print axioms emptyPoolChecked
+
+private def vacant := all Height.F (neg (mem Height.F Height.pool))
+
+def emptyAccept : Rule (all Height.F (neg (mem Height.F Height.pool))) Guard.unguarded := by
+  let Γ := [Guard.result,Guard.old 3,vacant]
+  have h : Seq Γ (Guard.old 3) := Seq.top.weak
+  have v : Seq Γ vacant := Seq.top.weak.weak
+  have e : Seq Γ (Descent.edge Descent.R 3 Height.T) :=
+    Seq.boom h.first v.spec
+  have a := Seq.gen Height.T e.intro.intro (clearSlots (by decide))
+  have b := Seq.gen Height.F a (clearSlots (by decide))
+  exact (Seq.gen 3 b (clearSlots (by decide))).intro.proof
+
+def emptyIff : Tree (iff Guard.unguarded (all Height.F (neg (mem Height.F Height.pool)))) :=
+  (Seq.pair (Seq.mp.liftTree (Δ := []) emptyPool)
+    (Seq.mp.liftTree (Δ := []) emptyAccept)).proof
+
+def emptyIffChecked : Checked (closed
+    (iff Guard.unguarded (all Height.F (neg (mem Height.F Height.pool))))) :=
+  compile (Tree.bindAll emptyIff)
+
+#print axioms emptyAccept
+#print axioms emptyIff
+#print axioms emptyIffChecked
+
 end LTF.C.Hilbert.C2.Recognition.Junk
