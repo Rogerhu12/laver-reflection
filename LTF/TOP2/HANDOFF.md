@@ -115,3 +115,16 @@ candidate still requires all four gates. Run49385862603 exposed only the
 paid endpoint simplifier issue, namespace selectors, one beta reduction and
 large-descriptor elaboration. The eight minimal repaired files retain
 original statements and DEFAULT budgets. No complete delivery yet.
+
+## Current repair and coordination
+
+Run49387990871 failed only two compound validity specializations in
+BranchMergeCuts. Reuse payCode point-free and abstract validity in joinCuts;
+explicit type/relation parameters, same statements and DEFAULT budgets.
+Root and both peers reviewed this exact repair.
+
+Read COORD retained-trial clarification (queue1bc115) and later TOP1 update.
+TrialLower.implementationLower can consume original-H6 High with failure
+retained in its implication; selected need not imply failure. Same-name
+agreement/critical run/body-to-high and the seven original Origins remain.
+The original-context table adapters remain additional exact interfaces.

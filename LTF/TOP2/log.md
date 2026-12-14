@@ -364,3 +364,8 @@
   Original.T13–T17 now target the actual represented/qualified context;
   exact Top.top application preserves all other original obligations.
   No source/context weakening or default-budget increase; new gates pending.
+
+- T2-Q: c98e013 run49387990871 failed only BranchMergeCuts specializations.
+  Abstract validity and use point-free explicit generic payCode. No formula,
+  mathematical premise or default budget changed. COORD retained-trial High
+  route read; no claim to actual high, agreement/run or original Origins.

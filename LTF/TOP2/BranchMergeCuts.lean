@@ -29,10 +29,10 @@ private theorem payCode {Q : Relation} (D : ScanCode Q)
     (cut : B.Valid r (B.ZAx.sep D.code.body).form) : Test r (Q α r) :=
   fun t => D.slice cut (fun _ => t)
 
-theorem paid {Q : Relation} (p : Describes 4 (fun A r v => Q A r (v 2) (v 3)))
-    (cut : B.Valid r (B.ZAx.sep (scanTest (Q := Q) p).code.body).form) :
-    Test r (Q α r) :=
-  payCode (Q := Q) (scanTest (Q := Q) p) cut
+theorem paid {Q : Relation} (p : Describes 4 (fun A r v => Q A r (v 2) (v 3))) :
+    ∀ cut : B.Valid r (B.ZAx.sep (scanTest (Q := Q) p).code.body).form,
+      Test r (Q α r) :=
+  @payCode α r Q (scanTest (Q := Q) p)
 
 def view := scanTest (Q := fun _ r => MatchRow r (Same r))
   (pairTest (m := 4) (R := fun _ r _ => Same r) 2 3 (sameTest (m := 6)))
@@ -66,26 +66,29 @@ def avoid := scanTest (Q := fun _ r => Avoids r) avoidBody
 def matrices := [view.code.body,flip.code.body,comp.code.body,path.code.body,avoid.code.body]
 
 private theorem joinCuts
+    (ok : B.Fm → Prop)
+    (useCut : ∀ (Q : Relation) (D : ScanCode Q), ok D.code.body → Test r (Q α r))
     (V : ScanCode (fun _ r => MatchRow r (Same r)))
     (F : ScanCode (fun _ r x y => Same r y x))
     (C : ScanCode (fun _ r => Composes r))
     (P : ScanCode (fun _ r => NoPath r))
     (A : ScanCode (fun _ r => Avoids r))
     (rows : G.Rows r) (asymm : ∀ x y, r x y → ¬ r y x)
-    (cut : ∀ p ∈ [V.code.body,F.code.body,C.code.body,P.code.body,A.code.body],
-      B.Valid r (B.ZAx.sep p).form) : Base r :=
+    (cut : ∀ p ∈ [V.code.body,F.code.body,C.code.body,P.code.body,A.code.body], ok p) :
+    Base r :=
   ⟨rows,asymm,
-    payCode (Q := fun _ r => MatchRow r (Same r)) V (cut V.code.body (.head _)),
-    payCode (Q := fun _ r x y => Same r y x) F (cut F.code.body (.tail _ (.head _))),
-    payCode (Q := fun _ r => Composes r) C (cut C.code.body (.tail _ (.tail _ (.head _)))),
-    payCode (Q := fun _ r => NoPath r) P
+    useCut (fun _ r => MatchRow r (Same r)) V (cut V.code.body (.head _)),
+    useCut (fun _ r x y => Same r y x) F (cut F.code.body (.tail _ (.head _))),
+    useCut (fun _ r => Composes r) C (cut C.code.body (.tail _ (.tail _ (.head _)))),
+    useCut (fun _ r => NoPath r) P
       (cut P.code.body (.tail _ (.tail _ (.tail _ (.head _))))),
-    payCode (Q := fun _ r => Avoids r) A
+    useCut (fun _ r => Avoids r) A
       (cut A.code.body (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))⟩
 
 theorem base (rows : G.Rows r) (asymm : ∀ x y, r x y → ¬ r y x)
     (cut : ∀ p ∈ matrices, B.Valid r (B.ZAx.sep p).form) : Base r :=
-  joinCuts view flip comp path avoid rows asymm cut
+  @joinCuts α r (fun p => B.Valid r (B.ZAx.sep p).form) (fun Q => @payCode α r Q)
+    view flip comp path avoid rows asymm cut
 
 #print axioms base
 end LTF.TOP2.Branch.Merge
