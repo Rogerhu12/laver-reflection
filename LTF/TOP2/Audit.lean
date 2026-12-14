@@ -1,3 +1,7 @@
+import LTF.TOP2.BranchPrefix
+import LTF.TOP2.BranchFormula
+import LTF.TOP2.BranchCover
+import LTF.TOP2.BranchTrial
 import LTF.TOP2.TablePair
 import LTF.TOP2.TableAnswer
 import LTF.TOP2.TableTransport
@@ -627,3 +631,21 @@ import LTF.TOP2.QuotientReading
 #print axioms LTF.TOP2.Interface.tableProofFromStage
 #check LTF.TOP2.Interface.transferFromStage
 #print axioms LTF.TOP2.Interface.transferFromStage
+
+/-! Fixed arithmetical prefixes of actual arbitrarily late failed trials. -/
+#check LTF.TOP2.Branch.Late.chosen
+#print axioms LTF.TOP2.Branch.Late.chosen
+#check LTF.TOP2.Branch.Chosen.unique
+#print axioms LTF.TOP2.Branch.Chosen.unique
+#check LTF.TOP2.Branch.Late.matchAt
+#print axioms LTF.TOP2.Branch.Late.matchAt
+#check LTF.TOP2.Branch.arithmetic
+#print axioms LTF.TOP2.Branch.arithmetic
+#check LTF.TOP2.Branch.realize
+#print axioms LTF.TOP2.Branch.realize
+#check LTF.TOP2.Branch.Trial.record
+#print axioms LTF.TOP2.Branch.Trial.record
+#check LTF.TOP2.Branch.Trial.late
+#print axioms LTF.TOP2.Branch.Trial.late
+#check LTF.TOP2.Branch.Trial.atLocal
+#print axioms LTF.TOP2.Branch.Trial.atLocal

@@ -47,6 +47,7 @@ private theorem agreesAt (θ : Nat → α) (hp : r (θ 0) W)
   rw [testAt,local_arr,local_equiv,local_maps (θ := θ) (m := 8) d 7 1 2 hs hn hw,
     local_entry (θ := θ) (m := 8) d 4 0 7 hp hs,
     local_entry (θ := θ) (m := 8) d 6 0 7 hp hs]
+  exact Iff.rfl
 
 private theorem agrees (θ : Nat → α) (hp : r (θ 0) W)
     (hn : r (θ 1) W) (hw : θ 2 = W) (low : ∀ s, Maps r s (θ 1) W → r s W) :
@@ -69,6 +70,7 @@ private theorem codesAt (θ : Nat → α) (hp : r (θ 0) W) (hs : r (θ 2) W)
     local_node (θ := θ) (m := 5) d 3 3 0 0 hb hp hp,
     local_tag (θ := θ) (m := 5) d 2 4 3 hz hb,
     local_entry (θ := θ) (m := 5) d 1 4 2 hz hs]
+  exact Iff.rfl
 
 private theorem markers (p : α) (hp : r p W) :
     ∃ b z : Point r W, Node r 3 b.val p p ∧ Tagged r 2 z.val b.val := by

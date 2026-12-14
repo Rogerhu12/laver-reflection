@@ -221,3 +221,11 @@
   Inside, Least, Charts, Partial and Step. Repair only the diagnosed
   LocalTerms syntax-numeral qualification and two ChartsProject casts
   with explicit equality predicates. Preserve the current workflow.
+
+- T2-Q: CI29 compiled the entire finite Charts chain. Repair CellLocal
+  syntax-name shadowing and two TableLocal definitional equalities.
+  Add reviewed PA-defined coherent prefixes and their actual late
+  failed-trial realization under original Schedule.bad, at all internal
+  lengths and with both signs on one realization. The selected context
+  alone does not supply that antecedent; Reading and ranks remain open.
+  Read the new assignments: T1-R owns TOP-1 and D-R owns DESCENT.
