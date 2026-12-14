@@ -156,7 +156,10 @@ supplier is explicit. CI36 c6d2aec (run49355707902/job151888822121) compiled Dis
 Cells/Loaded, Bill/Roots, Square and Schemes. This patch repairs its six
 root diagnostics and the same downstream name shadowing. Statements and
 default budgets are preserved; DispatchPA retains Ops-only signatures.
-Complete acceptance remains pending.
+CI37 67fec334 (run49357939504/job151896792203) compiled all remaining
+new code except one boundary rewrite in Witnesses. The source now
+instantiates atUn explicitly at the original arity 14. This preserves
+its statement and all earlier source/target consumers; full CI is pending.
 
 ## Isolated joint work and remaining mathematical obligations
 

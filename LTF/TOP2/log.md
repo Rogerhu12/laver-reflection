@@ -292,3 +292,8 @@
   abstract fixed-matrix projection. No new IsPA input or budget change.
   Isolated Matrix e899637 submits original extensionality on pending
   T3 f08a9b2. Queue fd88136b and native c6d2aec README/task diff read.
+
+- T2-Q: CI37 compiled paid installation/dispatch/Signed, finite term
+  extraction, alpha conversion, atomic supply and six fixed separation
+  matrices. Its sole root diagnostic was Witnesses.boundary's inferred
+  arity. Apply the exact Rows.atUn 6 instance; keep every statement.

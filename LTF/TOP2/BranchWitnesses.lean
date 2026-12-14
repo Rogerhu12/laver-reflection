@@ -132,7 +132,8 @@ theorem boundary (w : Form 9) (φ : Nat → Term 8) :
   intro N _ _ σ ctx
   have value : val (env 6 σ) (terms φ 4) = σ 1 :=
     selected (terms φ) σ (ctx _ (.head _)) 4 (by decide)
-  rw [atUn,← value]
+  apply (LTF.L1.Rows.atUn 6 σ (display w φ).raw 1).mpr
+  rw [← value]
   exact raw w (terms φ 4) (env 6 σ)
 
 theorem inside (h : Root w φ Γ) :
