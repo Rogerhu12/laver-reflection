@@ -129,7 +129,7 @@ theorem clause (predicate : Definable P)
     Truncate.Read (Patch.Terminal P q chosen) head e →
       Truncate.Read (Patch.Terminal P q chosen) tail e := by
   intro yes
-  obtain ⟨i,a,equal,wf⟩ := law.head
+  obtain ⟨i,a,equal,wf⟩ := law.universalHead
   subst head
   obtain ⟨key,graph⟩ := Key.total e (atom 4 i a) (num 0)
   obtain ⟨degree,atDegree⟩ := KeyDegree.total (atom 4 i a)

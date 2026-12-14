@@ -1,3 +1,4 @@
+import LTF.RULES.RankTailRaiseEncoding
 import LTF.RULES.RankTailOwnCofinalDef
 import LTF.RULES.RankTailPrefixChoice
 

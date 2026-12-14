@@ -1041,3 +1041,23 @@ contradict the proved numeric maximum. ResponseBatch extracts the false
 same-degree responding keys on that one history, with actual responses
 for every member and actual counter continuations for every omitted
 visible target. Saturation is stated only for the fixed point window.
+
+## Actual e6e25ddd repair and simultaneous batch consumers
+
+Run 49317385953/job 151751016317 failed in GapPatch and ReadyPriority.
+The actual finite clause projection is universalHead; its obsolete head
+spelling is repaired in both scalar and batch consumers. ReadyPriority
+now explicitly imports RaiseEncoding, which defines the actual Visible
+predicate used by its eligible theorem. No budgets or workflow changed.
+
+PlainBatch raises one finite set of same-degree keys and retains precisely
+the old lower universal reading and actual atoms. Its positive-loss and
+negative-gain lemmas identify the only source signs this can change.
+GapBatch supplies actual signs, all three lower-row families and a real
+CheckedFamily, simultaneously for every added key. PinnedBatch chooses
+one actual pinned continuation with every member's own clauses and all
+bounded negative exclusions. ResponseCollect gives a common reply
+threshold before the future table and its actual representation.
+
+These additions still need this revision's remote gates. The accepted
+checkpoint remains 88f96f3. All three Origin inputs remain open.
