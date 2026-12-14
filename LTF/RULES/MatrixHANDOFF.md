@@ -57,3 +57,8 @@ MatrixBooleanVisit uses a genuinely finite visit table and definable PA strong i
 MatrixTracked preserves the constructed witness's original support successor, actual value and retained slots through the real prefix extension. MatrixPairRead consumes the original collected-pair Represents witness via the same comparison book at the current index. MatrixPairBody closes the real negative biconditional after one original step; the actual index decrease supplies the next equality level. MatrixPair pays the original checked pairing line without increasing stages or fullTime. MatrixWithoutPair and MatrixOriginalRemaining consume both empty and pair on the unchanged original context, trial, count, book and assignments. All other original nonlogical branches remain present; union and power are removed only under the separately supplied original host exclusion.
 
 This entire new batch remains unverified pending its own default remote gates. No Original Origin or complete arithmetic interpretation is claimed.
+
+
+## Default-build repairs after 09c54b1
+
+Run 49423801407 / job 152130778662 reached the new modules. OldNames, NumeralRead, Aliases, AliasAtoms, Tracked and PairRead compiled. PairSyntax needed a noncomputable cost and the actual middle-argument name of model le_trans; BooleanVisit had an unnecessary unfold of le. This revision fixes those diagnostics. Dependent modules and the complete gates remain pending; no Origin is delivered.

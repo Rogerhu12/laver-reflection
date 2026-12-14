@@ -1,7 +1,8 @@
 import LTF.RULES.MatrixAliases
 
-/-! The fixed pairing line and its exact short Boolean ranks.
-The cost is below the depth of the existing existential code. -/
+/-! The fixed pairing line and the exact short Boolean ranks used
+to choose its inner universal.  The cost is below the depth of the
+existing existential code, hence below the unchanged profile budget. -/
 namespace LTF.RULES.MatrixPairSyntax
 open LTF.A.Model LTF.LA2.Checker LTF.TOP3 LTF.TOP3.Command
 open LTF.TOP3.Command.Age LTF.TOP3.Command.Age.Matrix
@@ -16,7 +17,7 @@ def body (i j k r : M) :=
 def inner (i j k r : M) := quant r (body i j k r)
 def witness (i j k r : M) := opposite (quant k (opposite (inner i j k r)))
 def formula (i j k r : M) := quant i (quant j (witness i j k r))
-def cost (i j k r : M) := add (num 1) (add (depth (inner i j k r)) (num 1))
+noncomputable def cost (i j k r : M) := add (num 1) (add (depth (inner i j k r)) (num 1))
 
 private theorem flipBound (h : Small p a) : Small p (opposite a) := by
   have e := Rank.oppositeAt a
@@ -47,7 +48,7 @@ theorem innerSpare (three : le (num 3) p) : Spare p (inner i j k r) := by
     by rw [inner,(Rank.universalAt ..).2]; exact oneStep⟩
 
 theorem costFits (low : lt (witness i j k r) d) : le (cost i j k r) (stages d) := by
-  apply le_trans (b := depth (witness i j k r)) ?_ (depthFits low)
+  apply le_trans (y := depth (witness i j k r)) ?_ (depthFits low)
   rw [witness,depthNeg,depthAll,depthNeg,cost,numeral 0,succ_add,zero_add,add_succ,add_zero]
   exact le_of_lt (lt_trans (lt_succ_self _) (lt_succ_self _))
 

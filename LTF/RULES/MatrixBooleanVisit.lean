@@ -85,7 +85,7 @@ def SignsAt (B v j age addrValue truth c : M) :=
 
 theorem signsDef (B v j age addrValue truth : M) :
     Definable (SignsAt B v j age addrValue truth) := by
-  unfold Definable SignsAt Earlier le
+  unfold Definable SignsAt Earlier
   repeat' first
     | apply Rank.dpGraph
     | apply app₄ Stack.linkDef
