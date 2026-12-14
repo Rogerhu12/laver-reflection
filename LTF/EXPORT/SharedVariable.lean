@@ -1,4 +1,5 @@
 import LTF.EXPORT.SharedBinary
+import LTF.B.FromTape.IndexRename
 
 /-! Variable terms have their actual environment value. Natural-number
 transport is proved once at two canonical names and then relocated by
@@ -10,17 +11,25 @@ open LTF.B.FromTape.Body.Witness.Index (indices sound)
 
 abbrev N := Environment.natural
 
+private theorem naturalChange (x y : Nat) (safe : (N x).allowed x y = true) :
+    indices id ((N x).change x y) = indices id (N y) :=
+  (LTF.B.FromTape.Body.Witness.Index.changeSafe (N x) x y id safe).trans
+    (LTF.B.FromTape.Body.Witness.Index.naturalIndices x y
+      (B.Fm.setAt id x (id y)) id (by simp [B.Fm.setAt]))
+
 private def canonicalNatural : Tree (imp (N 0) (imp (eq 0 1) (N 1))) := by
   have n : Seq [eq 0 1,N 0] (N 0) := Seq.top.weak
   have e : Seq [eq 0 1,N 0] (eq 0 1) := Seq.top
   have moved : Seq [eq 0 1,N 0] ((N 0).change 0 1) :=
     eqMove e n (by decide)
-  have same : Tree (imp ((N 0).change 0 1) (N 1)) := sound (by decide)
+  have same : Tree (imp ((N 0).change 0 1) (N 1)) :=
+    sound (naturalChange 0 1 (by decide))
   exact ((Seq.mp.liftTree same).mp moved).intro.intro.proof
 
 private def canonicalTotal : Tree (imp (N 0) (ex 1 (conj (N 1) (eq 0 1)))) := by
   have n : Seq [N 0] (N 0) := Seq.top
-  have same : Tree (imp (N 0) ((N 1).change 1 0)) := sound (by decide)
+  have same : Tree (imp (N 0) ((N 1).change 1 0)) :=
+    sound ((naturalChange 1 0 (by decide)).symm)
   have moved : Seq [N 0] ((N 1).change 1 0) := (Seq.mp.liftTree same).mp n
   have data : Seq [N 0] ((conj (N 1) (eq 0 1)).change 1 0) := by
     simpa only [conj,change,↓reduceIte] using
@@ -30,7 +39,8 @@ private def canonicalTotal : Tree (imp (N 0) (ex 1 (conj (N 1) (eq 0 1)))) := by
 private def canonicalUnique : Tree (imp (conj (eq 0 1) (eq 0 2)) (eq 2 1)) := by
   have h : Seq [conj (eq 0 1) (eq 0 2)] (conj (eq 0 1) (eq 0 2)) := Seq.top
   have e : Seq [conj (eq 0 1) (eq 0 2)] (eq 1 2) := by
-    simpa only [change,↓reduceIte] using eqMove h.first h.second rfl
+    simpa [Formula.change] using
+      eqMove (x := 0) (y := 1) (p := eq 0 2) h.first h.second rfl
   exact (Atoms.flipEquality e).intro.proof
 
 def close2 (x y : Nat) (p : Formula) := all x (all y p)
