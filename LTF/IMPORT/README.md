@@ -1,0 +1,41 @@
+# Import independent certificates
+
+This package reuses the proof-certificate construction from
+`LTF/B/FromTape/` and checks its application to the current lower consumer.
+The source candidate was B4 commit
+`ec5cb8de778af2acf7f5e01bf19f4af9866bc169`; its 136 Lean modules are
+preserved here with the repairs required by remote CI.
+
+## Exact predicates
+
+The input predicates are the original five-slot builders
+`LaverReflection.translate` and `LaverReflection.prfTE`.
+The incoming tuple is `(q,u,d,a,b)`. The new existential witnesses are
+`e,v`; the output tuple retains the same closed arithmetic instance
+`u`, and the source proof number remains `d`.
+
+`B.FromTape.rawImport` constructs an ordinary implementation translation
+and a checked proof of its result. It replays the original certificate,
+appends the translation implication and its modus ponens conclusion,
+and retains all three conclusions in the resulting tape. Its induction
+ranges over internal codes and internal tape lengths in arbitrary PA
+models.
+
+## Branch selection and consumer
+
+`ordinaryProof` treats inputs outside the recognized period branch.
+For a recognized input, the required implementation output satisfies
+`I.Translation.special`. The exact remaining branch is identified by
+`B.FromTape.Period.recode_iff`; an ordinary output cannot substitute
+for the special output.
+
+`recodeWithInput` uses the shared `B.UpperInput` to supply this fixed
+branch. `lowerWithInput` applies the resulting conversion directly to
+`A.Period.lower`. The closed integration uses the checked TRACE/PERIOD
+input, so it must use that exact input instead of assuming the period
+branch as an additional proof field.
+
+The local audit checks the original builders, ordinary branch, recoder
+and independent lower implication. Acceptance requires the closed
+recoder, the complete declaration audit and both kernel replays.
+The live queue records the accepted commit and run.

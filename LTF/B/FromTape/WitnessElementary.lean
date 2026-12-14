@@ -1,0 +1,63 @@
+import LTF.B.FromTape.WitnessTruth
+
+/-! The two truth clauses are used separately, at the source and
+target levels. Both use the same language and the same arity. -/
+namespace LTF.B.FromTape.Body.Witness
+open LTF.C.Hilbert
+open LTF.C.Hilbert.Formula
+
+private def transport :=
+  all 12 (imp (mem 12 6) (ex 13 (ex 14 (conj (entry 15 10 12 13)
+    (conj (entry 15 11 12 14) (entry 15 5 13 14))))))
+
+private def preserve :=
+  all 12 (imp (mem 12 7) (iff (entry 13 8 12 10) (entry 13 9 12 11)))
+
+private def agree (b : Bool) :=
+  all 10 (imp (Truth.maps b 11 10 6 3)
+    (ex 11 (conj (Truth.maps b 12 11 6 4) (conj transport preserve))))
+
+private def agreement : Arrow (agree false) (agree true) :=
+  under 10 (contraCov (Truth.mapStep 11 10 6 3 (by decide)).toSource
+    (underEx 11 (both (Truth.mapStep 12 11 6 4 (by decide)).toTarget (same _))))
+
+private def oldData :=
+  ex 7 (ex 8 (ex 9 (conj Language.original (conj (Truth.original 3 8)
+    (conj (Truth.original 4 9) (agree false))))))
+
+private def newData :=
+  ex 7 (ex 8 (ex 9 (conj Language.target (conj (Truth.target 3 8)
+    (conj (Truth.target 4 9) (agree true))))))
+
+private def dataStep : Arrow oldData newData :=
+  underEx 7 (underEx 8 (underEx 9 (both Language.comparison
+    (both (Truth.comparison 3 8) (both (Truth.comparison 4 9) agreement)))))
+
+private theorem oldElement :
+    OpenB.elementary = conj (Truth.maps false 6 5 3 4)
+      (all 6 (imp (fromB (B.ArithGraph.natural (6 : Fin 7)).body) oldData)) := rfl
+
+private theorem newElement :
+    fromB (elementaryAt 6 5 3 4) = conj (Truth.maps true 6 5 3 4)
+      (all 6 (imp (guard 6 7) newData)) := rfl
+
+def elementary : Arrow OpenB.elementary (fromB (elementaryAt 6 5 3 4)) := by
+  rw [oldElement,newElement]
+  exact both (Truth.mapStep 6 5 3 4 (by decide)).toTarget
+    (under 6 (contraCov natural6Back dataStep))
+
+def alignedWitness : Arrow (fromB Body.witnesses) aligned := extracted elementary
+
+open LTF.A.Model
+
+theorem viaNames {M : Type} [Ops M] [IsPA M]
+    (rename : Arrow aligned (fromB Reify.matrix)) :
+    Implies (num B.embedding.body.code : M) Source.embeddingCode :=
+  viaAligned elementary rename
+
+#check alignedWitness
+#print axioms elementary
+#print axioms alignedWitness
+#print axioms viaNames
+
+end LTF.B.FromTape.Body.Witness
