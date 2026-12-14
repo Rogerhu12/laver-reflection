@@ -28,20 +28,81 @@ def smaller := all 75 (imp (mem 75 81) (neg (bad 75)))
 def minimal := conj (conj (mem 81 D) (bad 81)) smaller
 def possible := ex 81 (conj (mem 81 D) (bad 81))
 
-private def rename {p q : Formula} {Γ : List Formula} (d : Seq Γ p)
-    (ok : FastAlpha.agrees (max p.bound q.bound) p q) : Seq Γ q :=
-  (Seq.mp.liftTree (FastAlpha.convert (max p.bound q.bound) p q ok)).mp d
+/- Keep each syntactic computation in a separate declaration. The
+minimum proof and its universal instance remain executable trees. -/
+private def badMatrix := bad 0
 
-private def firstBad : Rule (transitive D) (imp possible (ex 81 minimal)) := by
-  let p := bad 0
-  have e : p.Names := ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
-  let s := all p.domain (imp (transitive p.domain) (imp p.inhabited p.firstIn))
-  have f : Seq [] s := ⟨Tree.omitBind s s.bound (transitiveMinimumProof p e)⟩
-  have k : Seq [] (imp (transitive D)
-      (imp (ex 0 (conj (mem 0 D) (bad 0)))
-        (ex 1 (conj (conj (mem 1 D) (bad 1)) (all 2 (imp (mem 2 1) (neg (bad 2)))))))) :=
-    f.inst D (by decide +kernel)
-  exact (rename k (q := imp (transitive D) (imp possible (ex 81 minimal))) (by decide +kernel)).proof
+private theorem badMatrixSpace : 7 < badMatrix.subset := by
+  decide +kernel
+
+private theorem badMatrixOne : badMatrix.occurs 1 = false := by
+  decide +kernel
+
+private theorem badMatrixTwo : badMatrix.occurs 2 = false := by
+  decide +kernel
+
+private theorem badMatrixAtOne : badMatrix.allowed 0 1 = true := by
+  decide +kernel
+
+private theorem badMatrixAtTwo : badMatrix.allowed 0 2 = true := by
+  decide +kernel
+
+private theorem badMatrixNames : badMatrix.Names :=
+  ⟨badMatrixSpace,badMatrixOne,badMatrixTwo,badMatrixAtOne,badMatrixAtTwo⟩
+
+private def minimumBody := imp (transitive badMatrix.domain)
+  (imp badMatrix.inhabited badMatrix.firstIn)
+
+private def minimumUniversal := all badMatrix.domain minimumBody
+
+private def minimumClosed : Tree (closed minimumUniversal) :=
+  transitiveMinimumProof badMatrix badMatrixNames
+
+private def minimumUnbound : Tree minimumUniversal :=
+  Tree.omitBind minimumUniversal minimumUniversal.bound minimumClosed
+
+private theorem minimumSafe : minimumBody.allowed badMatrix.domain D = true := by
+  decide +kernel
+
+private def minimumInstance : Tree (minimumBody.change badMatrix.domain D) :=
+  (Seq.inst (Γ := []) (i := badMatrix.domain) (p := minimumBody)
+    ⟨minimumUnbound⟩ D minimumSafe).proof
+
+private def minimumAtD := imp (transitive D)
+  (imp (ex 0 (conj (mem 0 D) (bad 0)))
+    (ex 1 (conj (conj (mem 1 D) (bad 1))
+      (all 2 (imp (mem 2 1) (neg (bad 2)))))))
+
+private theorem minimumInstanceFormula :
+    minimumBody.change badMatrix.domain D = minimumAtD := by
+  decide +kernel
+
+private def minimumAtDProof : Tree minimumAtD :=
+  Eq.mp (congrArg Tree minimumInstanceFormula) minimumInstance
+
+private def firstBadFormula := imp (transitive D) (imp possible (ex 81 minimal))
+private def minimumAlphaBound := max minimumAtD.bound firstBadFormula.bound
+
+private theorem minimumAlphaLeft : minimumAtD.bound ≤ minimumAlphaBound :=
+  Nat.le_max_left _ _
+
+private theorem minimumAlphaRight : firstBadFormula.bound ≤ minimumAlphaBound :=
+  Nat.le_max_right _ _
+
+private theorem minimumAlphaNorm :
+    FastAlpha.norm minimumAlphaBound id minimumAtD =
+      FastAlpha.norm minimumAlphaBound id firstBadFormula := by
+  decide +kernel
+
+private theorem minimumAlphaAgrees :
+    FastAlpha.agrees minimumAlphaBound minimumAtD firstBadFormula :=
+  ⟨minimumAlphaLeft,minimumAlphaRight,minimumAlphaNorm⟩
+
+private def minimumRename : Tree (imp minimumAtD firstBadFormula) :=
+  FastAlpha.convert minimumAlphaBound minimumAtD firstBadFormula minimumAlphaAgrees
+
+private def firstBad : Rule (transitive D) (imp possible (ex 81 minimal)) :=
+  Tree.mp minimumRename minimumAtDProof
 
 def data := conj Agreement.total (conj links transport)
 private def assumptions := conj (edge 73 81 84) (conj minimal data)

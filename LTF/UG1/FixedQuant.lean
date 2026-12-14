@@ -18,16 +18,17 @@ def matchesAt : List Nat → Formula → Formula → Bool
   | _::_, _, _ => false
 
 def useAt (ys : List Nat) (d : Seq Γ p) (ok : matchesAt ys p q = true) : Seq Γ q := by
-  induction ys generalizing p with
-  | nil =>
+  match ys with
+  | [] =>
     have h : p = q := of_decide_eq_true ok
     exact h ▸ d
-  | cons n ns ih =>
-    cases p with
-    | all k f =>
+  | n::ns =>
+    match p with
+    | .all k f =>
       have u := Bool.and_eq_true_iff.mp ok
-      exact ih (d.inst n u.1) u.2
-    | _ => simp [matchesAt] at ok
+      exact useAt ns (d.inst n u.1) u.2
+    | .eq _ _ | .mem _ _ | .neg _ | .imp _ _ => simp [matchesAt] at ok
+termination_by structural ys
 
 def updateInterface := all 50 (all 51 (all 52 (all 53 (imp (maps 50 6 51)
   (imp (mem 52 6) (imp (mem 53 51) (ex 40

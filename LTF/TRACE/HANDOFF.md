@@ -31,9 +31,10 @@ UG4 supplies the diagonal transport at the JOIN consumer.
 
 ## Verification
 
-Revision 10f005c was submitted to run 49186333574. The first joint build
-is pending. This source revision also prepares kernel-checked
-normalization of large formulas at the default heartbeat limit.
-Compilation and the complete audit must succeed before this row is
-accepted. No conclusion about an external model is used as a substitute
-for a syntactic derivation.
+Run 49189654876 for revision 8f9fe300 compiled UG3.Interpolate and
+TRACE.Before, together with the rank and satisfaction preliminaries.
+Three remaining errors concerned executable list instantiation, an
+equality rewrite and the elaboration budget in RankGrowth. The next
+revision repairs them while retaining the default heartbeat limit.
+The closed segment and full audit await the next CI result.
+No external model claim substitutes for a syntactic derivation.
