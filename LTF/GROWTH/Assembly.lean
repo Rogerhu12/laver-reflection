@@ -11,11 +11,13 @@ open LaverReflection (prfTE slot)
 open LTF.Transfer (Graph Proves)
 open LTF.A.Model hiding slot
 
-/-- The finite-witness statement needs no assumption of LT. -/
+/-- The substitution certificate ensures that r is a bounded matrix. The
+arithmetic translation alone also admits further unbounded quantifiers.
+The finite-witness statement needs no assumption of LT. -/
 def FiniteWitness : Prop :=
-  ∀ (M : Type) [Ops M] [IsPA M] (r q : M),
+  ∀ (M : Type) [Ops M] [IsPA M] (p a r q : M),
     Graph (sentenceCode r) q → Proves prfTE (sentenceCode r) q →
-      ∃ l : M, lt (num 0) l ∧
+      Instantiated p a r → ∃ l : M, lt (num 0) l ∧
         ∀ η : Fin 33 → M, Trial.Realizes η l → ∀ x, Trial.Fits η x →
           ∃ y, lt y (η 26) ∧ Valued r x y
 
@@ -38,7 +40,7 @@ theorem simultaneous (finite : FiniteWitness) (small : SmallTrial)
     (period : sat (M := M) Fin.elim0 LaverReflection.LT)
     (g : Graph (sentenceCode r) q) (d : Proves prfTE (sentenceCode r) q)
     (h : Instantiated p a r) : Simultaneous p a := by
-  obtain ⟨l,pos,all⟩ := finite M r q g d
+  obtain ⟨l,pos,all⟩ := finite M p a r q g d h
   obtain ⟨k₀,start,room⟩ := small M period l pos
   refine ⟨k₀,start,?_⟩
   intro k hk
