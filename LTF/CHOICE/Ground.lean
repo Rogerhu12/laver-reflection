@@ -49,8 +49,12 @@ theorem principal (sep : Comprehension r) (q : P.Cond) :
   exact ⟨a,fun p => (h p.val).trans (and_iff_right p.property)⟩
 end Poset
 
-namespace GroundCode
-variable (w : World M X)
+structure Indexed (M X : Type) [Ops M] extends Naming M X where
+  mem : X → X → Prop
+  memDef : Definable₂ (fun i j => mem (read i) (read j))
+
+namespace Indexed
+variable (w : Indexed M X)
 
 theorem allRead (F : X → Prop) : (∀ x, F x) ↔ ∀ i, F (w.read i) :=
   ⟨fun h _ => h _,fun h x => by simpa only [w.read_quote] using h (w.quote x)⟩
@@ -185,5 +189,43 @@ theorem through : ∃ H, P.Ground H ∧ H p ∧
   exact g.meetBelow _ _ l m
 
 #print axioms through
+end Indexed
+
+namespace GroundCode
+variable (w : World M X)
+
+def indexed : Indexed M X := ⟨w.toNaming,w.mem,w.memDef⟩
+
+theorem allRead (F : X → Prop) : (∀ x, F x) ↔ ∀ i, F (w.read i) :=
+  (indexed w).allRead F
+
+theorem exRead (F : X → Prop) : (∃ x, F x) ↔ ∃ i, F (w.read i) :=
+  (indexed w).exRead F
+
+theorem doubleDef :
+    RULES.Definable₃ (fun a b c => Double w.mem (w.read a) (w.read b) (w.read c)) :=
+  (indexed w).doubleDef
+
+theorem pairDef :
+    RULES.Definable₃ (fun a b c => OP w.mem (w.read a) (w.read b) (w.read c)) :=
+  (indexed w).pairDef
+
+theorem readsDef (a : X) :
+    Definable₂ (fun i j => Reads w.mem a (w.read i) (w.read j)) :=
+  (indexed w).readsDef a
+
+theorem memberDef (a : X) : Definable (fun i => w.mem (w.read i) a) :=
+  (indexed w).memberDef a
+
+variable (P : Poset w.mem) (p : P.Cond)
+
+noncomputable def clip (i : M) : P.Cond := by
+  classical
+  exact if h : w.mem (w.read i) P.base then ⟨w.read i,h⟩ else p
+
+theorem through : ∃ H, P.Ground H ∧ H p ∧
+    Definable (fun i => H (clip w P p i)) :=
+  (indexed w).through P p
+
 end GroundCode
 end LTF.CHOICE

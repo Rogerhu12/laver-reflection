@@ -234,10 +234,10 @@ theorem decodePlus (ρ : Fin 3 → M)
   exact ⟨r,d,(read_plus (ext r (ext j (ext c (ext l (ext B ρ)))))).mp st⟩
 
 theorem decodeTE (ρ : Fin 3 → M)
-    (h : sat ρ (prfTE (slot 2) (slot 1) 3)) :
+    (h : sat ρ (LaverReflection.prfTE (slot 2) (slot 1) 3)) :
     Proves (fun _ => False) (ρ 0) (ρ 1) := by
-  change Meets ρ (prfTE (slot 2) (slot 1)) at h
-  simp only [prfTE,tape,three,two,someLt,m_ex,m_and,m_lt,m_all,digit,m_eq] at h
+  change Meets ρ (LaverReflection.prfTE (slot 2) (slot 1)) at h
+  simp only [LaverReflection.prfTE,tape,three,two,someLt,m_ex,m_and,m_lt,m_all,digit,m_eq] at h
   obtain ⟨B,l,c,eq,_,_,⟨i,hi,_,last⟩,rows⟩ := h
   refine ⟨B,l,c,eq,?_,i,hi,last⟩
   intro j hj
@@ -245,9 +245,9 @@ theorem decodeTE (ρ : Fin 3 → M)
   exact ⟨r,d,.inl ((read_rule (ext r (ext j (ext c (ext l (ext B ρ)))))).mp st)⟩
 
 theorem encodeTE (ρ : Fin 3 → M) (h : Full (ρ 0) (ρ 1)) :
-    sat ρ (prfTE (slot 2) (slot 1) 3) := by
-  change Meets ρ (prfTE (slot 2) (slot 1))
-  simp only [prfTE,tape,three,two,someLt,m_ex,m_and,m_lt,m_all,digit,m_eq]
+    sat ρ (LaverReflection.prfTE (slot 2) (slot 1) 3) := by
+  change Meets ρ (LaverReflection.prfTE (slot 2) (slot 1))
+  simp only [LaverReflection.prfTE,tape,three,two,someLt,m_ex,m_and,m_lt,m_all,digit,m_eq]
   obtain ⟨B,l,c,eq,base,bound,last,rows⟩ := h
   refine ⟨B,l,c,eq,base,bound,last,?_⟩
   intro j hj

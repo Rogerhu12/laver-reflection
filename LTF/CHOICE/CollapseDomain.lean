@@ -68,7 +68,7 @@ theorem unusedInjects (rows : Rows r) (ord : Ordinal r a) (m : MapsTo r f a K)
 theorem Small.enumerated (s : Small r d K t) (S : Sets r) (ord : Ordinal r d)
     (o : WellOrdered r K W) (typed : ∀ x, Located r t x → r x K) :
     Enumerated r d K t := by
-  have dp := unusedFormula r t
+  have dp : Formula r (Unused r t) := unusedFormula r t
   obtain ⟨f,run,m|⟨a,ma,m,stop⟩⟩ :=
     S.recursion ord (selectFormula dp K W) (o.det (Unused r t)) K
   · obtain ⟨b,hb,l⟩ := s f (unusedInjects S.rows ord m run)

@@ -30,17 +30,17 @@ theorem focused (p : B.Fm) (a : θ k = A) (room : depth p ≤ k)
     rw [depth] at matchAt
     rw [focus,Holds,Holds,matchAt i (by omega),matchAt j (by omega)]
     exact Iff.rfl
-  | neg p ih => exact not_congr (ih a room η matchAt)
+  | neg p ih => exact not_congr (ih (θ := θ) a room η matchAt)
   | imp p q ih jh =>
     rw [depth] at matchAt room
-    exact imp_congr (ih a (by omega) η (fun i l => matchAt i (by omega)))
-      (jh a (by omega) η (fun i l => matchAt i (by omega)))
+    exact imp_congr (ih (θ := θ) a (by omega) η (fun i l => matchAt i (by omega)))
+      (jh (θ := θ) a (by omega) η (fun i l => matchAt i (by omega)))
   | all i p ih =>
     rw [depth] at room matchAt
     have miss : k ≠ i := by omega
     have go (x : Obj r A) :
         Holds r (setAt θ i x.val) (focus k p) ↔ Holds (Inside r A) (setAt η i x) p := by
-      apply ih (by simpa only [setAt,if_neg miss] using a) (by omega)
+      apply ih (θ := setAt θ i x.val) (by simpa only [setAt,if_neg miss] using a) (by omega)
       intro j m
       by_cases h : j = i
       · simp [setAt,h]

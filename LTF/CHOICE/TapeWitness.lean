@@ -10,7 +10,8 @@ open LTF.RULES.RawTree
 variable {M : Type} [Ops M] [IsPA M] {p q r x y i j a b c : M}
 
 open LTF.LA2.Checker (Subst)
-open LTF.EXPORT.SchemeLogic LTF.RULES.Key (freeKey)
+open LTF.EXPORT.SchemeLogic
+open LTF.RULES.Key (freeKey)
 
 theorem generalizeRight (i : M) (d : Implies p q) (off : Absent p i) :
     Implies p (universal i q) :=
@@ -72,7 +73,8 @@ private theorem extendNegative (hp : Consistent p) (wa : WF a)
   have ne : x ≠ freeKey z := by
     intro e
     have h : lt x (freeKey z) := lt_trans (left_lt 4 x a) hi
-    exact lt_irrefl x (e.symm ▸ h)
+    rw [e] at h
+    exact lt_irrefl _ h
   obtain ⟨b,s,r⟩ := renameFresh wa ne (le_of_lt (lt_trans (right_lt 4 x a) hi))
   refine ⟨_,witness hp wa no off r,andLeft (formed hp.1) (formed r.1).not,?_⟩
   intro i c eq

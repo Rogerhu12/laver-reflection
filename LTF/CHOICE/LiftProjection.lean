@@ -35,7 +35,7 @@ theorem pullDense {D : X → Prop} (a : A.DenseBelow (π.down p) D) :
     B.DenseBelow p (fun q => D (π.down q)) := by
   intro q l
   obtain ⟨s,d,m⟩ := a _ (π.mono l)
-  exact ⟨_,π.strengthen d,by rw [π.cut d]; exact m⟩
+  exact ⟨_,π.strengthen d,by change D (π.down (π.splice q s)); rw [π.cut d]; exact m⟩
 
 /-- The existential witness lives in the base filter. -/
 def Quot (H : X → Prop) (p q : Y) :=

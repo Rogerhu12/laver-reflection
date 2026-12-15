@@ -73,7 +73,11 @@ theorem next : Term R a (S n) y ↔ ∃ x, Term R a n x ∧ First R n x y := by
   rintro ⟨b,⟨u,h,v⟩,e⟩
   obtain ⟨w,s,m⟩ := Assignment.replaceName (S n) y u
   have old {j z : M} (p : le j n) (k : Lookup u j z) : Lookup w j z :=
-    m j (fun q => lt_irrefl j (q.symm ▸ lt_succ.mpr p : lt j j)) z k
+    m j (by
+      intro eq
+      have e : lt j (S n) := lt_succ.mpr p
+      rw [eq] at e
+      exact lt_irrefl _ e) z k
   refine ⟨w,⟨old (zero_le _) h.1,?_⟩,s⟩
   intro j hj
   rcases lt_succ.mp hj with bnd | rfl
@@ -84,7 +88,12 @@ theorem next : Term R a (S n) y ↔ ∃ x, Term R a n x ∧ First R n x y := by
 theorem single (d : Definable₃ R) (p : Term R a n x) (q : Term R a n y) : x = y := by
   have dt := termDef d a
   let U (j : M) := ∀ b c, Term R a j b → Term R a j c → b = c
-  have du : Definable U := by unfold U; definable
+  have du : Definable U := by
+    unfold Definable U
+    apply dp_all
+    apply dp_all
+    exact dp_imp (app₂ dt (dt_var 2) (dt_var 1))
+      (dp_imp (app₂ dt (dt_var 2) (dt_var 0)) (dp_eq (dt_var 1) (dt_var 0)))
   suffices U n from this x y p q
   apply induction_on n du
   · exact fun _ _ l r => (initial l).trans (initial r).symm
@@ -97,7 +106,10 @@ theorem single (d : Definable₃ R) (p : Term R a n x) (q : Term R a n y) : x = 
 theorem total (d : Definable₃ R) (serial : ∀ i x, ∃ y, R i x y) (a n : M) :
     ∃ x, Term R a n x := by
   have dt := termDef d a
-  apply induction_on (P := fun i => ∃ x, Term R a i x) n (by definable)
+  apply induction_on (P := fun i => ∃ x, Term R a i x) n (by
+    unfold Definable
+    apply dp_ex
+    exact app₂ dt (dt_var 1) (dt_var 0))
   · exact ⟨a,start _ _⟩
   rintro i ⟨b,p⟩
   have ds : Definable (R i b) := by

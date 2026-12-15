@@ -73,7 +73,9 @@ theorem safeHigh (x : M) (w : WF p) (high : le p y) : Safe x y p := by
   subst v
   have ne : i ≠ y := by
     intro e
-    exact lt_irrefl i (e.symm ▸ (show lt i y from lt_of_lt_of_le (left_lt 4 i j) h))
+    have low : lt i y := lt_of_lt_of_le (left_lt 4 i j) h
+    rw [e] at low
+    exact lt_irrefl _ low
   have rn := frameNode (pair x y) (universal i j) u (num 1)
   have ri := RULES.RawFold.leftFrom rn (atomLeft 4 i j)
   have out := mux4 (head rn) t
