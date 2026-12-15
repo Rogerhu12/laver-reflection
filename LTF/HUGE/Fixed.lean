@@ -24,7 +24,7 @@ private theorem earlierRows {b l c : Nat}
     have same : v = r := dv.unique rd
     subst v
     apply close (finite plain)
-    refine rowLift ?_ r st
+    refine (rowLift ?_ r).send st
     rintro x ⟨j,hj,read⟩
     exact ih j hj (Nat.lt_trans hj hi) x read
 

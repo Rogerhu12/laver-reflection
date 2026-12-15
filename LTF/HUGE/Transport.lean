@@ -10,38 +10,40 @@ open Rows
 variable {M : Type} [Ops M]
 
 def Maps (P : Nat → Prop) (Q : M → Prop) := ∀ x, P x → Q (num x)
-def Sends (p q : Prop) := p → q
+structure Sends (p q : Prop) : Prop where
+  send : p → q
 
 private theorem disjunction {p q r s : Prop} (a : Sends p r) (b : Sends q s) :
-    Sends (p ∨ q) (r ∨ s) := fun h => h.imp a b
+    Sends (p ∨ q) (r ∨ s) := ⟨fun h => h.imp a.send b.send⟩
 
 private theorem conjunction {p q r s : Prop} (a : Sends p r) (b : Sends q s) :
-    Sends (p ∧ q) (r ∧ s) := fun h => ⟨a h.1,b h.2⟩
+    Sends (p ∧ q) (r ∧ s) := ⟨fun h => ⟨a.send h.1,b.send h.2⟩⟩
 
 private theorem existential {p : Nat → Prop} {q : M → Prop}
     (g : ∀ x, Sends (p x) (q (num x))) : Sends (∃ x, p x) (∃ y, q y) :=
-  fun ⟨x,h⟩ => ⟨num x,g x h⟩
+  ⟨fun ⟨x,h⟩ => ⟨num x,(g x).send h⟩⟩
 
 private theorem positive {a b : Nat} {x y : M} (l : num a = x) (r : num b = y) :
-    Sends (a = b) (x = y) := fun h => l.symm.trans ((congrArg num h).trans r)
+    Sends (a = b) (x = y) := ⟨fun h => l.symm.trans ((congrArg num h).trans r)⟩
 
 variable {P : Nat → Prop} {Q : M → Prop}
 
 private theorem citation (h : Maps P Q) {a : Nat} {b : M} (eq : num a = b) :
-    Sends (P a) (Q b) := fun g => eq ▸ h a g
+    Sends (P a) (Q b) := ⟨fun g => eq ▸ h a g⟩
 
 variable [IsPA M]
 
 private theorem unequal {a b : Nat} {x y : M} (l : num a = x) (r : num b = y) :
     Sends (a ≠ b) (x ≠ y) :=
-  fun h e => h (num_inj.mp (l.trans (e.trans r.symm)))
+  ⟨fun h e => h (num_inj.mp (l.trans (e.trans r.symm)))⟩
 
 private theorem smaller {a b : Nat} {x y : M} (l : num a = x) (r : num b = y) :
     Sends (lt a b) (lt x y) := by
   subst x y
-  exact num_lt.mpr
+  exact ⟨num_lt.mpr⟩
 
 private theorem fixedLift (q : Nat) : Sends (Fixed q) (Fixed (num q : M)) := by
+  constructor
   rintro ⟨t,ht,rfl⟩
   exact ⟨t,ht,closedLift _⟩
 
@@ -77,9 +79,9 @@ local macro "moveChecks " h:ident : tactic =>
       | apply disjunction | apply conjunction | (apply existential; intro)
       | apply citation $h | apply positive | apply unequal | apply smaller
      all_goals
-       simp only [separationLift,replacementLift,zeroLift,nextLift,pairLogical,existentialLogical,
-         acLift,negS,allS,impS,equal,member,packLift,List.map_cons,List.map_nil,
-         succLift,plusLift] <;> rfl))
+       first | rfl | (simp only [separationLift,replacementLift,zeroLift,nextLift,pairLogical,existentialLogical,
+         negS,allS,impS,equal,member,packLift,List.map_cons,List.map_nil,
+         succLift,plusLift] <;> rfl)))
 
 private theorem wfLift (h : Maps P Q) (p a : Nat) :
     Sends (WF (refs P) p a) (WF (refs Q) (num p) (num a)) := by
@@ -125,11 +127,12 @@ private theorem initialLift (h : Maps P Q) (r : Nat) :
     | apply wfLift h | apply absentLift h | apply replaceLift h | apply closureLift h
     | apply numeralLift h | apply disjunction | apply conjunction | (apply existential; intro)
     | apply positive
-  all_goals simp only [packLift,List.map_cons,List.map_nil] <;> rfl
+  all_goals first | rfl | (simp only [packLift,List.map_cons,List.map_nil] <;> rfl)
 
+omit [IsPA M] in
 private theorem noScheme (p : Nat) :
     Sends (ax plain (refs P) p) (ax plain (refs Q) (num p)) :=
-  fun ⟨_,_,f,_⟩ => False.elim f
+  ⟨fun ⟨_,_,f,_⟩ => False.elim f⟩
 
 private theorem inferenceLift (h : Maps P Q) (p : Nat) :
     Sends (inference plain (refs P) p) (inference plain (refs Q) (num p)) := by
@@ -149,8 +152,14 @@ theorem rowLift (h : Maps P Q) (r : Nat) : Sends (row plain P r) (row plain Q (n
     intro p
     refine conjunction ?_ (inferenceLift h p)
     moveChecks h
+  apply conjunction
+  · apply positive rfl
+    rw [packLift,List.map_cons,List.map_nil,acLift]
+  apply existential
+  intro n
   unfold refs
-  moveChecks h
+  apply citation h
+  rw [packLift,List.map_cons,List.map_cons,List.map_nil,acLift]
 
 #print axioms rowLift
 end LTF.HUGE.Finite
