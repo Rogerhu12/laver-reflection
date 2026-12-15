@@ -68,7 +68,7 @@ theorem represent (x₀ : X) (F : X → X → Prop)
     simpa [t,setAt,h0,h1] using f i (by omega) bound
   apply same.trans
   apply v (b 1,b 0) t
-  · simp [Bind,L,t,setAt]
+  · simp [ImageFormula.Bind,L,t,setAt]
   intro i hi _
   simp [t,setAt,show i ≠ 0 by omega,show i ≠ 1 by omega]
 #print axioms represent
