@@ -109,6 +109,26 @@ That distinction is important. The fixed ZFC proofs are ordinary finite
 objects while the proof of the scheme comparison must also work for
 nonstandard orders and proofs. Neither fixed ZFC proof is supplied yet.
 
+### Working in set models
+
+[Pointwise.lean](../HUGE/Pointwise.lean) states the two set-theoretic
+goals without proof codes. Use `Comparison.ofModels` with proofs of
+`SeedStatement` and `CollapseStatement`. Both quantify over arbitrary
+first-order structures satisfying the literal ZFC axioms, including
+structures with nonstandard natural numbers. The two applications of
+successor in the reverse direction use the same membership relation
+and the conclusion uses the original input.
+
+[Expressions.lean](../HUGE/Expressions.lean) reifies the literal formulas.
+[Schema.lean](../HUGE/Schema.lean) compiles the two axiom schemes with
+all their parameters. [CompleteDiagram.lean](../HUGE/CompleteDiagram.lean)
+constructs a consistent diagram with fresh counterexamples to failed
+universals. [TermModel.lean](../HUGE/TermModel.lean) takes the equality
+quotient, with membership induced by the diagram, and proves the truth
+lemma. [Completeness.lean](../HUGE/Completeness.lean) uses this structure
+to turn a proof of validity into an ordinary finite tape. This reduction
+does not assume the existence of a model of ZFC.
+
 ## Growth interface
 
 [Threshold.lean](../GROWTH/Threshold.lean) selects the least table level from

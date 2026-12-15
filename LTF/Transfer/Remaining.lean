@@ -1,4 +1,4 @@
-import LTF.HUGE.Fixed
+import LTF.HUGE.Pointwise
 import LTF.GROWTH.Machine
 
 /-! A single interface for the two branches. The first three inputs
@@ -11,6 +11,14 @@ structure Comparison : Prop where
   choice : HUGE.ChoiceRemoval
   seed : HUGE.Finite.SeedProof
   ultrapower : HUGE.Finite.CollapseProof
+
+/-- Work directly in arbitrary first-order models of the literal ZFC
+checker. The conversion to finite tapes is internal to this branch. -/
+theorem Comparison.ofModels (choice : HUGE.ChoiceRemoval)
+    (seed : HUGE.Standard.SeedStatement) (ultra : HUGE.Standard.CollapseStatement) :
+    Comparison :=
+  ⟨choice,HUGE.Standard.seedOfModels (HUGE.Standard.seedMeaning seed),
+    HUGE.Standard.collapseOfModels (HUGE.Standard.collapseMeaning ultra)⟩
 
 structure Growth : Prop where
   witness : GROWTH.FiniteWitness
@@ -52,6 +60,7 @@ theorem assemble (h : Remaining) : Arithmetic ∧ Reflection ∧ WitnessBound :=
   PA (EquivAr HUGE.prfHuge LaverReflection.prfTE) ∧
   PA (.iff LaverReflection.LT HUGE.RFNHuge) ∧
   PA (GROWTH.Bound HUGE.prfHuge))
+#print axioms Comparison.ofModels
 #print axioms comparison
 #print axioms pureGrowth
 #print axioms programs
