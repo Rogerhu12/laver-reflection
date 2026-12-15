@@ -83,7 +83,7 @@ include S
 
 theorem decisions (b : X) {P : X → X → Prop} (p : D2 r P) :
     ∃ A, Sub r A b ∧ ∀ i, r i b → Large r U (fun x => r i A ↔ P i x) := by
-  obtain ⟨A,m⟩ := S.Z.cut b (p.event U)
+  obtain ⟨A,m⟩ := S.Z.cut b (P := fun i => Large r U (P i)) (fun v => p.event U v)
   refine ⟨A,fun i h => ((m i).mp h).1,?_⟩
   intro i h
   rcases S.either (p.left i) with a|a
