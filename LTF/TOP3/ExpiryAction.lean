@@ -33,7 +33,7 @@ theorem Tree.act (g : Graded P raw rank m) (e : Tree p raw rank u U x)
     (shiftEntry y a row eq lim)
   rintro k v ⟨sm,r,⟨_,_,_,t⟩,hit⟩
   obtain ⟨W,m,i⟩ := z r v hit
-  rw [t] at m i
+  rw [t.action] at m i
   exact ⟨W,m,Tree.raise g i (T.act_mono level) sm⟩
 
 def legal (p : Env.Finite P b) (raw : Tri M) (rank : M → M) (u x : M) :=
