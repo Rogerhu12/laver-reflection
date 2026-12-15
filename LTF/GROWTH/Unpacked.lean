@@ -103,6 +103,7 @@ theorem pure (v : BForm 4) (out : OutputBelow v) (finite : DoubleWitness) (small
   obtain ⟨hp,la⟩ := (sat_and ..).mp ha
   change p = num (code v) at hp
   change a = pair e (num 0) at la
+  change Instantiated₃ p a r at inst
   rw [hp,la] at inst
   exact write v (fromDouble v out finite small period g d inst) (ext e ρ) rfl
 
