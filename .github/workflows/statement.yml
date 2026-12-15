@@ -7,6 +7,9 @@ on:
       - 'src/Challenge/comparator.json'
       - 'src/Challenge/test_comparator.py'
       - '.github/workflows/statement.yml'
+      - '.github/actions/compare/**'
+      - 'ci/CompareExports.lean'
+      - 'ci/compare.py'
   pull_request:
     branches: [main]
     paths:
@@ -16,6 +19,9 @@ on:
       - 'LT/Substitution.lean'
       - 'LT/LTForm.lean'
       - '.github/workflows/statement.yml'
+      - '.github/actions/compare/**'
+      - 'ci/CompareExports.lean'
+      - 'ci/compare.py'
   workflow_dispatch:
 
 permissions:
@@ -44,13 +50,7 @@ jobs:
           use-github-cache: 'false'
       - name: Check the independent statement on the repository toolchain
         run: lake build LaverReflectionChallenge
-      - name: Prepare the sandboxed comparator
-        run: |
-          set -euo pipefail
-          if ! command -v bwrap >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y bubblewrap
-          fi
-          elan toolchain install leanprover/lean4:v4.35.0-rc3
-      - name: Test the comparator with three disposable candidates
-        run: python3 src/Challenge/test_comparator.py --control
+      - name: Compare the fixtures and reject the open proof
+        uses: ./.github/actions/compare
+        with:
+          mode: fixtures

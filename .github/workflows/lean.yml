@@ -100,13 +100,9 @@ jobs:
       - name: Compare the final solution with the independent statement
         id: comparator
         if: (github.event_name != 'push' || !startsWith(github.ref, 'refs/heads/ltf/')) && hashFiles('src/Solution/LaverReflectionSolution.lean') != ''
-        run: |
-          set -euo pipefail
-          test -s src/Challenge/comparator.json
-          sudo apt-get update -qq
-          sudo apt-get install -y bubblewrap
-          elan toolchain install leanprover/lean4:v4.35.0-rc3
-          lake +leanprover/lean4:v4.35.0-rc3 comparator --config src/Challenge/comparator.json
+        uses: ./.github/actions/compare
+        with:
+          mode: solution
       - name: Record the fully checked revision
         if: success() && steps.joint.outcome == 'success' && steps.audit.outcome == 'success'
         id: ledger

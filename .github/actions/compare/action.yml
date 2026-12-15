@@ -1,0 +1,32 @@
+name: Compare Lean exports
+description: Verify the theorem, its definitions and the axiom whitelist without a second kernel pass.
+inputs:
+  mode:
+    required: true
+    description: fixtures or solution
+runs:
+  using: composite
+  steps:
+    - name: Check out the official declaration exporter for Lean 4.34
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      with:
+        repository: leanprover/lean4export
+        ref: 076e8e57707e813375e8f9da8bf989799ace9680 # v4.34.0
+        path: .lake/compare-exporter
+        persist-credentials: false
+    - name: Prepare the exporter and Lake comparison library
+      shell: bash
+      run: |
+        set -euo pipefail
+        if ! command -v bwrap >/dev/null; then
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap
+        fi
+        profile="$(cat lean-toolchain)"
+        (cd .lake/compare-exporter && lake "+$profile" build lean4export)
+        elan toolchain install leanprover/lean4:v4.35.0-rc3
+    - name: Check fresh exports against the independent target
+      shell: bash
+      env:
+        MODE: ${{ inputs.mode }}
+      run: python3 ci/compare.py "$MODE"
