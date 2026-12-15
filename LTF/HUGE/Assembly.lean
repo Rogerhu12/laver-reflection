@@ -1,5 +1,6 @@
 import LTF.Transfer.Slots
-import LTF.HUGE.Theory
+import LTF.HUGE.Decode
+import LTF.B.FromTape.Source
 
 /-! The two comparison proofs are independent mathematical inputs.
 The reflection corollary uses the existing closed PA equivalence. -/
@@ -9,14 +10,17 @@ open LaverReflection (prfTE)
 open LTF.Transfer
 open LTF.A.Model
 
+theorem pureAligned : Aligned prfTE := by
+  apply tapeAligned (R := LaverReflection.proofRule)
+  intro A _ e f b l c i r
+  exact (B.FromTape.Source.rule_iff (Sequence.stack e b l c i r)).trans
+    (Rows.decodesPure (Sequence.stack f b l c i r)).symm
+
 theorem schemeAligned : Aligned prfHuge := by
   apply tapeAligned (R := hugeRule)
-  refine pairRows (U := choiceRow) (proofParts (R := hugeTheorem) ?_) ?_
-  · intro A _ e f b l c i r
-    simp only [hugeTheorem, Sequence.e_some, Sequence.e_and, Sequence.e_or, Sequence.e_eq]
-    rfl
-  · intro A _ e f b l c i r
-    exact Iff.rfl
+  intro A _ e f b l c i r
+  exact (Rows.Five.decodes_H (Sequence.stack e b l c i r)).trans
+    (Rows.decodes_H (Sequence.stack f b l c i r)).symm
 
 def Measures := PA (EquivAr prfHuge prfPlus)
 def ChoiceRemoval := PA (EquivAr prfPlus prfTE)

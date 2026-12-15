@@ -86,7 +86,7 @@ private theorem firstFive (r : M) : Supported (fun P => initial (refs P) r) := b
   unfold initial
   repeat' first
     | apply fixed | apply either | apply both | (apply witness; intro)
-    | apply wf | apply absent | apply replacementRow | apply closeRow | apply numeral
+    | apply wf | apply absent | apply replacementRow | apply closeRow | apply numeral | apply atom
 
 private theorem last (I : SchemeData M) (q : M) :
     Supported (fun P => inference I (refs P) q) := by

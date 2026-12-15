@@ -172,6 +172,91 @@ theorem decodes_H : Decodes hugeRule (measures : SchemeData M) := by
   simp only [hugeRule, e_or, read_wf, read_absent, read_replace, read_closure,
     read_numeral, read_H, read_ac, row, initial, or_assoc] <;> rfl
 
+theorem decodesPure (e : Fin 8 → M) :
+    E e (proofRule (Sequence.prior (slot 3) (slot 5) (slot 6)) (slot 7)) ↔
+      Step (H.Seen (e 4) (e 2) (e 1)) (e 0) := by
+  change E e (proofRule references (slot 7)) ↔ _
+  simp only [proofRule, e_or, read_wf, read_absent, read_replace,
+    read_closure, read_numeral, read_E, Step, TheoremRow, inference, Scheme,
+    ax, embeddings, asserts, true_and] <;> rfl
+
+namespace Five
+private def references : LaverReflection.Prior := fun k xs =>
+  someLt (slot 8) fun j => digit (slot 5) (slot 7) j (tag k xs)
+
+private def prior (e : Fin n → M) : H.Prior M :=
+  H.Seen (V e (slot 5)) (V e (slot 7)) (V e (slot 8))
+
+private theorem read_wf (e : Fin 10 → M) :
+    E e (wfRule references (slot 9)) ↔
+      ∃ p h, V e (slot 9) = H.pack 0 [p,h] ∧ WF (prior e) p h := by
+  simp only [wfRule, row₂, two, isAtom, references, someLt, digit,
+    e_some, e_and, e_or, e_eq, e_lt] <;> rfl
+
+private theorem read_absent (e : Fin 10 → M) :
+    E e (absentRule references (slot 9)) ↔
+      ∃ p x, V e (slot 9) = H.pack 1 [p,x] ∧ Absent (prior e) p x := by
+  simp only [absentRule, row₂, two, isAtom, references, someLt, digit,
+    e_some, e_and, e_or, e_not, e_eq, e_lt] <;> rfl
+
+private theorem read_replace (e : Fin 10 → M) :
+    E e (replaceRule references (slot 9)) ↔
+      ∃ p x y q, V e (slot 9) = H.pack 2 [p,x,y,q] ∧ Replace (prior e) p x y q := by
+  simp only [replaceRule, row₄, four, three, two, replaceName, references, someLt, digit,
+    e_some, e_and, e_or, e_not, e_eq, e_lt] <;> rfl
+
+private theorem read_closure (e : Fin 10 → M) :
+    E e (closureRule references (slot 9)) ↔
+      ∃ p h q, V e (slot 9) = H.pack 3 [p,h,q] ∧ Closure (prior e) p h q := by
+  simp only [closureRule, row₃, three, two, references, someLt, digit,
+    e_some, e_and, e_or, e_eq, e_lt] <;> rfl
+
+private theorem read_numeral (e : Fin 10 → M) :
+    E e (numeralRule references (slot 9)) ↔
+      ∃ m x p, V e (slot 9) = H.pack 4 [m,x,p] ∧ Numeral (prior e) m x p := by
+  simp only [numeralRule, row₃, three, two, references, someLt, digit,
+    e_some, e_and, e_or, e_eq, e_lt] <;> rfl
+
+private theorem read_logical (e : Fin 11 → M) :
+    E e (logical references (slot 10)) ↔ Logical (prior e) (V e (slot 10)) := by
+  simp only [logical, four, three, two, references, someLt, digit,
+    e_some, e_and, e_or, e_eq, e_lt] <;> rfl
+
+private theorem read_zf (e : Fin 11 → M) :
+    E e (zfAxiom references (slot 10)) ↔ ZF (prior e) (V e (slot 10)) := by
+  rw [zfAxiom, e_or, read_fixed]
+  simp only [two, references, someLt, digit, e_some, e_and, e_or, e_eq, e_lt,
+    v_plus, v_times, v_power, v_inc, v_num, v_cons, v_tag, List.map_cons, List.map_nil,
+    v_separation, v_replacement] <;> rfl
+
+private theorem read_measures (e : Fin 11 → M) :
+    E e (hugeInstance references (slot 10)) ↔ ax measures (prior e) (V e (slot 10)) := by
+  simp only [hugeInstance, two, references, someLt, digit, e_some, e_and, e_eq, e_lt,
+    m_exist, m_conj, m_measure] <;> rfl
+
+private theorem read_ac (e : Fin 10 → M) :
+    E e (Transfer.choiceRow references (slot 9)) ↔
+      V e (slot 9) = H.pack 5 [ac] ∧ ∃ h, prior e 0 [ac,h] := by
+  simp only [Transfer.choiceRow,e_and,e_eq,e_some,references,someLt,digit,e_lt,
+    v_plus,v_times,v_power,v_inc,v_num,v_cons,v_tag,List.map_cons,List.map_nil,m_choice] <;> rfl
+
+private theorem read_H (e : Fin 10 → M) :
+    E e (hugeTheorem references (slot 9)) ↔
+      ∃ q, V e (slot 9) = H.pack 5 [q] ∧ inference measures (prior e) q := by
+  simp only [hugeTheorem, e_some, e_and, e_or, e_eq, read_logical, read_zf, read_measures]
+  simp only [two, references, someLt, digit, e_some, e_and, e_eq, e_lt] <;> rfl
+
+theorem decodes_H : ∀ e : Fin 10 → M,
+    E e (hugeRule (Sequence.prior (slot 5) (slot 7) (slot 8)) (slot 9)) ↔
+      row measures (Sequence.Seen (e 4) (e 2) (e 1)) (e 0) := by
+  intro e
+  change E e (hugeRule references (slot 9)) ↔ _
+  simp only [hugeRule, e_or, read_wf, read_absent, read_replace, read_closure,
+    read_numeral, read_H, read_ac, row, initial, or_assoc] <;> rfl
+
+end Five
+
+#print axioms Five.decodes_H
 #print axioms decodes_E
 #print axioms decodes_H
 end LTF.HUGE.Rows
