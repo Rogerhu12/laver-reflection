@@ -1,5 +1,6 @@
 import LTF.DESCENT.ProbeBack
 import LTF.DESCENT.SampleBuild
+import LTF.DESCENT.SampleDef
 
 namespace LTF.DESCENT.Digit
 open LTF.A.Model LTF.TOP3.Command
@@ -45,13 +46,13 @@ theorem charge (c : Chain T h H l X) (g : Graded P raw rank s) (p : Env.Finite P
   let Q := probe K tbl hd pos room width
   refine ⟨extra c g p base positive width hd Q,?_⟩
   intro n u w o last sc init tasks
-  have a : Initial o := init.1
+  have a : LTF.RULES.LongTrial.Number.Initial o := init.1
   have b : Pin K o := init.2
   have h (i : M) (l : lt i k) : stamp c.series g p d pos hr i o := (tasks i l).1
   have paid (i : M) (l : lt i k) : Paid (requests M) pos i o := (h i l).1
   obtain ⟨f,m⟩ := Readout.sampled sc a paid
   exact ⟨f,forward sc b a high h,
-    back sc a paid (fun i l => (h i l).2.1) (fun i l => (tasks i l).2),m⟩
+    back (w₁ := w) (w₂ := o) (w₃ := last) sc a paid (fun i l => (h i l).2.1) (fun i l => (tasks i l).2),m⟩
 
 #print axioms observationsDef
 #print axioms charge

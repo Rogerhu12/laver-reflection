@@ -18,8 +18,8 @@ variable (J : Core L p d k v hd) (A : Extra L p d k v hd)
 
 def priced (n : M) (w z : Site L p d) := Pinned.Step (mul (num 11) n) w z
 
-def initial := J.init.both A.init
-def pledge (i : M) := (J.post i).both (A.post i)
+noncomputable def initial := J.init.both A.init
+noncomputable def pledge (i : M) := (J.post i).both (A.post i)
 def voted (i : M) (w : Site L p d) :=
   pledge J A i w ∧ yes (tests L (Env.slots p d) v hd) i w.point
 def refused (i : M) (w : Site L p d) :=

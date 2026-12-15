@@ -22,8 +22,8 @@ theorem readBoundGuard {v : M} (test : Test w R v) (d e : M) (x : X)
     have h := lt_succ_self d
     rw [id] at h
     exact lt_irrefl _ h
-  change w.reads (Binders.conj (Binders.natGuard (add d (num 3)))
-    (Binders.bin 1 (high d) (high (S d)))) (w.put e (high d) x) ↔ _
+  change w.reads (LTF.H6.Binders.conj (LTF.H6.Binders.natGuard (add d (num 3)))
+    (LTF.H6.Binders.bin 1 (high d) (high (S d)))) (w.put e (high d) x) ↔ _
   rw [w.readAnd,w.readNat]
   change (InOmega w.mem (w.value (w.put e (high d) x) (high d)) ∧
     w.reads (bin 1 (high d) (high (S d))) (w.put e (high d) x)) ↔ _

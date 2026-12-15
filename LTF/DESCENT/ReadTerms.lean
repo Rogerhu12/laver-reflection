@@ -21,6 +21,13 @@ theorem right (h : le d j) : Fresh d (S (S j)) (high (S j)) :=
   ⟨S j,rfl,le_of_lt (lt_of_le_of_lt h (lt_succ_self j)),lt_succ_self _⟩
 
 
+private theorem graphVar (w : World M X) {i l z e x : M} (hx : Gets e i x) :
+    Graph w (bin 0 (high l) z) e (add l (S i)) z x := by
+  intro g hg
+  change w.reads (LTF.H6.Binders.bin 0 (high l) z) g ↔ _
+  rw [w.readEq,hg i l x rfl hx]
+  exact eq_comm
+
 theorem varRule (i l j z : M) :
     T.TermAt (node 0 i (num 0)) (add l (S i)) j z (bin 0 (high l) z) := by
   refine ⟨BoundedReading.varRule blankLaws i l j z,?_⟩
@@ -34,10 +41,7 @@ theorem varRule (i l j z : M) :
     subst t
     obtain ⟨v,hv⟩ := get_of_drop atLen low
     exact ⟨v,h _ low _ _ hx hv,leaf (x := i) (fun _ => .inr (.inl ⟨rfl,hv⟩))⟩
-  · intro g hg
-    change L.world.reads (Binders.bin 0 (high l) z) g ↔ _
-    rw [L.world.readEq,hg i l x rfl hx]
-    exact eq_comm
+  · exact graphVar L.world hx
 
 theorem zeroRule (d j z : M) :
     T.TermAt (node 1 (num 0) (num 0)) d j z (emptyAt z) := by
