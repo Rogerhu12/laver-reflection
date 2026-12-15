@@ -28,7 +28,8 @@ private theorem changedClause
     (yes : Truncate.Read P head updated)
     (no : ¬ Truncate.Read P tail updated) :
     Runs B.Raw.free (pair name (atom 3 head tail)) (num 1) := by
-  by_contra notFree
+  apply Classical.byContradiction
+  intro notFree
   have absent := RawTree.absentOfNotFree notFree
   obtain ⟨i,a,shape,wf⟩ := law.universalHead
   have headWF : WF head := shape.symm ▸ RawTree.wfAllIntro i wf
@@ -160,7 +161,8 @@ theorem Candidate.counterTargetDepends
   have self := candidate.sourceSelf source built within atBottom large
     earlier atWindow origin head rank typed small
   have yes := (Truncate.implication (terminalDefined z) a d env).mp self condition
-  by_contra notFree
+  apply Classical.byContradiction
+  intro notFree
   have absent := RawTree.absentOfNotFree notFree
   exact counter ((Truncate.fresh (P := Terminal z) formed absent next.1).mp yes)
 

@@ -1,4 +1,5 @@
 import LTF.RULES.KeyAgreement
+import LTF.RULES.KeyShape
 import LTF.H6.Tower
 
 /-! Actual free parameters survive equal value keys. The inverse

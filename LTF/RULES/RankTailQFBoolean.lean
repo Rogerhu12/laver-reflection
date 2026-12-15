@@ -272,7 +272,7 @@ theorem valueCopy (member : Form c) (same : Copy.Same e f) :
   obtain ⟨target,right⟩ := Key.total f c (num 0)
   have equal := Key.agreement (formed member) (fun _ => Iff.rfl)
     (fun j _ _ z => same j z) left right
-  rw [OldKeyReading.readAt left,OldKeyReading.readAt right,equal]
+  exact valueSameKey left (equal.symm ▸ right)
 
 theorem valueSubstitution (member : Form a) (safe : Safe x y a)
     (run : Subst x y a d) (relation : SubstitutionEnv.Replaces x y e f) :
@@ -280,7 +280,7 @@ theorem valueSubstitution (member : Form a) (safe : Safe x y a)
   obtain ⟨source,left⟩ := Key.total f a (num 0)
   obtain ⟨target,right⟩ := Key.total e d (num 0)
   have equal := Key.substituted (formed member) safe run relation left right
-  rw [OldKeyReading.readAt left,OldKeyReading.readAt right,equal]
+  exact valueSameKey left (equal.symm ▸ right)
 
 theorem originalSubstitution (member : Form a) (safe : Safe x y a)
     (run : Subst x y a d) (relation : SubstitutionEnv.Replaces x y e f)
