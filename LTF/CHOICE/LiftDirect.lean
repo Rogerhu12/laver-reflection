@@ -59,8 +59,8 @@ theorem Direct.short (a : F.Direct S β)
     (large : ∀ {H : (F.side i).Cond → Prop} (C : (F.side i).Context H),
       ∀ x, r x β → C.mem (C.check S x) (C.eval d))
     (h : Needed P D.image i.val) : Nonempty (F.PrefixBound S i d) := by
-  obtain ⟨θ,k⟩ := a.high h
-  refine ⟨⟨a.lower θ,a.code θ,a.left θ,a.fixed k,?_⟩⟩
+  obtain ⟨θ,k⟩ := a.high (i := i) h
+  refine ⟨⟨a.lower θ,a.code θ,a.left θ,a.fixed (i := i) k,?_⟩⟩
   intro H C
   exact (a.small θ).above (F.route i) C (large C)
 

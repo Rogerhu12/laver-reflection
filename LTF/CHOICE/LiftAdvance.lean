@@ -64,6 +64,7 @@ structure Coordinate (S : Base r) (A : Parameters X) (i : Sites r tail) where
   d : X
   k : X
   w : X
+  level : X
   params : Params A r i.val d k w
   regular : ∀ {H : (F.side i).Cond → Prop} (C : (F.side i).Context H),
     Regular C.mem (C.eval d)

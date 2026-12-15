@@ -24,6 +24,12 @@ def Extra (r : X → X → Prop) (old tail y : X) :=
 def Bounded (r : X → X → Prop) (tail y b : X) :=
   ∃ a, r a b ∧ ∀ i, r i b → r i tail → ∀ n, Reads r y i n → r i a
 
+def Level (r : X → X → Prop) (pool base n : X) :=
+  ∀ z, r z n → ∃ x p, r x pool ∧ r p base ∧ OP r x p z
+
+def Low (g : ∀ i, F.Coordinate S A i) (y : X) :=
+  ∀ (i : Sites r tail) n, Reads r y i.val n → Level r (g i).level (F.side i).base n
+
 def Valid (g : ∀ i, F.Coordinate S A i) (y : X) :=
   ∀ (i : Sites r tail) n, Reads r y i.val n → ∀ {H : (F.side i).Cond → Prop} (C : (F.side i).Context H),
     Condition C.mem (C.eval (g i).d) (C.eval (g i).k) (C.eval (g i).w) (C.eval n)
@@ -32,8 +38,9 @@ structure Admission (g : ∀ i, F.Coordinate S A i) (direct : X → Prop) : Prop
   apart : ∀ p : P.Cond, Apart r p.val tail
   regular : ∀ b, direct b → Ordinal r b ∧ RegularOn r P.base b
   support : ∀ b, direct b → ∀ t : L.Cond, Bounded r tail t.val b
+  low : ∀ t : L.Cond, F.Low g t.val
   accept : ∀ (p : P.Cond) y, Extra r p.val tail y →
-    (∀ b, direct b → Bounded r tail y b) → F.Valid g y →
+    (∀ b, direct b → Bounded r tail y b) → F.Low g y → F.Valid g y →
     ∃ q : L.Cond, q.val = y ∧ σ.down q = p
 
 theorem extra (s : Sets r) (B : Construction D A old.val tail y)
@@ -66,6 +73,15 @@ theorem bounded (d : F.Admission g direct) (B : Construction D A old.val tail y)
   intro i a h n w
   exact k i a ((s i).mpr ⟨h,(B.join.entry (d.apart old) h w).1⟩)
 
+theorem low (d : F.Admission g direct) (B : Construction D A old.val tail y) :
+    F.Low g y := by
+  intro i n h z m
+  obtain ⟨p,x,⟨a,_,v,⟨_,_,u,w,k,_,l,b⟩,s,_,⟨z',e,o⟩,_⟩,f⟩ :=
+    ((B.join.entry (d.apart old) i.property h).2 z).mp m
+  rw [← (F.image ⟨u,k⟩ w).mp l] at b
+  obtain ⟨x',p',mx,_,q⟩ := d.low (j ⟨u,k⟩) i v b z' e
+  exact ⟨x,p,by rwa [(op_unique o q).1],((B.raw i.property (F.route i)).member p).mp a,f⟩
+
 theorem valid (g : ∀ i, F.Coordinate S A i) (B : Construction D A old.val tail y)
     (e : Apart r old.val tail) : F.Valid g y := by
   intro i n h H C
@@ -75,7 +91,7 @@ theorem acceptGraph (d : F.Admission g direct) (p : P.Cond) :
     ∃ q : L.Cond, σ.down q = p ∧ Nonempty (Construction D A p.val tail q.val) := by
   obtain ⟨y,⟨B⟩⟩ := build S.toSets D A p.val tail
   obtain ⟨q,h,k⟩ := d.accept p y (extra (old := p) S.toSets B (d.apart p)) (F.bounded (old := p) d B)
-    (F.valid (old := p) g B (d.apart p))
+    (F.low (old := p) d B) (F.valid (old := p) g B (d.apart p))
   subst y
   exact ⟨q,k,⟨B⟩⟩
 
