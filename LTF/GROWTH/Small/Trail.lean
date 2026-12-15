@@ -47,7 +47,8 @@ theorem trace (d : Definable₂ R) (f : Definable₂ (fun i x => F i = x))
     unfold Trail Digit S
     definable
   have df : Definable A :=
-    dp_all (dp_imp (app₂ f (dt_var 1) (dt_var 0)) (app₂ ta (dt_var 1) (dt_var 0)))
+    dp_all (dp_imp (app₂ (R := fun i x => F i = x) f (dt_var 1) (dt_var 0))
+      (app₂ (R := fun i x => Trail R i (F (num 0)) x) ta (dt_var 1) (dt_var 0)))
   refine reach df ?_ ?_ (le_refl n) _ rfl
   · intro u hu
     change F (num 0) = u at hu

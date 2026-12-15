@@ -47,7 +47,7 @@ theorem threeOfStretch (h : Stretch C t t) (u : lt (num 0) t) :
     have lo := le_trans (succ_le_of_lt l) (val2_bound ..)
     obtain ⟨b,r⟩ := (val2_spec lo a).mp (succ_le_of_lt l)
     obtain ⟨v,d⟩ := pow_multiple (succ_le_of_lt u)
-    rw [r,d,← numeral 0,show P (num 1 : M) = num 2 from (num_pow 2 1).symm] at e
+    rw [r,d,← numeral 0,show pow (num 2 : M) (num 1) = num 2 from (num_pow 2 1).symm] at e
     exact oddEven b v e.symm
   exact ⟨a,q,(h _ e.symm _ (zero_le _)).trans (add_zero _),h _ e.symm _ (le_refl _)⟩
 
