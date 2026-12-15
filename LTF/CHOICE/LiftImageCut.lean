@@ -45,6 +45,7 @@ theorem square {Q : Poset r} {π : Projection Q.order P.order} {φ : Q.Cond → 
   obtain ⟨z,hz,k⟩ := height
   apply Subtype.ext
   apply (target (E.image x)).unique S
+  change Stock.Trim r β (F x.val) (φ (π.down x)).val
   rw [prior,← k]
   change Stock.Trim r (J z) (F x.val) (F (π.down x).val)
   rw [← ha,← hb,E.original,E.original]

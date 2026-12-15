@@ -31,8 +31,10 @@ theorem limitWith (ord : ∀ b, r b D.direct → Ordinal r b) (e : r D.tail D.di
   · intro i x y
     have h := Classical.choose_spec (codes i)
     apply (h x.val y x.property).trans
-    exact ⟨fun k => (F.toFamily.trimmed i x).unique B.sets k,
-      fun l => l ▸ F.toFamily.trimmed i x⟩
+    refine ⟨fun k => (F.toFamily.trimmed i x).unique B.sets k,?_⟩
+    intro l
+    rw [← l]
+    exact F.toFamily.trimmed i x
   · exact F.toFamily.trimmed
   · exact fun i x => (F.toFamily.carrier _).mpr ((F.initial ord).full i (F.toFamily.cut i x))
   · intro x
@@ -42,13 +44,13 @@ theorem limitWith (ord : ∀ b, r b D.direct → Ordinal r b) (e : r D.tail D.di
       intro z
       refine ⟨fun k => ⟨k,?_⟩,And.left⟩
       rcases (B.extra x).2.1 z k with b|⟨j,n,l,o⟩
-      · exact (zero _ _ b).elim
+      · exact (zero (B.head x) z b).elim
       exact ⟨j,n,w j l l n ⟨z,k,o⟩,o⟩
     exact ⟨i,(F.toFamily.trimmed i x).unique B.sets h⟩
   intro x i n m k l
   obtain ⟨z,u,g⟩ := k
   rcases (B.extra x).2.1 z u with h|⟨j,v,b,o⟩
-  · exact (zero _ _ h).elim
+  · exact (zero (B.head x) z h).elim
   have h : r i D.tail := by rwa [(op_unique g o).1]
   exact (B.extra x).2.2 i h n m ⟨z,u,g⟩ l
 
