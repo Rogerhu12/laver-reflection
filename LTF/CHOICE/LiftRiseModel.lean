@@ -6,9 +6,9 @@ namespace LTF.CHOICE.Lift
 open LTF.G
 variable {X : Type} {r : X → X → Prop} {P L : Poset r}
   {π : Projection P.order L.order} {S : Base r} {cut : X}
-  {H : P.Cond → Prop} {G : L.Cond → Prop} {C : P.Context H}
+  {H : P.Cond → Prop} {G : L.Cond → Prop}
 open Collapse
-variable {d k l pool n m i e : X}
+variable {d k l pool i : X}
 variable {ν : X}
 
 namespace Rise
