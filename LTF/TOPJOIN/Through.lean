@@ -17,7 +17,7 @@ structure Through (T : Table s t) (u j k : M) : Prop where
 namespace Through
 
 theorem self (T : Table s t) (u j : M) : Through T u j j :=
-  ⟨rfl,fun _ => Residue.self ..⟩
+  ⟨rfl,fun _ _ _ => rfl⟩
 
 theorem symm (e : Through T u j k) : Through T u k j := by
   refine ⟨e.top.symm,fun x => ?_⟩
@@ -42,7 +42,7 @@ theorem equal (law : ∀ x, T.star j x = T.star k x) (u : M) : Through T u j k :
   refine ⟨?_,fun x => ?_⟩
   · exact congrArg (val2 s) (law (pow (num 2) u))
   rw [law]
-  exact Residue.self ..
+  exact fun _ _ => rfl
 
 theorem compose (e : Through T u j k) (f : Through T (T.action j u) p q)
     (g : Compose T p j a) (m : Compose T q k b) : Through T u a b := by
