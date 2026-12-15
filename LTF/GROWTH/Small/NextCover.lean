@@ -19,7 +19,7 @@ theorem predTwo (u : lt (num 1) n) : ∃ a, S (S a) = P n := by
     rw [← r]
     exact zero_lt_succ _
   obtain ⟨a,w⟩ := pos_is_succ p
-  exact ⟨a,by rw [v,w]⟩
+  exact ⟨a,(congrArg S w).symm.trans v.symm⟩
 
 theorem coversSquare (small : Covers C (P i)) (scale : Scaling C (P i))
     (q : lt (num 1) (P i)) (top : lt (mul (P i) (P i)) s) :
