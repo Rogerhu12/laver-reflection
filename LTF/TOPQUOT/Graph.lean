@@ -32,14 +32,14 @@ theorem mergedGraph (g : Graph r h v e) (L : Base r) {j : L.World → L.World}
     (square : ∀ x, L.cls (h x) = j (L.cls x)) : Graph L.mem j (L.cls v) (L.cls e) where
   total := by
     intro X hx
-    obtain ⟨x,hx,rfl⟩ := L.mem_cls.mp hx
-    obtain ⟨p,hp,m⟩ := g.total _ hx
+    obtain ⟨x,hx0,rfl⟩ := L.mem_cls.mp hx
+    obtain ⟨p,hp,m⟩ := g.total _ hx0
     rw [← square]
     exact ⟨_,L.edge hp,L.op m⟩
   sound := by
     intro P hp
-    obtain ⟨p,hp,rfl⟩ := L.mem_cls.mp hp
-    obtain ⟨x,hx,m⟩ := g.sound p hp
+    obtain ⟨p,hp0,rfl⟩ := L.mem_cls.mp hp
+    obtain ⟨x,hx,m⟩ := g.sound p hp0
     refine ⟨_,L.edge hx,?_⟩
     rw [← square]
     exact L.op m

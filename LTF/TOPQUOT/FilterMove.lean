@@ -48,6 +48,7 @@ end
 namespace Data
 variable {w : World M X} {h : X → X} (L : Data w)
 
+include L in
 theorem uniqueKeep {a x : X} (s : Slicing w) (m : Keeps (w := w) a x) :
     x = (keep s a).val :=
   L.ext _ _ (fun z => (m z).trans (keeps s a z).symm)
