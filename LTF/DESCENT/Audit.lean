@@ -1,4 +1,16 @@
 import LTF.DESCENT.Objects
+import LTF.DESCENT.TrialMap
+import LTF.DESCENT.TrialProject
+import LTF.DESCENT.TrialInstall
+import LTF.DESCENT.TrialQueue
+import LTF.DESCENT.TrialOffer
+import LTF.DESCENT.TrialRows
+import LTF.DESCENT.TrialBook
+import LTF.DESCENT.TrialPay
+import LTF.DESCENT.TrialLogic
+import LTF.DESCENT.TrialLogicDef
+import LTF.DESCENT.TrialTrace
+import LTF.DESCENT.TrialRaw
 import LTF.DESCENT.Fixed
 import LTF.DESCENT.Schemes
 import LTF.DESCENT.Context
