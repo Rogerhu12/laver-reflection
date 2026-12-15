@@ -44,6 +44,32 @@ The following names expose the conjuncts separately.
 | Bound for all bounded matrices | [LTF.Transfer.boundedWitness](Growth.lean) |
 | Full computation and unique output | [LTF.Transfer.totalProgram](Growth.lean) |
 
+## Starting with an input
+
+[Applications.lean](Applications.lean) derives `LTF.Transfer.fromInputs`.
+It includes the statement above and lets the caller start before
+substitution or translation.
+
+* [Sentences](Inputs.lean). The [grammar](Language/Syntax.lean) checks
+  variable scope and the arithmetic constructors 0 through 14. Its
+  rows contain no translation. PA proves that every closed sentence
+  has a unique translation and compares the three proof predicates
+  on this one code. The original compressed existential block has
+  its own translation clause in the reflection proof.
+* [Matrices](MatrixInput.lean). Start with a bounded matrix and
+  a parameter list of the right length. PA produces the substitution
+  trace and translated totality sentence, preserving the witness
+  and input slots. Under LT a proof in any of the three theories
+  yields totality and the single-threshold witness bound.
+* [Programs](ProgramInput.lean). Start with the program number alone.
+  PA substitutes it above output, record and input. With LT and
+  a proof in any of the three theories the result bounds the complete
+  record for the original input and determines the unique output.
+
+The [existence proofs](Language/Complete.lean) work in arbitrary
+PA models, including for nonstandard codes and parameter lists.
+They need neither LT nor a proof of totality.
+
 ## Five mathematical inputs
 
 | Input | Source | Role |
