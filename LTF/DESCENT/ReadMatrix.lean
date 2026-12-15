@@ -24,7 +24,7 @@ theorem eqRule
   obtain ⟨w,hw,ew⟩ := r₂ n hn
   have comp := T.compare k u hu x y ix iy hx.1 hy.1 v w hv hw
   exact (claimRelationEq L.world d e p q x y s t g hg).trans
-    ((T.calc.equal x y hx hy).trans (comp.1.trans
+    ((T.arith.equal x y hx hy).trans (comp.1.trans
       ((eqCell ev ew).truth.symm.trans (f n hn).symm)))
 
 theorem memRule
@@ -41,7 +41,7 @@ theorem memRule
   obtain ⟨w,hw,ew⟩ := r₂ n hn
   have comp := T.compare k u hu x y ix iy hx.1 hy.1 v w hv hw
   exact (claimRelationMem L.world d e p q x y s t g hg).trans
-    ((T.calc.less x y hx hy).trans (comp.2.trans
+    ((T.arith.less x y hx hy).trans (comp.2.trans
       ((ltCell ev ew).truth.symm.trans (f n hn).symm)))
 
 theorem impRule (l : T.Matrix a d p) (r : T.Matrix b d q) :

@@ -26,7 +26,7 @@ theorem ordered (hi : lt i k) (hj : lt j k) (a : J u i n) (b : J u j m) :
     exact h
   exact fun h => ⟨n,a,h⟩
 
-theorem label {i : M} (hi : lt i k) (h : R i block) : ∃ n, J u i n :=
+theorem label {i : M} (hi : lt i k) (h : R i RULES.LongTrial.Number.block) : ∃ n, J u i n :=
   (s.block _ hi).mp h
 
 theorem applied {t : M} (a : J u i n) (b : J u j m)

@@ -49,7 +49,7 @@ theorem family (p : Env.Finite P b) (low : le U E) :
     exact ⟨w,m,P.extend t (T.act_mono low) m⟩
   congr := by
     rintro j k z _ v e ⟨_,m,a⟩
-    exact ⟨v,by rw [← e _ (le_refl _)]; exact m,by rw [← e _ low]; exact a⟩
+    exact ⟨v,by rw [← e.top]; exact m,by rw [← e.atCoord _ low]; exact a⟩
   move := by
     rintro j q k z w t m ⟨v,_,o⟩
     have lim := lt_of_le_of_lt (T.act_mono low) m

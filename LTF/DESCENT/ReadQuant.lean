@@ -99,8 +99,8 @@ theorem allRule
   intro e he g hg
   obtain ⟨x,hx,fx,s⟩ := l.2 e he (right (le_refl _))
   have read := claimBoundAll L.world d p q e x (fun y => T.F b (pair y e))
-    (guardTest T.calc hx) he.1 s
-    (fun y hy => r.2 _ (he.extend (T.calc.down x y hx hy))) g hg
+    (guardTest T.arith hx) he.1 s
+    (fun y hy => r.2 _ (he.extend (T.arith.down x y hx hy))) g hg
   exact read.trans (T.boundedAll he hx fx r).symm
 
 theorem exRule
@@ -110,8 +110,8 @@ theorem exRule
   intro e he g hg
   obtain ⟨x,hx,fx,s⟩ := l.2 e he (right (le_refl _))
   have read := claimBoundEx L.world d p q e x (fun y => T.F b (pair y e))
-    (guardTest T.calc hx) he.1 s
-    (fun y hy => r.2 _ (he.extend (T.calc.down x y hx hy))) g hg
+    (guardTest T.arith hx) he.1 s
+    (fun y hy => r.2 _ (he.extend (T.arith.down x y hx hy))) g hg
   exact read.trans (T.boundedEx he hx fx r).symm
 
 #print axioms allRule

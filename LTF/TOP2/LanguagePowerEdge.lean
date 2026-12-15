@@ -51,8 +51,9 @@ theorem pushStar (g : Graded P raw rank s) (p : Env.Finite P b)
   have e : lt (T.action k U) s := by rw [t.action]; exact small
   rw [P.mul (oldOk g a) (w.lift base j) r l d,P.mul (oldOk g a) r w t e]
   apply (restrictedLocal g p).congr a (l.row (w.lift base j) r) (t.row r w) d
-  intro m _
-  rw [l.action,t.action,T.act_intertwine]
+  apply Through.equal
+  intro m
+  rw [l.law,t.law,T.ld j q m]
 
 #print axioms clip
 #print axioms alter

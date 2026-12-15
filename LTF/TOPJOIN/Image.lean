@@ -1,6 +1,6 @@
-import LTF.TOP3.EnvSlots
 import LTF.TOPJOIN.Moving
 import LTF.TOPJOIN.Transport
+import LTF.TOP3.EnvSlots
 
 /-! An installed image keeps a support for its source. This support
 may be much smaller than the time of the current assignment. -/

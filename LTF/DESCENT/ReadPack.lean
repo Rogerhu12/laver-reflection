@@ -67,7 +67,7 @@ theorem packSlots (C : L.Calculation A) {t g : M} (words : L.world.Words t g) :
   let R := fun l x => L.Digit A x ∧ L.world.value g (high l) = L.world.read x
   have dr : Definable₂ R := by
     unfold Definable₂ R
-    exact dp_and (app₁ (digitDef L A) (dt_var 0))
+    exact dp_and (app₁ (digitDef L A) (dt_var 1))
       (app₄ (slotDef L.world) (dt_const g) (dt_add (dt_var 0) (dt_const (num 3)))
         (dt_var 1) (dt_const (num 0)))
   have full : ∀ i, lt i t → ∃ x, R i x := by
@@ -98,7 +98,9 @@ theorem packTuple (T : Laws A) {k u e d : M} (h : Names L A e d)
       definable
     apply dp_and
     · unfold Gets
-      repeat' first | apply H.dp_drops | apply dp_ex | apply dt_pair | apply dt_var | apply dt_const
+      apply dp_ex
+      exact dp_and (dp_lt (dt_var 0) (dt_const e))
+        (H.dp_drops (dt_const e) (dt_var 2) (dt_pair (dt_var 1) (dt_var 0)))
     exact dp_bit (dt_const u) (dt_pair (dt_var 0) (dt_var 3))
   have full : ∀ l, lt l d → ∃ v, R l v := by
     intro l hl
@@ -120,7 +122,7 @@ theorem packTuple (T : Laws A) {k u e d : M} (h : Names L A e d)
   exact hyv
 
 structure Bridge {D : Table M} (L : Kit D.raw) (A : D.Arithmetic) extends Laws A where
-  calc : L.Calculation A
+  arith : L.Calculation A
 
 namespace Bridge
 variable (T : Bridge L A)

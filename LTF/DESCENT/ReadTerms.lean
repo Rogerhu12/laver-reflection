@@ -43,7 +43,7 @@ theorem zeroRule (d j z : M) :
     T.TermAt (node 1 (num 0) (num 0)) d j z (emptyAt z) := by
   refine ⟨BoundedReading.zeroRule blankLaws d j z,?_⟩
   intro e _ hz
-  refine ⟨A.zero,T.calc.zero,?_,graphZero L.world L.ambient T.calc.empty hz⟩
+  refine ⟨A.zero,T.arith.zero,?_,graphZero L.world L.ambient T.arith.empty hz⟩
   refine ⟨A.zero,?_⟩
   intro k u hk hu a _
   exact ⟨num 0,T.zero k u hu hk,leaf (x := num 0) (fun _ => .inl ⟨rfl,rfl⟩)⟩
@@ -53,7 +53,7 @@ theorem succRule (h : T.TermAt c d (S j) (high j) p) (z : M) :
   refine ⟨BoundedReading.succRule blankLaws h.1 z,?_⟩
   intro e he hz
   obtain ⟨x,hx,r,g⟩ := h.2 e he ⟨j,rfl,below hz,lt_succ_self _⟩
-  refine ⟨A.succ x,T.calc.succ _ hx,?_,graphSucc L.world L.ambient (T.calc.next _ hx) hz g⟩
+  refine ⟨A.succ x,T.arith.succ _ hx,?_,graphSucc L.world L.ambient (T.arith.next _ hx) hz g⟩
   apply T.lift (T.join r (T.join (T.above x) (T.above (A.succ x))))
   rintro k u hu ⟨f,l,m⟩ a ha
   obtain ⟨v,hv,r⟩ := f a ha
@@ -67,7 +67,7 @@ theorem plusRule
   intro e he hz
   obtain ⟨x,hx,fx,g⟩ := l.2 e he (left (below hz))
   obtain ⟨y,hy,fy,h⟩ := r.2 e he (right (below hz))
-  obtain ⟨digit,law⟩ := T.calc.add x y hx hy
+  obtain ⟨digit,law⟩ := T.arith.add x y hx hy
   refine ⟨A.add x y,digit,?_,graphOperation L.world B.ArithGraph.addition
     (B.ArithGraph.AddGraph L.world.mem) (fun _ => B.ArithGraph.holds_addition (m := 3) 0 1 2)
     law hz g h⟩
@@ -87,7 +87,7 @@ theorem timesRule
   intro e he hz
   obtain ⟨x,hx,fx,g⟩ := l.2 e he (left (below hz))
   obtain ⟨y,hy,fy,h⟩ := r.2 e he (right (below hz))
-  obtain ⟨digit,law⟩ := T.calc.mul x y hx hy
+  obtain ⟨digit,law⟩ := T.arith.mul x y hx hy
   refine ⟨A.mul x y,digit,?_,graphOperation L.world B.ArithGraph.multiplication
     (B.ArithGraph.MulGraph L.world.mem) (fun _ => B.ArithGraph.holds_multiplication (m := 3) 0 1 2)
     law hz g h⟩
@@ -107,7 +107,7 @@ theorem powerRule
   intro e he hz
   obtain ⟨x,hx,fx,g⟩ := l.2 e he (left (below hz))
   obtain ⟨y,hy,fy,h⟩ := r.2 e he (right (below hz))
-  obtain ⟨digit,law⟩ := T.calc.pow x y hx hy
+  obtain ⟨digit,law⟩ := T.arith.pow x y hx hy
   refine ⟨A.pow x y,digit,?_,graphOperation L.world B.ArithGraph.exponentiation
     (B.ArithGraph.PowGraph L.world.mem) (fun _ => B.ArithGraph.holds_exponentiation (m := 3) 0 1 2)
     law hz g h⟩

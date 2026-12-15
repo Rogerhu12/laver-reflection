@@ -16,7 +16,7 @@ private theorem oneName (he : Names L A e d) (hx : L.Digit A x)
     (fx : T.Eval a e x) (hy : D.R y x) (b c : M) :
     ∃ n v j, Drops n d (num 0) ∧ Evaluates a n v ∧ lt j v ∧
       (T.F c e ↔ Holds c n) ∧ (T.F b (pair y e) ↔ Holds b (pair j n)) := by
-  have dy := T.calc.down _ _ hx hy
+  have dy := T.arith.down _ _ hx hy
   obtain ⟨k,u,hu,⟨n,dn,hn⟩,f,g,t,l,m⟩ :=
     T.pick (T.join (T.actual he) (T.join fx (T.join (T.holds he c)
       (T.join (T.holds (he.extend dy) b) (T.join (T.above y) (T.above x))))))
@@ -39,7 +39,7 @@ private theorem someName (he : Names L A e d) (hx : L.Digit A x)
   obtain ⟨v,hv,ev⟩ := f n hn
   obtain ⟨hy,j,_,hj,h⟩ := T.find k u hu t x b e ht l m r s hx.1 n v hn hv
     (hit n v dn ev (g n hn))
-  have hye := he.extend (T.calc.down x y hx hy)
+  have hye := he.extend (T.arith.down x y hx hy)
   have eq := T.truth k u hu b (pair y e) m o _ (extendTuple hn hj)
     ⟨S d,hye.1,fun i hi z hz => (hye.2 _ hi _ hz).1⟩
   refine ⟨y,hy,?_⟩

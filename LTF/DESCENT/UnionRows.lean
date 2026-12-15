@@ -43,8 +43,8 @@ theorem sectionFamily (p : Env.Finite P b) (f : Rows P raw)
   congr := by
     rintro j k x row nxt eq ⟨_,lim,r⟩
     refine ⟨nxt,?_,?_⟩
-    · rwa [← eq i (le_refl _)]
-    rwa [← eq i (le_refl _),← loc.congr ok row nxt lim eq]
+    · rwa [← eq.top]
+    rwa [← eq.top,← loc.congr ok row nxt lim eq]
   move := by
     rintro j q k x row comp lim ⟨prior,small,r⟩
     refine ⟨comp.row row prior,lim,?_⟩
