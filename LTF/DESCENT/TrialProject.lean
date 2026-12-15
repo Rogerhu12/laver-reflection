@@ -100,7 +100,7 @@ theorem readsAt (w : Scene L p d) (low : lt i d) (f : Fits e d) (g : Lookup e i 
 
 theorem atOff (f : Fits e d) (ne : ∀ j, lt j d → ∀ y, Lookup e j y → y ≠ i)
     (c : (Env.edit p d).under i w z) : atEnv e w = atEnv e z := by
-  apply samePoint c.2.1 c.1
+  apply samePoint (w := atEnv e w) (z := atEnv e z) c.2.1 c.1
   apply (projectGood e w.valid).agree (projectGood e z.valid)
   intro j x q
   obtain ⟨y,r⟩ := existsLookup e j
