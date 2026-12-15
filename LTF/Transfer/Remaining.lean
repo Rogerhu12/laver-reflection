@@ -1,5 +1,5 @@
 import LTF.HUGE.Closed
-import LTF.GROWTH.Assembly
+import LTF.GROWTH.Machine
 
 /-! A single interface for the two branches. The first three inputs
 are sufficient for the arithmetic and reflection comparisons. The
@@ -32,6 +32,12 @@ theorem comparison (h : Comparison) : Arithmetic ∧ Reflection := by
 theorem pureGrowth (h : Growth) : PA (GROWTH.Bound LaverReflection.prfTE) :=
   GROWTH.pureBound h.witness h.small
 
+theorem programs (h : Remaining) : PA GROWTH.Machine.programBound := by
+  have e : HUGE.EmbeddingsToMeasures := fun A _ _ => HUGE.Rows.replaceHuge (h.toComparison.seed A)
+  have u : HUGE.MeasuresToEmbeddings := fun A _ _ => HUGE.Rows.replaceEmbedding (h.toComparison.ultrapower A)
+  exact GROWTH.Machine.bound h.toGrowth.witness h.toGrowth.small
+    (HUGE.compareSchemes e u) h.toComparison.choice
+
 theorem assemble (h : Remaining) : Arithmetic ∧ Reflection ∧ WitnessBound := by
   obtain ⟨arith,reflect⟩ := comparison h.toComparison
   exact ⟨arith,reflect,GROWTH.pullback arith (pureGrowth h.toGrowth)⟩
@@ -42,5 +48,6 @@ theorem assemble (h : Remaining) : Arithmetic ∧ Reflection ∧ WitnessBound :=
   PA (GROWTH.Bound HUGE.prfHuge))
 #print axioms comparison
 #print axioms pureGrowth
+#print axioms programs
 #print axioms assemble
 end LTF.Transfer

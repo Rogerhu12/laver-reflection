@@ -43,9 +43,12 @@ No fraction of the proof is inferred from this count.
 | TRANSFER | `witness` | Bound witnesses on all trials at one proof-dependent length |
 | TRANSFER | `small` | Construct sufficiently small trials under LT |
 
-The program corollary is a further deliverable on TRANSFER. The five
-inputs above end at the bounded-matrix estimate. A complete program
-encoding and its verification must be supplied separately.
+[Records.lean](../GROWTH/Records.lean) specializes the estimate to any
+bounded four-slot verifier. [Machine.lean](../GROWTH/Machine.lean) encodes
+register programs and full configurations as digit sequences. The
+conditional program bound uses totality in the form that the output
+is below the record. Determinism and conversion from a totality proof
+with an unbounded output quantifier require their own arguments.
 
 ## Mathematical checks
 
@@ -90,9 +93,7 @@ the pointwise totality statement and the simultaneous bound for all inputs
 up to k. The threshold is chosen before k. Only slots for the parameters
 are substituted, keeping the input and witness free in the bounded matrix.
 [Transfer.lean](../GROWTH/Transfer.lean) reduces the huge-scheme bound to the
-two arithmetic comparisons and a proof of the pure-scheme bound. Proving
-that last input and specializing it to the full computation record are
-separate obligations.
+two arithmetic comparisons and a proof of the pure-scheme bound.
 
 [Trial.lean](../GROWTH/Trial.lean) permits the nonzero initial row used
 in the short manuscript. The original reflection trial fixes that row
