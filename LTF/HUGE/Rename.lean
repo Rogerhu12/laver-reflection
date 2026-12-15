@@ -53,15 +53,15 @@ theorem compile (h : a.safe x y = true) : Cert a x y (a.sub x y) := by
     exact (ih h.1).imp (jh h.2)
   | all i a ih =>
     by_cases ix : i = x
-    · rw [Fm.sub,if_pos ix]
+    · rw [Fm.sub,ite_eq_left ix]
       exact untouched (by simp [Fm.free,ix]) _
     by_cases iy : i = y
     · have off : a.free x = false := by
-        simp [Fm.safe,ix,iy,show y ≠ x from iy ▸ ix] at h
+        simp [Fm.safe,iy,show y ≠ x from iy ▸ ix] at h
         exact h.1
-      rw [Fm.sub,if_neg ix,Fm.sub_not_free off]
+      rw [Fm.sub,ite_eq_right ix,Fm.sub_not_free off]
       exact untouched (by simp [Fm.free,off]) _
-    rw [Fm.sub,if_neg ix]
+    rw [Fm.sub,ite_eq_right ix]
     exact (ih (by simpa [Fm.safe,ix,iy] using h)).all ix iy
 
 /-- The names in the original formula, including its bound names,
@@ -86,12 +86,12 @@ theorem fresh (h : span a ≤ y) (x : Nat) :
     exact ⟨by simp [Fm.safe,ok,ok'],r.imp r'⟩
   | all i a ih =>
     by_cases e : i = x
-    · rw [Fm.sub,if_pos e]
+    · rw [Fm.sub,ite_eq_left e]
       exact ⟨by simp [Fm.safe,e],untouched (above h) x⟩
     simp only [span] at h
     have ne : i ≠ y := by omega
     obtain ⟨ok,r⟩ := ih (by omega)
-    rw [Fm.sub,if_neg e]
+    rw [Fm.sub,ite_eq_right e]
     exact ⟨by simp [Fm.safe,ne,ok],r.all ne e⟩
 
 theorem drops (h : a.safe x y = true) (ne : y ≠ x) : (a.sub x y).free x = false := by

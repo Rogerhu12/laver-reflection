@@ -13,32 +13,42 @@ theorem specialize (h : Proved p) (safe : p.safe x y = true) :
     Proved (p.sub x y) :=
   Rows.mp (typedAt (typed (p.sub x y))) (generalizeAt x (typed p) h) (inst (compile safe))
 
+private theorem parameter {z : Nat} (a b : Fm) (h : a.safe i j = true)
+    (e : a.sub i j = b)
+    (ok : (Fm.imp (.eq i j) (.imp a b)).safe z t = true)
+    (e' : (Fm.imp (.eq i j) (.imp a b)).sub z t = p) :
+    Proved p := by
+  have use := subst (compile h)
+  rw [e] at use
+  rw [← e']
+  exact specialize use ok
+
 private theorem changeEq (i j t : Nat) :
     Proved (.imp (.eq i j) (.imp (.eq i t) (.eq j t))) := by
   let z := i + j + 1
   have zi : z ≠ i := by unfold z; omega
   have zj : z ≠ j := by unfold z; omega
-  have a := subst (compile (a := .eq i z) (x := i) (y := j) rfl)
-  have b := specialize (x := z) (y := t) a (by simp [Fm.safe,Fm.sub])
-  simpa only [Fm.sub,if_neg zi,if_neg (Ne.symm zi),if_neg (Ne.symm zj),if_pos rfl] using b
+  refine parameter (i := i) (j := j) (z := z) (t := t) (.eq i z) (.eq j z) rfl ?_ rfl ?_
+  · simp [Fm.sub,zi]
+  · simp [Fm.sub,Ne.symm zi,Ne.symm zj]
 
 private theorem changeLeft (i j t : Nat) :
     Proved (.imp (.eq i j) (.imp (.mem i t) (.mem j t))) := by
   let z := i + j + 1
   have zi : z ≠ i := by unfold z; omega
   have zj : z ≠ j := by unfold z; omega
-  have a := subst (compile (a := .mem i z) (x := i) (y := j) rfl)
-  have b := specialize (x := z) (y := t) a (by simp [Fm.safe,Fm.sub])
-  simpa only [Fm.sub,if_neg zi,if_neg (Ne.symm zi),if_neg (Ne.symm zj),if_pos rfl] using b
+  refine parameter (i := i) (j := j) (z := z) (t := t) (.mem i z) (.mem j z) rfl ?_ rfl ?_
+  · simp [Fm.sub,zi]
+  · simp [Fm.sub,Ne.symm zi,Ne.symm zj]
 
 private theorem changeRight (i j t : Nat) :
     Proved (.imp (.eq i j) (.imp (.mem t i) (.mem t j))) := by
   let z := i + j + 1
   have zi : z ≠ i := by unfold z; omega
   have zj : z ≠ j := by unfold z; omega
-  have a := subst (compile (a := .mem z i) (x := i) (y := j) rfl)
-  have b := specialize (x := z) (y := t) a (by simp [Fm.safe,Fm.sub])
-  simpa only [Fm.sub,if_neg zi,if_neg (Ne.symm zi),if_neg (Ne.symm zj),if_pos rfl] using b
+  refine parameter (i := i) (j := j) (z := z) (t := t) (.mem z i) (.mem z j) rfl ?_ rfl ?_
+  · simp [Fm.sub,zi]
+  · simp [Fm.sub,Ne.symm zi,Ne.symm zj]
 
 namespace Diagram
 variable {v : Fm → Prop} (d : Diagram v)
@@ -94,7 +104,7 @@ theorem aliasAbove (i n : Nat) : ∃ j, n < j ∧ v (.eq j i) := by
   obtain ⟨j,hi,_,m⟩ := ((d.decides (.all x a)).resolve_left denied).2 x a rfl
   refine ⟨j,by unfold x at hi; omega,?_⟩
   have p := (d.neg _).mp m
-  simp only [a,Fm.sub,if_pos rfl,if_neg ne] at p
+  simp only [a,Fm.sub,ite_eq_right ne] at p
   exact Classical.byContradiction fun h => p ((d.neg _).mpr h)
 
 #print axioms all

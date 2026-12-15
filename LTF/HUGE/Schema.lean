@@ -48,7 +48,8 @@ theorem formedAt {h : Nat} {a : Fm} (lo : span a ≤ h) :
 theorem closure (p : Fm) (n : Nat) :
     Prov (row plain) (LTF.H.pack 3 [p.code,n,(wrap p n).code]) := by
   induction n with
-  | zero => exact close (finite plain)
+  | zero =>
+    exact close (finite (plain : SchemeData Nat))
       (.inl (.inr (.inr (.inr (.inl ⟨p.code,0,p.code,rfl,.inl ⟨rfl,rfl⟩⟩)))))
   | succ j ih =>
     exact close (finite plain) (.inl (.inr (.inr (.inr (.inl
