@@ -6,7 +6,6 @@ namespace LTF.TOPJOIN
 open LTF.A.Model LTF.TOP3.Command
 open LTF.TOP3.Command.Heredity LTF.TOP3.Command.Heredity.Expiry
 open LTF.E.Coded.PAQuery (Table)
-open LTF.DESCENT.Trial
 variable {M : Type} [Ops M] [IsPA M]
   {s t h H l X n m i j k q f r d v a b u x y z D e : M}
   {T : Table s t} {L : Series T h H l} {P : Slots T h M}
