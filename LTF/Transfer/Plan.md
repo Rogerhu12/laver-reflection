@@ -47,8 +47,12 @@ No fraction of the proof is inferred from this count.
 bounded four-slot verifier. [Machine.lean](../GROWTH/Machine.lean) encodes
 register programs and full configurations as digit sequences. The
 conditional program bound uses totality in the form that the output
-is below the record. Determinism and conversion from a totality proof
-with an unbounded output quantifier require their own arguments.
+is below the record. [Execution.lean](../GROWTH/Execution.lean) reads
+the actual verifier. [Determinism.lean](../GROWTH/Determinism.lean)
+compares arbitrary recordings at the same program and input, allowing
+different digit bases. Conversion from a totality proof with an unbounded
+output quantifier requires a corresponding derivation in the source
+theory.
 
 ## Mathematical checks
 
