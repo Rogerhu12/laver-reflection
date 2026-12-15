@@ -39,9 +39,12 @@ theorem auxRoom (width : le (pair (num 20) k) d)
 theorem startRoom (width : le (pair (num 20) k) d)
     (pos : lt (num 0) k) (h : AuxStart x) : lt x d := by
   apply lt_of_lt_of_le _ width
-  rcases h with rfl|rfl
+  rcases h with rfl|rfl|rfl|rfl|rfl
   · exact pair_lt_pair (num_lt.mpr (by decide : 13 < 20)) pos
-  exact pair_lt_pair (num_lt.mpr (by decide : 14 < 20)) pos
+  · exact pair_lt_pair (num_lt.mpr (by decide : 14 < 20)) pos
+  · exact pair_lt_pair (num_lt.mpr (by decide : 15 < 20)) pos
+  · exact pair_lt_pair (num_lt.mpr (by decide : 16 < 20)) pos
+  exact pair_lt_pair (num_lt.mpr (by decide : 17 < 20)) pos
 
 theorem apart {a : Nat} (tag : 10 < a) (notEleven : a ≠ 11) (notTwelve : a ≠ 12)
     (h : AnySlot i x) (y : M) : pair (num a) y ≠ x := by
@@ -58,9 +61,12 @@ theorem apart {a : Nat} (tag : 10 < a) (notEleven : a ≠ 11) (notTwelve : a ≠
   exact tagNe (b := 0) (by omega) _ _
 
 theorem startOff (a : AuxStart x) (h : AnySlot i y) : x ≠ y := by
-  rcases a with rfl|rfl
+  rcases a with rfl|rfl|rfl|rfl|rfl
   · exact apart (a := 13) (by decide) (by decide) (by decide) h _
-  exact apart (a := 14) (by decide) (by decide) (by decide) h _
+  · exact apart (a := 14) (by decide) (by decide) (by decide) h _
+  · exact apart (a := 15) (by decide) (by decide) (by decide) h _
+  · exact apart (a := 16) (by decide) (by decide) (by decide) h _
+  exact apart (a := 17) (by decide) (by decide) (by decide) h _
 
 theorem auxEarlier (a : AuxSlot i x) (h : AnySlot j y) (l : lt i j) : x ≠ y := by
   have ne : i ≠ j := by rintro rfl; exact lt_irrefl _ l
