@@ -1,0 +1,58 @@
+# Arithmetic transfer and the growth bound
+
+The base theorem [TOPQUOT.proof](../TOPQUOT/Proof.lean) establishes
+the reflection equivalence for the pure embedding scheme. Its
+[original statement](../../src/Challenge/LaverReflectionChallenge.lean)
+and [solution](../../src/Solution/LaverReflectionSolution.lean) remain separate.
+This extension starts at [eabd60c3b](https://github.com/Rogerhu12/laver-reflection/commit/eabd60c3bcfbadf7c6533e43fa9df9226fd7f44b).
+
+## Shared statement
+
+[Interface.lean](Interface.lean) defines the common checker with choice.
+For each pair of proof predicates, `EquivAr` compares provability of the
+same translation of every closed arithmetic formula. The two existentially
+quantified proof numbers may differ. The arithmetic graph includes the
+original compressed existential blocks. New tags 13 and 14 bind unrestricted
+arithmetic variables, with the usual natural-number guard in the translation.
+
+## Division of work
+
+| Branch | Owned files | Proof obligation |
+| --- | --- | --- |
+| `ltf/CHOICE` | `LTF/CHOICE/` | Eliminate choice over the finite embedding scheme for arithmetic sentences, including the forcing and lifting argument. Prove the reverse inclusion on the same proof codes. |
+| `ltf/TRANSFER` | `LTF/Transfer/`, `LTF/HUGE/`, `LTF/GROWTH/` | Prove both transfers between the scheme with choice and the positive finite huge-cardinal scheme. Prove the growth bound over the pure scheme and transfer it to the huge-cardinal scheme. Assemble the final PA derivations. |
+
+The common inputs for [the reflection theorem](../HUGE/Assembly.lean) are
+
+- `ChoiceRemoval`, the PA equivalence between the proof predicates with and without choice on arithmetic translations.
+- `Measures`, the PA equivalence between the huge-cardinal scheme and the embedding scheme with choice on those translations.
+
+These names describe obligations. A conditional assembly theorem leaves
+both inputs open. Each needs a closed derivation without extra axioms.
+
+## Mathematical checks
+
+1. Preserve the scheme of separate numeral instances. On the measure side
+   prove the uniform implications from `E(n)` to `H(n)` for positive n and
+   from `H(m + 2)` to `E(m)`. Check the conversion on arbitrary internal
+   tapes, retaining their conclusions. See [the measure formula](../HUGE/Measure.lean)
+   and [the proof checker](../HUGE/Theory.lean).
+2. For elimination of choice, take the maximum order used by the finite
+   proof, lift over the required finite critical sequence and prove arithmetic
+   absoluteness for the actual input formula code.
+3. For growth, first obtain a length uniform in the trial input. Show that the
+   input survives the projection to the internal naturals and read the
+   bounded witness in that same trial. Then construct a synchronized trial
+   of level at most `q(k) - 1` for every sufficiently large k.
+4. Preserve totality for every input. The eventual bound is on a complete
+   halting record c for the given program at that very input, with
+   `output < c < q(k) - 1`. The threshold may depend on the program and
+   proof. Translate the proof of totality without changing the program.
+
+## Verification
+
+Branch builds check compilation. Integration must additionally check joint
+imports and the declaration audit. The existing comparator covers the
+original pure reflection target only. New endpoints need their own checks
+against independently stated formulas. The original proof queue remains
+closed and its pause notice stays in effect.
