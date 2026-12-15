@@ -1,5 +1,6 @@
 import LTF.GROWTH.Trial
 import LTF.TOP3.OrbitTrial
+import LTF.SUPPLY.NumericTrial
 
 /-! Recover the synchronized action from the growth trial. As in
 OrbitTrial, only the end digit of the base column and the two
