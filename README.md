@@ -35,14 +35,14 @@ their translated instances.
 
 ## What the growth bound controls
 
-In $\mathsf{PA}+\mathrm{LT}$ let $q(k)=\min\{s\ge1:p_s\ge2^k\}$.
+In $\mathsf{PA}+\mathrm{LT}$ let $q(k)$ be the least $s\ge 1$ with $p_s\ge 2^k$.
 For a register program with a proof of totality in any of the three theories,
 PA with LT proves termination at every input. There is a **single** $k_0\ge1$
 such that for every $k\ge k_0$ and every $x\le k$, some complete halting
 record $c$ on input $x$ has output $z$ satisfying
 
 $$
-z<c<q(k)-1.
+z \lt c \lt q(k)-1.
 $$
 
 All successful records on that input give the same output. Taking $x=k$

@@ -89,8 +89,8 @@ large $k$. The matrix and the program have different input layouts.
 
 | Input | Preserved slots | Conclusion |
 | --- | --- | --- |
-| [Bounded matrix](../LTF/Transfer/MatrixInput.lean) | Witness, original input | Totality and $y+1<q(k)$ |
-| [Register program](../LTF/Transfer/ProgramInput.lean) | Output, complete record, original input | Totality, $z<c<q(k)-1$ and uniqueness of the output |
+| [Bounded matrix](../LTF/Transfer/MatrixInput.lean) | Witness, original input | Totality and $y+1 \lt q(k)$ |
+| [Register program](../LTF/Transfer/ProgramInput.lean) | Output, complete record, original input | Totality, $z \lt c \lt q(k)-1$ and uniqueness of the output |
 
 The [language proof](../LTF/Transfer/Language/Complete.lean) produces
 the translation and substitution records before any proof of totality is

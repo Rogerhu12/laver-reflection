@@ -21,12 +21,12 @@ LTF.Transfer.checked :
 3. Assuming LT, a proof of totality for a bounded arithmetic matrix
    yields witnesses at every input. A single positive threshold works
    for all later levels. At level $k$ each input $x\le k$ admits a
-   witness $y$ satisfying $y+1<q(k)$.
+   witness $y$ satisfying $y+1 \lt q(k)$.
 4. The program version accepts a proof with two unrestricted existential
    quantifiers, for the record and then the output. At every input there
    is a halting computation. Beyond one threshold, for every $x\le k$
    some complete record $c$ at input $x$ has output $z$ with
-   $z<c<q(k)-1$. All successful records for that program at $x$ have
+   $z \lt c \lt q(k)-1$. All successful records for that program at $x$ have
    output $z$.
 
 The [threshold graph](../GROWTH/Threshold.lean) defines $q(k)$ as the
