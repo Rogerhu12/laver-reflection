@@ -16,7 +16,7 @@ variable {M : Type} [Ops M] [IsPA M]
 abbrev Site (L : Series T h H l) (p : Env.Finite P b) (d : M) :=
   Pinned L (Env.slots p d)
 
-abbrev fieldFrame (L : Series T h H l) (p : Env.Finite P b) (d : M) :=
+noncomputable abbrev fieldFrame (L : Series T h H l) (p : Env.Finite P b) (d : M) :=
   Pinned.frame L (Env.slots p d)
 
 variable {B C : Test (fieldFrame L p d)} {w o last : Site L p d}

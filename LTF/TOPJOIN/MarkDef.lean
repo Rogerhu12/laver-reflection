@@ -17,8 +17,8 @@ theorem mappedDef : Definable₂ (Mapped (M := M)) := by
     | apply dp_bit
     | apply dp_and
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_or
     | apply dp_eq
@@ -34,8 +34,8 @@ theorem mapsDef : Definable₂ (fun k u : M => MapsAt k (bit u)) := by
     | apply dp_bit
     | apply dp_and
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_or
     | apply dp_eq
@@ -50,8 +50,8 @@ theorem closedDef (z : M) : Definable₂ (fun k u : M => ClosedAt k (bit u) z) :
     | apply dp_bit
     | apply dp_and
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_or
     | apply dp_eq
@@ -69,8 +69,8 @@ theorem tvDef (z : M) : Definable₂ (fun k u : M => TVAt k (bit u) z) := by
     | apply dp_bit
     | apply dp_and
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_or
     | apply dp_eq
@@ -91,8 +91,8 @@ theorem movesDef (D : M) : Definable₂ (fun k u : M => MovesAt D k (bit u)) := 
     | apply dp_bit
     | apply dp_and
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_or
     | apply dp_eq
@@ -107,8 +107,8 @@ theorem storeDef : Definable₂ (fun k u : M => StoreAt k (bit u)) := by
     | apply dp_bit
     | apply dp_and
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_or
     | apply dp_eq
@@ -123,8 +123,8 @@ theorem readAtDef : Definable₂ (fun k u : M => ReadAt k (bit u)) := by
     | apply dp_bit
     | apply dp_and
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_or
     | apply dp_eq
