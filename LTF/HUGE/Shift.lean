@@ -1,4 +1,4 @@
-import LTF.HUGE.Rows
+import LTF.HUGE.Extract
 
 /-! The reverse direction consumes the correctly encoded axiom two
 levels higher. The distinguished name returns to zero after the two
@@ -51,26 +51,24 @@ theorem mp (hf : Formed I q) (lhs : TheoremAt I p) (imp : TheoremAt I (impS p q)
 /-- Uniform theorem instances in the two respective target theories. -/
 def FromEmbedding (M : Type) [Ops M] :=
   ∀ m a : M, lt (num 0) m → NumeralAt embeddings m (num 0) a →
-    Formed embeddings (asserts embeddings a) ∧
-      TheoremAt embeddings (impS (asserts embeddings a) (asserts measures a))
+    TheoremAt embeddings (impS (asserts embeddings a) (asserts measures a))
 
 def FromMeasure (M : Type) [Ops M] :=
   ∀ m a : M, NumeralAt measures m (num 0) a →
-    Formed measures (asserts measures (twoMore a)) ∧
-      TheoremAt measures (impS (asserts measures (twoMore a)) (asserts embeddings a))
+    TheoremAt measures (impS (asserts measures (twoMore a)) (asserts embeddings a))
 
 theorem replaceHuge (h : FromEmbedding M) :
     Replaces (measures : SchemeData M) embeddings := by
   intro m a positive input formed
-  obtain ⟨wf,imp⟩ := h m a positive input
-  exact mp formed (instanceOf (I := embeddings) (m := m) (a := a) input trivial wf) imp
+  have imp := h m a positive input
+  exact mp formed (instanceOf (I := embeddings) (m := m) (a := a) input trivial (antecedent imp)) imp
 
 theorem replaceEmbedding (h : FromMeasure M) :
     Replaces (embeddings : SchemeData M) measures := by
   intro m a _ input formed
-  obtain ⟨wf,imp⟩ := h m a input
+  have imp := h m a input
   have high := twoNumerals (I := measures) (m := m) (a := a) input
-  exact mp formed (instanceOf high (zero_lt_succ _) wf) imp
+  exact mp formed (instanceOf high (zero_lt_succ _) (antecedent imp)) imp
 
 #print axioms twoNumerals
 #print axioms replaceHuge

@@ -59,8 +59,9 @@ the two local obligations remain open. [Shift.lean](../HUGE/Shift.lean)
 adds the two actual successor rows for the reverse implication and restores
 the distinguished name zero. [Closed.lean](../HUGE/Closed.lean) records
 the stronger comparison on arbitrary pure conclusions before choice
-is removed. Its inputs `E_to_H` and `H_to_E` ask for the two implication
-proofs and the well-formedness of their respective antecedents.
+is removed. Its inputs `E_to_H` and `H_to_E` ask only for the two
+implication proofs. [Extract.lean](../HUGE/Extract.lean) recovers the
+required formation rows from these proofs themselves.
 
 ## Growth interface
 
