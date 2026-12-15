@@ -26,7 +26,7 @@ theorem older (h : lt i n) : D.value (D.book.atStep n) i = D.tree i := by
     apply dp_imp (dp_lt (dt_const i) (dt_var 0))
     apply dp_ex
     apply dp_ex
-    exact dp_and (app₂ D.book.defined (dt_var 2) (dt_var 1))
+    exact dp_and (app₂ (R := fun i j : M => D.book.atStep i = j) D.book.defined (dt_var 2) (dt_var 1))
       (dp_and (app₃ D.lookupDef (dt_var 1) (dt_const i) (dt_var 0))
         (app₂ D.treeDef (dt_const i) (dt_var 0)))
   suffices P n from this h

@@ -28,7 +28,7 @@ theorem boundedImage {R : X → X → Prop} (d : Collapse.Formula r R)
     apply TypedPure.ex
     refine .both (.mem (.wk .top) (.param A)) (.both (d (.wk (.wk hi)) (.wk .top))
       (.both (TypedPure.reads (.param H) (.wk (.wk hj)) .top) ?_))
-    unfold Sub
+    unfold G.Sub
     apply TypedPure.all
     exact .imp (.mem .top (.wk (.wk .top))) (.mem .top (.wk .top))
   have all : ∀ i, r i a.val → ∃ j, r j l ∧ P i j := by

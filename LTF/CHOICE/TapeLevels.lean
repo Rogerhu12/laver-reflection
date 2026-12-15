@@ -27,7 +27,7 @@ def Levelled (r : X → X → Prop) (x : X) := ∃ u, LevelAt r x u
 
 theorem subPure : Binary r (Sub r) := by
   intro Γ instScope a b ha hb
-  unfold Sub
+  unfold G.Sub
   apply TypedPure.all
   exact .imp (.mem .top (.wk ha)) (.mem .top (.wk hb))
 

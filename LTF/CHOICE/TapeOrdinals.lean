@@ -30,7 +30,7 @@ theorem ordinalPure : Unary r (Ordinal r) := by
 
 theorem subPure : Binary r (Sub r) := by
   intro Γ instScope a b h k
-  unfold Sub
+  unfold G.Sub
   apply TypedPure.all
   exact .imp (.mem .top (.wk h)) (.mem .top (.wk k))
 

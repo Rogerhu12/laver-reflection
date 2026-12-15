@@ -40,7 +40,7 @@ theorem Coded.limit : Coded (fun r a => Limit r (a i)) := by
   code_logic
 
 theorem Coded.sub : Coded (fun r a => Sub r (a i) (a j)) := by
-  unfold Sub
+  unfold G.Sub
   code_logic
 
 theorem Coded.next : Coded (fun r a => Next r (a i) (a j)) := by
@@ -57,7 +57,7 @@ theorem Coded.rankStage : Coded (fun r a => RankStage r (a i) (a j)) := by
   apply Coded.both
   · code_logic
   apply Coded.both Coded.reads
-  unfold Sub
+  unfold G.Sub
   code_logic
 
 theorem Coded.ordered : Coded (fun r a => Lift.Iteration.Ordered r (a i) (a j)) := by

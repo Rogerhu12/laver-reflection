@@ -65,8 +65,9 @@ theorem checkValue (x : X) : Recursion.Computes r P.CheckStep x (P.checkName B x
 theorem checkDef : Binary r (fun x y => P.checkName B x = y) := by
   have h (x y : X) : P.checkName B x = y ↔ Recursion.Computes r P.CheckStep x y :=
     ⟨fun e => e ▸ P.checkValue B x,fun g => Recursion.unique B (P.checkRule B) (P.checkValue B x) g⟩
+  intro Γ instScope x y hx hy
   simp only [h]
-  exact Recursion.computesPure (P.checkRule B)
+  exact Recursion.computesPure (P.checkRule B) hx hy
 
 theorem checkRead (x b p : X) :
     Reads r (P.checkName B x) b p ↔ r p P.base ∧ ∃ a, r a x ∧ P.checkName B a = b := by

@@ -5,7 +5,7 @@ import LTF.CHOICE.Fields
 assumption on the rows is necessary for the growth argument. -/
 namespace LTF.CHOICE.Syntax
 open LTF.G
-variable {X : Type} {r : X → X → Prop} {S t μ i j γ ν γ' ν' : X} {a b c d : Nat}
+variable {X : Type} {r : X → X → Prop} {S t μ i j γ ν γ' ν' : X}
 
 def Coordinate (r : X → X → Prop) (S i γ ν : X) :=
   ∃ d k l pool b g, Fields r S i γ d ν k l pool b g
@@ -19,8 +19,8 @@ structure Growth (r : X → X → Prop) (S t : X) : Prop where
 def Supremum (r : X → X → Prop) (S t μ : X) :=
   ∀ x, r x μ ↔ ∃ i γ ν, r i t ∧ Coordinate r S i γ ν ∧ r x ν
 
-theorem Coded.coordinate :
-    Coded (fun r x => Coordinate r (x a) (x b) (x c) (x d)) := by
+theorem Coded.coordinate {i j k l : Nat} :
+    Coded (fun r x => Coordinate r (x i) (x j) (x k) (x l)) := by
   unfold Coordinate
   apply Coded.ex
   apply Coded.ex
@@ -30,7 +30,7 @@ theorem Coded.coordinate :
   apply Coded.ex
   exact Coded.fields
 
-theorem Coded.supremum : Coded (fun r x => Supremum r (x a) (x b) (x c)) := by
+theorem Coded.supremum {i j k : Nat} : Coded (fun r x => Supremum r (x i) (x j) (x k)) := by
   unfold Supremum
   apply Coded.all
   apply Coded.iff' Coded.mem
@@ -42,7 +42,7 @@ theorem Coded.supremum : Coded (fun r x => Supremum r (x a) (x b) (x c)) := by
 theorem coordinatePure {Γ : Type} [Scope X Γ] {u v w : Γ → X} (S : X)
     (hu : SlotVar id u) (hv : SlotVar id v) (hw : SlotVar id w) :
     TypedPure r id (fun z => Coordinate r S (u z) (v z) (w z)) := by
-  apply (Coded.coordinate (a := 0) (b := 1) (c := 2) (d := 3)).pure
+  apply (Coded.coordinate (i := 0) (j := 1) (k := 2) (l := 3)).pure
     (fun z => four S (u z) (v z) (w z))
   intro n
   match n with

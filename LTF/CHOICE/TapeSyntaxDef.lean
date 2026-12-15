@@ -26,17 +26,17 @@ theorem holdsDef (p : B.Fm) {n : Nat} (a : (Fin n → M) → Nat → X)
   | eq i j =>
     obtain ⟨f,d,l⟩ := h i
     obtain ⟨g,b,k⟩ := h j
-    simp only [Holds,l,k]
+    simp only [LTF.B.Fm.Holds,l,k]
     exact app₂ D.equality d b
   | mem i j =>
     obtain ⟨f,d,l⟩ := h i
     obtain ⟨g,b,k⟩ := h j
-    simp only [Holds,l,k]
+    simp only [LTF.B.Fm.Holds,l,k]
     exact app₂ D.edge d b
   | neg _ ih => exact dp_not (ih a h)
   | imp _ _ ih jh => exact dp_imp (ih a h) (jh a h)
   | all i p ih =>
-    simp only [Holds,D.allRead]
+    simp only [LTF.B.Fm.Holds,D.allRead]
     apply dp_all
     apply ih
     intro j

@@ -27,7 +27,7 @@ theorem stableDef (B : Base s) (dp : Formula s M) :
   apply TypedPure.both (B.stageDef (.wk ha) .top)
   apply TypedPure.all
   apply TypedPure.imp
-  · unfold Sub
+  · unfold G.Sub
     apply TypedPure.all
     exact .imp (.mem .top (.wk .top)) (.mem .top (.wk (.wk .top)))
   exact dp (.wk (.wk hb)) .top

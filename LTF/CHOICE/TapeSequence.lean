@@ -57,7 +57,7 @@ theorem labelDef : Definable₂ (fun i j => D.label i = D.read j) := by
     exact ⟨fun h => ⟨_,rfl,h⟩,fun ⟨_,e,h⟩ => by subst_vars; exact h⟩
   simp only [Definable₂,eq]
   apply dp_ex
-  exact dp_and (app₂ D.digits.defined (dt_var 1) (dt_var 0))
+  exact dp_and (app₂ (R := fun i j : M => D.digits.atStep i = j) D.digits.defined (dt_var 1) (dt_var 0))
     (app₂ D.equality (dt_var 0) (dt_var 2))
 
 theorem zeroLabel : G.EmptyAt r (D.label (num 0)) := by
@@ -81,7 +81,7 @@ theorem naturalLabel (i : M) : r (D.label i) D.omega := by
       ⟨fun h => ⟨_,rfl,h⟩,fun ⟨_,e,h⟩ => by subst_vars; exact h⟩
     simp only [Definable,eq]
     apply dp_ex
-    apply dp_and (app₂ D.digits.defined (dt_var 1) (dt_var 0))
+    apply dp_and (app₂ (R := fun i j : M => D.digits.atStep i = j) D.digits.defined (dt_var 1) (dt_var 0))
     have edge := app₂ D.edge (dt_var (0 : Fin 2)) (dt_const (D.quote D.omega))
     rwa [D.read_quote] at edge
   apply induction_on i d

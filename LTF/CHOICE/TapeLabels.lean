@@ -23,8 +23,8 @@ theorem below (h : lt i j) : r (D.label i) (D.label j) := by
     apply dp_imp (dp_lt (dt_const i) (dt_var 0))
     apply dp_ex
     apply dp_ex
-    exact dp_and (app₂ D.digits.defined (dt_const i) (dt_var 1))
-      (dp_and (app₂ D.digits.defined (dt_var 2) (dt_var 0))
+    exact dp_and (app₂ (R := fun i j : M => D.digits.atStep i = j) D.digits.defined (dt_const i) (dt_var 1))
+      (dp_and (app₂ (R := fun i j : M => D.digits.atStep i = j) D.digits.defined (dt_var 2) (dt_var 0))
         (app₂ D.edge (dt_var 1) (dt_var 0)))
   suffices P j from this h
   apply induction_on j d
@@ -56,7 +56,7 @@ theorem members (n : M) (x : X) : r x (D.label n) ↔ ∃ i, lt i n ∧ D.label 
     simp only [Definable,P,eq]
     apply dp_imp
     · apply dp_ex
-      exact dp_and (app₂ D.digits.defined (dt_var 1) (dt_var 0))
+      exact dp_and (app₂ (R := fun i j : M => D.digits.atStep i = j) D.digits.defined (dt_var 1) (dt_var 0))
         (app₂ D.edge (dt_const j) (dt_var 0))
     apply dp_ex
     exact dp_and (dp_lt (dt_var 0) (dt_var 1)) (app₂ D.labelDef (dt_var 0) (dt_const j))
