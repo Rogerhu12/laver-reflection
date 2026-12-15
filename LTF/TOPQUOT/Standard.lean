@@ -80,7 +80,7 @@ theorem full (power : PowerRows w.mem) : FullSub w.mem a := by
   let p := B.Fm.all 2 (iffF (.mem 2 0) (.all 3 (.imp (.mem 3 2) (.mem 3 1))))
   have spec (b : X) : Holds w.mem (setAt (fun _ => y) 0 b) p ↔
       ∀ x, w.mem x b ↔ G.Sub w.mem x y := by
-    simp [p,B.holds_iffF,Holds,setAt,G.Sub]
+    simp [p,B.holds_iffF,B.Fm.Holds,B.Fm.setAt,G.Sub]
   obtain ⟨c,hc⟩ := power y
   obtain ⟨b,hb,row⟩ := s.reflects p (fun _ => y) (fun _ => hy) ⟨c,(spec c).mpr hc⟩
   exact s.closed b hb z (((spec b).mp row z).mpr sub)
