@@ -76,10 +76,10 @@ theorem logicalDef : Definable₂ (fun k u : M => Logical k (bit u)) :=
 theorem readDef {P : M → M → Prop} (d : Definable₂ P) : Definable (Read P) := by
   have db : Definable₂ (bit (M := M)) := dp_bit (dt_var 0) (dt_var 1)
   have dl : Definable₂ (Live P) := by
-    unfold Live Agree
+    unfold Live TOP2.Branch.Agree
     definable
   have dm : Definable₂ (Must P) := by
-    unfold Must Agree
+    unfold Must TOP2.Branch.Agree
     definable
   have dc : Definable₂ (Chosen P) := by
     unfold Chosen
