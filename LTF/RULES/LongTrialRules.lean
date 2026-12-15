@@ -102,7 +102,9 @@ theorem terminal (logic : Logic d D s R) (tr : Transport d D s R)
     · exact Closes.weaken valid (grows b _)
     intro w z path bad
     exact defect ⟨u,o,⟨hit,ok,w,z,path,bad⟩,tag⟩
-  have endPaid := Wire.conclude (longer logic.calculus.rules b) paid proof
+  have endPaid : Valid D s (time b d) q := by
+    intro w z path bad
+    exact Wire.conclude (longer logic.calculus.rules b) paid proof path bad
   intro w z path start
   exact positive logic outer (Wire.checkedLow proof) endPaid path start
 
