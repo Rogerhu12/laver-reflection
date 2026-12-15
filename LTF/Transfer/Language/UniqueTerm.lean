@@ -71,7 +71,7 @@ theorem ValueAt.unique (a : ValueAt h t z f) (b : ValueAt h t z f') : f = f' := 
   intro u ih i g g' p q
   obtain ⟨k,x,y,e,v⟩ := termHead p
   obtain ⟨k',x',y',e',w⟩ := termHead q
-  obtain ⟨rfl,rfl,rfl⟩ := LTF.A.Model.node_inj (e.trans e'.symm)
+  obtain ⟨rfl,rfl,rfl⟩ := LTF.A.Model.node_inj (e.symm.trans e')
   subst u
   exact termAgree v w (ih _ (LTF.A.Model.node_left ..)) (ih _ (LTF.A.Model.node_right ..))
 

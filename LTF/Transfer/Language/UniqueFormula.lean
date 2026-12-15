@@ -92,7 +92,7 @@ theorem single (p : M) : ∀ h q q', Answer h p q → Answer h p q' → q = q' :
   intro t ih i f f' a b
   obtain ⟨k,x,y,e,v⟩ := formHead a
   obtain ⟨k',x',y',e',w⟩ := formHead b
-  obtain ⟨rfl,rfl,rfl⟩ := LTF.A.Model.node_inj (e.trans e'.symm)
+  obtain ⟨rfl,rfl,rfl⟩ := LTF.A.Model.node_inj (e.symm.trans e')
   subst t
   exact formAgree v w (ih _ (LTF.A.Model.node_left ..)) (ih _ (LTF.A.Model.node_right ..))
 
