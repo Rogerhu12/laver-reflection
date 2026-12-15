@@ -12,22 +12,22 @@ variable {M : Type} [Ops M] {n : Nat}
 def V (e : Fin n → M) (t : T) := val e (t n)
 def Meets (e : Fin n → M) (p : F) := sat e (p n)
 
-private theorem m_eq (e : Fin n → M) (x y : T) :
+theorem m_eq (e : Fin n → M) (x y : T) :
     Meets e (eqn x y) ↔ V e x = V e y := Iff.rfl
-private theorem m_lt (e : Fin n → M) (x y : T) :
+theorem m_lt (e : Fin n → M) (x y : T) :
     Meets e (less x y) ↔ lt (V e x) (V e y) := Iff.rfl
-private theorem m_and (e : Fin n → M) (p q : F) :
+theorem m_and (e : Fin n → M) (p q : F) :
     Meets e (both p q) ↔ Meets e p ∧ Meets e q := sat_and ..
-private theorem m_or (e : Fin n → M) (p q : F) :
+theorem m_or (e : Fin n → M) (p q : F) :
     Meets e (eitherF p q) ↔ Meets e p ∨ Meets e q := by
   change (¬ Meets e p → Meets e q) ↔ _
   exact ⟨fun f => (Classical.em (Meets e p)).imp id f,
     fun h hn => h.resolve_left hn⟩
-private theorem m_ex (e : Fin n → M) (p : T → F) :
+theorem m_ex (e : Fin n → M) (p : T → F) :
     Meets e (someF p) ↔ ∃ x, Meets (ext x e) (p (slot n)) := sat_ex ..
-private theorem m_no (e : Fin n → M) (p : F) :
+theorem m_no (e : Fin n → M) (p : F) :
     Meets e (no p) ↔ ¬ Meets e p := Iff.rfl
-private theorem m_all (e : Fin n → M) (b : T) (p : T → F) :
+theorem m_all (e : Fin n → M) (b : T) (p : T → F) :
     Meets e (everyLt b p) ↔
       ∀ x, lt x (V (ext x e) b) → Meets (ext x e) (p (slot n)) := by
   have h (x : M) : V (ext x e) (slot n) = x := by
@@ -38,14 +38,14 @@ private theorem m_all (e : Fin n → M) (b : T) (p : T → F) :
 def references : LaverReflection.Prior := fun k xs =>
   someLt (slot 7) fun j => digit (slot 4) (slot 6) j (tag k xs)
 
-private theorem v_num (e : Fin n → M) (k : Nat) : V e (N k) = num k := rfl
-private theorem v_plus (e : Fin n → M) (x y : T) :
+theorem v_num (e : Fin n → M) (k : Nat) : V e (N k) = num k := rfl
+theorem v_plus (e : Fin n → M) (x y : T) :
     V e (plus x y) = add (V e x) (V e y) := rfl
-private theorem v_inc (e : Fin n → M) (x : T) : V e (inc x) = S (V e x) := rfl
-private theorem v_cons (e : Fin n → M) (x y : T) :
+theorem v_inc (e : Fin n → M) (x : T) : V e (inc x) = S (V e x) := rfl
+theorem v_cons (e : Fin n → M) (x y : T) :
     V e (LaverReflection.cons x y) = pair (V e x) (V e y) := rfl
 
-private theorem v_list (e : Fin n → M) (xs : List T) :
+theorem v_list (e : Fin n → M) (xs : List T) :
     V e (xs.foldr LaverReflection.cons (N 0)) =
       (xs.map (V e)).foldr pair (num 0) := by
   induction xs with
@@ -55,28 +55,28 @@ private theorem v_list (e : Fin n → M) (xs : List T) :
       pair (V e x) ((xs.map (V e)).foldr pair (num 0))
     rw [ih]
 
-private theorem v_tag (e : Fin n → M) (k : Nat) (xs : List T) :
+theorem v_tag (e : Fin n → M) (k : Nat) (xs : List T) :
     V e (tag k xs) = H.pack k (xs.map (V e)) := by
   change pair (num k) (V e (xs.foldr LaverReflection.cons (N 0))) = _
   exact congrArg (pair (num k)) (v_list e xs)
 
-private theorem v_equal (e : Fin n → M) (x y : T) :
+theorem v_equal (e : Fin n → M) (x y : T) :
     V e (LaverReflection.equal x y) = Source.equal (V e x) (V e y) := rfl
-private theorem v_member (e : Fin n → M) (x y : T) :
+theorem v_member (e : Fin n → M) (x y : T) :
     V e (LaverReflection.member x y) = Source.member (V e x) (V e y) := rfl
-private theorem v_neg (e : Fin n → M) (p : T) :
+theorem v_neg (e : Fin n → M) (p : T) :
     V e (LaverReflection.negS p) = Source.negS (V e p) := rfl
-private theorem v_imp (e : Fin n → M) (p q : T) :
+theorem v_imp (e : Fin n → M) (p q : T) :
     V e (LaverReflection.impS p q) = Source.impS (V e p) (V e q) := rfl
-private theorem v_all (e : Fin n → M) (i p : T) :
+theorem v_all (e : Fin n → M) (i p : T) :
     V e (LaverReflection.allS i p) = Source.allS (V e i) (V e p) := rfl
-private theorem v_and (e : Fin n → M) (p q : T) :
+theorem v_and (e : Fin n → M) (p q : T) :
     V e (LaverReflection.andS p q) = Source.andS (V e p) (V e q) := rfl
-private theorem v_or (e : Fin n → M) (p q : T) :
+theorem v_or (e : Fin n → M) (p q : T) :
     V e (LaverReflection.orS p q) = Source.orS (V e p) (V e q) := rfl
-private theorem v_iff (e : Fin n → M) (p q : T) :
+theorem v_iff (e : Fin n → M) (p q : T) :
     V e (LaverReflection.iffS p q) = Source.iffS (V e p) (V e q) := rfl
-private theorem v_ex (e : Fin n → M) (i p : T) :
+theorem v_ex (e : Fin n → M) (i p : T) :
     V e (LaverReflection.exS i p) = Source.exS (V e i) (V e p) := rfl
 
 /-- Evaluate one fixed template by its constructors, leaving its arithmetic
@@ -233,20 +233,20 @@ private theorem matchPow (e : Fin n → M) (x y z : T) :
     matchAnd e (matchEmpty e o) (matchSucc e o b))
     (fun u v => matchMul e u x v) y z
 
-private theorem v_empty (e : Fin n → M) (x i : T) :
+theorem v_empty (e : Fin n → M) (x i : T) :
     V e (emptyZ x i) = Graph.emptyZ (V e x) (V e i) := matchEmpty e x i
-private theorem v_succ (e : Fin n → M) (x y i : T) :
+theorem v_succ (e : Fin n → M) (x y i : T) :
     V e (succZ x y i) = Graph.succZ (V e x) (V e y) (V e i) := matchSucc e x y i
-private theorem v_natural (e : Fin n → M) (x i : T) :
+theorem v_natural (e : Fin n → M) (x i : T) :
     V e (natZ x i) = Graph.natZ (V e x) (V e i) := matchNatural e x i
-private theorem v_add (e : Fin n → M) (x y z i : T) :
+theorem v_add (e : Fin n → M) (x y z i : T) :
     V e (addZ x y z i) = Graph.addZ (V e x) (V e y) (V e z) (V e i) := matchAdd e x y z i
-private theorem v_mul (e : Fin n → M) (x y z i : T) :
+theorem v_mul (e : Fin n → M) (x y z i : T) :
     V e (mulZ x y z i) = Graph.mulZ (V e x) (V e y) (V e z) (V e i) := matchMul e x y z i
-private theorem v_pow (e : Fin n → M) (x y z i : T) :
+theorem v_pow (e : Fin n → M) (x y z i : T) :
     V e (powZ x y z i) = Graph.powZ (V e x) (V e y) (V e z) (V e i) := matchPow e x y z i
 
-private theorem v_node (e : Fin n → M) (k : Nat) (x y : T) :
+theorem v_node (e : Fin n → M) (k : Nat) (x y : T) :
     V e (LaverReflection.node k x y) = A.Model.node k (V e x) (V e y) := rfl
 
 theorem read_value (e : Fin 9 → M) :
