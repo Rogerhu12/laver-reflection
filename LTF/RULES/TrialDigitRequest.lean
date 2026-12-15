@@ -46,7 +46,7 @@ theorem postMap {R : Request M} (hr : lt (S (num 0)) H)
     a.reverse hr l (u.1 j l) t
   refine ⟨fun j l => a.known l (u.1 j l),?_,?_⟩
   · intro n h
-    exact aux _ (.inr rfl) _ (u.2.1 n (rev _ (le_refl _) _ h))
+    exact aux _ (.inr (.inl rfl)) _ (u.2.1 n (rev _ (le_refl _) _ h))
   intro n h
   exact aux _ (.inl rfl) _ (u.2.2 n (R.localAt (fun j l m =>
     ⟨rev j (le_of_lt l) m,a.value j (le_of_lt l) m⟩) h))

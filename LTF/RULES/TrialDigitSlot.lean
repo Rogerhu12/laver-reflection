@@ -17,75 +17,82 @@ theorem tagNe {a b : Nat} (ne : a ≠ b) (x y : M) :
     pair (num a) x ≠ pair (num b) y :=
   fun eq => ne (num_inj.mp (pair_inj eq).1)
 
+def doubleSlot (i : M) := pair (num 18) i
+def probeSlot (i : M) := pair (num 19) i
+
+theorem auxTag (h : AuxSlot i x) :
+    ∃ a : Nat, (a = 11 ∨ a = 12 ∨ a = 18 ∨ a = 19) ∧ x = pair (num a) i := by
+  rcases h with rfl|rfl|rfl|rfl
+  · exact ⟨11,by decide,rfl⟩
+  · exact ⟨12,by decide,rfl⟩
+  · exact ⟨18,by decide,rfl⟩
+  exact ⟨19,by decide,rfl⟩
+
+theorem startTag (h : AuxStart x) :
+    ∃ a : Nat, (13 ≤ a ∧ a ≤ 17) ∧ x = pair (num a) (num 0) := by
+  rcases h with rfl|rfl|rfl|rfl|rfl
+  · exact ⟨13,by decide,rfl⟩
+  · exact ⟨14,by decide,rfl⟩
+  · exact ⟨15,by decide,rfl⟩
+  · exact ⟨16,by decide,rfl⟩
+  exact ⟨17,by decide,rfl⟩
+
+theorem anyTag (h : AnySlot i x) :
+    AuxSlot i x ∨ ∃ a : Nat, a < 10 ∧ ∃ y, x = pair (num a) y := by
+  rcases h with core|aux|rfl
+  · right
+    rcases core with ⟨rfl,y,h|h⟩|rfl|rfl|rfl
+    · exact ⟨1,by decide,y,h⟩
+    · exact ⟨5,by decide,y,h⟩
+    · exact ⟨7,by decide,i,rfl⟩
+    · exact ⟨8,by decide,i,rfl⟩
+    exact ⟨9,by decide,i,rfl⟩
+  · exact .inl aux
+  exact .inr ⟨0,by decide,S i,rfl⟩
+
 theorem auxWide (h : AuxSlot i x) : lt i x := by
-  rcases h with rfl|rfl <;> exact snd_lt_pair ..
+  obtain ⟨a,_,rfl⟩ := auxTag h
+  exact snd_lt_pair ..
 
 theorem anyHigh (h : AnySlot i x) : le i x := by
-  rcases h with ((⟨rfl,_⟩ | rfl | rfl | rfl) | a | rfl)
-  · exact le_refl _
-  · exact le_of_lt (snd_lt_pair ..)
-  · exact le_of_lt (snd_lt_pair ..)
-  · exact le_of_lt (snd_lt_pair ..)
+  rcases h with core|a|rfl
+  · rcases core with ⟨rfl,_⟩|rfl|rfl|rfl
+    · exact le_refl _
+    · exact le_of_lt (snd_lt_pair ..)
+    · exact le_of_lt (snd_lt_pair ..)
+    exact le_of_lt (snd_lt_pair ..)
   · exact le_of_lt (auxWide a)
-  · exact le_of_lt (freshAbove _)
+  exact le_of_lt (freshAbove _)
 
 theorem auxRoom (width : le (pair (num 20) k) d)
     (lo : lt i k) (h : AuxSlot i x) : lt x d := by
-  apply lt_of_lt_of_le _ width
-  rcases h with rfl|rfl
-  · exact pair_lt_pair (num_lt.mpr (by decide : 11 < 20)) lo
-  exact pair_lt_pair (num_lt.mpr (by decide : 12 < 20)) lo
+  obtain ⟨a,tag,rfl⟩ := auxTag h
+  exact lt_of_lt_of_le (pair_lt_pair (num_lt.mpr (by omega : a < 20)) lo) width
 
 theorem startRoom (width : le (pair (num 20) k) d)
     (pos : lt (num 0) k) (h : AuxStart x) : lt x d := by
-  apply lt_of_lt_of_le _ width
-  rcases h with rfl|rfl|rfl|rfl|rfl
-  · exact pair_lt_pair (num_lt.mpr (by decide : 13 < 20)) pos
-  · exact pair_lt_pair (num_lt.mpr (by decide : 14 < 20)) pos
-  · exact pair_lt_pair (num_lt.mpr (by decide : 15 < 20)) pos
-  · exact pair_lt_pair (num_lt.mpr (by decide : 16 < 20)) pos
-  exact pair_lt_pair (num_lt.mpr (by decide : 17 < 20)) pos
-
-theorem apart {a : Nat} (tag : 10 < a) (notEleven : a ≠ 11) (notTwelve : a ≠ 12)
-    (h : AnySlot i x) (y : M) : pair (num a) y ≠ x := by
-  rcases h with ((⟨rfl,t,b|b⟩ | rfl | rfl | rfl) | (rfl|rfl) | rfl)
-  · rw [b]
-    exact tagNe (by omega) _ _
-  · rw [b]
-    exact tagNe (by omega) _ _
-  · exact tagNe (by omega) _ _
-  · exact tagNe (by omega) _ _
-  · exact tagNe (by omega) _ _
-  · exact tagNe notEleven _ _
-  · exact tagNe notTwelve _ _
-  exact tagNe (b := 0) (by omega) _ _
+  obtain ⟨a,tag,rfl⟩ := startTag h
+  exact lt_of_lt_of_le (pair_lt_pair (num_lt.mpr (by omega : a < 20)) pos) width
 
 theorem startOff (a : AuxStart x) (h : AnySlot i y) : x ≠ y := by
-  rcases a with rfl|rfl|rfl|rfl|rfl
-  · exact apart (a := 13) (by decide) (by decide) (by decide) h _
-  · exact apart (a := 14) (by decide) (by decide) (by decide) h _
-  · exact apart (a := 15) (by decide) (by decide) (by decide) h _
-  · exact apart (a := 16) (by decide) (by decide) (by decide) h _
-  exact apart (a := 17) (by decide) (by decide) (by decide) h _
+  obtain ⟨m,l,rfl⟩ := startTag a
+  rcases anyTag h with aux|⟨n,t,y,rfl⟩
+  · obtain ⟨n,t,rfl⟩ := auxTag aux
+    exact tagNe (by omega : m ≠ n) _ _
+  exact tagNe (by omega : m ≠ n) _ _
 
 theorem auxEarlier (a : AuxSlot i x) (h : AnySlot j y) (l : lt i j) : x ≠ y := by
-  have ne : i ≠ j := by rintro rfl; exact lt_irrefl _ l
-  rcases h with ((⟨rfl,t,b|b⟩ | rfl | rfl | rfl) | (rfl|rfl) | rfl)
-  · rw [b]
-    rcases a with rfl|rfl <;> exact tagNe (by decide) _ _
-  · rw [b]
-    rcases a with rfl|rfl <;> exact tagNe (by decide) _ _
-  · rcases a with rfl|rfl <;> exact tagNe (by decide) _ _
-  · rcases a with rfl|rfl <;> exact tagNe (by decide) _ _
-  · rcases a with rfl|rfl <;> exact tagNe (by decide) _ _
-  · rcases a with rfl|rfl <;> exact fun e => ne (pair_inj e).2
-  · rcases a with rfl|rfl <;> exact fun e => ne (pair_inj e).2
-  · unfold fresh
-    rcases a with rfl|rfl <;> exact tagNe (by decide) _ _
+  obtain ⟨m,b,rfl⟩ := auxTag a
+  rcases anyTag h with aux|⟨n,t,y,rfl⟩
+  · obtain ⟨n,t,rfl⟩ := auxTag aux
+    intro eq
+    rw [(pair_inj eq).2] at l
+    exact lt_irrefl _ l
+  exact tagNe (by omega : m ≠ n) _ _
 
 theorem auxFresh (a : AuxSlot i x) : x ≠ fresh i := by
-  unfold fresh
-  rcases a with rfl|rfl <;> exact tagNe (by decide) _ _
+  obtain ⟨m,b,rfl⟩ := auxTag a
+  exact tagNe (by omega : m ≠ 0) _ _
 
 #print axioms startOff
 #print axioms auxEarlier

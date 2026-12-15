@@ -35,7 +35,7 @@ theorem writeBoth (R : Request M) (hr : lt (S (num 0)) H)
   obtain ⟨a,early,tail⟩ := Pinned.Step.split path
   obtain ⟨v,vfit,vsel⟩ := At.available w i
   obtain ⟨t,tfit,tsel⟩ := R.available w i
-  have next : AuxSlot i (nextSlot i) := .inr rfl
+  have next : AuxSlot i (nextSlot i) := .inr (.inl rfl)
   have wit : AuxSlot i (witness i) := .inl rfl
   obtain ⟨a₁,z₁,path₁,change₁,atV⟩ :=
     put tail (auxRoom width low next) (fitAfter vfit early)
