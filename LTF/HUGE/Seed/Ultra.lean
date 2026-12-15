@@ -58,7 +58,8 @@ theorem complement (u : G.Sub r a I) :
   obtain ⟨b,g⟩ := E.src.sets.cut (fun x => ¬ r x a) (.neg (.mem .root (.param a))) I
   have v := C.decideAt (P := fun x => ¬ r x a) (Q := fun x => ¬ r x p)
     (.neg (.mem .top (.param h))) g
-  exact ⟨b,g,(C.mem_iff u h).trans (not_not.symm.trans (not_congr v.symm))⟩
+  refine ⟨b,g,(C.mem_iff u h).trans ?_⟩
+  exact ⟨fun m z => (v.mp z) m,fun no => Classical.byContradiction (fun d => no (v.mpr d))⟩
 
 theorem ultra : Ultra r I U :=
   ⟨C.full,fun _ h => ⟨C.subsets h,C.proper h⟩,fun _ m _ g => C.upward m g.1 g.2,
