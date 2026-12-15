@@ -50,9 +50,11 @@ conditional program bound uses totality in the form that the output
 is below the record. [Execution.lean](../GROWTH/Execution.lean) reads
 the actual verifier. [Determinism.lean](../GROWTH/Determinism.lean)
 compares arbitrary recordings at the same program and input, allowing
-different digit bases. Conversion from a totality proof with an unbounded
-output quantifier requires a corresponding derivation in the source
-theory.
+different digit bases. [Output.lean](../GROWTH/Output.lean) proves in PA
+that bounding the output by the same record preserves totality and that
+different records give the same output. Converting a totality proof with
+an unbounded output quantifier still requires the corresponding derivation
+in the source theory.
 
 ## Mathematical checks
 
