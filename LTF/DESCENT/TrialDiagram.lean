@@ -40,7 +40,7 @@ theorem diagramDef : Definable₂ (fun k u : M => Diagram k (bit u)) := by
 variable (t : Traced V Diagram)
 include t
 
-theorem observe (tag : Nat) (law : ∀ k U, Diagram k U → Observed tag k U)
+theorem observe (tag : Nat) (law : ∀ (k : M) U, Diagram k U → Observed tag k U)
     (i j e x y : M) (a : Lookup e i x) (b : Lookup e j y) :
     V (pair (LTF.H6.Diagonal.atom tag i j) e) ↔ V (address tag x y) := by
   obtain ⟨k,U,h,l,m,r,s⟩ := t.two (pair (LTF.H6.Diagonal.atom tag i j) e) (address tag x y)
