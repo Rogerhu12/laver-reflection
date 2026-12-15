@@ -48,13 +48,14 @@ theorem contradiction (bad : Counter b a D q)
 
 end Receipt
 
-theorem lower
-    (supply : ∀ {M : Type} [Ops M] [IsPA M] (b a D q : M),
-      sat (Fin.elim0 : Fin 0 → M) ltSentence →
-      sat (High.args b a D) I.datum.fails → Counter b a D q →
-      ∀ k c, sat (ext (pair k c) (ext q Fin.elim0)) I.Translate.ordinary →
-        ¬ Accept k c (num 0) → Nonempty (Receipt D k c)) :
-    PA (.imp ltSentence I.reflection) := by
+abbrev Supply : Prop :=
+  ∀ {M : Type} [Ops M] [IsPA M] (b a D q : M),
+    sat (Fin.elim0 : Fin 0 → M) ltSentence →
+    sat (High.args b a D) I.datum.fails → Counter b a D q →
+    ∀ k c, sat (ext (pair k c) (ext q Fin.elim0)) I.Translate.ordinary →
+      ¬ Accept k c (num 0) → Nonempty (Receipt D k c)
+
+theorem lower (supply : Supply) : PA (.imp ltSentence I.reflection) := by
   apply Front.lower
   intro N _ _ b a D q ltH fail bad k c ordinary miss
   obtain ⟨r⟩ := supply b a D q ltH fail bad k c ordinary miss
