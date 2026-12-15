@@ -9,16 +9,15 @@
 记 $p_s$ 为大小为 $2^s$ 的表的首行最小正周期。$\mathrm{LT}$ 表示对每个 $k$，都存在 $s\ge 1$ 使得 $p_s\ge 2^k$。算术反射断言，理论中可证的相应算术存在句有真实的见证。统一反射同时量化公式码、参数表和证明码。
 
 $$
-\begin{aligned}
-\mathsf{PA}&\vdash \mathrm{LT}\longleftrightarrow
-  \operatorname{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_E),\\
-\mathsf{PA}&\vdash \mathrm{LT}\longleftrightarrow
-  \operatorname{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_H).
-\end{aligned}
+\mathsf{PA} \vdash \mathrm{LT} \longleftrightarrow \mathrm{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_E).
 $$
 
-- $T_E$ 在 ZF 上对每个数码分别加入公理 $E(\bar m)$。它要求存在[秩层之间的初等嵌入](LTF/Integration/Compare.lean#L380-L397)，其临界序列的前 $m+1$ 项都在定义域内。
-- $T_H$ 在 ZFC 上对每个正整数 $n$ 分别加入[存在 $n$-巨大基数的公理](LTF/HUGE/Measure.lean) $H(\bar n)$。各阶见证的起始基数可以不同。
+$$
+\mathsf{PA} \vdash \mathrm{LT} \longleftrightarrow \mathrm{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_H).
+$$
+
+- $T_E$ 在 ZF 上对每个数码分别加入公理 $E(\bar{m})$。它要求存在[秩层之间的初等嵌入](LTF/Integration/Compare.lean#L380-L397)，其临界序列的前 $m+1$ 项都在定义域内。
+- $T_H$ 在 ZFC 上对每个正整数 $n$ 分别加入[存在 $n$-巨大基数的公理](LTF/HUGE/Measure.lean) $H(\bar{n})$。各阶见证的起始基数可以不同。
 
 PA 证明 $T_E$、$T_E+\mathrm{AC}$ 与 $T_H$ 对每个算术闭句的可证性相同。保留选择公理时，$T_E+\mathrm{AC}$ 与 $T_H$ 的比较还适用于任意纯集合论闭句。这里的两个方案都逐个使用数码实例，不要求一个基数同时见证所有阶。
 
@@ -33,6 +32,8 @@ $$
 同一输入的所有成功记录都给出同一个输出。取 $x=k$ 就得到最终支配性。对任意有界算术矩阵，另有保留原参数的[见证界](LTF/Transfer/Growth.lean)。
 
 ## 从哪里开始读
+
+[`LT/`](LT/) 放 Laver 表与算术语言的基础定义，[`LTF/`](LTF/README.md) 在这些定义上证明反射等价、理论转移和增长界。定理里的 $\mathrm{LT}$ 指[首行周期无界的命题](LT/Orbit.lean#L11)或它的[算术编码](LTF/Integration/Compare.lean#L71)。
 
 | 想核对的内容 | Lean 入口 |
 | --- | --- |
@@ -50,7 +51,7 @@ import LTF
 #check LTF.Transfer.fromInputs
 ```
 
-原题由独立编译的题面和解答进行比较。扩展部分通过[四条定义等式](LTF/Transfer/Check.lean)逐一核对公式，再对全库进行[公理审计](Audit.lean)。[主线验收记录](https://github.com/Rogerhu12/laver-reflection/actions/runs/49550595869)提供对应版本的检查结果。
+原题由独立编译的题面和解答进行比较。扩展部分通过[四条定义等式](LTF/Transfer/Check.lean)逐一核对公式，再对全库进行[公理审计](Audit.lean)。[主线验收记录](https://github.com/Rogerhu12/laver-reflection/actions/runs/49555749669)提供对应版本的检查结果。
 
 本项目覆盖[五块数学工作](LTF/Transfer/Plan.md#five-mathematical-inputs)。长稿中另列的 Wholeness 理论、其他反射和一致性变体不在本次范围内。
 
