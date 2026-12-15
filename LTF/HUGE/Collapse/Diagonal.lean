@@ -92,7 +92,7 @@ theorem press (p : D2 r P) (h : Large r U (fun x => ∃ i, r i x ∧ P i x)) :
   apply Classical.byContradiction
   intro n
   have d : D2 r (fun i x => ¬ P i x) := fun u v => .neg (p u v)
-  have g := S.diag d (fun i m => (S.either (p.left i)).resolve_left (fun w => n ⟨i,m,w⟩))
+  have g := S.diag (P := fun i x => ¬ P i x) d (fun i m => (S.either (p.left i)).resolve_left (fun w => n ⟨i,m,w⟩))
   obtain ⟨x,_,⟨i,a,b⟩,e⟩ := (h.both g S.F).witness S.F
   exact e i a b
 

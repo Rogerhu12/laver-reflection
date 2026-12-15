@@ -19,7 +19,7 @@ def Picker (r : X → X → Prop) (A c : X) :=
 theorem Kit.picker (Z : Kit r) (A : X) : ∃ c, Picker r A c := by
   obtain ⟨P,p⟩ := Z.power A
   have q : D1 r (fun S => ¬ EmptyAt r S) := fun w => .neg (pEmpty w)
-  obtain ⟨D,d⟩ := Z.cut P q
+  obtain ⟨D,d⟩ := Z.cut P (P := fun S => ¬ EmptyAt r S) q
   have tot : ∀ S, r S D → ∃ y, r y S := by
     intro S h
     apply Classical.byContradiction
