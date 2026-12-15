@@ -5,7 +5,8 @@ section at the last coordinate, using only names available at the
 first coordinate of each image. -/
 namespace LTF.DESCENT.Flat
 open LTF.A.Model LTF.LA2.Checker
-open LTF.TOP3.Command LTF.TOP3.Command.Heredity
+open LTF.TOP3.Command
+open LTF.TOP3.Command.Heredity hiding Assign finite
 open LTF.TOP3.Command.Heredity.Expiry
 open LTF.E.Coded.PAQuery (Table)
 variable {M : Type} [Ops M] [IsPA M] {s t h b i j k v q d H X e a x y z n m r l : M}
@@ -36,7 +37,9 @@ theorem sectionFamily (p : Env.Finite P b) (f : Rows P raw)
     (loc : Relative.Local P) (ok : P.ok i a) :
     Relative.Family P i (sectionRow P raw i a) where
   defin := sectionDef p f i a
-  small := fun ⟨row,lim,r⟩ => ⟨row,lim,f.member (P.valid ok row lim) r⟩
+  small := by
+    rintro _ _ ⟨row,lim,r⟩
+    exact ⟨row,lim,f.member (P.valid ok row lim) r⟩
   congr := by
     rintro j k x row nxt eq ⟨_,lim,r⟩
     refine ⟨nxt,?_,?_⟩

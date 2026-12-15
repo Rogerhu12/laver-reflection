@@ -51,6 +51,14 @@ theorem slices : ∀ P, w.Represented P → G.Slice w.mem P := by
   exact (transfer formed e).mpr (src q z (.inr (.inr (.inr (.inr (.inl run))))) e)
 
 include transfer src in
+theorem images {p : M} (hp : WF p) (e : M) (a : X)
+    (fn : G.FunctionalOn w.mem (w.binary p e) a) :
+    G.Row w.mem (G.ImageOf w.mem (w.binary p e) a) := by
+  refine w.imagesFromScheme ?_ hp e a fn
+  intro q z formed run f
+  exact (transfer formed f).mpr (src q z (.inr (.inr (.inr (.inr (.inr run))))) f)
+
+include transfer src in
 private theorem fixedAt (z : ZAx)
     (chosen : ∀ q y : M, program (fixed z) q y → Source q y) :
     B.Valid w.mem z.form :=
