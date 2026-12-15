@@ -39,7 +39,7 @@ theorem higherAdmit
     (g : ∀ i, (F.higher limits bc w h route S im).Coordinate S A i)
     (lv : ∀ (i : Sites r v) y, Reads r levels i.val y ↔ y = (g i).level) :
     (F.higher limits bc w h route S im).Admission g (fun θ => r θ D.direct ∧ r b.val θ) := by
-  refine ⟨?_,fun θ m => ⟨(limits _ m.1).1,data.smallOn m.1 m.2⟩,?_,?_,?_⟩
+  refine ⟨?_,fun θ m => ⟨(limits _ m.1).1,data.smallOn (i := b) m.1 m.2⟩,?_,?_,?_⟩
   · intro p i m n e
     exact ((w i).mp ((h _).mp m).1).2 ((((F.rest b).self b.property p).read.mp e).1)
   · intro θ m x
@@ -54,7 +54,7 @@ theorem higherAdmit
   intro i m n k
   let a : Sites r v := ⟨i,m⟩
   exact (B.recipe.label (F.reports (w.site (place (c := c) h a))) (g a).params (lv a)).mpr
-    ⟨low a n k,valid a n k⟩
+    ⟨low a n k,fun {_} C => valid a n k C⟩
 
 #print axioms higherAdmit
 end LTF.CHOICE.Lift.Iteration.Segment.Frame

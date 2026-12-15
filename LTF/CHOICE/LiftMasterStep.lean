@@ -27,8 +27,8 @@ theorem masterStep (ab : r a.val b.val) (bc : r b.val c.val)
   have sq : Square (F.between limits ab) (F.between limits bc) φ E.image :=
     E.square S.toSets height (F.trimBetween limits ab) (F.trimBetween limits bc)
       (fun x => E.source ⟨x.val,F.padHigher limits ab x⟩) prior
-  obtain ⟨U,small⟩ := countedSide limits data db
-  obtain ⟨V,_⟩ := countedSide limits data dc
+  obtain ⟨U,small⟩ := countedSide (b := b) limits data db
+  obtain ⟨V,_⟩ := countedSide (b := c) limits data dc
   obtain ⟨g,m⟩ := act
   obtain ⟨u,w⟩ := window b S
   obtain ⟨v,h⟩ := S.sep (fun i => r i c.val) (.mem .root (.param c.val)) u
@@ -36,14 +36,14 @@ theorem masterStep (ab : r a.val b.val) (bc : r b.val c.val)
   have im (p : (F.side b).Cond) (y : X) : Reads r M.image p.val y ↔ (E.image p).val = y := by
     rw [e]
     exact m p y
-  let R := F.higher limits bc w h route S im
+  let R := F.higher (φ := E.image) limits bc w h route S im
   let D' := E.direct U V S R small
-  have ent (i : Sites r v) := F.higherEntry limits bc w h route S im data i
-  let g' := fun i => D'.coordinate (Classical.choose (ent i))
+  have ent (i : Sites r v) := F.higherEntry (φ := E.image) limits bc w h route S im data i
+  let g' := fun i : Sites r v => D'.coordinate (Classical.choose (ent i))
   have lv (i : Sites r v) (x : X) : Reads r levels i.val x ↔ x = (g' i).level :=
     Classical.choose_spec (ent i) x
-  exact R.lift (F.higherAdmit limits bc w h route S im data g' lv)
-    (F.higherRules limits bc w h route S im) sq aligned
+  exact R.lift (F.higherAdmit (φ := E.image) limits bc w h route S im data g' lv)
+    (F.higherRules (φ := E.image) limits bc w h route S im) sq aligned
 
 #print axioms masterStep
 end LTF.CHOICE.Lift.Iteration.Segment.Frame

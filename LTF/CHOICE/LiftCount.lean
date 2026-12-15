@@ -25,13 +25,15 @@ theorem Covered.counted (a : F.Covered S β b) (w : Rich r)
   obtain ⟨z,v⟩ := S.sep (fun z => z ≠ z) (.neg (.eq .root .root)) D.tail
   have empty (x : X) (m : r x z) : False := ((v x).mp m).2 rfl
   obtain ⟨c,m⟩ := F.atStored limits i
-  exact h.count m w (F.writes limits e h.regular empty) ord low
+  intro G C
+  exact h.count m w (F.writes limits e (fun {_} E => h.regular E) empty) ord low C
 
 theorem countAll (F : B.Frame N s) (S : Base r) (w : Rich r)
     (limits : ∀ c, r c D.direct → Limit r c)
     (cover : ∀ θ, F.Covered S D.tail (F.side θ).base) :
-    ∀ θ, Counted S L (F.side θ).base D.tail :=
-  fun θ => (cover θ).counted w limits
+    ∀ θ, Counted S L (F.side θ).base D.tail := by
+  intro θ G C
+  exact (cover θ).counted w limits C
 
 theorem countedLimit (F : B.Frame N s) (S : Base r) (w : Rich r)
     (limits : ∀ c, r c D.direct → Limit r c) (e : r D.tail D.direct)

@@ -39,7 +39,8 @@ theorem count (a : Stored π cut) (w : Rich r) (f : Writes S π i e d k l pool)
     refine ⟨tagFormula S Q cut i j,D.dense a w f,?_⟩
     intro p q t l m u x y r' s
     exact f.sound.unique a w p q t l m r' s
-  exact h.counted S ord low
+  intro G C
+  exact h.counted S ord low C
 
 end Column
 #print axioms Column.count

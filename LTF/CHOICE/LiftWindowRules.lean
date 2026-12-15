@@ -24,25 +24,27 @@ noncomputable def interval (w : Window a u)
   trim i := Classical.choose_spec (F.toFamily.cutTable S) (w.site i)
 
 theorem intervalRules (S : Base r) : (F.interval limits w route S).Rules where
-  value := fun i x y l => ((F.orderRead x y).mp l).2 (w.site i)
+  value := by
+    intro i x y l J C
+    exact ((F.orderRead x y).mp l).2 (w.site i) C
   start := by
     intro i x y l h
     have prior := (F.prefixOrder a x y).mp l
     apply (F.prefixOrder (w.site i) x y).mpr
     refine ⟨prior.1,?_⟩
-    intro j m
+    intro j m J C
     by_cases p : r j.val a.val
-    · exact prior.2 j p
-    exact h ⟨j.val,(w _).mpr ⟨j.property,p⟩⟩ m
+    · exact prior.2 j p C
+    exact h ⟨j.val,(w _).mpr ⟨j.property,p⟩⟩ m C
   finish := by
     intro x y l h
     have prior := (F.prefixOrder a x y).mp l
     apply (F.orderRead x y).mpr
     refine ⟨prior.1,?_⟩
-    intro j
+    intro j J C
     by_cases p : r j.val a.val
-    · exact prior.2 j p
-    exact h ⟨j.val,(w _).mpr ⟨j.property,p⟩⟩
+    · exact prior.2 j p C
+    exact h ⟨j.val,(w _).mpr ⟨j.property,p⟩⟩ C
   one := fun i x => (B.extra x).2.2 _ (w.site i).property
   swap := by
     intro i x p _ n h

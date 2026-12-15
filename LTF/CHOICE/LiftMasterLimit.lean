@@ -52,7 +52,8 @@ theorem countedSide (db : r b.val D.direct) :
   · intro x i n m k l
     have hi := (((F.rest b).self b.property x).read.mp k).1
     exact ((F.rest b).extra x).2.2 i (data.tail.1 _ b.property _ hi) n m k l
-  exact fun θ => countBelow (i := j θ) limits data db θ.property
+  intro θ G C
+  exact countBelow (i := j θ) (b := b) limits data db θ.property C
 
 #print axioms countedSide
 end LTF.CHOICE.Lift.Iteration.Segment.Frame

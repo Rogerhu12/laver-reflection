@@ -18,7 +18,7 @@ include bc h in
 theorem extent (e : Ladder.Extra r p.val v z) (m : Reads r z x n) : r x c.val := by
   obtain ⟨a,l,o⟩ := m
   rcases e.2.1 a l with k|⟨j,q,k,t⟩
-  · have m := (((F.rest b).self b.property p).read.mp ⟨a,k,o⟩).1
+  · have m := ((((F.rest b).self b.property p).read (k := x) (n := n)).mp ⟨a,k,o⟩).1
     exact F.ord.2.1 _ (F.all _ c.property) _ bc _ m
   rw [(op_unique o t).1]
   exact ((h _).mp k).2

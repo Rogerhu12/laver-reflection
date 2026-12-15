@@ -45,8 +45,8 @@ theorem fuses (h : F.Bounds S a μ) : Fuses (F.atCut limits a) μ := by
     w := (m i).l
     level := (m i).pool
     params := (m i).params
-    regular := (m i).regular
-    large := (m i).large
+    regular := fun {_} E => (m i).regular E
+    large := fun {_} E => (m i).large E
     legal := by
       intro J E x n b
       exact ((B.recipe.label (F.reports (w.site i)) (m i).params (m i).names).mp

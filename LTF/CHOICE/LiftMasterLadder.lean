@@ -37,18 +37,19 @@ noncomputable def higher (w : Window b u) (h : ∀ i, r i v ↔ r i u ∧ r i c.
 
 theorem higherRules : (F.higher limits bc w h route S im).Rules where
   value := by
-    intro i x y l
-    exact ((F.orderRead _ _).mp (F.padOrder limits l)).2 (w.site (place (c := c) h i))
+    intro i x y l H C
+    exact ((F.orderRead (F.padAt limits c x) (F.padAt limits c y)).mp
+      (F.padOrder limits (b := c) (x := x) (y := y) l)).2 (w.site (place (c := c) h i)) C
   start := by
     intro i x y l d
     have prior := (F.prefixOrder b (F.padAt limits c x) (F.padAt limits c y)).mp l
     apply (F.prefixOrder (w.site (place (c := c) h i)) (F.padAt limits c x) (F.padAt limits c y)).mpr
     refine ⟨prior.1,?_⟩
-    intro j m
+    intro j m H C
     by_cases p : r j.val b.val
-    · exact prior.2 j p
+    · exact prior.2 j p C
     have q := F.ord.2.1 _ (F.all _ c.property) _ ((h _).mp i.property).2 j.val m
-    exact d ⟨j.val,(h _).mpr ⟨(w _).mpr ⟨j.property,p⟩,q⟩⟩ m
+    exact d ⟨j.val,(h _).mpr ⟨(w _).mpr ⟨j.property,p⟩,q⟩⟩ m C
   finish := by
     intro x y l d
     have prior := (F.prefixOrder b (F.padAt limits c x) (F.padAt limits c y)).mp l
@@ -57,10 +58,10 @@ theorem higherRules : (F.higher limits bc w h route S im).Rules where
     rw [k.cutPad,k.cutPad] at order
     apply order.mpr
     refine ⟨prior.1,?_⟩
-    intro j m
+    intro j m H C
     by_cases p : r j.val b.val
-    · exact prior.2 j p
-    exact d ⟨j.val,(h _).mpr ⟨(w _).mpr ⟨j.property,p⟩,m⟩⟩
+    · exact prior.2 j p C
+    exact d ⟨j.val,(h _).mpr ⟨(w _).mpr ⟨j.property,p⟩,m⟩⟩ C
 
 #print axioms higherRules
 end LTF.CHOICE.Lift.Iteration.Segment.Frame

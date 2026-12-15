@@ -20,7 +20,7 @@ private theorem injected {Y : Type} {s' : Y → Y → Prop} {U : Base s'}
     (small : s' (U.rank x) α) :
     ∃ g, Injects C.mem g (C.check U x) (C.check U δ) := by
   have col : Columns C.mem (C.check U δ) (C.check U x) := by
-    apply C.collapsedColumn U p reg prod small
+    apply C.collapsedColumn U (A := x) (j := U.rank x) p reg prod small
     intro y my i a mi q
     apply (cols _ small i a mi q y).mpr
     exact (U.powerStage (U.rankOrd x) y).mpr
@@ -38,17 +38,18 @@ theorem countSuccessor {x δ : X} (ij : Next r i.val j.val)
     ∃ g, Injects J.mem g (J.check S x) (J.check S δ) := by
   have m := (ij i.val).mpr (.inr rfl)
   obtain ⟨_,e⟩ := F.betweenStored limits (a := i) (b := j) m
-  let C : (F.side i).Context ((F.between limits m).project H) :=
+  let C : (F.side i).Context ((F.between limits (a := i) (b := j) m).project H) :=
     ⟨S.rows,S.sep,groundProject J.gen S.sep e⟩
   obtain ⟨z,o⟩ := over e C S J
-  obtain ⟨Q,p,U,E,f,h,_,w⟩ := rise.model (row.before limits ij m) e C J rfl o.initial o.check
+  obtain ⟨Q,p,U,E,f,h,_,w⟩ := rise.model (row.before limits (b := j) ij m) e C J rfl o.initial o.check
   have t := (stageEntry (C.initial S) S (C.base S) ord x).mp small
   have low := ((C.base S).memStage (C.checkOrdinal S δ ord) _).mp t
   have reg := rise.ready C
   have mx := (C.checkOrdinal S ν rise.safeData.1.1.1).1 _ reg.2 _ low
   have cols := (Syntax.columnsIff (C.base S) (C.checkOrdinal S ν rise.safeData.1.1.1)).mp
     (rise.columns C)
-  obtain ⟨g,hg⟩ := injected (δ := C.check S δ) (x := C.check S x) E reg.1.1 (rise.keys C) cols p mx
+  obtain ⟨g,hg⟩ := injected (U := C.base S) (δ := C.check S δ) (α := C.check S ν)
+    (x := C.check S x) E reg.1.1 (rise.keys C) cols p mx
   have inj := injectUp h hg
   rw [w (C.check S x),w (C.check S δ),o.check x,o.check δ] at inj
   exact ⟨_,inj⟩
@@ -57,15 +58,16 @@ include data limits in
 theorem countBelow (db : r b.val D.direct) (m : r i.val b.val) :
     Counted S (F.side b) (F.side i).base b.val := by
   intro H J
-  obtain ⟨j,nj,mj⟩ := data.stepBelow db m
-  obtain ⟨a,na,ma⟩ := data.stepBelow db mj
+  obtain ⟨j,nj,mj⟩ := data.stepBelow (b := b) (i := i) db m
+  obtain ⟨a,na,ma⟩ := data.stepBelow (b := b) (i := j) db mj
   obtain ⟨ν,d,k,l,pool,_,rise,_,low,next⟩ := data.row i
   obtain ⟨ν',k',l',pool',row,rise'⟩ := next j nj
   obtain ⟨_,e⟩ := F.betweenStored limits (a := a) (b := b) ma
-  let C : (F.side a).Context ((F.between limits ma).project H) :=
+  let C : (F.side a).Context ((F.between limits (a := a) (b := b) ma).project H) :=
     ⟨S.rows,S.sep,groundProject J.gen S.sep e⟩
   obtain ⟨z,o⟩ := over e C S J
-  obtain ⟨g,h⟩ := countSuccessor limits na row rise' rise.safeData.1.1.1 rise.safeData.2 C
+  obtain ⟨g,h⟩ := countSuccessor (i := j) (j := a) (δ := ν) (x := (F.side i).base)
+    limits na row rise' rise.safeData.1.1.1 rise.safeData.2 C
   have inj := injectUp o.initial h
   rw [o.check (F.side i).base,o.check ν] at inj
   exact ⟨ν,_,low _ db m,inj⟩

@@ -45,11 +45,11 @@ theorem masterGeneric (S : Base w.mem) (ab : w.mem a.val b.val)
       ∀ x, (F.atCut limits a).project G x → (F.atCut limits b).project G (φ x) := by
   obtain ⟨G,h,k,d⟩ := GroundCode.through w L (F.padAt limits b q)
   let J : L.Context G := ⟨S.rows,S.sep,h⟩
-  have tr := traceDef (G := G) (F.padAt limits b q) d
+  have tr := traceDef (w := w) (Q := L) (G := G) (F.padAt limits b q) d
   refine ⟨G,J,tr,?_,F.masterProject limits ab aligned J k⟩
   intro i
   obtain ⟨_,e⟩ := F.atStored limits i
-  exact traceProjectDef e tr
+  exact traceProjectDef (w := w) (π := F.atCut limits i) (G := G) e tr
 
 end
 #print axioms masterGeneric

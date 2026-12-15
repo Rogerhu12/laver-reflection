@@ -1,7 +1,23 @@
 import LTF.CHOICE.CrownMaster
 
 /-! Arithmetic conservativity of adjoining choice to the finite
-critical-sequence theory, in the arithmetization of the interface. -/
+critical-sequence theory, in the arithmetization of the interface.
+
+* `forwardAt` in the module `OrbitRead`
+  starts with a proof of code `m` in an arbitrary PA model and a Henkin
+  model rejecting the conclusion in the old theory. Its orbit runs
+  through index `m + 4`. The construction below is uniform in the
+  conclusion and the arithmetic translation trace.
+* `Orbit.principle` and `Syntax.Recipe.assemble` supply the definable
+  iteration in the top ground segment. The terminal cut, at index
+  `m + 3`, lies above the two endpoints of the lift.
+* `Orbit.lastMaster` uses definable induction in the arithmetic model
+  to align conditions up to index `m + 1`. `Orbit.construct` obtains
+  the filter, lifts between the two endpoints, and restricts the
+  extension to the terminal segment satisfying choice.
+* `readback` and `Orbit.compareLayer` transfer truth back through
+  both comparisons. `Tape.equivAr` includes the reverse implication
+  on proofs and closes the two directions in PA. -/
 namespace LTF.CHOICE
 open G A.Model DESCENT Syntax Lift
 

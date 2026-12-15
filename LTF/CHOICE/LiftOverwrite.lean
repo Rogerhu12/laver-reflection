@@ -51,7 +51,8 @@ theorem writes (a : Line F i S d k l pool)
   refine ⟨⟨fun p => (B.extra p).2.2 _ i.property,?_,?_⟩,a.old lim empty,?_,?_⟩
   · intro G C p n h
     exact ((a.usable.mp ((B.good p).2.2 _ _ i.property h).2).2 C).one
-  · exact fun q p h => ((F.orderRead q p).mp h).2 i
+  · intro q p h G C m n k z e'
+    exact ((F.orderRead q p).mp h).2 i C m n k z e'
   · intro p q _ n h
     have same := (H.swapped i p q).2 _ i.property (B.sets.irrefl _)
     rcases h with b|⟨k,d⟩
