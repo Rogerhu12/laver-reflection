@@ -57,7 +57,7 @@ theorem burst (q : lt (num 1) (P i)) (cover : Covers C (P i))
     (room : lt (mul (P i) (P i)) s) (e : S (S z) = P (P i))
     (l : le j (P i)) : Burst C (P i) z j := by
   have df : Definable (Burst C (P i) z) := by unfold Burst top; small_def
-  exact reach df (burstZero C ..) (fun _ a => burstStep C q cover room e a) l
+  exact reach df (burstZero C (P i) z) (fun _ a => burstStep C q cover room e a) l
 
 #print axioms burst
 end LTF.GROWTH.Small

@@ -29,10 +29,12 @@ theorem Scene.observed (h : Scene C A H l D a F) (g : Spine C r K A) (hr : le H 
     (p : lt (num 1) s) (base : Saved s H B A) :
     ∃ X T, Digit (pow s (S H)) X (num 0) T ∧ Saved s H T (image C.table (F (num 4)) A) ∧
       Usable l H s c B X ∧ Chain l H s c a X := by
-  have d : Definable₂ (fun i u => day i = u) := by unfold day; definable
-  have v := graphComp d h.graph
-  obtain ⟨X,get⟩ := g.grid (n := l) hr p v (fun _ z => h.live _ (dayLe z))
+  have d : Definable₂ (fun (i u : M) => day i = u) := by unfold day; definable
+  have v := graphComp (F := day) (G := F) d h.graph
+  obtain ⟨X,get⟩ := g.grid (F := fun i => F (day i)) (n := l) hr p v
+    (fun _ z => h.live _ (dayLe z))
   obtain ⟨T,z,f⟩ := get _ (zero_le _)
+  change Saved s H T (image C.table (F (day (num 0))) A) at f
   rw [dayZero] at f
   refine ⟨X,T,z,f,?_,?_⟩
   · intro i u
@@ -45,6 +47,7 @@ theorem Scene.observed (h : Scene C A H l D a F) (g : Spine C r K A) (hr : le H 
   obtain ⟨y,w,d⟩ := get _ (succ_le_of_lt u)
   have e := h.edge _ _ (dayRise i) (dayLe (succ_le_of_lt u))
   refine ⟨x,y,z,w,(decodeEdge C.table e.src e.dst b d).mpr e,?_⟩
+  change Saved s H y (image C.table (F (day (S i))) A) at d
   rw [dayNext] at d
   exact fun _ m => h.hit (dayStep u) b d (lt_succ.mp m)
 
