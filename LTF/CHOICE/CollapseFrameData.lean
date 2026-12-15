@@ -50,8 +50,12 @@ theorem Stabilizes.hit (h : F.Stabilizes limits S J d) (b : Sites r D.tail) (mb 
       S d h.lim.1) V).mpr
     rwa [old.check]
   obtain ⟨c,mc,u,v,mu,mv,q,W,g,e,i⟩ := h.collapse b mb V low
-  have I := (F.atContext limits S J c).initial S
-  exact ⟨c,mc,_,(I.edge _ _).mp mu,q,W,_,g,e,(I.edge _ _).mp mv,i⟩
+  let C := F.atContext limits S J c
+  refine ⟨c,mc,C.check S u,?_,q,W,C.check S v,g,e,?_,i⟩
+  · change C.mem (C.check S u) (C.check S d)
+    exact ((C.initial S).edge u d).mp mu
+  change C.mem (C.check S v) (C.check S u)
+  exact ((C.initial S).edge v u).mp mv
 
 #print axioms Stabilizes.hit
 end LTF.CHOICE.Lift.Iteration.Segment.Frame

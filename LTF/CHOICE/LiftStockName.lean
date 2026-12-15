@@ -47,11 +47,11 @@ theorem guarded (S : Base r) (P : Poset r) (d k l pool n : X) :
   have da : Formula r A := by
     intro Γ instScope x p hx hp
     unfold A
-    apply TypedPure.both (dp (f := fun _ => (n,l,k,d)) (.param _) (.param _)
-      ⟨.param _,.param _,.param _,.param _⟩ hp)
+    apply TypedPure.both (dp (Δ := Γ) (f := fun _ : Γ => (n,l,k,d)) (.param P.base) (.param P.graph)
+      ((quad X).const (Δ := Γ) (n,l,k,d)) hp)
     apply TypedPure.ex
     exact .both (P.pureActive (.param n) (.wk hp) .top) (P.pureEquates (.wk hp) (.wk hx) .top)
-  obtain ⟨v,t,b⟩ := S.toSets.pack da pool P.base
+  obtain ⟨v,t,b⟩ := S.toSets.pack (P := A) da pool P.base
   refine ⟨v,?_,?_⟩
   · intro u mu
     obtain ⟨x,p,mx,g⟩ := t u mu
