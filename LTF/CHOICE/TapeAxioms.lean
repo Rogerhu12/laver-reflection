@@ -40,7 +40,8 @@ theorem forwardOfModels
         Base W.mem → (∃ t, G.InductiveSet W.mem t) → Tape.Axioms W (fun _ => False) →
         (∀ b, Tape.Instances W k b) → W.Valid (ρ 0)) : Tape.Forward := by
   intro M ops pa ρ d g p
-  by_contra no
+  apply Classical.byContradiction
+  intro no
   obtain ⟨X,W,k,b,i,a,t,rejected⟩ := countermodel ρ (Tape.wfPlus ρ d p) no
   exact rejected (preserve M ρ d g p X W k b i a t)
 

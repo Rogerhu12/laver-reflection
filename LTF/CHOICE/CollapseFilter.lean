@@ -10,11 +10,11 @@ variable {X : Type} {r : X → X → Prop} {P : LTF.CHOICE.Poset r} {H : P.Cond 
 
 theorem checkedFilter :
     Row C.mem (fun z => ∃ p : P.Cond, H p ∧ C.check B p.val = z) := by
-  obtain ⟨b,cover⟩ := B.collect _ (P.checkDef B) P.base
+  obtain ⟨b,cover⟩ := B.collect (fun x y => P.checkName B x = y) (P.checkDef B) P.base
   have dp : Binary r (fun a p => P.checkName B p = a) := by
     intro Γ instScope a p ha hp
     exact P.checkDef B hp ha
-  obtain ⟨F,read⟩ := nameSet C dp b
+  obtain ⟨F,read⟩ := nameSet C (R := fun a p => P.checkName B p = a) dp b
   refine ⟨F,?_⟩
   intro z
   apply (read z).trans

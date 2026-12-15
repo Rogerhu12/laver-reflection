@@ -13,10 +13,10 @@ theorem stepClosed (h : Closed r a) : Closed r (B.succ a) := by
   exact .inl n
 
 theorem stageAt (h : Ordinal r a) : RankStage r a (B.stage a) := by
-  obtain ⟨t,k⟩ := B.collect _ B.stageDef (B.succ a)
+  obtain ⟨t,k⟩ := B.collect (fun x y => B.stage x = y) B.stageDef (B.succ a)
   have all : ∀ i, r i (B.succ a) → ∃ y, r y t ∧ B.stage i = y :=
     fun i m => k i m ⟨_,rfl⟩
-  obtain ⟨f,map,read⟩ := B.toSets.collect B.stageDef all
+  obtain ⟨f,map,read⟩ := B.toSets.collect (P := fun x y => B.stage x = y) B.stageDef all
     (fun _ _ _ _ _ _ e q => e.symm.trans q)
   have put (i : X) (m : r i (B.succ a)) : Reads r f i (B.stage i) := by
     obtain ⟨y,w,e⟩ := all i m
@@ -47,6 +47,7 @@ theorem stageEq (h : Ordinal r a) (s : RankStage r a V) : V = B.stage a := by
     exact ⟨w,e⟩
   exact Recursion.unique B B.stageRule ⟨f,k,top⟩ (B.computed B.stageRule a)
 
+include B in
 theorem stageUnique (h : Ordinal r a) :
     ∃ V, RankStage r a V ∧ ∀ W, RankStage r a W → W = V :=
   ⟨B.stage a,B.stageAt h,fun _ s => B.stageEq h s⟩

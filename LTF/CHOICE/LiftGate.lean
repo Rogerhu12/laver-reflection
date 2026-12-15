@@ -55,7 +55,7 @@ theorem testFormula (D : Network P) (A : Parameters X) (bare : X)
       (.both (TypedPure.reads (.param A.keys) a (.wk (.wk .top)))
         (.both (TypedPure.reads (.param A.allowed) a (.wk .top))
           (.both (TypedPure.reads (.param bare) a .top) ?_)))))
-  exact dp (f := fun z => (z.1,z.2.1,z.2.2.1,z.2.2.2.1)) b h
+  exact dp (Δ := X × X × X × X × X × X × Δ) (f := fun z : X × X × X × X × X × X × Δ => (z.1,z.2.1,z.2.2.1,z.2.2.2.1)) b h
     ⟨.top,.wk .top,.wk (.wk .top),.wk (.wk (.wk .top))⟩ t
 
 variable {A : Parameters X}

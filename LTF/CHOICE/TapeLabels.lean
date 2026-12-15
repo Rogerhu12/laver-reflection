@@ -34,9 +34,13 @@ theorem below (h : lt i j) : r (D.label i) (D.label j) := by
 
 theorem inject {i j : M} (e : D.label i = D.label j) : i = j := by
   rcases lt_trichotomy i j with l|l|l
-  · exact (D.base.toSets.irrefl _ (e ▸ D.below l : r (D.label j) (D.label j))).elim
+  · have t := D.below l
+    rw [e] at t
+    exact (D.base.toSets.irrefl _ t).elim
   · exact l
-  exact (D.base.toSets.irrefl _ (e ▸ D.below l : r (D.label j) (D.label j))).elim
+  have t := D.below l
+  rw [e] at t
+  exact (D.base.toSets.irrefl _ t).elim
 
 theorem members (n : M) (x : X) : r x (D.label n) ↔ ∃ i, lt i n ∧ D.label i = x := by
   suffices ∀ j : M, r (D.read j) (D.label n) → ∃ i, lt i n ∧ D.label i = D.read j by

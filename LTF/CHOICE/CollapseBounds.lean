@@ -60,7 +60,7 @@ theorem preserveOn (lim : Limit r d) (rp : RegularOn r P.base d)
   have dp : Formula C.mem (fun i x => Reads C.mem f x i) := by
     intro Γ instScope i x hi hx
     exact TypedPure.reads (.param f) hx hi
-  obtain ⟨D,e,_,h⟩ := observeNames C B dp
+  obtain ⟨D,e,_,h⟩ := observeNames C B (Q := fun i x => Reads C.mem f x i) dp
   obtain ⟨b,mb,k⟩ := solveBound B.toSets lim rp ru e
   refine ⟨C.check B b,((C.initial B).edge _ _).mp mb,?_⟩
   intro x y hit

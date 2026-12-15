@@ -62,7 +62,7 @@ theorem nameFormula (A : Parameters X) (levels : X) {R : X → X → Quad X → 
   apply TypedPure.both (TypedPure.reads (.param A.allowed) j (.wk .top))
   apply TypedPure.both (TypedPure.reads (.param levels) j .top)
   apply TypedPure.both (levelFormula r .top b v)
-  exact dp (f := fun z => (n z.2.2.2.2.2.2,z.2.1,z.2.2.1,z.2.2.2.1)) b g
+  exact dp (Δ := X × X × X × X × X × X × Δ) (f := fun z : X × X × X × X × X × X × Δ => (n z.2.2.2.2.2.2,z.2.1,z.2.2.1,z.2.2.2.1)) b g
     ⟨v,.wk .top,.wk (.wk .top),.wk (.wk (.wk .top))⟩
 
 variable {A : Parameters X} {levels : X} {R : X → X → Quad X → Prop}

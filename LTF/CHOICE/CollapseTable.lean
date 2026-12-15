@@ -23,7 +23,7 @@ theorem nameTable (prod : Collapse.Product r P.base U V) {E : C.Universe}
     exact .both (.mem (.wk .top) (.param V))
       (.both (TypedPure.op .top (.wk (.wk hx)) (.wk .top))
         (P.checkDef B (.wk .top) (.wk (.wk ha))))
-  obtain ⟨b,cover⟩ := B.collect _ (P.checkDef B) V
+  obtain ⟨b,cover⟩ := B.collect (fun x y => P.checkName B x = y) (P.checkDef B) V
   obtain ⟨t,mb,mu,cl⟩ := B.rows.common b U
   have low : ∀ p a x, R p a x → r a t ∧ r x t := by
     rintro _ a x ⟨z,q,m,o,rfl⟩

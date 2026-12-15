@@ -33,7 +33,7 @@ theorem orderFormula (e : X) {R : X → X → X × X → X → Prop}
   apply TypedPure.both (Stock.defaultFormula r e b a .top)
   apply TypedPure.all
   apply TypedPure.imp (TypedPure.reads (.wk c) (.wk a) .top)
-  exact dp (f := fun z => (z.1,z.2.1)) (.wk (.wk (.wk (.wk .top))))
+  exact dp (Δ := X × X × X × X × X × Δ) (f := fun z : X × X × X × X × X × Δ => (z.1,z.2.1)) (.wk (.wk (.wk (.wk .top))))
     (.wk (.wk (.wk .top))) ⟨.top,.wk .top⟩ (.wk (.wk .top))
 
 theorem orderCongr {e : X} {R : X → X → X × X → X → Prop} (m : Same r i f g) (x y : X) :

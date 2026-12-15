@@ -45,7 +45,7 @@ theorem atFormula (D : Network P) (e : X) {R : X → X → X × X → X → Prop
   apply TypedPure.both (defaultFormula r e b a .top)
   apply TypedPure.all
   apply TypedPure.imp (TypedPure.reads (.wk c) (.wk a) .top)
-  exact dp (f := fun z => (z.1,z.2.1)) (.wk (.wk (.wk .top)))
+  exact dp (Δ := X × X × X × X × X × Δ) (f := fun z : X × X × X × X × X × Δ => (z.1,z.2.1)) (.wk (.wk (.wk .top)))
     (.wk (.wk .top)) ⟨.top,.wk .top⟩ (.wk (.wk (.wk (.wk .top))))
 
 def Extends (Q : Poset r) (p : Q.Cond) (i x y : X) :=
