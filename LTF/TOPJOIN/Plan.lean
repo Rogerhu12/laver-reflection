@@ -11,7 +11,7 @@ open LTF.LA2.Checker (quant)
 variable {M : Type} [Ops M] [IsPA M] {F : M → Prop} {k u D i j n a b c x y z q e f : M}
 
 def cost (D k n : M) :=
-  add (add (mul (num 3) D) (num 20)) (mul (num 8) (add k (add (num 6) n)))
+  add (add (mul (num 3) D) (num 20)) (mul (num 11) (add k (add (num 6) n)))
 
 def witness (z a e : M) := pair (num 5) (pair z (pair a (address 1 (S e) z)))
 
