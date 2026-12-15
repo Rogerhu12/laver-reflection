@@ -17,7 +17,7 @@ variable {w z : Scene L p d}
 theorem equivalent (w : Scene L p d) (a : Fits e d) (b' : Fits f d)
     (same : ∀ i r, Lookup e i r → Lookup f i r) :
     atEnv e w = atEnv f w := by
-  refine samePoint rfl rfl ?_
+  refine samePoint (w := atEnv e w) (z := atEnv f w) rfl rfl ?_
   apply (projectGood e w.valid).agree (projectGood f w.valid)
   intro i x g
   obtain ⟨j,r⟩ := existsLookup e i
@@ -48,7 +48,7 @@ theorem install (low : lt i d) (slot : lt x d) (fit : Fits e x)
   let u : Scene L p d := ⟨w.col,w.time,v,w.bound,w.src,w.front,good⟩
   have old := fit.raise slot
   have new := old.change slot assign
-  refine ⟨u,⟨rfl,rfl,other⟩,samePoint edit.2.1 edit.1 ?_⟩
+  refine ⟨u,⟨rfl,rfl,other⟩,samePoint (w := atEnv f u) (z := z) edit.2.1 edit.1 ?_⟩
   apply (projectGood f good).agree hv
   intro j y t
   by_cases eq : j = i

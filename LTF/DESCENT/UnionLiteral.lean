@@ -5,7 +5,8 @@ is queried. Six steps suffice for the harder implication. The two
 implications then combine at cost eight, and the closed row costs 13. -/
 namespace LTF.DESCENT.Flat
 open LTF.A.Model LTF.LA2.Checker
-open LTF.TOP3.Command LTF.TOP3.Command.Heredity
+open LTF.TOP3.Command
+open LTF.TOP3.Command.Heredity hiding Assign finite
 open LTF.TOP3.Command.Heredity.Expiry
 open LTF.E.Coded.PAQuery (Table)
 variable {M : Type} [Ops M] [IsPA M] {s t h b i j k v q d H X e a x y z n m r l : M}

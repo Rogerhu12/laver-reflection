@@ -1,4 +1,5 @@
 import LTF.DESCENT.TrialPay
+import LTF.DESCENT.TrialClauses
 
 /-! The finite diagram on arbitrary internal formula and assignment
 codes. No well-formedness or term translation occurs in the four
@@ -21,25 +22,6 @@ variable {atom : M → M → Prop}
 open LTF.LA2.Checker (opposite arrow equal)
 variable {endPt : Scene L p d} {hd : lt d H}
     (Sg : Score atom v hd k n u w z endPt)
-
-def Flip (k : M) (V : M → Prop) := ∀ q e,
-  lt (pair (opposite q) e) k → lt (pair q e) k →
-  (V (pair (opposite q) e) ↔ ¬ V (pair q e))
-
-def Imp (k : M) (V : M → Prop) := ∀ q c e,
-  lt (pair (arrow q c) e) k → lt (pair q e) k → lt (pair c e) k →
-  (V (pair (arrow q c) e) ↔ (V (pair q e) → V (pair c e)))
-
-def Every (k : M) (V : M → Prop) := ∀ i q e f x,
-  lt (pair (quant i q) e) k → lt (pair q f) k → Change e i x f →
-  V (pair (quant i q) e) → V (pair q f)
-
-def Witness (k : M) (V : M → Prop) := ∀ i q e f,
-  lt (pair (quant i q) e) k → lt (pair q f) k →
-  Change e i (fresh (pair (quant i q) e)) f →
-  ¬ V (pair (quant i q) e) → ¬ V (pair q f)
-
-def Logical (k : M) (V : M → Prop) := Flip k V ∧ Imp k V ∧ Every k V ∧ Witness k V
 
 namespace Score
 include Sg

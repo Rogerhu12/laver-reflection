@@ -47,9 +47,9 @@ theorem pay {X : M} {C : Chain T h H l X}
     intro i _ x y run
     exact (counter A i).stable run
   obtain ⟨_,w,z,endPt,_,u,_,step,tail,_,_,_,small,signs,_⟩ := B.payWith
-    (n := n) (offers g hd extra room) dp (frame C.series p d).split (fun _ _ => trivial)
+    (n := n) (offers g hd extra room) dp (fun step => Point.split step) (fun _ _ => trivial)
     pos neg req (noClash _) (askClash g hd room)
-    (fun a ha {_ _} => recover g hd room a ha) ⟨w₀,w₁,path,trivial⟩
+    (fun a ha step => recover g hd room a ha step) ⟨w₀,w₁,path,trivial⟩
   exact ⟨u,w,z,endPt,g,room,step,tail,small,signs⟩
 
 namespace Score
@@ -74,13 +74,13 @@ theorem beforeNeg (r : lt (pair q e) k) :
   (Sg.signs.middle _ r).2.trans noAt
 
 theorem value (r : lt (pair q e) k)
-    (test : Valid (Test.top (frame L p d)) (tests L (Env.slots p d) v hd) n q) :
+    (test : LTF.TOP3.Command.Valid (Test.top (frame L p d)) (tests L (Env.slots p d) v hd) n q) :
     bit u (pair q e) := by
   apply Classical.byContradiction
   exact fun h => test (atStep e Sg.tail) ⟨trivial,(Sg.neg r).mp h⟩
 
 theorem valid (r : lt (pair q e) k) (cheap : le m n)
-    (test : Valid (Test.top (frame L p d)) (tests L (Env.slots p d) v hd) m q) :
+    (test : LTF.TOP3.Command.Valid (Test.top (frame L p d)) (tests L (Env.slots p d) v hd) m q) :
     bit u (pair q e) :=
   Sg.value r (Closes.weaken test cheap)
 
