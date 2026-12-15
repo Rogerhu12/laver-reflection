@@ -6,7 +6,7 @@ variable {M X : Type} [Ops M] [IsPA M] {w : World M X} {i j k l e : M}
   {x y z : X}
 
 def Future (w : World M X) (e k f n : M) :=
-  ∀ {i x}, Saved w e k i x → Saved w f n i x
+  ∀ ⦃i x⦄, Saved w e k i x → Saved w f n i x
 
 theorem Future.start (w : World M X) (e k : M) : Future w e k e k := by
   intro _ _ h

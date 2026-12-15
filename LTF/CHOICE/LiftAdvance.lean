@@ -35,7 +35,7 @@ theorem intoFilter (C : (F.side i).Context H) (base : Prepared σ j (σ.down q))
   have b := P.order.trans ((F.onto i).mono ((F.side i).order.trans l zw)) e
   obtain ⟨x,d,k⟩ := base _ _ a b _ (P.order.refl _)
   have r' := (F.onto i).strengthen d
-  refine ⟨_,r',F.compareAt comp m _ ((F.side i).order.trans r' ut) p ?_ ?_⟩
+  refine ⟨_,r',F.compareAt i comp m _ ((F.side i).order.trans r' ut) p ?_ ?_⟩
   · rw [(F.onto i).cut d]
     exact P.order.trans d b
   rw [(F.onto i).cut d]

@@ -40,8 +40,9 @@ theorem atOld {P : Y × Δ → Prop} (a : TypedPure s i P) {z : Δ} (h : Valid i
   | top => exact .root
   | wk b =>
     obtain ⟨x,e⟩ := h _ b
-    rw [← e]
-    exact .param x
+    have q : SlotVar i (fun _ : Y => i x) := .param x
+    rw [e] at q
+    exact q
 
 end
 omit [Scope Y Γ]

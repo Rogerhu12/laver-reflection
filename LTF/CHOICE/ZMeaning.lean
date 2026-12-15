@@ -83,14 +83,53 @@ theorem op (a : Name w e k i x) (b : Name w e k j y) (c : Name w e k l z) :
     Real w e k (ordered l i j) (G.OP w.mem x y z) := Reading.ordered a.saved b.saved c.saved
 
 theorem atEntry (a : Name w e k i x) (b : Name w e k j y) (c : Name w e k l z) :
-    Real w e k (atZ i j l) (G.Reads w.mem x y z) := Reading.entry a.saved b.saved c.saved
+    Real w e k (atZ i j l) (G.Reads w.mem x y z) := by
+  unfold atZ G.Reads
+  apply someIn a
+  exact fun p => op (b.up p) (c.up p) (fresh ..)
+
+theorem inductiveAt (a : Name w e k i x) :
+    Real w e k (inductiveSet i) (G.InductiveSet w.mem x) := by
+  unfold inductiveSet G.InductiveSet
+  apply Real.both
+  · apply someIn a
+    exact fun _ => empty (fresh ..)
+  apply eachIn a
+  intro u
+  apply someIn (a.up u)
+  intro v
+  exact nextAt ((fresh w e k u).up v) (fresh ..)
 
 theorem natural (a : Name w e k i x) :
-    Real w e k (natZ i) (Arithmetic.Natural w.mem x) := Reading.natural a.saved
+    Real w e k (natZ i) (Arithmetic.Natural w.mem x) := by
+  unfold natZ Arithmetic.Natural
+  apply every
+  intro t
+  exact (inductiveAt (fresh ..)).imp (edgeAt (a.up t) (fresh ..))
 
 theorem functionOnAt (a : Name w e k i x) (b : Name w e k j y) :
-    Real w e k (functionOn i j) (Arithmetic.FunctionOn w.mem x y) :=
-  Reading.function a.saved b.saved
+    Real w e k (functionOn i j) (Arithmetic.FunctionOn w.mem x y) := by
+  unfold functionOn Arithmetic.FunctionOn
+  apply Real.both
+  · apply eachIn a
+    intro p
+    apply someIn (b.up p)
+    intro u
+    apply witness
+    intro v
+    exact op ((fresh w (w.put e (closedCode k) p) (inc k) u).up v)
+      (fresh ..) (((fresh w e k p).up u).up v)
+  apply eachIn b
+  intro u
+  apply witness
+  intro v
+  have t := (fresh w e k u).up v
+  have d := fresh w (w.put e (closedCode k) u) (inc k) v
+  have f := (a.up u).up v
+  apply Real.both (atEntry f t d)
+  apply every
+  intro p
+  exact (atEntry (f.up p) (t.up p) (fresh ..)).imp (equalAt (d.up p) (fresh ..))
 
 #print axioms functionOnAt
 end LTF.CHOICE.Scheme
