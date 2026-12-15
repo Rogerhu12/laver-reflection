@@ -1,6 +1,0 @@
-{
-  "challenge_module": "LaverReflectionChallenge",
-  "solution_module": "LaverReflectionSolution",
-  "theorem_names": ["LaverReflection.pa_equivalence"],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
-}
