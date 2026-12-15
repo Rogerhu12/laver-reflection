@@ -85,7 +85,7 @@ theorem Regular.noCover (p : Regular r t) (Z : Kit r) (ord : Ordinal r t) (l : r
   obtain ⟨b,n,_⟩ := read m l'
   exact Z.ir c ((ord.down s).1 b (e i b n) c (h i b n c s u))
 
-theorem Small.preimage (p : Small r t B) (Z : Kit r) (m : MapsTo r f t A)
+theorem Small.preimage (p : Small r t B) (Z : Kit r)
     (inj : Injects r f) (j : ∀ i, r i P ↔ r i t ∧ ∃ y, Reads r f i y ∧ r y B) :
     Small r t P := by
   have d : D2 r (Reads r f) := fun i y => .reads (par f) i y
@@ -122,7 +122,7 @@ theorem Good.stages (p : Good r t) (Z : Kit r) (ord : Ordinal r t) :
     have small := p.2.power Z enum (fun x => (b x).mp)
     obtain ⟨P,j⟩ := Z.cut t (d.left i)
     have pre : Small r t P := by
-      apply small.preimage Z m inj
+      apply small.preimage Z inj
       intro u
       rw [j]
       apply and_congr_right
