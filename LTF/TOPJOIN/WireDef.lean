@@ -13,8 +13,7 @@ variable {M : Type} [Ops M] [IsPA M]
   {raw : Tri M} {rank : M → M} {g : Graded P raw rank s}
   {p : Env.Finite P b} {c : Chain T h H l X}
 variable {w o y₀ last : Site c.series (finite g p) d}
-  {hi : lt d H} {R : Apparatus c.series g p D f}
-  {z' a₀ a₁ a₂ i₀ i₁ i₂ x' y' V E : M}
+  {i₀ i₁ i₂ : M}
 
 def four (i i₀ i₁ i₂ : M) := pair i (pair i₀ (pair i₁ i₂))
 
