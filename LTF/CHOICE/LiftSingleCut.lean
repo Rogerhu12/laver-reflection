@@ -46,7 +46,8 @@ theorem before (next : Next r a.val b.val) (ab : r a.val b.val) :
     · exact z.2 j e
     have eq : j = a := Subtype.ext e
     subst j
-    exact k
+    intro H C
+    exact k C
 
 end RowAt
 end Frame
