@@ -41,9 +41,9 @@ theorem protectedAt (v : M) (hi : lt d H) (room : le (fresh k) d)
     unfold lose
     rw [← off here high edit fit]
     exact b
-  have old : Fits e a := by rw [eq]; exact oldFits ..
-  have sm : lt (num 1) a := by rw [eq]; exact aboveOne ..
-  have zlow : lt z a := by rw [eq]; exact rightLow ..
+  have old : Fits e a := by rw [eq]; exact oldFits z i q e
+  have sm : lt (num 1) a := by rw [eq]; exact aboveOne z i q e
+  have zlow : lt z a := by rw [eq]; exact rightLow z i q e
   have l := lt_succ_self a
   have low := old.raise l
   have one := lt_trans sm l
