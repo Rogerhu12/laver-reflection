@@ -1,3 +1,5 @@
+import LTF.EXPORT.Audit
+import LTF.IMPORT.Audit
 import LT.Audit
 import LTF.A.Audit
 import LTF.A.PeriodAudit
@@ -5,6 +7,7 @@ import LTF.B.Audit
 import LTF.C.Audit
 import LTF.C.Readout.Audit
 import LTF.D.Audit
+import LTF.DESCENT.Audit
 import LTF.E.Audit
 import LTF.Endpoint.Audit
 import LTF.F.Audit

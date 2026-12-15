@@ -318,6 +318,55 @@
   row30b51d15 preserves new conversion acceptance. Restarted research
   workers from saved Git objects after an environment metadata refresh.
 
+- T2-Q: f99a021 accepted all current library gates, run49363391400,
+  job151916342026, artifact16795912475:1447/53404/36197, three allowed
+  axioms, no replay, comparator skipped. Full log and real ledger checked.
+  Full362f877/run49364226252 separately validates one-table rows and the
+  exact common upper-stage test. Original counter-selected e preserved.
+
+- T2-Q: submit six reviewed modules: exact cross-base certificate transport,
+  fixed five names before original K, identity-only existential proof,
+  and genuine full-ambient Stage from a one-sided relation bound plus last
+  column LocalExt through three cuts. Bound/LocalExt are open inputs.
+  Matrix8af2b2e now tests its original Foundation limitation on real Route,
+  incorporating the accepted owner cafe4213 repairs without T3 edits.
+
+- T2-Q: CI43 compiled Uniform/Fixed/Diagonal/Inductive. Qualify namespace
+  LTF.B.Valid/ZAx in BranchColumns' two annotations shadowed by a set B.
+  Statements and proofs unchanged. Resume workers from preserved objects
+  after another metadata refresh; native host offline, remote work continues.
+
+- T2-Q: Columns compiled. CI44 isolated one remaining local-B shadow in
+  LeastStage's successor annotation. Fully qualify IsSucc; no statement
+  changes. Queue c8eb0ba6 preserves f99 acceptance and actual open inputs.
+
+- T2-Q: exact3977fc6 accepted all applicable gates, run49370220663,
+  job151940713967, artifact16797543972:1453/53528/36300, only three allowed
+  axioms. Root read archived log and real ledger; no replay, comparator
+  skipped. Submit two reviewed local least-column foundation/ordinal
+  consequences, retaining actual Bound and LocalExt as unsupplied inputs.
+  Preserve finite4891cf6 and Full362f877 running jobs. Matrix8af reached our
+  code after accepted T3 dependencies; its sole root is Ext qualification
+  and concrete specialization, being repaired without budget changes.
+
+- T2-Q: exact4a22e8c passed all current library gates, run49371755157,
+  job151946162641, artifact16799916867:1455/53565/36329, three permitted
+  axioms. Root checked full archived log and actual ledger; no replay,
+  comparator skipped. Both least-column foundation/ordinal modules accepted.
+  Save reviewed nested-limit and actual two-power drafts, not as acceptance.
+  Finite b80c13a and Full2ff99e0 apply actual root fixes after their cold
+  builds ended. Matrixbd91f38 repairs its next sole namespace diagnostic.
+  Queue race reread preserved COORD's new exact lower-consumer instructions.
+
+- T2-Q: finiteb80 and Matrix3778535 accepted exact combined gates; receipt7711897295 records inventories and limits. Preserve complete pending source notes while Fullce354 repairs actual JointFull diagnostics. Native19:34 failed before git; API backoff recovered19:40, main/root/tasks rules unchanged. No replay or budget increase.
+
+- T2-Q: checked Full7d7b705 all4 gates,run49382457331/artifact16804717058.
+  Preserved required43 source files and exact T13–17 candidate at dee370bb;
+  all independent reviews complete, full CI49384364745 pending. Queue9faef72f.
+  Native20:20 retry failed before git; remote work and exact audits continue.
+
+## Full validation continuation
+
 - T2-Q: Full362f877 completed its first build. The only roots are the
   already-reviewed BranchJoint explicit binders and Cover's final
   implicit-to-explicit Valid application. Make those exact changes and
@@ -380,3 +429,11 @@
   not accepted. Applied only the independently reviewed PowerPaid code
   composition refactor, preserving every statement and default budget.
   Exact original-context T13–17 and Top.top adapters remain pending gates.
+
+- T2-Q: root verified Full f0d5a249642a2439460440e0f9b9669d6bc594cf,
+  run49393841264/job152024968690/artifact16810043478. All four applicable
+  gates passed:2213 modules/61939 safe declarations/42301 theorems, only
+  three permitted axioms. Read real ledger and literal Original.T13–17/top
+  types. No replay; final comparator skipped. Merge exact checked sources
+  into primary, adopting accepted owner cafe4213 outside TOP2 unchanged,
+  preserving all33 prior draft notes and both historical handoffs/logs.
