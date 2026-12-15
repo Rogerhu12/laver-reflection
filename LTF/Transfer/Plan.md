@@ -49,6 +49,18 @@ both inputs open. Each needs a closed derivation without extra axioms.
    `output < c < q(k) - 1`. The threshold may depend on the program and
    proof. Translate the proof of totality without changing the program.
 
+## Growth interface
+
+[Threshold.lean](../GROWTH/Threshold.lean) selects the least table level from
+the original bounded certificate. [Target.lean](../GROWTH/Target.lean) fixes
+the pointwise totality statement and the simultaneous bound for all inputs
+up to k. The threshold is chosen before k. Only slots for the parameters
+are substituted, keeping the input and witness free in the bounded matrix.
+[Transfer.lean](../GROWTH/Transfer.lean) reduces the huge-scheme bound to the
+two arithmetic comparisons and a proof of the pure-scheme bound. Proving
+that last input and specializing it to the full computation record are
+separate obligations.
+
 ## Verification
 
 Branch builds check compilation. Integration must additionally check joint
