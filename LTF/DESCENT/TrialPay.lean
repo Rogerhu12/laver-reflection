@@ -49,7 +49,7 @@ theorem pay {X : M} {C : Chain T h H l X}
   obtain ⟨_,w,z,endPt,_,u,_,step,tail,_,_,_,small,signs,_⟩ := B.payWith
     (n := n) (offers g hd extra room) dp (fun step => Point.split step) (fun _ _ => trivial)
     pos neg req (noClash _) (askClash g hd room)
-    (fun a ha step => recover g hd room a ha step) ⟨w₀,w₁,path,trivial⟩
+    (by intro a ha w z step; exact recover g hd room a ha step) ⟨w₀,w₁,path,trivial⟩
   exact ⟨u,w,z,endPt,g,room,step,tail,small,signs⟩
 
 namespace Score

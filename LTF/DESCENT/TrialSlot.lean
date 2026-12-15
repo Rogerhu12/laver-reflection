@@ -46,14 +46,15 @@ theorem atZero (hp : WF p) (bd : Span.Bound p n) (e i : M) :
   rw [test,w.copySlotAt iz,w.here,w.copySlotAt zk,w.other _ _ (Ne.symm ik),
     w.other _ _ (Ne.symm zk)]
   have saved : w.value f k = a := w.here _ _ _
-  rw [saved,w.swap hp (Ne.symm iz),w.overwrite hp]
-  have restored : w.Same p (w.put f (num 0) a) e := by
+  rw [saved,w.swap hp iz]
+  have restored : w.Same p (w.put (w.put f (num 0) x) (num 0) a) e := by
     have same : w.Same p f e := (Same.refl w p e).high hp bd (le_of_lt (snd_lt_pair i n)) a
     intro j hj
     by_cases eq : j = num 0
     · subst j
       exact w.here _ _ _
-    exact (w.other _ _ eq).trans (same j hj)
+    rw [w.other _ _ eq,w.other _ _ eq]
+    exact same j hj
   exact (restored.both i x).truth hp
 
 theorem slicesFromZero (cut : ∀ p, WF p → ∀ e, G.Slice w.mem (w.test p e)) :
