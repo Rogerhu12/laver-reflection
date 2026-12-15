@@ -66,7 +66,9 @@ required formation rows from these proofs themselves.
 ## Growth interface
 
 [Threshold.lean](../GROWTH/Threshold.lean) selects the least table level from
-the original bounded certificate. [Target.lean](../GROWTH/Target.lean) fixes
+the original bounded certificate. [Period.lean](../GROWTH/Period.lean)
+relates the least level at x + 1 to the image of x under the first row,
+and derives strict growth on the domain of the graph. [Target.lean](../GROWTH/Target.lean) fixes
 the pointwise totality statement and the simultaneous bound for all inputs
 up to k. The threshold is chosen before k. Only slots for the parameters
 are substituted, keeping the input and witness free in the bounded matrix.
