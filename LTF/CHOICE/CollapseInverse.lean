@@ -51,7 +51,7 @@ theorem Labels.cover (lab : Labels r a b f h) (S : Sets r)
   have mi := inDomain co.1 e
   obtain ⟨g,rg⟩ := lab.1 i mi
   obtain ⟨t',e',inj⟩ := lab.2.2 i g rg
-  rw [single co.1 e e'] at l
+  rw [LTF.CHOICE.Collapse.single co.1 e e'] at l
   obtain ⟨u,ru,_⟩ := im.1.2.1 i mi
   obtain ⟨v,rv,_⟩ := inj.1.2.1 x l
   obtain ⟨k,op⟩ := S.rows.op u v

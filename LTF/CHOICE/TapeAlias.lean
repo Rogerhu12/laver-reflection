@@ -80,7 +80,9 @@ theorem E.respects (hs : Consistent s) (l : E s x a) (r : E s y b) :
 theorem V.conj (hs : Consistent s) (w : WF p) (v : WF q) :
     V s (andCode p q) ↔ V s p ∧ V s q := by
   unfold andCode
-  rw [V.neg hs (wfImpIntro w (wfNegIntro v)),V.imp hs w (wfNegIntro v),V.neg hs v]
+  have nq : WF (notCode q) := wfNegIntro v
+  have pq : WF (arrow p (notCode q)) := wfImpIntro w nq
+  rw [V.neg hs pq,V.imp hs w nq,V.neg hs v]
   exact ⟨fun f => ⟨Classical.byContradiction (fun n => f (fun h => (n h).elim)),
     Classical.byContradiction (fun n => f (fun _ => n))⟩,fun g h => h g.1 g.2⟩
 

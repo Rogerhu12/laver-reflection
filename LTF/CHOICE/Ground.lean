@@ -185,8 +185,10 @@ theorem through : ∃ H, P.Ground H ∧ H p ∧
   have e : entries w P (w.quote a) = fun x => w.mem x.val a := by
     unfold entries
     rw [w.read_quote]
-  rw [← e] at m ⊢
-  exact g.meetBelow _ _ l m
+  rw [← e] at m
+  have b := g.meetBelow _ _ l m
+  rw [e] at b
+  exact b
 
 #print axioms through
 end Indexed
