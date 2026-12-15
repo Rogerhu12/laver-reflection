@@ -47,7 +47,7 @@ theorem slots (S : Sets r) (w : Rich r) (D : Network P) (A : Parameters X)
   have d : Formula r (fun i n => Fits D levels i n ∧ Test D A R i n) := by
     intro Δ instScope i n hi hn
     exact .both (fitsFormula D levels hi hn) (testFormula D A dp hi hn)
-  obtain ⟨f,_,h⟩ := S.pack d tail u
+  obtain ⟨f,_,h⟩ := S.pack (P := fun i n => Fits D levels i n ∧ Test D A R i n) d tail u
   refine ⟨f,?_⟩
   intro i d' k l t Q m g n
   rw [h,and_iff_right m]

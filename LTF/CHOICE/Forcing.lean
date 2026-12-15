@@ -29,7 +29,7 @@ theorem Represents.both (d : Represents C S A) (f : Represents C S B) :
     exact .both (a h i) (b h i)
   · exact fun e _ _ u h => ⟨l e u h.1,k e u h.2⟩
   intro e
-  rw [m,n]
+  simp only [m,n]
   constructor
   · rintro ⟨⟨p,x,y⟩,⟨q,w,z⟩⟩
     obtain ⟨s,t,i,j⟩ := C.gen.meet x w
@@ -67,7 +67,7 @@ theorem Represents.neg (d : Represents C S A) :
   · intro e p q i k t h
     exact k t (h.trans (belowOfLe i) p.property)
   intro e
-  rw [m]
+  simp only [m]
   constructor
   · intro no
     obtain ⟨p,b,u|u⟩ := chooseSide C (R e) (by
@@ -88,7 +88,7 @@ theorem Represents.either (d : Represents C S A) (f : Represents C S B) :
     exact .either (a h i) (b h i)
   · exact fun e _ _ u h => h.imp (l e u) (k e u)
   intro e
-  rw [m,n]
+  simp only [m,n]
   constructor
   · rintro (⟨p,h,i⟩|⟨p,h,i⟩)
     · exact ⟨p,h,.inl i⟩

@@ -30,7 +30,7 @@ theorem pairNameFormula (r : X → X → Prop) (p : X) : Formula₃ r (PairName 
   unfold PairName
   apply TypedPure.ex
   apply TypedPure.ex
-  have d := duoFormula r p
+  have d : Formula₃ r (Duo r p) := duoFormula r p
   exact .both (d (.wk (.wk hx)) (.wk (.wk hx)) (.wk .top))
     (.both (d (.wk (.wk hx)) (.wk (.wk hy)) .top) (d (.wk .top) .top (.wk (.wk hz))))
 

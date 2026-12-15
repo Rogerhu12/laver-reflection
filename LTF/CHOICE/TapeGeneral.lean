@@ -37,7 +37,8 @@ theorem generalDef (s : M) : Definable (General s) := by
   apply dp_all
   apply dp_imp (app₁ RULES.NormImages.wfDefined (dt_var 1))
   apply dp_imp (app₁ builtDefinable (dt_var 1))
-  exact dp_imp (app₄ (restDef s) (dt_var 2) (dt_var 1) (dt_var 0) (dt_const (num 0)))
+  have rest := app₄ (restDef s) (dt_var (2 : Fin 3)) (dt_var 1) (dt_var 0) (dt_const (num 0))
+  exact dp_imp rest
     (app₂ (truthDef s) (dt_var 1) (dt_var 0))
 
 theorem general (hs : Consistent s) (n : M) : General s n := by

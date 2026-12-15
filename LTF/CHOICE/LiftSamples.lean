@@ -71,7 +71,7 @@ theorem code (W : Samples π μ) (S : Base r) : ∃ g, W.Codes g := by
     intro Γ instScope s x hs hx
     apply TypedPure.ex
     exact W.formula .top (.wk hs) (.wk hx)
-  obtain ⟨g,_,k⟩ := S.toSets.pack dp P.base L.base
+  obtain ⟨g,_,k⟩ := S.toSets.pack (P := fun s x => ∃ i, W.mark i s x) dp P.base L.base
   refine ⟨g,?_⟩
   intro s x
   rw [k]

@@ -7,9 +7,6 @@ namespace LTF.CHOICE.Collapse.Hartogs
 open LTF.G
 variable {X : Type} {r : X → X → Prop} {a b c d f g i j W x y K u : X}
 
-def Square (r : X → X → Prop) (a : X) :=
-  ∃ K q, Product r a a K ∧ Injects r q K a
-
 theorem compose {L : X} (S : Sets r) (m : Injects r f a K) (n : Injects r g K L) :
     ∃ h, Injects r h a L := by
   obtain ⟨h,k,e⟩ := S.compose m.1 n.1

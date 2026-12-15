@@ -50,7 +50,7 @@ theorem Policy.existsResult (S : Sets r) (i f : X) : ∃ a b, D.Result i f a b :
   have dp : Formula r (fun j n => r j i ∧ D.names f j n) := by
     intro Δ instScope j n hj hn
     exact .both (.mem hj (.param i)) (D.pureNames (.param f) hj hn)
-  obtain ⟨v,_,lv⟩ := S.pack dp D.tail u
+  obtain ⟨v,_,lv⟩ := S.pack (P := fun j n => r j i ∧ D.names f j n) dp D.tail u
   obtain ⟨a,la⟩ := Stock.carrier S P D.tail D.direct v
   have good (x : X) : r x a ↔ D.Good i f x := by
     apply (la x).trans

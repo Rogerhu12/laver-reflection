@@ -28,7 +28,7 @@ theorem view (S : Base r) (image gate : X) :
   have p : Formula r (fun _ x => x = c) := by
     intro Δ instScope i x _ hx
     exact .eq hx (.param c)
-  obtain ⟨cuts,_,v⟩ := B.sets.pack p D.tail t
+  obtain ⟨cuts,_,v⟩ := B.sets.pack (P := fun _ x => x = c) p D.tail t
   let N : Network P := ⟨image,bases,orders,cuts,gate⟩
   refine ⟨N,s,rfl,?_,g⟩
   intro i Q b l e

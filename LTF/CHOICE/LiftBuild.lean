@@ -32,7 +32,7 @@ theorem build (s : Sets r) (D : Network P) (A : Parameters X) (old tail : X) :
   have d : Formula r (fun _ p => p = p) := by
     intro Δ instScope i p _ h
     exact .eq h h
-  obtain ⟨a,h⟩ := Network.setGate s D tail d
+  obtain ⟨a,h⟩ := Network.setGate s D tail (legal := fun _ p => p = p) d
   obtain ⟨f,m⟩ := (D.withGate a).pack s tail
   obtain ⟨g,b⟩ := buildGate s A m
   obtain ⟨q,t⟩ := assemble s (D.withGate g) old tail

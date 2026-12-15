@@ -27,10 +27,10 @@ theorem columns (S : Base r) : ∃ bases orders, ∀ (i : Sites r D.tail) (Q : P
     intro Δ instScope i y hi hy
     apply TypedPure.ex
     exact previousFormula r (.param f) (.wk hi) .top (.wk hy)
-  obtain ⟨tb,mb⟩ := S.collect _ db D.tail
-  obtain ⟨tg,mg⟩ := S.collect _ dg D.tail
-  obtain ⟨bases,_,u⟩ := S.toSets.pack db D.tail tb
-  obtain ⟨orders,_,v⟩ := S.toSets.pack dg D.tail tg
+  obtain ⟨tb,mb⟩ := S.collect (fun i x => ∃ y, Previous r f i x y) db D.tail
+  obtain ⟨tg,mg⟩ := S.collect (fun i y => ∃ x, Previous r f i x y) dg D.tail
+  obtain ⟨bases,_,u⟩ := S.toSets.pack (P := fun i x => ∃ y, Previous r f i x y) db D.tail tb
+  obtain ⟨orders,_,v⟩ := S.toSets.pack (P := fun i y => ∃ x, Previous r f i x y) dg D.tail tg
   refine ⟨bases,orders,?_⟩
   intro j Q e
   have hit := e.get B.sets
@@ -61,7 +61,7 @@ theorem heads :
   have dp : Formula r (fun x y => Ladder.Extra r y D.tail x) := by
     intro Δ instScope x y hx hy
     exact Stock.extraFormula r D.tail hy hx
-  obtain ⟨c,_,u⟩ := B.sets.pack dp L.base P.base
+  obtain ⟨c,_,u⟩ := B.sets.pack (P := fun x y => Ladder.Extra r y D.tail x) dp L.base P.base
   have read {j : X} {Q : Poset r} (b : Segment D A levels f j Q)
       (l : ∀ x, r x j → r x t) : Stored b.link c := by
     intro p y

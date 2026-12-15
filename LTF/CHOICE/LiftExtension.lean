@@ -22,7 +22,7 @@ theorem storedHead :
   have dp : Formula r (fun x y => Ladder.Extra r y tail x) := by
     intro Δ instScope x y hx hy
     exact extraFormula r tail hy hx
-  obtain ⟨u,_,m⟩ := F.sets.pack dp a P.base
+  obtain ⟨u,_,m⟩ := F.sets.pack (P := fun x y => Ladder.Extra r y tail x) dp a P.base
   refine ⟨u,?_⟩
   intro x y
   rw [m,and_iff_right x.property]

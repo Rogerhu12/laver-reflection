@@ -56,7 +56,7 @@ theorem previousRoute (image : X) :
   have p : Collapse.Formula r (fun _ x => x = c) := by
     intro Γ instScope i x _ hx
     exact .eq hx (.param c)
-  obtain ⟨cuts,_,v⟩ := B.sets.pack p u z
+  obtain ⟨cuts,_,v⟩ := B.sets.pack (P := fun _ x => x = c) p u z
   let M : Network (F.side a) := ⟨image,N.bases,N.orders,cuts,N.gate⟩
   refine ⟨M,rfl,?_⟩
   intro i
