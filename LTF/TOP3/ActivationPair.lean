@@ -45,7 +45,7 @@ theorem pairFamily (p : Env.Finite P b) (z : Relative.Local P)
   congr := by
     rintro j k v r t e ⟨_,l,m⟩
     rw [z.congr a r t l e,z.congr w r t l e] at m
-    exact ⟨t,by rw [← e _ (le_refl _)]; exact l,m⟩
+    exact ⟨t,by rw [← e.top]; exact l,m⟩
   move := by
     rintro j q k v row c l ⟨r,_,e⟩
     refine ⟨c.row row r,l,?_⟩

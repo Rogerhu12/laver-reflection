@@ -58,10 +58,9 @@ theorem Family.observed (p : Env.Finite P b) (f : Family P U A)
     exact T.action_bound _ _)⟩
   obtain ⟨j,z⟩ := compose T (num 0) q
   rw [shiftedAt f zero w z]
-  have matchRows (i : M) (_ : le i U) : T.action j i = T.action q i := by
-    rw [z.action,T.atZero (T.action_bound _ _)]
+  have matchRows := Through.zeroLeft z U
   exact ⟨f.congr (z.row zero w) w matchRows,
-    f.congr w (z.row zero w) (fun i hi => (matchRows i hi).symm)⟩
+    f.congr w (z.row zero w) matchRows.symm⟩
 
 #print axioms Family.observed
 end LTF.TOP3.Command.Relative

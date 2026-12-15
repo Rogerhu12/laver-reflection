@@ -28,7 +28,7 @@ def Covariant (T : Table s t) (h b e : M) :=
     ActionAt T k u v → lt v s → act b e q x = y → act b e k x = z → act b e j y = z) ∧
   (∀ u x j k v y, Dom s b e u x → Row T h j → Row T h k →
     ActionAt T j u v → lt v s →
-    (∀ i, le i u → ∃ a, ActionAt T j i a ∧ ActionAt T k i a) →
+    ThroughAt T u j k →
     act b e k x = y → act b e j x = y)
 
 def Domain (T : Table s t) (h b e : M) := Basic T h b e ∧ Covariant T h b e
@@ -47,20 +47,14 @@ theorem Written.domain (a : Written P raw rank b e) (p : Env.Finite P b)
   · rintro u x j q k _ _ _ o ⟨r,w,v,t⟩ ⟨_,rfl⟩ l rfl rfl
     have xok := (a.dom p g).mp o
     have f := l
-    rw [t] at f
+    rw [t.action] at f
     have z := lt_of_le_of_lt (T.act_ge (T.action_bound q u) j) f
     rw [a.move p xok w z,a.move p xok v l,a.move p (P.valid xok w z) r f]
-    obtain ⟨k',c⟩ := compose T j q
-    have eq (i : M) : T.action k i = T.action k' i := (t i).trans (c.action i).symm
-    rw [g.localAct.congr xok v (c.row r w) l (fun i _ => eq i)]
-    exact P.mul xok r w c (by rw [← eq]; exact l)
+    exact P.mul xok r w t l
   · rintro u x j k _ _ o r w ⟨_,rfl⟩ l t rfl
     have xok := (a.dom p g).mp o
-    have eq (i : M) (hi : le i u) : T.action j i = T.action k i := by
-      obtain ⟨_,⟨_,f⟩,_,n⟩ := t i hi
-      exact f.trans n.symm
-    rw [a.move p xok r l,a.move p xok w (by rw [← eq u (le_refl _)]; exact l)]
-    exact g.localAct.congr xok r w l eq
+    rw [a.move p xok r l,a.move p xok w (by rw [← t.2.2.top]; exact l)]
+    exact g.localAct.congr xok r w l t.2.2
 
 noncomputable def slots (a : Domain T h b e) : Slots T h M where
   ok := Dom s b e
@@ -80,7 +74,7 @@ theorem loc (a : Domain T h b e) : Relative.Local (slots a) := by
   constructor
   intro u x j k o r w l m
   exact a.2.2 _ _ _ _ _ _ o r w ⟨r.small,rfl⟩ l
-    (fun i hi => ⟨_,⟨r.small,m i hi⟩,w.small,rfl⟩) rfl
+    ⟨r.small,w.small,m⟩ rfl
 
 #print axioms slots
 end LTF.TOP3.Command.Heredity.Matrix

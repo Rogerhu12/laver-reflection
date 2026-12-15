@@ -47,11 +47,11 @@ private theorem unit (p : Env.Finite P b) (e : Carrier p u a) :
 
 private theorem congruent (p : Env.Finite P b) (e : Carrier p u a)
     (w : Row T h j) (r : Row T h k)
-    (eq : ∀ i, lt i u → T.action j i = T.action k i) :
+    (eq : ∀ i, lt i u → Through T i j k) :
     push T h b j a = push T h b k a := by
   obtain ⟨_,U,A,_,l,f,g⟩ := e
   have t := f.transported p g w
-  rw [eq _ l,shiftCongr f w r (fun i hi => eq i (lt_of_le_of_lt hi l))] at t
+  rw [(eq _ l).top,shiftCongr f w r (eq _ l)] at t
   exact t.unique (f.transported p g r)
 
 noncomputable def slots (p : Env.Finite P b) : Slots T h M where
@@ -76,12 +76,13 @@ noncomputable def slots (p : Env.Finite P b) : Slots T h M where
     obtain ⟨U,_,m,l,_⟩ := t.2
     have v := le_trans m (le_of_lt l)
     have w : Row T h j := ⟨r.small,fun i e => r.fix i (lt_of_lt_of_le e v)⟩
-    have eq (i : M) (e : lt i u) : T.action j i = T.action (num 0) i := by
-      rw [r.fix _ e,T.atZero (le_of_lt (lt_of_lt_of_le e t.1))]
+    have eq (i : M) (e : lt i u) : Through T i j (num 0) :=
+      Through.ofFixed ⟨r.small,fun a l => r.fix a (lt_of_le_of_lt (lt_succ.mp l) e)⟩
+        (le_of_lt (lt_of_lt_of_le e t.1))
     exact (congruent p t w (Row.zero T (le_trans v t.1)) eq).trans (unit p t)
 
 theorem localSlots (p : Env.Finite P b) : Local (slots p) :=
-  ⟨fun e w r _ g => congruent p e w r (fun i l => g i (le_of_lt l))⟩
+  ⟨fun e w r _ g => congruent p e w r (fun _ l => g.cut (le_of_lt l))⟩
 
 theorem finite (p : Env.Finite P b) :
     Env.Finite (slots p) (pair s (Env.bound (pow (num 2) s) b)) := by

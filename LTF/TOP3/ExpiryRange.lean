@@ -52,12 +52,12 @@ theorem outputsFamily (rows : Rows P raw) (l : Relative.Local P)
   congr := by
     rintro j k y w v eq ⟨_,m,t,x,rfl,r,s,c,d,⟨_,sm,test⟩,bj⟩
     have low := g.mono (zero_le _) (le_refl _)
-    have agree := fun i hi => eq i (le_trans hi low)
+    have agree := eq.cut low
     have eg := (Relative.localEnv p l _).congr old w v sm agree
     refine ⟨_,m,t,x,eg.symm,r,s,c,d,⟨v,?_,?_⟩,f.congr w v eq bj⟩
-    · rw [← eq _ low]
+    · rw [← eq.atCoord _ low]
       exact sm
-    rw [← eq _ low,← l.congr o w v sm agree]
+    rw [← eq.atCoord _ low,← l.congr o w v sm agree]
     exact test
   move := by
     rintro j q k y w tc sm ⟨_,m,t,x,rfl,r,a',c,v,⟨h,oldSm,test⟩,bj⟩

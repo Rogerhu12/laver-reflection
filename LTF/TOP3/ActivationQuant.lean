@@ -86,10 +86,10 @@ theorem answerDef (T : Table s t) (h : M) :
 
 theorem respectsDef (T : Table s t) (h : M) :
     Definable₄ (fun b U c (_ : M) => Relative.Respects T h b U c) := by
-  unfold Definable₄ Relative.Respects le
+  unfold Definable₄ Relative.Respects
   repeat' first
     | apply dpRead
-    | apply dpActionAt
+    | apply dpThroughAt
     | apply dpRow
     | apply dp_and
     | apply dp_or

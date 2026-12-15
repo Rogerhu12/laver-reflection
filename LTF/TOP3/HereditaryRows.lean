@@ -35,9 +35,8 @@ theorem relativeMove (p : Env.Finite P b) (a : (Relative.slots p).ok u y)
   have sm := lt_of_le_of_lt (T.act_mono (le_of_lt l)) m
   have us := le_of_lt (lt_of_lt_of_le l v)
   obtain ⟨k,c⟩ := compose T j (num 0)
-  have eq (i : M) (hi : le i U) : T.action k i = T.action j i := by
-    rw [c.action,T.atZero (le_trans hi us)]
-  have sk : lt (T.action k U) s := by rw [eq _ (le_refl _)]; exact sm
+  have eq := Through.zeroRight c U
+  have sk : lt (T.action k U) s := by rw [eq.top]; exact sm
   exact (f.observed p g r sm).mpr
     (f.congr (c.row r (Row.zero T (le_trans lo us))) r eq
       (f.move r c sk ((g.atZero p).mp e)))

@@ -23,7 +23,7 @@ theorem filterFamily (w : World L p d) (o : Ok s (w.col (num 0)) a)
   have t := Relative.updateFamily (localSlots T p) w.front w.valid u n
   apply t.screen _ (rawDef T h _ _)
   · intro j k x _ row agree z
-    exact rawCongr p o row (fun i hi => agree _ (le_trans hi low)) z
+    exact rawCongr p o row (agree.cut low).atCoord z
   · intro j q k x row z sm test
     exact rawPositive p o test row (lt_of_le_of_lt (T.act_mono low) sm) z
 
