@@ -24,14 +24,13 @@ theorem rounds (m : r δ U.D.direct) (J : U.L.Context G) :
   obtain ⟨γ,d,ν,k,l,p,x,g,row⟩ := U.total b.val (U.site b)
   have e : Coordinate r S b.val γ ν := ⟨d,k,l,p,x,g,row⟩
   have low := v.boundTarget m mb e
-  have an : r a ν := v.growth.index M U.F.ord (U.site b) e a (M.step a) |>
-    fun h => (v.growth.law _ _ _ (U.site b) e).2.1.1.1 γ
-      (v.growth.law _ _ _ (U.site b) e).1 a h
+  have index := v.growth.indexNu M U.F.ord (U.site b) e
+  have an : r a ν := (v.growth.law _ _ _ (U.site b) e).2.1.1.1 b.val index a (M.step a)
   have n : Next r b.val c.val := M.next b.val
   refine ⟨b,c,M.step a,mb,mc,γ,ν,ν,an,low,an,low,
     (v.growth.law _ _ _ (U.site b) e).1,?_,?_⟩
   · have check := v.checkpoint (a := b) (b := c) n e
-    exact U.F.shortAt U.limits M J check.bounds check.ord
+    exact U.F.shortAt U.limits M J (a := c) (u := ν) check.bounds check.ord
       (check.step (U.F.atContext U.limits M J c)).2
   obtain ⟨_,q,rise⟩ := v.rows b _ _ _ _ _ _ _ _ row
   have fixed := q.fixed M (fun inv => nextNotLimit M (M.next a) inv.1)

@@ -22,14 +22,14 @@ variable {ρ : Projection T.order P.order}
 theorem Restricts.tokens (a : Restricts D i cut ρ) (S : Base r) (Q : Poset r) :
     ∃ token, ∀ {H : Q.Cond → Prop} (C : Q.Context H),
       Captures C D i token (C.check S T.base) := by
-  obtain ⟨u,h⟩ := S.collect _ (Q.checkDef S) T.base
+  obtain ⟨u,h⟩ := S.collect (fun x y => Q.checkName S x = y) (Q.checkDef S) T.base
   let F := fun p y => ∃ x, Reads r cut p x ∧ Q.checkName S x = y
   have dp : Formula r F := by
     intro Δ instScope p y hp hy
     unfold F
     apply TypedPure.ex
     exact .both (TypedPure.reads (.param cut) (.wk hp) .top) (Q.checkDef S .top (.wk hy))
-  obtain ⟨token,_,m⟩ := S.toSets.pack dp P.base u
+  obtain ⟨token,_,m⟩ := S.toSets.pack (P := F) dp P.base u
   have eq (p : P.Cond) (y : X) (e : Reads r token p.val y) :
       Q.checkName S (ρ.down p).val = y := by
     obtain ⟨_,_,x,t,d⟩ := (m _ _).mp e

@@ -1,5 +1,7 @@
 import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseNormalize
+import LTF.CHOICE.CollapseProject
+import LTF.CHOICE.CollapseProduct
 
 /-! Evaluation after trimming depends only on the trace of the
 filter on the carrier. -/
@@ -28,7 +30,7 @@ theorem trimEval (B : Base r) (cut : ∀ p, r p F ↔ r p A ∧ r p G) (x : X) :
   apply ne
   apply B.ext
   intro y
-  rw [valEntry,valEntry]
+  rw [valEntry B F a y,valEntry B G (clean B A a) y]
   constructor
   · rintro ⟨u,p,e,m,rfl⟩
     obtain ⟨l,k⟩ := (cut _).mp m

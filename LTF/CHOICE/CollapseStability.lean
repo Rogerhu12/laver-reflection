@@ -39,7 +39,7 @@ include u reg
 theorem step {a : Y} (ma : s a δ)
     (previous : ∀ j, s j a → ∃ b, s b δ ∧ Stable B (M b) j) :
     ∃ c, s c δ ∧ Stable B (M c) a ∧ SizeBelow s (B.stage a) δ := by
-  obtain ⟨b,mb,h⟩ := (reg.bound a ma).uniform B.toSets reg.limit.1
+  obtain ⟨b,mb,h⟩ := (reg.bound a ma).uniform (P := fun j b => Stable B (M b) j) B.toSets reg.limit.1
     (stableDef B u.pure) previous
   apply u.later a b ma mb
   intro x mx

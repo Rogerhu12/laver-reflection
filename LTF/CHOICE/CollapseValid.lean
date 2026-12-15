@@ -54,6 +54,19 @@ theorem certificate (U : Build r S t) (m : r δ U.D.direct) : Direct r S δ :=
 theorem cutGrowth (v : Valid U M) (a : Sites r U.D.tail) : Growth r S a.val :=
   v.growth.restrictTo (U.F.ord.1 _ (U.site a))
 
+theorem inhabited (U : Build r S t) (a : Sites r U.D.tail) : Nonempty (U.F.side a).Cond := by
+  obtain ⟨p,_⟩ := U.live
+  have off := U.B.geo.apart p
+  have extra : Ladder.Extra r p.val U.D.tail p.val :=
+    ⟨fun _ k => k,fun _ k => .inl k,fun i l x _ e _ => (off i l x e).elim⟩
+  refine ⟨⟨p.val,((U.F.rest a).last.1 _).mpr ⟨⟨_,p.property,extra⟩,?_,
+    fun i x l e => (off i l x e).elim⟩⟩⟩
+  intro b m
+  have ne : ∃ z, r z b := Classical.byContradiction
+    (fun n => (U.limits _ m).2.1 (fun z k => n ⟨z,k⟩))
+  obtain ⟨z,k⟩ := ne
+  exact ⟨z,k,fun i _ l x e => (off i l x e).elim⟩
+
 namespace Valid
 variable (v : Valid U M)
 include v
@@ -78,8 +91,24 @@ theorem small (m : r δ U.D.direct) (a : Sites r U.D.tail) (ma : r a.val δ) :
   have rise := (v.rows a _ _ _ _ _ _ _ _ row).2.2
   exact M.stageMono (U.limits _ m).1 (v.boundTarget m ma e) _ rise.safeData.2
 
+theorem conditionsLow {a : Sites r U.D.tail} (m : r a.val U.D.direct)
+    (p : (U.F.side a).Cond) : r p.val (M.stage a.val) := by
+  obtain ⟨b,mb,w⟩ := ((U.F.rest a).good p).2.1 _ m
+  let j : Sites r U.D.tail := ⟨b,U.toTail m b mb⟩
+  have self : Stock.Trim r b p.val p.val := by
+    intro z
+    refine ⟨fun h => ⟨h,?_⟩,And.left⟩
+    obtain ⟨i,n,l,o⟩ := ((((U.F.rest a).self a.property p) z).mp h).2
+    exact ⟨i,n,w i l (U.toTail m i l) n ⟨z,h,o⟩,o⟩
+  obtain ⟨q,cut⟩ := (U.F.rest a).trim (Q := U.F.side j) p j.property (U.F.rest j).last
+  have eq : q.val = p.val := cut.unique U.B.sets self
+  rw [← eq]
+  exact M.stageClosed (U.limits _ m).1 _ (v.small m j mb) _ q.property
+
 end Valid
 end Build
 #print axioms Quota.lower
 #print axioms Build.Valid.small
+#print axioms Build.inhabited
+#print axioms Build.Valid.conditionsLow
 end LTF.CHOICE.Syntax

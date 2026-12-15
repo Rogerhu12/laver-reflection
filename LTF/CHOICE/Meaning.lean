@@ -55,7 +55,7 @@ theorem Means.alt (a : Means w e k f P) (b : Means w e k g Q) :
 
 theorem Means.iff' (a : Means w e k f P) (b : Means w e k g Q) :
     Means w e k (Graph.joinZ Source.iffS f g) (P ↔ Q) :=
-  Iff.trans ((a.imp b).both (b.imp a)) iff_iff_implies_and_implies.symm
+  (w.equivAt (f k) (g k) e).trans (iff_congr a b)
 
 variable {u : M → Graph.Z M} {R : X → Prop}
 

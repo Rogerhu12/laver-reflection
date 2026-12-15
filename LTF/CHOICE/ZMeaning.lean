@@ -45,7 +45,7 @@ theorem Real.alt (a : Real w e k p P) (b : Real w e k q Q) :
 
 theorem Real.iff' (a : Real w e k p P) (b : Real w e k q Q) :
     Real w e k (joinZ iffS p q) (P ↔ Q) :=
-  Iff.trans ((a.imp b).both (b.imp a)) iff_iff_implies_and_implies.symm
+  (w.equivAt (closedCode (p k)) (closedCode (q k)) e).trans (iff_congr a b)
 
 variable {r : T → Z} {A : X → Prop}
 

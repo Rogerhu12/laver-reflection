@@ -1,4 +1,5 @@
 import LTF.CHOICE.CollapseLower
+import LTF.CHOICE.CollapseRepresent
 
 /-! The values of old names do not exceed the old rank bound.
 Together with the low-name construction this identifies the two

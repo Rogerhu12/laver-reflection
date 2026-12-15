@@ -26,7 +26,7 @@ theorem Route.stored {D : Network P} (a : Route D i π) (S : Sets r) :
 theorem checkBound (S : Base r) (Q : Poset r) (b c : X) :
     ∃ t, (∀ x, r x b → r (Q.checkName S x) t) ∧ (∀ y, r y c → r (Q.checkName S y) t) := by
   obtain ⟨a,h⟩ := S.rows.join b c
-  obtain ⟨t,m⟩ := S.collect _ (Q.checkDef S) a
+  obtain ⟨t,m⟩ := S.collect (fun x y => Q.checkName S x = y) (Q.checkDef S) a
   have all (x : X) (l : r x a) : r (Q.checkName S x) t := by
     obtain ⟨y,u,e⟩ := m x l ⟨_,rfl⟩
     rwa [e]

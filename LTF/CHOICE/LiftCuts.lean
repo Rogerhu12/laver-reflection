@@ -47,8 +47,8 @@ theorem stores (S : Sets r) (a i : X) : ∃ g, Stores r a i g := by
 theorem cutTable (S : Base r) :
     ∃ cuts, ∀ (i : Sites r tail) (x : Point r a) y,
       (∃ g, Reads r cuts i.val g ∧ Reads r g x.val y) ↔ (F.cut i x).val = y := by
-  obtain ⟨u,h⟩ := S.collect _ (storesFormula r a) tail
-  obtain ⟨cuts,_,l⟩ := F.sets.pack (storesFormula r a) tail u
+  obtain ⟨u,h⟩ := S.collect (Stores r a) (storesFormula r a) tail
+  obtain ⟨cuts,_,l⟩ := F.sets.pack (P := Stores r a) (storesFormula r a) tail u
   refine ⟨cuts,?_⟩
   intro i x y
   constructor
