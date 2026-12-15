@@ -43,10 +43,23 @@ theorem paysSource : Pays (Source (M := M)) := by
   · exact separationPaid tbl logic mark low sep
   exact replacementPaid tbl logic mark low repl
 
+theorem modelWith {fs : List B.Fm} {cost : Nat} (paid : Added.Paid fs cost)
+    (ρ : Fin 8 → M) (bad : SatCtx (base ρ) I.Schedule.bad) :
+    ∃ V : M → Prop, Definable V ∧ Truth V ∧ Atomic V ∧
+      (∀ q z, Source q z → ∀ e, V (pair q e)) ∧ (∀ x y, R V x y → ¬ R V y x) ∧
+      ∀ f ∈ fs, ∀ e, V (pair (num f.code) e) :=
+  fromTrials sourceDef paysSource paid ρ bad
+
 theorem model (ρ : Fin 8 → M) (bad : SatCtx (base ρ) I.Schedule.bad) :
     ∃ V : M → Prop, Definable V ∧ Truth V ∧ Atomic V ∧
-      ∀ q z, Source q z → ∀ e, V (pair q e) :=
-  fromTrials sourceDef paysSource ρ bad
+      ∀ q z, Source q z → ∀ e, V (pair q e) := by
+  have empty : Added.Paid [] 0 := by
+    intro M _ _ s t h b k v d H X l T P raw rank g p c hi tbl logic height budget f hf
+    cases hf
+  obtain ⟨V,d,t,a,h,_⟩ := modelWith empty ρ bad
+  exact ⟨V,d,t,a,h⟩
+
+#print axioms modelWith
 
 #print axioms model
 end LTF.DESCENT.Trial

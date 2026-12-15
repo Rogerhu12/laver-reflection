@@ -1,4 +1,4 @@
-import LTF.DESCENT.TrialLabels
+import LTF.DESCENT.TrialExtras
 import LTF.TOP2.BranchChecked
 
 /-! Root requirements are arithmetical even for nonstandard formula
@@ -51,10 +51,16 @@ def Pays (A : M → M → Prop) :=
     lt (num 1) h → le (num 2) d → ∀ q z, lt q d → A q z →
     LTF.TOP3.Command.Valid (Test.top _) (verdict c g p v hi) (Wire.price q (one 7 z)) q
 
+def Request (A : M → M → Prop) (fs : List B.Fm) (k : M) (V : M → Prop) :=
+  Roots A k V ∧ Apart k V ∧ Extra fs k V
+
+variable {fs : List B.Fm} {cost : Nat}
+
 theorem paidDiagram {A : M → M → Prop} (source : Pays A)
+    (payMore : Added.Paid fs cost) (height : lt k h) (budget : le (num cost) k)
     (c : Chain T h H l X) (pos : lt (num 1) h)
     (hd : lt (S (fresh k)) H) (len : le (LTF.TOP2.Price.cost k k) l) :
-    ∃ u, Diagram k (bit u) ∧ Roots A k (bit u) := by
+    ∃ u, Diagram k (bit u) ∧ Request A fs k (bit u) := by
   have start := lt_trans zero_lt_one pos
   have hi := lt_trans (lt_succ_self _) hd
   obtain ⟨b,P,raw,rank,p,g⟩ := LayerCode.build T start s
@@ -67,31 +73,43 @@ theorem paidDiagram {A : M → M → Prop} (source : Pays A)
   have mark : le (num 2) (fresh k) := by
     rw [numeral 1]
     exact succ_le_of_lt (defaultBelow _)
-  refine ⟨u,diagram sc,?_⟩
+  refine ⟨u,diagram sc,?_,localApart sc,localExtra payMore sc logic height budget⟩
   intro q z e h small l
   exact sc.valid l (le_of_lt small)
     (source tbl logic pos mark q z (lowCode l sc.room) h)
 
-theorem cofinal {A : M → M → Prop} (source : Pays A) (ρ : Fin 8 → M)
+theorem cofinal {A : M → M → Prop} (source : Pays A)
+    (payMore : Added.Paid fs cost) (ρ : Fin 8 → M)
     (bad : SatCtx (base ρ) I.Schedule.bad) :
-    Late (fun k u : M => Diagram k (bit u) ∧ Roots A k (bit u)) := by
+    Late (fun k u : M => Diagram k (bit u) ∧ Request A fs k (bit u)) := by
   intro n
-  let k := S n
+  let k := pair n (num cost)
   let count := pair (S (fresh k)) (LTF.TOP2.Price.cost k k)
   obtain ⟨r,cov⟩ := TOP2.Branch.Trial.allCovers ρ bad count
-  obtain ⟨η,ok,_,eq,high,_⟩ := TOP2.Branch.Demand.unpack ρ cov
+  obtain ⟨η,ok,_,eq,high,floor⟩ := TOP2.Branch.Demand.unpack ρ cov
   have left : lt (S (fresh k)) (η 32) := by rw [← eq]; exact fst_lt_pair ..
   have right : lt (LTF.TOP2.Price.cost k k) (η 32) := by rw [← eq]; exact snd_lt_pair ..
-  obtain ⟨u,t⟩ := paidDiagram source (Command.checked η ok).2.toChain (Command.baseHigh η ok)
+  have height : lt k (S (η 21)) :=
+    lt_trans (lt_of_lt_of_le
+      (lt_trans (freshAbove k) (lt_trans (lt_succ_self _) (lt_trans left high))) floor)
+      (lt_succ_self _)
+  obtain ⟨u,t⟩ := paidDiagram source payMore height (le_of_lt (snd_lt_pair ..))
+    (Command.checked η ok).2.toChain (Command.baseHigh η ok)
     (lt_trans left high) (le_of_lt (lt_trans right (lt_succ_self _)))
-  exact ⟨k,u,lt_succ_self _,t⟩
+  exact ⟨k,u,fst_lt_pair ..,t⟩
 
 theorem fromTrials {A : M → M → Prop} (da : Definable₂ A) (source : Pays A)
-    (ρ : Fin 8 → M) (bad : SatCtx (base ρ) I.Schedule.bad) :
+    (payMore : Added.Paid fs cost) (ρ : Fin 8 → M) (bad : SatCtx (base ρ) I.Schedule.bad) :
     ∃ V : M → Prop, Definable V ∧ Truth V ∧ Atomic V ∧
-      ∀ q z, A q z → ∀ e, V (pair q e) := by
-  obtain ⟨V,d,l,a,tr⟩ := selectDiagram (Q := Roots A) (rootsDef da) (cofinal source ρ bad)
-  exact ⟨V,d,l,a,fun _ _ h => rootsAt tr h⟩
+      (∀ q z, A q z → ∀ e, V (pair q e)) ∧ (∀ x y, R V x y → ¬ R V y x) ∧
+      ∀ f ∈ fs, ∀ e, V (pair (num f.code) e) := by
+  have defQ : Definable₂ (fun k u : M => Request A fs k (bit u)) :=
+    dp_and (rootsDef da) (dp_and apartDef (extraDef fs))
+  obtain ⟨V,d,l,a,tr⟩ := selectDiagram (Q := Request A fs) defQ (cofinal source payMore ρ bad)
+  have rt : Traced V (Roots A) := tr.map (fun _ _ h => h.1)
+  have sep : Traced V Apart := tr.map (fun _ _ h => h.2.1)
+  have more : Traced V (Extra fs) := tr.map (fun _ _ h => h.2.2)
+  exact ⟨V,d,l,a,fun _ _ h => rootsAt rt h,apartAt sep,extraAt more⟩
 
 #print axioms fromTrials
 end LTF.DESCENT.Trial
