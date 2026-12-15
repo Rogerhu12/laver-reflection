@@ -28,8 +28,9 @@ theorem section_eq (y : Y) : D.proj (D.sectionOf y) = y :=
 theorem eqDef : Definable₂ (fun a b => D.proj (w.read a) = D.proj (w.read b)) := by
   have spec (a b : M) : D.proj (w.read a) = D.proj (w.read b) ↔
       w.holds (num T.eqTest.direct.code) (pair a (pair b (num 0))) := by
-    have k : Lookup (pair a (pair b (num 0))) (num 1) b :=
-      (Assignment.tail a _ (num 0) b).mpr (Assignment.first _ _)
+    have k : Lookup (pair a (pair b (num 0))) (num 1) b := by
+      rw [numeral 0]
+      exact (Assignment.tail a _ (num 0) b).mpr (Assignment.first _ _)
     rw [D.eqRead.1,w.ofLookup k,w.ofLookup (Assignment.first _ _)]
   simp only [spec]
   exact app₂ w.defined (dt_const _) (dt_pair (dt_var 0) (dt_pair (dt_var 1) (dt_const _)))
