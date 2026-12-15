@@ -14,7 +14,7 @@ variable {s u v : M} {k : Nat}
 
 def Admitted (s d f : M) := ∃ x, Inst.Has s (num 2) x d f
 
-theorem Admitted.tag (ok : Inst.Valid a s) (h : Admitted s d (node k u v)) :
+theorem Admitted.tag (ok : Inst.Valid a s) (h : Admitted s d (A.Model.node k u v)) :
     k ≤ 12 ∧
     ((k = 8 ∨ k = 9) → Admitted s d u ∧ Admitted s d v) ∧
     ((k = 11 ∨ k = 12) → Admitted s (S d) v) := by
@@ -24,7 +24,7 @@ theorem Admitted.tag (ok : Inst.Valid a s) (h : Admitted s d (node k u v)) :
   rcases g with ⟨rfl,e⟩|⟨i,j,l,m,_,e,_,_⟩|⟨i,j,l,m,_,e,_,_⟩|
     ⟨i,j,l,m,_,e,c,b⟩|⟨i,j,l,m,_,e,c,b⟩|
     ⟨i,j,l,m,_,e,_,b⟩|⟨i,j,l,m,_,e,_,b⟩
-  all_goals obtain ⟨rfl,rfl,rfl⟩ := node_inj e
+  all_goals obtain ⟨rfl,rfl,rfl⟩ := A.Model.node_inj e
   · simp
   · simp
   · simp

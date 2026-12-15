@@ -42,7 +42,7 @@ theorem Ramp.tall (R : Ramp L x) : lt (num 2) H :=
 def probe (p : Env.Finite P b) (raw : Tri M) (u n a : M) := presentIn p raw u (beta n) a
 
 theorem probeDef (g : Graded P raw rank s) (p : Env.Finite P b) : expressed (probe p raw) := by
-  unfold expressed Definable₄ probe beta LTF.H6.Names.ord
+  unfold Expiry.expressed Definable₄ probe beta LTF.H6.Names.ord
   apply (presentDef g p).dp
   all_goals repeat' first | apply dt_pair | apply dt_var | apply dt_const
 

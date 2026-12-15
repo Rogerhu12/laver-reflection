@@ -16,9 +16,9 @@ variable {M : Type} [Ops M] [IsPA M] {B c l a p q r f g d : M}
 def Tape (B c l : M) :=
   ∀ i, lt i l → ∃ r, Digit B c i r ∧ Rule (Seen B c i) r
 
-theorem tapeOf (h : Transfer.Graph (node 13 (num 0) p) q) :
-    ∃ B c l, Tape B c l ∧ Seen B c l 1 [num 0,node 13 (num 0) p,q] := by
-  let e := ext q (ext (node 13 (num 0) p) Fin.elim0)
+theorem tapeOf (h : Transfer.Graph (A.Model.node 13 (num 0) p) q) :
+    ∃ B c l, Tape B c l ∧ Seen B c l 1 [num 0,A.Model.node 13 (num 0) p,q] := by
+  let e := ext q (ext (A.Model.node 13 (num 0) p) Fin.elim0)
   change E e (Transfer.arGraph (slot 0) (slot 1)) at h
   rw [Transfer.arGraph,e_or] at h
   rcases h with h|h
@@ -32,9 +32,10 @@ theorem tapeOf (h : Transfer.Graph (node 13 (num 0) p) q) :
     obtain ⟨r,dig,ok⟩ := steps j hj
     exact ⟨r,dig,(read_rule (Sequence.stack (ext d e) b l c j r)).mp ok⟩
   · obtain ⟨u,v⟩ := (e_some ..).mp h
-    have eq : node 13 (num 0) p = node 15 u (num 0) := ((e_and ..).mp v).1
-    exact False.elim ((by decide : 13 ≠ 15) (node_inj eq).1)
+    have eq : A.Model.node 13 (num 0) p = A.Model.node 15 u (num 0) := ((e_and ..).mp v).1
+    exact False.elim ((by decide : 13 ≠ 15) (A.Model.node_inj eq).1)
 
+omit [IsPA M] in
 theorem proofOf (h : Transfer.Proves LaverReflection.prfTE a q) :
     ∃ d, Source.Full d q := by
   let e := ext q (ext a Fin.elim0)
