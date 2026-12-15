@@ -24,6 +24,7 @@ theorem lowerNum : (lower : M) = num 8 := (num_pair 3 0).symm
 theorem graphNum : (graph : M) = num 16 := (num_pair 4 0).symm
 theorem upperNum : (upper : M) = num 34 := by
   rw [upper,shift,lowerNum,← num_pair]
+  rfl
 
 theorem assemble (R : Apparatus L g p D f) (base : le (num 20) d) :
     ∃ a, (Env.slots (finite g p) d).ok (floorAt L D 20) a ∧

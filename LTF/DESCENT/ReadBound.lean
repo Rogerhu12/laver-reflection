@@ -31,7 +31,7 @@ private theorem someName (he : Names L A e d) (hx : L.Digit A x)
       (T.F c e ↔ Holds c n) → ∃ j, lt j v ∧ Mode t b (pair j n)) :
     ∃ y, D.R y x ∧ ((t = num 3 ∧ T.F b (pair y e)) ∨
       (t = num 4 ∧ ¬ T.F b (pair y e))) := by
-  let y := witness (seek t x b e)
+  let y := LTF.RULES.LongTrial.Number.witness (LTF.RULES.LongTrial.Number.seek t x b e)
   obtain ⟨k,u,hu,⟨n,dn,hn⟩,f,g,l,m,r,s,o⟩ :=
     T.pick (T.join (T.actual he) (T.join fx (T.join (T.holds he c)
       (T.join (T.above x) (T.join (T.above b) (T.join (T.above e)

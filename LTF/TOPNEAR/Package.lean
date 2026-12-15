@@ -36,7 +36,7 @@ theorem complete (R : Apparatus c.series g p D f)
     (room : le (fresh k) d) (width : le (pair (num 20) k) d)
     (len : le (cost D k n) l) (A : Extra c.series (finite g p) d k v hi)
     (N : Neighbor c g p d k v hi) :
-    ∃ u (w z last : Site c.series (finite g p) d),
+    ∃ (u : M) (w z last : Site c.series (finite g p) d),
       Scored c g p v hi k n u w.point z.point last.point ∧ Marks D k (bit u) ∧
       A.init z ∧ (∀ i, lt i k → A.post i z) ∧
       Pinned.Step (num 1) w z ∧ Pinned.Step n z last := by

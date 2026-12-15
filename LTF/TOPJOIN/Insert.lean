@@ -37,7 +37,8 @@ theorem insertThree (width : le (pair (num 20) k) d) (hi : lt i k)
   have one : CoreSlot i (slotA i) := .inr (.inl rfl)
   have two : CoreSlot i (slotB i) := .inr (.inr (.inl rfl))
   have three : CoreSlot i (slotC i) := .inr (.inr (.inr rfl))
-  have keep {x} (q : CoreSlot i x) := keepSeed R d (AnySlot.spare (.inl q))
+  have keep {x} (q : CoreSlot i x) : Keeps (startup R d) x :=
+    keepSeed R d (AnySlot.spare (i := i) (.inl q))
   obtain ⟨y₀,k₀,m₀⟩ := putSlot w (small (by decide : 7 < 20)) u
   obtain ⟨v₀,e₀⟩ := putLater k₀ step
   rw [k₀.2.2.1] at v t
