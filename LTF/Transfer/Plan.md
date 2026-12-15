@@ -49,6 +49,14 @@ both inputs open. Each needs a closed derivation without extra axioms.
    `output < c < q(k) - 1`. The threshold may depend on the program and
    proof. Translate the proof of totality without changing the program.
 
+The step from the individual scheme instances to the full comparison is in
+[Replace.lean](../HUGE/Replace.lean). [Rows.lean](../HUGE/Rows.lean) states
+the two local obligations using actual numeral and well-formedness proofs.
+[Finite.lean](Finite.lean) joins finite premises and uses internal induction
+on the source tape. [Decode.lean](../HUGE/Decode.lean) relates both row
+tests to the same arithmetic checker interface. The mathematical proofs of
+the two local obligations remain open.
+
 ## Growth interface
 
 [Threshold.lean](../GROWTH/Threshold.lean) selects the least table level from
