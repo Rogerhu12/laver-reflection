@@ -1,5 +1,5 @@
 import LTF.RULES.KeyAgreement
-import LTF.RULES.KeyShape
+import LTF.RULES.KeyRelease
 import LTF.H6.Tower
 
 /-! Actual free parameters survive equal value keys. The inverse
@@ -64,16 +64,16 @@ theorem freeLookup
   · obtain ⟨leftKey,rightKey,rfl,left,right⟩ := aliasGraph.eq
     obtain ⟨x,y,rfl,sourceLeft,sourceRight⟩ := original.outputEq
     rcases RawTree.freeEqIff.mp free with rfl | rfl
-    · have actual := sourceLeft.valueLookup (left.value visible lookup)
+    · have actual := sourceLeft.valueLookup (Index.value visible lookup left)
       exact ⟨x,actual.1,RawTree.freeEqLeft x y,actual.2⟩
-    · have actual := sourceRight.valueLookup (right.value visible lookup)
+    · have actual := sourceRight.valueLookup (Index.value visible lookup right)
       exact ⟨y,actual.1,RawTree.freeEqRight y x,actual.2⟩
   · obtain ⟨leftKey,rightKey,rfl,left,right⟩ := aliasGraph.mem
     obtain ⟨x,y,rfl,sourceLeft,sourceRight⟩ := original.outputMem
     rcases RawTree.freeMemIff.mp free with rfl | rfl
-    · have actual := sourceLeft.valueLookup (left.value visible lookup)
+    · have actual := sourceLeft.valueLookup (Index.value visible lookup left)
       exact ⟨x,actual.1,RawTree.freeMemLeft x y,actual.2⟩
-    · have actual := sourceRight.valueLookup (right.value visible lookup)
+    · have actual := sourceRight.valueLookup (Index.value visible lookup right)
       exact ⟨y,actual.1,RawTree.freeMemRight y x,actual.2⟩
   · obtain ⟨childKey,rfl,child⟩ := aliasGraph.neg
     obtain ⟨sourceCode,rfl,sourceChild⟩ := original.outputNeg
