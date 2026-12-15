@@ -38,7 +38,7 @@ theorem Geometry.inverse (H : Geometry r t x M) (E : Curve r x t a g) :
   obtain ⟨f,C⟩ := H.collapse
   obtain ⟨into,onto⟩ := H.levels C E
   have p : D2 r (fun y z => Reads r f z y) := fun u v => .reads (par f) v u
-  obtain ⟨e,m,n⟩ := H.Z.select (H.Z.B.stage a) M p (by
+  obtain ⟨e,m,n⟩ := H.Z.select (H.Z.B.stage a) M (R := fun y z => Reads r f z y) p (by
     intro y h
     obtain ⟨z,g,_,w⟩ := onto y h
     exact ⟨z,g,w⟩)

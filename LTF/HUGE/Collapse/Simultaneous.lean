@@ -64,14 +64,14 @@ theorem simultaneous₃ {P : X → X → X → X → Prop} (p : D4 r P)
 theorem ordinalTrace :
     Large r U (fun x => ∀ i, r i t → (r i x ↔ Hull r L x i)) := by
   have d : D2 r (fun i x => Hull r L x i) := fun i x => hullDef x i
-  have e := S.diag d (fun _ m => inside S C (C.ordinal m))
+  have e := S.diag (P := fun i x => Hull r L x i) d (fun _ m => inside S C (C.ordinal m))
   have q : D2 r (fun i x => r i t → r i x) := fun i x => .imp (.mem i (par t)) (.mem i x)
   have g : ∀ i, r i (C.Z.B.stage t) → Large r U (fun x => r i t → r i x) := by
     intro i _
     by_cases m : r i t
     · exact (S.point m).mono (fun _ u _ => u)
     exact S.F.every (fun _ _ w => False.elim (m w))
-  exact (e.both (simultaneous S C q g) S.F).mono
+  exact (e.both (simultaneous S C (P := fun i x => r i t → r i x) q g) S.F).mono
     (fun _ h i m => ⟨h.1 i,fun a => h.2 i a m⟩)
 
 theorem rankTrace :

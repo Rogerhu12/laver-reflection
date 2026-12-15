@@ -69,7 +69,7 @@ theorem Regular.limit (p : Regular r k) (Z : Kit r) (ord : Ordinal r k) (h : r a
   refine ⟨ord,fun e => e a h,?_⟩
   intro i l
   have d : D2 r (fun _ y => y = i) := fun _ v => .eq v (par i)
-  obtain ⟨f,m,n⟩ := Z.select a k d (fun _ _ => ⟨i,l,rfl⟩)
+  obtain ⟨f,m,n⟩ := Z.select a k (R := fun _ y => y = i) d (fun _ _ => ⟨i,l,rfl⟩)
   obtain ⟨b,u,w⟩ := p a h f m
   obtain ⟨x,s⟩ := ne
   obtain ⟨y,e,_⟩ := read m s
@@ -96,7 +96,7 @@ theorem agreeSmall (l : r b k) {P : X → X → Prop} (p : D2 r P) :
     ∃ A, Sub r A b ∧ Large r U (fun x => ∀ i, r i b → (r i A ↔ P i x)) := by
   obtain ⟨A,s,m⟩ := S.decisions b p
   have q : D2 r (fun i x => r i A ↔ P i x) := fun a c => .iff' (.mem a (par A)) (p a c)
-  exact ⟨A,s,S.small l q m⟩
+  exact ⟨A,s,S.small (P := fun i x => r i A ↔ P i x) l q m⟩
 
 theorem regular (p : Drops r U k) : Regular r k := by
   intro a h f m

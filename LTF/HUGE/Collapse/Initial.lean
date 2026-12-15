@@ -33,7 +33,7 @@ theorem Cut.ord (p : Cut r k x d) (h : Ordinal r k)
 theorem Cut.identity (p : Cut r k x d) (Z : Kit r) (h : Ordinal r k) (g : Ordinal r d) :
     ∃ f, Curve r x k d f ∧ ∀ i, r i d → Reads r f i i := by
   have q : D2 r (fun i y => i = y) := fun v w => .eq v w
-  obtain ⟨f,m,n⟩ := Z.build d d q (by rintro i y t rfl; exact t)
+  obtain ⟨f,m,n⟩ := Z.build d d (R := fun i y => i = y) q (by rintro i y t rfl; exact t)
     (fun i _ => ⟨i,rfl,fun _ e => e.symm⟩)
   have fix : ∀ i, r i d → Reads r f i i := fun i t => (n i i).mpr ⟨t,rfl⟩
   refine ⟨f,⟨g,h,m.2.1,fun i _ y e => (p y).mp (value m e),?_,?_⟩,fix⟩
