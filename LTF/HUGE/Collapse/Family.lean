@@ -49,9 +49,9 @@ theorem traceAt (p : r i n) (s : Next r i j) (u : Reads r K i a) (v : Reads r K 
 
 theorem drops : Drops r U k := by
   obtain ⟨j,s⟩ := F.A.Z.next o
-  obtain ⟨b,v,g⟩ := F.A.card j (F.A.nextIndex F.A.on s)
+  obtain ⟨b,v,g⟩ := F.A.card j (F.A.nextIndex F.A.zeroIndex s)
   exact F.S.drops g.1 (F.A.strict F.A.first v (stepMem s))
-    (F.traceAt F.A.on s F.A.first v)
+    (F.traceAt F.A.zeroIndex s F.A.first v)
 
 theorem points : Large r U (Points r K n) := by
   let P := fun i x => ∀ a, Reads r K i a → r a x

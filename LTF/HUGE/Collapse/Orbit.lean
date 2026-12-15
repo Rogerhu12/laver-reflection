@@ -66,11 +66,11 @@ theorem critical (s : Next r a b) (p : Next r b n) (h : Reads r K b l)
     (E : Curve r x t l g) (move : ∀ i, r i l → ∀ y, Reads r g i y → Reads r e i y)
     (maps : MapsTo r e M u) : Critical r e l a := by
   have ob : r o b := by
-    rcases (p o).mp A.on with m|m
+    rcases (p o).mp A.zeroIndex with m|m
     · exact m
     exact False.elim (A.zero a (m.symm ▸ stepMem s))
   have ko := (A.info A.first).1
-  obtain ⟨dl,gd,fix⟩ := E.fixed A.Z ko A.kt (points o A.on k A.first) cut dk
+  obtain ⟨dl,gd,fix⟩ := E.fixed A.Z ko A.kt (points o A.zeroIndex k A.first) cut dk
   have ed := move d dl k gd
   obtain ⟨f,m,w⟩ := A.orbit p h dl
   obtain ⟨q,qf,_⟩ := read m ob

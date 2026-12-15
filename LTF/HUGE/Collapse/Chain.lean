@@ -107,12 +107,12 @@ theorem peel (h : r i D) : i = o ∨ ∃ j, r j i ∧ Next r j i := by
   · exact .inl (A.Z.emptyEq e A.zero)
   exact .inr e
 
-theorem on : r o n := by
+theorem zeroIndex : r o n := by
   rcases (A.step o).mp (graphKey A.graph A.first) with l|l
   · exact l
   exact False.elim (A.nonzero (l ▸ A.zero))
 
-theorem kt : r k t := A.strict A.first A.last A.on
+theorem kt : r k t := A.strict A.first A.last A.zeroIndex
 
 theorem below (h : r i n) (e : Reads r K i a) : r a t := A.strict e A.last h
 
