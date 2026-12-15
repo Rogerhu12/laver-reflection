@@ -22,7 +22,7 @@ theorem Route.stored {D : Network P} (a : Route D i π) (S : Sets r) :
   rw [e,and_iff_right p.property,a.cut p x]
   exact ⟨And.right,fun k => ⟨k ▸ (π.down p).property,k⟩⟩
 
-private theorem checkBound (S : Base r) (Q : Poset r) (b c : X) :
+theorem checkBound (S : Base r) (Q : Poset r) (b c : X) :
     ∃ t, (∀ x, r x b → r (Q.checkName S x) t) ∧ (∀ y, r y c → r (Q.checkName S y) t) := by
   obtain ⟨a,h⟩ := S.rows.join b c
   obtain ⟨t,m⟩ := S.collect _ (Q.checkDef S) a
