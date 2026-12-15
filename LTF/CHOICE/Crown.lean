@@ -9,7 +9,7 @@ variable {M X : Type} [Ops M] [IsPA M] {w : World M X} {k : w.NumberOps}
   {m i : M} (O : Orbit w k (topIndex m)) {s : O.Layer (topIndex m)}
   (U : Build (O.rel (topIndex m)) s O.summit)
 
-def siteAt (l : lt i (S (S (S m)))) : Sites (O.rel (topIndex m)) U.D.tail :=
+noncomputable def siteAt (l : lt i (S (S (S m)))) : Sites (O.rel (topIndex m)) U.D.tail :=
   ⟨O.levelIn (lt_trans l (lt_succ_self _)) (le_refl _),by
     rw [U.tail]
     exact O.ascending l (le_of_lt (lt_succ_self _))⟩
@@ -41,7 +41,7 @@ theorem actsAt (l : le i (S m)) :
       (O.siteAt U (lower l)).val (O.siteAt U (higher l)).val :=
   J.action U (a := O.siteAt U (lower l)) (b := O.siteAt U (higher l)) h (J.step (lower l))
 
-def stretch (h : A.Log (O.rel (topIndex m)) s O.summit)
+noncomputable def stretch (h : A.Log (O.rel (topIndex m)) s O.summit)
     (J : O.Shift) (i : M) (l : le i (S m)) : O.Interval U.f i where
   low := lt_trans (higher l) (lt_succ_self _)
   P := U.F.side (O.siteAt U (lower l))

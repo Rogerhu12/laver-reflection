@@ -26,7 +26,7 @@ theorem shiftExists : Nonempty O.Shift := by
   have h (x : O.Layer (S d)) : ∃ y, ∀ a, O.inclTop a = x → y = g a := by
     by_cases u : ∃ a, O.inclTop a = x
     · obtain ⟨a,rfl⟩ := u
-      exact ⟨g a,fun b k => congrArg g (Subtype.ext (congrArg Subtype.val k.symm))⟩
+      exact ⟨g a,fun b k => congrArg g (Subtype.ext (congrArg (fun v : O.Layer (S d) => v.val) k.symm))⟩
     exact ⟨x,fun b k => (u ⟨b,k⟩).elim⟩
   exact ⟨⟨g,e.asTV (O.omega (le_of_lt l)),q,O.layerRestriction l g e q,
     fun x => Classical.choose (h x),fun a => Classical.choose_spec (h _) a rfl⟩⟩

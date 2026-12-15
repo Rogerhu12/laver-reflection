@@ -14,7 +14,7 @@ variable {M X : Type} [Ops M] [IsPA M] {w : World M X} {k : w.NumberOps}
 theorem layerInf (h : le i d) : ∃ a, InductiveSet (O.rel i) a :=
   O.D.infSegment _ (O.omega h) (O.limit h) (O.stageAt h) (O.large h)
 
-def compareLayer (h : le i d) : Comparison w (O.model h) w.mem := by
+noncomputable def compareLayer (h : le i d) : Comparison w (O.model h) w.mem := by
   have ident : Initial w.mem w.mem id :=
     ⟨fun _ _ t => t,fun _ _ => Iff.rfl,fun _ y _ => ⟨y,rfl⟩⟩
   have eq : Definable₂ (fun i j => id (w.read i) = O.D.read j) := by

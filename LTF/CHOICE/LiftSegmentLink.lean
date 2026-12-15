@@ -76,10 +76,10 @@ theorem greatest {x y : L.Cond} {p : P.Cond} (l : L.order.le y x)
   intro j m h
   obtain ⟨Q,o,d⟩ := B.prev j h
   obtain ⟨z,k⟩ := B.trim (Q := Q) y m d
-  have e := (B.localOrder y x m o (z := z) k).mp (((B.le _ _).mp l).2 j m h)
   apply (B.localOrder y (B.swap x p) m o (z := z) k).mpr
   intro H C hp n a v g
-  exact e C hp n (((B.swapped x p).2 _ m _).mp a) v g
+  exact (B.localOrder y x m o (z := z) k).mp (((B.le _ _).mp l).2 j m h)
+    C hp n (((B.swapped x p).2 _ m _).mp a) v g
 
 noncomputable def link : Projection P.order L.order where
   down := B.head
