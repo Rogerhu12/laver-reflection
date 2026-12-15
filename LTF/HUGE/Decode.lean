@@ -1,5 +1,5 @@
 import LTF.HUGE.Link
-import LTF.B.FromTape.SourceStable
+import LTF.HUGE.Literals
 
 /-! Read both schemes at depth three. The old five-slot proof reader
 in Source is specialized to reflection, whose quantifiers differ. Here
@@ -106,7 +106,7 @@ private theorem read_zf (e : Fin 9 → M) :
     E e (zfAxiom references (slot 8)) ↔ ZF (prior e) (V e (slot 8)) := by
   rw [zfAxiom, e_or, read_fixed]
   simp only [two, references, someLt, digit, e_some, e_and, e_or, e_eq, e_lt,
-    v_plus, v_times, v_power, v_inc, v_num, v_cons, v_tag, List.map_cons, List.map_nil,
+    v_plus, v_times, v_power, v_inc, v_tag, List.map_cons, List.map_nil,
     v_separation, v_replacement] <;> rfl
 
 private theorem m_embed (e : Fin n → M) :
@@ -125,12 +125,12 @@ private theorem read_scheme (e : Fin 9 → M) :
     m_exist, m_conj, m_embed] <;> rfl
 
 private theorem m_measure (e : Fin n → M) :
-    V e (huge (N 0) (N 1)) = (measures : SchemeData M).body := by
-  rfl
+    V e (huge (N 0) (N 1)) = (measures : SchemeData M).body :=
+  Literals.measure (Stability.num 0) _ (Stability.num 1) M e
 
 private theorem m_choice (e : Fin n → M) :
-    V e (Transfer.choiceZ (N 0)) = ac := by
-  rfl
+    V e (Transfer.choiceZ (N 0)) = ac :=
+  Literals.choice _ (Stability.num 0) M e
 
 private theorem read_measures (e : Fin 9 → M) :
     E e (hugeInstance references (slot 8)) ↔ ax measures (prior e) (V e (slot 8)) := by
@@ -146,7 +146,7 @@ private theorem read_ac (e : Fin 8 → M) :
     E e (Transfer.choiceRow references (slot 7)) ↔
       V e (slot 7) = H.pack 5 [ac] ∧ ∃ h, prior e 0 [ac,h] := by
   simp only [Transfer.choiceRow,e_and,e_eq,e_some,references,someLt,digit,e_lt,
-    v_plus,v_times,v_power,v_inc,v_num,v_cons,v_tag,List.map_cons,List.map_nil,m_choice] <;> rfl
+    v_plus,v_times,v_power,v_inc,v_tag,List.map_cons,List.map_nil,m_choice] <;> rfl
 
 private theorem read_E (e : Fin 8 → M) :
     E e (theoremRow references (slot 7)) ↔
@@ -226,7 +226,7 @@ private theorem read_zf (e : Fin 11 → M) :
     E e (zfAxiom references (slot 10)) ↔ ZF (prior e) (V e (slot 10)) := by
   rw [zfAxiom, e_or, read_fixed]
   simp only [two, references, someLt, digit, e_some, e_and, e_or, e_eq, e_lt,
-    v_plus, v_times, v_power, v_inc, v_num, v_cons, v_tag, List.map_cons, List.map_nil,
+    v_plus, v_times, v_power, v_inc, v_tag, List.map_cons, List.map_nil,
     v_separation, v_replacement] <;> rfl
 
 private theorem read_measures (e : Fin 11 → M) :
@@ -238,7 +238,7 @@ private theorem read_ac (e : Fin 10 → M) :
     E e (Transfer.choiceRow references (slot 9)) ↔
       V e (slot 9) = H.pack 5 [ac] ∧ ∃ h, prior e 0 [ac,h] := by
   simp only [Transfer.choiceRow,e_and,e_eq,e_some,references,someLt,digit,e_lt,
-    v_plus,v_times,v_power,v_inc,v_num,v_cons,v_tag,List.map_cons,List.map_nil,m_choice] <;> rfl
+    v_plus,v_times,v_power,v_inc,v_tag,List.map_cons,List.map_nil,m_choice] <;> rfl
 
 private theorem read_H (e : Fin 10 → M) :
     E e (hugeTheorem references (slot 9)) ↔
