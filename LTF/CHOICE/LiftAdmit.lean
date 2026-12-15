@@ -71,7 +71,7 @@ theorem valid (g : ∀ i, F.Coordinate S A i) (B : Construction D A old.val tail
   intro i n h H C
   exact B.legal C e i.property (F.route i) (g i).params h ((g i).regular C)
 
-theorem admit (d : F.Admission g direct) (p : P.Cond) :
+theorem acceptGraph (d : F.Admission g direct) (p : P.Cond) :
     ∃ q : L.Cond, σ.down q = p ∧ Nonempty (Construction D A p.val tail q.val) := by
   obtain ⟨y,⟨B⟩⟩ := build S.toSets D A p.val tail
   obtain ⟨q,h,k⟩ := d.accept p y (extra (old := p) S.toSets B (d.apart p)) (F.bounded (old := p) d B)
@@ -80,5 +80,5 @@ theorem admit (d : F.Admission g direct) (p : P.Cond) :
   exact ⟨q,k,⟨B⟩⟩
 
 end Ladder
-#print axioms Ladder.admit
+#print axioms Ladder.acceptGraph
 end LTF.CHOICE.Lift

@@ -21,7 +21,7 @@ theorem advance (d : F.Admission g direct) (rules : F.Rules)
     (mono : ∀ p z, P.order.le z p → L.order.le (j z) (j p))
     {p : P.Cond} (base : Prepared σ j p) :
     ∃ q : L.Cond, σ.down q = p ∧ Aligned σ j q := by
-  obtain ⟨q,h,⟨B⟩⟩ := F.admit d p
+  obtain ⟨q,h,⟨B⟩⟩ := F.acceptGraph d p
   subst p
   exact ⟨q,rfl,F.aligned rules mono B (d.apart _) base g⟩
 
