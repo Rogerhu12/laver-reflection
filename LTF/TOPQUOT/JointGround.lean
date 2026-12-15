@@ -16,7 +16,7 @@ theorem scoredGround (tbl : Certified c g p v d) (logic : Legal c g p v hi)
     (pos : lt (num 1) h) (height : lt k h) (budget : le (num Trial.supportCost) k)
     (base : le (num 20) d) (sc : Trial.Scored c g p v hi k k u w o last) :
     Ground k (bit u) := by
-  have mark := le_trans (num_le.mpr (by decide : 2 ≤ 20)) base
+  have mark := le_of_lt (lt_of_lt_of_le (num_lt.mpr (by decide : 2 < 20)) base)
   refine ⟨Trial.diagram sc,?_,Trial.localApart sc,
     Trial.localExtra Trial.paySupport sc logic height budget⟩
   intro q z e src small low
