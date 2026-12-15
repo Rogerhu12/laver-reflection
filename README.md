@@ -21,7 +21,39 @@ Uniform reflection ranges over codes of existential arithmetic formulas,
 parameter lists and proofs of their translated closed instances. The target
 requires an actual PA derivation for these particular predicates.
 
-## Proof
+## Positive finite huge cardinals and growth
+
+The [extended PA derivation](LTF/Transfer/Main.lean) uses the scheme
+
+$
+T_H=\mathsf{ZFC}+\{H(\bar n)\mid n\ge 1\}.
+$
+
+Each positive numeral has its own [measure axiom](LTF/HUGE/Measure.lean).
+The equivalence of arithmetic consequences compares $T_H$, $T_E$ and
+$T_E+\mathrm{AC}$ on the same translated sentence. It yields
+
+$
+\mathsf{PA}\vdash \mathrm{LT}\;\longleftrightarrow\;
+\operatorname{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_H).
+$
+
+Write $p_s$ for the first-row period and $q(k)$ for the first positive
+level $s$ with $p_s\ge 2^k$. In $\mathsf{PA}+\mathrm{LT}$, a proof in
+$T_H$ that a register program is total gives a halting computation at
+every input. For some $k_0\ge 1$, every $k\ge k_0$ and every $x\le k$
+have a complete record $c$ and output $z$ for that same input with
+
+$
+z<c<q(k)-1.
+$
+
+Setting $x=k$ gives eventual pointwise domination. The bound also
+applies to witnesses for arbitrary bounded arithmetic matrices.
+See the [statement](LTF/Transfer/Statement.lean) and
+[proof guide](LTF/Transfer/Plan.md) for the exact quantifiers.
+
+## Original reflection proof
 
 ```lean
 theorem LaverReflection.pa_equivalence :
@@ -66,6 +98,11 @@ axioms `propext`, `Quot.sound` and `Classical.choice`. The
 reject a weaker statement, an altered reflection predicate and the open
 challenge used as a proof. They also verify a matching control.
 
+The export comparison checks the original reflection problem. For the
+extension, [four independent equalities](LTF/Transfer/Check.lean) match the
+PA formulas to the statement. The final derivation is checked against that
+statement by Lean and the project-wide axiom audit.
+
 Use the workflows on the current branch for checks. Do not run kernel replay
 locally or in CI. The standalone `lake comparator` command and the historical
 control script invoke a separate kernel pass. The current workflows use the
@@ -74,10 +111,11 @@ to inspect the inventory and the results for a particular revision.
 
 ## Scope and coordination
 
-The theorem concerns the rank-embedding scheme above. The project does
-not claim a formalization of the other comparisons or growth estimates
-in the manuscript. The [shared queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md)
-records task history and the final verified revision. Its pause instructions
+The extension covers the three theories above and the single-threshold
+growth bound. The separate comparison of the Wholeness theories,
+additional true arithmetic premises and an internal universal
+large-cardinal axiom are outside this scope. The [shared queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md)
+records the original proof campaign. Its pause instructions
 remain in force.
 
 ## Foundational library

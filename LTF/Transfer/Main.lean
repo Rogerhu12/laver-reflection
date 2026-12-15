@@ -26,6 +26,8 @@ theorem main : PA conclusion := by
   exact (sat_and ..).mpr ⟨sound a Fin.elim0,(sat_and ..).mpr
     ⟨sound r Fin.elim0,(sat_and ..).mpr ⟨sound w Fin.elim0,sound totalProgram Fin.elim0⟩⟩⟩
 
+/-- All four formulas in the separately written statement, with the actual
+register-machine verifier in its prescribed four slots. -/
 theorem checked : PA (Statement.goal GROWTH.Machine.verifier) := by
   rw [Statement.goal,Statement.proofs,Statement.reflective,
     Statement.matrix,Statement.computation]
