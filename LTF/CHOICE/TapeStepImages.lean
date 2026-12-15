@@ -5,7 +5,7 @@ namespace LTF.CHOICE.Collapse
 open G
 variable {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop}
   {k m : X → Y} {δ d U L : X} {B : Base r} {F : Base s}
-  {P : Poset r} {Q : Poset s} {H : P.Cond → Prop} {K : Q.Cond → Prop}
+  {P : LTF.CHOICE.Poset r} {Q : LTF.CHOICE.Poset s} {H : P.Cond → Prop} {K : Q.Cond → Prop}
 
 namespace Step
 variable (T : Step B F δ k m)
@@ -13,7 +13,7 @@ include T
 
 theorem images (md : r d δ) (keys : Product r d δ U) (v : ColumnValues B d δ L)
     (p : Presents r d U L P) :
-    ∃ Q G : Poset s, Carries r s k P Q ∧ m P.base = G.base ∧ m P.graph = G.graph ∧
+    ∃ Q G : LTF.CHOICE.Poset s, Carries r s k P Q ∧ m P.base = G.base ∧ m P.graph = G.graph ∧
       Presents s (k d) (k U) (m L) Q ∧ Presents s (k d) (m U) (m L) G ∧
       Product s (k d) (k δ) (k U) ∧ Product s (k d) (m δ) (m U) ∧
       ColumnValues F (k d) (m δ) (m L) := by

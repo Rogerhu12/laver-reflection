@@ -39,7 +39,7 @@ theorem onLevel (v : r A V) (sends : Reads r f A U) :
     ∃ h : Obj r A → Obj r U, Elementary (Inside r A) (Inside r U) h ∧
       ∀ x, Reads r f x.val (h x).val := by
   rw [← (E.read ⟨A,v⟩).mp sends]
-  exact ⟨E.restrict ⟨A,v⟩,E.restrictElementary _,E.restrictGraph _⟩
+  exact ⟨E.restrict ⟨A,v⟩,E.restrictElementary ⟨A,v⟩,E.restrictGraph ⟨A,v⟩⟩
 
 #print axioms restrictElementary
 #print axioms onLevel

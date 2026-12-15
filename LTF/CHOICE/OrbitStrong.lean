@@ -79,8 +79,12 @@ theorem ascending (l : lt i j) (h : le j d) : w.mem (O.point i) (O.point j) := b
   let P := fun n => lt i n → le n d → w.mem (k.number n) a
   have p : Definable P := by
     have t := k.containsDef a
-    unfold P le
-    definable
+    unfold P Definable
+    apply dp_imp (dp_lt (dt_const i) (dt_var 0))
+    apply dp_imp
+    · unfold le S
+      definable
+    exact t
   apply (test j h).mp
   suffices P j from this l h
   apply induction_on j p (fun t => (not_lt_zero i t).elim)

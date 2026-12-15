@@ -6,10 +6,10 @@ namespace LTF.CHOICE.Collapse
 open G
 variable {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop}
   {k m : X → Y} {δ d U L : X} {B : Base r} {F : Base s}
-  {P : Poset r} {Q : Poset s} {H : P.Cond → Prop} {K : Q.Cond → Prop}
+  {P : LTF.CHOICE.Poset r} {Q : LTF.CHOICE.Poset s} {H : P.Cond → Prop} {K : Q.Cond → Prop}
 
 namespace Step
-variable (T : Step B F δ k m) {G R : Poset s} {V : Y}
+variable (T : Step B F δ k m) {G R : LTF.CHOICE.Poset s} {V : Y}
 include T
 
 theorem jumpProduct (md : r d δ) (reg : Regular r d) (dc : BelowDC r d)

@@ -107,8 +107,11 @@ theorem induct {Q : X → Prop} (q : TypedPure w.mem id Q) (b : Q O.start.val)
   let P := fun i => le i d → w.mem (k.number i) B
   have defP : Definable P := by
     have t := k.containsDef B
-    unfold P
-    definable
+    unfold P Definable
+    apply dp_imp
+    · unfold le S
+      definable
+    exact t
   apply (test j h).mp
   suffices P j from this h
   apply induction_on j defP

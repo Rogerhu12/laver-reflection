@@ -53,7 +53,7 @@ theorem Uniform.relative (u : Uniform r U T) (S : Sets r) (w : Rich r) :
   let q : Q.Cond := ⟨z,l.1⟩
   obtain ⟨H,g,m⟩ := w Q q
   let C : Q.Context H := ⟨S.rows,S.sep,g⟩
-  exact ((t C f).mpr ⟨q,m,b⟩) (h C (g.up l.2 m))
+  exact ((t C f).mpr ⟨q,m,b⟩) (h C (g.up (p := q) (q := p) l.2 m))
 
 def Global (r : X → X → Prop) (U : Panel X Γ) (T : Assertion r Γ) :=
   ∃ R : X → X → Γ → Prop,

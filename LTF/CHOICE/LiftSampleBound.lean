@@ -1,5 +1,6 @@
 import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftSampleGraph
+import LTF.CHOICE.LiftAdmit
 
 /-! Two applications of ground regularity suffice for a direct
 limit. First bound supports over the positions for a fixed stem,

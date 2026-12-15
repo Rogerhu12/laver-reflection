@@ -5,7 +5,7 @@ import LTF.CHOICE.CollapseNames
 namespace LTF.CHOICE.Collapse
 open G Valuation
 variable {X Y Z : Type} {r : X → X → Prop} {s : Y → Y → Prop} {t : Z → Z → Prop}
-  {k m : X → Y} {l : Y → Z} {P : Poset r} {Q : Poset s}
+  {k m : X → Y} {l : Y → Z} {P : LTF.CHOICE.Poset r} {Q : LTF.CHOICE.Poset s}
   {H : P.Cond → Prop} {K : Q.Cond → Prop}
 
 theorem Restricted.evalAt (g : Restricted r s k m) (B : Base t)

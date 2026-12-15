@@ -83,7 +83,7 @@ theorem checkIff (B : Base r) (w : Rich r) (Q : Poset r) (p : Q.Cond) (n m : X) 
   let q : Q.Cond := ⟨z,j.1⟩
   obtain ⟨H,u,k⟩ := w Q q
   let C : Q.Context H := ⟨B.rows,B.sep,u⟩
-  exact ((A.bad.truth C (two n m)).mpr ⟨q,k,v⟩) (h C (u.up j.2 k))
+  exact ((A.bad.truth C (two n m)).mpr ⟨q,k,v⟩) (h C (u.up (p := q) (q := p) j.2 k))
 
 #print axioms checkIff
 end OrderCode

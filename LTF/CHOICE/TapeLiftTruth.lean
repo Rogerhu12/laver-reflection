@@ -51,7 +51,7 @@ theorem Denotes.existsName {U : X → X → Prop} {F : X → Prop}
   rintro ⟨p,k,x,u⟩
   exact ⟨x,(h x).truth.mpr ⟨p,k,u⟩⟩
 
-theorem counterPure (P : Poset r) (e : Nat → X) (j : Nat) (p : B.Fm) :
+theorem counterPure (P : Poset r) (e : Nat → X) (j : Nat) (p : LTF.B.Fm) :
     Unary r (fun t => ∃ x, P.Avoids (P.Forces p (setAt e j x)) t) := by
   intro Γ instScope a h
   apply TypedPure.ex
@@ -67,7 +67,7 @@ theorem counterPure (P : Poset r) (e : Nat → X) (j : Nat) (p : B.Fm) :
   simp only [setAt,if_neg u]
   exact .param _
 
-theorem forceTruth (C : P.Context H) (p : B.Fm) (e : Nat → X) :
+theorem forceTruth (C : P.Context H) (p : LTF.B.Fm) (e : Nat → X) :
     Denotes C (P.Forces p e) (Holds C.mem (fun j => C.eval (e j)) p) := by
   induction p generalizing e with
   | eq j k =>

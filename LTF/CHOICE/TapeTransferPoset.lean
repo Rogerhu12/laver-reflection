@@ -8,7 +8,7 @@ variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y →
   (E : TVMap r s i)
 include E
 
-theorem imageOrder {P : Poset r} {l K L : X} (h : Presents r l K L P) :
+theorem imageOrder {P : LTF.CHOICE.Poset r} {l K L : X} (h : Presents r l K L P) :
     ∀ x y, s x (i P.base) → s y (i P.base) →
       (Reads s (i P.graph) x y ↔ G.Sub s y x) := by
   let Test := fun {Z : Type} (e : Z → Z → Prop) (B F : Z) =>
@@ -24,11 +24,11 @@ theorem imageOrder {P : Poset r} {l K L : X} (h : Presents r l K L P) :
   exact (a.agree l (validImage i l)).mp
     (fun x y u v => h.order ⟨x,u⟩ ⟨y,v⟩)
 
-theorem posetImage {P : Poset r} {l K L : X} (h : Presents r l K L P) :
-    ∃ Q : Poset s, i P.base = Q.base ∧ i P.graph = Q.graph ∧
+theorem posetImage {P : LTF.CHOICE.Poset r} {l K L : X} (h : Presents r l K L P) :
+    ∃ Q : LTF.CHOICE.Poset s, i P.base = Q.base ∧ i P.graph = Q.graph ∧
       Presents s (i l) (i K) (i L) Q := by
   have eq := E.imageOrder h
-  let Q : Poset s := {
+  let Q : LTF.CHOICE.Poset s := {
     base := i P.base
     graph := i P.graph
     refl := fun x m => (eq x x m m).mpr fun _ a => a
@@ -40,7 +40,7 @@ end LTF.CHOICE.Collapse.TVMap
 
 namespace LTF.CHOICE.Collapse
 open G
-variable {X : Type} {r : X → X → Prop} {d δ K L T : X} {P : Poset r}
+variable {X : Type} {r : X → X → Prop} {d δ K L T : X} {P : LTF.CHOICE.Poset r}
 
 theorem Presents.changeValues (h : Presents r d K L P) (B : Base r) (keys : Product r d δ K)
     (left : ColumnValues B d δ L) (right : ColumnValues B d δ T) : Presents r d K T P := by

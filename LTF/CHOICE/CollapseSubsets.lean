@@ -55,6 +55,7 @@ theorem Recovers.predicate (short : Recovers r s i d) (I : Initial r s i)
   apply (w x).trans
   apply and_congr_right
   intro mx
+  change Reads r u x b ↔ R (i x)
   rw [oldRead I,t]
   constructor
   · rintro ⟨_,_,p⟩

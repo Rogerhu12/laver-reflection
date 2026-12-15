@@ -4,7 +4,7 @@ namespace LTF.CHOICE.Collapse
 open G
 variable {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop}
   {k m : X → Y} {δ d U L : X} {B : Base r} {F : Base s}
-  {P : Poset r} {Q : Poset s} {H : P.Cond → Prop} {K : Q.Cond → Prop}
+  {P : LTF.CHOICE.Poset r} {Q : LTF.CHOICE.Poset s} {H : P.Cond → Prop} {K : Q.Cond → Prop}
 
 namespace Step
 variable (T : Step B F δ k m)
@@ -12,7 +12,7 @@ include T
 
 theorem jumpAfter (h : Carries r s k P Q) (C : P.Context H) (D : Q.Context K)
     (same : h.pre K = H) (l : r P.base (B.stage δ)) (g : r P.graph (B.stage δ))
-    (rich : Lift.Rich D.mem) {a U L : C.Universe} {R : Poset C.mem}
+    (rich : Lift.Rich D.mem) {a U L : C.Universe} {R : LTF.CHOICE.Poset C.mem}
     (md : C.mem a (C.check B δ)) (reg : Regular C.mem a) (dc : BelowDC C.mem a)
     (keys : Product C.mem a (C.check B δ) U)
     (v : ColumnValues (C.base B) a (C.check B δ) L) (p : Presents C.mem a U L R)
@@ -23,8 +23,8 @@ theorem jumpAfter (h : Carries r s k P Q) (C : P.Context H) (D : Q.Context K)
   exact u.jump rich md reg dc keys v p q
 
 theorem jumpThrough (C : P.Context H) (l : r P.base (B.stage δ)) (g : r P.graph (B.stage δ))
-    (rich : ∀ (Q : Poset s) (h : Carries r s k P Q) (D : Q.Context (h.post H)), Lift.Rich D.mem)
-    {a U L : C.Universe} {R : Poset C.mem}
+    (rich : ∀ (Q : LTF.CHOICE.Poset s) (h : Carries r s k P Q) (D : Q.Context (h.post H)), Lift.Rich D.mem)
+    {a U L : C.Universe} {R : LTF.CHOICE.Poset C.mem}
     (md : C.mem a (C.check B δ)) (reg : Regular C.mem a) (dc : BelowDC C.mem a)
     (keys : Product C.mem a (C.check B δ) U)
     (v : ColumnValues (C.base B) a (C.check B δ) L) (p : Presents C.mem a U L R)
