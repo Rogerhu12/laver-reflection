@@ -9,7 +9,6 @@ variable {a b c x y z : X}
 variable {E : Shift r V W e} {Γ Δ : Type}
 
 variable {A : Ctx E Γ} {h k h' k' : Γ → X}
-variable {P Q R S : Γ → Prop}
 variable {l l' m m' n n' p p' q q' : Γ → X}
 namespace Parallel
 

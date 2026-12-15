@@ -14,6 +14,7 @@ variable {a b c d f g i j k l m n p q s t u v w x y z : X}
 structure Boundary (r : X → X → Prop) (V : X) : Prop where
   bound : TOP2.RankBound r V
   sets : ZFC r
+  level : ∃ l, Limit r l ∧ RankStage r l V
 
 namespace Boundary
 variable (A : Boundary r V)
@@ -41,7 +42,7 @@ theorem ofInternal (Z : ZFC r) (hl : Limit r l) (hm : Limit r m)
     (v : RankStage r l V) (u : RankStage r m W)
     (omega : ∀ n, r n w ↔ InOmega r n)
     (h : Internal.Elementary r (TOP2.internalForms r) w e V W) : Shift r V W e := by
-  refine ⟨⟨TOP2.rankBound hl (stageOf v),Z⟩,⟨TOP2.rankBound hm (stageOf u),Z⟩,h.1,?_⟩
+  refine ⟨⟨TOP2.rankBound hl (stageOf v),Z,l,hl,v⟩,⟨TOP2.rankBound hm (stageOf u),Z,m,hm,u⟩,h.1,?_⟩
   intro n hn
   obtain ⟨F,S,T,a,b,c,d⟩ := h.2 n ((omega n).mpr hn)
   exact ⟨F,S,T,a,b,c,(TOP2.agreement_iff ..).mp d⟩
