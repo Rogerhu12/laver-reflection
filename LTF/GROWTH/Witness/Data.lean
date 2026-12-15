@@ -44,6 +44,7 @@ def Check (r : Obstruction M) (k : M) (V F : M → Prop) :=
 def Observed (r : Obstruction M) (k : M) (V F : M → Prop) :=
   DESCENT.Digit.Forward k V ∧ DESCENT.Digit.Back k V ∧ Check r k V F
 
+omit [IsPA M] in
 private theorem minimaDef : Definable₄ (fun b v u x : M =>
     minima b (DESCENT.Trial.R (bit v)) u x) := by
   unfold Definable₄ minima DESCENT.Trial.R DESCENT.Trial.address
@@ -62,6 +63,7 @@ private theorem minimaDef : Definable₄ (fun b v u x : M =>
     | apply dt_var
     | apply dt_const
 
+omit [IsPA M] in
 private theorem extentDef : Definable₄ (fun b v u t : M =>
     extent b (DESCENT.Trial.R (bit v)) u t) := by
   unfold Definable₄ extent DESCENT.Trial.R DESCENT.Trial.address shift le J
@@ -79,6 +81,7 @@ private theorem extentDef : Definable₄ (fun b v u t : M =>
     | apply dt_var
     | apply dt_const
 
+omit [IsPA M] in
 theorem validDef (r : Obstruction M) :
     Definable₄ (fun b v u (_ : M) => valid r b (DESCENT.Trial.R (bit v)) u) := by
   unfold Definable₄ valid J

@@ -52,8 +52,8 @@ theorem inputDigit : L.Digit B.arith source := by
 
 theorem limitRead (h : L.Digit B.arith i) :
     L.world.mem (L.label i) (L.row (D.cls limit)) ↔ D.R i limit := by
-  rw [show L.row (D.cls limit) = TOPQUOT.Well.Data.keep L.cuts (L.outer.read limit) from rfl,
-    L.data.through,L.asLabel h.2.1,L.rawMem]
+  apply (L.data.through L.cuts (L.outer.read limit) (L.label i)).trans
+  rw [L.asLabel h.2.1,L.rawMem]
   constructor
   · rintro ⟨j,m,e⟩
     have eq := L.reflectEq B.arith (B.range m) h.1 e
