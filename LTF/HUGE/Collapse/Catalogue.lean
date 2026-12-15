@@ -85,7 +85,7 @@ theorem sub (s : Sub r x t) (p : Hull r L x z) : r z (C.Z.B.stage t) := by
   exact C.indexValue (s i u) n
 
 theorem hullSet (s : Sub r x t) : Row r (Hull r L x) := by
-  obtain ⟨M,h⟩ := C.Z.cut (C.Z.B.stage t) ((hullDef (L := L)).left x)
+  obtain ⟨M,h⟩ := C.Z.cut (C.Z.B.stage t) (P := Hull r L x) (fun z => hullDef (par x) z)
   exact ⟨M,fun z => (h z).trans ⟨And.right,fun p => ⟨C.sub s p,p⟩⟩⟩
 
 theorem ordinal (m : r i t) : r i (C.Z.B.stage t) := by

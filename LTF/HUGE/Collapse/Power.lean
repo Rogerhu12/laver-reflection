@@ -59,7 +59,7 @@ theorem represent (V f : X) :
 theorem fullAt (i : X) (l : r i t) :
     Large r U (Full r L (C.Z.B.stage i)) := by
   let V := C.Z.B.stage i
-  apply S.F.byContradiction (S.Z.cut I ((fullDef (L := L)).left V))
+  apply S.F.byContradiction (S.Z.cut I (P := Full r L V) (fun x => fullDef (par V) x))
   rintro ⟨d,du,bad⟩
   let R := fun x A => Sub r A V ∧ ¬ Copies r L V x A
   have p : D2 r R := fun u v => .both (pSub v (par V)) (.neg (copiesDef (par V) u v))
