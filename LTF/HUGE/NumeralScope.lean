@@ -27,6 +27,7 @@ theorem numeralPrevious {n : M} (h : NumeralAt I (S n) x p) :
   subst j
   exact ⟨y,a,w,r,s⟩
 
+omit [IsPA M] in
 private theorem predicate (d : Definable (Prov (row I))) :
     Definable (fun m => ∀ x p, NumeralAt I m x p → Unary I x p) := by
   unfold Definable Unary Typed Clear NumeralAt
