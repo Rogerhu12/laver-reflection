@@ -20,7 +20,11 @@ theorem nested (a : Obj r V) (p : B.Fm) (e : Nat → Obj (Inside r V) a) :
     Holds (Inside (Inside r V) a) e p ↔ Holds (Inside r a.val) (fun i => lower a (e i)) p := by
   induction p generalizing e with
   | eq i j =>
-    exact ⟨congrArg (lower a),fun g => Subtype.ext (Subtype.ext (congrArg Subtype.val g))⟩
+    refine ⟨congrArg (lower a),?_⟩
+    intro g
+    change lower a (e i) = lower a (e j) at g
+    have u := congrArg (fun z : Obj r a.val => z.val) g
+    exact Subtype.ext (Subtype.ext u)
   | mem i j => exact Iff.rfl
   | neg p ih => exact not_congr (ih e)
   | imp p q ih jh => exact imp_congr (ih e) (jh e)

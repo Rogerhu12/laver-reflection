@@ -15,7 +15,7 @@ variable {d k l pool n m i e : X}
 variable {ν : X}
 
 structure Rise (P : Poset r) (S : Base r) (ν d k l pool : X) : Prop where
-  safe : ∃ (R T : Syntax.Predicate) x, Syntax.Universal Syntax.regularCode R ∧
+  safe : ∃ R T : Syntax.Predicate, ∃ x, Syntax.Universal Syntax.regularCode R ∧
     Syntax.Universal (Syntax.jumpCode R) T ∧ Syntax.Safe T r P.base P.graph d x ν
   level : Sub r (S.stage ν) pool
   keys : ∀ {H : P.Cond → Prop} (C : P.Context H),

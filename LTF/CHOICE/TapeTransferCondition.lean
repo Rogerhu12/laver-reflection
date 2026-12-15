@@ -67,7 +67,7 @@ theorem form (l K L : X) (x : Term i m a u) :
   exact .imp (E.reads h (.wk (.wk .top)) (.wk .top))
     (.imp (E.reads h (.wk (.wk .top)) .top) (E.eq (.wk .top) .top))
 
-theorem conditions {P : Poset r} {l K L : X} (h : Presents r l K L P) :
+theorem conditions {P : LTF.CHOICE.Poset r} {l K L : X} (h : Presents r l K L P) :
     ∀ x, s x (i P.base) ↔ Condition s (i l) (i K) (i L) x := by
   have a : Aligned s i i (fun _ => ∀ x, r x P.base ↔ Form r l K L x)
       (fun _ => ∀ x, s x (i P.base) ↔ Form s (i l) (i K) (i L) x) := by

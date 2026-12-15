@@ -4,7 +4,7 @@ import LTF.CHOICE.TapeLiftAtoms
 namespace LTF.CHOICE.Collapse.Aligned
 open G Collapse
 variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
-  {i : X → Y} {m : Γ → Δ} {P : Poset r} {Q : Poset s}
+  {i : X → Y} {m : Γ → Δ}
 
 theorem neg {F : Γ → Prop} {T : Δ → Prop} (w : Aligned s i m F T) :
     Aligned s i m (fun z => ¬ F z) (fun z => ¬ T z) :=
@@ -55,21 +55,21 @@ theorem forces (p : B.Fm) {e : Γ → Nat → X} {η : Δ → Nat → Y}
   | neg p ih =>
     simp only [Forces]
     apply E.avoids q
-    exact ih (e := fun z => e z.2) (η := fun z => η z.2) (fun j => .wk (env j)) .top
+    exact ih (e := fun z : X × Γ => e z.2) (η := fun z : Y × Δ => η z.2) (fun j => .wk (env j)) .top
   | imp p v ih jh =>
     simp only [Forces]
     apply E.avoids q
     apply Aligned.both
-    · exact ih (e := fun z => e z.2) (η := fun z => η z.2) (fun j => .wk (env j)) .top
+    · exact ih (e := fun z : X × Γ => e z.2) (η := fun z : Y × Δ => η z.2) (fun j => .wk (env j)) .top
     apply E.avoids .top
-    exact jh (e := fun z => e z.2.2) (η := fun z => η z.2.2) (fun j => .wk (.wk (env j))) .top
+    exact jh (e := fun z : X × X × Γ => e z.2.2) (η := fun z : Y × Y × Δ => η z.2.2) (fun j => .wk (.wk (env j))) .top
   | all j p ih =>
     simp only [Forces]
     apply E.avoids q
     apply E.map.ex
     apply E.avoids (.wk .top)
-    refine ih (e := fun z => setAt (e z.2.2.2) j z.2.1)
-      (η := fun z => setAt (η z.2.2.2) j z.2.1) ?_ .top
+    refine ih (e := fun z : X × X × X × Γ => setAt (e z.2.2.2) j z.2.1)
+      (η := fun z : Y × Y × Y × Δ => setAt (η z.2.2.2) j z.2.1) ?_ .top
     intro k
     by_cases h : k = j
     · simp only [setAt,if_pos h]

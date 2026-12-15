@@ -49,7 +49,7 @@ theorem rowStep {R : H.Prior M} {r : M} (step : Row R r)
     rcases step with k|k
     · exact termRow k.bound k.term t
     obtain ⟨_,_,_,e,_⟩ := k
-    exact (Nat.noConfusion (num_inj.mp (pair_inj e).1))
+    exact ((by decide : (0 : Nat) ≠ 1) (num_inj.mp (pair_inj e).1)).elim
   · rintro h a f rfl
     rcases step with k|k
     · exact matRow k.matrix t p
@@ -66,7 +66,7 @@ theorem rowStep {R : H.Prior M} {r : M} (step : Row R r)
     · exact p _ _ _ m.2
     exact (b _ _ _ m).exist
   obtain ⟨_,_,_,e,_⟩ := k
-  exact (Nat.noConfusion (num_inj.mp (pair_inj e).1))
+  exact ((by decide : (2 : Nat) ≠ 1) (num_inj.mp (pair_inj e).1)).elim
 
 theorem trace {B c l : M} (rows : Table B c l) {k : Nat} {xs : List M}
     (seen : H.Seen B c l k xs) : C.Correct (H.pack k xs) := by
@@ -74,8 +74,11 @@ theorem trace {B c l : M} (rows : Table B c l) {k : Nat} {xs : List M}
   have d : Definable Q := by
     have a := H.digit_def B c
     have p := C.correctDef
-    unfold Q
-    definable
+    unfold Q Definable
+    apply dp_imp
+    · exact dp_lt (dt_var 0) (dt_const l)
+    apply dp_all
+    exact dp_imp (app₂ a (dt_var 1) (dt_var 0)) (app₁ p (dt_var 0))
   obtain ⟨i,m,t⟩ := seen
   suffices Q i from this m _ t
   apply strong_induction_on i d

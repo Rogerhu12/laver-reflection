@@ -12,7 +12,7 @@ variable (A : OrderCode)
 variable {D : Policy P} {U : Parameters X}
 
 def AlignedAt (U : Parameters X) (r : X → X → Prop) (levels f S i : X) :=
-  ∃ γ d ν k l pool (Q : Poset r), Reports r f i Q ∧ Params U r i d k l ∧
+  ∃ γ d ν k l pool, ∃ Q : Poset r, Reports r f i Q ∧ Params U r i d k l ∧
     (∀ u, Reads r levels i u ↔ u = pool) ∧
     ∀ γ' d' ν' k' l' pool' a' g', Fields r S i γ' d' ν' k' l' pool' a' g' ↔
       γ' = γ ∧ d' = d ∧ ν' = ν ∧ k' = k ∧ l' = l ∧ pool' = pool ∧

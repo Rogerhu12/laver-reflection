@@ -70,7 +70,7 @@ theorem fixedPower : Real w e k (fixedZF[4]'(by decide))
   intro x X'
   exact (edgeAt X' (P.up x)).iff' (subsetAt X' ((A.up p).up x))
 
-theorem inductiveAt (a : Name w e k i x) :
+theorem fixedInductiveAt (a : Name w e k i x) :
     Real w e k (inductiveSet i) (G.InductiveSet w.mem x) := by
   unfold inductiveSet G.InductiveSet
   apply Real.both
@@ -85,7 +85,7 @@ theorem fixedInfinity : Real w e k (fixedZF[5]'(by decide))
     (∃ a, G.InductiveSet w.mem a) := by
   change Real w e k (exZ inductiveSet) _
   apply pick
-  exact fun _ A => inductiveAt A
+  exact fun _ A => fixedInductiveAt A
 
 theorem fixedFoundation : Real w e k (fixedZF[6]'(by decide))
     (∀ a, ¬ G.EmptyAt w.mem a → ∃ x, w.mem x a ∧ ∀ y, w.mem y x → ¬ w.mem y a) := by

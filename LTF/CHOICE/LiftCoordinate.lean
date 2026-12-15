@@ -22,7 +22,7 @@ structure Final (π : Projection P.order L.order) (d k l pool i : X) : Prop wher
     Stock.Extends P (π.down x) i x.val y.val
 
 theorem defaultGraph (C : P.Context H) (S : Base r) (L : Poset r) (e i : X) :
-    ∃ f, ∀ a b, Reads C.mem f a b ↔ ∃ (x : L.Cond) n,
+    ∃ f, ∀ a b, Reads C.mem f a b ↔ ∃ x : L.Cond, ∃ n,
       Stock.Default r e x.val i n ∧ C.check S x.val = a ∧ C.eval n = b := by
   let R := fun (_ : X) a n => ∃ x, r x L.base ∧ P.checkName S x = a ∧ Stock.Default r e x i n
   have dp : Formula₃ r R := by

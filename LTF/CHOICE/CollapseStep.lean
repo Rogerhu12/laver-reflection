@@ -46,7 +46,7 @@ theorem jumpAt (lit : Literal f)
   have same := (check a).trans (congrArg (C.check B) eq)
   have transfer := shiftAt f h S B C D E (a := a) check tv onCheck fix large
   exact jumpStage f C B E lit reg dc big keys left right (D.base S).toSets small I cut same
-    S h.initial ⟨R.base,h.base⟩ (nameCover D) cols graph first onName transfer
+    S h.initial ⟨R.base,h.base⟩ (nameCover D) cols graph (fun z => (first z).symm) onName transfer
 
 #print axioms jumpAt
 end LTF.CHOICE.Collapse

@@ -38,7 +38,7 @@ theorem labelFormula (W : Samples π μ) (N : Network P) (S : Base r) (Q : Poset
 
 theorem labels (W : Samples π μ) (S : Base r) (C : Q.Context J) (h : Route N i ρ) :
     ∃ f : C.Universe, ∀ u v, Reads C.mem f u v ↔
-      ∃ s : P.Cond, ρ.project J s ∧ ∃ (x : L.Cond) j n, W.mark j s.val x.val ∧
+      ∃ s : P.Cond, ρ.project J s ∧ ∃ x : L.Cond, ∃ j n, W.mark j s.val x.val ∧
         Reads r x.val i n ∧ C.check S j = u ∧ C.eval n = v := by
   obtain ⟨t,m,_⟩ := checkBound S Q μ μ
   obtain ⟨b,mt,mb,c⟩ := S.rows.common t L.base

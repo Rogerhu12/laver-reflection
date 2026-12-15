@@ -20,6 +20,7 @@ theorem sendsSub (x y : Obj r V) (p : Sub r x.val y.val) :
     (.both (.mem .root (.param x)) (.neg (.mem .root (.param y)))) ⟨u,m,n⟩
   exact g ((E.map.edge b y).mp (p _ ((E.map.edge b x).mpr h)))
 
+include E in
 theorem fixesSubset (x y : Obj r V) (sub : Sub r x.val y.val)
     (fy : Reads r f y.val y.val) (fixed : ∀ z, r z y.val → Reads r f z z) :
     Reads r f x.val x.val := by

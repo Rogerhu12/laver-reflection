@@ -9,7 +9,7 @@ open A.Model DESCENT G Arithmetic
 variable {M X : Type} [Ops M] [IsPA M] {w : World M X} {r : X → X → Prop}
 
 theorem naturalIff (B : Base r) (inf : ∃ a, InductiveSet r a) (x : X) :
-    Natural r x ↔ B.ArithGraph.InOmega r x := by
+    Natural r x ↔ LTF.B.ArithGraph.InOmega r x := by
   refine Iff.trans ?_ (TOP3.Critical.natural x).symm
   constructor
   · intro h s z n

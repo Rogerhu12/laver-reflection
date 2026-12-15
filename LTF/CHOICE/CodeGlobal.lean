@@ -70,7 +70,7 @@ structure Universal (F R : Predicate) : Prop where
 
 theorem Coded.universal (h : Coded F) : ∃ R : Predicate, Universal F R := by
   obtain ⟨Q,u⟩ := h.compile
-  exact ⟨_,u.code.universalCode,fun v C => u.sound _ _ v C,fun v => u.dense _ _ v⟩
+  exact ⟨_,u.code.universalCode,fun v {_} C => u.sound _ _ v C,fun v => u.dense _ _ v⟩
 
 #print axioms Coded.universal
 end LTF.CHOICE.Syntax

@@ -24,7 +24,7 @@ include h
 
 theorem read (S : Base r) (C : P.Context H) :
     ∃ f, ∀ u v, Reads C.mem f u v ↔
-      ∃ (p : P.Cond) i x, H p ∧ r i d ∧ r x b ∧ R p.val i x ∧
+      ∃ p : P.Cond, ∃ i x, H p ∧ r i d ∧ r x b ∧ R p.val i x ∧
         C.check S i = u ∧ C.check S x = v := by
   obtain ⟨t,l,k⟩ := checkBound S P d b
   let A := fun p u v => ∃ i x, r i d ∧ r x b ∧ R p i x ∧

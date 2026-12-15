@@ -62,7 +62,7 @@ theorem Direct.short (a : F.Direct S β)
   obtain ⟨θ,k⟩ := a.high (i := i) h
   refine ⟨⟨a.lower θ,a.code θ,a.left θ,a.fixed (i := i) k,?_⟩⟩
   intro H C
-  exact (a.small θ).above (F.route i) C (large C)
+  exact Counted.above (a.small θ) (F.route i) C (large C)
 
 end Ladder
 #print axioms Ladder.Direct.short

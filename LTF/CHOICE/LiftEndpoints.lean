@@ -15,7 +15,7 @@ open Collapse
 variable {F : B.Frame N s} {d γ : X} {G : L.Cond → Prop}
 
 def Reaches (F : B.Frame N s) (S : Base r) (γ : X) :=
-  ∀ μ, r μ γ → ∃ (a : Sites r D.tail) d,
+  ∀ μ, r μ γ → ∃ a : Sites r D.tail, ∃ d,
     r a.val γ ∧ r μ d ∧ r d γ ∧ F.Checkpoint S a d
 
 namespace Reaches
