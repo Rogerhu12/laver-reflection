@@ -85,9 +85,9 @@ theorem entriesFamily (g : Graded P raw rank s) (p : Env.Finite P b)
     exact ⟨a.1,a.2.1,(slots g p).extend a.2.2.ok (T.act_mono l) a.2.1⟩
   · intro j k x r t eq a
     refine ⟨t,?_,?_⟩
-    · rw [← eq v (le_refl _)]
+    · rw [← eq.top]
       exact a.2.1
-    rw [← eq u l]
+    rw [← eq.atCoord u l]
     exact a.2.2
   intro j q k x r c lim a
   have top := lt_of_le_of_lt (T.act_mono l) lim

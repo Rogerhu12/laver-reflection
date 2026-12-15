@@ -17,7 +17,9 @@ def blank : LTF.I.Translate.Internal.Reading M :=
   ⟨fun _ _ _ _ => True,fun _ _ _ => True,fun _ => True⟩
 
 theorem blankLaws : BoundedReading.MatrixLaws (blank (M := M)) := by
-  constructor <;> intros <;> exact True.intro
+  constructor
+  all_goals try unfold LTF.I.Translate.Internal.Operation
+  all_goals intros <;> exact True.intro
 
 private theorem trivialDef {n : Nat} : DP (M := M) (n := n) (fun _ => True) := by
   simpa using (dp_eq (n := n) (dt_const (num 0 : M)) (dt_const (num 0 : M)))
