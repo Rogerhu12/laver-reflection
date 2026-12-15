@@ -1,4 +1,5 @@
 import LTF.TOPJOIN.MarkDef
+import LTF.DESCENT.TrialMap
 
 /-! Reading the three Tarski–Vaught conditions. The address of
 the new witness dominates the membership tests for every parameter
