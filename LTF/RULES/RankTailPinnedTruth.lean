@@ -16,27 +16,27 @@ variable {h r seedP seedS k old l base rows goalCut columns q chosen keyCut
   limit graph positive negative historyCut current i a b c e f key : M}
 
 theorem EventuallyTrue.ofPrefix (small : lt (pair c e) historyCut)
-    (yes : mark current c e) : EventuallyTrue 
+    (yes : mark current c e) : EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current c e :=
   ⟨num 0,fun _ fresh _ _ matching => (matching (pair c e) small).mp yes⟩
 
 theorem EventuallyTrue.atPrefix
     (stable : ExtendibleTables.Extendible (Family
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative) historyCut current)
-    (source : EventuallyTrue 
+    (source : EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current c e)
     (small : lt (pair c e) historyCut) : mark current c e :=
   RelativeResponses.EventuallyTrue.atPrefix stable source small
 
 theorem EventuallyTrue.sameKey
-    (source : EventuallyTrue 
+    (source : EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current a e)
     (wa : WF a) (wb : WF b)
     (firstTyped : Assignment.Admissible (names h) e)
     (secondTyped : Assignment.Admissible (names h) f)
     (first : Key.Graph (num 0) e a key)
     (second : Key.Graph (num 0) f b key) :
-    EventuallyTrue 
+    EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current b f := by
   obtain ⟨bound,ready⟩ := source
   let pointBound := S (add (pair a e) (pair b f))
@@ -56,12 +56,12 @@ theorem EventuallyTrue.sameKey
     (ready cut fresh above good matching)
 
 theorem EventuallyTrue.implication
-    (major : EventuallyTrue 
+    (major : EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current (atom 3 a b) e)
-    (minor : EventuallyTrue 
+    (minor : EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current a e)
     (typed : Assignment.Admissible (names h) e) :
-    EventuallyTrue 
+    EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current b e := by
   obtain ⟨first,firstReady⟩ := major
   obtain ⟨second,secondReady⟩ := minor
@@ -84,7 +84,7 @@ theorem parentResponds
     (marked : mark seedP (atom 4 i a) e)
     (rank : Degree (atom 4 i a) r)
     (typed : Assignment.Admissible (names h) e) :
-    Responds 
+    Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i a e := by
   intro value updated domain next
   let point := pair a updated
@@ -101,14 +101,14 @@ theorem parentResponds
     domain (.inl allowed) next left right table small
 
 theorem Responds.alias
-    (source : Responds 
+    (source : Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i a e)
     (wa : WF a) (wb : WF b)
     (firstTyped : Assignment.Admissible (names h) e)
     (secondTyped : Assignment.Admissible (names h) f)
     (first : Key.Graph (num 0) e (atom 4 i a) key)
     (second : Key.Graph (num 0) f (atom 4 i b) key) :
-    Responds 
+    Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i b f := by
   intro value updated domain next
   obtain ⟨sourceUpdate,oldNext⟩ := Choice.nextExists e i value
@@ -119,19 +119,19 @@ theorem Responds.alias
     (Assignment.preserves secondTyped domain next.1) leftGraph rightGraph
 
 theorem Responds.drop
-    (source : Responds 
+    (source : Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i (atom 3 a b) e)
     (wa : WF a) (absent : Absent i a)
     (typed : Assignment.Admissible (names h) e)
     (small : lt (pair a e) historyCut) (condition : mark current a e) :
-    Responds 
+    Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i b e := by
   intro value updated domain next
   have updatedTyped := Assignment.preserves typed domain next.1
   obtain ⟨key,oldGraph⟩ := Key.total e a (num 0)
   obtain ⟨newKey,newGraph⟩ := Key.total updated a (num 0)
   have same := Key.absentChange wa absent next.1 oldGraph newGraph
-  have minor : EventuallyTrue 
+  have minor : EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current a updated :=
     EventuallyTrue.sameKey (EventuallyTrue.ofPrefix small condition) wa wa typed updatedTyped
       oldGraph (same.symm ▸ newGraph)
@@ -169,7 +169,7 @@ theorem prefixImplication
         (matching (pair b e) rightSmall).symm))
 
 theorem Responds.instanceAt
-    (source : Responds 
+    (source : Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i a e)
     (stable : ExtendibleTables.Extendible (Family
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative) historyCut current)
@@ -192,7 +192,7 @@ theorem Responds.instanceAt
       (Assignment.preserves typed domain next.1) admitted bodyGraph resultGraph) small
 
 theorem Responds.selfAt
-    (source : Responds 
+    (source : Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i a e)
     (stable : ExtendibleTables.Extendible (Family
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative) historyCut current)
@@ -231,7 +231,7 @@ theorem parentRespondsBelow {parentRank : M}
     (marked : mark seedP (atom 4 i a) e)
     (rank : Degree (atom 4 i a) parentRank) (within : le parentRank r)
     (typed : Assignment.Admissible (names h) e) :
-    Responds 
+    Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i a e := by
   intro value updated domain next
   let point := pair a updated
@@ -255,30 +255,30 @@ theorem parentRespondsBelow {parentRank : M}
 
 
 theorem EventuallyTrue.after
-    (source : EventuallyTrue 
+    (source : EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current c e)
     {nextCut nextTable : M} (inside : le historyCut nextCut)
     (history : ExtendibleTables.Prefix historyCut current nextTable) :
-    EventuallyTrue 
+    EventuallyTrue
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative nextCut nextTable c e :=
   RelativeResponses.EventuallyTrue.after source inside history
 
 theorem Responds.after
-    (source : Responds 
+    (source : Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i a e)
     {nextCut nextTable : M} (inside : le historyCut nextCut)
     (history : ExtendibleTables.Prefix historyCut current nextTable) :
-    Responds 
+    Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative nextCut nextTable i a e :=
   RelativeResponses.Responds.after source inside history
 
 theorem Responds.uniform
-    (source : Responds 
+    (source : Responds
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative historyCut current i a e)
     (valueLimit : M) :
     ∃ threshold, ∀ cut, lt threshold cut → ∀ value, lt value valueLimit →
       names h value → ∀ updated fresh, Next e i value updated →
-        Family 
+        Family
       h r seedP seedS k old l base rows goalCut columns q chosen keyCut limit graph positive negative cut fresh →
         ExtendibleTables.Prefix historyCut current fresh → mark fresh a updated :=
   RelativeResponses.Responds.uniform
