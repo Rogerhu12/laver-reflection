@@ -42,9 +42,12 @@ theorem adjacent (l : lt (S i) s) (a : M) :
 theorem oneTwo (b : lt (num 2) s) : J C (num 1) (num 1) = num 2 := by
   apply secondExact C (num_lt.mpr (by decide : 1 < 2)) b
   have lo : lt (S (num 1 : M)) (P (S (num 2))) := by
+    unfold P
     rw [← numeral 1,← numeral 2,← num_pow]
     exact num_lt.mpr (by decide)
-  rw [smallCut lo,← numeral 1,← num_pow,← num_pow,← num_add]
+  rw [smallCut lo]
+  unfold P
+  rw [← numeral 1,← num_pow,← num_pow,← num_add]
 
 theorem consecutive (l : lt (S i) s) (q : lt (num 2) s) :
     Three C (num 0) (J C (num 1) i) (J C (num 1) (S i)) := by

@@ -30,7 +30,7 @@ theorem tailDrop (T : Table s c) (h : Table.Tail s a r) (x : M) :
 
 theorem tailBase (h : Table.Tail s a r) : PowDiv r a := by
   have e : add a (P r) = P s := h
-  have k := (cutZero ..).mpr (powDiv_pow.mpr (Table.tail_bound h))
+  have k : cut r (P s) = num 0 := (cutZero ..).mpr (powDiv_pow.mpr (Table.tail_bound h))
   rw [← e,cutPlus _ _ (powDiv_pow.mpr (le_refl r))] at k
   exact (cutZero ..).mp k
 
@@ -45,7 +45,8 @@ theorem evCongr (b : le r s) (f : cut r x = cut r y) (g : cut r u = cut r v) :
     ev C r x u = ev C r y v := by
   obtain ⟨a,h⟩ := Table.tail_exists b
   unfold ev
-  rw [← tailRead C.table h,← tailRead C.table h (C.table.star y v),C.table.ld,C.table.ld]
+  rw [← tailRead C.table h,← tailRead C.table h (C.table.star y v),
+    C.table.ld a x u,C.table.ld a y v]
   rw [tailDrop C.table h x,tailDrop C.table h y,tailDrop C.table h u,tailDrop C.table h v,f,g]
 
 theorem evRise (b : le r s) (x y : M) :
@@ -54,7 +55,8 @@ theorem evRise (b : le r s) (x y : M) :
   rcases zero_le (ev C r x y) with g|g
   · right
     rcases zero_le (cut r x) with pos|e
-    · have z := C.table.rise (C.table.star_lt a x) (C.table.star a y)
+    · unfold ev at g ⊢
+      have z := C.table.rise (C.table.star_lt a x) (C.table.star a y)
       rw [← C.table.ld,tailDrop C.table h x,tailDrop C.table h (C.table.star x y),
         C.table.tail_linear h _ g (cutBound ..),C.table.tail_linear h _ pos (cutBound ..)] at z
       exact cancelLt (z.resolve_left (fun f =>
