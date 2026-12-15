@@ -52,6 +52,10 @@ run_cmd do
     if expected.contains modName then throwError "Duplicate Git module {modName}"
     expected := expected.insert modName
     total := total + 1
+  -- Count the exact Git inventory and require the public proof modules.
+  for required in [`LT, `LTF, `LTF.TOPQUOT.Proof, `LTF.Transfer.Main,
+      `LTF.Transfer.Applications] do
+    unless expected.contains required do throwError "Missing proof module {required}"
   let env ← getEnv
   let mut seen : NameSet := {}
   let mut nModules : Nat := 0
@@ -75,7 +79,7 @@ run_cmd do
         reported := reported.insert axName
   for modName in expected.toList do
     unless seen.contains modName do throwError "Missing project import {modName}"
-  if nModules < 545 || nModules != total || nTheorems == 0 then throwError "Incomplete project audit"
+  if nModules != total || nTheorems == 0 then throwError "Incomplete project audit"
   if let some path ← IO.getEnv "LT_AUDIT_REPORT" then
     let names := seen.toList.map fun name => name.toString
     IO.FS.writeFile path (String.intercalate "\n" names ++ "\n")

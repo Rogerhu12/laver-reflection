@@ -1,138 +1,93 @@
 # Laver tables and arithmetic reflection
 
-The [Lean proof](src/Solution/LaverReflectionSolution.lean) establishes
-`LaverReflection.pa_equivalence` with no additional hypotheses.
+[中文](README.zh-CN.md) · [Proof map](docs/PROOF_MAP.md) · [Verification](docs/WORK_LEDGER.md) · [Paper and sources](https://github.com/Rogerhu12/math-preprints/tree/3499dfb5e19eae8af91900e5fe8e4328da9d177f/laver-tables)
 
-The result is a derivation in first-order Peano arithmetic
+This repository formalizes a connection between a finite calculation and
+the strength of set theories. **Lean checks a derivation in first-order
+Peano arithmetic (PA)**. The result compares the periods of classical
+Laver tables with uniform arithmetic reflection for two axiom schemes.
 
-$$
-\mathsf{PA}\vdash \mathrm{LT}\;\longleftrightarrow\;
-\operatorname{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_E).
-$$
-
-Here $\mathrm{LT}$ says that for every $k$ some classical Laver table of
-size $2^n$ with $n\ge 1$ has first-row least positive period at least $2^k$.
-The theory $T_E$ extends pure ZF by **one axiom per numeral** $E(\bar m)$.
-Each instance asks for an elementary embedding between two rank levels with
-a critical sequence of length $m+1$ inside the domain. An internal universal
-axiom over $m$ would change the theory.
-
-Uniform reflection ranges over codes of existential arithmetic formulas,
-parameter lists and proofs of their translated closed instances. The target
-requires an actual PA derivation for these particular predicates.
-
-## Positive finite huge cardinals and growth
-
-The [extended PA derivation](LTF/Transfer/Main.lean) uses the scheme
+Write $p_s$ for the least positive period of the first row of the table
+of size $2^s$. The sentence $\mathrm{LT}$ says that for every $k$ there
+is an $s\ge 1$ with $p_s\ge 2^k$. The two reflection theorems give
 
 $$
-T_H=\mathsf{ZFC}+\{H(\bar n)\mid n\ge 1\}.
+\begin{aligned}
+\mathsf{PA}&\vdash \mathrm{LT}\longleftrightarrow
+  \operatorname{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_E),\\
+\mathsf{PA}&\vdash \mathrm{LT}\longleftrightarrow
+  \operatorname{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_H).
+\end{aligned}
 $$
 
-Each positive numeral has its own [measure axiom](LTF/HUGE/Measure.lean).
-The equivalence of arithmetic consequences compares $T_H$, $T_E$ and
-$T_E+\mathrm{AC}$ on the same translated sentence. It yields
+* $T_E$ extends ZF by an axiom $E(\bar m)$ for each numeral. It asserts
+  the existence of an [elementary embedding between rank levels](LTF/Integration/Compare.lean#L380-L397)
+  whose first $m+1$ critical-sequence terms lie in the domain.
+* $T_H$ extends ZFC by [one finite huge-cardinal axiom](LTF/HUGE/Measure.lean)
+  $H(\bar n)$ for each positive numeral. The witnessing cardinals may
+  vary with $n$.
 
-$$
-\mathsf{PA}\vdash \mathrm{LT}\;\longleftrightarrow\;
-\operatorname{RFN}^{\mathrm{arith}}_{\Sigma^0_1}(T_H).
-$$
+PA proves that $T_E$, $T_E+\mathrm{AC}$ and $T_H$ have the same
+arithmetic consequences. For the two theories with choice, the comparison
+holds for [every pure set-theory conclusion](LTF/Transfer/Equivalence.lean).
+Both schemes use separate numeral instances. Uniform reflection quantifies
+over existential arithmetic formulas, parameter lists and proofs of
+their translated instances.
 
-Write $p_s$ for the first-row period and $q(k)$ for the first positive
-level $s$ with $p_s\ge 2^k$. In $\mathsf{PA}+\mathrm{LT}$, a proof in
-$T_H$ that a register program is total gives a halting computation at
-every input. For some $k_0\ge 1$, every $k\ge k_0$ and every $x\le k$
-have a complete record $c$ and output $z$ for that same input with
+## What the growth bound controls
+
+In $\mathsf{PA}+\mathrm{LT}$ let $q(k)=\min\{s\ge1:p_s\ge2^k\}$.
+For a register program with a proof of totality in any of the three theories,
+PA with LT proves termination at every input. There is a **single** $k_0\ge1$
+such that for every $k\ge k_0$ and every $x\le k$, some complete halting
+record $c$ on input $x$ has output $z$ satisfying
 
 $$
 z<c<q(k)-1.
 $$
 
-Setting $x=k$ gives eventual pointwise domination. The bound also
-applies to witnesses for arbitrary bounded arithmetic matrices.
-[Start with a sentence, matrix or program](LTF/Transfer/Applications.lean)
-to obtain the translation in PA. Its existence requires neither LT
-nor a proof of totality. For the growth conclusions a proof of totality
-in any one of the three theories suffices.
-See the [statement](LTF/Transfer/Statement.lean) and
-[proof guide](LTF/Transfer/Plan.md) for the exact quantifiers.
+All successful records on that input give the same output. Taking $x=k$
+gives eventual domination. The [bounded-matrix theorem](LTF/Transfer/Growth.lean)
+gives the corresponding witness bound with the original parameters.
 
-## Original reflection proof
+## Read the Lean statements
+
+| Start with | Declaration | Source |
+| --- | --- | --- |
+| Original reflection problem | `LaverReflection.pa_equivalence` | [Solution](src/Solution/LaverReflectionSolution.lean) · [Independent statement](src/Challenge/README.md) |
+| Arithmetic comparison and reflection | `LTF.Transfer.arithmetic` · `LTF.Transfer.reflection_iff` | [Equivalence](LTF/Transfer/Equivalence.lean) |
+| Witness and computation bounds | `LTF.Transfer.boundedWitness` · `LTF.Transfer.totalProgram` | [Growth](LTF/Transfer/Growth.lean) |
+| Four conclusions together | `LTF.Transfer.checked` | [Statement](LTF/Transfer/Statement.lean) · [Proof](LTF/Transfer/Main.lean) |
+| A source sentence, a matrix or a program number | `LTF.Transfer.fromInputs` | [Applications](LTF/Transfer/Applications.lean) |
+
+The [library entry point](LTF.lean) exposes both proofs. The original
+solution gives `LTF.TOPQUOT.proof` the name required by the independent
+challenge.
 
 ```lean
-theorem LaverReflection.pa_equivalence :
-    Laver.Arith.PA (Laver.Arith.Form.iff LaverReflection.LT LaverReflection.RFN)
+import LTF
+
+#check LTF.TOPQUOT.proof
+#check LTF.Transfer.checked
+#check LTF.Transfer.fromInputs
 ```
 
-[The closed proof](LTF/TOPQUOT/Proof.lean) supplies the last input of
-[TOPBACK.finish](LTF/TOPBACK/Finish.lean). The proof library uses its own
-[definitions](LTF/Integration/Compare.lean). The
-[independent challenge](src/Challenge/LaverReflectionChallenge.lean) stays
-separate so that its statement can be checked against the solution.
+## Verification and scope
 
-| Direction | Argument |
-| --- | --- |
-| LT implies reflection | [TOPBACK.lower](LTF/TOPBACK/Joint.lean) rules out a failed input using a common model. [IMPORT.lower](LTF/IMPORT/Closed.lean) transports this implication to the independent proof predicate inside PA. |
-| Reflection implies LT | [EXPORT.upper](LTF/EXPORT/Assembly.lean) uses the uniform construction of the checked proof tape for the period formula. |
+[Lean 4.34.1](lean-toolchain) · [Main checks](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml?query=branch%3Amain)
+· [Verified proof revision](https://github.com/Rogerhu12/laver-reflection/actions/runs/49550595869)
+· [Library guide](LTF/README.md)
 
-In the lower direction, the interpretation of the embedding instances
-and the evaluation of the arithmetic matrix must refer to the same trial.
-[The joint selection](LTF/TOPQUOT/JointTrace.lean) first fixes the formula
-values, then chooses arithmetic values from trials agreeing on increasingly
-long initial segments. [Digit.paired](LTF/DESCENT/ArithmeticJoint.lean)
-produces both readings on a single projected model, for every internal
-matrix code and assignment bound. This supplies the original rejected
-input without changing its proof code. See the [proof map](docs/PROOF_MAP.md)
-for the dependency chain.
+The original theorem is compared with the independently compiled challenge.
+For the extension, [four definitional equalities](LTF/Transfer/Check.lean)
+match the formulas to the [separate statement](LTF/Transfer/Statement.lean).
+The [audit](Audit.lean) checks the whole library against the axiom allowlist.
 
-## Verification
+The [five mathematical inputs](LTF/Transfer/Plan.md#five-mathematical-inputs)
+determine the scope of this formalization. The paper also discusses
+Wholeness theories, further reflection principles and consistency variants.
+Those results are outside the scope of this repository.
 
-The [five-input proof run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49538408747)
-at [4516901a6](https://github.com/Rogerhu12/laver-reflection/commit/4516901a6450638434087ceb767e6e2b4f7f821f)
-checked `LTF.Transfer.checked`, joint imports, the axiom dependencies
-and the export comparison for the original problem.
-
-The [original reflection run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49494235600)
-at [7bc8ad59a](https://github.com/Rogerhu12/laver-reflection/commit/7bc8ad59a7dfe628f805b7a085be74dc5aafe33f) checked the
-unconditional library theorem, all imports and the axiom dependencies.
-The separate solution file publishes this proof under the required name.
-
-For a revision containing that file, the [integration workflow](.github/workflows/lean.yml)
-also compiles the independent challenge and solution separately and
-compares their exports. A successful final run records **comparator — success**.
-The [comparison](ci/CompareExports.lean) calls Lake's `compareAt` and
-`checkAxioms` on the named theorem, its definitions and the permitted
-axioms `propext`, `Quot.sound` and `Classical.choice`. The
-[control tests](https://github.com/Rogerhu12/laver-reflection/actions/runs/49494641314)
-reject a weaker statement, an altered reflection predicate and the open
-challenge used as a proof. They also verify a matching control.
-
-The export comparison checks the original reflection problem. For the
-extension, [four independent equalities](LTF/Transfer/Check.lean) match the
-PA formulas to the statement. The final derivation is checked against that
-statement by Lean and the project-wide axiom audit.
-
-Use the workflows on the current branch for checks. Do not run kernel replay
-locally or in CI. The standalone `lake comparator` command and the historical
-control script invoke a separate kernel pass. The current workflows use the
-comparison library directly. The [ledger](docs/WORK_LEDGER.md) explains how
-to inspect the inventory and the results for a particular revision.
-
-## Scope and coordination
-
-The extension covers the three theories above and the single-threshold
-growth bound. The separate comparison of the Wholeness theories,
-additional true arithmetic premises and an internal universal
-large-cardinal axiom are outside this scope. The [shared queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md)
-records the original proof campaign. Its pause instructions
-remain in force.
-
-## Foundational library
-
-| Entry point | Scope |
-| --- | --- |
-| [LT.Orbit](LT/Orbit.lean) | Finite tables, periods, row actions and an equivalent orbit condition over the natural numbers |
-| [LT.LTForm](LT/LTForm.lean) | An arithmetic sentence for LT and its interpretation in the standard model |
-| [LT.Upper](LT/Upper.lean) | An algebraic consequence of explicit descent and critical-point hypotheses |
-| [LT.Sync](LT/Sync.lean) | Synchronized finite columns assuming LT, over the natural numbers |
-| [LT.Reflection](LT/Reflection.lean) | Conditional assembly in a first-order calculus with parameters for the proof predicate and partial truth |
+The [shared queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md)
+is closed and sessions remain paused. Use the [current workflows](docs/WORK_LEDGER.md#running-the-checks)
+for verification. Do not run kernel replay locally or in CI.

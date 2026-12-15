@@ -1,27 +1,39 @@
-# Independent target
+# Independent reflection challenge
 
-The only requested theorem is `LaverReflection.pa_equivalence`. Its open
-proof is isolated in [the challenge](LaverReflectionChallenge.lean).
-The proof library may not import it. The goal asks for a derivation in
-the object theory with no extra inputs.
+[Statement](LaverReflectionChallenge.lean) · [Solution](../Solution/LaverReflectionSolution.lean) · [Comparison settings](comparator.json)
 
-The right side uses three universal binders for a formula code, an
-assignment and a proof tape. The numeral scheme checks one instance
-at a time. The use of a possibly different tape format in a candidate
-requires justification **inside PA**.
+The challenge fixes the precise type
 
-Run `lake build LaverReflectionChallenge` on the repository toolchain.
-On Linux with bubblewrap and Lean 4.35.0-rc3 available, run
-`python3 src/Challenge/test_comparator.py --control` to test the
-[configuration](comparator.json). All candidates live in a temporary
-directory. Each negative test requires the specific diagnostic.
+```lean
+LaverReflection.pa_equivalence :
+  Laver.Arith.PA (Laver.Arith.Form.iff LaverReflection.LT LaverReflection.RFN)
+```
 
-| Fixture | Expected result |
+The challenge contains a deliberate `sorry` at the requested theorem.
+It is a specification compiled in isolation. The [solution](../Solution/LaverReflectionSolution.lean)
+imports [`LTF.TOPQUOT.Proof`](../../LTF/TOPQUOT/Proof.lean) and supplies
+the closed proof under the same name. The proof library does not import
+the challenge.
+
+The reflection sentence quantifies over an arithmetic formula code,
+an assignment and a proof tape. The theory checks a single numeral
+instance on each use of the embedding scheme. Conversions between
+the two proof formats take place inside PA.
+
+## What the comparison checks
+
+The [integration workflow](../../.github/workflows/lean.yml) compares
+independent exports of the challenge and solution. Its
+[comparison controls](https://github.com/Rogerhu12/laver-reflection/actions/runs/49494641314)
+cover the following cases.
+
+| Candidate | Expected result |
 | --- | --- |
-| Replace the equivalence by the projection from a conjunction | Reject the theorem type |
-| Keep the theorem type and redefine reflection to mean LT | Reject the substituted constant |
-| Use the same projection on both sides of a separate control | Accept the control |
+| Matching statement and definitions | Accept |
+| Weakened theorem | Reject |
+| Reflection replaced by LT | Reject |
+| Open challenge supplied as the proof | Reject |
 
-The control tests the comparator and the common arithmetic language.
-The actual solution remains open. When it exists the integration job
-compares it directly against the original challenge.
+For current results see the [verification guide](../../docs/WORK_LEDGER.md).
+The [huge-cardinal and growth statement](../../LTF/Transfer/Statement.lean)
+has separate checks in the proof library.

@@ -1,152 +1,98 @@
 # Proof map
 
-The [independent statement](../src/Challenge/LaverReflectionChallenge.lean)
-asks for one closed PA derivation. The two directions use the same
-arithmetization of the proof predicate and the same period sentence.
-The [ledger](WORK_LEDGER.md) records which inputs have been checked.
+[Overview](../README.md) · [Source directories](../LTF/README.md) · [Verification](WORK_LEDGER.md)
 
-## The closed derivation
+The starting point is [`LTF.lean`](../LTF.lean). The three names below
+give closed derivations in PA. No further hypotheses have to be supplied.
 
-Start at [LaverReflection.pa_equivalence](../src/Solution/LaverReflectionSolution.lean).
-The direct proof is [TOPQUOT.proof](../LTF/TOPQUOT/Proof.lean).
+| Declaration | What to inspect |
+| --- | --- |
+| [`LTF.TOPQUOT.proof`](../LTF/TOPQUOT/Proof.lean) | The original equivalence for the pure embedding scheme |
+| [`LTF.Transfer.checked`](../LTF/Transfer/Main.lean) | The four formulas for comparison, reflection and growth |
+| [`LTF.Transfer.fromInputs`](../LTF/Transfer/Applications.lean) | The same conclusions with the existence of the required translations and substitutions |
 
-1. [TOPBACK.finish](../LTF/TOPBACK/Finish.lean) pairs the two implications in
-   the PA calculus. The upper half is [EXPORT.upper](../LTF/EXPORT/Assembly.lean).
-   The lower half uses [IMPORT.lower](../LTF/IMPORT/Closed.lean) and
-   [TOPBACK.lower](../LTF/TOPBACK/Joint.lean).
-2. [TOPQUOT.supply](../LTF/TOPQUOT/Proof.lean) takes a rejected input in
-   an arbitrary PA model. [Digit.paired](../LTF/DESCENT/ArithmeticJoint.lean)
-   gives the common geometry and every arithmetic matrix on one model.
-   Instantiation at the original indices supplies the required receipt.
-3. [fromCounter](../LTF/TOPQUOT/JointDemand.lean) obtains arbitrarily long
-   checked trials. [scoredNear](../LTF/TOPNEAR/Realized.lean) pays the
-   geometric and logical requirements together with
-   [the arithmetic schedule](../LTF/DESCENT/ArithmeticTrial.lean).
-4. [Coupled.choose](../LTF/TOPQUOT/JointTrace.lean) selects both predicates
-   on the same finite approximations. [jointKit](../LTF/TOPQUOT/JointSupport.lean)
-   gives the interpretation. [commonFront](../LTF/TOPQUOT/Front.lean)
-   carries the moving names through the two projections.
-5. [Receipt.reads](../LTF/TOPBACK/Joint.lean) reads the checked proof using the
-   rank and embedding argument. [Digit.matrix](../LTF/DESCENT/ArithmeticResult.lean)
-   reads the bounded arithmetic matrix on the same interpretation.
-   [Receipt.accept](../LTF/TOPBACK/Joint.lean) combines these to contradict
-   rejection of the ordinary instance.
+## From finite tables to reflection
 
-## Earlier assembly interfaces
+[`LT.LTForm`](../LT/LTForm.lean) gives the bounded test for a table,
+the period sentence and its interpretation on ordinary natural numbers.
+The [independent challenge](../src/Challenge/README.md) fixes the arithmetic
+sentence, the embedding theory's proof predicate and the truth predicate
+for existential formulas with parameters.
 
-The remaining sections document the original decomposition. The parameter
-lists describe those interfaces and are not hypotheses of the closed theorem.
+The two directions meet at [`TOPBACK.finish`](../LTF/TOPBACK/Finish.lean).
+The proof pairs the implications in the PA calculus.
 
-1. [Direct.target_iff](../LTF/Integration/Compare.lean) relates the
-   implementation to the independent statement. The LT formulas agree
-   by reduction. The reflection conversions are listed below.
-2. [I.assemble](../LTF/I/Assembly.lean) pairs the proof that LT implies
-   reflection with the proof that reflection implies LT.
-3. [I.assembleAll](../LTF/I/Integration.lean) exposes the line cases and
-   adjacent-level construction. Its three data arguments are shared
-   by all 28 proof arguments. A result for a different query, trial or
-   interpretation needs an explicit connection to the one used here.
-4. [Reading.topOfRecord](../LTF/I/Integration.lean) uses six record proofs
-   and six level proofs. [Reading.readMatrix](../LTF/I/Dispatch.lean)
-   uses the resulting high-level instance together with the other proof
-   cases, the descent and the readback. [Plan.lower](../LTF/I/Selection.lean)
-   applies the finite witness argument to the supplied trials.
+### Reflection implies LT
 
-## Complete argument list of I.assembleAll
+For an arbitrary exponent the proof builds a proof tape for the
+translated period statement. Reflection then returns a witness for
+the period bound. The construction must work at nonstandard exponents
+in a model of PA as well.
 
-The first three rows specify data. The remaining rows are proof obligations.
-Each group names a work package. The types use the local abbreviations in
-the [source](../LTF/I/Integration.lean).
+1. [`TRACE.input`](../LTF/TRACE/Upper.lean) supplies the input for the fixed period block.
+2. [`EXPORT.uniform` and `EXPORT.tape`](../LTF/EXPORT/Assembly.lean)
+   produce the closed translation and the checked tape for that very instance.
+3. [`EXPORT.upper`](../LTF/EXPORT/Assembly.lean) derives the implication
+   from reflection to LT for the independent predicates.
 
-| Argument | Type | Group | Mathematical role |
-| --- | --- | --- | --- |
-| `r` | `Reading` | F, I | Choose one plan, one interpretation of proof lines and one sequence of level predicates. |
-| `q` | `Query 8` | E | Choose the binary query whose record will govern every visit. |
-| `a` | `Levels` | G | Choose the lower and upper domains, copy graph, raw membership edge and equivalence relation. |
-| `c` | `FixedProof` | C, B | Produce a checked pure ZF tape for the fixed implication. See the two inputs below. |
-| `d` | `Coordinates` | D | Derive the supply of trials admitting zero, uniformly in the internal length. |
-| `extend` | `r.plan.Extend` | F | Extend a finite realization when a search succeeds and when it has no result. |
-| `zero` | `r.plan.Zero` | F | Start a history for a number name at zero. |
-| `move` | `r.plan.Move` | F | Advance the history of that name through one successor. |
-| `tail` | `r.plan.Tail` | F | Recover the original parameter list from the same numerical history. |
-| `names` | `r.plan.Names` | F | Find an eligible name at each required position of the chosen witness list. |
-| `initial` | `r.plan.Initial` | F | Bound these values by the level of the previously chosen trial. |
-| `checks` | `Classify` | B | Classify the head of every accepted proof into the five instruction classes. |
-| `logic` | `r.Logical` | G, I | Validate the logical and equality axioms, with capture-free substitution. |
-| `zf` | `r.ZF` | G | Verify the ZF axioms, including separation and replacement for internal formula codes. |
-| `make` | `q.Make r.selected` | E | Choose a record before the query time and both inputs. |
-| `time` | `q.Time r.selected` | E | Establish the time bounds and qualification at the answer column. |
-| `domain` | `q.Domain r.selected` | E | Prove the low-input bounds, range condition and synchronized gate. |
-| `decision` | `q.Decision r.selected` | E | Derive the opposite sign when the positive guard fails. |
-| `forward` | `q.Forward r.selected` | E | Rule out a positive guard combined with a failed membership reading. |
-| `reverse` | `q.Reverse r.selected` | E | Rule out a membership reading combined with the opposite guard. |
-| `unit` | `a.Unit (r.qualified q)` | G | Represent the range of inclusion by a raw row using this record. |
-| `trim` | `a.Trim (r.qualified q)` | G | Restrict a raw row to the upper domain. |
-| `wf` | `a.WellFounded (r.qualified q)` | G | Show that a row belongs to the upper domain if all its members do. |
-| `inc` | `a.Inclusion (r.qualified q)` | G | Transport membership in the lower domain along the copy graph in both directions. |
-| `inv` | `a.Invariant (r.qualified q)` | G | Prove that changing representatives preserves the induced membership test. |
-| `top` | `r.Top q a` | G | Realize the active numeral instance at level m + 3 using this representation. |
-| `down` | `r.Back` | G | Descend through the levels by internal induction at the same numeral. |
-| `bottom` | `r.Base` | G | Translate level zero into validity of the current proof line. |
-| `mp` | `r.Apply` | G, I | Preserve validity under modus ponens using the indicated earlier results. |
-| `gen` | `r.Generalize` | G, I | Preserve validity under generalization for the required assignments. |
-| `read` | `r.Read` | F, I | Recover the arithmetic matrix from the interpreted final line in the original trial. |
+### LT implies reflection
 
-## Inside the pure ZF tape
+Suppose an internal proof concludes an arithmetic instance but the
+instance fails the arithmetic truth test. The construction has to
+read the proof and its matrix in the same interpretation, with the
+original assignment.
 
-The argument `c` requires a closed witness of `B.UpperInput`. In the
-[fixed tape](../LTF/Integration/FixedTape.lean) the two inputs can meet
-at `Direct.withTail`. The [stage deductions](../LTF/C/FixedStages.lean)
-give another entry point to the same obligation.
+1. [`fromCounter`](../LTF/TOPQUOT/JointDemand.lean) supplies arbitrarily
+   long finite trials. [`scoredNear`](../LTF/TOPNEAR/Realized.lean) and the
+   [arithmetic schedule](../LTF/DESCENT/ArithmeticTrial.lean) impose the
+   geometric and arithmetic requirements on a common trial.
+2. [`Coupled.choose`](../LTF/TOPQUOT/JointTrace.lean) selects both predicates.
+   The [joint interpretation](../LTF/TOPQUOT/JointSupport.lean) and
+   [moving names](../LTF/TOPQUOT/Front.lean) keep their assignments aligned.
+3. [`Digit.paired`](../LTF/DESCENT/ArithmeticJoint.lean) supplies one
+   interpretation with both the embedding data and every internal matrix.
+   [`TOPQUOT.supply`](../LTF/TOPQUOT/Proof.lean) specializes it to the
+   rejected input.
+4. [`Receipt.reads` and `Receipt.accept`](../LTF/TOPBACK/Joint.lean)
+   contradict rejection. [`IMPORT.lower`](../LTF/IMPORT/Closed.lean)
+   carries the resulting implication to the independent proof predicate.
 
-| Part | Required mathematical step | Consumer |
+The [solution file](../src/Solution/LaverReflectionSolution.lean) gives
+this derivation the exact theorem name used by the comparator.
+
+## From embeddings to finite huge cardinals
+
+The two axiom schemes are indexed by numerals. Replacing a line in a
+proof must preserve its conclusion and the numeral on that line.
+[`HUGE.Replace`](../LTF/HUGE/Replace.lean) implements this replacement.
+
+| Step | Result | Implementation |
 | --- | --- | --- |
-| C, rank levels | Extract the rank restrictions, initial segments and elementary transfer from the given embedding. | [AppliedCut](../LTF/C/AppliedCut.lean) |
-| C, product | Use the same graphs for the truncated product. Prove closure, strict descent, the critical point law and left self-distributivity. | [LocalProduct](../LTF/C/LocalProduct.lean) and `Direct.segmentGoal` |
-| C, arithmetic | Identify a finite classical table, prove the least positive return bound and construct the actual translated arithmetic graphs. | `Checked Direct.readout` |
-| B, generation | For every internal exponent k, append the numeral calculation and the single instance at k + 2. | [generator_PA](../LTF/B/Uniform.lean) and [Scan.generated](../LTF/I/Scan.lean) |
-| A, reflection | Use the fixed instance and its evaluation equation to obtain the required LT sentence. | [upper_of_generated](../LTF/A/TruthEquation.lean) |
+| Remove choice on arithmetic sentences | $T_E+\mathrm{AC}$ and $T_E$ agree on arithmetic | [`CHOICE.arithmetic`](../LTF/CHOICE/Arithmetic.lean) |
+| Derive a measure from an embedding | $E(n)\Rightarrow H(n)$ for $n\ge1$ | [`Standard.derivedTape`](../LTF/HUGE/Seed/Finish.lean) |
+| Recover the required embedding | $H(m+2)\Rightarrow E(m)$ | [`Standard.collapseTape`](../LTF/HUGE/CollapseStatement.lean) |
 
-## Inside the finite witness argument
+[`Transfer.setSentences`](../LTF/Transfer/Equivalence.lean) uses the
+last two steps to compare the two schemes with choice for every
+pure set-theory conclusion. [`Transfer.arithmetic`](../LTF/Transfer/Equivalence.lean)
+uses all three. The [reflection transfer](../LTF/Transfer/Use.lean)
+keeps the formula code, parameters and truth predicate fixed.
 
-* [Coordinates](../LTF/I/Endpoint.lean) requires a PA proof of
-  [dataSentence](../LTF/D/Emit.lean). Keep both positive cells strictly
-  above the base, with the required action and separation. Zero is the
-  input admitted by the trial. The original parameter list is unrestricted.
-* [Decode.finish](../LTF/Integration/Readback.lean) specializes the argument
-  to grouped tests. Its three stage sequents use one realization predicate.
-  Its `Sign` input connects the translated conclusion to a marked matrix
-  cell. Its `top` input already includes the result of `topOfRecord`.
-  This specialization overlaps the table above.
-* [Query.qualify](../LTF/I/Record.lean) quantifies the record outside
-  all three query variables. [Levels.represent](../LTF/I/Adjacent.lean)
-  must use that record in the same eight-slot context. The active
-  numeral comes from the checked proof line. No uniform set-theoretic
-  embedding axiom is available.
+## From totality proofs to bounds
 
-## Complete conversion list of Direct.target_iff
+The [finite witness argument](../LTF/GROWTH/Witness/Result.lean)
+chooses one length that works uniformly for all the relevant trials.
+The [small-trial construction](../LTF/GROWTH/Small/Complete.lean)
+provides a trial below the [first-return threshold](../LTF/GROWTH/Threshold.lean).
+Together they bound witnesses at every input $x\le k$ for all sufficiently
+large $k$. The matrix and the program have different input layouts.
 
-The two four-argument blocks have opposite orientations.
-[Direct.transfer](../LTF/Integration/Compare.lean) transforms a checked tape
-from p to q, then uses reflection for q to derive reflection for p.
-The truth implication therefore runs in the reverse direction.
+| Input | Preserved slots | Conclusion |
+| --- | --- | --- |
+| [Bounded matrix](../LTF/Transfer/MatrixInput.lean) | Witness, original input | Totality and $y+1<q(k)$ |
+| [Register program](../LTF/Transfer/ProgramInput.lean) | Output, complete record, original input | Totality, $z<c<q(k)-1$ and uniqueness of the output |
 
-| Argument | Type | Group | Mathematical role |
-| --- | --- | --- | --- |
-| `hf` | `Formation independent implementation` | H | Recognize the block and assignment in the implementation. |
-| `hs` | `Substitution independent implementation` | H | Keep the same closed instance code in the implementation. |
-| `hc` | `Recode independent implementation` | B | Turn the independent translation and proof into an accepted implementation pair. |
-| `ht` | `ReadTruth independent implementation` | H | Read back independent truth from implementation truth. |
-| `ifm` | `Formation implementation independent` | A | Recognize the block and assignment in the independent syntax. |
-| `isub` | `Substitution implementation independent` | A | Keep the same closed instance code in the independent trace. |
-| `ic` | `Recode implementation independent` | B | Turn the implementation translation and proof into an independent pair. |
-| `it` | `ReadTruth implementation independent` | H | Read back implementation truth from independent truth. |
-
-The [translation](../LTF/I/Upper.lean) has a special branch for the
-fixed period block. The general conversions must handle it as well as
-ordinary translation. The fixed-instance variant in [A4](../tasks/next/Period.md)
-would restrict one conversion to the outputs of the period generator.
-It requires its own checked application to the independent endpoint.
-
-These tables count function arguments. They do not predict proof size
-or the proportion of mathematics finished.
+The [language proof](../LTF/Transfer/Language/Complete.lean) produces
+the translation and substitution records before any proof of totality is
+supplied. The [extension guide](../LTF/Transfer/Plan.md) follows the code
+through the verifier and the separate formula checks.
