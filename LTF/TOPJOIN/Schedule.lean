@@ -39,7 +39,8 @@ def CoreSlot (i x : M) :=
 
 def AuxSlot (i x : M) := x = pair (num 11) i ∨ x = pair (num 12) i
 
-def AuxStart (x : M) := x = pair (num 13) (num 0) ∨ x = pair (num 14) (num 0)
+def AuxStart (x : M) := x = pair (num 13) (num 0) ∨ x = pair (num 14) (num 0) ∨
+  x = pair (num 15) (num 0) ∨ x = pair (num 16) (num 0) ∨ x = pair (num 17) (num 0)
 
 def AnySlot (i x : M) := CoreSlot i x ∨ AuxSlot i x ∨ x = fresh i
 
@@ -52,7 +53,7 @@ structure Extra (L : Series T h H l) (p : Env.Finite P b) (d k : M) where
   postKeep : ∀ {i a x}, lt i a → lt a k → AnySlot a x → Keeps (post i) x
   postFresh : ∀ {i}, lt i k → Keeps (post i) (fresh i)
   beginAt : ∀ {n} {B : Test (fieldFrame L p d)} {w z : Site L p d},
-    (∀ x, AuxStart x → Keeps B x) → Pinned.Step n w z → B w →
+    (∀ x, AuxStart x → Keeps B x) → Pinned.Step n w z → lt (num 3) w.point.time → B w →
     ∃ y u, Pinned.Step n y u ∧ B y ∧ init y
   advance : ∀ {i n} {B : Test (fieldFrame L p d)} {w z : Site L p d}, lt i k →
     (∀ x, AuxSlot i x → Keeps B x) → Pinned.Step (add (num 3) n) w z →
