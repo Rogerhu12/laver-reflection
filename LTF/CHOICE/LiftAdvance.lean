@@ -50,6 +50,14 @@ theorem increasing (rules : F.Rules) (mono : ∀ p z, P.order.le z p → L.order
   obtain ⟨u,l,k⟩ := rules.value i _ _ (mono p z zp) C g n ((F.label i p n).mp e) x h
   exact ⟨u,(F.label i z u).mpr l,k⟩
 
+structure PrefixBound (S : Base r) (i : Sites r tail) (d : X) where
+  earlier : Poset r
+  cut : X
+  restriction : Projection earlier.order P.order
+  fixed : Restricts D i.val cut restriction
+  size : ∀ {H : (F.side i).Cond → Prop} (C : (F.side i).Context H),
+    ∃ a h, C.mem a (C.eval d) ∧ Injects C.mem h (C.check S earlier.base) a
+
 /-- The coordinate type and size rules are required of the iteration
 itself. The image family and its union do not occur in these rules. -/
 structure Coordinate (S : Base r) (A : Parameters X) (i : Sites r tail) where
@@ -62,12 +70,7 @@ structure Coordinate (S : Base r) (A : Parameters X) (i : Sites r tail) where
   legal : ∀ {H : (F.side i).Cond → Prop} (C : (F.side i).Context H) (y : L.Cond),
     H ((F.into i).down y) → ∀ n, Reads r y.val i.val n →
       Condition C.mem (C.eval d) (C.eval k) (C.eval w) (C.eval n)
-  earlier : Poset r
-  cut : X
-  restriction : Projection earlier.order P.order
-  fixed : Restricts D i.val cut restriction
-  size : ∀ {H : (F.side i).Cond → Prop} (C : (F.side i).Context H),
-    ∃ a h, C.mem a (C.eval d) ∧ Injects C.mem h (C.check S earlier.base) a
+  short : Needed P D.image i.val → Nonempty (F.PrefixBound S i d)
 
 variable {S : Base r} {A : Parameters X}
 

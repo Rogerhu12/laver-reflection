@@ -26,11 +26,12 @@ theorem propagate (rules : F.Rules) (mono : ∀ p z, P.order.le z p → L.order.
   have a : Needed P (D.withGate B.checked).image i.val :=
     ⟨p.val,p.property,(j p).val,n,(F.image p _).mpr rfl,e⟩
   obtain ⟨v,m⟩ := (B.join.domain empty i.property).mpr a
-  obtain ⟨u,f,l,k⟩ := g.size C
+  obtain ⟨bnd⟩ := g.short a
+  obtain ⟨u,f,l,k⟩ := bnd.size C
   have inc := F.increasing rules mono C base comp req.1 hit
   have typed := F.typed g C base comp req.1 hit
   have b := B.containsPrefix C empty i.property (F.route i) g.params m
-    (g.regular C) inc typed S g.fixed l k p hp n ((F.label i p n).mpr e) x h
+    (g.regular C) inc typed S bnd.fixed l k p hp n ((F.label i p n).mpr e) x h
   exact rules.value i t q req.1 C hit v m x b
 
 theorem simultaneous (rules : F.Rules) (mono : ∀ p z, P.order.le z p → L.order.le (j z) (j p))
