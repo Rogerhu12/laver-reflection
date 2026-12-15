@@ -8,7 +8,7 @@ open LTF.A.Model
 variable {M : Type} [Ops M] {n : Nat} {f g : (Fin n → M) → M}
 
 def Map (f : (Fin n → M) → M) : Prop :=
-  ∀ {r : Nat} (π : Fin n → Fin r) (j : Fin r), DP (fun e => f (e ∘ π) = e j)
+  ∀ (r : Nat) (π : Fin n → Fin r) (j : Fin r), DP (fun e => f (e ∘ π) = e j)
 
 def Binary (F : M → M → M) : Prop :=
   ∀ {r : Nat} (a b c : Fin r), DP (fun e => F (e a) (e b) = e c)
@@ -18,10 +18,10 @@ theorem dpTransfer {P Q : (Fin n → M) → Prop} (h : DP P)
   (funext (fun x => propext (e x)) : P = Q) ▸ h
 
 theorem mapVar (i : Fin n) : Map (M := M) (fun e => e i) :=
-  fun π j => dp_eq (dt_var (π i)) (dt_var j)
+  fun _ π j => dp_eq (dt_var (π i)) (dt_var j)
 
 theorem mapConst (a : M) : Map (n := n) (fun _ => a) :=
-  fun _ j => dp_eq (dt_const a) (dt_var j)
+  fun _ _ j => dp_eq (dt_const a) (dt_var j)
 
 theorem Map.ap {F : M → M → M} (D : Binary F) (a : Map f) (b : Map g) :
     Map (fun e => F (f e) (g e)) := by
@@ -31,11 +31,14 @@ theorem Map.ap {F : M → M → M} (D : Binary F) (a : Map f) (b : Map g) :
     unfold P
     apply dp_ex
     apply dp_ex
-    exact dp_and (a (fun i => (π i).succ.succ) 1)
-      (dp_and (b (fun i => (π i).succ.succ) 0) (D 1 0 j.succ.succ))
+    exact dp_and (a _ (fun i => (π i).succ.succ) 1)
+      (dp_and (b _ (fun i => (π i).succ.succ) 0) (D 1 0 j.succ.succ))
   apply dpTransfer p
   intro e
-  exact ⟨fun ⟨_,_,hx,hy,t⟩ => by rw [hx,hy]; exact t,fun h => ⟨_,_,rfl,rfl,h⟩⟩
+  exact ⟨fun ⟨_,_,hx,hy,t⟩ => by
+    change F (f (e ∘ π)) (g (e ∘ π)) = e j
+    rw [hx,hy]
+    exact t,fun h => ⟨_,_,rfl,rfl,h⟩⟩
 
 theorem Map.use {F : M → M → Prop}
     (D : ∀ {r : Nat} (a b : Fin r), DP (fun e => F (e a) (e b)))
@@ -45,8 +48,8 @@ theorem Map.use {F : M → M → Prop}
     unfold P
     apply dp_ex
     apply dp_ex
-    exact dp_and (a (fun i => i.succ.succ) 1)
-      (dp_and (b (fun i => i.succ.succ) 0) (D 1 0))
+    exact dp_and (a _ (fun i => i.succ.succ) 1)
+      (dp_and (b _ (fun i => i.succ.succ) 0) (D 1 0))
   apply dpTransfer p
   intro e
   exact ⟨fun ⟨_,_,hx,hy,t⟩ => by rw [hx,hy]; exact t,fun h => ⟨_,_,rfl,rfl,h⟩⟩
@@ -69,11 +72,11 @@ theorem mapMul (a : Map f) (b : Map g) : Map (fun e => mul (f e) (g e)) :=
 theorem mapPow (a : Map f) (b : Map g) : Map (fun e => pow (f e) (g e)) :=
   Map.ap (F := pow) (fun i j k => dp_eq (dt_pow (dt_var i) (dt_var j)) (dt_var k)) a b
 
-theorem mapS (a : Map f) : Map (fun e => S (f e)) := mapAdd a (mapConst _)
+theorem mapS (a : Map f) : Map (fun e => S (f e)) := mapAdd a (mapConst (num 1))
 
 theorem mapOne {F : M → M} (G : Definable₂ (fun i u => F i = u))
     (a : Map f) : Map (fun e => F (f e)) :=
-  Map.ap (F := fun x _ => F x)
+  Map.ap (F := fun x _ => F x) (g := fun _ => num 0)
     (fun i _ k => app₂ (R := fun i u => F i = u) G (dt_var i) (dt_var k)) a (mapConst (num 0))
 
 #print axioms Map.ap
