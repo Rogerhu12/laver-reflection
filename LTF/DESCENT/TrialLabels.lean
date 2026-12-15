@@ -1,4 +1,5 @@
 import LTF.DESCENT.TrialDiagram
+import LTF.DESCENT.TrialLogic
 import LTF.TOP3.FullSelected
 
 /-! All atomic observations use the same argument of the final
@@ -7,7 +8,8 @@ namespace LTF.DESCENT.Trial
 open LTF.A.Model LTF.DESCENT.Code
 open LTF.H6.Diagonal (Lookup)
 open LTF.TOP2.Branch (Late Read Traced)
-open LTF.TOP3.Command LTF.TOP3.Command.Heredity LTF.TOP3.Command.Heredity.Expiry
+open LTF.TOP3.Command LTF.TOP3.Command.Heredity.Expiry
+open LTF.TOP3.Command.Heredity (Graded)
 open LTF.E.Coded.PAQuery (Table)
 variable {M : Type} [Ops M] [IsPA M] {s t h b i j k v q d H X e a x y z n m r l u : M}
   {T : Table s t} {P : Slots T h M} {raw : Tri M} {rank : M → M}

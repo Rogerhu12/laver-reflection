@@ -20,8 +20,6 @@ open LTF.LA2.Checker (quant)
 open LTF.TOP2
 variable {A : M → Sign (frame L p d)}
 
-def Binder (q : M) := ∃ i c, q = quant i c
-
 def yes (A : M → Sign (frame L p d)) (a : M) (w : Scene L p d) :=
   ∀ q e, a = pair q e → (A q).pos (atEnv e w)
 

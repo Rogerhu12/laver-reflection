@@ -7,7 +7,8 @@ namespace LTF.DESCENT.Trial
 open LTF.A.Model LTF.DESCENT.Code
 open LTF.H6.Diagonal (Lookup)
 open LTF.TOP2.Branch (Late Read Traced)
-open LTF.TOP3.Command LTF.TOP3.Command.Heredity LTF.TOP3.Command.Heredity.Expiry
+open LTF.TOP3.Command LTF.TOP3.Command.Heredity.Expiry
+open LTF.TOP3.Command.Heredity (Graded)
 open LTF.E.Coded.PAQuery (Table)
 variable {M : Type} [Ops M] [IsPA M] {s t h b i j k v q d H X e a x y z n m r l u : M}
   {T : Table s t} {P : Slots T h M} {raw : Tri M} {rank : M → M}
@@ -26,8 +27,8 @@ theorem apartDef : Definable₂ (fun k u : M => Apart k (bit u)) := by
   repeat' first
     | apply dp_bit
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_lt
     | apply dt_pair
     | apply dt_var

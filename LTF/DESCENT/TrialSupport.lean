@@ -1,4 +1,3 @@
-import LTF.DESCENT.TrialSource
 import LTF.TOP2.LanguagePowerPaid
 import LTF.TOP2.LanguageGatherPaid
 import LTF.TOP2.BranchMergeCollect
@@ -43,11 +42,5 @@ def supportCost : Nat := max 19 (max 20 (13 + span (Collects.body (Merge.pull Me
 theorem paySupport : Added.Paid support supportCost :=
   Added.combine payRows (Added.combine Power.paid (Gather.paid (Merge.pull Merge.crop)))
 
-theorem supported (ρ : Fin 8 → M) (bad : SatCtx (base ρ) I.Schedule.bad) :
-    ∃ V : M → Prop, Definable V ∧ Truth V ∧ Atomic V ∧
-      (∀ q z, Source q z → ∀ e, V (pair q e)) ∧ (∀ x y, R V x y → ¬ R V y x) ∧
-      ∀ f ∈ support, ∀ e, V (pair (num f.code) e) :=
-  modelWith paySupport ρ bad
-
-#print axioms supported
+#print axioms paySupport
 end LTF.DESCENT.Trial

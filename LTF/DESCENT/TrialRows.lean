@@ -1,4 +1,4 @@
-import LTF.DESCENT.TrialOffer
+import LTF.DESCENT.TrialMap
 import LTF.TOP2.BranchJoint
 
 /-! The data on which PA induction will be used. A row address is
@@ -13,10 +13,8 @@ open LTF.H6.Assignment (Change dpLookup)
 variable {M : Type} [Ops M] [IsPA M]
   {s t h H l d b e a f i j u v x y r n k q c m : M}
   {T : Table s t} {P : Slots T h M} {L : Series T h H l} {p : Env.Finite P b}
-variable {w z : Scene L p d}
 open LTF.LA2.Checker (quant)
 open LTF.TOP2
-variable {A : M → Sign (frame L p d)}
 variable {atom : M → M → Prop}
 
 def AtRow (R : M → M → Prop) (d b q e z : M) :=
@@ -53,17 +51,6 @@ theorem dpRow {R : M → M → Prop} (dom : Definable₂ R) {n : Nat}
     DP (fun σ => AtRow R d b (Q σ) (E σ) (Z σ)) :=
   app₄ (R := fun q e z (_ : M) => AtRow R d b q e z) (l := fun _ => num 0)
     (rowDef dom d b) hq he hz (dt_const _)
-
-theorem changeDef : Definable₄ (Change (M := M)) := by
-  unfold Definable₄ Change
-  repeat' first
-    | apply dpLookup
-    | apply dp_and
-    | apply dp_all
-    | apply dp_imp
-    | apply dp_not
-    | apply dp_eq
-    | apply dt_var
 
 theorem binderDef : Definable (Binder (M := M)) := by
   unfold Definable Binder quant LTF.H.pack

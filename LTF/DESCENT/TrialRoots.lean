@@ -9,7 +9,8 @@ namespace LTF.DESCENT.Trial
 open LTF.A.Model LTF.DESCENT.Code
 open LTF.H6.Diagonal (Lookup)
 open LTF.TOP2.Branch (Late Read Traced)
-open LTF.TOP3.Command LTF.TOP3.Command.Heredity LTF.TOP3.Command.Heredity.Expiry
+open LTF.TOP3.Command LTF.TOP3.Command.Heredity.Expiry
+open LTF.TOP3.Command.Heredity (Graded)
 open LTF.E.Coded.PAQuery (Table)
 variable {M : Type} [Ops M] [IsPA M] {s t h b i j k v q d H X e a x y z n m r l u : M}
   {T : Table s t} {P : Slots T h M} {raw : Tri M} {rank : M → M}
@@ -63,7 +64,7 @@ theorem paidDiagram {A : M → M → Prop} (source : Pays A)
     ∃ u, Diagram k (bit u) ∧ Request A fs k (bit u) := by
   have start := lt_trans zero_lt_one pos
   have hi := lt_trans (lt_succ_self _) hd
-  obtain ⟨b,P,raw,rank,p,g⟩ := LayerCode.build T start s
+  obtain ⟨b,P,raw,rank,p,g⟩ := LTF.TOP3.Command.Heredity.LayerCode.build T start s
   have f := c.series.front (num 0) (zero_le _)
   have init : Names.Ok s (c.series.col (num 0) (num 0)) (Names.beta (num 0)) :=
     ⟨f.bound (zero_le _),Names.betaDepth (lt_of_lt_of_le start f.start)⟩
