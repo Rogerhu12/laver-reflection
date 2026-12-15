@@ -40,11 +40,14 @@ theorem outputBound (hs : lt H s) (h : Inserted C H t k a)
 theorem markAbove (tH : le t l) (base : PowDiv t k) (e : S a = add k (P t)) :
     le (cut l k) (cut l a) := by
   obtain ⟨v,hv⟩ := pos_is_succ (two_pow_pos t)
+  change P t = S v at hv
   have kv : a = add k v := succ_inj (by rw [e,hv,add_succ])
   have m : PowDiv t (cut l k) := (cutEven tH).mpr base
   have bound : lt (add (cut l k) v) (P l) := by
     obtain ⟨j,g⟩ := m
     obtain ⟨b,r⟩ := pow_multiple tH
+    change P l = mul (P t) b at r
+    change cut l k = mul (P t) j at g
     have low := cutBound l k
     rw [g,r] at low
     have jb : lt j b := by

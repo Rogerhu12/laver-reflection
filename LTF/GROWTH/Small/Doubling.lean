@@ -68,8 +68,13 @@ theorem Spine.buffer (g : Spine C r K A) (l : lt n s) (p : lt (num 2) s)
   have df : Definable Q := by
     let X := fun i y => Trail (Link C A r) (P i) (A (S r)) y
     have d := g.linkDef
-    have e : Definable₂ X := by unfold X Trail P Digit S; definable
-    exact mapRel e (mapVar 0) (mapAct C (mapConst _) (mapAct C (mapConst _) (mapVar 0)))
+    have e : Definable₂ X := by
+      unfold X
+      generalize Link C A r = R at d ⊢
+      unfold Trail P Digit S
+      definable
+    exact mapRel (R := X) e (mapVar 0)
+      (mapAct C (mapConst w) (mapAct C (mapConst (num 1)) (mapVar 0)))
   rw [← t]
   apply reach df _ _ (le_refl n)
   · unfold Q

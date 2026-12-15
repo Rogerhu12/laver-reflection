@@ -8,6 +8,7 @@ open LTF.E.Coded.PAQuery
 variable {M : Type} [Ops M] [IsPA M] {s c a b d x y z i j k r n m t u v w l H : M} {T : Table s c}
 variable {R Q : M → M → Prop} {F G : M → M}
 
+omit [IsPA M] in
 theorem mapRel {N : Nat} {f g : (Fin N → M) → M}
     (D : Definable₂ R) (a : Map f) (b : Map g) :
     DP (fun e => R (f e) (g e)) :=
@@ -42,7 +43,7 @@ theorem climb (f : Definable₂ (fun i x => F i = x)) (p : le i j) (q : le j n)
 theorem growing (f : Definable₂ (fun i x => F i = x)) (p : lt i j) (q : le j n)
     (h : ∀ x, lt x n → lt (F x) (F (S x))) : lt (F i) (F j) :=
   lt_of_lt_of_le (h i (lt_of_lt_of_le p q))
-    (climb f (succ_le_of_lt p) q (fun x y => le_of_lt (h _ y)))
+    (climb f (succ_le_of_lt p) q (fun _ y => le_of_lt (h _ y)))
 
 theorem twoBelow (p : lt (num 1) x) : le (num 2) x := by
   rw [numeral 1]

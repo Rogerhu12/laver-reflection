@@ -59,8 +59,9 @@ theorem linearBlock (room : lt (add t d) s) (f : Hurdle C t d)
   · rw [evStep C td,ih pos]
     exact linearStep C room f ⟨j,rfl⟩ (le_mul_of_pos_right _ high) bound _ b pos
   rw [← z,← numeral 0,add_zero,evOne C td]
+  have one : le (num 1) (P t) := by rw [numeral 0]; exact succ_le_of_lt (two_pow_pos t)
   exact smallCut (lt_of_le_of_lt (le_trans
-    (add_le_add_left (succ_le_of_lt (two_pow_pos t)) k) bound)
+    (add_le_add_left one k) bound)
     (pow_lt_pow_two (lt_succ_self _)))
 
 #print axioms linearBlock

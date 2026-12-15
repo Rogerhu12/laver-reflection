@@ -34,6 +34,7 @@ theorem insertZero (ls : le l s) (room : lt (add t n) s) (f : Hurdle C t n)
     (vanish : PowDiv l k) (e : S a = add k (P t)) (z : ev C l a (P n) = num 0) :
     Inserted C l t k a := by
   obtain ⟨v,g⟩ := pos_is_succ (two_pow_pos t)
+  change P t = S v at g
   have e' : cut l a = cut l v := by
     apply cutCancel (z := num 1)
     change cut l (S a) = cut l (S v)

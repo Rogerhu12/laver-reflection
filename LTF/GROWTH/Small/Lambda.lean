@@ -11,6 +11,7 @@ variable (C : Spec s c)
 
 def Next (x y : M) := Least (S x) (S y)
 
+omit [IsPA M] in
 theorem nextDef : Definable₂ (Next (M := M)) := by
   have dh : Definable₂ (Hit (M := M)) := by
     apply Cutoff.dp_sat LTF.GROWTH.reach

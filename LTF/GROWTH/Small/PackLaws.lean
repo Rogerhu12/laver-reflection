@@ -22,6 +22,7 @@ theorem packZero (l t a : M) : pack C l t a (num 0) = num 0 := by
 theorem packNext (b : le l s) (h : S a = add k (P t)) :
     pack C l t a (num 1) = cut l (S k) := by
   obtain ⟨v,q⟩ := pos_is_succ (two_pow_pos t)
+  change P t = S v at q
   have z : Offset t (num 1) (num 1) v := by
     rw [Offset,mul_one,q,numeral 0,succ_add,zero_add]
     exact ⟨lt_succ_self _,rfl⟩
