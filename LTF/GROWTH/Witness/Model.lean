@@ -47,7 +47,7 @@ theorem cofinal (bad : Bad r) (D n : M) :
 
 theorem model (bad : Bad r) (D : M) :
     ∃ (V F : M → Prop) (d : Definable V) (t : DESCENT.Trial.Truth V) (a : DESCENT.Trial.Atomic V)
-      (L : TOPQUOT.Kit (TOPQUOT.ofTrial d t a).raw), Definable F ∧ TOPJOIN.Common D V ∧
+      (_L : TOPQUOT.Kit (TOPQUOT.ofTrial d t a).raw), Definable F ∧ TOPJOIN.Common D V ∧
       TOPQUOT.Together V F (Observed r) := by
   have defQ : RULES.Definable₃ (fun k v f : M => Observed r k (bit v) (bit f)) :=
     app₄ (observedDef r) (dt_var 0) (dt_var 1) (dt_var 2) (dt_var 0)

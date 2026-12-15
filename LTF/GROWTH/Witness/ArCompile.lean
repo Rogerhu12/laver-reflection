@@ -105,6 +105,7 @@ private theorem joinAnd (h : ReadFormula d a f) (k : ReadFormula d b g) :
     (env.mp e).join (op := andS) (.inr rfl)
   exact (m _ _ _ (env.mpr left)).conj (n _ _ _ (env.mpr right))
 
+omit [IsPA M] in
 private theorem bounded (h : Value d (S d) (S d) f p) : Bounded.Value d f p :=
   ⟨h.1,h.2.1,fun C s u e t r w fc _ _ => h.atTerm.2 C s u e t r w fc⟩
 
@@ -150,7 +151,8 @@ private theorem matrixStep {R : H.Prior M}
         Bounded.exRule (bounded w.1) x.1 sg sq link⟩
 
 private theorem advance (ok : Inst.Valid op mask) (R : H.Prior M) (r : M)
-    (st : Rule R r) (ih : ∀ k xs, R k xs → Good mask (H.pack k xs)) : Good mask r := by
+    (st : Translate.ArithmeticSlots.Rule R r)
+    (ih : ∀ k xs, R k xs → Good mask (H.pack k xs)) : Good mask r := by
   constructor
   · rintro d a z f rfl
     exact termStep st.term ih
