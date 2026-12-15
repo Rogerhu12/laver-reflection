@@ -26,8 +26,8 @@ def read (v : Fin m → α) : Clause (Fin m) → Clause α
   | .imp a b => .imp (v a) (v b)
   | .all i a => .all (v i) (v a)
 
-theorem valid (c : Clause (Fin m)) (n F p : Fin m) :
-    Describes r m (fun v => (read v c).Valid r (v n) (v F) (v p)) := by
+def valid (c : Clause (Fin m)) (n F p : Fin m) :
+    Describes m (fun _ r v => (read v c).Valid r (v n) (v F) (v p)) := by
   cases c with
   | equal i j => exact .both (.mem i n) (.both (.mem j n) (.node 0 p i j))
   | member i j => exact .both (.mem i n) (.both (.mem j n) (.node 1 p i j))
@@ -35,20 +35,17 @@ theorem valid (c : Clause (Fin m)) (n F p : Fin m) :
   | imp a b => exact .both (.mem a F) (.both (.mem b F) (.node 3 p a b))
   | all i a => exact .both (.mem i n) (.both (.mem a F) (.node 4 p i a))
 
-theorem uses (c : Clause (Fin m)) (ρ : Fin m → Fin k) (a : Fin k) :
-    Describes r k (fun v => (read (v ∘ ρ) c).Uses (v a)) := by
-  have empty : Describes r k (fun _ => False) := by
-    have no : Describes r k (fun v => ¬ v a = v a) := .neg (.eq a a)
-    simpa using no
+def uses (c : Clause (Fin m)) (ρ : Fin m → Fin k) (a : Fin k) :
+    Describes k (fun _ _ v => (read (v ∘ ρ) c).Uses (v a)) := by
   cases c with
-  | equal _ _ => exact empty
-  | member _ _ => exact empty
+  | equal _ _ => exact .bottom a
+  | member _ _ => exact .bottom a
   | neg x => exact .eq a (ρ x)
   | imp x y => exact .either (.eq a (ρ x)) (.eq a (ρ y))
   | all _ x => exact .eq a (ρ x)
 
-theorem value (c : Clause (Fin m)) (ρ : Fin m → Fin k) (n V S s : Fin k) :
-    Describes r k (fun v => (read (v ∘ ρ) c).Value r (v n) (v V) (v S) (v s)) := by
+def value (c : Clause (Fin m)) (ρ : Fin m → Fin k) (n V S s : Fin k) :
+    Describes k (fun _ r v => (read (v ∘ ρ) c).Value r (v n) (v V) (v S) (v s)) := by
   cases c with
   | equal i j => exact .equalValue s (ρ i) (ρ j)
   | member i j => exact .memberValue s (ρ i) (ρ j)
@@ -57,10 +54,10 @@ theorem value (c : Clause (Fin m)) (ρ : Fin m → Fin k) (n V S s : Fin k) :
   | all i a => exact .allValue n V S s (ρ i) (ρ a)
 
 /-- Expanding Each uses two new slots except at the unary constructor. -/
-private theorem each {P : (Fin m → α) → Clause α → Prop}
+def each {P : (A : Type) → (A → A → Prop) → (Fin m → A) → Clause A → Prop}
     (test : ∀ {j : Nat} (ρ : Fin m → Fin j) (c : Clause (Fin j)),
-      Describes r j (fun v => P (v ∘ ρ) (read v c))) :
-    Describes r m (fun v => Clause.Each (P v)) := by
+      Describes j (fun A r v => P A r (v ∘ ρ) (read v c))) :
+    Describes m (fun A r v => Clause.Each (P A r v)) := by
   unfold Clause.Each
   apply Describes.both
   · apply Describes.all
@@ -81,8 +78,8 @@ private theorem each {P : (Fin m → α) → Clause α → Prop}
     apply Describes.all
     exact test u₂ (.all (u (fresh m)) (fresh (m+1)))
 
-theorem partialTable (n V F D S : Fin m) :
-    Describes r m (fun v => Table.Partial r (v n) (v V) (v F) (v D) (v S)) := by
+def partialTable (n V F D S : Fin m) :
+    Describes m (fun _ r v => Table.Partial r (v n) (v V) (v F) (v D) (v S)) := by
   unfold Table.Partial
   apply Describes.all
   apply Describes.imp
@@ -102,8 +99,8 @@ theorem partialTable (n V F D S : Fin m) :
     exact .imp (.maps (fresh j) (u i) (u A))
       (.iff' (.entry (u T) (u p) (fresh j)) (value c u (u i) (u A) (u T) (fresh j)))
 
-theorem overlap (n V D S E T p : Fin m) :
-    Describes r m (fun v => Table.Overlap r (v n) (v V) (v D) (v S) (v E) (v T) (v p)) := by
+def overlap (n V D S E T p : Fin m) :
+    Describes m (fun _ r v => Table.Overlap r (v n) (v V) (v D) (v S) (v E) (v T) (v p)) := by
   unfold Table.Overlap Table.Same
   apply Describes.imp
   · exact .mem p D
@@ -113,16 +110,16 @@ theorem overlap (n V D S E T p : Fin m) :
   exact .imp (.maps (fresh m) (u n) (u V))
     (.iff' (.entry (u S) (u p) (fresh m)) (.entry (u T) (u p) (fresh m)))
 
-theorem doneAt (n V F p : Fin m) :
-    Describes r m (fun v => Table.Done r (v n) (v V) (v F) (v p)) := by
+def doneAt (n V F p : Fin m) :
+    Describes m (fun _ r v => Table.Done r (v n) (v V) (v F) (v p)) := by
   unfold Table.Done
   apply Describes.ex
   apply Describes.ex
   exact .both (partialTable (u₂ n) (u₂ V) (u₂ F) (u (fresh m)) (fresh (m+1)))
     (.mem (u₂ p) (u (fresh m)))
 
-theorem collected (n V F p s : Fin m) :
-    Describes r m (fun v => Table.Collected r (v n) (v V) (v F) (v p) (v s)) := by
+def collected (n V F p s : Fin m) :
+    Describes m (fun _ r v => Table.Collected r (v n) (v V) (v F) (v p) (v s)) := by
   unfold Table.Collected
   apply Describes.both
   · exact .mem p F
@@ -133,8 +130,8 @@ theorem collected (n V F p s : Fin m) :
   exact .both (partialTable (u₂ n) (u₂ V) (u₂ F) (u (fresh m)) (fresh (m+1)))
     (.both (.mem (u₂ p) (u (fresh m))) (.entry (fresh (m+1)) (u₂ p) (u₂ s)))
 
-theorem extensionAt (n V F S p q s : Fin m) :
-    Describes r m (fun v => Table.Extension r (v n) (v V) (v F) (v S) (v p) (v q) (v s)) := by
+def extensionAt (n V F S p q s : Fin m) :
+    Describes m (fun _ r v => Table.Extension r (v n) (v V) (v F) (v S) (v p) (v q) (v s)) := by
   unfold Table.Extension
   apply Describes.both
   · exact .mem q F
@@ -148,16 +145,16 @@ theorem extensionAt (n V F S p q s : Fin m) :
   intro j ρ c
   exact .imp (valid c (ρ n) (ρ F) (ρ p)) (value c id (ρ n) (ρ V) (ρ S) (ρ s))
 
-theorem entries (n V F w : Fin m) :
-    Describes r m (fun v => G.Scan r (Table.Collected r (v n) (v V) (v F)) (v w)) := by
+def entries (n V F w : Fin m) :
+    Describes m (fun _ r v => G.Scan r (Table.Collected r (v n) (v V) (v F)) (v w)) := by
   unfold G.Scan
   apply Describes.ex
   apply Describes.ex
   exact .both (collected (u₂ n) (u₂ V) (u₂ F) (u (fresh m)) (fresh (m+1)))
     (.pair (u₂ w) (u (fresh m)) (fresh (m+1)))
 
-theorem extend (n V F S p w : Fin m) :
-    Describes r m (fun v => G.Scan r
+def extend (n V F S p w : Fin m) :
+    Describes m (fun _ r v => G.Scan r
       (Table.Extension r (v n) (v V) (v F) (v S) (v p)) (v w)) := by
   unfold G.Scan
   apply Describes.ex
@@ -165,47 +162,103 @@ theorem extend (n V F S p w : Fin m) :
   exact .both (extensionAt (u₂ n) (u₂ V) (u₂ F) (u₂ S) (u₂ p) (u (fresh m)) (fresh (m+1)))
     (.pair (u₂ w) (u (fresh m)) (fresh (m+1)))
 
-theorem insert (D p q : Fin m) : Describes r m (fun v => r (v q) (v D) ∨ v q = v p) :=
+def insert (D p q : Fin m) : Describes m (fun _ r v => r (v q) (v D) ∨ v q = v p) :=
   .either (.mem q D) (.eq q p)
 
-end CutSyntax
+/-- The five matrices and all their free argument positions. The signs
+of the tests are fixed before a domain or a relation is supplied. -/
+structure Five where
+  overlap : Describes 7 (fun _ r v =>
+    Table.Overlap r (v 1) (v 2) (v 3) (v 4) (v 5) (v 6) (v 0))
+  doneAt : Describes 4 (fun _ r v => Table.Done r (v 1) (v 2) (v 3) (v 0))
+  entries : Describes 4 (fun _ r v => G.Scan r
+    (Table.Collected r (v 1) (v 2) (v 3)) (v 0))
+  insert : Describes 3 (fun _ r v => r (v 0) (v 1) ∨ v 0 = v 2)
+  extend : Describes 6 (fun _ r v => G.Scan r
+    (Table.Extension r (v 1) (v 2) (v 3) (v 4) (v 5)) (v 0))
 
-/-- Five fixed separation matrices suffice, for
-every internal width n. Slot zero always denotes the element being tested. -/
-theorem tableCutsOfSeparation (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) (n V F : α) :
-    TableCuts r n V F := by
-  let base := fun i : Nat => match i with
+def compiled : Five :=
+  ⟨overlap 1 2 3 4 5 6 0,doneAt 1 2 3 0,entries 1 2 3 0,
+    insert 1 2 0,extend 1 2 3 4 5 0⟩
+
+def Five.formulas (q : Five) : List B.Fm :=
+  [q.overlap.code.body,q.doneAt.code.body,q.entries.code.body,
+    q.insert.code.body,q.extend.code.body]
+
+/-- Slot zero denotes the element being separated. Apply the
+separation assumption to the actual code before filling any slots. -/
+private theorem testSlice {P : Predicate m} (d : Describes m P)
+    {ps : List B.Fm} (sep : ∀ p ∈ ps, B.Valid r (B.ZAx.sep p).form)
+    (hd : d.code.body ∈ ps) (θ : Nat → α) :
+    G.Slice r (fun x => P α r (fun i => B.Fm.setAt θ 0 x i)) :=
+  d.slice (sep d.code.body hd) θ
+
+private theorem Five.overlapRow (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F D S E T : α) :
+    G.Row r (fun p => r p F ∧ Table.Overlap r n V D S E T p) := by
+  let θ := fun i : Nat => match i with
+    | 1 => n
+    | 2 => V
+    | 3 => D
+    | 4 => S
+    | 5 => E
+    | _ => T
+  exact testSlice q.overlap sep (.head _) θ F
+
+private theorem Five.domainRow (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F : α) :
+    G.Row r (fun p => r p F ∧ Table.Done r n V F p) := by
+  let θ := fun i : Nat => match i with
     | 1 => n
     | 2 => V
     | _ => F
-  refine ⟨?_,?_,?_,?_,?_⟩
-  · intro D S E T
-    let θ := fun i : Nat => match i with
-      | 1 => n
-      | 2 => V
-      | 3 => D
-      | 4 => S
-      | 5 => E
-      | _ => T
-    exact (CutSyntax.overlap (r := r) (m := 7) 1 2 3 4 5 6 0).slice sep θ F
-  · exact (CutSyntax.doneAt (r := r) (m := 4) 1 2 3 0).slice sep base F
-  · exact (CutSyntax.entries (r := r) (m := 4) 1 2 3 0).slice sep base
-  · intro D p
-    let θ := fun i : Nat => if i = 1 then D else p
-    exact (CutSyntax.insert (r := r) (m := 3) 1 2 0).slice sep θ F
-  · intro S p
-    let θ := fun i : Nat => match i with
-      | 4 => S
-      | 5 => p
-      | _ => base i
-    exact (CutSyntax.extend (r := r) (m := 6) 1 2 3 4 5 0).slice sep θ
+  exact testSlice q.doneAt sep (.tail _ (.head _)) θ F
+
+private theorem Five.entrySlice (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F : α) :
+    G.Slice r (G.Scan r (Table.Collected r n V F)) := by
+  let θ := fun i : Nat => match i with
+    | 1 => n
+    | 2 => V
+    | _ => F
+  exact testSlice q.entries sep (.tail _ (.tail _ (.head _))) θ
+
+theorem Five.insertSlice (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (D p : α) :
+    G.Slice r (fun x => r x D ∨ x = p) := by
+  let θ := fun i : Nat => if i = 1 then D else p
+  exact testSlice q.insert sep (.tail _ (.tail _ (.tail _ (.head _)))) θ
+
+private theorem Five.extendSlice (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F S p : α) :
+    G.Slice r (G.Scan r (Table.Extension r n V F S p)) := by
+  let θ := fun i : Nat => match i with
+    | 1 => n
+    | 2 => V
+    | 3 => F
+    | 4 => S
+    | _ => p
+  exact testSlice q.extend sep (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) θ
+
+theorem Five.cuts (q : Five)
+    (sep : ∀ p ∈ q.formulas, B.Valid r (B.ZAx.sep p).form) (n V F : α) :
+    TableCuts r n V F :=
+  ⟨q.overlapRow sep n V F,q.domainRow sep n V F,q.entrySlice sep n V F,
+    fun D p => q.insertSlice sep D p F,q.extendSlice sep n V F⟩
+
+end CutSyntax
+
+theorem tableCutsOfSeparation (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) (n V F : α) :
+    TableCuts r n V F :=
+  CutSyntax.compiled.cuts (fun p _ => sep p) n V F
 
 theorem fullTableOfSeparation {n V F b : α} (lang : Language r n F)
     (box : Table.Box r n V F b) (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) :
     ∃ S, FullTable r n V F S :=
   fullTableOfBox lang box (tableCutsOfSeparation sep n V F)
 
-#print axioms CutSyntax.partialTable
+#print axioms CutSyntax.compiled
+#print axioms CutSyntax.Five.cuts
 #print axioms tableCutsOfSeparation
 #print axioms fullTableOfSeparation
 end LTF.TOP2

@@ -1,4 +1,4 @@
-import LTF.TOP2.LanguageComprehension
+import LTF.TOP2.LanguageCuts
 import LTF.TOP2.TableBound
 
 /-!
@@ -98,6 +98,117 @@ theorem atLimit (lim : G.Limit r t) (stage : Stage r t W)
 
 end Assignments
 
+/-- The separation matrices are the same in every model. Codes for the
+language, the range bound and the five table predicates have no model
+or interpretation parameters. Each code binds its own local slots. -/
+def tableMatrices : List B.Fm :=
+  languageMatrix.body :: Assignments.rangeMatrix.body :: CutSyntax.compiled.formulas
+
+theorem tableMatrices_length : tableMatrices.length = 7 := rfl
+
+def TableSeparation (r : α → α → Prop) :=
+  ∀ p ∈ tableMatrices, B.Valid r (B.ZAx.sep p).form
+
+namespace TableSeparation
+
+theorem ofAll (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) : TableSeparation r :=
+  fun p _ => sep p
+
+theorem language (sep : TableSeparation r) :
+    B.Valid r (B.ZAx.sep languageMatrix.body).form :=
+  sep languageMatrix.body (.head _)
+
+theorem range (sep : TableSeparation r) :
+    B.Valid r (B.ZAx.sep Assignments.rangeMatrix.body).form :=
+  sep Assignments.rangeMatrix.body (.tail _ (.head _))
+
+/-- Use the insertion test on arbitrary bounds, even before the
+language and the two satisfaction relations have been chosen. -/
+theorem insert (sep : TableSeparation r) (D x : α) :
+    G.Slice r (fun y => r y D ∨ y = x) :=
+  CutSyntax.compiled.insertSlice (fun p h => sep p (.tail _ (.tail _ h))) D x
+
+private theorem singletonOfEntry {H i C : α} (e : Entry r H i C) :
+    ∃ A, Doubleton r A i i := by
+  obtain ⟨_,_,A,_,single,_⟩ := e
+  exact ⟨A,single⟩
+
+/-- In the absence of an empty row, intersecting the singleton of the
+last index with any nonempty row forces that index into every object.
+The singletons of the other graph arguments then force them all to
+equal the last index. Functionality identifies its output as well. -/
+private theorem collapsed (sep : TableSeparation r) (stage : Stage r t W)
+    (none : ¬ ∃ z, B.IsNum r 0 z) :
+    W = t ∧ Doubleton r t t t := by
+  obtain ⟨D,H,succ,graph,last,_⟩ := stage
+  obtain ⟨A,single⟩ := singletonOfEntry last
+  have hit (X : α) : ∃ u, r u X :=
+    Classical.byContradiction fun no => none ⟨X,fun u hu => no ⟨u,hu⟩⟩
+  have always (X : α) : r t X := by
+    obtain ⟨x,hx⟩ := hit X
+    obtain ⟨K,row⟩ := sep.insert X x A
+    obtain ⟨u,hu⟩ := hit K
+    obtain ⟨ua,part⟩ := (row u).mp hu
+    have eq : u = t := ((single u).mp ua).elim id id
+    subst u
+    exact part.elim id (fun e => e.symm ▸ hx)
+  have only (i : α) (hi : r i t) : i = t := by
+    obtain ⟨C,entry,_⟩ := graph.2 i ((succ i).mpr (.inl hi))
+    obtain ⟨B,one⟩ := singletonOfEntry entry
+    exact (((one t).mp (always B)).elim id id).symm
+  have self : Doubleton r t t t := by
+    intro i
+    refine ⟨fun hi => .inl (only i hi),?_⟩
+    rintro (e | e) <;> subst i <;> exact always t
+  have atSelf : Entry r H t t := ⟨t,always H,t,t,self,self,self⟩
+  obtain ⟨_,_,unique⟩ := graph.2 t ((succ t).mpr (.inr rfl))
+  exact ⟨(unique W last).symm.trans (unique t atSelf),self⟩
+
+private theorem double (sep : TableSeparation r) (bound : RankBound r W)
+    {z : α} (empty : B.IsNum r 0 z) {x y : α} (hx : r x W) (hy : r y W) :
+    ∃ d, r d W ∧ Doubleton r d x y := by
+  obtain ⟨A,first⟩ := sep.insert z x W
+  obtain ⟨d,second⟩ := sep.insert A y W
+  have pair : Doubleton r d x y := by
+    intro u
+    constructor
+    · intro h
+      exact ((second u).mp h).2.imp
+        (fun ha => ((first u).mp ha).2.resolve_left (empty u)) id
+    · rintro (e | e)
+      · subst u
+        exact (second x).mpr ⟨hx,.inl ((first x).mpr ⟨hx,.inr rfl⟩)⟩
+      · subst u
+        exact (second y).mpr ⟨hy,.inr rfl⟩
+  exact ⟨d,bound.doubleton hx hy pair,pair⟩
+
+/-- Every ordered pair needed for a table can be constructed inside
+its own carrier by the existing insertion matrix. The degenerate case
+is included, without any assumption of ambient foundation. -/
+theorem pairs (sep : TableSeparation r) (lim : G.Limit r t) (stage : Stage r t W)
+    {x y : α} (hx : r x W) (hy : r y W) : ∃ w, r w W ∧ Pair r w x y := by
+  by_cases zero : ∃ z, B.IsNum r 0 z
+  · obtain ⟨z,hz⟩ := zero
+    have bound := rankBound lim stage
+    obtain ⟨A,ha,one⟩ := double sep bound hz hx hx
+    obtain ⟨B,hb,two⟩ := double sep bound hz hx hy
+    obtain ⟨w,hw,both⟩ := double sep bound hz ha hb
+    exact ⟨w,hw,A,B,one,two,both⟩
+  · obtain ⟨eq,self⟩ := collapsed sep stage zero
+    subst W
+    have ex : x = t := ((self x).mp hx).elim id id
+    have ey : y = t := ((self y).mp hy).elim id id
+    subst x
+    subst y
+    exact ⟨t,hx,t,t,self,self,self⟩
+
+theorem cuts (sep : TableSeparation r) (n W F : α) : TableCuts r n W F :=
+  CutSyntax.compiled.cuts (fun p h => sep p (.tail _ (.tail _ h))) n W F
+
+end TableSeparation
+
+#print axioms TableSeparation.pairs
+#print axioms TableSeparation.cuts
 #print axioms Assignments.bounded
 #print axioms Assignments.inLimit
 #print axioms Assignments.atLimit

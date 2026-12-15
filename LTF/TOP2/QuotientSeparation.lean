@@ -143,28 +143,69 @@ theorem holds_extended :
   simp only [holds_disj,holds_conj,Code.holds_similar,holds_eq,G.Extra]
   <;> rfl
 
-private theorem cutAt (valid : ∀ q, B.Valid r (B.ZAx.sep q).form)
-    (f : Scoped m) (σ : Nat → α) {P : α → Prop}
+/-- The four cuts needed for the quotient equivalence relation. -/
+def matrices : List B.Fm := [diagonal.body,flipped.body,composite.body,extended.body]
+
+private theorem cutAt (valid : ∀ q ∈ matrices, B.Valid r (B.ZAx.sep q).form)
+    (f : Scoped m) (hf : f.body ∈ matrices) (σ : Nat → α) {P : α → Prop}
     (ev : ∀ x, Holds r (setAt σ 0 x) f.body ↔ P x) : G.Slice r P := by
   intro b
-  obtain ⟨d,h⟩ := separate (p := f.body) (valid f.body) σ b
+  obtain ⟨d,h⟩ := separate (p := f.body) (valid f.body hf) σ b
   exact ⟨d,fun x => (h x).trans (and_congr Iff.rfl (ev x))⟩
 
-theorem cuts (valid : ∀ q, B.Valid r (B.ZAx.sep q).form) : G.Cuts r := by
+theorem cutsOfTests (valid : ∀ q ∈ matrices, B.Valid r (B.ZAx.sep q).form) :
+    G.Cuts r := by
   constructor
   · intro t
-    exact cutAt valid diagonal (fun _ => t) (fun x =>
+    exact cutAt valid diagonal (.head _) (fun _ => t) (fun x =>
       holds_diagonal (θ := setAt (fun _ => t) 0 x))
   · intro t
-    exact cutAt valid flipped (fun _ => t) (fun x =>
+    exact cutAt valid flipped (.tail _ (.head _)) (fun _ => t) (fun x =>
       holds_flipped (θ := setAt (fun _ => t) 0 x))
   · intro t
-    exact cutAt valid composite (fun _ => t) (fun x =>
+    exact cutAt valid composite (.tail _ (.tail _ (.head _))) (fun _ => t) (fun x =>
       holds_composite (θ := setAt (fun _ => t) 0 x))
   · intro t x y
     let σ := fun i : Nat => if i = 1 then t else if i = 2 then x else y
-    exact cutAt valid extended σ (fun w => holds_extended (θ := setAt σ 0 w))
+    exact cutAt valid extended (.tail _ (.tail _ (.tail _ (.head _)))) σ
+      (fun w => holds_extended (θ := setAt σ 0 w))
+
+theorem cuts (valid : ∀ q, B.Valid r (B.ZAx.sep q).form) : G.Cuts r :=
+  cutsOfTests (fun q _ => valid q)
+
 end RawCut
+
+/-- Include a single raw translation of each requested quotient test.
+The same translation works with every assignment of its parameters. -/
+def rawMatrices (tests : List B.Fm) : List B.Fm :=
+  RawCut.matrices ++ tests.map (fun p => (matrix p).body)
+
+theorem rawMatrices_length (tests : List B.Fm) :
+    (rawMatrices tests).length = 4 + tests.length := by
+  rw [rawMatrices,List.length_append,List.length_map] <;> rfl
+
+theorem levelOfTests {tests : List B.Fm} (rows : G.Rows r)
+    (valid : ∀ p ∈ rawMatrices tests, B.Valid r (B.ZAx.sep p).form) : G.Level r :=
+  ⟨rows,RawCut.cutsOfTests (fun q h => valid q (List.mem_append_left _ h))⟩
+
+theorem quotientSeparationOfTests {tests : List B.Fm}
+    (valid : ∀ p ∈ rawMatrices tests, B.Valid r (B.ZAx.sep p).form) :
+    ∀ p ∈ tests, B.Valid L.mem (B.ZAx.sep p).form := by
+  intro p hp
+  obtain ⟨q,hq⟩ := (show ∃ q : B.Fm, q = (matrix p).body from ⟨_,rfl⟩)
+  have h : q ∈ rawMatrices tests := by
+    unfold rawMatrices
+    apply List.mem_append_right
+    exact List.mem_map.mpr ⟨p,hp,hq.symm⟩
+  exact quotientSeparationAt L p q hq (valid q h)
+
+/-- Pairing on classes already follows from the raw level. It does
+not need a further separation instance to collect all good labels. -/
+theorem orderedPairs (X Y : L.World) : ∃ Z, Pair L.mem Z X Y := by
+  obtain ⟨U,hu⟩ := L.pairing X X
+  obtain ⟨V,hv⟩ := L.pairing X Y
+  obtain ⟨Z,hz⟩ := L.pairing U V
+  exact ⟨Z,U,V,hu,hv,hz⟩
 
 /-- The quotient equivalence relation needs only four fixed tests
 besides the raw row constructions. -/
@@ -173,6 +214,9 @@ theorem levelOfSeparation (rows : G.Rows r)
   ⟨rows,RawCut.cuts valid⟩
 
 #print axioms RawCut.cuts
+#print axioms levelOfTests
+#print axioms quotientSeparationOfTests
+#print axioms orderedPairs
 #print axioms levelOfSeparation
 #print axioms quotientSeparationAt
 #print axioms quotientSeparation

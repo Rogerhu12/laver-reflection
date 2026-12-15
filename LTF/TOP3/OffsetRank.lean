@@ -96,8 +96,8 @@ theorem Filters.closed (F : A.Filters t) (D : A.Presents L R) {i : M}
   have bt := (A.embed F.rise it (le_refl t) ⟨b,lo⟩).property
   exact (row Y).mpr ⟨w,A.downAt F.down it w b lo ((D.edgeAt b bt w).mp mem),name⟩
 
-theorem RankTests.identify (C : A.RankTests t) (D : A.Presents L R) (F : A.Filters t)
-    (sep : ∀ p, B.Valid (A.rel t) (B.ZAx.sep p).form)
+theorem RankTests.identifyAt (C : A.RankTests t) (D : A.Presents L R) (F : A.Filters t)
+    (cuts : Stage.Cuts L.mem) (reg : Stage.Minimal L.mem) (rows : G.Rows L.mem)
     {i j : M} (one : le (S (num 0)) i) (it : le i t) (jt : le j t)
     {V W : L.World}
     (left : ∀ X, L.mem X V ↔ ∃ b, A.cut i b ∧ R.link b X)
@@ -106,9 +106,6 @@ theorem RankTests.identify (C : A.RankTests t) (D : A.Presents L R) (F : A.Filte
     ∃ l u, G.Limit L.mem l ∧ G.Limit L.mem u ∧
       (∃ w, L.mem w l ∧ ∀ y, L.mem y w ↔ InOmega L.mem y) ∧ L.mem l u ∧
       H6.Rank.Stage L.mem l V ∧ H6.Rank.Stage L.mem u W := by
-  have support := TOP2.Interface.supportOfRaw L sep
-  have reg : Stage.Minimal L.mem := TOP2.Quotient.foundationOfSeparation L (sep _)
-  have rows := TOP2.Quotient.rowsOfSeparation L (sep _)
   have extn : ∀ {x y}, (∀ z, L.mem z x ↔ L.mem z y) → x = y :=
     fun {_ _} h => L.extensional h
   have cv := F.closed D it left
@@ -120,12 +117,40 @@ theorem RankTests.identify (C : A.RankTests t) (D : A.Presents L R) (F : A.Filte
   have ne : ∃ x, L.mem x V := by
     obtain ⟨b,old,h⟩ := F.start D
     exact ⟨h.obj R,(left _).mpr ⟨b,(A.embed F.rise one it ⟨b,old⟩).property,h.names R⟩⟩
-  obtain ⟨l,cut,ll,src⟩ := Stage.identify support.separation reg extn rows cv sv vs ne
-  obtain ⟨u,last,lu,dst⟩ := Stage.identify support.separation reg extn rows cw sw ws ⟨V,edge⟩
-  have omega := Stage.fromLimit support.separation reg extn ll
+  obtain ⟨l,cut,ll,src⟩ := Stage.identifyAt cuts reg extn rows cv sv vs ne
+  obtain ⟨u,last,lu,dst⟩ := Stage.identifyAt cuts reg extn rows cw sw ws ⟨V,edge⟩
+  have omega := Stage.fromLimitAt cuts reg extn ll
   obtain ⟨w,wv,ow,nat⟩ := inOmega ne omega (C.numbers.reflect D F.rise it left)
   have lw := Reading.underStage dst edge (fun x hx => ((cut x).mp hx).1)
   exact ⟨l,u,ll,lu,⟨w,(cut w).mpr ⟨wv,ow⟩,nat⟩,(last l).mpr ⟨lw,ll.1⟩,src,dst⟩
+
+/- Keep the fixed syntax out of the level identification. In particular
+the arguments of the two raw separation instances are explicit, so
+elaboration does not have to recover them from closed axiom bodies. -/
+private theorem rawRankRows {β : Type} {u : β → β → Prop} (K : G.Level u)
+    (sep : ∀ p, B.Valid u (B.ZAx.sep p).form) : G.Rows K.mem :=
+  TOP2.Quotient.rowsOfSeparation K (sep (TOP2.Quotient.Code.good (m := 1) 0).body)
+
+private theorem rawRankMinimal {β : Type} {u : β → β → Prop} (K : G.Level u)
+    (sep : ∀ p, B.Valid u (B.ZAx.sep p).form) : Stage.Minimal K.mem :=
+  TOP2.Quotient.foundationOfSeparation K (sep (TOP2.Quotient.matrix (.mem 0 1)).body)
+
+private theorem rawRankCuts {β : Type} {u : β → β → Prop} (K : G.Level u)
+    (sep : ∀ p, B.Valid u (B.ZAx.sep p).form) : Stage.Cuts K.mem :=
+  Stage.Cuts.ofAll (TOP2.Interface.supportOfRaw K sep).separation
+
+theorem RankTests.identify (C : A.RankTests t) (D : A.Presents L R) (F : A.Filters t)
+    (sep : ∀ p, B.Valid (A.rel t) (B.ZAx.sep p).form)
+    {i j : M} (one : le (S (num 0)) i) (it : le i t) (jt : le j t)
+    {V W : L.World}
+    (left : ∀ X, L.mem X V ↔ ∃ b, A.cut i b ∧ R.link b X)
+    (right : ∀ X, L.mem X W ↔ ∃ b, A.cut j b ∧ R.link b X)
+    (edge : L.mem V W) (sv : Stage.Full L.mem V) (sw : Stage.Full L.mem W) :
+    ∃ l u, G.Limit L.mem l ∧ G.Limit L.mem u ∧
+      (∃ w, L.mem w l ∧ ∀ y, L.mem y w ↔ InOmega L.mem y) ∧ L.mem l u ∧
+      H6.Rank.Stage L.mem l V ∧ H6.Rank.Stage L.mem u W := by
+  exact C.identifyAt D F (rawRankCuts L sep) (rawRankMinimal L sep)
+    (rawRankRows L sep) one it jt left right edge sv sw
 
 #print axioms RankTests.identify
 end LTF.TOP3.Offset.Family

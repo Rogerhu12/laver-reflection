@@ -1,0 +1,55 @@
+import LTF.TOP3.MatrixTrial
+
+/-! The count, source, checked proof, and old zero assignment
+belong to the same selected address. -/
+namespace LTF.TOP3.Command.Age.Matrix
+open LTF.A.Model LTF.LA2.Checker
+open LTF.E.Coded.PAQuery (Table)
+open Stack (Link Live Push Walk)
+variable {M : Type} [Ops M] [IsPA M] {s t h H l n r m i k j x y z a b u v c d w K R : M}
+  {T : Table s t} {P : Slots T h M} {L : Series T h H l} {e : Edit P}
+  {U V : M → M → Prop}
+
+
+open Laver.Arith
+open LTF.I.References (Checked)
+open Relative (Scale Look spanSize)
+open Heredity (Rows Graded)
+open LTF.TOP3.Command.Syntax (limit peak payment count)
+variable {raw : M → M → M → Prop} {E : Rows P raw} {A : Look P raw}
+  {J : Scale L E A (S K)} {p : Env.Finite P b} {X q : M}
+
+def Equipped (L : Series T h H l) (d : M) :=
+  ∃ b : M, ∃ P : Slots T h M, ∃ raw : M → M → M → Prop, ∃ rank : M → M,
+  ∃ p : Env.Finite P b, ∃ g : Graded P raw rank s,
+    Written L (Heredity.Expiry.finite g p) (Heredity.Expiry.restrictedRows g p) (Heredity.Expiry.look g p) d ∧
+    Route L (Heredity.Expiry.finite g p) d
+
+theorem equip (C : Chain T h H l X) (ok : Checked d q)
+    (pos : lt (num 0) h) (f : le (num 9) (peak d))
+    (high : lt (add d (num 323)) H) (length : le d l) :
+    Equipped C.series d := by
+  obtain ⟨b,P,raw,rank,p,g⟩ := Heredity.LayerCode.build T pos s
+  have start := C.series.front (num 0) (zero_le _)
+  have k := lt_of_lt_of_le pos start.start
+  refine ⟨b,P,raw,rank,p,g,filled C (Heredity.Expiry.finite g p) (Heredity.Expiry.restrictedRows g p)
+    (Heredity.Expiry.look g p) ok f high,route C.series (Heredity.Expiry.finite g p) ok f length ?_⟩
+  exact Heredity.Expiry.oldPresent g p ⟨start.bound (zero_le _),Names.ordDepth _ k k⟩
+
+theorem selected {σ : Fin 8 → M} (sel : SatCtx σ H6.Pieces.selected) :
+    ∃ q, High.Source (σ 7) (σ 6) q ∧ Checked (σ 5) q ∧
+    ∃ η : Fin 33 → M, ∃ ok : sat η D.Internal.Supply.slots.checked,
+      η 31 = σ 3 ∧ η 32 = σ 4 ∧
+    ∃ c : Synced (actual η ok) (S (η 21)) (η 27) (S (σ 4)) (η 29) (η 20),
+      lt (num 1) (S (η 21)) ∧ Equipped c.toChain.series (σ 5) := by
+  obtain ⟨q,src,tape⟩ := selectedSource _ sel
+  obtain ⟨η,ok,trial,count,high,c⟩ := original sel
+  have cnt : σ 4 = add (add (σ 5) (num 323)) (add (σ 7) (σ 6)) :=
+    soundCtx H6.Pieces.count σ sel
+  have bound : le (add (σ 5) (num 323)) (σ 4) := by rw [cnt]; exact le_add_right ..
+  exact ⟨q,src,tape,η,ok,trial,count,c,baseHigh η ok,
+    equip c.toChain tape (zero_lt_succ _) (Syntax.selectedPeak sel)
+      (lt_of_le_of_lt bound high) (le_of_lt (lt_succ.mpr (hostLength _ sel)))⟩
+
+#print axioms selected
+end LTF.TOP3.Command.Age.Matrix

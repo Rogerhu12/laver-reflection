@@ -20,12 +20,6 @@ def rules (r : α → α → Prop) (f : α) :=
 def totalBelow (r : α → α → Prop) (f i : α) :=
   ∀ j, r j i → ∃ B, Entry r f j B
 
-def conflict : Scoped 3 :=
-  let x := u (fresh 3)
-  let y := fresh 4
-  existsF (existsF (conj (entry (u₂ (1 : Fin 3)) (u₂ (0 : Fin 3)) x)
-    (conj (entry (u₂ (2 : Fin 3)) (u₂ (0 : Fin 3)) y) (neg (eq x y)))))
-
 def differs (r : α → α → Prop) (f g i : α) :=
   ∃ x y, Entry r f i x ∧ Entry r g i y ∧ x ≠ y
 
@@ -37,7 +31,7 @@ theorem readConflict : Holds r θ conflict.body ↔ differs r (θ 1) (θ 2) (θ 
     u₂,read_old,read_new,differs,ne_eq]
   <;> rfl
 
-variable (sep : ∀ p, B.Valid r (B.ZAx.sep p).form)
+variable (sep : ∀ p, B.Valid r (B.ZAx.sep p).form) (cuts : Cuts r)
   (reg : Minimal r) (extn : ∀ {x y}, (∀ z, r z x ↔ r z y) → x = y)
   (put : Critical.Adjoin r)
 
@@ -59,12 +53,12 @@ private theorem agreeStep (a : rules r f) (b : rules r g)
     have eq : B = C := Classical.byContradiction (fun no => known j hj ⟨B,C,e,d,no⟩)
     exact ⟨j,C,hj,eq ▸ e,s⟩
 
-include sep reg extn in
-theorem agreement (cl : G.Closed r i) (a : rules r f) (b : rules r g)
+include cuts reg extn in
+theorem agreementAt (cl : G.Closed r i) (a : rules r f) (b : rules r g)
     (l : totalBelow r f i) (u : totalBelow r g i)
     (left : Entry r f i X) (right : Entry r g i Y) : X = Y := by
   let σ := fun j : Nat => if j = 1 then f else g
-  obtain ⟨D,h⟩ := separate (sep conflict.body) σ i
+  obtain ⟨D,h⟩ := separate (p := conflict.body) (cuts .disagreement) σ i
   have row (x) : r x D ↔ r x i ∧ differs r f g x :=
     (h x).trans (and_congr Iff.rfl (readConflict (r := r) (θ := setAt σ 0 x)))
   apply agreeStep extn a b l u left right
@@ -76,11 +70,17 @@ theorem agreement (cl : G.Closed r i) (a : rules r f) (b : rules r g)
     (fun z h out => least z h ((row z).mpr ⟨cl k ki z h,out⟩)))
 
 include sep reg extn in
-theorem uniqueValue (ord : G.Ordinal r i)
+theorem agreement (cl : G.Closed r i) (a : rules r f) (b : rules r g)
+    (l : totalBelow r f i) (u : totalBelow r g i)
+    (left : Entry r f i X) (right : Entry r g i Y) : X = Y :=
+  agreementAt (Cuts.ofAll sep) reg extn cl a b l u left right
+
+include cuts reg extn in
+theorem uniqueValueAt (ord : G.Ordinal r i)
     (left : H6.Rank.Stage r i X) (right : H6.Rank.Stage r i Y) : X = Y := by
   obtain ⟨D,f,s,h,e,a⟩ := left
   obtain ⟨E,g,t,k,v,b⟩ := right
-  refine agreement sep reg extn ord.1 a b ?_ ?_ e v
+  refine agreementAt cuts reg extn ord.1 a b ?_ ?_ e v
   · intro z hz
     obtain ⟨B,hB,_⟩ := h.2 z ((s z).mpr (.inl hz))
     exact ⟨B,hB⟩
@@ -88,19 +88,20 @@ theorem uniqueValue (ord : G.Ordinal r i)
     obtain ⟨B,hB,_⟩ := k.2 z ((t z).mpr (.inl hz))
     exact ⟨B,hB⟩
 
-def keep : Scoped 2 :=
-  existsF (existsF (conj (mem (u (fresh 2)) (u₂ (1 : Fin 2)))
-    (orderedPair (u₂ (0 : Fin 2)) (u (fresh 2)) (fresh 3))))
+include sep reg extn in
+theorem uniqueValue (ord : G.Ordinal r i)
+    (left : H6.Rank.Stage r i X) (right : H6.Rank.Stage r i Y) : X = Y :=
+  uniqueValueAt (Cuts.ofAll sep) reg extn ord left right
 
 theorem readKeep : Holds r θ keep.body ↔ ∃ i A, r i (θ 1) ∧ Pair r (θ 0) i A := by
   simp only [keep,holds_ex,holds_conj,holds_mem,holds_pair,u₂,read_old,read_new]
   <;> rfl
 
-include sep in
-theorem filterEntries (f D : α) :
+include cuts in
+theorem filterEntriesAt (f D : α) :
     ∃ g, (∀ z, r z g → ∃ i A, r i D ∧ Pair r z i A) ∧
       (∀ i A, Entry r g i A ↔ r i D ∧ Entry r f i A) := by
-  obtain ⟨g,h⟩ := separate (sep keep.body) (fun _ => D) f
+  obtain ⟨g,h⟩ := separate (p := keep.body) (cuts .restrict) (fun _ => D) f
   have row (z) : r z g ↔ r z f ∧ ∃ i A, r i D ∧ Pair r z i A :=
     (h z).trans (and_congr Iff.rfl (readKeep (r := r) (θ := setAt (fun _ => D) 0 z)))
   refine ⟨g,fun z hz => ((row z).mp hz).2,?_⟩
@@ -114,9 +115,15 @@ theorem filterEntries (f D : α) :
   · rintro ⟨id,z,n,p⟩
     exact ⟨z,(row z).mpr ⟨n,i,A,id,p⟩,p⟩
 
+include sep in
+theorem filterEntries (f D : α) :
+    ∃ g, (∀ z, r z g → ∃ i A, r i D ∧ Pair r z i A) ∧
+      (∀ i A, Entry r g i A ↔ r i D ∧ Entry r f i A) :=
+  filterEntriesAt (Cuts.ofAll sep) f D
 
-include sep put in
-theorem lower (ord : G.Ordinal r l) (high : H6.Rank.Stage r l V) (il : r i l) :
+
+include cuts put in
+theorem lowerAt (ord : G.Ordinal r l) (high : H6.Rank.Stage r l V) (il : r i l) :
     ∃ X, H6.Rank.Stage r i X ∧ r X V := by
   obtain ⟨Δ,f,hs,total,last,rule⟩ := high
   obtain ⟨D,q⟩ := put i i
@@ -134,7 +141,7 @@ theorem lower (ord : G.Ordinal r l) (high : H6.Rank.Stage r l V) (il : r i l) :
     rcases (q x).mp xd with h|h
     · exact (ord.down il).1 x h z zx
     · exact h ▸ zx
-  obtain ⟨g,row,filter⟩ := filterEntries sep f D
+  obtain ⟨g,row,filter⟩ := filterEntriesAt cuts f D
   have idom : r i D := (q i).mpr (.inr rfl)
   obtain ⟨A,a,_⟩ := total.2 i (sub i idom)
   refine ⟨A,⟨D,g,succ,⟨row,?_⟩,(filter _ _).mpr ⟨idom,a⟩,?_⟩,
@@ -151,11 +158,21 @@ theorem lower (ord : G.Ordinal r l) (high : H6.Rank.Stage r l V) (il : r i l) :
     · rintro ⟨k,C,kj,c,s⟩
       exact ⟨k,C,kj,((filter k C).mp c).2,s⟩
 
+include sep put in
+theorem lower (ord : G.Ordinal r l) (high : H6.Rank.Stage r l V) (il : r i l) :
+    ∃ X, H6.Rank.Stage r i X ∧ r X V :=
+  lowerAt (Cuts.ofAll sep) put ord high il
+
+include cuts reg extn put in
+theorem growAt (ord : G.Ordinal r l) (high : H6.Rank.Stage r l V)
+    (il : r i l) (small : H6.Rank.Stage r i X) : r X V := by
+  obtain ⟨Y,p,m⟩ := lowerAt cuts put ord high il
+  exact (uniqueValueAt cuts reg extn (ord.down il) p small) ▸ m
+
 include sep reg extn put in
 theorem grow (ord : G.Ordinal r l) (high : H6.Rank.Stage r l V)
-    (il : r i l) (small : H6.Rank.Stage r i X) : r X V := by
-  obtain ⟨Y,p,m⟩ := lower sep put ord high il
-  exact (uniqueValue sep reg extn (ord.down il) p small) ▸ m
+    (il : r i l) (small : H6.Rank.Stage r i X) : r X V :=
+  growAt (Cuts.ofAll sep) reg extn put ord high il small
 
 #print axioms uniqueValue
 #print axioms lower
