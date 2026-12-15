@@ -11,7 +11,7 @@ variable {M : Type} [Ops M]
 
 def doubleCode (r : M) := sentenceCode (node 14 (num 0) r)
 
-def Instantiated₃ (p a r : M) := Inst.Cert a (num 3) p (num 3) r
+def Instantiated₃ (p a r : M) := Inst.Cert a (num 2) p (num 3) r
 
 def Valued₃ (r x c z : M) := Holds r (pair z (pair c (pair x (num 0))))
 
