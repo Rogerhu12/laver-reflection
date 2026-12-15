@@ -40,6 +40,7 @@ theorem between (p : B.Fm) (base : O.Reflects p O.start.val)
     rintro U rfl θ η a
     have e : θ = η := funext fun k => Subtype.ext (a k)
     rw [e]
+    exact Iff.rfl
   have step (n : M) (in' : le i n) (nd : lt n d) (a : Q (O.point n)) :
       Q (O.point (S n)) := by
     rintro U rfl θ η pairs

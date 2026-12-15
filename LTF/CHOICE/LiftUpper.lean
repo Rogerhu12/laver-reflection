@@ -35,10 +35,9 @@ theorem strengthen (l : (F.side i).order.le p (F.cut i x)) : F.Le (h.swap i x p)
   have e := h.swapped i x p
   have b := (h.compare i (h.swap i x p) x).mp (by rwa [e.1])
   refine ⟨b.1,?_⟩
-  intro k
+  intro k H C hp n y z u
   by_cases m : r k.val i.val
-  · exact b.2 k m
-  intro H C hp n y z u
+  · exact b.2 k m C hp n y z u
   exact ⟨n,(e.2 _ k.property m n).mpr y,u⟩
 
 theorem greatest (l : F.Le t x) (c : (F.side i).order.le (F.cut i t) p) :
@@ -46,10 +45,9 @@ theorem greatest (l : F.Le t x) (c : (F.side i).order.le (F.cut i t) p) :
   have e := h.swapped i x p
   have b := (h.compare i t (h.swap i x p)).mp (by rwa [e.1])
   refine ⟨b.1,?_⟩
-  intro k
+  intro k H C hp n y z u
   by_cases m : r k.val i.val
-  · exact b.2 k m
-  intro H C hp n y z u
+  · exact b.2 k m C hp n y z u
   exact l.2 k C hp n ((e.2 _ k.property m n).mp y) z u
 
 variable (g : X) (k : ∀ x y : Point r a, Reads r g x.val y.val ↔ F.Le x y)

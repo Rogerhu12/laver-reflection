@@ -45,6 +45,7 @@ theorem Endpoint.restrict (h : Endpoint C B J (k a)) (A : Base r)
     exact (range y).mp ((C.base B).stageMono top.1 (((C.initial B).edge _ _).mp low) _ my)
   refine ⟨fun x => v (j x),composite U I,fun x => (congrArg v (w x)).trans (c _),?_,
     F,fun x => (congrArg v (e x)).trans (t _)⟩
+  change v (j ((E.base A).stage (E.check A a))) = _
   rw [same,w,eq]
 
 #print axioms Endpoint.restrict
