@@ -1,68 +1,38 @@
-name: Stage verified Lake outputs
+name: Restore the checked Lake cache
 on:
   push:
     branches: ['ltf/TRANSFER']
     paths: ['.github/workflows/stage-verified-lake.yml']
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
-  stage:
-    if: github.repository == 'Rogerhu12/laver-reflection'
+  restore:
+    if: github.repository == 'Rogerhu12/laver-reflection' && github.event.before == 'c7b7829c89b7fceb63c3f7426136e5f95acf8ffc'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          ref: 1fbd0e180485c0f1aedd02dd695f0eac4459e74d
-          persist-credentials: false
-      - name: Read verified branch cache
-        id: restore
-        uses: Rogerhu12/hecke-seven-eighths/.github/actions/restore-lake-cache@c77efa9237c4635ed61933fbca98722c359c984a
-        with:
-          branch-cache: restore
-      - name: Verify module inventory and pack build files
+      - name: Transfer the archived build to the repository cache release
         env:
-          CACHE_KEY: ${{ steps.restore.outputs.branch-cache-key }}
-          SOURCE: 1fbd0e180485c0f1aedd02dd695f0eac4459e74d
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$SOURCE"
-          test "$CACHE_KEY" = 'lake-build-v1-396e61f25d71-ltf/TRANSFER:check-6af4ee:49541299616-1-2acd9a'
-          mkdir -p "$RUNNER_TEMP/lake-ready"
-          python3 - <<'PY'
-          from pathlib import Path
-          import json, os, subprocess
-          paths = subprocess.check_output(["git", "ls-files", "-z", "--", "LT", "LT.lean", "LTF", "LTF.lean"]).decode().split("\0")
-          modules = {f[:-5] for f in paths if f.endswith(".lean")}
-          root = Path(".lake/build/lib/lean")
-          assert len(modules) == 4575
-          files = []
-          for m in sorted(modules):
-              for ext in [".olean", ".trace"]:
-                  assert (root / (m + ext)).is_file(), (m, ext)
-              for part in ("lib/lean", "ir"):
-                  p = Path(".lake/build") / part / m
-                  for f in p.parent.glob(p.name + ".*"):
-                      if f.is_file() and not f.is_symlink():
-                          files.append(f.as_posix())
-          assert len(files) == len(set(files))
-          work = Path(os.environ["RUNNER_TEMP"])
-          (work / "lake-files.txt").write_text("\n".join(sorted(files)) + "\n")
-          meta = {"commit": os.environ["SOURCE"], "build_roots":{"project":{"modules":len(modules)}}, "files":len(files)}
-          (work / "lake-ready/lake-cache-manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
-          print(json.dumps(meta))
-          PY
-          tar --no-recursion -cf - -T "$RUNNER_TEMP/lake-files.txt" | zstd -q -3 -T0 -o "$RUNNER_TEMP/lake-ready/lake-cache.tar.zst.part-000"
-          cd "$RUNNER_TEMP/lake-ready"
-          sha256sum lake-cache-manifest.json lake-cache.tar.zst.part-000 | tee SHA256SUMS
-          sha256sum --check SHA256SUMS
-      - name: Keep only the checked module outputs for transfer
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
-        with:
-          name: verified-lake-1fbd0e180
-          path: ${{ runner.temp }}/lake-ready/
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 7
+          mkdir -p "$RUNNER_TEMP/staging"
+          cd "$RUNNER_TEMP/staging"
+          gh run download 49549059398 --repo "$GITHUB_REPOSITORY" -n 'verified-lake-1fbd0e180'
+          printf '%s\n' '027efc79c131d01ba87026bb888a3d0cfe3e2733f8fa23f7a8312388dbf21687  lake-cache-manifest.json' 'c7d15cfa3d058d4acdb18f4fbef43f05bc7e6b430c203fc59e349c34c77bcdfc  lake-cache.tar.zst.part-000' > "$RUNNER_TEMP/expected"
+          cmp "$RUNNER_TEMP/expected" SHA256SUMS
+          sha256sum --check "$RUNNER_TEMP/expected"
+          jq -e '.commit == "1fbd0e180485c0f1aedd02dd695f0eac4459e74d" and .files == 32025 and .build_roots.project.modules == 4575' lake-cache-manifest.json
+          zstd -q -d -c lake-cache.tar.zst.part-000 | tar -tf - > "$RUNNER_TEMP/paths"
+          test "$(wc -l < "$RUNNER_TEMP/paths")" -eq 32025
+          test "$(grep -c '\.olean$' "$RUNNER_TEMP/paths")" -eq 4575
+          test "$(grep -c '\.trace$' "$RUNNER_TEMP/paths")" -eq 4575
+          if grep -Ev '^\.lake/build/(lib/lean|ir)/LTF?([./][a-zA-Z0-9_]+)+$' "$RUNNER_TEMP/paths"; then exit 1; fi
+          gh release create 'lake-cache-1fbd0e180' --repo "$GITHUB_REPOSITORY" --target '1fbd0e180485c0f1aedd02dd695f0eac4459e74d' \
+            --prerelease --latest=false --title 'Lake build cache for 1fbd0e180' \
+            --notes 'Incremental build files for the 4,575 LT and LTF modules at 1fbd0e180485c0f1aedd02dd695f0eac4459e74d. The Lean workflow checks SHA256SUMS before restoring this cache. [Verification run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49541524146).' \
+            lake-cache.tar.zst.part-000 lake-cache-manifest.json SHA256SUMS
