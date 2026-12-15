@@ -77,53 +77,72 @@ private theorem off {i y : M} (h : lt i y) : i ≠ y := by
   rintro rfl
   exact lt_irrefl _ h
 
-private theorem changeBoth (ne : x ≠ y) (hi : lt i y) :
-    ∃ u, u ≠ x ∧ NameChange x y i u ∧ NameChange y x u i := by
-  by_cases e : i = x
-  · subst i
-    exact ⟨y,Ne.symm ne,.inl ⟨rfl,rfl⟩,.inl ⟨rfl,rfl⟩⟩
-  exact ⟨i,e,.inr ⟨e,rfl⟩,.inr ⟨off hi,rfl⟩⟩
+open LTF.LA2.Checker (Subst)
+theorem substDef : Definable₄ (Subst (M := M)) := by
+  unfold Definable₄ Subst
+  apply app₂ (RULES.RawRec.runDef B.Raw.subst)
+  · exact dt_pair (dt_var 0) (dt_pair (dt_var 1) (dt_var 2))
+  exact dt_var 3
+
+private theorem changeBoth (ne : x ≠ y) (hi : lt i y)
+    (h : NameChange x y i a) : a ≠ x ∧ NameChange y x a i := by
+  rcases h with ⟨rfl,rfl⟩ | ⟨e,rfl⟩
+  · exact ⟨Ne.symm ne,.inl ⟨rfl,rfl⟩⟩
+  exact ⟨e,.inr ⟨off hi,rfl⟩⟩
 
 private theorem atomRename (t : Nat) (kind : t = 0 ∨ t = 1) (ne : x ≠ y)
-    (high : le (atomCode t i j) y) : ∃ q, Rename (atomCode t i j) x y q := by
-  obtain ⟨u,ux,iu,ui⟩ := changeBoth ne (lt_of_lt_of_le (left_lt t i j) high)
-  obtain ⟨v,vx,jv,vj⟩ := changeBoth ne (lt_of_lt_of_le (right_lt t i j) high)
-  refine ⟨atomCode t u v,?_,Absent.atom t kind ux vx,
-    Replaced.atom t kind iu jv,Replaced.atom t kind ui vj⟩
+    (high : le (atomCode t i j) y) (iu : NameChange x y i a) (jv : NameChange x y j b) :
+    Rename (atomCode t i j) x y (atomCode t a b) := by
+  obtain ⟨ux,ui⟩ := changeBoth ne (lt_of_lt_of_le (left_lt t i j) high) iu
+  obtain ⟨vx,vj⟩ := changeBoth ne (lt_of_lt_of_le (right_lt t i j) high) jv
+  refine ⟨?_,Absent.atom t kind ux vx,Replaced.atom t kind iu jv,
+    Replaced.atom t kind ui vj⟩
   rcases kind with rfl | rfl
-  · exact wfEqIntro u v
-  exact wfMemIntro u v
+  · exact wfEqIntro a b
+  exact wfMemIntro a b
 
-theorem renameFresh (w : WF p) (ne : x ≠ y) (high : le p y) : ∃ q, Rename p x y q := by
-  let P := fun a => le a y → ∃ b, Rename a x y b
+theorem renameOfSubst (w : WF p) (ne : x ≠ y) (high : le p y)
+    (s : Subst x y p q) : Rename p x y q := by
+  let P := fun a => le a y → ∀ b, Subst x y a b → Rename a x y b
   have dp : Definable P := by
     unfold Definable P
     apply dp_imp
     · unfold le
       definable
-    apply dp_ex
-    exact app₄ renameDef (dt_var 1) (dt_const x) (dt_const y) (dt_var 0)
-  suffices P p from this high
+    apply dp_all
+    exact dp_imp (app₄ substDef (dt_const x) (dt_const y) (dt_var 1) (dt_var 0))
+      (app₄ renameDef (dt_var 1) (dt_const x) (dt_const y) (dt_var 0))
+  suffices P p from this high q s
   apply DESCENT.onFormula P dp _ _ _ _ _ w
-  · exact fun i j => atomRename (i := i) (j := j) 0 (.inl rfl) ne
-  · exact fun i j => atomRename (i := i) (j := j) 1 (.inr rfl) ne
-  · intro a _ ih h
-    obtain ⟨b,w,g,r,s⟩ := ih (le_trans (le_of_lt (child_lt a)) h)
-    exact ⟨notCode b,wfNegIntro w,g.not,r.not,s.not⟩
-  · intro a b _ _ ih jh h
-    obtain ⟨c,w,g,r,s⟩ := ih (le_trans (le_of_lt (left_lt 3 a b)) h)
-    obtain ⟨d,v,f,t,u⟩ := jh (le_trans (le_of_lt (right_lt 3 a b)) h)
-    exact ⟨arrow c d,wfImpIntro w v,g.arrow f,r.arrow t,s.arrow u⟩
-  intro i a wa ih h
-  by_cases e : i = x
-  · subst i
-    have wf : WF (universal x a) := wfAllIntro x wa
-    exact ⟨universal x a,wf,Absent.bound x a,
-      Replaced.absent (Absent.bound x a) y,Replaced.absent (fresh wf h) x⟩
+  · intro i j h b u
+    obtain ⟨c,d,f,g,rfl⟩ := substEq u
+    exact atomRename 0 (.inl rfl) ne h f g
+  · intro i j h b u
+    obtain ⟨c,d,f,g,rfl⟩ := substMem u
+    exact atomRename 1 (.inr rfl) ne h f g
+  · intro a _ ih h b u
+    obtain ⟨c,t,rfl⟩ := substNeg u
+    obtain ⟨w,g,r,s⟩ := ih (le_trans (le_of_lt (child_lt a)) h) c t
+    exact ⟨wfNegIntro w,g.not,r.not,s.not⟩
+  · intro a b _ _ ih jh h d u
+    obtain ⟨c,d,f,g,rfl⟩ := substImp u
+    obtain ⟨w,j,r,s⟩ := ih (le_trans (le_of_lt (left_lt 3 a b)) h) c f
+    obtain ⟨v,k,t,u⟩ := jh (le_trans (le_of_lt (right_lt 3 a b)) h) d g
+    exact ⟨wfImpIntro w v,j.arrow k,r.arrow t,s.arrow u⟩
+  intro i a wa ih h b u
+  rcases substAll u with ⟨e,rfl⟩ | ⟨e,c,t,rfl⟩
+  · subst x
+    have wf : WF (universal i a) := wfAllIntro i wa
+    exact ⟨wf,Absent.bound i a,
+      Replaced.absent (Absent.bound i a) y,Replaced.absent (fresh wf h) i⟩
   have iy := off (lt_of_lt_of_le (left_lt 4 i a) h)
-  obtain ⟨b,w,g,r,s⟩ := ih (le_trans (le_of_lt (right_lt 4 i a)) h)
-  exact ⟨universal i b,wfAllIntro i w,Absent.all i g,
-    Replaced.all e iy r,Replaced.all iy e s⟩
+  obtain ⟨w,g,r,s⟩ := ih (le_trans (le_of_lt (right_lt 4 i a)) h) c t
+  exact ⟨wfAllIntro i w,Absent.all i g,Replaced.all e iy r,Replaced.all iy e s⟩
+
+theorem renameFresh (w : WF p) (ne : x ≠ y) (high : le p y) :
+    ∃ q, Subst x y p q ∧ Rename p x y q := by
+  obtain ⟨q,h⟩ := RULES.RawRun.total B.Raw.subst (pair x (pair y p))
+  exact ⟨q,h,renameOfSubst w ne high h⟩
 
 #print axioms renameFresh
 end LTF.CHOICE.Henkin
