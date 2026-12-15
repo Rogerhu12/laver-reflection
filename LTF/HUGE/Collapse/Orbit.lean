@@ -85,7 +85,7 @@ theorem critical (s : Next r a b) (p : Next r b n) (h : Reads r K b l)
   have ib := (s i).mpr (.inl ia)
   have inn := A.ordN.1 b (stepMem p) i ib
   obtain ⟨j,z⟩ := A.Z.next i
-  have jb := (s j).mpr (stepLe A.Z z ((A.ordN.down (stepMem p)).down (stepMem s)) ia).symm
+  have jb := (s j).mpr (or_comm.mp (stepLe A.Z z ((A.ordN.down (stepMem p)).down (stepMem s)) ia))
   obtain ⟨y,fy,_⟩ := read m ib
   obtain ⟨v,fv,_⟩ := read m jb
   have kv := (w j v fv).next A.zero A.Z z

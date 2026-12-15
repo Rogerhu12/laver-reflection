@@ -131,7 +131,7 @@ theorem prev (m : r i D) (p : r j i) : r j n := by
 
 theorem nextIndex (p : r i n) (m : Next r i j) : r j D := by
   apply (A.step j).mpr
-  exact (stepLe A.Z m A.ordN p).symm
+  exact or_comm.mp (stepLe A.Z m A.ordN p)
 
 theorem nk : r n k := (A.info A.first).1.1 w (A.info A.first).2.1 n A.index
 
