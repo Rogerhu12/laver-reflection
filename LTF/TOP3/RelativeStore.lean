@@ -33,7 +33,7 @@ theorem Family.visit (p : Env.Finite P b) (a : Family P (F H) J)
 theorem Family.screen (a : Family P (F H) J) (R : M → M → Prop)
     (u : Definable₂ R)
     (agree : ∀ {j k x}, Row T h j → Row T h k →
-      (∀ n, le n (F H) → T.action j n = T.action k n) → R j x → R k x)
+      Through T (F H) j k → R j x → R k x)
     (push : ∀ {j q k x}, Row T h q → Compose T q j k → lt (T.action k (F H)) s →
       R j x → R k (P.push q x)) :
     Family P (F H) (fun j x => R j x ∧ J j x) where

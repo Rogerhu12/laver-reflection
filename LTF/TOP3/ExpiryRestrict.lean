@@ -40,8 +40,8 @@ theorem trimRows (a : Family P E J) (l : le E V) : Family P V (trim T V J) where
     exact ⟨w,t,P.extend v (T.act_mono l) t⟩
   congr := by
     rintro j k x r w e ⟨t,p⟩
-    rw [e _ (le_refl _)] at t
-    exact ⟨t,a.congr r w (fun i b => e i (le_trans b l)) p⟩
+    rw [e.top] at t
+    exact ⟨t,a.congr r w (e.cut l) p⟩
   move := fun w c b v => ⟨b,a.move w c (lt_of_le_of_lt (T.act_mono l) b) v.2⟩
 
 theorem trimEntry (a : Delivered P raw E J x) (l : le E V) (top : lt (S V) s) :
