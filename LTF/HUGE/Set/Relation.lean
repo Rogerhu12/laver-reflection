@@ -29,7 +29,7 @@ variable {a b : Nat → X} {p : B.Fm}
 theorem Parameters.write (t : Parameters p a b) {i : Nat}
     (e : i < 2 ∨ span p ≤ i) (x : X) : Parameters p a (setAt b i x) := by
   intro j hj dj
-  rw [setAt,if_neg (by omega : j ≠ i)]
+  rw [setAt,ite_eq_right (by omega : j ≠ i)]
   exact t j hj dj
 
 def Represents (r : X → X → Prop) (F : X → X → Prop) (a : Nat → X) (p : B.Fm) :=
@@ -47,7 +47,7 @@ theorem represent (x₀ : X) (F : X → X → Prop)
   have g : Stable 1 L := by
     intro x b eq i hi y
     unfold L
-    rw [setAt,if_neg (by omega : 0 ≠ i)]
+    rw [setAt,ite_eq_right (by omega : 0 ≠ i)]
     exact eq
   obtain ⟨k,_,s,p,v⟩ := ImageFormula.express x₀ d h.bind g.bind 2 (Nat.le_refl _)
   refine ⟨s,p,?_⟩

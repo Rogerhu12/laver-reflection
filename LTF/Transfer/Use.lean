@@ -70,7 +70,7 @@ theorem valid_iff (pr : sat (M := M) Fin.elim0 (EquivAr P Q)) (b a : M) :
   · rintro ⟨u,q,i,t,p⟩
     exact ⟨u,q,i,t,(h _ _ (compressed t)).mpr p⟩
 
-private theorem reflected_iff [IsPA M] (tr : TranslateAligned) (c : Aligned P) :
+theorem reflected_iff [IsPA M] (tr : TranslateAligned) (c : Aligned P) :
     sat (M := M) Fin.elim0 (reflection P) ↔
       ∀ b a : M, ValidInstance P b a → H.TraceEval b a := by
   have shape (b a d : M) :

@@ -28,7 +28,7 @@ theorem Represents.unique (h : Represents r F a p) (t : Parameters p a b)
   · simpa [setAt] using k
   rw [B.holds_andF]
   refine ⟨?_,?_⟩
-  · simp [Holds,setAt,hj]
+  · simp [Holds,setAt]
   intro z test
   have hz := (h _ ((fy.write (.inr (show span p ≤ j by unfold j; omega)) y).write
     (.inl (by decide : 1 < 2)) z)).mp test

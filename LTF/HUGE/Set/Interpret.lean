@@ -22,7 +22,7 @@ theorem Slot.top : Slot (inc i) (put s i x) i x :=
 
 theorem Slot.wk (h : Slot i s a x) {y : X} : Slot (inc i) (put s i y) a x := by
   refine ⟨Nat.lt_succ_of_lt h.1,?_⟩
-  rw [put,setAt,if_neg (Nat.ne_of_lt h.1)]
+  rw [put,setAt,ite_eq_right (Nat.ne_of_lt h.1)]
   exact h.2
 
 def View (r : X → X → Prop) (i : T) (s : Nat → X) (p : Z) (P : Prop) :=
