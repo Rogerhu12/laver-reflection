@@ -15,7 +15,7 @@ def Bounded (T : Table s t) (b : M) (P : Slots T h M) (U c : M) :=
 
 def Respects (T : Table s t) (h b U c : M) :=
   ∀ j k x, Row T h j → Row T h k →
-    (∀ i, le i U → ∃ u, ActionAt T j i u ∧ ActionAt T k i u) →
+    ThroughAt T U j k →
     Read s b c j x → Read s b c k x
 
 def ClosedUnder (T : Table s t) (b : M) (P : Slots T h M) (U c : M) :=
@@ -31,22 +31,16 @@ theorem family_iff : Family P U (Read s b c) ↔
       obtain ⟨r,l,m⟩ := f.small a
       exact ⟨r,_,⟨r.small,rfl⟩,l,m⟩
     · intro j k x r t g a
-      apply f.congr r t _ a
-      intro i e
-      obtain ⟨_,⟨_,l⟩,_,m⟩ := g i e
-      exact l.trans m.symm
-    rintro j q k x _ _ ⟨r,t,w,g⟩ ⟨_,rfl⟩ m rfl a
-    obtain ⟨d,e⟩ := compose T q j
-    have z (i : M) : T.action d i = T.action k i := (e.action i).trans (g i).symm
-    exact f.congr (e.row r t) w (fun i _ => z i)
-      (f.move r e (by rw [z]; exact m) a)
+      exact f.congr r t g.2.2 a
+    rintro j q k x _ _ ⟨r,_,_,g⟩ ⟨_,rfl⟩ m rfl a
+    exact f.move r g m a
   rintro ⟨l,e,v⟩
   refine ⟨Env.dpAt (dt_const _) (dt_var 0) (dt_var 1),?_,?_,?_⟩
   · intro j x a
     obtain ⟨r,_,⟨_,rfl⟩,m,p⟩ := l j x a
     exact ⟨r,m,p⟩
   · intro j k x r t z a
-    exact e j k x r t (fun i h => ⟨_,⟨r.small,z i h⟩,t.small,rfl⟩) a
+    exact e j k x r t ⟨r.small,t.small,z⟩ a
   intro j q k x r t m a
   exact v j q k x _ _ (chainRow r (l j x a).1 t) ⟨t.small,rfl⟩ m rfl a
 
@@ -67,11 +61,11 @@ private theorem boundedDef (p : Env.Finite P b) : Definable₂ (Bounded T b P) :
 
 private theorem respectsDef (T : Table s t) (h b : M) :
     Definable₂ (Respects T h b) := by
-  unfold Definable₂ Respects Read le
+  unfold Definable₂ Respects Read
   repeat' first
     | apply Env.dpAt
     | apply dpRow
-    | apply dpActionAt
+    | apply dpThroughAt
     | apply dp_all
     | apply dp_ex
     | apply dp_imp

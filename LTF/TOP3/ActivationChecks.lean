@@ -43,12 +43,13 @@ theorem basicDef (T : Table s t) (h : M) :
 
 theorem covDef (T : Table s t) (h : M) :
     Definable₂ (Covariant T h) := by
-  unfold Definable₂ Covariant le
+  unfold Definable₂ Covariant
   repeat' first
     | apply dpDom
     | apply dpAct
     | apply dpActionAt
     | apply dpRow
+    | apply dpThroughAt
     | apply Relative.dpChainRow
     | apply dp_and
     | apply dp_or

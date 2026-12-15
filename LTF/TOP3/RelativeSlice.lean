@@ -30,7 +30,7 @@ private theorem slice_eq (a : Rep L A U) (hr : le r H)
     exact test
   · rintro ⟨k,⟨row,_,_,eq⟩,e,test⟩
     have same : image T k (L.col i) = image T j (image T v (L.col i)) :=
-      funext fun n => eq _
+      funext fun n => eq.action _
     have f := e.front (le_refl _)
     have ok : P.ok (image T k (L.col i) (num 0)) x := e.2.2.2
     have yes := (a (e.cut (le_refl _) hr)).mp test
@@ -62,12 +62,12 @@ theorem familySlice (f : Front s h H F) (hr : le r H)
   congr := by
     rintro j k x _ row agree ⟨_,sm,ok,test⟩
     have sk := sm
-    rw [agree _ (le_refl _)] at sk
+    rw [agree.top] at sk
     have eq (n : M) (b : le n H) : image T j F n = image T k F n :=
-      agree _ (f.mono b (le_refl _))
+      agree.atCoord _ (f.mono b (le_refl _))
     refine ⟨row,sk,?_,A.congr ((f.map sm).cut hr) ((f.map sk).cut hr) ok
       (fun n dn => eq n (le_trans dn hr)) test⟩
-    rw [← agree _ (f.mono (zero_le _) (le_refl _))]
+    rw [← agree.atCoord _ (f.mono (zero_le _) (le_refl _))]
     exact ok
   move := by
     rintro j q k x row c sk ⟨hj,sm,ok,test⟩

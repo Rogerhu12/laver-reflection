@@ -35,7 +35,7 @@ theorem rawDef (T : Table s t) (h U A : M) : Definable₂ (raw T h U A) := by
 theorem rawCongr (p : lt (num 0) h) (o : Ok s U A)
     (r : Row T h k) (e : ∀ i, le i U → T.action j i = T.action k i)
     (w : raw T h U A j x) : raw T h U A k x := by
-  have eq : push s t j A = push s t k A := (localSlots T p).congr o w.1 r w.2.1 e
+  have eq : push s t j A = push s t k A := samePush T p o w.1 r w.2.1 e
   exact ⟨r,by rw [← e U (le_refl _)]; exact w.2.1,by rw [← eq]; exact w.2.2⟩
 
 theorem rawPositive (p : lt (num 0) h) (o : Ok s U A) (w : raw T h U A j x)
@@ -78,8 +78,8 @@ theorem rawFamily (p : lt (num 0) h) (o : Ok s U A) :
     Relative.Family (slots T p) U (fun j x => raw T h U A j x ∧ Ok s (T.action j U) x) := by
   refine ⟨sectionDef T p U A,fun w => ⟨w.1.1,w.1.2.1,w.2⟩,?_,?_⟩
   · intro j k x _ r e w
-    refine ⟨rawCongr p o r e w.1,?_⟩
-    rw [← e U (le_refl _)]
+    refine ⟨rawCongr p o r e.atCoord w.1,?_⟩
+    rw [← e.top]
     exact w.2
   · intro j q k x r c e w
     refine ⟨rawPositive p o w.1 r e c,?_⟩

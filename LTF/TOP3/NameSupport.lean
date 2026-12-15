@@ -10,9 +10,10 @@ open LTF.E.Coded.PAQuery (Act Table)
 open LTF.H6.Names (ord bag mem mem_ord mem_bag)
 variable {M : Type} [Ops M] [IsPA M] {s t h u j k i n x y : M} {T : Table s t}
 
-theorem localSlots (T : Table s t) (p : lt (num 0) h) : Relative.Local (slots T p) := by
-  constructor
-  intro u x j k o a b m e
+theorem samePush (T : Table s t) (p : lt (num 0) h)
+    (o : (slots T p).ok u x) (a : Row T h j) (b : Row T h k)
+    (m : lt (T.action j u) s) (e : ∀ i, le i u → T.action j i = T.action k i) :
+    (slots T p).push j x = (slots T p).push k x := by
   change Ok s u x at o
   let R := fun i z => lt i u ∧ i = z
   have dr : Definable₂ R := by
@@ -26,6 +27,9 @@ theorem localSlots (T : Table s t) (p : lt (num 0) h) : Relative.Local (slots T 
   rintro i _ z ⟨l,rfl⟩ w
   obtain ⟨g,f,d⟩ := (T.graph a.small _ _).mp w
   exact (T.graph b.small _ _).mpr ⟨g,f,(e i (le_of_lt l)).symm.trans d⟩
+
+theorem localSlots (T : Table s t) (p : lt (num 0) h) : Relative.Local (slots T p) :=
+  Relative.Local.ofPointwise (fun o a b m => samePush T p o a b m)
 
 theorem supported (o : Ok s u y) (w : mem x y) :
     Ok s u x ∨ ∃ i k, x = ord i k ∧ lt i u := by

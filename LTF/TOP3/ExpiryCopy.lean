@@ -72,8 +72,8 @@ theorem copyFamily (p : Env.Finite P b) (f : Family P E J) (l : le U E) (n : M) 
     exact ⟨(f.small t).1,(f.small t).2.1,o.unpack.2.2.1⟩
   congr := by
     rintro j k z w v e ⟨r,x,W,t,c,o,m⟩
-    rw [e U l] at c
-    rw [e E (le_refl _)] at o m
+    rw [e.atCoord U l] at c
+    rw [e.top] at o m
     exact ⟨r,x,W,f.congr w v e t,c,o,m⟩
   move := by
     rintro j q k z w c low ⟨r,x,W,t,b,o,m⟩

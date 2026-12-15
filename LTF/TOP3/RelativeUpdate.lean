@@ -17,7 +17,7 @@ theorem localEnv (p : Env.Finite P b) (z : Local P) (d : M) :
   intro u e j k g w a sm agree
   change Env.Good P d b u e at g
   have sk := sm
-  rw [agree u (le_refl _)] at sk
+  rw [agree.top] at sk
   apply (Env.valid p g w sm).agree (Env.valid p g a sk)
   intro i x t
   obtain ⟨_,_,y,m,rfl⟩ := ((Env.acts p d j e).2 i x).mp t
@@ -55,7 +55,7 @@ theorem updateFamily (l : Local P) (g : Front s h H F)
     rintro j k x w v eq ⟨_,f,rfl,o,m,bj⟩
     have low := g.mono (zero_le _) (le_refl _)
     have eg := (localEnv p l d).congr old w v
-      (lt_of_le_of_lt (T.act_mono low) bj.2.1) (fun i hi => eq i (le_trans hi low))
+      (lt_of_le_of_lt (T.act_mono low) bj.2.1) (eq.cut low)
     exact ⟨_,f,eg.symm,o,m,a.congr w v eq bj⟩
   move := by
     rintro j q k x w c sm ⟨_,f,rfl,o,m,bj⟩

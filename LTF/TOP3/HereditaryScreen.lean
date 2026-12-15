@@ -44,9 +44,9 @@ theorem restrict (p : Env.Finite P b) (r : Rows P raw) (z : Relative.Local P)
   apply g.screen _ (sectionDef p r _ _)
   · rintro j k x w v eq ⟨_,sm,test⟩
     refine ⟨v,?_,?_⟩
-    · rw [← eq _ l]
+    · rw [← eq.atCoord _ l]
       exact sm
-    rw [← eq _ l,← z.congr o w v sm (fun i hi => eq i (le_trans hi l))]
+    rw [← eq.atCoord _ l,← z.congr o w v sm (eq.cut l)]
     exact test
   rintro j q k x w t m ⟨v,sm,test⟩
   have lim := lt_of_le_of_lt (T.act_mono l) m

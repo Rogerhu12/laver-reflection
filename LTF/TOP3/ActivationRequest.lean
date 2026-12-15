@@ -45,7 +45,7 @@ theorem Written.requests (a : Written P raw rank b e) (p : Env.Finite P b)
     rintro j q k x _ u row z lim rfl t
     obtain ⟨_,_,⟨_,rfl⟩,_,o⟩ := small j x t
     have hq := lim
-    rw [← z.2,row.2.2.2] at hq
+    rw [← z.2,row.2.2.2.action] at hq
     exact move _ _ _ _ _ _ row z lim (a.move p o row.1 hq) t
   have f : Relative.Family P U (Read s b c) :=
     Relative.family_iff.mpr ⟨small,agree,trans⟩
