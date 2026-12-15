@@ -46,7 +46,7 @@ theorem Payload.low (a : Payload g p d f u E j z) :
   obtain ⟨_,_,_,_,_,m⟩ := a
   exact m.ok
 
-variable (g : Graded P raw rank s) (p : Env.Finite P b) (m : Margin T h d f u E)
+variable (g p) (m : Margin T h d f u E)
 include m
 
 theorem payloadFamily :
