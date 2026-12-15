@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeStages
 
 namespace LTF.CHOICE.Base
@@ -7,9 +8,9 @@ variable {a b c i j x y z u v t V W f g : X}
 
 theorem rankOrd (x : X) : Ordinal r (B.rank x) := by
   let P := fun x => ∀ y, B.rank x = y → Ordinal r y
-  have d : Pure r id P := by
+  have d : TypedPure r id P := by
     unfold P
-    apply Pure.all
+    apply TypedPure.all
     exact .imp (B.rankDef (.wk .root) .top) (ordinalPure .top)
   suffices P x from this _ rfl
   apply B.induct d
@@ -42,14 +43,14 @@ theorem rankBound (h : Ordinal r a) (x : X) :
 theorem memStage (h : Ordinal r a) (x : X) :
     r x (B.stage a) ↔ r (B.rank x) a := by
   let P := fun t => ∀ b u v, Ordinal r b → B.rank t = u → B.stage b = v → (r t v ↔ r u b)
-  have d : Pure r id P := by
+  have d : TypedPure r id P := by
     unfold P
-    apply Pure.all
-    apply Pure.all
-    apply Pure.all
-    apply Pure.imp (ordinalPure (.wk (.wk .top)))
-    apply Pure.imp (B.rankDef (.wk (.wk (.wk .root))) (.wk .top))
-    apply Pure.imp (B.stageDef (.wk (.wk .top)) .top)
+    apply TypedPure.all
+    apply TypedPure.all
+    apply TypedPure.all
+    apply TypedPure.imp (ordinalPure (.wk (.wk .top)))
+    apply TypedPure.imp (B.rankDef (.wk (.wk (.wk .root))) (.wk .top))
+    apply TypedPure.imp (B.stageDef (.wk (.wk .top)) .top)
     exact .iff' (.mem (.wk (.wk (.wk .root))) .top) (.mem (.wk .top) (.wk (.wk .top)))
   suffices P x from this a _ _ h rfl rfl
   apply B.induct d
@@ -81,7 +82,7 @@ theorem height (h : Ordinal r a) : B.rank (B.stage a) = a := by
 
 theorem rankOrdinal (h : Ordinal r a) : B.rank a = a := by
   let P := fun x => Ordinal r x → B.rank x = x
-  have d : Pure r id P := .imp (ordinalPure .root) (B.rankDef .root .root)
+  have d : TypedPure r id P := .imp (ordinalPure .root) (B.rankDef .root .root)
   suffices P a from this h
   apply B.induct d
   intro x prev ord

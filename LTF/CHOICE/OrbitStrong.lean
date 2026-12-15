@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Orbit
 
 namespace LTF.CHOICE
@@ -9,31 +10,31 @@ def StrongAt {r : X → X → Prop} (B : Base r) (a : X) :=
 
 theorem regularFormula {r : X → X → Prop} :
     Poset.Binary r (Collapse.RegularOn r) := by
-  intro Γ x d hx hd
+  intro Γ instScope x d hx hd
   unfold Collapse.RegularOn
-  apply Pure.all
-  apply Pure.imp (Collapse.mapsPure .top (.wk hx) (.wk hd))
-  apply Pure.ex
-  apply Pure.both (.mem .top (.wk (.wk hd)))
-  apply Pure.all
-  apply Pure.all
-  exact .imp (Pure.reads (.wk (.wk (.wk .top))) (.wk .top) .top)
+  apply TypedPure.all
+  apply TypedPure.imp (Collapse.mapsPure .top (.wk hx) (.wk hd))
+  apply TypedPure.ex
+  apply TypedPure.both (.mem .top (.wk (.wk hd)))
+  apply TypedPure.all
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.wk (.wk (.wk .top))) (.wk .top) .top)
     (.mem .top (.wk (.wk .top)))
 
-theorem strongFormula {r : X → X → Prop} (B : Base r) : Pure r id (StrongAt B) := by
+theorem strongFormula {r : X → X → Prop} (B : Base r) : TypedPure r id (StrongAt B) := by
   unfold StrongAt
-  apply Pure.both
+  apply TypedPure.both
   · unfold Limit
-    apply Pure.both (Base.ordinalPure .root)
+    apply TypedPure.both (Base.ordinalPure .root)
     unfold EmptyAt
-    g_pure
+    scope_pure
   have h (a : X) : (∀ x, r x (B.stage a) → Collapse.RegularOn r x a) ↔
       ∀ u, B.stage a = u → ∀ x, r x u → Collapse.RegularOn r x a :=
     ⟨fun h _ e => e ▸ h,fun h => h _ rfl⟩
   simp only [h]
-  apply Pure.all
-  apply Pure.imp (B.stageDef (.wk .root) .top)
-  apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.imp (B.stageDef (.wk .root) .top)
+  apply TypedPure.all
   exact .imp (.mem .top (.wk .top)) (regularFormula .top (.wk (.wk .root)))
 
 namespace Orbit
@@ -48,8 +49,8 @@ theorem strong (h : le i d) : StrongAt O.D.base (O.point i) := by
 
 theorem grows (h : lt i d) : w.mem (O.point i) (O.point (S i)) := by
   let Q := fun x => ∃ y, Reads w.mem O.f x y ∧ w.mem x y
-  have q : Pure w.mem id Q :=
-    .ex (.both (Pure.reads (.param _) (.wk .root) .top) (.mem (.wk .root) .top))
+  have q : TypedPure w.mem id Q :=
+    .ex (.both (TypedPure.reads (.param _) (.wk .root) .top) (.mem (.wk .root) .top))
   have b : Q O.start.val := ⟨_,O.E.graph O.start,O.first.above⟩
   have s (n : M) (m : lt n d) (old : Q (O.point n)) : Q (O.point (S n)) := by
     obtain ⟨z,r,t⟩ := old
@@ -64,8 +65,8 @@ theorem grows (h : lt i d) : w.mem (O.point i) (O.point (S i)) := by
 
 theorem ascending (l : lt i j) (h : le j d) : w.mem (O.point i) (O.point j) := by
   let T := fun u => ∃ x, Reads w.mem O.u u x ∧ w.mem (O.point i) x
-  have pure : Pure w.mem id T :=
-    .ex (.both (Pure.reads (.param _) (.wk .root) .top) (.mem (.param _) .top))
+  have pure : TypedPure w.mem id T :=
+    .ex (.both (TypedPure.reads (.param _) (.wk .root) .top) (.mem (.param _) .top))
   obtain ⟨a,g⟩ := O.D.base.sep _ pure (k.number (S d))
   have copy := w.numberCopy k (TOP3.Critical.adjoin O.D.base.rows)
   have test (n : M) (m : le n d) :

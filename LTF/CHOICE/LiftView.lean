@@ -26,7 +26,7 @@ theorem view (S : Base r) (image gate : X) :
   obtain ⟨s,g⟩ := B.pool
   obtain ⟨t,d⟩ := B.sets.rows.two c c
   have p : Formula r (fun _ x => x = c) := by
-    intro Δ i x _ hx
+    intro Δ instScope i x _ hx
     exact .eq hx (.param c)
   obtain ⟨cuts,_,v⟩ := B.sets.pack p D.tail t
   let N : Network P := ⟨image,bases,orders,cuts,gate⟩

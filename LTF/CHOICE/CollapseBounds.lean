@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseEval
 
 /-! Bounding all uniquely decided values at once. A condition
@@ -10,11 +11,11 @@ def Solves (r : X → X → Prop) (D : X → X → X → Prop) (d x p y : X) :=
   r y d ∧ D y p x ∧ ∀ z, r z d → D z p x → z = y
 
 theorem solvesDef (dp : Relation r D) (d : X) : Relation r (Solves r D d) := by
-  intro Γ x p y hx hp hy
+  intro Γ instScope x p y hx hp hy
   unfold Solves
-  apply Pure.both (.mem hy (.param d))
-  apply Pure.both (dp hy hp hx)
-  apply Pure.all
+  apply TypedPure.both (.mem hy (.param d))
+  apply TypedPure.both (dp hy hp hx)
+  apply TypedPure.all
   exact .imp (.mem .top (.param d))
     (.imp (dp .top (.wk hp) (.wk hx)) (.eq .top (.wk hy)))
 
@@ -23,9 +24,9 @@ theorem solveBound (S : Sets r) (lim : Limit r d)
     ∃ b, r b d ∧ ∀ x, r x U → ∀ p, r p K → ∀ y, Solves r D d x p y → r y b := by
   let R := fun x y => ∃ p, r p K ∧ Solves r D d x p y
   have dr : Formula r R := by
-    intro Γ x y hx hy
+    intro Γ instScope x y hx hy
     unfold R
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (.mem .top (.param K)) (solvesDef dp d (.wk hx) .top (.wk hy))
   have point (x p) : ∃ b, r b d ∧ Bounds r (Solves r D d x) p b := by
     by_cases hit : ∃ y, Solves r D d x p y
@@ -38,7 +39,7 @@ theorem solveBound (S : Sets r) (lim : Limit r d)
     exact ⟨i,m,fun y q => (hit ⟨y,q⟩).elim⟩
   have each (x) (_ : r x U) : ∃ b, r b d ∧ Bounds r R x b := by
     have pureX : Formula r (Solves r D d x) := by
-      intro Γ p y hp hy
+      intro Γ instScope p y hp hy
       exact solvesDef dp d (.param x) hp hy
     obtain ⟨b,mb,h⟩ := rk.sections S lim.1 pureX (fun p _ => point x p)
     exact ⟨b,mb,fun y ⟨p,m,e⟩ => h p m y e⟩
@@ -57,8 +58,8 @@ theorem preserveOn (lim : Limit r d) (rp : RegularOn r P.base d)
     RegularOn C.mem A (C.check B d) := by
   intro f m
   have dp : Formula C.mem (fun i x => Reads C.mem f x i) := by
-    intro Γ i x hi hx
-    exact Pure.reads (.param f) hx hi
+    intro Γ instScope i x hi hx
+    exact TypedPure.reads (.param f) hx hi
   obtain ⟨D,e,_,h⟩ := observeNames C B dp
   obtain ⟨b,mb,k⟩ := solveBound B.toSets lim rp ru e
   refine ⟨C.check B b,((C.initial B).edge _ _).mp mb,?_⟩

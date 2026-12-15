@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseRecursion
 
 /-! Selection is performed in a well-order belonging to the model.
@@ -15,13 +16,13 @@ def Select (r : X → X → Prop) (K W : X) (R : X → X → Prop) (t x : X) :=
   r x K ∧ R t x ∧ ∀ y, r y K → R t y → ¬ Reads r W y x
 
 theorem selectFormula (dp : Formula r R) (K W : X) : Formula r (Select r K W R) := by
-  intro Γ t x ht hx
+  intro Γ instScope t x ht hx
   unfold Select
-  apply Pure.both (.mem hx (.param K))
-  apply Pure.both (dp ht hx)
-  apply Pure.all
+  apply TypedPure.both (.mem hx (.param K))
+  apply TypedPure.both (dp ht hx)
+  apply TypedPure.all
   exact .imp (.mem .top (.param K)) (.imp (dp (.wk ht) .top)
-    (.neg (Pure.reads (.param W) .top (.wk hx))))
+    (.neg (TypedPure.reads (.param W) .top (.wk hx))))
 
 theorem WellOrdered.det (o : WellOrdered r K W) (R : X → X → Prop) :
     Determinate (Select r K W R) := by
@@ -61,8 +62,8 @@ theorem WellOrdered.solve (o : WellOrdered r K W) (S : Sets r) (ord : Ordinal r 
   exact (stop x hx q).elim
 
 theorem readFormula (r : X → X → Prop) (A : X) : Formula r (Reads r A) := by
-  intro Γ t x ht hx
-  exact Pure.reads (.param A) ht hx
+  intro Γ instScope t x ht hx
+  exact TypedPure.reads (.param A) ht hx
 
 theorem WellOrdered.rule (o : WellOrdered r K W) (S : Sets r) (ord : Ordinal r d)
     {A : X} (serial : Serial r d K (Reads r A)) : ∃ f, Solution r d K (Reads r A) f :=

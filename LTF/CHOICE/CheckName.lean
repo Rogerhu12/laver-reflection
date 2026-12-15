@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Recursion
 
 /-! Canonical check names are computed in the ground. The graph of
@@ -12,21 +13,21 @@ def CheckEntry (x f u : X) :=
 def CheckStep (x f y : X) :=
   ∀ u, r u y ↔ P.CheckEntry x f u
 
-theorem entryPure {Γ : Type} {x f u : Γ → X} (hx : Var id x) (hf : Var id f) (hu : Var id u) :
-    Pure r id (fun e => P.CheckEntry (x e) (f e) (u e)) := by
+theorem entryPure {Γ : Type} [Scope X Γ] {x f u : Γ → X} (hx : SlotVar id x) (hf : SlotVar id f) (hu : SlotVar id u) :
+    TypedPure r id (fun e => P.CheckEntry (x e) (f e) (u e)) := by
   unfold CheckEntry
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk (.wk .top)) (.wk (.wk (.wk hx))))
-    (.both (Pure.reads (.wk (.wk (.wk hf))) (.wk (.wk .top)) (.wk .top))
+    (.both (TypedPure.reads (.wk (.wk (.wk hf))) (.wk (.wk .top)) (.wk .top))
       (.both (.mem .top (.param P.base))
-        (Pure.op (.wk .top) .top (.wk (.wk (.wk hu))))))
+        (TypedPure.op (.wk .top) .top (.wk (.wk (.wk hu))))))
 
 theorem checkPure : Formula₃ r P.CheckStep := by
-  intro Γ x f y hx hf hy
+  intro Γ instScope x f y hx hf hy
   unfold CheckStep
-  apply Pure.all
+  apply TypedPure.all
   exact .iff' (.mem .top (.wk hy)) (P.entryPure (.wk hx) (.wk hf) .top)
 
 include B in

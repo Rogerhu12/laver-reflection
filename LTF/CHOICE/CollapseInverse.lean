@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseSelect
 import LTF.CHOICE.CollapseRange
 
@@ -14,18 +15,18 @@ def CoverCode (r : X → X → Prop) (m h q z x : X) :=
 
 theorem coverFormula (r : X → X → Prop) (m h q : X) :
     Formula r (CoverCode r m h q) := by
-  intro Γ z x hz hx
+  intro Γ instScope z x hz hx
   unfold CoverCode
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.param m) (.wk (.wk (.wk (.wk .top)))) (.wk (.wk .top)))
-    (.both (Pure.reads (.param h) (.wk (.wk (.wk (.wk .top)))) (.wk (.wk (.wk .top))))
-      (.both (Pure.reads (.wk (.wk (.wk .top))) (.wk (.wk (.wk (.wk (.wk hx))))) (.wk .top))
-        (.both (Pure.op (.wk (.wk .top)) (.wk .top) .top)
-          (Pure.reads (.param q) .top (.wk (.wk (.wk (.wk (.wk hz)))))))))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param m) (.wk (.wk (.wk (.wk .top)))) (.wk (.wk .top)))
+    (.both (TypedPure.reads (.param h) (.wk (.wk (.wk (.wk .top)))) (.wk (.wk (.wk .top))))
+      (.both (TypedPure.reads (.wk (.wk (.wk .top))) (.wk (.wk (.wk (.wk (.wk hx))))) (.wk .top))
+        (.both (TypedPure.op (.wk (.wk .top)) (.wk .top) .top)
+          (TypedPure.reads (.param q) .top (.wk (.wk (.wk (.wk (.wk hz)))))))))
 
 theorem Labels.single (lab : Labels r a b f h) (im : Injects r m a b)
     (iq : Injects r q K b) :

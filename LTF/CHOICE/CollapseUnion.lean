@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseRegular
 
 /-! Local closure for the partial-function collapse.  K is the
@@ -29,9 +30,9 @@ def Combined (r : X → X → Prop) (f u : X) :=
   ∀ p, r p u ↔ ∃ i t, Reads r f i t ∧ r p t
 
 theorem Sets.combine (S : Sets r) (m : MapsTo r f a P) : ∃ u, Combined r f u := by
-  have dp : Pure r id (fun t => ∃ i, Reads r f i t) := by
-    apply Pure.ex
-    exact Pure.reads (.param f) .top (.wk .root)
+  have dp : TypedPure r id (fun t => ∃ i, Reads r f i t) := by
+    apply TypedPure.ex
+    exact TypedPure.reads (.param f) .top (.wk .root)
   obtain ⟨q,c⟩ := S.sep _ dp P
   obtain ⟨u,h⟩ := S.union q
   refine ⟨u,?_⟩
@@ -58,14 +59,14 @@ def InSection (r : X → X → Prop) (f h i j : X) :=
 
 theorem sectionFormula (r : X → X → Prop) (f h : X) :
     Formula r (InSection r f h) := by
-  intro Γ i j hi hj
+  intro Γ instScope i j hi hj
   unfold InSection
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.param f) (.wk (.wk (.wk hi))) (.wk (.wk .top)))
-    (.both (Pure.reads (.param h) (.wk (.wk (.wk hj))) (.wk .top))
-      (Pure.reads (.wk (.wk .top)) (.wk .top) .top))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param f) (.wk (.wk (.wk hi))) (.wk (.wk .top)))
+    (.both (TypedPure.reads (.param h) (.wk (.wk (.wk hj))) (.wk .top))
+      (TypedPure.reads (.wk (.wk .top)) (.wk .top) .top))
 
 theorem Combined.small (e : Combined r f u) (S : Sets r) (reg : Regular r d)
     (low : r a d) (m : MapsTo r f a P)

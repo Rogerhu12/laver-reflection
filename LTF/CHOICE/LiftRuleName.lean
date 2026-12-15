@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftRun
 
 /-! Constructing the stock from the pair (carrier, order) at an
@@ -12,10 +13,10 @@ def Previous (r : X → X → Prop) (f i b g : X) :=
   ∃ z, Reads r f i z ∧ OP r b g z
 
 theorem previousFormula (r : X → X → Prop) : Four r (Previous r) := by
-  intro Δ f i b g hf hi hb hg
+  intro Δ instScope f i b g hf hi hb hg
   unfold Previous
-  apply Pure.ex
-  exact .both (Pure.reads (.wk hf) (.wk hi) .top) (Pure.op (.wk hb) (.wk hg) .top)
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.wk hf) (.wk hi) .top) (TypedPure.op (.wk hb) (.wk hg) .top)
 
 theorem Same.previous (m : Same r i f g) (a b : X) :
     Previous r f i a b ↔ Previous r g i a b :=
@@ -27,40 +28,40 @@ def TestName (r : X → X → Prop) (A : Parameters X) (levels : X)
     Reads r A.allowed i l ∧ Reads r levels i t ∧ Ladder.Level r t b n ∧ R b g (n,l,k,d)
 
 theorem levelFormula (r : X → X → Prop) : Formula₃ r (Ladder.Level r) := by
-  intro Δ t b n ht hb hn
+  intro Δ instScope t b n ht hb hn
   unfold Ladder.Level
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk hn))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk hn))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk .top) (.wk (.wk (.wk ht))))
-    (.both (.mem .top (.wk (.wk (.wk hb)))) (Pure.op (.wk .top) .top (.wk (.wk .top))))
+    (.both (.mem .top (.wk (.wk (.wk hb)))) (TypedPure.op (.wk .top) .top (.wk (.wk .top))))
 
 theorem nameFormula (A : Parameters X) (levels : X) {R : X → X → Quad X → Prop}
-    (dp : ∀ {Δ : Type} {d g : Δ → X} {f : Δ → Quad X}, Var id d → Var id g →
-      (quad X).allows f → Pure r id (fun e => R (d e) (g e) (f e))) :
+    (dp : ∀ {Δ : Type} [Scope X Δ] {d g : Δ → X} {f : Δ → Quad X}, SlotVar id d → SlotVar id g →
+      (quad X).allows f → TypedPure r id (fun e => R (d e) (g e) (f e))) :
     Formula₃ r (TestName r A levels R) := by
-  intro Δ f i n hf hi hn
+  intro Δ instScope f i n hf hi hn
   unfold TestName
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  have j := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hi)))))
-  have v := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hn)))))
-  have a := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hf)))))
-  have b : Var (id : X → X) (fun z : X × X × X × X × X × X × Δ => z.2.2.2.2.2.1) :=
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  have j := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hi)))))
+  have v := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hn)))))
+  have a := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hf)))))
+  have b : SlotVar (id : X → X) (fun z : X × X × X × X × X × X × Δ => z.2.2.2.2.2.1) :=
     .wk (.wk (.wk (.wk (.wk .top))))
-  have g : Var (id : X → X) (fun z : X × X × X × X × X × X × Δ => z.2.2.2.2.1) :=
+  have g : SlotVar (id : X → X) (fun z : X × X × X × X × X × X × Δ => z.2.2.2.2.1) :=
     .wk (.wk (.wk (.wk .top)))
-  apply Pure.both (previousFormula r a j b g)
-  apply Pure.both (Pure.reads (.param A.sizes) j (.wk (.wk (.wk .top))))
-  apply Pure.both (Pure.reads (.param A.keys) j (.wk (.wk .top)))
-  apply Pure.both (Pure.reads (.param A.allowed) j (.wk .top))
-  apply Pure.both (Pure.reads (.param levels) j .top)
-  apply Pure.both (levelFormula r .top b v)
+  apply TypedPure.both (previousFormula r a j b g)
+  apply TypedPure.both (TypedPure.reads (.param A.sizes) j (.wk (.wk (.wk .top))))
+  apply TypedPure.both (TypedPure.reads (.param A.keys) j (.wk (.wk .top)))
+  apply TypedPure.both (TypedPure.reads (.param A.allowed) j (.wk .top))
+  apply TypedPure.both (TypedPure.reads (.param levels) j .top)
+  apply TypedPure.both (levelFormula r .top b v)
   exact dp (f := fun z => (n z.2.2.2.2.2.2,z.2.1,z.2.2.1,z.2.2.2.1)) b g
     ⟨v,.wk .top,.wk (.wk .top),.wk (.wk (.wk .top))⟩
 

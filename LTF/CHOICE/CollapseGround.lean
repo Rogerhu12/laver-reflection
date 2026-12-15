@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Ground
 import LTF.CHOICE.CollapseColumn
 import LTF.CHOICE.CollapsePure
@@ -26,9 +27,9 @@ theorem Sets.poset (S : Sets r) (d K L : X) :
     exact S.pairEq op pair ▸ m
   let R := fun x y => ∀ z, r z y → r z x
   have dp : Formula r R := by
-    intro Γ x y hx hy
+    intro Γ instScope x y hx hy
     unfold R
-    apply Pure.all
+    apply TypedPure.all
     exact .imp (.mem .top (.wk hy)) (.mem .top (.wk hx))
   obtain ⟨graph,_,read⟩ := S.pack dp base base
   have refl (x) (m : r x base) := (read x x).mpr ⟨m,m,fun _ e => e⟩
@@ -79,12 +80,12 @@ theorem Presents.column (h : Presents r d K L P) (S : Sets r)
     (reg : Regular r d) (keys : Product r d v K) (mj : r j v)
     (allowed : ∀ i k, r i d → OP r i j k → Reads r L k y)
     {H : P.Cond → Prop} (g : P.Ground H) : ∃ i, r i d ∧ InColumn P H j i y := by
-  have dp : Pure r id (ColumnHit r j y) := by
+  have dp : TypedPure r id (ColumnHit r j y) := by
     unfold ColumnHit
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.op (.wk .top) (.param j) .top)
-      (Pure.reads (.wk (.wk .root)) .top (.param y))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.op (.wk .top) (.param j) .top)
+      (TypedPure.reads (.wk (.wk .root)) .top (.param y))
   obtain ⟨p,mp⟩ := g.inhabited
   obtain ⟨q,mq,i,k,op,e⟩ := g.meets (S.sep _ dp) mp (h.dense S reg keys mj allowed p)
   have mk := ((h.carrier q.val).mp q.property).key k ⟨y,e⟩

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapsePath
 
 /-! Deterministic paths agree on common indices, by separation
@@ -8,46 +9,46 @@ variable {X : Type} {r R : X → X → Prop} {f g d K i x y : X}
 
 def Determinate (R : X → X → Prop) := ∀ t x y, R t x → R t y → x = y
 
-theorem pathPure {Γ : Type} {u : Γ → X} (dp : Formula r R) (d K : X) (v : Var id u) :
-    Pure r id (fun z => Path r R d K (u z)) := by
+theorem pathPure {Γ : Type} [Scope X Γ] {u : Γ → X} (dp : Formula r R) (d K : X) (v : SlotVar id u) :
+    TypedPure r id (fun z => Path r R d K (u z)) := by
   unfold Path Follows
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.imp (.mem .top (.wk v))
-    apply Pure.ex
-    apply Pure.ex
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.imp (.mem .top (.wk v))
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param d)) (.both (.mem .top (.param K))
-      (Pure.op (.wk .top) .top (.wk (.wk .top))))
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.all
-    apply Pure.all
-    exact .imp (Pure.reads (.wk (.wk (.wk v))) (.wk (.wk .top)) (.wk .top))
-      (.imp (Pure.reads (.wk (.wk (.wk v))) (.wk (.wk .top)) .top) (.eq (.wk .top) .top))
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.all
-    apply Pure.imp (Pure.reads (.wk (.wk v)) (.wk .top) .top)
-    apply Pure.all
-    apply Pure.imp (.mem .top (.wk (.wk .top)))
-    apply Pure.ex
-    exact Pure.reads (.wk (.wk (.wk (.wk v)))) (.wk .top) .top
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk (.wk v)) (.wk .top) .top)
-  apply Pure.ex
+      (TypedPure.op (.wk .top) .top (.wk (.wk .top))))
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.all
+    apply TypedPure.all
+    exact .imp (TypedPure.reads (.wk (.wk (.wk v))) (.wk (.wk .top)) (.wk .top))
+      (.imp (TypedPure.reads (.wk (.wk (.wk v))) (.wk (.wk .top)) .top) (.eq (.wk .top) .top))
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.all
+    apply TypedPure.imp (TypedPure.reads (.wk (.wk v)) (.wk .top) .top)
+    apply TypedPure.all
+    apply TypedPure.imp (.mem .top (.wk (.wk .top)))
+    apply TypedPure.ex
+    exact TypedPure.reads (.wk (.wk (.wk (.wk v)))) (.wk .top) .top
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk (.wk v)) (.wk .top) .top)
+  apply TypedPure.ex
   exact .both (historyPure (.wk (.wk (.wk v))) (.wk (.wk .top)) .top) (dp .top (.wk .top))
 
 theorem Path.agree (p : Path r R d K f) (q : Path r R d K g)
     (S : Sets r) (ord : Ordinal r d) (one : Determinate R)
     (e : Reads r f i x) (h : Reads r g i y) : x = y := by
   let A := fun i => ∃ x y, Reads r f i x ∧ Reads r g i y ∧ ¬ x = y
-  have dp : Pure r id A := by
+  have dp : TypedPure r id A := by
     unfold A
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.reads (.param f) (.wk (.wk .root)) (.wk .top))
-      (.both (Pure.reads (.param g) (.wk (.wk .root)) .top) (.neg (.eq (.wk .top) .top)))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param f) (.wk (.wk .root)) (.wk .top))
+      (.both (TypedPure.reads (.param g) (.wk (.wk .root)) .top) (.neg (.eq (.wk .top) .top)))
   apply Classical.byContradiction
   intro bad
   obtain ⟨k,_,⟨a,b,ea,eb,ne⟩,first⟩ :=
@@ -74,9 +75,9 @@ theorem Sets.longest (S : Sets r) (ord : Ordinal r d) (dp : Formula r R)
   obtain ⟨t,md,mk,cl⟩ := S.rows.common d K
   obtain ⟨box,cover⟩ := S.rows.box t
   let A := fun p => ∃ f, Path r R d K f ∧ r p f
-  have da : Pure r id A := by
+  have da : TypedPure r id A := by
     unfold A
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (pathPure dp d K .top) (.mem (.wk .root) .top)
   obtain ⟨u,h⟩ := S.sep A da box
   have incl (f) (p : Path r R d K f) (z) (m : r z f) : r z u := by

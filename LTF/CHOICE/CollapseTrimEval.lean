@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseNormalize
 
 /-! Evaluation after trimming depends only on the trace of the
@@ -10,11 +11,11 @@ theorem trimEval (B : Base r) (cut : ∀ p, r p F ↔ r p A ∧ r p G) (x : X) :
     val B F x = val B G (clean B A x) := by
   let Q := fun a => ∃ b y z, clean B A a = b ∧ val B F a = y ∧ val B G b = z ∧ ¬ y = z
   have dp : Unary r Q := by
-    intro Γ u hu
+    intro Γ instScope u hu
     unfold Q
-    apply Pure.ex
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (cleanDef B A (.wk (.wk (.wk hu))) (.wk (.wk .top)))
       (.both (valDef B F (.wk (.wk (.wk hu))) (.wk .top))
         (.both (valDef B G (.wk (.wk .top)) .top) (.neg (.eq (.wk .top) .top))))

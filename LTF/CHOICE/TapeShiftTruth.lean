@@ -1,3 +1,4 @@
+import LTF.CHOICE.TapeSeparation
 import LTF.CHOICE.TapeShiftCodes
 
 namespace LTF.CHOICE.Shift
@@ -75,9 +76,8 @@ theorem internal : Internal.Elementary r (internalForms r) ω e V.val (h V).val 
   refine ⟨d.map,?_⟩
   intro n m
   have nat := (d.nums _).mp m
-  obtain ⟨F,g⟩ := languageOfComprehension (d.small.generated nat) d.base.sep
-  obtain ⟨S,u⟩ := fullTableOfPowers g (fun {_ _} => d.base.ext _ _)
-    d.base.rows d.base.power d.base.sep V.val
+  obtain ⟨F,g⟩ := d.base.hasLanguage (d.small.generated nat)
+  obtain ⟨S,u⟩ := d.base.hasTruth g V.val
   let N : Point r A := ⟨n,d.src.natural nat⟩
   let K : Point r A := ⟨F,g.inStage (d.small.generated nat) d.src V.property⟩
   let T : Point r A := ⟨S,u.1.inStage d.left (Scheme.stageIff.mpr d.source)

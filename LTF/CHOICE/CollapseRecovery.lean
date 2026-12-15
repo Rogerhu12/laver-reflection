@@ -21,7 +21,7 @@ theorem noNew (ord : Ordinal r d) (dc : Collapse.DC r d)
     exact ⟨p,hp,y,my,q⟩
   obtain ⟨p,hp,decided⟩ := dc.resolve B.toSets ord cl dp ho C.gen total
   have graph : Collapse.Formula r (fun i y => D i p.val y) := by
-    intro Γ i y hi hy
+    intro Γ instScope i y hi hy
     exact dp hi (.param p.val) hy
   have eq : ∀ i, r i d → ∀ x y, r x K → r y K → D i p.val x → D i p.val y → x = y := by
     intro i _ x y _ _ e q

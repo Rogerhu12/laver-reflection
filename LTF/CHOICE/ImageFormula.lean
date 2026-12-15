@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.TOP3.Instance
 import LTF.G.Pure
 
@@ -6,7 +7,7 @@ is represented by an ordinary formula. The finite set of parameter
 slots is disjoint from all active binders. -/
 namespace LTF.CHOICE
 open G B.Fm
-variable {X Y Γ : Type}
+variable {X Y Γ : Type} [Scope Y Γ]
 
 def Elementary (r : X → X → Prop) (s : Y → Y → Prop) (f : X → Y) :=
   ∀ (a : Nat → X) (p : B.Fm), Holds r a p ↔ Holds s (fun i => f (a i)) p
@@ -19,7 +20,7 @@ def Fill (f : X → Y) (m k : Nat) (a : Nat → X) (b : Nat → Y) :=
   ∀ i, m ≤ i → i < k → b i = f (a i)
 
 def Slots (f : X → Y) (n : Nat) (L : Γ → (Nat → Y) → Prop) :=
-  ∀ v : Γ → Y, Var f v → (∃ x, ∀ z, v z = f x) ∨
+  ∀ v : Γ → Y, SlotVar f v → (∃ x, ∀ z, v z = f x) ∨
     ∃ i, i < n ∧ ∀ z b, L z b → b i = v z
 
 def Stable (n : Nat) (L : Γ → (Nat → Y) → Prop) :=
@@ -30,7 +31,7 @@ def Bind (n : Nat) (L : Γ → (Nat → Y) → Prop) (z : Y × Γ) (b : Nat → 
 
 theorem Slots.bind (h : Slots f n L) : Slots f (n+1) (Bind n L) := by
   intro v d
-  cases d with
+  cases SlotVar.extended d with
   | param x => exact .inl ⟨x,fun _ => rfl⟩
   | top => exact .inr ⟨n,Nat.lt_succ_self _,fun _ _ t => t.1⟩
   | wk t =>
@@ -47,13 +48,13 @@ def Express (s : Y → Y → Prop) (f : X → Y) (n : Nat)
   ∀ m, n ≤ m → ∃ k, m ≤ k ∧ ∃ (a : Nat → X) (p : B.Fm),
     ∀ z b, L z b → Fill f m k a b → (Holds s b p ↔ P z)
 
-theorem position (x₀ : X) (h : Slots f n L) {v : Γ → Y} (d : Var f v) (m : Nat) :
+theorem position (x₀ : X) (h : Slots f n L) {v : Γ → Y} (d : SlotVar f v) (m : Nat) :
     ∃ i x, ∀ z b, L z b → b m = f x → b i = v z := by
   rcases h v d with ⟨x,g⟩|⟨i,_,g⟩
   · exact ⟨m,x,fun z _ _ t => t.trans (g z).symm⟩
   exact ⟨i,x₀,fun z b h _ => g z b h⟩
 
-theorem atomic (x₀ : X) (h : Slots f n L) {u v : Γ → Y} (a : Var f u) (b : Var f v)
+theorem atomic (x₀ : X) (h : Slots f n L) {u v : Γ → Y} (a : SlotVar f u) (b : SlotVar f v)
     (R : Y → Y → Prop) (p : Nat → Nat → B.Fm)
     (c : ∀ i j g, Holds s g (p i j) ↔ R (g i) (g j)) :
     Express s f n L (fun z => R (u z) (v z)) := by

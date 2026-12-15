@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftSampleOrder
 
 /-! Index coordinate values by check names for sequence positions.
@@ -21,19 +22,19 @@ def LabelAt (W : Samples π μ) (N : Network P) (S : Base r) (Q : Poset r) (i t 
 
 theorem labelFormula (W : Samples π μ) (N : Network P) (S : Base r) (Q : Poset r) (i : X) :
     Formula₃ r (W.LabelAt N S Q i) := by
-  intro Γ t a n ht ha hn
+  intro Γ instScope t a n ht ha hn
   unfold LabelAt
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (Network.pathFormula (r := r) N.cuts (.param i)
       (.wk (.wk (.wk (.wk ht)))) (.wk (.wk (.wk .top))))
     (.both (.mem (.wk (.wk .top)) (.param P.base))
-      (.both (Pure.reads (.param P.graph) (.wk (.wk (.wk .top))) (.wk (.wk .top)))
+      (.both (TypedPure.reads (.param P.graph) (.wk (.wk (.wk .top))) (.wk (.wk .top)))
         (.both (W.formula .top (.wk (.wk .top)) (.wk .top))
           (.both (Q.checkDef S .top (.wk (.wk (.wk (.wk ha)))))
-            (Pure.reads (.wk .top) (.param i) (.wk (.wk (.wk (.wk hn)))))))))
+            (TypedPure.reads (.wk .top) (.param i) (.wk (.wk (.wk (.wk hn)))))))))
 
 theorem labels (W : Samples π μ) (S : Base r) (C : Q.Context J) (h : Route N i ρ) :
     ∃ f : C.Universe, ∀ u v, Reads C.mem f u v ↔

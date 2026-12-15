@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Ground
 import LTF.CHOICE.LiftTruth
 
@@ -10,7 +11,7 @@ open LTF.G
 variable {X : Type} {r : X → X → Prop} {P Q : Poset r}
   {π : Projection P.order Q.order} {G : Q.Cond → Prop}
 
-theorem groundSaturated (h : Q.Ground G) (sep : Comprehension r) :
+theorem groundSaturated (h : Q.Ground G) (sep : CutsFor r) :
     Saturated Q.order G := by
   refine ⟨h.toFilter,?_⟩
   intro p q m d
@@ -25,13 +26,13 @@ theorem groundSaturated (h : Q.Ground G) (sep : Comprehension r) :
 def Stored (π : Projection P.order Q.order) (graph : X) :=
   ∀ p : Q.Cond, ∀ x, Reads r graph p.val x ↔ (π.down p).val = x
 
-private theorem pullback (u a : X) (sep : Comprehension r) :
+private theorem pullback (u a : X) (sep : CutsFor r) :
     Slice r (fun p => ∃ x, Reads r u p x ∧ r x a) := by
   apply sep
-  apply Pure.ex
-  exact .both (Pure.reads (.param u) (.wk .root) .top) (.mem .top (.param a))
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param u) (.wk .root) .top) (.mem .top (.param a))
 
-theorem groundProject (h : Q.Ground G) (sep : Comprehension r)
+theorem groundProject (h : Q.Ground G) (sep : CutsFor r)
     {graph : X} (e : Stored π graph) : P.Ground (π.project G) := by
   refine ⟨π.filter h.toFilter,?_⟩
   rintro a p ⟨q,b,c⟩ d
@@ -43,7 +44,7 @@ theorem groundProject (h : Q.Ground G) (sep : Comprehension r)
   obtain ⟨t,u,x,v,w⟩ := h.meets (pullback graph a sep) b dense
   exact ⟨π.down t,⟨t,u,P.order.refl _⟩,by rw [(e t x).mp v]; exact w⟩
 
-theorem groundLift (h : Q.Ground G) (sep : Comprehension r)
+theorem groundLift (h : Q.Ground G) (sep : CutsFor r)
     {graph : X} (e : Stored π graph) {j : P.Cond → Q.Cond} {q : Q.Cond}
     (a : Aligned π j q) (b : G q) :
     P.Ground (π.project G) ∧ ∀ p, π.project G p → G (j p) :=
@@ -66,8 +67,8 @@ def modelIndex (a : X) (f : Foundation r) : Index {i : X // r i a} where
     intro k l
     exact Classical.byContradiction (fun z => m _ l ((h _).mpr ⟨k,rfl,z⟩))
 
-theorem internalOfPure (a : X) (f : Foundation r) (sep : Comprehension r)
-    {F : {i : X // r i a} → Prop} {U : X → Prop} (d : Pure r id U)
+theorem internalOfPure (a : X) (f : Foundation r) (sep : CutsFor r)
+    {F : {i : X // r i a} → Prop} {U : X → Prop} (d : TypedPure r id U)
     (read : ∀ i, F i ↔ U i.val) : (modelIndex a f).internal F := by
   obtain ⟨b,h⟩ := sep _ (.neg d) a
   refine ⟨b,?_⟩

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseOrdinalCode
 
 /-! The least index of disagreement cannot be mapped to a longer
@@ -32,12 +33,12 @@ theorem Represents.agree (h : Represents r f W) (k : Represents r g W)
     (oa : Ordinal r a) (oc : Ordinal r c)
     (e : Reads r f i x) (q : Reads r g j x) : i = j := by
   let R := fun i => ∃ j x, Reads r f i x ∧ Reads r g j x ∧ ¬ i = j
-  have d : Pure r id R := by
+  have d : TypedPure r id R := by
     unfold R
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.reads (.param f) (.wk (.wk .root)) .top)
-      (.both (Pure.reads (.param g) (.wk .top) .top) (.neg (.eq (.wk (.wk .root)) (.wk .top))))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param f) (.wk (.wk .root)) .top)
+      (.both (TypedPure.reads (.param g) (.wk .top) .top) (.neg (.eq (.wk (.wk .root)) (.wk .top))))
   apply Classical.byContradiction
   intro diff
   obtain ⟨u,mu,⟨v,y,o,p,ne⟩,first⟩ := B.toSets.least d oa.1 ⟨i,inDomain m.1 e,j,x,e,q,diff⟩

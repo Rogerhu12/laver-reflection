@@ -1,44 +1,45 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Ground
 
 /-! Coding a bounded ternary relation by a set of ordered pairs. Neither
 the bound nor the code is assumed to be an outside well-founded set. -/
 namespace LTF.CHOICE
 open G
-variable {X Γ : Type} {r : X → X → Prop}
+variable {X Γ : Type} [Scope X Γ] {r : X → X → Prop}
 
 def Formula₃ (r : X → X → Prop) (R : X → X → X → Prop) :=
-  ∀ {Γ : Type} {p x y : Γ → X}, Var id p → Var id x → Var id y →
-    Pure r id (fun e => R (p e) (x e) (y e))
+  ∀ {Γ : Type} [Scope X Γ] {p x y : Γ → X}, SlotVar id p → SlotVar id x → SlotVar id y →
+    TypedPure r id (fun e => R (p e) (x e) (y e))
 
 def Cell (r : X → X → Prop) (c p x y : X) :=
   ∃ k, Reads r c p k ∧ OP r x y k
 
-theorem pureCell {c p x y : Γ → X} (a : Var id c) (b : Var id p)
-    (d : Var id x) (e : Var id y) :
-    Pure r id (fun z => Cell r (c z) (p z) (x z) (y z)) := by
+theorem pureCell {c p x y : Γ → X} (a : SlotVar id c) (b : SlotVar id p)
+    (d : SlotVar id x) (e : SlotVar id y) :
+    TypedPure r id (fun z => Cell r (c z) (p z) (x z) (y z)) := by
   unfold Cell
-  apply Pure.ex
-  exact .both (Pure.reads (.wk a) (.wk b) .top) (Pure.op (.wk d) (.wk e) .top)
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.wk a) (.wk b) .top) (TypedPure.op (.wk d) (.wk e) .top)
 
 private def Block (r : X → X → Prop) (R : X → X → X → Prop) (d t box p k : X) :=
   r p d ∧ r k box ∧ ∃ x y, r x t ∧ r y t ∧ R p x y ∧ OP r x y k
 
 private theorem blockScan {R : X → X → X → Prop} (h : Formula₃ r R) (d t box : X) :
-    Pure r id (Scan r (Block r R d t box)) := by
+    TypedPure r id (Scan r (Block r R d t box)) := by
   unfold Scan Block
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.both
-  · apply Pure.both (.mem (.wk .top) (.param d))
-    apply Pure.both (.mem .top (.param box))
-    apply Pure.ex
-    apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.both
+  · apply TypedPure.both (.mem (.wk .top) (.param d))
+    apply TypedPure.both (.mem .top (.param box))
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param t)) (.both (.mem .top (.param t))
       (.both (h (.wk (.wk (.wk .top))) (.wk .top) .top)
-        (Pure.op (.wk .top) .top (.wk (.wk .top)))))
-  exact Pure.op (.wk .top) .top (.wk (.wk .root))
+        (TypedPure.op (.wk .top) .top (.wk (.wk .top)))))
+  exact TypedPure.op (.wk .top) .top (.wk (.wk .root))
 
-theorem localRelation (h : Rows r) (sep : Comprehension r)
+theorem localRelation (h : Rows r) (sep : CutsFor r)
     {R : X → X → X → Prop} (f : Formula₃ r R) (d t : X) :
     ∃ c, ∀ p x y, Cell r c p x y ↔ r p d ∧ r x t ∧ r y t ∧ R p x y := by
   obtain ⟨box,cover⟩ := h.box t

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeLiftForce
 
 namespace LTF.CHOICE.Poset
@@ -52,12 +53,12 @@ theorem Denotes.existsName {U : X → X → Prop} {F : X → Prop}
 
 theorem counterPure (P : Poset r) (e : Nat → X) (j : Nat) (p : B.Fm) :
     Unary r (fun t => ∃ x, P.Avoids (P.Forces p (setAt e j x)) t) := by
-  intro Γ a h
-  apply Pure.ex
+  intro Γ instScope a h
+  apply TypedPure.ex
   unfold Avoids
-  apply Pure.all
-  apply Pure.imp (P.pureBelow .top (.wk (.wk h)))
-  apply Pure.neg
+  apply TypedPure.all
+  apply TypedPure.imp (P.pureBelow .top (.wk (.wk h)))
+  apply TypedPure.neg
   refine Transport.forceDef P p (fun z : X × X × Γ => setAt e j z.2.1) ?_ .top
   intro k
   by_cases u : k = j

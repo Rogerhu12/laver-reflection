@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Finite
 
 /-! Internal omega is unchanged under a transitive embedding. For the
@@ -45,7 +46,7 @@ theorem sendNatural (B : Base r) (D : Base s) (ind : InductiveSet r t)
   apply Classical.byContradiction
   intro no
   let Q := fun z => (z = i x ∨ s z (i x)) ∧ ¬ s z u
-  have d : Pure s id Q :=
+  have d : TypedPure s id Q :=
     .both (.either (.eq .root (.param _)) (.mem .root (.param _))) (.neg (.mem .root (.param _)))
   obtain ⟨z,⟨e,k⟩,m⟩ := D.rows.minimum (D.sep _ d) (foundedW D.foundation (i x)) ⟨.inl rfl,no⟩
   have old : ∃ a, (a = x ∨ r a x) ∧ i a = z := by

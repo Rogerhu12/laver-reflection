@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseColumn
 
 /-! Least representatives in a collapsed column.  The graph of
@@ -13,7 +14,7 @@ theorem firstAppearance (S : Sets r) (ord : Ordinal r d) (dp : Formula r A)
     ∃ f, Injects r f K d := by
   let R := fun x i => A i x
   have dr : Formula r R := by
-    intro Γ u v hu hv
+    intro Γ instScope u v hu hv
     exact dp hv hu
   have total : ∀ x, r x K → ∃ i, r i d ∧ First r R x i := by
     intro x mx
@@ -32,12 +33,12 @@ def Earlier (r : X → X → Prop) (f x y : X) :=
   ∃ i j, Reads r f x i ∧ Reads r f y j ∧ r i j
 
 theorem earlierFormula (r : X → X → Prop) (f : X) : Formula r (Earlier r f) := by
-  intro Γ x y hx hy
+  intro Γ instScope x y hx hy
   unfold Earlier
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.param f) (.wk (.wk hx)) (.wk .top))
-    (.both (Pure.reads (.param f) (.wk (.wk hy)) .top) (.mem (.wk .top) .top))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param f) (.wk (.wk hx)) (.wk .top))
+    (.both (TypedPure.reads (.param f) (.wk (.wk hy)) .top) (.mem (.wk .top) .top))
 
 theorem Injects.ordered (e : Injects r f K d) (S : Sets r) (ord : Ordinal r d) :
     ∃ W, WellOrdered r K W := by
@@ -52,9 +53,9 @@ theorem Injects.ordered (e : Injects r f K d) (S : Sets r) (ord : Ordinal r d) :
     · exact .inr (.inl ((read x y).mpr ⟨mx,my,i,j,rx,ry,l⟩))
     exact .inr (.inr ((read y x).mpr ⟨my,mx,j,i,ry,rx,l⟩))
   intro s sub ne
-  have dp : Pure r id (fun i => ∃ x, r x s ∧ Reads r f x i) := by
-    apply Pure.ex
-    exact .both (.mem .top (.param s)) (Pure.reads (.param f) .top (.wk .root))
+  have dp : TypedPure r id (fun i => ∃ x, r x s ∧ Reads r f x i) := by
+    apply TypedPure.ex
+    exact .both (.mem .top (.param s)) (TypedPure.reads (.param f) .top (.wk .root))
   obtain ⟨x,mx⟩ := ne
   obtain ⟨i,rx,_⟩ := e.1.2.1 x (sub x mx)
   obtain ⟨j,_,⟨y,my,ry⟩,first⟩ := S.least dp ord.1 ⟨i,e.1.2.2 x i rx,x,mx,rx⟩
@@ -72,10 +73,10 @@ theorem columnOrder (S : Sets r) (ord : Ordinal r d) {G j : X}
     (hits : ∀ y, r y K → ∃ i, r i d ∧ Appears r G j i y) :
     ∃ W, WellOrdered r K W := by
   have dp : Formula r (Appears r G j) := by
-    intro Γ i y hi hy
+    intro Γ instScope i y hi hy
     unfold Appears
-    apply Pure.ex
-    exact .both (Pure.op (.wk hi) (.param j) .top) (Pure.reads (.param G) .top (.wk hy))
+    apply TypedPure.ex
+    exact .both (TypedPure.op (.wk hi) (.param j) .top) (TypedPure.reads (.param G) .top (.wk hy))
   have one : ∀ i x y, Appears r G j i x → Appears r G j i y → x = y := by
     rintro i x y ⟨k,op,rx⟩ ⟨l,q,ry⟩
     rw [S.pairEq q op] at ry

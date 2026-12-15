@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.RankEmbedding
 import LTF.CHOICE.TapeOrdinals
 import LTF.CHOICE.TapeRankInside
@@ -7,7 +8,7 @@ of the target. A rank segment need not already satisfy replacement. -/
 namespace LTF.CHOICE
 open G
 namespace Collapse.TVMap
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop} {i : X → Y}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop} {i : X → Y}
   {m : Γ → Δ} {u : Γ → X} {v : Δ → Y} (E : TVMap r s i)
 include E
 

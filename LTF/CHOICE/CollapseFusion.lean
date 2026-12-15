@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseBranch
 import LTF.CHOICE.Ground
 
@@ -22,14 +23,14 @@ def Move (P : LTF.CHOICE.Poset r) (p : X) (R : X → X → Prop) (t x : X) :=
 
 theorem moveFormula (P : LTF.CHOICE.Poset r) (p : X) (dp : Formula r R) :
     Formula r (Move P p R) := by
-  intro Γ t x ht hx
+  intro Γ instScope t x ht hx
   unfold Move Lower
-  apply Pure.both (Pure.reads (.param P.graph) hx (.param p))
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.all
-    exact .imp (Pure.reads (.wk (.wk ht)) (.wk .top) .top)
-      (Pure.reads (.param P.graph) (.wk (.wk hx)) .top)
+  apply TypedPure.both (TypedPure.reads (.param P.graph) hx (.param p))
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.all
+    exact .imp (TypedPure.reads (.wk (.wk ht)) (.wk .top) .top)
+      (TypedPure.reads (.param P.graph) (.wk (.wk hx)) .top)
   exact dp ht hx
 
 theorem moveDescending (rows : Rows r) (q : Solution r d P.base (Move P p R) f) :

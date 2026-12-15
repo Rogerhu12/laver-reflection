@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseGround
 
 /-! Cutting a condition by an internal set of keys.  All statements
@@ -35,17 +36,17 @@ def KeyIn (r : X → X → Prop) (A z : X) := ∃ x y, r x A ∧ OP r x y z
 def Piece (r : X → X → Prop) (A p q : X) :=
   ∀ z, r z q ↔ r z p ∧ KeyIn r A z
 
-theorem keyPure {Γ : Type} {z : Γ → X} (A : X) (hz : Var id z) :
-    Pure r id (fun e => KeyIn r A (z e)) := by
+theorem keyPure {Γ : Type} [Scope X Γ] {z : Γ → X} (A : X) (hz : SlotVar id z) :
+    TypedPure r id (fun e => KeyIn r A (z e)) := by
   unfold KeyIn
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (.mem (.wk .top) (.param A)) (Pure.op (.wk .top) .top (.wk (.wk hz)))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (.mem (.wk .top) (.param A)) (TypedPure.op (.wk .top) .top (.wk (.wk hz)))
 
 theorem pieceFormula (r : X → X → Prop) (A : X) : Formula r (Piece r A) := by
-  intro Γ p q hp hq
+  intro Γ instScope p q hp hq
   unfold Piece
-  apply Pure.all
+  apply TypedPure.all
   exact .iff' (.mem .top (.wk hq)) (.both (.mem .top (.wk hp)) (keyPure A .top))
 
 theorem Piece.unique (a : Piece r A p q) (S : Sets r) (b : Piece r A p u) : q = u :=

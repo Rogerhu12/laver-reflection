@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.NameMinimum
 import LTF.CHOICE.Power
 import LTF.CHOICE.CollapseBase
@@ -19,24 +20,24 @@ def Selected (P : Poset r) (z p : X) :=
   ∃ x, P.Hits z p x ∧ ∀ q y, P.Below q p → P.Active x q y → ¬ P.Hits z q y
 
 theorem hitsDef (P : Poset r) : Formula₃ r P.Hits := by
-  intro Γ z p x hz hp hx
+  intro Γ instScope z p x hz hp hx
   unfold Hits
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (P.pureActive (.wk hz) (.wk hp) .top)
     (P.pureEquates (.wk hp) (.wk hx) .top)
 
 theorem possibleDef (P : Poset r) (z p : X) : Unary r (P.Possible z p) := by
-  intro Γ x hx
+  intro Γ instScope x hx
   unfold Possible
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (P.pureBelow .top (.param p)) (P.hitsDef (.param z) .top (.wk hx))
 
-theorem selectedDef (P : Poset r) (z : X) : Pure r id (P.Selected z) := by
+theorem selectedDef (P : Poset r) (z : X) : TypedPure r id (P.Selected z) := by
   unfold Selected
-  apply Pure.ex
-  apply Pure.both (P.hitsDef (.param z) (.wk .root) .top)
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.ex
+  apply TypedPure.both (P.hitsDef (.param z) (.wk .root) .top)
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (P.pureBelow (.wk .top) (.wk (.wk (.wk .root))))
     (.imp (P.pureActive (.wk (.wk .top)) (.wk .top) .top)
       (.neg (P.hitsDef (.param z) (.wk .top) .top)))

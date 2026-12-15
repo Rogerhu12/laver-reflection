@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseStability
 
 /-! Consequences of rank stability. Each low set has an internal
@@ -26,10 +27,10 @@ theorem SizeBelow.regularOn (h : SizeBelow s A δ) (S : Sets s) (reg : Regular s
   intro f m
   let R := fun i z => ∃ x, Reads s g x i ∧ Reads s f x z
   have dp : Formula s R := by
-    intro Γ i z hi hz
+    intro Γ instScope i z hi hz
     unfold R
-    apply Pure.ex
-    exact .both (Pure.reads (.param g) .top (.wk hi)) (Pure.reads (.param f) .top (.wk hz))
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param g) .top (.wk hi)) (TypedPure.reads (.param f) .top (.wk hz))
   have point (i) (_ : s i a) : ∃ c, s c δ ∧ Bounds s R i c := by
     by_cases hit : ∃ z, R i z
     · obtain ⟨z,x,u,k⟩ := hit

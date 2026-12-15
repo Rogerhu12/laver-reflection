@@ -1,21 +1,22 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseStage
 
 /-! Tarski--Vaught transfer for formulas over a pair of contexts.
 Only the target predicate must be typed for the witness test. -/
 namespace LTF.CHOICE.Collapse
 open LTF.G
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ}
 
 structure TVMap (r : X → X → Prop) (s : Y → Y → Prop) (i : X → Y) : Prop where
   inject : ∀ x y, i x = i y → x = y
   edge : ∀ x y, r x y ↔ s (i x) (i y)
-  tv : TV s i
+  tv : UseTV s i
 
 def more (i : X → Y) (m : Γ → Δ) (e : X × Γ) := (i e.1,m e.2)
 
 structure Term (i : X → Y) (m : Γ → Δ) (x : Γ → X) (y : Δ → Y) : Prop where
-  typed : Var i y
+  typed : SlotVar i y
   eqn : ∀ a, i (x a) = y (m a)
 
 namespace Term
@@ -26,24 +27,24 @@ theorem wk {x : Γ → X} {y : Δ → Y} (a : Term i m x y) :
   ⟨.wk a.typed,fun e => a.eqn e.2⟩
 end Term
 
-def Valid (i : X → Y) (z : Δ) := ∀ y, Var i y → ∃ x, i x = y z
+def Valid (i : X → Y) (z : Δ) := ∀ y, SlotVar i y → ∃ x, i x = y z
 
 theorem Valid.more (i : X → Y) {z : Δ} (a : Valid i z) (x : X) : Valid i (i x,z) := by
   intro y v
-  cases v with
+  cases SlotVar.extended v with
   | param u => exact ⟨u,rfl⟩
   | top => exact ⟨x,rfl⟩
   | wk h => exact a _ h
 
 theorem validImage (i : X → Y) (x : X) : Valid i (i x) := by
   intro y v
-  cases v with
+  cases SlotVar.simple v with
   | param u => exact ⟨u,rfl⟩
   | root => exact ⟨x,rfl⟩
 
 structure Aligned (s : Y → Y → Prop) (i : X → Y) (m : Γ → Δ)
     (p : Γ → Prop) (q : Δ → Prop) : Prop where
-  typed : Pure s i q
+  typed : TypedPure s i q
   agree : ∀ a, Valid i (m a) → (p a ↔ q (m a))
 
 namespace Aligned

@@ -1,32 +1,33 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LocalRelation
 
 /-! An internal formula on the set structure can be tested on its PA
 representatives. The coordinate condition is stable under each binder. -/
 namespace LTF.CHOICE.GroundCode
 open A.Model G DESCENT RULES
-variable {M X Γ : Type} [Ops M] [IsPA M] (w : World M X) {n : Nat}
+variable {M X Γ : Type} [Scope X Γ] [Ops M] [IsPA M] (w : World M X) {n : Nat}
 
 def Tracks (η : (Fin n → M) → Γ) :=
-  ∀ v : Γ → X, Var id v → ∃ t, DT (n := n) t ∧ ∀ e, v (η e) = w.read (t e)
+  ∀ v : Γ → X, SlotVar id v → ∃ t, DT (n := n) t ∧ ∀ e, v (η e) = w.read (t e)
 
 theorem rootTracks {t : (Fin n → M) → M} (h : DT t) :
     Tracks w (fun e => w.read (t e)) := by
   intro v a
-  cases a with
+  cases SlotVar.simple a with
   | param x => exact ⟨_,dt_const (w.quote x),fun _ => (w.read_quote _).symm⟩
   | root => exact ⟨_,h,fun _ => rfl⟩
 
 theorem pushTracks {η : (Fin n → M) → Γ} (h : Tracks w η) :
     Tracks (n := n+1) w (fun e => (w.read (e 0),η (fun i => e i.succ))) := by
   intro v a
-  cases a with
+  cases SlotVar.extended a with
   | param x => exact ⟨_,dt_const (w.quote x),fun _ => (w.read_quote _).symm⟩
   | top => exact ⟨_,dt_var 0,fun _ => rfl⟩
   | wk d =>
     obtain ⟨t,p,q⟩ := h _ d
     exact ⟨_,Naming.raiseDT p,fun e => q _⟩
 
-theorem pureCode {P : Γ → Prop} (d : Pure w.mem id P)
+theorem pureCode {P : Γ → Prop} (d : TypedPure w.mem id P)
     {η : (Fin n → M) → Γ} (h : Tracks w η) : DP (fun e => P (η e)) := by
   induction d generalizing n with
   | eq a b =>
@@ -54,7 +55,7 @@ theorem pureCode {P : Γ → Prop} (d : Pure w.mem id P)
     exact ih (pushTracks w h)
 
 theorem pureTwo {R : X → X → Prop}
-    (d : Pure w.mem id (fun z : X × X => R z.1 z.2)) :
+    (d : TypedPure w.mem id (fun z : X × X => R z.1 z.2)) :
     Definable₂ (fun i j => R (w.read i) (w.read j)) :=
   pureCode w d (pushTracks w (rootTracks w (dt_var (0 : Fin 1))))
 

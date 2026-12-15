@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Truth
 
 /-! A name for the separation of a set is a subset of a ground
@@ -9,19 +10,19 @@ variable {X : Type} {r : X → X → Prop} {P : Poset r} {H : P.Cond → Prop}
   (C : P.Context H)
 
 def Binary (r : X → X → Prop) (R : X → X → Prop) :=
-  ∀ {Δ : Type} {i p : Δ → X}, Var id i → Var id p → Pure r id (fun z => R (i z) (p z))
+  ∀ {Δ : Type} [Scope X Δ] {i p : Δ → X}, SlotVar id i → SlotVar id p → TypedPure r id (fun z => R (i z) (p z))
 
 include C in
 theorem build {R : X → X → Prop} (f : Binary r R) (t : X) :
     ∃ b, ∀ x p, Reads r b x p ↔ r x t ∧ r p P.base ∧ R x p := by
   let T := fun x p => r x t ∧ r p P.base ∧ R x p
-  have d : Pure r id (Scan r T) := by
+  have d : TypedPure r id (Scan r T) := by
     unfold Scan T
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.both (.mem (.wk .top) (.param t))
       (.both (.mem .top (.param P.base)) (f (.wk .top) .top)))
-      (Pure.op (.wk .top) .top (.wk (.wk .root)))
+      (TypedPure.op (.wk .top) .top (.wk (.wk .root)))
   obtain ⟨u,l,m,c⟩ := C.rows.common t P.base
   exact C.rows.encode u (fun _ _ h => ⟨c t l _ h.1,c P.base m _ h.2.1⟩) (C.sep _ d)
 
@@ -38,13 +39,13 @@ theorem nameSet {R : X → X → Prop} (f : Binary r R) (t : X) :
   rintro ⟨a,e,v,p,h,l⟩
   exact ⟨a,p,h,(k _ _).mpr ⟨e,p.property,l⟩,v⟩
 
-theorem separateAt {Q : C.Universe → Prop} (d : Pure C.mem id Q) (a : X) :
+theorem separateAt {Q : C.Universe → Prop} (d : TypedPure C.mem id Q) (a : X) :
     Row C.mem (fun z => C.mem z (C.eval a) ∧ Q z) := by
   obtain ⟨R,f,l,k⟩ := unary C d
   obtain ⟨t,i,c⟩ := C.rows.cover a
   let T := fun x p => P.Active a p x ∧ R x p
   have b : Binary r T := by
-    intro Δ x p hx hp
+    intro Δ instScope x p hx hp
     exact .both (P.pureActive (.param a) hp hx) (f hx hp)
   obtain ⟨s,j⟩ := nameSet C b t
   refine ⟨s,?_⟩
@@ -59,7 +60,7 @@ theorem separateAt {Q : C.Universe → Prop} (d : Pure C.mem id Q) (a : X) :
   obtain ⟨w,o,i',j'⟩ := C.gen.meet h y
   exact ⟨x,closedSubname c i e,rfl,w,o,⟨p.val,p.property,e,i'⟩,l x j' b'⟩
 
-theorem separation : Comprehension C.mem := by
+theorem separation : CutsFor C.mem := by
   intro Q d y
   obtain ⟨a,rfl⟩ := C.rep y
   exact separateAt C d a

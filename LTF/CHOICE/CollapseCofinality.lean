@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseSingular
 
 /-! The least failure of internal dependent choice cannot be a
@@ -6,19 +7,19 @@ namespace LTF.CHOICE.Collapse
 open LTF.G
 variable {X : Type} {r : X → X → Prop} {d a b f K A : X}
 
-theorem dcPure (r : X → X → Prop) : Pure r id (DC r) := by
+theorem dcPure (r : X → X → Prop) : TypedPure r id (DC r) := by
   unfold DC Serial
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp
-  · apply Pure.all
-    apply Pure.imp (.mem .top (.wk (.wk (.wk .root))))
-    apply Pure.all
-    apply Pure.imp (mapsPure .top (.wk .top) (.wk (.wk (.wk .top))))
-    apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp
+  · apply TypedPure.all
+    apply TypedPure.imp (.mem .top (.wk (.wk (.wk .root))))
+    apply TypedPure.all
+    apply TypedPure.imp (mapsPure .top (.wk .top) (.wk (.wk (.wk .top))))
+    apply TypedPure.ex
     exact .both (.mem .top (.wk (.wk (.wk (.wk .top)))))
-      (Pure.reads (.wk (.wk (.wk .top))) (.wk .top) .top)
-  apply Pure.ex
+      (TypedPure.reads (.wk (.wk (.wk .top))) (.wk .top) .top)
+  apply TypedPure.ex
   exact solutionPure (.wk (.wk (.wk .root))) (.wk (.wk .top)) (.wk .top) .top
 
 theorem Solution.path {R : X → X → Prop} (s : Solution r a K R f)
@@ -49,13 +50,13 @@ theorem Injects.onto (inj : Injects r f d a) (S : Sets r) (ma : r a d) :
     ∃ c, MapsTo r c a d ∧ ∀ x, r x d → ∃ i, Reads r c i x := by
   let R := fun i x => Reads r f x i ∨ x = a ∧ ¬ ∃ z, Reads r f z i
   have dp : Formula r R := by
-    intro Γ i x hi hx
+    intro Γ instScope i x hi hx
     unfold R
-    apply Pure.either (Pure.reads (.param f) hx hi)
-    apply Pure.both (.eq hx (.param a))
-    apply Pure.neg
-    apply Pure.ex
-    exact Pure.reads (.param f) .top (.wk hi)
+    apply TypedPure.either (TypedPure.reads (.param f) hx hi)
+    apply TypedPure.both (.eq hx (.param a))
+    apply TypedPure.neg
+    apply TypedPure.ex
+    exact TypedPure.reads (.param f) .top (.wk hi)
   have total : ∀ i, r i a → ∃ x, r x d ∧ R i x := by
     intro i _
     by_cases h : ∃ x, Reads r f x i

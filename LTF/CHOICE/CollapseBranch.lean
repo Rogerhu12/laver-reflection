@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseChoice
 
 /-! The set-coded DC principle suffices for every pure rule.
@@ -39,21 +40,21 @@ def Guard (r : X → X → Prop) (K : X) (R : X → X → Prop) (t x : X) :=
   (∃ y, r y K ∧ R t y) → R t x
 
 theorem guardFormula (dp : Formula r R) (K : X) : Formula r (Guard r K R) := by
-  intro Γ t x ht hx
+  intro Γ instScope t x ht hx
   unfold Guard
-  apply Pure.imp
-  · apply Pure.ex
+  apply TypedPure.imp
+  · apply TypedPure.ex
     exact .both (.mem .top (.param K)) (dp (.wk ht) .top)
   exact dp ht hx
 
 def Failure (r R : X → X → Prop) (f i : X) :=
   ∃ x t, Reads r f i x ∧ History r f i t ∧ ¬ R t x
 
-theorem failurePure (dp : Formula r R) (f : X) : Pure r id (Failure r R f) := by
+theorem failurePure (dp : Formula r R) (f : X) : TypedPure r id (Failure r R f) := by
   unfold Failure
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.param f) (.wk (.wk .root)) (.wk .top))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param f) (.wk (.wk .root)) (.wk .top))
     (.both (historyPure (.param f) (.wk (.wk .root)) .top) (.neg (dp .top (.wk .top))))
 
 theorem guardSound (S : Sets r) (ord : Ordinal r d) (dp : Formula r R)

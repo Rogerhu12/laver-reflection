@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseCompare
 
 /-! The internal valuation agrees with canonical ground names,
@@ -15,7 +16,7 @@ theorem checkedValue (I : Initial r s inc) (D : Base s)
   obtain ⟨U,mx,cl⟩ := B.rows.cover x
   obtain ⟨K,h⟩ := B.collect _ (P.checkDef B) U
   have dp : Formula r (fun a b => P.checkName B b = a) := by
-    intro Γ a b ha hb
+    intro Γ instScope a b ha hb
     exact P.checkDef B hb ha
   obtain ⟨f,_,e⟩ := B.toSets.pack dp K U
   have hit {a} (ma : r a U) : Reads r f (P.checkName B a) a := by
@@ -44,10 +45,10 @@ theorem selfValue {G : C.Universe} (g : FilterSet P H C.mem (C.check B) G) (x : 
   let V := fun y => ∃ z, Reads C.mem f y z ∧ val (C.base B) G y = z
   let A := fun a => val (C.base B) G (C.check B a) = C.eval a
   have dp : Unary C.mem V := by
-    intro Γ y hy
+    intro Γ instScope y hy
     unfold V
-    apply Pure.ex
-    exact .both (Pure.reads (.param f) (.wk hy) .top) (valDef (C.base B) G (.wk hy) .top)
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param f) (.wk hy) .top) (valDef (C.base B) G (.wk hy) .top)
   have trace : ∀ a, r a U → (V (C.check B a) ↔ A a) := by
     intro a ma
     constructor

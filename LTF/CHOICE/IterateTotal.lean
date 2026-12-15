@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Iterate
 
 namespace LTF.CHOICE.Arithmetic
@@ -73,9 +74,9 @@ theorem iterNext (h : Iterate r b d x a) (s : Next r x y) (k : d a v) :
 theorem iterTotal (ind : InductiveSet r t) (init : Seed r b) (op : Operation r d)
     (n : Natural r x) : ∃ y, Natural r y ∧ Iterate r b d x y := by
   let Q := fun x => ∃ y, Natural r y ∧ Iterate r b d x y
-  have f : Pure r id Q := by
+  have f : TypedPure r id Q := by
     unfold Q
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (natDef .top) (iterDef init.pure op.pure (.wk .root) .top)
   refine natInduct B ind f ?_ ?_ n
   · intro z e

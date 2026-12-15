@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeDomain
 
 namespace LTF.CHOICE.TapeModel.Data
@@ -21,8 +22,8 @@ theorem listed (n e : M) : ∃ s, D.Lists A x₀ n e s := by
   let y := ((D.names A x₀).value e i).val
   let R := fun a b => Reads r s a b ∨ (a = D.label i ∧ b = y)
   have dR : Collapse.Formula r R := by
-    intro Γ a b ha hb
-    exact .either (G.Pure.reads (.param s) ha hb)
+    intro Γ instScope a b ha hb
+    exact .either (TypedPure.reads (.param s) ha hb)
       (.both (.eq ha (.param _)) (.eq hb (.param _)))
   have all : ∀ a, r a (D.label (S i)) → ∃ b, r b A ∧ R a b := by
     intro a h

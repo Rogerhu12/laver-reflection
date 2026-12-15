@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftSlots
 
 /-! Building the carrier of the next forcing from its prefix and the
@@ -15,37 +16,37 @@ namespace Stock
 
 theorem extraFormula (r : X → X → Prop) (tail : X) :
     Formula r (fun p y => Ladder.Extra r p tail y) := by
-  intro Δ p y hp hy
+  intro Δ instScope p y hp hy
   unfold Ladder.Extra
-  apply Pure.both
-  · apply Pure.all
+  apply TypedPure.both
+  · apply TypedPure.all
     exact .imp (.mem .top (.wk hp)) (.mem .top (.wk hy))
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.imp (.mem .top (.wk hy))
-    apply Pure.either (.mem .top (.wk hp))
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (.mem (.wk .top) (.param tail)) (Pure.op (.wk .top) .top (.wk (.wk .top)))
-  apply Pure.all
-  apply Pure.imp (.mem .top (.param tail))
-  apply Pure.all
-  apply Pure.all
-  have w := Var.wk (Var.wk (Var.wk hy))
-  exact .imp (Pure.reads w (.wk (.wk .top)) (.wk .top))
-    (.imp (Pure.reads w (.wk (.wk .top)) .top) (.eq (.wk .top) .top))
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.imp (.mem .top (.wk hy))
+    apply TypedPure.either (.mem .top (.wk hp))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (.mem (.wk .top) (.param tail)) (TypedPure.op (.wk .top) .top (.wk (.wk .top)))
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.param tail))
+  apply TypedPure.all
+  apply TypedPure.all
+  have w := SlotVar.wk (SlotVar.wk (SlotVar.wk hy))
+  exact .imp (TypedPure.reads w (.wk (.wk .top)) (.wk .top))
+    (.imp (TypedPure.reads w (.wk (.wk .top)) .top) (.eq (.wk .top) .top))
 
 theorem boundedFormula (r : X → X → Prop) (tail : X) :
     Formula r (Ladder.Bounded r tail) := by
-  intro Δ y b hy hb
+  intro Δ instScope y b hy hb
   unfold Ladder.Bounded
-  apply Pure.ex
-  apply Pure.both (.mem .top (.wk hb))
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk (.wk hb)))
-  apply Pure.imp (.mem .top (.param tail))
-  apply Pure.all
-  exact .imp (Pure.reads (.wk (.wk (.wk hy))) (.wk .top) .top)
+  apply TypedPure.ex
+  apply TypedPure.both (.mem .top (.wk hb))
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk (.wk hb)))
+  apply TypedPure.imp (.mem .top (.param tail))
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.wk (.wk (.wk hy))) (.wk .top) .top)
     (.mem (.wk .top) (.wk (.wk .top)))
 
 def Candidate (P : Poset r) (tail direct f y : X) :=
@@ -54,18 +55,18 @@ def Candidate (P : Poset r) (tail direct f y : X) :=
   ∀ i n, r i tail → Reads r y i n → Reads r f i n
 
 theorem candidatePure (P : Poset r) (tail direct f : X) :
-    Pure r id (Candidate P tail direct f) := by
+    TypedPure r id (Candidate P tail direct f) := by
   unfold Candidate
-  apply Pure.both
-  · apply Pure.ex
+  apply TypedPure.both
+  · apply TypedPure.ex
     exact .both (.mem .top (.param P.base)) (extraFormula r tail .top (.wk .root))
-  apply Pure.both
-  · apply Pure.all
+  apply TypedPure.both
+  · apply TypedPure.all
     exact .imp (.mem .top (.param direct)) (boundedFormula r tail (.wk .root) .top)
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (.mem (.wk .top) (.param tail))
-    (.imp (Pure.reads (.wk (.wk .root)) (.wk .top) .top) (Pure.reads (.param f) (.wk .top) .top))
+    (.imp (TypedPure.reads (.wk (.wk .root)) (.wk .top) .top) (TypedPure.reads (.param f) (.wk .top) .top))
 
 theorem carrier (S : Sets r) (P : Poset r) (tail direct f : X) :
     ∃ a, ∀ y, r y a ↔ Candidate P tail direct f y := by

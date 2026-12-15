@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftFamily
 
 /-! Separation constructs the order as an actual set of pairs of
@@ -25,16 +26,16 @@ def Compare (P : Poset r) (tail : X) (R : X → X → X → Prop) (x y : X) :=
 
 theorem compareFormula (P : Poset r) (tail : X) {R : X → X → X → Prop}
     (d : Formula₃ r R) : Formula r (Compare P tail R) := by
-  intro Δ x y hx hy
+  intro Δ instScope x y hx hy
   unfold Compare
-  apply Pure.both
-  · apply Pure.ex
-    apply Pure.ex
+  apply TypedPure.both
+  · apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param P.base)) (.both (.mem .top (.param P.base))
       (.both (extraFormula r tail (.wk .top) (.wk (.wk hx)))
         (.both (extraFormula r tail .top (.wk (.wk hy)))
-          (Pure.reads (.param P.graph) (.wk .top) .top))))
-  apply Pure.all
+          (TypedPure.reads (.param P.graph) (.wk .top) .top))))
+  apply TypedPure.all
   exact .imp (.mem .top (.param tail)) (d .top (.wk hx) (.wk hy))
 
 theorem compare {R : X → X → X → Prop} (m : Tests D R) (x y : Point r a) :

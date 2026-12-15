@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseTraceEq
 
 /-! Internal name induction compares two readings of one family of
@@ -55,8 +56,8 @@ theorem valueEq (D : Base s) (F : Y) :
     rintro ⟨z,l,m⟩
     exact ((valSpec D F a).unique D l).trans ((valSpec D F b).unique D m).symm
   simp only [h]
-  intro Γ a b ha hb
-  apply Pure.ex
+  intro Γ instScope a b ha hb
+  apply TypedPure.ex
   exact .both (valueFormula s F (.wk ha) .top) (valueFormula s F (.wk hb) .top)
 
 theorem compare (C : P.Context H) (I : Initial r s inc) (D : Base s)
@@ -67,9 +68,9 @@ theorem compare (C : P.Context H) (I : Initial r s inc) (D : Base s)
   let A := fun a => ∀ b, r b U → (C.eval a = C.eval b ↔ val D F (inc a) = val D F (inc b))
   let V := fun a => ∀ b, s b (inc U) → (R a b ↔ val D F a = val D F b)
   have pureV : Unary s V := by
-    intro Γ a ha
+    intro Γ instScope a ha
     unfold V
-    apply Pure.all
+    apply TypedPure.all
     exact .imp (.mem .top (.param (inc U))) (.iff' (dp (.wk ha) .top) (valueEq D F (.wk ha) .top))
   have trace : ∀ a, r a U → (V (inc a) ↔ A a) := by
     intro a ma

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftTrim
 
 /-! A pure ground predicate for forcing that one coordinate extends
@@ -26,24 +27,24 @@ def At (D : Network P) (e : X) (R : X → X → X × X → X → Prop) (i x y : 
     Default r e x i m ∧ ∀ n, Reads r y i n → R b g (n,m) t
 
 theorem atFormula (D : Network P) (e : X) {R : X → X → X × X → X → Prop}
-    (dp : ∀ {Δ : Type} {d g p : Δ → X} {f : Δ → X × X}, Var id d → Var id g →
-      (duo X).allows f → Var id p → Pure r id (fun z => R (d z) (g z) (f z) (p z))) :
+    (dp : ∀ {Δ : Type} [Scope X Δ] {d g p : Δ → X} {f : Δ → X × X}, SlotVar id d → SlotVar id g →
+      (duo X).allows f → SlotVar id p → TypedPure r id (fun z => R (d z) (g z) (f z) (p z))) :
     Formula₃ r (At D e R) := by
-  intro Δ i x y hi hx hy
+  intro Δ instScope i x y hi hx hy
   unfold At
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  have a := Var.wk (Var.wk (Var.wk (Var.wk hi)))
-  have b := Var.wk (Var.wk (Var.wk (Var.wk hx)))
-  have c := Var.wk (Var.wk (Var.wk (Var.wk hy)))
-  apply Pure.both (trimFormula r a b (.wk (.wk (.wk .top))))
-  apply Pure.both (Pure.reads (.param D.bases) a (.wk (.wk .top)))
-  apply Pure.both (Pure.reads (.param D.orders) a (.wk .top))
-  apply Pure.both (defaultFormula r e b a .top)
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk c) (.wk a) .top)
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  have a := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hi)))
+  have b := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hx)))
+  have c := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hy)))
+  apply TypedPure.both (trimFormula r a b (.wk (.wk (.wk .top))))
+  apply TypedPure.both (TypedPure.reads (.param D.bases) a (.wk (.wk .top)))
+  apply TypedPure.both (TypedPure.reads (.param D.orders) a (.wk .top))
+  apply TypedPure.both (defaultFormula r e b a .top)
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk c) (.wk a) .top)
   exact dp (f := fun z => (z.1,z.2.1)) (.wk (.wk (.wk .top)))
     (.wk (.wk .top)) ⟨.top,.wk .top⟩ (.wk (.wk (.wk (.wk .top))))
 

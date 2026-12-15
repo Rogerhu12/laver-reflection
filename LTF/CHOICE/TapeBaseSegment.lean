@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeDownBase
 
 namespace LTF.CHOICE.TapeModel.Data
@@ -18,7 +19,7 @@ variable (w : World M X)
 theorem rootSlots : Slots w 1
     (fun x e => w.value e (num 0) = x) := by
   intro f h
-  cases h with
+  cases SlotVar.simple h with
   | root => exact .inr ⟨0,by decide,fun _ _ g => g⟩
   | param x => exact .inl ⟨x,fun _ => rfl⟩
 
@@ -28,7 +29,7 @@ theorem rootStable : Stable w 1
   have ne : (num 0 : M) ≠ num i := fun eq => (by omega : 0 ≠ i) (num_inj.mp eq)
   exact (w.other _ _ ne).trans h
 
-theorem comprehension (s : ∀ p, LA2.Checker.WF p → ∀ e, Slice w.mem (w.test p e)) : Comprehension w.mem := by
+theorem comprehension (s : ∀ p, LA2.Checker.WF p → ∀ e, Slice w.mem (w.test p e)) : CutsFor w.mem := by
   intro P d
   obtain ⟨k,_,t,p,v,h⟩ := express d (rootSlots w) (rootStable w) 1 (Nat.le_refl _)
   obtain ⟨e,g⟩ := fill (n := 1) w k t
@@ -42,7 +43,7 @@ theorem replacement (s : ∀ p, LA2.Checker.WF p → ∀ e a,
     FunctionalOn w.mem (w.binary p e) a → Row w.mem (ImageOf w.mem (w.binary p e) a)) :
     Henkin.Replacement w.mem := by
   intro F d a
-  have df : Pure w.mem id (fun z : X × X =>
+  have df : TypedPure w.mem id (fun z : X × X =>
       F z.2 z.1) := d (.wk .root) .top
   obtain ⟨k,_,t,p,v,h⟩ := express df (rootSlots w).bind (rootStable w).bind 2 (Nat.le_refl _)
   obtain ⟨e,g⟩ := fill (n := 2) w k t

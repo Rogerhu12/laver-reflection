@@ -1,10 +1,11 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseEmbedding
 
 /-! Deleting invalid conditions recursively.  The cleaned name
 has no additional entries when interpreted in a larger product. -/
 namespace LTF.CHOICE.Collapse.Trim
 open LTF.G
-variable {X Γ : Type} {r : X → X → Prop} {A f g x y z : X}
+variable {X Γ : Type} [Scope X Γ] {r : X → X → Prop} {A f g x y z : X}
 
 def Good (r : X → X → Prop) (A f : X) :=
   ∀ x y, Reads r f x y →
@@ -14,35 +15,35 @@ def Good (r : X → X → Prop) (A f : X) :=
 def Result (r : X → X → Prop) (A x y : X) :=
   ∃ f, Good r A f ∧ Reads r f x y
 
-theorem goodPure (A : X) {h : Γ → X} (hh : Var id h) :
-    Pure r id (fun e => Good r A (h e)) := by
+theorem goodPure (A : X) {h : Γ → X} (hh : SlotVar id h) :
+    TypedPure r id (fun e => Good r A (h e)) := by
   unfold Good
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk (.wk hh)) (.wk .top) .top)
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.all
-    apply Pure.imp (Pure.reads (.wk (.wk (.wk .top))) (.wk .top) .top)
-    apply Pure.imp (.mem .top (.param A))
-    apply Pure.ex
-    exact .both (Pure.reads (.wk (.wk (.wk (.wk (.wk hh))))) (.wk (.wk .top)) .top)
-      (Pure.reads (.wk (.wk (.wk .top))) .top (.wk .top))
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk .top))
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.wk (.wk (.wk (.wk (.wk .top))))) (.wk (.wk .top)) (.wk .top))
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk (.wk hh)) (.wk .top) .top)
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.all
+    apply TypedPure.imp (TypedPure.reads (.wk (.wk (.wk .top))) (.wk .top) .top)
+    apply TypedPure.imp (.mem .top (.param A))
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.wk (.wk (.wk (.wk (.wk hh))))) (.wk (.wk .top)) .top)
+      (TypedPure.reads (.wk (.wk (.wk .top))) .top (.wk .top))
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk .top))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.wk (.wk (.wk (.wk (.wk .top))))) (.wk (.wk .top)) (.wk .top))
     (.both (.mem (.wk .top) (.param A))
-      (.both (Pure.reads (.wk (.wk (.wk (.wk (.wk (.wk hh)))))) (.wk (.wk .top)) .top)
-        (Pure.op .top (.wk .top) (.wk (.wk (.wk .top))))))
+      (.both (TypedPure.reads (.wk (.wk (.wk (.wk (.wk (.wk hh)))))) (.wk (.wk .top)) .top)
+        (TypedPure.op .top (.wk .top) (.wk (.wk (.wk .top))))))
 
 theorem resultFormula (r : X → X → Prop) (A : X) : Formula r (Result r A) := by
-  intro Γ x y hx hy
+  intro Γ instScope x y hx hy
   unfold Result
-  apply Pure.ex
-  exact .both (goodPure A .top) (Pure.reads .top (.wk hx) (.wk hy))
+  apply TypedPure.ex
+  exact .both (goodPure A .top) (TypedPure.reads .top (.wk hx) (.wk hy))
 
 theorem Good.includeEntry (h : Good r A f) (inc : ∀ u v, Reads r f u v → Reads r g u v)
     (e : Reads r f x y) :
@@ -60,10 +61,10 @@ theorem Good.includeEntry (h : Good r A f) (inc : ∀ u v, Reads r f u v → Rea
 theorem Result.unique (h : Result r A x y) (B : Base r) (k : Result r A x z) : y = z := by
   let Q := fun a => ∃ b c, Result r A a b ∧ Result r A a c ∧ ¬ b = c
   have dp : Unary r Q := by
-    intro Δ t ht
+    intro Γ instScope t ht
     unfold Q
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (resultFormula r A (.wk (.wk ht)) (.wk .top))
       (.both (resultFormula r A (.wk (.wk ht)) .top) (.neg (.eq (.wk .top) .top)))
   apply Classical.byContradiction

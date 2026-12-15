@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftTailMeet
 import LTF.CHOICE.CollapseProject
 
@@ -15,8 +16,8 @@ open Collapse.Valuation
 theorem Stored.groundMap (e : Stored π cut) (S : Base r) :
     Collapse.GroundMap L P π.down := by
   have dp : Collapse.Formula r (Reads r cut) := by
-    intro Γ x y hx hy
-    exact Pure.reads (.param cut) hx hy
+    intro Γ instScope x y hx hy
+    exact TypedPure.reads (.param cut) hx hy
   have total (x : X) (l : r x L.base) : ∃ y, r y P.base ∧ Reads r cut x y :=
     ⟨_,(π.down ⟨x,l⟩).property,(e ⟨x,l⟩ _).mpr rfl⟩
   have one (x : X) (l : r x L.base) (a b : X) (_ : r a P.base) (_ : r b P.base)
@@ -47,27 +48,28 @@ theorem over (e : Stored π cut) (C : P.Context (π.project G)) (S : Base r) (J 
 namespace Residual
 variable (R : Residual π C S) {J : L.Context G} {i : C.Universe → J.Universe}
 
-theorem upstairs (a : Over C S J i) {U : J.Universe} (g : FilterSet L G J.mem (J.check S) U) :
+theorem upstairsAt (check : ∀ x, i (C.check S x) = J.check S x) {U : J.Universe} (g : FilterSet L G J.mem (J.check S) U) :
     FilterSet R.tail R.second J.mem i U := by
   intro z
   apply (g z).trans
   constructor
   · rintro ⟨x,h,rfl⟩
-    exact ⟨R.name x ⟨x,h,P.order.refl _⟩,⟨x,h,rfl⟩,a.check x.val⟩
+    exact ⟨R.name x ⟨x,h,P.order.refl _⟩,⟨x,h,rfl⟩,check x.val⟩
   rintro ⟨p,⟨x,h,e⟩,rfl⟩
-  exact ⟨x,h,(a.check _).symm.trans (congrArg i e)⟩
+  exact ⟨x,h,(check _).symm.trans (congrArg i e)⟩
 
-theorem realization (a : Over C S J i) (E : R.tail.Context R.second) :
+theorem realizationAt (initial : Initial C.mem J.mem i)
+    (check : ∀ x, i (C.check S x) = J.check S x) (E : R.tail.Context R.second) :
     ∃ j, Initial E.mem J.mem j ∧ (∀ y, ∃ x, j x = y) ∧
       ∀ x, j (E.check (C.base S) x) = i x := by
   obtain ⟨U,u⟩ := J.checkedFilter S
-  have h := R.upstairs a (U := U) u
-  let j := extend E a.initial (J.base S) h
-  have l : Initial E.mem J.mem j := liftInitial E a.initial (J.base S) h
-  have k : ∀ x, j (E.check (C.base S) x) = i x := liftCheck E (C.base S) a.initial (J.base S) h
+  have h := R.upstairsAt check (U := U) u
+  let j := extend E initial (J.base S) h
+  have l : Initial E.mem J.mem j := liftInitial E initial (J.base S) h
+  have k : ∀ x, j (E.check (C.base S) x) = i x := liftCheck E (C.base S) initial (J.base S) h
   refine ⟨j,l,?_,k⟩
   apply onto S J l (E.base (C.base S))
-  · exact fun x => ⟨_,(k _).trans (a.check x)⟩
+  · exact fun x => ⟨_,(k _).trans (check x)⟩
   obtain ⟨F,b⟩ := E.checkedFilter (C.base S)
   have f : FilterSet R.tail R.second E.mem (E.check (C.base S)) F := b
   refine ⟨F,?_⟩
@@ -75,9 +77,17 @@ theorem realization (a : Over C S J i) (E : R.tail.Context R.second) :
   apply (f.up l z).trans
   constructor
   · rintro ⟨p,⟨x,hx,e⟩,rfl⟩
-    exact ⟨x,hx,(a.check _).symm.trans ((congrArg i e).trans (k _).symm)⟩
+    exact ⟨x,hx,(check _).symm.trans ((congrArg i e).trans (k _).symm)⟩
   rintro ⟨x,hx,rfl⟩
-  exact ⟨R.name x ⟨x,hx,P.order.refl _⟩,⟨x,hx,rfl⟩,(k _).trans (a.check x.val)⟩
+  exact ⟨R.name x ⟨x,hx,P.order.refl _⟩,⟨x,hx,rfl⟩,(k _).trans (check x.val)⟩
+
+theorem upstairs (a : Over C S J i) {U : J.Universe} (g : FilterSet L G J.mem (J.check S) U) :
+    FilterSet R.tail R.second J.mem i U := R.upstairsAt a.check g
+
+theorem realization (a : Over C S J i) (E : R.tail.Context R.second) :
+    ∃ j, Initial E.mem J.mem j ∧ (∀ y, ∃ x, j x = y) ∧
+      ∀ x, j (E.check (C.base S) x) = i x :=
+  R.realizationAt a.initial a.check E
 
 end Residual
 #print axioms over

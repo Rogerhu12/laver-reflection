@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.OrbitStrong
 
 /-! One witness for the maximal order gives all orders used by a
@@ -27,7 +28,7 @@ theorem Scheme.Critical.shorten (B : Base r) (o : Ordinal r y) (m : r x y)
     · exact .inl (o.1 _ m _ t)
     exact .inl m
   have pure : Collapse.Formula r (Reads r u) :=
-    fun {_ _ _} i j => Pure.reads (.param _) i j
+    fun {_ _ _ _} i j => TypedPure.reads (.param _) i j
   have total (i : X) (n : r i (B.succ x)) : ∃ j, r j a ∧ Reads r u i j := by
     obtain ⟨j,h,_⟩ := run.2.1 _ (sub _ n)
     exact ⟨j,run.2.2 _ _ h,h⟩

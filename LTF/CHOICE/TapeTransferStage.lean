@@ -1,9 +1,10 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeColumns
 import LTF.CHOICE.CollapseTransfer
 
 namespace LTF.CHOICE.Collapse.TVMap
 open G
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} {a b c d : Γ → X} {u v w t : Δ → Y}
   (E : TVMap r s i)
 include E

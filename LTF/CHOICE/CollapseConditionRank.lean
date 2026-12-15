@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseLowPair
 
 /-! The domain of a condition has a short internal enumeration.
@@ -13,15 +14,15 @@ theorem Condition.bounded (h : Condition r d K L t) (B : Base r)
   obtain ⟨a,f,ma,m,u⟩ := h.small.enumerated B.toSets (reg.limit.1.down md) o h.key
   let R := fun j b => ∃ k y p A, Reads r f j k ∧ r p t ∧ OP r k y p ∧ B.stage b = A ∧ r p A
   have dp : Formula r R := by
-    intro Γ j b hj hb
+    intro Γ instScope j b hj hb
     unfold R
-    apply Pure.ex
-    apply Pure.ex
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.reads (.param f) (.wk (.wk (.wk (.wk hj)))) (.wk (.wk (.wk .top))))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param f) (.wk (.wk (.wk (.wk hj)))) (.wk (.wk (.wk .top))))
       (.both (.mem (.wk .top) (.param t))
-        (.both (Pure.op (.wk (.wk (.wk .top))) (.wk (.wk .top)) (.wk .top))
+        (.both (TypedPure.op (.wk (.wk (.wk .top))) (.wk (.wk .top)) (.wk .top))
           (.both (B.stageDef (.wk (.wk (.wk (.wk hb)))) .top) (.mem (.wk .top) .top))))
   have hit (j) (mj : r j a) : ∃ b, r b δ ∧ R j b := by
     obtain ⟨k,q,_⟩ := m.2.1 j mj

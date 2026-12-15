@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseCodeAgree
 
 /-! Collect one representative for each realized code in the
@@ -35,10 +36,10 @@ def Strict (r : X → X → Prop) (b d : X) := ¬ ∃ f, Injects r f d b
 theorem leastBound (B : Base r) (b : X) :
     ∃ d, Ordinal r d ∧ Strict r b d ∧ ∀ u, r u d → ∃ f, Injects r f u b := by
   obtain ⟨d,o,n⟩ := bound B b
-  have dp : Pure r id (Strict r b) := by
+  have dp : TypedPure r id (Strict r b) := by
     unfold Strict
-    apply Pure.neg
-    apply Pure.ex
+    apply TypedPure.neg
+    apply TypedPure.ex
     exact injectsPure .top (.wk .root) (.param b)
   obtain ⟨a,ma,h,k⟩ := B.toSets.least dp (B.succOrd o).1 ⟨d,B.step d,n⟩
   exact ⟨a,(B.succOrd o).down ma,h,fun i mi => Classical.byContradiction (k i mi)⟩

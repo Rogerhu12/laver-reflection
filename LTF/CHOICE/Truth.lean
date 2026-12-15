@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Forcing
 
 /-! The truth lemma for every pure formula, with parameters and
@@ -5,15 +6,15 @@ quantifiers interpreted in the quotient. -/
 namespace LTF.CHOICE.Poset
 open G
 variable {X Γ Θ : Type} {r : X → X → Prop} {P : Poset r} {H : P.Cond → Prop}
-  {S : Panel X Γ} (C : P.Context H) {η : Γ → Θ}
+  {S : Panel X Γ} (C : P.Context H) {η : Γ → Θ} [Scope C.Universe Θ]
 
 theorem representEq {a b : Θ → C.Universe} (v : C.Names S η)
-    (ha : Var id a) (hb : Var id b) :
+    (ha : SlotVar id a) (hb : SlotVar id b) :
     Represents C S (fun e => a (η e) = b (η e)) := by
   obtain ⟨x,i,u⟩ := v _ ha
   obtain ⟨y,j,w⟩ := v _ hb
   refine ⟨fun e p => P.Equates p (x e) (y e),?_,?_,?_⟩
-  · intro Δ f p h k
+  · intro Δ instScope f p h k
     exact P.pureEquates k (i h) (j h)
   · intro e p q l t
     exact t.weaken C.rows C.sep p.property (belowOfLe l)
@@ -22,13 +23,13 @@ theorem representEq {a b : Θ → C.Universe} (v : C.Names S η)
   exact Iff.rfl
 
 theorem representMem {a b : Θ → C.Universe} (v : C.Names S η)
-    (ha : Var id a) (hb : Var id b) :
+    (ha : SlotVar id a) (hb : SlotVar id b) :
     Represents C S (fun e => C.mem (a (η e)) (b (η e))) := by
   obtain ⟨x,i,u⟩ := v _ ha
   obtain ⟨y,j,w⟩ := v _ hb
   refine ⟨fun e p => ∃ a, P.Active (y e) p a ∧ P.Equates p (x e) a,?_,?_,?_⟩
-  · intro Δ f p h k
-    apply Pure.ex
+  · intro Δ instScope f p h k
+    apply TypedPure.ex
     exact .both (P.pureActive (.wk (j h)) (.wk k) .top)
       (P.pureEquates (.wk k) (.wk (i h)) .top)
   · rintro e p q l ⟨a,t,g⟩
@@ -37,7 +38,7 @@ theorem representMem {a b : Θ → C.Universe} (v : C.Names S η)
   rw [← u,← w]
   exact C.activeAt _ _
 
-theorem truth {A : Θ → Prop} (d : Pure C.mem id A) (v : C.Names S η) :
+theorem truth {A : Θ → Prop} (d : TypedPure C.mem id A) (v : C.Names S η) :
     Represents C S (fun e => A (η e)) := by
   induction d generalizing Γ with
   | eq a b => exact representEq C v a b
@@ -64,9 +65,9 @@ theorem truth {A : Θ → Prop} (d : Pure C.mem id A) (v : C.Names S η) :
       exact Classical.byContradiction fun k => h ⟨x,k⟩
     exact fun h k => (Classical.choose_spec k) (h _)
 
-theorem unary {Q : C.Universe → Prop} (d : Pure C.mem id Q) :
-    ∃ R : X → X → Prop, (∀ {Δ : Type} {i p : Δ → X}, Var id i → Var id p →
-      Pure r id (fun e => R (i e) (p e))) ∧
+theorem unary {Q : C.Universe → Prop} (d : TypedPure C.mem id Q) :
+    ∃ R : X → X → Prop, (∀ {Δ : Type} [Scope X Δ] {i p : Δ → X}, SlotVar id i → SlotVar id p →
+      TypedPure r id (fun e => R (i e) (p e))) ∧
       (∀ a, P.order.Open (fun p => R a p.val)) ∧
       ∀ a, Q (C.eval a) ↔ ∃ p : P.Cond, H p ∧ R a p.val :=
   truth C d C.one

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LocalRelation
 
 /-! A condition relates names if a ground set records matching of
@@ -5,7 +6,7 @@ their active entries after dense strengthening, in both directions.
 The code itself need not be transitive or closed under strengthening. -/
 namespace LTF.CHOICE.Poset
 open G
-variable {X Γ : Type} {r : X → X → Prop} (P : Poset r)
+variable {X Γ : Type} [Scope X Γ] {r : X → X → Prop} (P : Poset r)
 
 def Below (q p : X) := r q P.base ∧ Reads r P.graph q p
 
@@ -24,46 +25,46 @@ def Certificate (c : X) :=
 
 def Equates (p x y : X) := ∃ c, P.Certificate c ∧ Cell r c p x y
 
-theorem pureBelow {q p : Γ → X} (hq : Var id q) (hp : Var id p) :
-    Pure r id (fun e => P.Below (q e) (p e)) :=
-  .both (.mem hq (.param P.base)) (Pure.reads (.param P.graph) hq hp)
+theorem pureBelow {q p : Γ → X} (hq : SlotVar id q) (hp : SlotVar id p) :
+    TypedPure r id (fun e => P.Below (q e) (p e)) :=
+  .both (.mem hq (.param P.base)) (TypedPure.reads (.param P.graph) hq hp)
 
 theorem pureActive : Formula₃ r P.Active := by
-  intro Δ x p a hx hp ha
+  intro Δ instScope x p a hx hp ha
   unfold Active
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (.mem .top (.param P.base))
-    (.both (Pure.reads (.wk hx) (.wk ha) .top) (Pure.reads (.param P.graph) (.wk hp) .top))
+    (.both (TypedPure.reads (.wk hx) (.wk ha) .top) (TypedPure.reads (.param P.graph) (.wk hp) .top))
 
-theorem pureMatch {c p x y : Γ → X} (hc : Var id c) (hp : Var id p)
-    (hx : Var id x) (hy : Var id y) :
-    Pure r id (fun e => P.Match (Cell r (c e)) (p e) (x e) (y e)) := by
+theorem pureMatch {c p x y : Γ → X} (hc : SlotVar id c) (hp : SlotVar id p)
+    (hx : SlotVar id x) (hy : SlotVar id y) :
+    TypedPure r id (fun e => P.Match (Cell r (c e)) (p e) (x e) (y e)) := by
   unfold Match
-  apply Pure.all
-  apply Pure.imp (P.pureBelow .top (.wk hp))
-  apply Pure.all
-  apply Pure.imp (P.pureActive (.wk (.wk hx)) (.wk .top) .top)
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.imp (P.pureBelow .top (.wk hp))
+  apply TypedPure.all
+  apply TypedPure.imp (P.pureActive (.wk (.wk hx)) (.wk .top) .top)
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (P.pureBelow (.wk .top) (.wk (.wk (.wk .top))))
     (.both (P.pureActive (.wk (.wk (.wk (.wk hy)))) (.wk .top) .top)
       (pureCell (.wk (.wk (.wk (.wk hc)))) (.wk .top) (.wk (.wk .top)) .top))
 
-theorem pureCertificate {c : Γ → X} (hc : Var id c) :
-    Pure r id (fun e => P.Certificate (c e)) := by
+theorem pureCertificate {c : Γ → X} (hc : SlotVar id c) :
+    TypedPure r id (fun e => P.Certificate (c e)) := by
   unfold Certificate Bisim
-  apply Pure.all
-  apply Pure.all
-  apply Pure.all
-  have v := Var.wk (Var.wk (Var.wk hc))
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.all
+  have v := SlotVar.wk (SlotVar.wk (SlotVar.wk hc))
   exact .imp (pureCell v (.wk (.wk .top)) (.wk .top) .top)
     (.both (P.pureMatch v (.wk (.wk .top)) (.wk .top) .top)
       (P.pureMatch v (.wk (.wk .top)) .top (.wk .top)))
 
 theorem pureEquates : Formula₃ r P.Equates := by
-  intro Δ p x y hp hx hy
+  intro Δ instScope p x y hp hx hy
   unfold Equates
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (P.pureCertificate .top) (pureCell .top (.wk hp) (.wk hx) (.wk hy))
 
 variable {P} {p q x y z a : X} {R T : X → X → X → Prop}
@@ -92,7 +93,7 @@ theorem Equates.matches (e : P.Equates p x y) : P.Bisim P.Equates p x y := by
   obtain ⟨v,w⟩ := h _ _ _ a
   exact ⟨v.map (fun _ _ _ _ d => ⟨c,h,d⟩),w.map (fun _ _ _ _ d => ⟨c,h,d⟩)⟩
 
-theorem coinduct (rows : Rows r) (sep : Comprehension r)
+theorem coinduct (rows : Rows r) (sep : CutsFor r)
     (defn : Formula₃ r R) (post : ∀ u a b, r u P.base → R u a b → P.Bisim R u a b)
     (hp : r p P.base) (v : R p x y) : P.Equates p x y := by
   obtain ⟨t,hx,hy,cl⟩ := rows.common x y

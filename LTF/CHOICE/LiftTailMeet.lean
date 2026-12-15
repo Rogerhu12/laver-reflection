@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftTailFilter
 import LTF.CHOICE.CollapseMeet
 
@@ -15,13 +16,13 @@ variable (R : Residual π C S)
 private theorem observe (C : P.Context (π.project G)) (S : Base r) (A : C.Universe) :
     ∃ D, Collapse.Formula r D ∧ (∀ x, P.order.Open (fun p => D x p.val)) ∧
       ∀ x, C.mem (C.check S x) A ↔ ∃ q : P.Cond, π.project G q ∧ D x q.val := by
-  have dp : Pure C.mem id (fun y => C.mem y A) := .mem .root (.param A)
+  have dp : TypedPure C.mem id (fun y => C.mem y A) := .mem .root (.param A)
   obtain ⟨U,d,mono,read⟩ := Poset.unary C dp
   let D := fun x p => ∃ a, P.checkName S x = a ∧ U a p
   refine ⟨D,?_,?_,?_⟩
-  · intro Γ x p hx hp
+  · intro Γ instScope x p hx hp
     unfold D
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (P.checkDef S (.wk hx) .top) (d .top (.wk hp))
   · rintro x p q l ⟨a,e,m⟩
     exact ⟨a,e,mono a l m⟩
@@ -37,12 +38,12 @@ private theorem storedAbove (e : Stored π cut) (S : Base r)
     {D : X → X → Prop} (dp : Collapse.Formula r D) :
     ∃ b, ∀ p : L.Cond, r p.val b ↔ ∃ y : L.Cond, L.order.le p y ∧ D y.val (π.down p).val := by
   let U := fun p => ∃ x y, Reads r cut p x ∧ r y L.base ∧ Reads r L.graph p y ∧ D y x
-  have d : Pure r id U := by
+  have d : TypedPure r id U := by
     unfold U
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.reads (.param cut) (.wk (.wk .root)) (.wk .top))
-      (.both (.mem .top (.param L.base)) (.both (Pure.reads (.param L.graph) (.wk (.wk .root)) .top)
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param cut) (.wk (.wk .root)) (.wk .top))
+      (.both (.mem .top (.param L.base)) (.both (TypedPure.reads (.param L.graph) (.wk (.wk .root)) .top)
         (dp .top (.wk .top))))
   obtain ⟨b,k⟩ := S.sep _ d L.base
   refine ⟨b,?_⟩

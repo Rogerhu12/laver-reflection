@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseKeys
 import LTF.CHOICE.LiftOrder
 
@@ -10,8 +11,8 @@ variable {X : Type} {r : X → X → Prop} {d v K L t x y j : X}
 theorem Product.column (p : Product r d v K) (S : Sets r) (mj : r j v) :
     ∃ h, Injects r h d K ∧ ∀ i k, Reads r h i k → OP r i j k := by
   have dp : Formula r (fun i k => OP r i j k) := by
-    intro Γ i k hi hk
-    exact Pure.op hi (.param j) hk
+    intro Γ instScope i k hi hk
+    exact TypedPure.op hi (.param j) hk
   have total : ∀ i, r i d → ∃ k, r k K ∧ OP r i j k := by
     intro i mi
     obtain ⟨k,op⟩ := S.rows.op i j

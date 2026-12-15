@@ -1,3 +1,5 @@
+import LTF.CHOICE.Scope
+import LTF.CHOICE.TapeSeparation
 import LTF.CHOICE.Readback
 import LTF.CHOICE.FirstRegular
 import LTF.DESCENT.NumberComparison
@@ -12,6 +14,7 @@ variable {M X : Type} [Ops M] [IsPA M] {w : World M X} {k : w.NumberOps}
 
 structure Orbit (w : World M X) (k : w.NumberOps) (d : M) where
   D : TapeModel.Data M X w.mem
+  named : ∀ i, D.read i = w.read i
   l : X
   t : X
   V : X
@@ -39,9 +42,9 @@ theorem existsOf (ground : Base w.mem) (inf : ∃ t, InductiveSet w.mem t)
       base := ground
       omega := o
       natural := numbers
-      coding := TOP2.internalCodingOfComprehension lim (Scheme.stageIff.mpr L)
+      coding := TOP2.internalCoding lim (Scheme.stageIff.mpr L)
         (fun x h => (numbers x).mp h) (fun {_ _} => ground.ext _ _) ground.rows
-          ground.power ground.sep }
+          ground.power ground.separationValid }
   have E : RankEmbedding D l t V W f := ⟨lim,high,up,large,L,R,elm⟩
   obtain ⟨dom,u,s,g,⟨z,a,empty,read,ord,ne,fix⟩,move⟩ := crit
   have eq := ground.ext dom (k.number (S d)) fun x => (s x).trans (k.increase d x).symm
@@ -58,7 +61,7 @@ theorem existsOf (ground : Base w.mem) (inf : ∃ t, InductiveSet w.mem t)
     Classical.choose_spec (all i) h
   have small := g.2.2 _ _ read
   let b : Obj w.mem V := ⟨a,D.ordinalBelow lim.1 L small⟩
-  refine ⟨⟨D,l,t,V,W,f,E,u,g,point,value,b,
+  refine ⟨⟨D,fun _ => rfl,l,t,V,W,f,E,u,g,point,value,b,
     Collapse.single g (value _ (zero_le d)) read,⟨small,ord,ne,fix⟩,?_⟩⟩
   intro i m
   obtain ⟨j,x,y,h,r,q,jump⟩ := move _ ((copy.order i d).mpr m)
@@ -80,17 +83,17 @@ theorem shifted (h : lt i d) :
     (O.E.move (O.atLevel i (le_of_lt h))).val = O.point (S i) :=
   (O.E.read _).mp (O.step i h)
 
-theorem induct {Q : X → Prop} (q : Pure w.mem id Q) (b : Q O.start.val)
+theorem induct {Q : X → Prop} (q : TypedPure w.mem id Q) (b : Q O.start.val)
     (s : ∀ i, lt i d → Q (O.point i) → Q (O.point (S i))) {j : M} (h : le j d) :
     Q (O.point j) := by
   let R := fun x => ∃ y, Reads w.mem O.u x y ∧ Q y
-  have p : Pure w.mem id R := by
+  have p : TypedPure w.mem id R := by
     unfold R
-    apply Pure.ex
-    apply Pure.both (Pure.reads (.param O.u) (.wk .root) .top)
+    apply TypedPure.ex
+    apply TypedPure.both (TypedPure.reads (.param O.u) (.wk .root) .top)
     exact Collapse.pureSubst q (v := Prod.fst) (by
       intro v a
-      cases a with
+      cases SlotVar.simple a with
       | root => exact .top
       | param x => exact .param x)
   obtain ⟨B,g⟩ := O.D.base.sep R p (k.number (S d))

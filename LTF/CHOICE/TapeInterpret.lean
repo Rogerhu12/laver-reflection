@@ -89,7 +89,7 @@ theorem cellDef (s : M) : Definable (Cell s) := by
   apply dp_ex
   apply dp_ex
   exact dp_and (dp_eq (dt_var 3) (dt_pair (dt_var 2) (dt_var 1)))
-    (dp_and (app₂ DESCENT.Repair.defined (dt_var 2) (dt_var 0))
+    (dp_and (app₂ (R := fun p q : M => DESCENT.Repair.code p = q) DESCENT.Repair.defined (dt_var 2) (dt_var 0))
       (app₂ (truthDef s) (dt_var 0) (dt_var 1)))
 
 theorem cellAt (s p e : M) : Cell s (pair p e) ↔ T s (DESCENT.Repair.code p) e := by

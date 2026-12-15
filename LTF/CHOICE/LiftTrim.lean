@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftDomain
 
 /-! Trimming a condition to an initial segment is a separation of
@@ -16,21 +17,21 @@ def Trim (r : X → X → Prop) (i x y : X) :=
   ∀ z, r z y ↔ r z x ∧ ∃ k n, r k i ∧ OP r k n z
 
 theorem trimFormula (r : X → X → Prop) : Formula₃ r (Trim r) := by
-  intro Δ i x y hi hx hy
+  intro Δ instScope i x y hi hx hy
   unfold Trim
-  apply Pure.all
-  apply Pure.iff' (.mem .top (.wk hy))
-  apply Pure.both (.mem .top (.wk hx))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.iff' (.mem .top (.wk hy))
+  apply TypedPure.both (.mem .top (.wk hx))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk .top) (.wk (.wk (.wk hi))))
-    (Pure.op (.wk .top) .top (.wk (.wk .top)))
+    (TypedPure.op (.wk .top) .top (.wk (.wk .top)))
 
 theorem trim (S : Sets r) (i x : X) : ∃ y, Trim r i x y := by
-  have h : Pure r id (fun z => ∃ k n, r k i ∧ OP r k n z) := by
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (.mem (.wk .top) (.param i)) (Pure.op (.wk .top) .top (.wk (.wk .root)))
+  have h : TypedPure r id (fun z => ∃ k n, r k i ∧ OP r k n z) := by
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (.mem (.wk .top) (.param i)) (TypedPure.op (.wk .top) .top (.wk (.wk .root)))
   exact S.sep _ h x
 
 theorem Trim.unique {x y z : X} (S : Sets r) (a : Trim r i x y) (b : Trim r i x z) :
@@ -58,12 +59,12 @@ def Default (r : X → X → Prop) (e x i n : X) :=
   Reads r x i n ∨ (n = e ∧ ∀ m, ¬ Reads r x i m)
 
 theorem defaultFormula (r : X → X → Prop) (e : X) : Formula₃ r (Default r e) := by
-  intro Δ x i n hx hi hn
+  intro Δ instScope x i n hx hi hn
   unfold Default
-  apply Pure.either (Pure.reads hx hi hn)
-  apply Pure.both (.eq hn (.param e))
-  apply Pure.all
-  exact .neg (Pure.reads (.wk hx) (.wk hi) .top)
+  apply TypedPure.either (TypedPure.reads hx hi hn)
+  apply TypedPure.both (.eq hn (.param e))
+  apply TypedPure.all
+  exact .neg (TypedPure.reads (.wk hx) (.wk hi) .top)
 
 theorem defaultExists (r : X → X → Prop) (e x i : X) : ∃ n, Default r e x i n := by
   by_cases h : ∃ n, Reads r x i n

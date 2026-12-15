@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Collection
 
 /-! Set recursion inside a possibly ill-founded presentation. Computations
@@ -7,7 +8,7 @@ namespace LTF.CHOICE
 open G Poset
 variable {X : Type} {r : X → X → Prop}
 
-theorem Base.induct (B : Base r) {U : X → Prop} (d : Pure r id U)
+theorem Base.induct (B : Base r) {U : X → Prop} (d : TypedPure r id U)
     (step : ∀ x, (∀ a, r a x → U a) → U x) (x : X) : U x := by
   apply Classical.byContradiction
   intro no
@@ -36,33 +37,33 @@ def Computes (r : X → X → Prop) (F : X → X → X → Prop) (x y : X) :=
   ∃ f, History r F f ∧ Reads r f x y
 
 theorem historyPure (L : Rule r F) : Unary r (History r F) := by
-  intro Γ u hu
+  intro Γ instScope u hu
   unfold History TotalAt
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk (.wk hu)) (.wk .top) .top)
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.imp (.mem .top (.wk (.wk .top)))
-    apply Pure.ex
-    exact Pure.reads (.wk (.wk (.wk (.wk hu)))) (.wk .top) .top
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk (.wk hu)) (.wk .top) .top)
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.imp (.mem .top (.wk (.wk .top)))
+    apply TypedPure.ex
+    exact TypedPure.reads (.wk (.wk (.wk (.wk hu)))) (.wk .top) .top
   exact L.pure (.wk .top) (.wk (.wk hu)) .top
 
 theorem computesPure (L : Rule r F) : Binary r (Computes r F) := by
-  intro Γ u v hu hv
+  intro Γ instScope u v hu hv
   unfold Computes
-  apply Pure.ex
-  exact .both (historyPure L .top) (Pure.reads .top (.wk hu) (.wk hv))
+  apply TypedPure.ex
+  exact .both (historyPure L .top) (TypedPure.reads .top (.wk hu) (.wk hv))
 
 theorem agree (B : Base r) (L : Rule r F) (h : History r F f) (k : History r F g)
     (i : Reads r f x y) (j : Reads r g x z) : y = z := by
   let Q := fun t => ∀ u v, Reads r f t u → Reads r g t v → u = v
-  have d : Pure r id Q := by
+  have d : TypedPure r id Q := by
     unfold Q
-    apply Pure.all
-    apply Pure.all
-    exact .imp (Pure.reads (.param f) (.wk (.wk .root)) (.wk .top))
-      (.imp (Pure.reads (.param g) (.wk (.wk .root)) .top) (.eq (.wk .top) .top))
+    apply TypedPure.all
+    apply TypedPure.all
+    exact .imp (TypedPure.reads (.param f) (.wk (.wk .root)) (.wk .top))
+      (.imp (TypedPure.reads (.param g) (.wk (.wk .root)) .top) (.eq (.wk .top) .top))
   suffices Q x from this _ _ i j
   apply B.induct d
   intro t ih u v l m

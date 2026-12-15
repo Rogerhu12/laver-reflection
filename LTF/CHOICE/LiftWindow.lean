@@ -54,7 +54,7 @@ theorem previousRoute (image : X) :
   obtain ⟨c,k⟩ := F.atStored limits a
   obtain ⟨z,d⟩ := B.sets.rows.two c c
   have p : Collapse.Formula r (fun _ x => x = c) := by
-    intro Γ i x _ hx
+    intro Γ instScope i x _ hx
     exact .eq hx (.param c)
   obtain ⟨cuts,_,v⟩ := B.sets.pack p u z
   let M : Network (F.side a) := ⟨image,N.bases,N.orders,cuts,N.gate⟩

@@ -1,10 +1,11 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeFocus
 import LTF.CHOICE.Separation
 
 namespace LTF.CHOICE
 open G B.Fm TOP3.Separator
 open TOP3.Enumerate (depth)
-variable {X Y Γ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ : Type} [Scope X Γ] {r : X → X → Prop} {s : Y → Y → Prop}
   {A U V : X} {θ : Nat → X} {n k j : Nat}
 
 def Coherent (r : X → X → Prop) (p : B.Fm) (A U : X) :=
@@ -61,15 +62,15 @@ theorem testIff (p : B.Fm) :
   exact (go ρ high v w l l).mpr (h v w (fun _ => rfl))
 
 theorem holdsPure (p : B.Fm) (e : Γ → Nat → X)
-    (d : ∀ i, Var id (fun z => e z i)) : Pure r id (fun z => Holds r (e z) p) := by
+    (d : ∀ i, SlotVar id (fun z => e z i)) : TypedPure r id (fun z => Holds r (e z) p) := by
   induction p generalizing Γ with
   | eq i j => exact .eq (d i) (d j)
   | mem i j => exact .mem (d i) (d j)
   | neg p ih => exact .neg (ih e d)
   | imp p q ih jh => exact .imp (ih e d) (jh e d)
   | all i p ih =>
-    change Pure r id (fun z => ∀ x, Holds r (setAt (e z) i x) p)
-    apply Pure.all
+    change TypedPure r id (fun z => ∀ x, Holds r (setAt (e z) i x) p)
+    apply TypedPure.all
     apply ih (fun z : X × Γ => setAt (e z.2) i z.1)
     intro j
     by_cases h : j = i
@@ -79,7 +80,7 @@ theorem holdsPure (p : B.Fm) (e : Γ → Nat → X)
     exact .wk (d j)
 
 theorem pure (r : X → X → Prop) (p : B.Fm) : Poset.Binary r (Coherent r p) := by
-  intro Δ a b l m
+  intro Δ instScope a b l m
   simp only [← testIff]
   apply holdsPure (test p) (fun z => pairEnv p (a z) (b z))
   intro i

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseProduct
 import LTF.CHOICE.LiftGround
 
@@ -14,11 +15,11 @@ theorem groundHit (S : Sets r) (h : P.Ground H) {E : P.Cond → Prop}
     (refineAt : ∀ p, H p → ∃ q, P.order.le q p ∧ E q) : ∃ q, H q ∧ E q := by
   obtain ⟨b,e⟩ := stored
   let D := fun p => r p b ∨ ∀ q, r q P.base → Reads r P.graph q p → ¬ r q b
-  have dp : Pure r id D := by
+  have dp : TypedPure r id D := by
     unfold D
-    apply Pure.either (.mem .root (.param b))
-    apply Pure.all
-    exact .imp (.mem .top (.param P.base)) (.imp (Pure.reads (.param P.graph) .top (.wk .root))
+    apply TypedPure.either (.mem .root (.param b))
+    apply TypedPure.all
+    exact .imp (.mem .top (.param P.base)) (.imp (TypedPure.reads (.param P.graph) .top (.wk .root))
       (.neg (.mem .top (.param b))))
   obtain ⟨p,hp⟩ := h.inhabited
   have dense : P.order.DenseBelow p (fun q => D q.val) := by
@@ -45,12 +46,12 @@ theorem stored (S : Sets r) {D : X → X → Prop} (dp : Formula r D) :
   obtain ⟨l,_,a⟩ := f.leftGraph
   obtain ⟨k,_,c⟩ := f.rightGraph
   let F := fun p => ∃ x y, Reads r k p x ∧ Reads r l p y ∧ D x y
-  have pureF : Pure r id F := by
+  have pureF : TypedPure r id F := by
     unfold F
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.reads (.param k) (.wk (.wk .root)) (.wk .top))
-      (.both (Pure.reads (.param l) (.wk (.wk .root)) .top) (dp (.wk .top) .top))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param k) (.wk (.wk .root)) (.wk .top))
+      (.both (TypedPure.reads (.param l) (.wk (.wk .root)) .top) (dp (.wk .top) .top))
   obtain ⟨b,m⟩ := S.sep _ pureF P.base
   refine ⟨b,?_⟩
   intro p

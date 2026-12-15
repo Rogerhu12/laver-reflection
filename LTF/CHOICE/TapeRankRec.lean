@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeOrdinals
 
 namespace LTF.CHOICE.Base
@@ -9,14 +10,14 @@ def Gather (r P : X → X → Prop) (x f y : X) :=
   ∀ z, r z y ↔ ∃ i b, r i x ∧ Reads r f i b ∧ P z b
 
 theorem gatherPure {P : X → X → Prop} (d : Binary r P) : Formula₃ r (Gather r P) := by
-  intro Γ x f y hx hf hy
+  intro Γ instScope x f y hx hf hy
   unfold Gather
-  apply Pure.all
-  apply Pure.iff' (.mem .top (.wk hy))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.iff' (.mem .top (.wk hy))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk .top) (.wk (.wk (.wk hx))))
-    (.both (Pure.reads (.wk (.wk (.wk hf))) (.wk .top) .top)
+    (.both (TypedPure.reads (.wk (.wk (.wk hf))) (.wk .top) .top)
       (d (.wk (.wk .top)) .top))
 
 include B in
@@ -35,12 +36,12 @@ theorem gatherRule {P : X → X → Prop} (d : Binary r P)
     obtain ⟨t,h,c⟩ := B.rows.cover f
     obtain ⟨u,e⟩ := B.power t
     let Q := fun z => ∃ i b, r i x ∧ Reads r f i b ∧ P z b
-    have q : Pure r id Q := by
+    have q : TypedPure r id Q := by
       unfold Q
-      apply Pure.ex
-      apply Pure.ex
+      apply TypedPure.ex
+      apply TypedPure.ex
       exact .both (.mem (.wk .top) (.param x))
-        (.both (Pure.reads (.param f) (.wk .top) .top) (d (.wk (.wk .root)) .top))
+        (.both (TypedPure.reads (.param f) (.wk .top) .top) (d (.wk (.wk .root)) .top))
     obtain ⟨y,g⟩ := B.sep _ q u
     refine ⟨y,fun z => (g z).trans ⟨And.right,fun k => ⟨?_,k⟩⟩⟩
     obtain ⟨i,b,_,⟨p,m,a,l,_,s,v⟩,bnd⟩ := k
@@ -74,7 +75,7 @@ theorem computed {P : X → X → Prop} (d : Recursion.Rule r (Gather r P)) (x :
 
 theorem resultDef {P : X → X → Prop} (d : Recursion.Rule r (Gather r P)) :
     Binary r (fun x y => B.result d x = y) := by
-  intro Γ x y hx hy
+  intro Γ instScope x y hx hy
   have eq (x y : X) : B.result d x = y ↔ Recursion.Computes r (Gather r P) x y :=
     ⟨fun e => e ▸ B.computed d x,fun h => Recursion.unique B d (B.computed d x) h⟩
   simp only [eq]

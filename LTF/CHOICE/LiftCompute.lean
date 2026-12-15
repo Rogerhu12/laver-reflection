@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftPolicy
 
 /-! Exact equations for the carrier and comparison graph computed by
@@ -18,36 +19,36 @@ def Policy.Compute (i f z : X) :=
   ∃ a b, OP r a b z ∧ D.Result i f a b
 
 theorem Policy.resultFormula : Four r D.Result := by
-  intro Δ i f a b hi hf ha hb
+  intro Δ instScope i f a b hi hf ha hb
   unfold Result
-  apply Pure.both
-  · apply Pure.all
+  apply TypedPure.both
+  · apply TypedPure.all
     exact .iff' (.mem .top (.wk ha)) (D.goodFormula (.wk hi) (.wk hf) .top)
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.imp (.mem .top (.wk hb))
-    apply Pure.ex
-    apply Pure.ex
-    exact Pure.op (.wk .top) .top (.wk (.wk .top))
-  apply Pure.all
-  apply Pure.all
-  have l := Var.wk (Var.wk ha)
-  exact .iff' (Pure.reads (.wk (.wk hb)) (.wk .top) .top)
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.imp (.mem .top (.wk hb))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact TypedPure.op (.wk .top) .top (.wk (.wk .top))
+  apply TypedPure.all
+  apply TypedPure.all
+  have l := SlotVar.wk (SlotVar.wk ha)
+  exact .iff' (TypedPure.reads (.wk (.wk hb)) (.wk .top) .top)
     (.both (.mem (.wk .top) l) (.both (.mem .top l)
       (D.leFormula (.wk (.wk hi)) (.wk (.wk hf)) (.wk .top) .top)))
 
 theorem Policy.computeFormula : Formula₃ r D.Compute := by
-  intro Δ i f z hi hf hz
+  intro Δ instScope i f z hi hf hz
   unfold Compute
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.op (.wk .top) .top (.wk (.wk hz)))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.op (.wk .top) .top (.wk (.wk hz)))
     (D.resultFormula (.wk (.wk hi)) (.wk (.wk hf)) (.wk .top) .top)
 
 theorem Policy.existsResult (S : Sets r) (i f : X) : ∃ a b, D.Result i f a b := by
   obtain ⟨u,bnd⟩ := D.bound f
   have dp : Formula r (fun j n => r j i ∧ D.names f j n) := by
-    intro Δ j n hj hn
+    intro Δ instScope j n hj hn
     exact .both (.mem hj (.param i)) (D.pureNames (.param f) hj hn)
   obtain ⟨v,_,lv⟩ := S.pack dp D.tail u
   obtain ⟨a,la⟩ := Stock.carrier S P D.tail D.direct v
@@ -59,7 +60,7 @@ theorem Policy.existsResult (S : Sets r) (i f : X) : ∃ a b, D.Result i f a b :
     exact ⟨h.1,h.2.1,fun j n l k => (lv _ _).mpr
       ⟨l,bnd j n l (h.2.2 j n l k).2,h.2.2 j n l k⟩⟩
   have e : Formula r (D.Le i f) := by
-    intro Δ x y hx hy
+    intro Δ instScope x y hx hy
     exact D.leFormula (.param i) (.param f) hx hy
   obtain ⟨b,m,k⟩ := S.pack e a a
   refine ⟨a,b,good,?_,k⟩

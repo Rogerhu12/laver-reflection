@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Foundation
 
 /-! Collection passes to the generic quotient. We collect names over
@@ -19,11 +20,11 @@ variable (C : P.Context H)
 theorem binary {D : C.Universe → C.Universe → Prop} (d : Binary C.mem D) :
     ∃ R : X → X → X → Prop, Formula₃ r R ∧
     ∀ x y, D (C.eval x) (C.eval y) ↔ ∃ p : P.Cond, H p ∧ R x y p.val := by
-  have b : Pure C.mem id (fun z : C.Universe × C.Universe => D z.2 z.1) :=
+  have b : TypedPure C.mem id (fun z : C.Universe × C.Universe => D z.2 z.1) :=
     d (.wk .root) .top
   obtain ⟨T,v,_,k⟩ := truth C b (C.more _ _ C.one)
   refine ⟨fun x y p => T (y,x) p,?_,fun x y => k (y,x)⟩
-  intro Δ x y p hx hy hp
+  intro Δ instScope x y p hx hy hp
   exact v (f := fun e => (y e,x e)) ⟨hy,hx⟩ hp
 
 private def Mix (r : X → X → Prop) (R : X → X → X → Prop) (i y : X) :=
@@ -31,11 +32,11 @@ private def Mix (r : X → X → Prop) (R : X → X → X → Prop) (i y : X) :=
 
 private theorem mixDef {R : X → X → X → Prop} (d : Formula₃ r R) :
     Binary r (Mix r R) := by
-  intro Γ i y hi hy
+  intro Γ instScope i y hi hy
   unfold Mix
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.op (.wk .top) .top (.wk (.wk hi)))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.op (.wk .top) .top (.wk (.wk hi)))
     (d (.wk .top) (.wk (.wk hy)) .top)
 
 theorem collection (f : Collect r) : Collect C.mem := by

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapsePrefix
 
 /-! The witnesses are indexed by any cofinal set of ground sites.
@@ -12,9 +13,9 @@ def EarlierAt (s : Y → Y → Prop) (U : Y) (M : Y → Y → Prop) (b z : Y) :=
   ∃ a, s a U ∧ s a b ∧ M a z
 
 theorem earlierAtFormula (U : Y) (dp : Formula s M) : Formula s (EarlierAt s U M) := by
-  intro Γ b z hb hz
+  intro Γ instScope b z hb hz
   unfold EarlierAt
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (.mem .top (.param U)) (.both (.mem .top (.wk hb)) (dp .top (.wk hz)))
 
 structure StageTower (r : X → X → Prop) (i : X → Y) (B : Base s)

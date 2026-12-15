@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseTrace
 import LTF.CHOICE.CollapseImage
 import LTF.CHOICE.CollapseRecovery
@@ -22,14 +23,14 @@ variable {P : LTF.CHOICE.Poset r} {H : P.Cond → Prop} (C : P.Context H) (B : B
 theorem observeNames {Q : C.Universe → C.Universe → Prop} (dp : Formula C.mem Q) :
     ∃ D, Relation r D ∧ Persistent P D ∧
       ∀ t x, Q (C.check B t) (C.eval x) ↔ ∃ p : P.Cond, H p ∧ D t p.val x := by
-  have b : Pure C.mem id (fun z : C.Universe × C.Universe => Q z.2 z.1) :=
+  have b : TypedPure C.mem id (fun z : C.Universe × C.Universe => Q z.2 z.1) :=
     dp (.wk .root) .top
   obtain ⟨R,pureR,mono,read⟩ := LTF.CHOICE.Poset.truth C b (C.more _ _ C.one)
   let D := fun t p x => ∃ a, P.checkName B t = a ∧ R (x,a) p
   refine ⟨D,?_,?_,?_⟩
-  · intro Γ t p x ht hp hx
+  · intro Γ instScope t p x ht hp hx
     unfold D
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (P.checkDef B (.wk ht) .top)
       (pureR (f := fun z : X × Γ => (x z.2,z.1)) ⟨.wk hx,.top⟩ (.wk hp))
   · rintro t x p q l ⟨a,ea,e⟩

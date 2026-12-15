@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftDecisions
 
 /-! Ground records for one internally indexed decreasing sequence.
@@ -27,14 +28,14 @@ def mark (i s x : X) :=
     (∃ a, Reads r W.cut x a ∧ Reads r P.graph s a) ∧ W.data i s x
 
 theorem formula : Relation r W.mark := by
-  intro Γ i s x hi hs hx
+  intro Γ instScope i s x hi hs hx
   unfold mark
-  apply Pure.both (.mem hi (.param μ))
-  apply Pure.both (.mem hx (.param L.base))
-  apply Pure.both (Pure.reads (.param P.graph) hs (.param W.stem.val))
-  apply Pure.both
-  · apply Pure.ex
-    exact .both (Pure.reads (.param W.cut) (.wk hx) .top) (Pure.reads (.param P.graph) (.wk hs) .top)
+  apply TypedPure.both (.mem hi (.param μ))
+  apply TypedPure.both (.mem hx (.param L.base))
+  apply TypedPure.both (TypedPure.reads (.param P.graph) hs (.param W.stem.val))
+  apply TypedPure.both
+  · apply TypedPure.ex
+    exact .both (TypedPure.reads (.param W.cut) (.wk hx) .top) (TypedPure.reads (.param P.graph) (.wk hs) .top)
   exact W.pure hi hs hx
 
 def Select (s : P.Cond) (x : L.Cond) := ∃ i, W.mark i s.val x.val
@@ -67,8 +68,8 @@ def Codes (W : Samples π μ) (g : X) :=
 
 theorem code (W : Samples π μ) (S : Base r) : ∃ g, W.Codes g := by
   have dp : Formula r (fun s x => ∃ i, W.mark i s x) := by
-    intro Γ s x hs hx
-    apply Pure.ex
+    intro Γ instScope s x hs hx
+    apply TypedPure.ex
     exact W.formula .top (.wk hs) (.wk hx)
   obtain ⟨g,_,k⟩ := S.toSets.pack dp P.base L.base
   refine ⟨g,?_⟩

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.G.Ranks
 import LTF.G.Predicates
 
@@ -9,14 +10,14 @@ variable {X : Type} {r : X → X → Prop} {a b d f x y z : X}
 
 structure Sets (r : X → X → Prop) : Prop where
   rows : Rows r
-  sep : Comprehension r
+  sep : CutsFor r
   ext : ∀ a b, (∀ x, r x a ↔ r x b) → a = b
   foundation : ∀ a, (∃ x, r x a) → ∃ x, r x a ∧ ∀ y, r y x → ¬ r y a
   union : ∀ a, Row r (fun x => ∃ t, r t a ∧ r x t)
   power : ∀ a, Row r (fun t => ∀ x, r x t → r x a)
 
 def Formula (r : X → X → Prop) (P : X → X → Prop) :=
-  ∀ {Γ : Type} {u v : Γ → X}, Var id u → Var id v → Pure r id (fun e => P (u e) (v e))
+  ∀ {Γ : Type} [Scope X Γ] {u v : Γ → X}, SlotVar id u → SlotVar id v → TypedPure r id (fun e => P (u e) (v e))
 
 def Injects (r : X → X → Prop) (f a b : X) :=
   MapsTo r f a b ∧ ∀ x y z, Reads r f x z → Reads r f y z → x = y
@@ -34,7 +35,7 @@ namespace Sets
 variable (S : Sets r)
 include S
 
-theorem least {P : X → Prop} (dp : Pure r id P) (c : Closed r d)
+theorem least {P : X → Prop} (dp : TypedPure r id P) (c : Closed r d)
     (given : ∃ x, r x d ∧ P x) : ∃ x, r x d ∧ P x ∧ ∀ y, r y x → ¬ P y := by
   obtain ⟨t,h⟩ := S.sep _ dp d
   obtain ⟨x,hx,g⟩ := given
@@ -63,12 +64,12 @@ theorem pack {P : X → X → Prop} (dp : Formula r P) (a b : X) :
   obtain ⟨t,ma,mb,cl⟩ := S.rows.common a b
   obtain ⟨box,cover⟩ := S.rows.box t
   let T := fun p => ∃ i x, r i a ∧ r x b ∧ P i x ∧ OP r i x p
-  have pureT : Pure r id T := by
+  have pureT : TypedPure r id T := by
     unfold T
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param a)) (.both (.mem .top (.param b))
-      (.both (dp (.wk .top) .top) (Pure.op (.wk .top) .top (.wk (.wk .root)))))
+      (.both (dp (.wk .top) .top) (TypedPure.op (.wk .top) .top (.wk (.wk .root)))))
   obtain ⟨f,h⟩ := S.sep T pureT box
   refine ⟨f,?_,?_⟩
   · intro p m

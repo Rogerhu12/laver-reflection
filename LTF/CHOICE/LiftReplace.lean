@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftOrderGraph
 
 /-! Replacement of a prefix is implemented by keeping the pairs in
@@ -21,10 +22,10 @@ variable (F : Family D tail direct f a)
 theorem replaceExists (x : Point r a) (p : P.Cond) :
     ∃ y : Point r a, F.head y = p ∧
       ∀ i, r i tail → ∀ n, Reads r y.val i n ↔ Reads r x.val i n := by
-  have dp : Pure r id (fun z => ∃ i n, r i tail ∧ OP r i n z) := by
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (.mem (.wk .top) (.param tail)) (Pure.op (.wk .top) .top (.wk (.wk .root)))
+  have dp : TypedPure r id (fun z => ∃ i n, r i tail ∧ OP r i n z) := by
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (.mem (.wk .top) (.param tail)) (TypedPure.op (.wk .top) .top (.wk (.wk .root)))
   obtain ⟨t,k⟩ := F.sets.sep _ dp x.val
   obtain ⟨y,h,g⟩ := joinReads F.sets.rows p.val t
   have same (i : X) (l : r i tail) (n : X) :

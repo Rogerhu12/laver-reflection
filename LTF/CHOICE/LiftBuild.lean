@@ -30,7 +30,7 @@ structure Construction (D : Network P) (A : Parameters X) (old tail q : X) where
 theorem build (s : Sets r) (D : Network P) (A : Parameters X) (old tail : X) :
     ∃ q, Nonempty (Construction D A old tail q) := by
   have d : Formula r (fun _ p => p = p) := by
-    intro Δ i p _ h
+    intro Δ instScope i p _ h
     exact .eq h h
   obtain ⟨a,h⟩ := Network.setGate s D tail d
   obtain ⟨f,m⟩ := (D.withGate a).pack s tail

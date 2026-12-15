@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseUnion
 
 /-! A partial enumeration suffices. Empty fibers need no chosen
@@ -74,11 +75,11 @@ theorem shortOfPrefix (s : Sets r) (low : r a d) (inj : Injects r h b a)
     (single : ∀ p, r p b → ∀ x y, R p x → R p y → x = y) : Short r d E := by
   let F := fun i x => ∃ p, r p b ∧ Reads r h p i ∧ R p x
   have dp : Formula r F := by
-    intro Δ i x hi hx
+    intro Δ instScope i x hi hx
     unfold F
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (.mem .top (.param b))
-      (.both (Pure.reads (.param h) .top (.wk hi)) (pure .top (.wk hx)))
+      (.both (TypedPure.reads (.param h) .top (.wk hi)) (pure .top (.wk hx)))
   obtain ⟨f,_,m⟩ := s.pack dp a t
   refine ⟨a,f,low,?_,?_⟩
   · intro x

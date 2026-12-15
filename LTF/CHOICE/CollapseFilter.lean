@@ -12,7 +12,7 @@ theorem checkedFilter :
     Row C.mem (fun z => ∃ p : P.Cond, H p ∧ C.check B p.val = z) := by
   obtain ⟨b,cover⟩ := B.collect _ (P.checkDef B) P.base
   have dp : Binary r (fun a p => P.checkName B p = a) := by
-    intro Γ a p ha hp
+    intro Γ instScope a p ha hp
     exact P.checkDef B hp ha
   obtain ⟨F,read⟩ := nameSet C dp b
   refine ⟨F,?_⟩

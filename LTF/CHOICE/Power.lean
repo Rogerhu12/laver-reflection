@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Envelope
 
 /-! A uniform power bound. For each subset of the value of a name
@@ -13,17 +14,17 @@ def HasPower (r : X → X → Prop) :=
 def Nice (P : Poset r) (t b x p : X) :=
   r x t ∧ r p P.base ∧ ∃ a, P.Active b p a ∧ P.Equates p x a
 
-theorem niceScan (P : Poset r) (t b : X) : Pure r id (Scan r (Nice P t b)) := by
+theorem niceScan (P : Poset r) (t b : X) : TypedPure r id (Scan r (Nice P t b)) := by
   unfold Scan Nice
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.both
-  · apply Pure.both (.mem (.wk .top) (.param _))
-    apply Pure.both (.mem .top (.param _))
-    apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.both
+  · apply TypedPure.both (.mem (.wk .top) (.param _))
+    apply TypedPure.both (.mem .top (.param _))
+    apply TypedPure.ex
     exact .both (P.pureActive (.param b) (.wk .top) .top)
       (P.pureEquates (.wk .top) (.wk (.wk .top)) .top)
-  exact Pure.op (.wk .top) .top (.wk (.wk .root))
+  exact TypedPure.op (.wk .top) .top (.wk (.wk .root))
 
 theorem boundName {t box : X}
     (large : ∀ x p, r x t → r p P.base → ∃ u, r u box ∧ OP r x p u)
@@ -53,7 +54,7 @@ theorem power (pow : HasPower r) : HasPower C.mem := by
   obtain ⟨box,b⟩ := C.rows.box u
   obtain ⟨z,d⟩ := pow box
   apply C.bounded (t := z)
-  · apply Pure.all
+  · apply TypedPure.all
     exact .imp (.mem .top (.wk .root)) (.mem .top (.param _))
   intro y hy
   obtain ⟨v,l,m⟩ := C.boundName (t := u) (box := box)

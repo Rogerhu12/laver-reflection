@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftRuleName
 
 /-! The prescribed comparison relation at a coordinate is obtained
@@ -14,24 +15,24 @@ def TestOrder (r : X → X → Prop) (e : X)
     ∀ n, Reads r y i n → R b g (n,m) t
 
 theorem orderFormula (e : X) {R : X → X → X × X → X → Prop}
-    (dp : ∀ {Δ : Type} {d g p : Δ → X} {f : Δ → X × X}, Var id d → Var id g →
-      (Stock.duo X).allows f → Var id p → Pure r id (fun z => R (d z) (g z) (f z) (p z))) :
+    (dp : ∀ {Δ : Type} [Scope X Δ] {d g p : Δ → X} {f : Δ → X × X}, SlotVar id d → SlotVar id g →
+      (Stock.duo X).allows f → SlotVar id p → TypedPure r id (fun z => R (d z) (g z) (f z) (p z))) :
     Four r (TestOrder r e R) := by
-  intro Δ f i x y hf hi hx hy
+  intro Δ instScope f i x y hf hi hx hy
   unfold TestOrder
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  have a := Var.wk (Var.wk (Var.wk (Var.wk hi)))
-  have b := Var.wk (Var.wk (Var.wk (Var.wk hx)))
-  have c := Var.wk (Var.wk (Var.wk (Var.wk hy)))
-  have d := Var.wk (Var.wk (Var.wk (Var.wk hf)))
-  apply Pure.both (previousFormula r d a (.wk (.wk (.wk .top))) (.wk (.wk .top)))
-  apply Pure.both (Stock.trimFormula r a b (.wk .top))
-  apply Pure.both (Stock.defaultFormula r e b a .top)
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk c) (.wk a) .top)
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  have a := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hi)))
+  have b := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hx)))
+  have c := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hy)))
+  have d := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hf)))
+  apply TypedPure.both (previousFormula r d a (.wk (.wk (.wk .top))) (.wk (.wk .top)))
+  apply TypedPure.both (Stock.trimFormula r a b (.wk .top))
+  apply TypedPure.both (Stock.defaultFormula r e b a .top)
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk c) (.wk a) .top)
   exact dp (f := fun z => (z.1,z.2.1)) (.wk (.wk (.wk (.wk .top))))
     (.wk (.wk (.wk .top))) ⟨.top,.wk .top⟩ (.wk (.wk .top))
 

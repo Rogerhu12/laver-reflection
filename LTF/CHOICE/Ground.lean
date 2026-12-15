@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Generic
 import LTF.DESCENT.Value
 import LTF.G.Predicates
@@ -42,10 +43,10 @@ theorem Ground.meets {P : Poset r} {H : P.Cond → Prop} (g : P.Ground H)
     exact ⟨z,b,(h _).mpr ⟨z.property,c⟩⟩)
   exact ⟨x,k,((h _).mp l).2⟩
 
-theorem principal (sep : Comprehension r) (q : P.Cond) :
+theorem principal (sep : CutsFor r) (q : P.Cond) :
     ∃ a, ∀ p : P.Cond, r p.val a ↔ P.order.le p q := by
   obtain ⟨a,h⟩ := sep (fun x => Reads r P.graph x q.val)
-    (Pure.reads (.param _) .root (.param _)) P.base
+    (TypedPure.reads (.param _) .root (.param _)) P.base
   exact ⟨a,fun p => (h p.val).trans (and_iff_right p.property)⟩
 end Poset
 

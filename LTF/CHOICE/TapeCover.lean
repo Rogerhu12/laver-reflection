@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeGround
 import LTF.CHOICE.Iterate
 
@@ -12,11 +13,11 @@ variable {x y a b i j z t f g : X}
 def UnionOf (r : X → X → Prop) (a b : X) := ∀ z, r z b ↔ ∃ u, r u a ∧ r z u
 
 theorem unionPure : Binary r (UnionOf r) := by
-  intro Γ a b ha hb
+  intro Γ instScope a b ha hb
   unfold UnionOf
-  apply Pure.all
-  apply Pure.iff' (.mem .top (.wk hb))
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.iff' (.mem .top (.wk hb))
+  apply TypedPure.ex
   exact .both (.mem .top (.wk (.wk ha))) (.mem (.wk .top) .top)
 
 def Run (r : X → X → Prop) (x f : X) :=
@@ -28,30 +29,30 @@ def Good (r : X → X → Prop) (x i : X) :=
   ∃ a, Layer r x i a ∧ ∀ b, Layer r x i b → b = a
 
 theorem runPure (x : X) : Unary r (Run r x) := by
-  intro Γ f hf
+  intro Γ instScope f hf
   unfold Run
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk (.wk hf)) (.wk .top) .top)
-  apply Pure.either (.both (Arithmetic.emptyDef (.wk .top))
-    (Pure.double (.param x) (.param x) .top))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk (.wk hf)) (.wk .top) .top)
+  apply TypedPure.either (.both (Arithmetic.emptyDef (.wk .top))
+    (TypedPure.double (.param x) (.param x) .top))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (Arithmetic.nextDef (.wk .top) (.wk (.wk (.wk .top))))
-    (.both (Pure.reads (.wk (.wk (.wk (.wk hf)))) (.wk .top) .top)
+    (.both (TypedPure.reads (.wk (.wk (.wk (.wk hf)))) (.wk .top) .top)
       (unionPure .top (.wk (.wk .top))))
 
 theorem layerPure (x : X) : Binary r (Layer r x) := by
-  intro Γ i a hi ha
+  intro Γ instScope i a hi ha
   unfold Layer
-  apply Pure.ex
-  exact .both (runPure x .top) (Pure.reads .top (.wk hi) (.wk ha))
+  apply TypedPure.ex
+  exact .both (runPure x .top) (TypedPure.reads .top (.wk hi) (.wk ha))
 
-theorem goodPure (x : X) : Pure r id (Good r x) := by
+theorem goodPure (x : X) : TypedPure r id (Good r x) := by
   unfold Good
-  apply Pure.ex
-  apply Pure.both (layerPure x (.wk .root) .top)
-  apply Pure.all
+  apply TypedPure.ex
+  apply TypedPure.both (layerPure x (.wk .root) .top)
+  apply TypedPure.all
   exact .imp (layerPure x (.wk (.wk .root)) .top) (.eq .top (.wk .top))
 
 variable (D : ZFData r)

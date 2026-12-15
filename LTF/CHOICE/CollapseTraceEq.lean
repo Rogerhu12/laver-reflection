@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseAbsolute
 import LTF.CHOICE.CollapseLeft
 
@@ -27,14 +28,14 @@ theorem traceEq (I : Initial r s inc) (g : FilterSet P H s inc F) (U : X) :
     ∃ R, Formula s R ∧ ∀ a b, r a U → r b U →
       (R (inc a) (inc b) ↔ C.eval a = C.eval b) := by
   have d : Formula₃ r (fun p a b => P.Equates p a b) := by
-    intro Γ p a b hp ha hb
+    intro Γ instScope p a b hp ha hb
     exact P.pureEquates hp ha hb
   obtain ⟨c,h⟩ := localRelation C.rows C.sep d P.base U
   let R := fun x y => ∃ p, s p F ∧ Cell s (inc c) p x y
   refine ⟨R,?_,?_⟩
-  · intro Γ x y hx hy
+  · intro Γ instScope x y hx hy
     unfold R
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (.mem .top (.param F)) (pureCell (.param (inc c)) .top (.wk hx) (.wk hy))
   intro a b ma mb
   refine Iff.trans ?_ C.eq_eval.symm
@@ -52,7 +53,7 @@ theorem nameInduction (I : Initial r s inc) (D : Base s)
     (step : ∀ x, r x U → (∀ a p, Reads r x a p → A a) → A x) :
     ∀ x, r x U → A x := by
   have bad : Unary s (fun y => s y (inc U) ∧ ¬ V y) := by
-    intro Γ y hy
+    intro Γ instScope y hy
     exact .both (.mem hy (.param (inc U))) (.neg (dp hy))
   intro x mx
   apply Classical.byContradiction

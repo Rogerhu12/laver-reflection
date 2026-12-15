@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseUniformValue
 import LTF.CHOICE.LiftTailEmbed
 
@@ -25,32 +26,32 @@ def atFilter (a F : Y) :=
 def entered (a z : Y) := ∃ F n, D.atFilter s a F ∧ s n D.names ∧ Value s F n z
 
 theorem pathDef : Formula₃ s (D.path s) := by
-  intro Δ a x y ha hx hy
+  intro Γ instScope a x y ha hx hy
   unfold path
-  apply Pure.ex
-  exact .both (Pure.reads (.param D.cuts) (.wk ha) .top) (Pure.reads .top (.wk hx) (.wk hy))
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param D.cuts) (.wk ha) .top) (TypedPure.reads .top (.wk hx) (.wk hy))
 
 theorem atDef : Formula s (D.atFilter s) := by
-  intro Δ a F ha hF
+  intro Γ instScope a F ha hF
   unfold atFilter
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.both (Pure.reads (.param D.bases) (.wk (.wk ha)) (.wk .top))
-  apply Pure.both (Pure.reads (.param D.orders) (.wk (.wk ha)) .top)
-  apply Pure.all
-  apply Pure.iff' (.mem .top (.wk (.wk (.wk hF))))
-  apply Pure.both (.mem .top (.wk (.wk .top)))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.both (TypedPure.reads (.param D.bases) (.wk (.wk ha)) (.wk .top))
+  apply TypedPure.both (TypedPure.reads (.param D.orders) (.wk (.wk ha)) .top)
+  apply TypedPure.all
+  apply TypedPure.iff' (.mem .top (.wk (.wk (.wk hF))))
+  apply TypedPure.both (.mem .top (.wk (.wk .top)))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk .top) (.param D.filter))
     (.both (D.pathDef s (.wk (.wk (.wk (.wk (.wk ha))))) (.wk .top) .top)
-      (Pure.reads (.wk (.wk (.wk .top))) .top (.wk (.wk .top))))
+      (TypedPure.reads (.wk (.wk (.wk .top))) .top (.wk (.wk .top))))
 
 theorem pure : Formula s (D.entered s) := by
-  intro Δ a z ha hz
+  intro Γ instScope a z ha hz
   unfold entered
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (D.atDef s (.wk (.wk ha)) (.wk .top))
     (.both (.mem .top (.param D.names)) (uniformValue s (.wk .top) .top (.wk (.wk hz))))
 

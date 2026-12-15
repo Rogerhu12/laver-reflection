@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseResolve
 
 /-! A tape of choices records pairs of a condition and a candidate
@@ -11,12 +12,12 @@ def Project (r : X → X → Prop) (f i q : X) :=
   ∃ z x, Reads r f i z ∧ OP r q x z
 
 theorem projectFormula (r : X → X → Prop) (f : X) : Formula r (Project r f) := by
-  intro Γ i q hi hq
+  intro Γ instScope i q hi hq
   unfold Project
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.param f) (.wk (.wk hi)) (.wk .top))
-    (Pure.op (.wk (.wk hq)) .top (.wk .top))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param f) (.wk (.wk hi)) (.wk .top))
+    (TypedPure.op (.wk (.wk hq)) .top (.wk .top))
 
 theorem projected (S : Sets r) (prod : Product r P.base U V) (m : MapsTo r f a V) :
     ∃ g, MapsTo r g a P.base ∧ ∀ i q, Reads r g i q ↔ Project r f i q := by
@@ -42,15 +43,15 @@ def Under (P : LTF.CHOICE.Poset r) (f q : X) :=
   ∀ i z t x, Reads r f i z → OP r t x z → Reads r P.graph q t
 
 theorem underFormula (P : LTF.CHOICE.Poset r) : Formula r (Under P) := by
-  intro Γ f q hf hq
+  intro Γ instScope f q hf hq
   unfold Under
-  apply Pure.all
-  apply Pure.all
-  apply Pure.all
-  apply Pure.all
-  exact .imp (Pure.reads (.wk (.wk (.wk (.wk hf)))) (.wk (.wk (.wk .top))) (.wk (.wk .top)))
-    (.imp (Pure.op (.wk .top) .top (.wk (.wk .top)))
-      (Pure.reads (.param P.graph) (.wk (.wk (.wk (.wk hq)))) (.wk .top)))
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.wk (.wk (.wk (.wk hf)))) (.wk (.wk (.wk .top))) (.wk (.wk .top)))
+    (.imp (TypedPure.op (.wk .top) .top (.wk (.wk .top)))
+      (TypedPure.reads (.param P.graph) (.wk (.wk (.wk (.wk hq)))) (.wk .top)))
 
 def Record (r : X → X → Prop) (E : X → X → X → Prop) (t z : X) :=
   ∃ q x, OP r q x z ∧ E t q x
@@ -60,17 +61,17 @@ def Advance (P : LTF.CHOICE.Poset r) (p : X) (E : X → X → X → Prop) (t q x
 
 theorem recordFormula {E : X → X → X → Prop} (dp : Relation r E) :
     Formula r (Record r E) := by
-  intro Γ t z ht hz
+  intro Γ instScope t z ht hz
   unfold Record
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.op (.wk .top) .top (.wk (.wk hz)))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.op (.wk .top) .top (.wk (.wk hz)))
     (dp (.wk (.wk ht)) (.wk .top) .top)
 
 theorem advanceFormula (P : LTF.CHOICE.Poset r) (p : X)
     {E : X → X → X → Prop} (dp : Relation r E) : Relation r (Advance P p E) := by
-  intro Γ t q x ht hq hx
-  exact .both (Pure.reads (.param P.graph) hq (.param p))
+  intro Γ instScope t q x ht hq hx
+  exact .both (TypedPure.reads (.param P.graph) hq (.param p))
     (.both (underFormula P ht hq) (dp ht hq hx))
 
 theorem ClosedThrough.record (cl : ClosedThrough P d) (S : Sets r)

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftWindowEnd
 
 /-! A regular ordinal cannot have an unbounded image of a set
@@ -40,14 +41,14 @@ theorem rangeSequence (S : Sets r) (reg : Regular r d) (lo : r a d)
     ∃ g, Injects r g a d ∧ ∀ i x, Reads r g i x → ∃ k, Reads r f k x := by
   let U := fun t x => (∃ k, Reads r f k x) ∧ ∀ j y, Reads r t j y → r y x
   have dp : Formula r U := by
-    intro Γ t x ht hx
+    intro Γ instScope t x ht hx
     unfold U
-    apply Pure.both
-    · apply Pure.ex
-      exact Pure.reads (.param f) .top (.wk hx)
-    apply Pure.all
-    apply Pure.all
-    exact .imp (Pure.reads (.wk (.wk ht)) (.wk .top) .top) (.mem .top (.wk (.wk hx)))
+    apply TypedPure.both
+    · apply TypedPure.ex
+      exact TypedPure.reads (.param f) .top (.wk hx)
+    apply TypedPure.all
+    apply TypedPure.all
+    exact .imp (TypedPure.reads (.wk (.wk ht)) (.wk .top) .top) (.mem .top (.wk (.wk hx)))
   have serial : Serial r a d U := by
     intro i mi t h
     obtain ⟨b,mb,k⟩ := reg.bound i (reg.limit.1.1 _ lo _ mi) t h

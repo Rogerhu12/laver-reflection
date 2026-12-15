@@ -11,7 +11,7 @@ variable {P Q : Poset r} {D : Network P} {π : Projection P.order Q.order}
 
 namespace Network
 
-def withGate (D : Network P) (g : X) := { D with gate := g }
+def withGate (D : Network P) (g : X) : Network P := { D with gate := g }
 
 theorem setGate (s : Sets r) (D : Network P) (tail : X)
     {legal : X → X → Prop} (d : Formula r legal) :
@@ -22,9 +22,9 @@ theorem setGate (s : Sets r) (D : Network P) (tail : X)
     have bnd := cl _ (cl _ (cl _ m _ k) _ ((e v).mpr (.inr rfl))) _ ((h b).mpr (.inr rfl))
     exact cl _ bnd _ a
   have dp : Formula r (fun i p => D.Member i p ∧ legal i p) := by
-    intro Δ i p x y
+    intro Δ instScope i p x y
     exact .both (D.memberFormula x y) (d x y)
-  obtain ⟨g,_,e⟩ := s.pack dp tail t
+  obtain ⟨g,_,e⟩ := s.pack (P := fun i p => D.Member i p ∧ legal i p) dp tail t
   refine ⟨g,?_⟩
   intro i p
   apply (e i p).trans

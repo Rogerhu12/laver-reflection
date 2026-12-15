@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseResident
 
 /-! The witness stage at a limit is bounded inside the terminal
@@ -21,13 +22,13 @@ theorem stableDef (B : Base s) (dp : Formula s M) :
     rintro ⟨_,rfl,h⟩
     exact h
   simp only [eq]
-  intro Γ a b ha hb
-  apply Pure.ex
-  apply Pure.both (B.stageDef (.wk ha) .top)
-  apply Pure.all
-  apply Pure.imp
+  intro Γ instScope a b ha hb
+  apply TypedPure.ex
+  apply TypedPure.both (B.stageDef (.wk ha) .top)
+  apply TypedPure.all
+  apply TypedPure.imp
   · unfold Sub
-    apply Pure.all
+    apply TypedPure.all
     exact .imp (.mem .top (.wk .top)) (.mem .top (.wk (.wk .top)))
   exact dp (.wk (.wk hb)) .top
 
@@ -48,10 +49,10 @@ theorem step {a : Y} (ma : s a δ)
 
 theorem stable (a : Y) (ma : s a δ) : ∃ b, s b δ ∧ Stable B (M b) a := by
   let Q := fun j => ¬ ∃ b, s b δ ∧ Stable B (M b) j
-  have dp : Pure s id Q := by
+  have dp : TypedPure s id Q := by
     unfold Q
-    apply Pure.neg
-    apply Pure.ex
+    apply TypedPure.neg
+    apply TypedPure.ex
     exact .both (.mem .top (.param δ)) (stableDef B u.pure (.wk .root) .top)
   apply Classical.byContradiction
   intro no

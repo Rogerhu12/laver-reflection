@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Check
 
 /-! Natural numbers are the members common to the inductive sets.
@@ -9,12 +10,12 @@ variable {X : Type} {r : X → X → Prop} (B : Base r) {x y t : X}
 def Natural (r : X → X → Prop) (x : X) := ∀ t, InductiveSet r t → r x t
 
 theorem natDef : Unary r (Natural r) := by
-  intro Γ v hv
+  intro Γ instScope v hv
   unfold Natural
-  apply Pure.all
-  apply Pure.imp
+  apply TypedPure.all
+  apply TypedPure.imp
   · unfold InductiveSet EmptyAt Next
-    g_pure
+    scope_pure
   exact .mem (.wk hv) .top
 
 include B
@@ -31,7 +32,7 @@ theorem succ (n : Natural r x) (h : Next r x y) : Natural r y := by
   rw [B.ext y u (fun z => (h z).trans (v z).symm)]
   exact k
 
-theorem natInduct (ind : InductiveSet r t) {Q : X → Prop} (d : Pure r id Q)
+theorem natInduct (ind : InductiveSet r t) {Q : X → Prop} (d : TypedPure r id Q)
     (base : ∀ z, EmptyAt r z → Q z)
     (step : ∀ a, Natural r a → Q a → ∀ b, Next r a b → Q b)
     (n : Natural r x) : Q x := by
@@ -49,9 +50,9 @@ theorem natInduct (ind : InductiveSet r t) {Q : X → Prop} (d : Pure r id Q)
 theorem below (ind : InductiveSet r t) (n : Natural r x) (m : r y x) :
     Natural r y := by
   let Q := fun a => ∀ z, r z a → Natural r z
-  have d : Pure r id Q := by
+  have d : TypedPure r id Q := by
     unfold Q
-    apply Pure.all
+    apply TypedPure.all
     exact .imp (.mem .top (.wk .root)) (natDef .top)
   suffices Q x from this y m
   refine natInduct B ind d (fun _ e _ h => (e _ h).elim) ?_ n
@@ -61,7 +62,7 @@ theorem below (ind : InductiveSet r t) (n : Natural r x) (m : r y x) :
   exact f
 
 theorem closed (ind : InductiveSet r t) (n : Natural r x) : Closed r x := by
-  have d : Pure r id (Closed r) := by unfold Closed; g_pure
+  have d : TypedPure r id (Closed r) := by unfold Closed; scope_pure
   refine natInduct B ind d (fun _ e _ h => (e _ h).elim) ?_ n
   intro a _ k u h z m w i
   apply (h w).mpr
@@ -73,7 +74,7 @@ theorem closed (ind : InductiveSet r t) (n : Natural r x) : Closed r x := by
 theorem peel (ind : InductiveSet r t) (n : Natural r x) :
     EmptyAt r x ∨ ∃ a, r a x ∧ Next r a x := by
   let Q := fun x => EmptyAt r x ∨ ∃ a, r a x ∧ Next r a x
-  have d : Pure r id Q := by unfold Q EmptyAt Next; g_pure
+  have d : TypedPure r id Q := by unfold Q EmptyAt Next; scope_pure
   exact natInduct B ind d (fun _ h => .inl h)
     (fun a _ _ _ h => .inr ⟨a,(h a).mpr (.inr rfl),h⟩) n
 

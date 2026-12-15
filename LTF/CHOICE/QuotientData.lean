@@ -1,3 +1,4 @@
+import LTF.CHOICE.TapeSeparation
 import LTF.CHOICE.QuotientCode
 import LTF.CHOICE.ZStage
 import LTF.CHOICE.TapeSegment
@@ -46,9 +47,9 @@ noncomputable def data : TapeModel.Data M C.Universe C.mem where
   base := C.base B
   omega := omega
   natural n := (numbers n).trans (naturalIff (C.base B) (C.targetInfinity B inf) n)
-  coding := TOP2.internalCodingOfComprehension lim (Scheme.stageIff.mpr stage)
+  coding := TOP2.internalCoding lim (Scheme.stageIff.mpr stage)
     (fun n h => (naturalIff (C.base B) (C.targetInfinity B inf) n).mp ((numbers n).mp h))
-    (fun {_ _} => (C.base B).ext _ _) (C.base B).rows (C.base B).power (C.base B).sep
+    (fun {_ _} => (C.base B).ext _ _) (C.base B).rows (C.base B).power (C.base B).separationValid
 
 end Poset.Context
 #print axioms Poset.Context.data

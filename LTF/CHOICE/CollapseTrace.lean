@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseTape
 import LTF.CHOICE.CollapseSegment
 
@@ -17,23 +18,23 @@ def Finished (P : LTF.CHOICE.Poset r) (D : X → X → X → Prop) (d U V q : X)
 
 theorem verdictDef (P : LTF.CHOICE.Poset r) (dp : Relation r D) (U : X) :
     Relation r (Verdict P D U) := by
-  intro Γ t q x ht hq hx
+  intro Γ instScope t q x ht hq hx
   unfold Verdict
-  apply Pure.either (dp ht hq hx)
-  apply Pure.all
-  exact .imp (.mem .top (.param P.base)) (.imp (Pure.reads (.param P.graph) .top (.wk hq))
+  apply TypedPure.either (dp ht hq hx)
+  apply TypedPure.all
+  exact .imp (.mem .top (.param P.base)) (.imp (TypedPure.reads (.param P.graph) .top (.wk hq))
     (.neg (hitFormula dp U (.wk ht) .top)))
 
 theorem finishedDef (P : LTF.CHOICE.Poset r) (dp : Relation r D) (d U V : X) :
-    Pure r id (Finished P D d U V) := by
+    TypedPure r id (Finished P D d U V) := by
   unfold Finished Follows
-  apply Pure.ex
-  apply Pure.both (mapsPure .top (.param d) (.param V))
-  apply Pure.both (underFormula P .top (.wk .root))
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk (.wk .top)) (.wk .top) .top)
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.both (mapsPure .top (.param d) (.param V))
+  apply TypedPure.both (underFormula P .top (.wk .root))
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk (.wk .top)) (.wk .top) .top)
+  apply TypedPure.ex
   exact .both (historyPure (.wk (.wk (.wk .top))) (.wk (.wk .top)) .top)
     (recordFormula (verdictDef P dp U) .top (.wk .top))
 

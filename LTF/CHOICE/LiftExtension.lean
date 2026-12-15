@@ -20,7 +20,7 @@ variable (F : Family D tail direct f a)
 theorem storedHead :
     ∃ cut, ∀ x : Point r a, ∀ y, Reads r cut x.val y ↔ (F.head x).val = y := by
   have dp : Formula r (fun x y => Ladder.Extra r y tail x) := by
-    intro Δ x y hx hy
+    intro Δ instScope x y hx hy
     exact extraFormula r tail hy hx
   obtain ⟨u,_,m⟩ := F.sets.pack dp a P.base
   refine ⟨u,?_⟩

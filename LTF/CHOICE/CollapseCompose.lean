@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseChoice
 
 /-! Internal composition and comparison of histories. -/
@@ -10,10 +11,10 @@ def Composition (r : X → X → Prop) (f g i y : X) :=
 
 theorem compositionFormula (r : X → X → Prop) (f g : X) :
     Formula r (Composition r f g) := by
-  intro Γ i y hi hy
+  intro Γ instScope i y hi hy
   unfold Composition
-  apply Pure.ex
-  exact .both (Pure.reads (.param f) (.wk hi) .top) (Pure.reads (.param g) .top (.wk hy))
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param f) (.wk hi) .top) (TypedPure.reads (.param g) .top (.wk hy))
 
 theorem Sets.compose (S : Sets r) (m : MapsTo r f d K) (n : MapsTo r g K B) :
     ∃ h, MapsTo r h d B ∧

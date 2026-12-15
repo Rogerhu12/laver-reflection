@@ -8,7 +8,7 @@ variable {X : Type} {r : X → X → Prop} {a b c d f g i j W x y K u : X}
 
 theorem subset (S : Sets r) (s : Sub r a b) : ∃ f, Injects r f a b := by
   have p : Formula r (fun x y => x = y) := by
-    intro Γ x y hx hy
+    intro Γ instScope x y hx hy
     exact .eq hx hy
   obtain ⟨f,m,h⟩ := S.collect (a := a) (b := b) p
     (fun x mx => ⟨x,s x mx,rfl⟩) (fun _ _ _ _ _ _ e q => e.symm.trans q)

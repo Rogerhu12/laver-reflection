@@ -45,7 +45,7 @@ theorem slots (S : Sets r) (w : Rich r) (D : Network P) (A : Parameters X)
   obtain ⟨R,dp,ok⟩ := (conditionFormula r).atTop S w
   obtain ⟨u,b⟩ := bound S D levels
   have d : Formula r (fun i n => Fits D levels i n ∧ Test D A R i n) := by
-    intro Δ i n hi hn
+    intro Δ instScope i n hi hn
     exact .both (fitsFormula D levels hi hn) (testFormula D A dp hi hn)
   obtain ⟨f,_,h⟩ := S.pack d tail u
   refine ⟨f,?_⟩

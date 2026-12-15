@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftNames
 
 /-! The tail support is the ground union over *all* old conditions.
@@ -20,19 +21,19 @@ def Support (P : Poset r) (image tail domain : X) :=
 
 theorem atImageFormula (r : X → X → Prop) (image : X) :
     Formula r (AtImage r image) := by
-  intro Δ p i hp hi
+  intro Δ instScope p i hp hi
   unfold AtImage
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.param image) (.wk (.wk hp)) (.wk .top))
-    (Pure.reads (.wk .top) (.wk (.wk hi)) .top)
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param image) (.wk (.wk hp)) (.wk .top))
+    (TypedPure.reads (.wk .top) (.wk (.wk hi)) .top)
 
-theorem neededPure (P : Poset r) (image : X) : Pure r id (Needed P image) := by
+theorem neededPure (P : Poset r) (image : X) : TypedPure r id (Needed P image) := by
   unfold Needed
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (.mem .top (.param P.base)) (atImageFormula r image .top (.wk .root))
 
-theorem supportExists (P : Poset r) (sep : Comprehension r) (image tail : X) :
+theorem supportExists (P : Poset r) (sep : CutsFor r) (image tail : X) :
     ∃ domain, Support P image tail domain :=
   sep _ (neededPure P image) tail
 
@@ -45,7 +46,7 @@ theorem Support.bound (s : Sets r) (e : Support P image tail domain)
     ∃ v, r v b ∧ ∀ i, r i b → r i domain → r i v := by
   let F := fun p i => r i b ∧ r i tail ∧ AtImage r image p i
   have d : Formula r F := by
-    intro Δ p i hp hi
+    intro Δ instScope p i hp hi
     exact .both (.mem hi (.param b))
       (.both (.mem hi (.param tail)) (atImageFormula r image hp hi))
   have bounds (p : X) (m : r p P.base) : ∃ v, r v b ∧ Bounds r F p v := by

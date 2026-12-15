@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LocalRelation
 
 /-! A name entry is three membership steps below its containing name.
@@ -11,15 +12,15 @@ def Founded (r : X → X → Prop) :=
   ∀ t, (∃ a, r a t) → ∃ a, r a t ∧ ∀ b, r b a → ¬ r b t
 
 def Unary (r : X → X → Prop) (Q : X → Prop) :=
-  ∀ {Γ : Type} {v : Γ → X}, Var id v → Pure r id (fun e => Q (v e))
+  ∀ {Γ : Type} [Scope X Γ] {v : Γ → X}, SlotVar id v → TypedPure r id (fun e => Q (v e))
 
 private def Prev (r : X → X → Prop) (Q : X → Prop) (x : X) :=
   ∃ a, r a x ∧ Q a
 
 private theorem prevDef (d : Unary r Q) : Unary r (Prev r Q) := by
-  intro Γ v hv
+  intro Γ instScope v hv
   unfold Prev
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (.mem .top (.wk hv)) (d .top)
 
 theorem foundedW (f : Founded r) (x : X) : W r x := by
@@ -28,11 +29,11 @@ theorem foundedW (f : Founded r) (x : X) : W r x := by
   obtain ⟨u,k,p⟩ := l a m
   exact b u p k
 
-theorem nameMinimum (rows : Rows r) (sep : Comprehension r) (f : Founded r)
+theorem nameMinimum (rows : Rows r) (sep : CutsFor r) (f : Founded r)
     (d : Unary r Q) (e : ∃ a, Q a) :
     ∃ a, Q a ∧ ∀ b p, Reads r a b p → ¬ Q b := by
   let T := fun a => Q a ∨ Prev r Q a ∨ Prev r (Prev r Q) a
-  have u : Pure r id T := .either (d .root)
+  have u : TypedPure r id T := .either (d .root)
     (.either (prevDef d .root) (prevDef (prevDef d) .root))
   obtain ⟨x,h⟩ := e
   obtain ⟨a,k,l⟩ := rows.minimum (sep _ u) (foundedW f x) (Or.inl h)

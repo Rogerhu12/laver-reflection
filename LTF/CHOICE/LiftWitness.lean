@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftMove
 
 /-! A first-order witness for the quotient relation. Its definition
@@ -16,21 +17,21 @@ def Witness (P L : Poset r) (cut s x y : X) :=
 
 theorem witnessFormula (P L : Poset r) (cut : X) :
     Formula₃ r (Witness P L cut) := by
-  intro Γ s x y hs hx hy
+  intro Γ instScope s x y hs hx hy
   unfold Witness
-  apply Pure.both
-  · apply Pure.ex
-    exact .both (Pure.reads (.param cut) (.wk hx) .top) (Pure.reads (.param P.graph) (.wk hs) .top)
-  apply Pure.both
-  · apply Pure.ex
-    exact .both (Pure.reads (.param cut) (.wk hy) .top) (Pure.reads (.param P.graph) (.wk hs) .top)
-  apply Pure.all
-  apply Pure.imp (.mem .top (.param L.base))
-  apply Pure.imp (Pure.reads (.param L.graph) .top (.wk hx))
-  apply Pure.all
-  exact .imp (Pure.reads (.param cut) (.wk .top) .top)
-    (.imp (Pure.reads (.param P.graph) .top (.wk (.wk hs)))
-      (Pure.reads (.param L.graph) (.wk .top) (.wk (.wk hy))))
+  apply TypedPure.both
+  · apply TypedPure.ex
+    exact .both (TypedPure.reads (.param cut) (.wk hx) .top) (TypedPure.reads (.param P.graph) (.wk hs) .top)
+  apply TypedPure.both
+  · apply TypedPure.ex
+    exact .both (TypedPure.reads (.param cut) (.wk hy) .top) (TypedPure.reads (.param P.graph) (.wk hs) .top)
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.param L.base))
+  apply TypedPure.imp (TypedPure.reads (.param L.graph) .top (.wk hx))
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.param cut) (.wk .top) .top)
+    (.imp (TypedPure.reads (.param P.graph) .top (.wk (.wk hs)))
+      (TypedPure.reads (.param L.graph) (.wk .top) (.wk (.wk hy))))
 
 theorem witnessIff (e : Stored π cut) (s : P.Cond) (x y : L.Cond) :
     Witness P L cut s.val x.val y.val ↔
@@ -54,10 +55,10 @@ theorem quotientGraph (e : Stored π cut) (C : P.Context H) (S : Base r) :
   let R := fun s a b => ∃ x y, r x L.base ∧ r y L.base ∧
     P.checkName S x = a ∧ P.checkName S y = b ∧ Witness P L cut s x y
   have dp : Formula₃ r R := by
-    intro Γ s a b hs ha hb
+    intro Γ instScope s a b hs ha hb
     unfold R
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param L.base)) (.both (.mem .top (.param L.base))
       (.both (P.checkDef S (.wk .top) (.wk (.wk ha))) (.both (P.checkDef S .top (.wk (.wk hb)))
         (witnessFormula P L cut (.wk (.wk hs)) (.wk .top) .top))))

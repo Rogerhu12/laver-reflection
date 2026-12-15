@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Equality
 
 /-! If no condition equates the two names, it is dense to have a
@@ -6,11 +7,11 @@ namespace LTF.CHOICE.Poset
 open G Lift
 variable {X : Type} {r : X → X → Prop} {P : Poset r} {p x y : X}
 
-theorem equatesOfBisim (rows : Rows r) (sep : Comprehension r)
+theorem equatesOfBisim (rows : Rows r) (sep : CutsFor r)
     (hp : r p P.base) (e : P.Bisim P.Equates p x y) : P.Equates p x y := by
   let R := fun u a b => P.Equates u a b ∨ (u = p ∧ a = x ∧ b = y)
   have d : Formula₃ r R := by
-    intro Γ i a b hi ha hb
+    intro Γ instScope i a b hi ha hb
     exact .either (P.pureEquates hi ha hb)
       (.both (.eq hi (.param p)) (.both (.eq ha (.param x)) (.eq hb (.param y))))
   refine coinduct rows sep d ?_ hp (.inr ⟨rfl,rfl,rfl⟩)
@@ -21,7 +22,7 @@ theorem equatesOfBisim (rows : Rows r) (sep : Comprehension r)
     exact e
   exact ⟨v.1.map (fun _ _ _ _ k => .inl k),v.2.map (fun _ _ _ _ k => .inl k)⟩
 
-theorem equatesIff (rows : Rows r) (sep : Comprehension r) (hp : r p P.base) :
+theorem equatesIff (rows : Rows r) (sep : CutsFor r) (hp : r p P.base) :
     P.Equates p x y ↔ P.Bisim P.Equates p x y :=
   ⟨Equates.matches,equatesOfBisim rows sep hp⟩
 
@@ -33,18 +34,18 @@ def Decision (P : Poset r) (p x y : X) :=
   P.Equates p x y ∨ P.Missing p x y ∨ P.Missing p y x
 
 theorem pureMissing (P : Poset r) : Formula₃ r P.Missing := by
-  intro Γ i a b hi ha hb
+  intro Γ instScope i a b hi ha hb
   unfold Missing
-  apply Pure.ex
-  apply Pure.both (P.pureActive (.wk ha) (.wk hi) .top)
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.ex
+  apply TypedPure.both (P.pureActive (.wk ha) (.wk hi) .top)
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (P.pureBelow (.wk .top) (.wk (.wk (.wk hi))))
     (.imp (P.pureActive (.wk (.wk (.wk hb))) (.wk .top) .top)
       (.neg (P.pureEquates (.wk .top) (.wk (.wk .top)) .top)))
 
 theorem pureDecision (P : Poset r) (x y : X) :
-    Pure r id (fun u => P.Decision u x y) :=
+    TypedPure r id (fun u => P.Decision u x y) :=
   .either (P.pureEquates .root (.param x) (.param y))
     (.either (P.pureMissing .root (.param x) (.param y))
       (P.pureMissing .root (.param y) (.param x)))
@@ -59,7 +60,7 @@ theorem matchOrMissing (P : Poset r) (p x y : X) :
   intro no
   exact v ⟨q,l,a,h,fun u b e g k => no ⟨u,b,e,g,k⟩⟩
 
-theorem decideDense (rows : Rows r) (sep : Comprehension r)
+theorem decideDense (rows : Rows r) (sep : CutsFor r)
     (p : P.Cond) (x y : X) :
     P.order.DenseBelow p (fun q => P.Decision q.val x y) := by
   intro t _
@@ -69,7 +70,7 @@ theorem decideDense (rows : Rows r) (sep : Comprehension r)
     exact ⟨⟨q,l.1⟩,l.2,.inr (.inr e)⟩
   exact ⟨⟨q,l.1⟩,l.2,.inr (.inl e)⟩
 
-theorem Ground.decision (rows : Rows r) (sep : Comprehension r)
+theorem Ground.decision (rows : Rows r) (sep : CutsFor r)
     {H : P.Cond → Prop} (g : P.Ground H) (x y : X) :
     ∃ q, H q ∧ P.Decision q.val x y := by
   obtain ⟨p,hp⟩ := g.inhabited

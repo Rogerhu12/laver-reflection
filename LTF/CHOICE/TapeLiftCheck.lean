@@ -1,8 +1,9 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeLiftAtoms
 
 namespace LTF.CHOICE.Poset.Transport
 open G Collapse
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} {P : Poset r} {Q : Poset s}
 variable (E : Transport P Q i)
   {a b c d : Γ → X} {u v w t : Δ → Y}

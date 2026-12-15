@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftValid
 
 /-! Transitivity at a coordinate uses the comparison of the actual
@@ -56,7 +57,7 @@ theorem validStep (S : Sets r) (w : Run D f t) (G : Geometry D)
 theorem valid (S : Base r) (w : Run D f t) (G : Geometry D)
     (d : Prescribed D A levels tail direct) (ord : Ordinal r t) :
     Valid D f t ∧ ∀ i, r i t → Valid D f i := by
-  have dp : Pure r id (fun i => r i t → Valid D f i) :=
+  have dp : TypedPure r id (fun i => r i t → Valid D f i) :=
     .imp (.mem .root (.param t)) (validFormula D f .root)
   have prev : ∀ i, r i t → Valid D f i := by
     intro z

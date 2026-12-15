@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftImageCut
 import LTF.CHOICE.CollapseRange
 import LTF.CHOICE.CollapseRecovery
@@ -29,10 +30,10 @@ theorem read (S : Base r) (C : P.Context H) :
   let A := fun p u v => ∃ i x, r i d ∧ r x b ∧ R p i x ∧
     P.checkName S i = u ∧ P.checkName S x = v
   have dp : Formula₃ r A := by
-    intro Δ p u v hp hu hv
+    intro Δ instScope p u v hp hu hv
     unfold A
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param d)) (.both (.mem .top (.param b))
       (.both (h.pure (.wk (.wk hp)) (.wk .top) .top)
         (.both (P.checkDef S (.wk .top) (.wk (.wk hu)))
@@ -54,8 +55,8 @@ theorem counted (S : Base r) (ord : Ordinal r d) (low : r d β) : Counted S P b 
   intro G C
   obtain ⟨f,g⟩ := h.read S C
   have dp : Collapse.Formula C.mem (Reads C.mem f) := by
-    intro Δ i y hi hy
-    exact Pure.reads (.param f) hi hy
+    intro Δ instScope i y hi hy
+    exact TypedPure.reads (.param f) hi hy
   suffices ∃ v, Collapse.Injects C.mem v (C.check S b) (C.check S d) by
     obtain ⟨v,k⟩ := this
     exact ⟨d,v,low,k⟩
@@ -68,8 +69,8 @@ theorem counted (S : Base r) (ord : Ordinal r d) (low : r d β) : Counted S P b 
     exact h'.symm.trans ((congrArg (C.check S) (h.unique p q t tp tq i x y l k)).trans w)
   intro z m
   obtain ⟨x,mx,rfl⟩ := (C.checkTrace S b z).mp m
-  have pure : Pure r id (fun p => ∃ i, r i d ∧ R p i x) := by
-    apply Pure.ex
+  have pure : TypedPure r id (fun p => ∃ i, r i d ∧ R p i x) := by
+    apply TypedPure.ex
     exact .both (.mem .top (.param d)) (h.pure (.wk .root) .top (.param x))
   obtain ⟨p,hp⟩ := C.gen.inhabited
   obtain ⟨q,hq,i,a,e⟩ := C.gen.meets (S.sep _ pure) hp (fun z _ => h.dense x mx z)

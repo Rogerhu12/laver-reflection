@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftSamples
 
 /-! Comparability at a common coordinate is derived by meeting a
@@ -16,7 +17,7 @@ variable {W : Samples π μ} {s t : P.Cond} {x y : L.Cond} {i j : X}
 theorem compare (S : Base r) (h : P.Ground H)
     (a : W.mark i s.val x.val) (b : W.mark j t.val y.val)
     (hs : H s) (ht : H t) (l : r i j) : π.Quot H y x := by
-  have dp : Pure r id (fun q => Witness P L W.cut q y.val x.val) :=
+  have dp : TypedPure r id (fun q => Witness P L W.cut q y.val x.val) :=
     witnessFormula P L W.cut .root (.param _) (.param _)
   obtain ⟨z,m⟩ := S.sep _ dp P.base
   have hit : ∃ q, H q ∧ Witness P L W.cut q.val y.val x.val := by

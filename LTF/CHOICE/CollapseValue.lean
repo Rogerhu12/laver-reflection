@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseValuation
 
 /-! Internal evaluation by recursion on names.  All witness graphs
@@ -10,11 +11,11 @@ def Has (r : X → X → Prop) (F a h : X) :=
   Good r F h ∧ ∃ b, Reads r h a b
 
 theorem hasFormula (r : X → X → Prop) (F : X) : Formula r (Has r F) := by
-  intro Γ a h ha hh
+  intro Γ instScope a h ha hh
   unfold Has
-  apply Pure.both (goodPure F hh)
-  apply Pure.ex
-  exact Pure.reads (.wk hh) (.wk ha) .top
+  apply TypedPure.both (goodPure F hh)
+  apply TypedPure.ex
+  exact TypedPure.reads (.wk hh) (.wk ha) .top
 
 theorem gather (B : Base r) (prev : ∀ u p, Reads r x u p → ∃ v, Value r F u v) :
     ∃ f, Good r F f ∧ ∀ u p, Reads r x u p → ∃ v, Reads r f u v := by
@@ -38,12 +39,12 @@ theorem appendValue (B : Base r) (ok : Good r F f)
     (all : ∀ u p, Reads r x u p → ∃ v, Reads r f u v) :
     ∃ y, Value r F x y := by
   let Q := fun b => ∃ a p, Reads r x a p ∧ r p F ∧ Reads r f a b
-  have dp : Pure r id Q := by
+  have dp : TypedPure r id Q := by
     unfold Q
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.reads (.param x) (.wk .top) .top)
-      (.both (.mem .top (.param F)) (Pure.reads (.param f) (.wk .top) (.wk (.wk .root))))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param x) (.wk .top) .top)
+      (.both (.mem .top (.param F)) (TypedPure.reads (.param f) (.wk .top) (.wk (.wk .root))))
   obtain ⟨t,m,cl⟩ := B.rows.cover f
   obtain ⟨y,c⟩ := B.sep _ dp t
   have hit {a p b} (e : Reads r x a p) (l : r p F) (k : Reads r f a b) : r b y := by
@@ -74,9 +75,9 @@ theorem appendValue (B : Base r) (ok : Good r F f)
 
 theorem existsValue (B : Base r) (F x : X) : ∃ y, Value r F x y := by
   have dp : Unary r (fun u => ¬ ∃ v, Value r F u v) := by
-    intro Γ u hu
-    apply Pure.neg
-    apply Pure.ex
+    intro Γ instScope u hu
+    apply TypedPure.neg
+    apply TypedPure.ex
     exact valueFormula r F (.wk hu) .top
   apply Classical.byContradiction
   intro no

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseCompose
 import LTF.CHOICE.CollapseBranch
 
@@ -10,18 +11,18 @@ variable {X : Type} {r : X → X → Prop} {d V E G f t h h' i y K A : X}
 def Image (r : X → X → Prop) (G t h : X) :=
   ∀ p, r p h ↔ ∃ i y, Composition r t G i y ∧ OP r i y p
 
-theorem imagePure {Γ : Type} {u v : Γ → X} (G : X) (hu : Var id u) (hv : Var id v) :
-    Pure r id (fun z => Image r G (u z) (v z)) := by
+theorem imagePure {Γ : Type} [Scope X Γ] {u v : Γ → X} (G : X) (hu : SlotVar id u) (hv : SlotVar id v) :
+    TypedPure r id (fun z => Image r G (u z) (v z)) := by
   unfold Image Composition
-  apply Pure.all
-  apply Pure.iff' (.mem .top (.wk hv))
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.both
-  · apply Pure.ex
-    exact .both (Pure.reads (.wk (.wk (.wk (.wk hu)))) (.wk (.wk .top)) .top)
-      (Pure.reads (.param G) .top (.wk .top))
-  exact Pure.op (.wk .top) .top (.wk (.wk .top))
+  apply TypedPure.all
+  apply TypedPure.iff' (.mem .top (.wk hv))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.both
+  · apply TypedPure.ex
+    exact .both (TypedPure.reads (.wk (.wk (.wk (.wk hu)))) (.wk (.wk .top)) .top)
+      (TypedPure.reads (.param G) .top (.wk .top))
+  exact TypedPure.op (.wk .top) .top (.wk (.wk .top))
 
 theorem Image.unique (a : Image r G t h) (S : Sets r) (b : Image r G t h') : h = h' :=
   S.ext h h' (fun p => (a p).trans (b p).symm)
@@ -74,13 +75,13 @@ def Acts (r : X → X → Prop) (G K A t x : X) :=
   ∃ h, Image r G t h ∧ Legal r K A h x
 
 theorem legalFormula (r : X → X → Prop) (K A : X) : Formula r (Legal r K A) := by
-  intro Γ t x ht hx
-  exact .both (.mem hx (.param K)) (Pure.reads (.param A) ht hx)
+  intro Γ instScope t x ht hx
+  exact .both (.mem hx (.param K)) (TypedPure.reads (.param A) ht hx)
 
 theorem actsFormula (r : X → X → Prop) (G K A : X) : Formula r (Acts r G K A) := by
-  intro Γ t x ht hx
+  intro Γ instScope t x ht hx
   unfold Acts
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (imagePure G (.wk ht) .top) (legalFormula r K A .top (.wk hx))
 
 theorem Solution.legal (u : Solution r d E (Legal r K A) f) :

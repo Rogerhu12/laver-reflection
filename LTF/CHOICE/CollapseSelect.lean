@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseCofinality
 
 /-! Internal choices indexed by a small ordinal. In particular this
@@ -13,9 +14,9 @@ theorem DC.select (dc : DC r a) (S : Sets r) (ord : Ordinal r a) (dp : Formula r
     (total : ∀ i, r i a → ∃ x, r x K ∧ R i x) :
     ∃ f, MapsTo r f a K ∧ ∀ i x, Reads r f i x → R i x := by
   have dr : Formula r (Request r a K R) := by
-    intro Γ t x ht hx
+    intro Γ instScope t x ht hx
     unfold Request
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (.mem .top (.param a)) (.both (mapsPure (.wk ht) .top (.param K))
       (dp .top (.wk hx)))
   have ok : Serial r a K (Request r a K R) := by
@@ -39,10 +40,10 @@ theorem DC.labels (dc : DC r a) (S : Sets r) (ord : Ordinal r d)
   obtain ⟨B,box⟩ := S.sequenceBox ord.1 b
   let R := fun i g => ∃ u, Reads r f i u ∧ Injects r g u b
   have dp : Formula r R := by
-    intro Γ i g hi hg
+    intro Γ instScope i g hi hg
     unfold R
-    apply Pure.ex
-    exact .both (Pure.reads (.param f) (.wk hi) .top)
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param f) (.wk hi) .top)
       (injectsPure (.wk hg) .top (.param b))
   have total : ∀ i, r i a → ∃ g, r g B ∧ R i g := by
     intro i mi

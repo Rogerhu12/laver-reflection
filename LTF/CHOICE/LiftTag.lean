@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftCards
 
 /-! A literal mark in a coordinate name suffices. The mark records a
@@ -14,22 +15,22 @@ def Tag (S : Base r) (Q : Poset r) (cut i j p u x : X) :=
 
 theorem tagFormula (S : Base r) (Q : Poset r) (cut i j : X) :
     Formula₃ r (Tag S Q cut i j) := by
-  intro Δ p u x hp hu hx
+  intro Δ instScope p u x hp hu hx
   unfold Tag
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  have a := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hp))))
-  have b := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hu))))
-  have d := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hx))))
-  exact .both (Pure.reads a (.param i) (.wk (.wk (.wk (.wk .top)))))
-    (.both (Pure.op b (.param j) (.wk (.wk (.wk .top))))
-      (.both (Pure.op (.wk (.wk (.wk .top))) d (.wk (.wk .top)))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  have a := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hp))))
+  have b := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hu))))
+  have d := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hx))))
+  exact .both (TypedPure.reads a (.param i) (.wk (.wk (.wk (.wk .top)))))
+    (.both (TypedPure.op b (.param j) (.wk (.wk (.wk .top))))
+      (.both (TypedPure.op (.wk (.wk (.wk .top))) d (.wk (.wk .top)))
         (.both (Q.checkDef S (.wk (.wk .top)) (.wk .top))
-          (.both (Pure.reads (.param cut) a .top)
-            (Pure.reads (.wk (.wk (.wk (.wk .top)))) (.wk .top) .top)))))
+          (.both (TypedPure.reads (.param cut) a .top)
+            (TypedPure.reads (.wk (.wk (.wk (.wk .top)))) (.wk .top) .top)))))
 
 variable {π : Projection Q.order P.order} {cut : X}
 

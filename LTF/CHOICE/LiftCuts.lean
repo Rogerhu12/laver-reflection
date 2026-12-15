@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftUpper
 
 /-! One ground graph stores every prefix map. Collection merely gives
@@ -21,19 +22,19 @@ def Stores (r : X → X → Prop) (a i g : X) :=
   ∀ x y, r x a → (Reads r g x y ↔ Trim r i x y)
 
 theorem storesFormula (r : X → X → Prop) (a : X) : Formula r (Stores r a) := by
-  intro Δ i g hi hg
+  intro Δ instScope i g hi hg
   unfold Stores
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (.mem (.wk .top) (.param a))
-    (.iff' (Pure.reads (.wk (.wk hg)) (.wk .top) .top)
+    (.iff' (TypedPure.reads (.wk (.wk hg)) (.wk .top) .top)
       (trimFormula r (.wk (.wk hi)) (.wk .top) .top))
 
 theorem stores (S : Sets r) (a i : X) : ∃ g, Stores r a i g := by
   obtain ⟨u,e⟩ := S.union a
   obtain ⟨b,h⟩ := S.power u
   have d : Formula r (Trim r i) := by
-    intro Δ x y hx hy
+    intro Δ instScope x y hx hy
     exact trimFormula r (.param i) hx hy
   obtain ⟨g,_,l⟩ := S.pack d a b
   refine ⟨g,?_⟩

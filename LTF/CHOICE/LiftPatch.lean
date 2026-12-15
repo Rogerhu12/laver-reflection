@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftDense
 
 /-! Replacing a single coordinate pair. The stored prefix at that
@@ -12,10 +13,10 @@ def Patch (r : X → X → Prop) (i n x y : X) :=
   ∀ z, r z y ↔ (r z x ∧ ¬ ∃ a, OP r i a z) ∨ OP r i n z
 
 theorem patch (S : Collapse.Sets r) (i n x : X) : ∃ y, Patch r i n x y := by
-  have pure : Pure r id (fun z => ¬ ∃ a, OP r i a z) := by
-    apply Pure.neg
-    apply Pure.ex
-    exact Pure.op (.param i) .top (.wk .root)
+  have pure : TypedPure r id (fun z => ¬ ∃ a, OP r i a z) := by
+    apply TypedPure.neg
+    apply TypedPure.ex
+    exact TypedPure.op (.param i) .top (.wk .root)
   obtain ⟨t,e⟩ := S.sep _ pure x
   obtain ⟨p,o⟩ := S.rows.op i n
   obtain ⟨v,k⟩ := S.rows.two p p

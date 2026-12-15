@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseDecide
 
 /-! A dense set decides simultaneously, for all indices, whether
@@ -21,24 +22,24 @@ def Persistent (P : LTF.CHOICE.Poset r) (D : X → X → X → Prop) :=
   ∀ i x, P.order.Open (fun p => D i p.val x)
 
 theorem hitFormula (dp : Relation r D) (K : X) : Formula r (Hit r D K) := by
-  intro Γ i p hi hp
+  intro Γ instScope i p hi hp
   unfold Hit
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (.mem .top (.param K)) (dp (.wk hi) (.wk hp) .top)
 
 theorem resolvedFormula (P : LTF.CHOICE.Poset r) (dp : Relation r D) (K : X) :
     Formula r (Resolved P D K) := by
-  intro Γ i p hi hp
+  intro Γ instScope i p hi hp
   unfold Resolved
-  apply Pure.either (hitFormula dp K hi hp)
-  apply Pure.all
-  exact .imp (.mem .top (.param P.base)) (.imp (Pure.reads (.param P.graph) .top (.wk hp))
+  apply TypedPure.either (hitFormula dp K hi hp)
+  apply TypedPure.all
+  exact .imp (.mem .top (.param P.base)) (.imp (TypedPure.reads (.param P.graph) .top (.wk hp))
     (.neg (hitFormula dp K (.wk hi) .top)))
 
 theorem readyPure (P : LTF.CHOICE.Poset r) (dp : Relation r D) (d K : X) :
-    Pure r id (Ready P D d K) := by
+    TypedPure r id (Ready P D d K) := by
   unfold Ready
-  apply Pure.all
+  apply TypedPure.all
   exact .imp (.mem .top (.param d)) (resolvedFormula P dp K .top (.wk .root))
 
 theorem Persistent.mono (ho : Persistent P D) {x y : P.Cond} {i : X}

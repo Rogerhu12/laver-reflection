@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftSupport
 import LTF.CHOICE.LiftProjection
 
@@ -6,7 +7,7 @@ is read at its own index. An image coordinate contributes exactly when
 the base projection has strengthened the old condition. -/
 namespace LTF.CHOICE.Lift
 open LTF.G LTF.CHOICE.Collapse
-variable {X Γ : Type} {r : X → X → Prop} {i p a t b c v f u : X}
+variable {X Γ : Type} [Scope X Γ] {r : X → X → Prop} {i p a t b c v f u : X}
 
 variable {P Q : Poset r}
 
@@ -38,49 +39,49 @@ def Merge (i p a : X) :=
   D.Member i p ∧ Reads r D.gate i p ∧ ∃ n, D.Source i p n ∧ D.Live i p n a
 
 theorem memberFormula : Formula r D.Member := by
-  intro Δ i p hi hp
+  intro Δ instScope i p hi hp
   unfold Member
-  apply Pure.ex
-  exact .both (Pure.reads (.param D.bases) (.wk hi) .top) (.mem (.wk hp) .top)
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param D.bases) (.wk hi) .top) (.mem (.wk hp) .top)
 
 theorem pathFormula (f : X) :
     Formula₃ r (fun i p q => ∃ g, Reads r f i g ∧ Reads r g p q) := by
-  intro Δ i p q hi hp hq
-  apply Pure.ex
-  exact .both (Pure.reads (.param f) (.wk hi) .top) (Pure.reads .top (.wk hp) (.wk hq))
+  intro Δ instScope i p q hi hp hq
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param f) (.wk hi) .top) (TypedPure.reads .top (.wk hp) (.wk hq))
 
 theorem offersFormula : Formula₃ r D.Offers := by
-  intro Δ x i n hx hi hn
+  intro Δ instScope x i n hx hi hn
   unfold Offers
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk .top) (.param P.base))
-    (.both (Pure.reads (.param P.graph) (.wk (.wk hx)) (.wk .top))
-      (.both (Pure.reads (.param D.image) (.wk .top) .top)
-        (Pure.reads .top (.wk (.wk hi)) (.wk (.wk hn)))))
+    (.both (TypedPure.reads (.param P.graph) (.wk (.wk hx)) (.wk .top))
+      (.both (TypedPure.reads (.param D.image) (.wk .top) .top)
+        (TypedPure.reads .top (.wk (.wk hi)) (.wk (.wk hn)))))
 
 theorem sourceFormula : Formula₃ r D.Source := by
-  intro Δ i p n hi hp hn
+  intro Δ instScope i p n hi hp hn
   unfold Source
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (pathFormula (r := r) D.cuts (.wk hi) (.wk hp) .top)
     (D.offersFormula .top (.wk hi) (.wk hn))
 
-theorem pureLive {i p n a : Γ → X} (hi : Var id i) (hp : Var id p)
-    (hn : Var id n) (ha : Var id a) :
-    Pure r id (fun e => D.Live (i e) (p e) (n e) (a e)) := by
+theorem pureLive {i p n a : Γ → X} (hi : SlotVar id i) (hp : SlotVar id p)
+    (hn : SlotVar id n) (ha : SlotVar id a) :
+    TypedPure r id (fun e => D.Live (i e) (p e) (n e) (a e)) := by
   unfold Live
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (D.memberFormula (.wk hi) .top)
-    (.both (Pure.reads (.wk hn) (.wk ha) .top)
+    (.both (TypedPure.reads (.wk hn) (.wk ha) .top)
       (pathFormula (r := r) D.orders (.wk hi) (.wk hp) .top))
 
 theorem mergeFormula : Formula₃ r D.Merge := by
-  intro Δ i p a hi hp ha
+  intro Δ instScope i p a hi hp ha
   unfold Merge
-  apply Pure.both (D.memberFormula hi hp)
-  apply Pure.both (Pure.reads (.param D.gate) hi hp)
-  apply Pure.ex
+  apply TypedPure.both (D.memberFormula hi hp)
+  apply TypedPure.both (TypedPure.reads (.param D.gate) hi hp)
+  apply TypedPure.ex
   exact .both (D.sourceFormula (.wk hi) (.wk hp) .top)
     (D.pureLive (.wk hi) (.wk hp) .top (.wk ha))
 

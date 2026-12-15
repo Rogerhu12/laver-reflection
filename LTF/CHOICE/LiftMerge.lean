@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftInitial
 
 /-! Union of an arbitrary suffix with a new shorter prefix. The
@@ -31,11 +32,11 @@ variable {F}
 theorem Initial.merge (h : F.Initial) (i : Sites r tail) (p : (F.side i).Cond)
     (x : Point r a) : ∃ y : Point r a, F.cut i y = p ∧
       ∀ k, r k tail → ¬ r k i.val → ∀ n, Reads r y.val k n ↔ Reads r x.val k n := by
-  have dp : Pure r id (fun z => ∃ k n, r k tail ∧ ¬ r k i.val ∧ OP r k n z) := by
-    apply Pure.ex
-    apply Pure.ex
+  have dp : TypedPure r id (fun z => ∃ k n, r k tail ∧ ¬ r k i.val ∧ OP r k n z) := by
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param tail))
-      (.both (.neg (.mem (.wk .top) (.param i.val))) (Pure.op (.wk .top) .top (.wk (.wk .root))))
+      (.both (.neg (.mem (.wk .top) (.param i.val))) (TypedPure.op (.wk .top) .top (.wk (.wk .root))))
   obtain ⟨t,l⟩ := F.sets.sep _ dp x.val
   obtain ⟨y,m,g⟩ := joinReads F.sets.rows p.val t
   have trim : Trim r i.val y p.val := by

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftRelation
 
 /-! Below an image cut, old conditions can be replaced by their small
@@ -17,17 +18,17 @@ def Rel (D : Network P) (token i t x n : X) :=
     Reads r token p x ∧ Reads r D.image p z ∧ Reads r z i n
 
 theorem relFormula (D : Network P) (token i : X) : Formula₃ r (D.Rel token i) := by
-  intro Δ t x n ht hx hn
+  intro Δ instScope t x n ht hx hn
   unfold Rel
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (pathFormula (r := r) D.cuts (.param i) (.wk (.wk (.wk ht))) (.wk (.wk .top)))
     (.both (.mem (.wk .top) (.param P.base))
-      (.both (Pure.reads (.param P.graph) (.wk (.wk .top)) (.wk .top))
-        (.both (Pure.reads (.param token) (.wk .top) (.wk (.wk (.wk hx))))
-          (.both (Pure.reads (.param D.image) (.wk .top) .top)
-            (Pure.reads .top (.param i) (.wk (.wk (.wk hn))))))))
+      (.both (TypedPure.reads (.param P.graph) (.wk (.wk .top)) (.wk .top))
+        (.both (TypedPure.reads (.param token) (.wk .top) (.wk (.wk (.wk hx))))
+          (.both (TypedPure.reads (.param D.image) (.wk .top) .top)
+            (TypedPure.reads .top (.param i) (.wk (.wk (.wk hn))))))))
 
 private theorem rightBound {f x y : X} (c : Closed r b) (e : r f b)
     (m : Reads r f x y) : r y b := by

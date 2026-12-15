@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CompareNames
 import LTF.CHOICE.CollapseRegular
 
@@ -17,16 +18,16 @@ def ExactName (r : X → X → Prop) (R : X → X → X → Prop) (i c : X) :=
   ∀ z, r z c ↔ Entries r R i z
 
 theorem entriesFormula (d : Formula₃ r R) : Formula r (Entries r R) := by
-  intro Δ i z hi hz
+  intro Δ instScope i z hi hz
   unfold Entries
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (d (.wk (.wk hi)) (.wk .top) .top) (Pure.op .top (.wk .top) (.wk (.wk hz)))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (d (.wk (.wk hi)) (.wk .top) .top) (TypedPure.op .top (.wk .top) (.wk (.wk hz)))
 
 theorem exactFormula (d : Formula₃ r R) : Formula r (ExactName r R) := by
-  intro Δ i c hi hc
+  intro Δ instScope i c hi hc
   unfold ExactName
-  apply Pure.all
+  apply TypedPure.all
   exact .iff' (.mem .top (.wk hc)) (entriesFormula d (.wk hi) .top)
 
 theorem ExactName.read (e : ExactName r R i c) (s : Rows r) :

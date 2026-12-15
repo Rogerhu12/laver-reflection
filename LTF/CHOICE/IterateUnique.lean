@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.IterateTotal
 
 namespace LTF.CHOICE.Arithmetic
@@ -13,13 +14,13 @@ theorem iterUnique (ind : InductiveSet r t) (start : Seed r b) (op : Operation r
   obtain ⟨E,g,w,_,ag,l,⟨c,bc,ic⟩,rg,sg⟩ := v
   let Q := fun i => (r i x ∨ i = x) → ∀ s h, Reads r f i s → Reads r g i h →
     Natural r s ∧ s = h
-  have dQ : Pure r id Q := by
+  have dQ : TypedPure r id Q := by
     unfold Q
-    apply Pure.imp (.either (.mem .root (.param x)) (.eq .root (.param x)))
-    apply Pure.all
-    apply Pure.all
-    exact .imp (Pure.reads (.param f) (.wk (.wk .root)) (.wk .top))
-      (.imp (Pure.reads (.param g) (.wk (.wk .root)) .top)
+    apply TypedPure.imp (.either (.mem .root (.param x)) (.eq .root (.param x)))
+    apply TypedPure.all
+    apply TypedPure.all
+    exact .imp (TypedPure.reads (.param f) (.wk (.wk .root)) (.wk .top))
+      (.imp (TypedPure.reads (.param g) (.wk (.wk .root)) .top)
         (.both (natDef (.wk .top)) (.eq (.wk .top) .top)))
   suffices Q x from (this (.inr rfl) y z rf rg).2
   refine B.induct dQ ?_ x
@@ -56,7 +57,7 @@ theorem iterOp (ind : InductiveSet r t) (start : Seed r b) (op : Operation r d) 
 
 theorem nextOp : Operation r (Next r) := by
   refine ⟨?_,?_,fun _ _ y z h k => B.ext y z (fun q => (h q).trans (k q).symm)⟩
-  · intro Γ a v h k
+  · intro Γ instScope a v h k
     exact nextDef h k
   intro a n
   obtain ⟨y,k⟩ := nextExists B a
@@ -70,9 +71,9 @@ theorem oneSeed (ind : InductiveSet r t) : Seed r (One r) := by
   obtain ⟨x,n,h⟩ := (emptySeed B ind).total
   obtain ⟨y,k,l⟩ := (nextOp B).total x n
   refine ⟨?_,⟨y,k,x,h,l⟩,?_⟩
-  · intro Γ v hv
+  · intro Γ instScope v hv
     unfold One
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (emptyDef .top) (nextDef .top (.wk hv))
   rintro a b ⟨c,i,m⟩ ⟨u,e,j⟩
   rw [← (emptySeed B ind).single _ _ i e] at j

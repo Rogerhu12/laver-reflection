@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseBase
 
 /-! An internal history is a set of pairs, including at a limit
@@ -9,17 +10,17 @@ variable {X : Type} {r R : X → X → Prop} {f g i j t d K x y : X}
 def History (r : X → X → Prop) (f i t : X) :=
   ∀ p, r p t ↔ ∃ j x, r j i ∧ Reads r f j x ∧ OP r j x p
 
-theorem historyPure {Γ : Type} {u v w : Γ → X}
-    (hu : Var id u) (hv : Var id v) (hw : Var id w) :
-    Pure r id (fun z => History r (u z) (v z) (w z)) := by
+theorem historyPure {Γ : Type} [Scope X Γ] {u v w : Γ → X}
+    (hu : SlotVar id u) (hv : SlotVar id v) (hw : SlotVar id w) :
+    TypedPure r id (fun z => History r (u z) (v z) (w z)) := by
   unfold History
-  apply Pure.all
-  apply Pure.iff' (.mem .top (.wk hw))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.iff' (.mem .top (.wk hw))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk .top) (.wk (.wk (.wk hv))))
-    (.both (Pure.reads (.wk (.wk (.wk hu))) (.wk .top) .top)
-      (Pure.op (.wk .top) .top (.wk (.wk .top))))
+    (.both (TypedPure.reads (.wk (.wk (.wk hu))) (.wk .top) .top)
+      (TypedPure.op (.wk .top) .top (.wk (.wk .top))))
 
 theorem History.read (h : History r f i t) (rows : Rows r) :
     Reads r t j x ↔ r j i ∧ Reads r f j x := by
@@ -44,11 +45,11 @@ theorem History.change (h : History r f i t)
 
 theorem Sets.history (S : Sets r) (f i : X) : ∃ t, History r f i t := by
   let T := fun p => ∃ j x, r j i ∧ OP r j x p
-  have dp : Pure r id T := by
+  have dp : TypedPure r id T := by
     unfold T
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (.mem (.wk .top) (.param i)) (Pure.op (.wk .top) .top (.wk (.wk .root)))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (.mem (.wk .top) (.param i)) (TypedPure.op (.wk .top) .top (.wk (.wk .root)))
   obtain ⟨t,h⟩ := S.sep T dp f
   refine ⟨t,?_⟩
   intro p

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Interval
 import LTF.CHOICE.TapeCoherentStep
 
@@ -9,12 +10,12 @@ variable {M X : Type} [Ops M] [IsPA M] {w : World M X} {k : w.NumberOps}
 def Reflects (p : B.Fm) (a : X) :=
   ∀ A, O.D.base.stage a = A → ∀ U, Reads w.mem O.f A U → Coherent w.mem p A U
 
-theorem reflectsPure (p : B.Fm) : Pure w.mem id (O.Reflects p) := by
+theorem reflectsPure (p : B.Fm) : TypedPure w.mem id (O.Reflects p) := by
   unfold Reflects
-  apply Pure.all
-  apply Pure.imp (O.D.base.stageDef (.wk .root) .top)
-  apply Pure.all
-  exact .imp (Pure.reads (.param O.f) (.wk .top) .top)
+  apply TypedPure.all
+  apply TypedPure.imp (O.D.base.stageDef (.wk .root) .top)
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.param O.f) (.wk .top) .top)
     (Coherent.pure w.mem p (.wk .top) .top)
 
 theorem adjacentAux (p : B.Fm) (base : O.Reflects p O.start.val)
@@ -30,9 +31,9 @@ theorem adjacentAux (p : B.Fm) (base : O.Reflects p O.start.val)
 theorem between (p : B.Fm) (base : O.Reflects p O.start.val)
     (l : le i j) (h : le j d) : Coherent w.mem p (O.stage i) (O.stage j) := by
   let Q := fun x => ∀ U, O.D.base.stage x = U → Coherent w.mem p (O.stage i) U
-  have q : Pure w.mem id Q := by
+  have q : TypedPure w.mem id Q := by
     unfold Q
-    apply Pure.all
+    apply TypedPure.all
     exact .imp (O.D.base.stageDef (.wk .root) .top)
       (Coherent.pure w.mem p (.param _) .top)
   have b : Q (O.point i) := by

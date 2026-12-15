@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftMove
 
 /-! If the projected extension has an injection between two ground
@@ -17,8 +18,8 @@ theorem injection (S : Base r) (e : Stored π cut) (C : Q.Context H)
     ∃ f, Injects C.mem f (C.check S b) (C.check S c) := by
   obtain ⟨u,g⟩ := move S e C B v b c
   have dp : Formula C.mem (Reads C.mem u) := by
-    intro Δ x y hx hy
-    exact Pure.reads (.param u) hx hy
+    intro Δ instScope x y hx hy
+    exact TypedPure.reads (.param u) hx hy
   have total (z : C.Universe) (m : C.mem z (C.check S b)) :
       ∃ y, C.mem y (C.check S c) ∧ Reads C.mem u z y := by
     obtain ⟨x,mx,rfl⟩ := (C.checkTrace S b z).mp m

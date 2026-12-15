@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftAtomic
 
 /-! Uniform forcing. The relation witnessing a formula is chosen
@@ -12,10 +13,10 @@ abbrev Assertion (r : X → X → Prop) (Γ : Type) :=
 
 def Uniform (r : X → X → Prop) (S : Panel X Γ) (A : Assertion r Γ) :=
   ∃ R : X → X → Γ → X → Prop,
-    (∀ {Δ : Type} {d g p : Δ → X} {f : Δ → Γ},
-      Var id d → Var id g → S.allows f → Var id p →
-      Pure r id (fun e => R (d e) (g e) (f e) (p e))) ∧
-    (∀ (P : Poset r), Rows r → Comprehension r → ∀ e, P.order.Open (fun p => R P.base P.graph e p.val)) ∧
+    (∀ {Δ : Type} [Scope X Δ] {d g p : Δ → X} {f : Δ → Γ},
+      SlotVar id d → SlotVar id g → S.allows f → SlotVar id p →
+      TypedPure r id (fun e => R (d e) (g e) (f e) (p e))) ∧
+    (∀ (P : Poset r), Rows r → CutsFor r → ∀ e, P.order.Open (fun p => R P.base P.graph e p.val)) ∧
     ∀ {P : Poset r} {H : P.Cond → Prop} (C : P.Context H) e,
       A C e ↔ ∃ p : P.Cond, H p ∧ R P.base P.graph e p.val
 
@@ -31,7 +32,7 @@ theorem congr (a : Uniform r S A)
 theorem eq {x y : Γ → X} (a : S.Coord x) (b : S.Coord y) :
     Uniform r S (fun C e => C.eval (x e) = C.eval (y e)) := by
   refine ⟨fun d g e p => Raw.Equates r d g p (x e) (y e),?_,?_,?_⟩
-  · intro Δ d g p f u v h k
+  · intro Δ instScope d g p f u v h k
     exact Raw.equates u v k (a h) (b h)
   · intro P rows sep e p q l t
     change P.Equates p.val (x e) (y e) at t
@@ -43,8 +44,8 @@ theorem mem {x y : Γ → X} (a : S.Coord x) (b : S.Coord y) :
     Uniform r S (fun C e => C.mem (C.eval (x e)) (C.eval (y e))) := by
   refine ⟨fun d g e p => ∃ n, Raw.Active r d g (y e) p n ∧
     Raw.Equates r d g p (x e) n,?_,?_,?_⟩
-  · intro Δ d g p f u v h k
-    apply Pure.ex
+  · intro Δ instScope d g p f u v h k
+    apply TypedPure.ex
     exact .both (Raw.active (.wk u) (.wk v) (.wk (b h)) (.wk k) .top)
       (Raw.equates (.wk u) (.wk v) (.wk k) (.wk (a h)) .top)
   · rintro P rows sep e p q l ⟨n,t,f⟩
@@ -73,8 +74,8 @@ theorem both (a : Uniform r S A) (b : Uniform r S B) :
 theorem neg (a : Uniform r S A) : Uniform r S (fun C e => ¬ A C e) := by
   obtain ⟨R,d,o,t⟩ := a
   refine ⟨fun x y e p => ∀ q, Raw.Below r x y q p → ¬ R x y e q,?_,?_,?_⟩
-  · intro Δ x y p f u v h k
-    apply Pure.all
+  · intro Δ instScope x y p f u v h k
+    apply TypedPure.all
     exact .imp (Raw.below (.wk u) (.wk v) .top (.wk k))
       (.neg (d (.wk u) (.wk v) (S.weaken h) .top))
   · intro P rows sep e p q l m u k
@@ -85,7 +86,7 @@ theorem neg (a : Uniform r S A) : Uniform r S (fun C e => ¬ A C e) := by
   constructor
   · intro absent
     obtain ⟨p,m,b|b⟩ := Poset.chooseSide C (R P.base P.graph e) (by
-      intro Δ p h
+      intro Δ instScope p h
       exact d (.param _) (.param _) (S.const e) h)
     · exact (absent ⟨p,m,b⟩).elim
     exact ⟨p,m,b⟩

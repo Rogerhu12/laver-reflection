@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftRestrict
 
 /-! Validity is first expressed as a pure predicate on the output
@@ -13,29 +14,29 @@ def Ordered (r : X → X → Prop) (a b : X) :=
     ∀ x y z, r x a → r y a → r z a → Reads r b x y → Reads r b y z → Reads r b x z
 
 theorem orderedFormula (r : X → X → Prop) : Formula r (Ordered r) := by
-  intro Δ a b ha hb
+  intro Δ instScope a b ha hb
   unfold Ordered
-  apply Pure.both
-  · apply Pure.all
-    exact .imp (.mem .top (.wk ha)) (Pure.reads (.wk hb) .top .top)
-  apply Pure.all
-  apply Pure.all
-  apply Pure.all
-  have u := Var.wk (Var.wk (Var.wk ha))
-  have v := Var.wk (Var.wk (Var.wk hb))
+  apply TypedPure.both
+  · apply TypedPure.all
+    exact .imp (.mem .top (.wk ha)) (TypedPure.reads (.wk hb) .top .top)
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.all
+  have u := SlotVar.wk (SlotVar.wk (SlotVar.wk ha))
+  have v := SlotVar.wk (SlotVar.wk (SlotVar.wk hb))
   exact .imp (.mem (.wk (.wk .top)) u)
     (.imp (.mem (.wk .top) u)
       (.imp (.mem .top u)
-        (.imp (Pure.reads v (.wk (.wk .top)) (.wk .top))
-          (.imp (Pure.reads v (.wk .top) .top) (Pure.reads v (.wk (.wk .top)) .top)))))
+        (.imp (TypedPure.reads v (.wk (.wk .top)) (.wk .top))
+          (.imp (TypedPure.reads v (.wk .top) .top) (TypedPure.reads v (.wk (.wk .top)) .top)))))
 
 def Valid (D : Policy P) (f i : X) := ∀ a b, D.Result i f a b → Ordered r a b
 
 theorem validFormula (D : Policy P) (f : X) : Unary r (Valid D f) := by
-  intro Δ i hi
+  intro Δ instScope i hi
   unfold Valid
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (D.resultFormula (.wk (.wk hi)) (.param f) (.wk .top) .top)
     (orderedFormula r (.wk .top) .top)
 

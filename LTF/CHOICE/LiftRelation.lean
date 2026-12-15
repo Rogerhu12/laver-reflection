@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftPairs
 
 /-! A pure ternary ground relation gives an internal binary relation
@@ -16,10 +17,10 @@ theorem relationName (C : Q.Context H) (s : Sets r) (d : Formula₃ r R) (t : X)
   obtain ⟨k,low⟩ := pairNameBox s p.val t
   let F := fun z q => ∃ x y, R q x y ∧ PairName r p.val x y z
   have dp : Formula r F := by
-    intro Δ z q hz hq
+    intro Δ instScope z q hz hq
     unfold F
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (d (.wk (.wk hq)) (.wk .top) .top)
       (pairNameFormula r p.val (.wk .top) .top (.wk (.wk hz)))
   obtain ⟨f,_,hit⟩ := s.pack dp k Q.base
@@ -46,8 +47,8 @@ theorem shortOfRelation {E : X → Prop} {d h : X}
     Short r d E := by
   obtain ⟨t,e,c⟩ := s.rows.cover f
   have dp : Formula r (Reads r f) := by
-    intro Δ x y hx hy
-    exact Pure.reads (.param f) hx hy
+    intro Δ instScope x y hx hy
+    exact TypedPure.reads (.param f) hx hy
   refine shortOfPrefix (t := t) s low inj dp ?_ unique
   intro y
   apply (range y).trans

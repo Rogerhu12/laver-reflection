@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseBounds
 
 /-! A single table witnessing RankStage suffices for the small
@@ -44,11 +45,11 @@ theorem lower (l : r i d) (a : Reads r H i A) : r A V :=
 theorem stageOrdinal (S : Sets r) (ord : Ordinal r d) (l : r i d)
     (a : Reads r H i A) : Sub r i A := by
   let Q := fun j => ∃ B x, Reads r H j B ∧ r x j ∧ ¬ r x B
-  have dp : Pure r id Q := by
+  have dp : TypedPure r id Q := by
     unfold Q
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.reads (.param H) (.wk (.wk .root)) (.wk .top))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param H) (.wk (.wk .root)) (.wk .top))
       (.both (.mem .top (.wk (.wk .root))) (.neg (.mem .top (.wk .top))))
   intro x mx
   apply Classical.byContradiction

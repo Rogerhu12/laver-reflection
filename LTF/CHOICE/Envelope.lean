@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Separation
 
 /-! The evaluations of the members of one ground set form a set.
@@ -13,7 +14,7 @@ def Inside (t : X) (z : C.Universe) := ∃ a, r a t ∧ C.eval a = z
 theorem envelope (t : X) : Row C.mem (C.Inside t) := by
   let T := fun x (_ : X) => x = x
   have d : Binary r T := by
-    intro Δ x p hx _
+    intro Δ instScope x p hx _
     exact .eq hx hx
   obtain ⟨s,h⟩ := nameSet C d t
   obtain ⟨p,m⟩ := C.gen.inhabited
@@ -26,7 +27,7 @@ theorem insideDown {t : X} {x y : C.Universe} (cl : Closed r t)
   obtain ⟨b,_,_,e,h⟩ := (C.entries x a).mp m
   exact ⟨b,closedSubname cl k e,h⟩
 
-theorem bounded {t : X} {Q : C.Universe → Prop} (d : Pure C.mem id Q)
+theorem bounded {t : X} {Q : C.Universe → Prop} (d : TypedPure C.mem id Q)
     (small : ∀ x, Q x → C.Inside t x) : Row C.mem Q := by
   obtain ⟨s,h⟩ := C.envelope t
   obtain ⟨z,k⟩ := separation C _ d s
@@ -65,7 +66,7 @@ theorem union (x : C.Universe) : Row C.mem (fun z => ∃ y, C.mem y x ∧ C.mem 
   obtain ⟨a,rfl⟩ := C.rep x
   obtain ⟨t,k,c⟩ := C.rows.cover a
   apply C.bounded (t := t)
-  · apply Pure.ex
+  · apply TypedPure.ex
     exact .both (.mem .top (.param _)) (.mem (.wk .root) .top)
   rintro z ⟨y,m,l⟩
   exact C.insideDown c (C.insideDown c ⟨a,k,rfl⟩ m) l

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CheckName
 import LTF.G.Transfer
 
@@ -11,15 +12,15 @@ variable {X : Type} {r : X → X → Prop} (P : Poset r) (B : Base r)
 def Rigid (x : X) :=
   ∀ y p, r p P.base → P.Equates p (P.checkName B x) (P.checkName B y) → x = y
 
-theorem rigidDef : Pure r id (P.Rigid B) := by
+theorem rigidDef : TypedPure r id (P.Rigid B) := by
   let D := fun x => ∀ y p a b, r p P.base → P.checkName B x = a →
     P.checkName B y = b → P.Equates p a b → x = y
-  have d : Pure r id D := by
+  have d : TypedPure r id D := by
     unfold D
-    apply Pure.all
-    apply Pure.all
-    apply Pure.all
-    apply Pure.all
+    apply TypedPure.all
+    apply TypedPure.all
+    apply TypedPure.all
+    apply TypedPure.all
     exact .imp (.mem (.wk (.wk .top)) (.param P.base))
       (.imp (P.checkDef B (.wk (.wk (.wk (.wk .root)))) (.wk .top))
         (.imp (P.checkDef B (.wk (.wk (.wk .top))) .top)

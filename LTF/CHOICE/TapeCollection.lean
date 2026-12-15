@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeHierarchy
 
 /-! Collect witnesses without choosing a representative at each
@@ -16,20 +17,20 @@ def Fibre (r : X → X → Prop) (F : X → X → Prop) (x a : X) :=
   ∀ y, r y a ↔ Lowest r F x y
 
 theorem lowestPure (d : Binary r F) : Binary r (Lowest r F) := by
-  intro Γ x y hx hy
+  intro Γ instScope x y hx hy
   unfold Lowest
-  apply Pure.both (d hx hy)
-  apply Pure.ex
-  apply Pure.both (levelPure (.wk hy) .top)
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.both (d hx hy)
+  apply TypedPure.ex
+  apply TypedPure.both (levelPure (.wk hy) .top)
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (d (.wk (.wk (.wk hx))) (.wk .top))
     (.imp (levelPure (.wk .top) .top) (subPure (.wk (.wk .top)) .top))
 
 theorem fibrePure (d : Binary r F) : Binary r (Fibre r F) := by
-  intro Γ x a hx ha
+  intro Γ instScope x a hx ha
   unfold Fibre
-  apply Pure.all
+  apply TypedPure.all
   exact .iff' (.mem .top (.wk ha)) (lowestPure d (.wk hx) .top)
 
 variable (D : ZFData r)
@@ -37,9 +38,9 @@ include D
 
 theorem lowest (d : Binary r F) (hit : ∃ y, F x y) : ∃ y, Lowest r F x y := by
   let Q := fun u => ∃ z, F x z ∧ LevelAt r z u
-  have pureQ : Pure r id Q := by
+  have pureQ : TypedPure r id Q := by
     unfold Q
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (d (.param x) .top) (levelPure .top (.wk .root))
   obtain ⟨a,m⟩ := hit
   obtain ⟨l,h⟩ := D.levelled a

@@ -27,7 +27,7 @@ theorem Presents.split (h : Presents r d K L P) (S : Sets r)
   let down := fun p : P.Cond => (⟨val p,m.2.2 _ _ (read p)⟩ : Q.Cond)
   refine ⟨down,⟨f,m,?_⟩,fun p => ((e _ _).mp (read p)).2.2⟩
   intro p x
-  exact ⟨fun q => single m (read p) q,fun eq => eq ▸ (show Reads r f p.val (down p).val from read p)⟩
+  exact ⟨fun q => LTF.CHOICE.Collapse.single m (read p) q,fun eq => eq ▸ (show Reads r f p.val (down p).val from read p)⟩
 
 theorem Partition.order (g : Partition r K A B) (h : Presents r d K L P)
     (u : Presents r d A L Q) (v : Presents r d B L T)

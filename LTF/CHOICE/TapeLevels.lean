@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeCover
 
 /-! A cumulative level indexed by a set x is the union of the power
@@ -9,7 +10,7 @@ open G Poset
 variable {X : Type} {r : X → X → Prop}
 variable {x y a b i j z t f g u v : X}
 
-theorem induct (D : ZFData r) {P : X → Prop} (d : Pure r id P)
+theorem induct (D : ZFData r) {P : X → Prop} (d : TypedPure r id P)
     (step : ∀ x, (∀ y, r y x → P y) → P x) (x : X) : P x := by
   apply Classical.byContradiction
   intro no
@@ -25,44 +26,44 @@ def LevelAt (r : X → X → Prop) (x u : X) := ∃ f, Trace r f ∧ Reads r f x
 def Levelled (r : X → X → Prop) (x : X) := ∃ u, LevelAt r x u
 
 theorem subPure : Binary r (Sub r) := by
-  intro Γ a b ha hb
+  intro Γ instScope a b ha hb
   unfold Sub
-  apply Pure.all
+  apply TypedPure.all
   exact .imp (.mem .top (.wk ha)) (.mem .top (.wk hb))
 
 theorem lawPure : Formula₃ r (Law r) := by
-  intro Γ f x u hf hx hu
+  intro Γ instScope f x u hf hx hu
   unfold Law
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.imp (.mem .top (.wk hx))
-    apply Pure.ex
-    exact Pure.reads (.wk (.wk hf)) (.wk .top) .top
-  apply Pure.all
-  apply Pure.iff' (.mem .top (.wk hu))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.imp (.mem .top (.wk hx))
+    apply TypedPure.ex
+    exact TypedPure.reads (.wk (.wk hf)) (.wk .top) .top
+  apply TypedPure.all
+  apply TypedPure.iff' (.mem .top (.wk hu))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk .top) (.wk (.wk (.wk hx))))
-    (.both (Pure.reads (.wk (.wk (.wk hf))) (.wk .top) .top)
+    (.both (TypedPure.reads (.wk (.wk (.wk hf))) (.wk .top) .top)
       (subPure (.wk (.wk .top)) .top))
 
 theorem tracePure : Unary r (Trace r) := by
-  intro Γ f hf
+  intro Γ instScope f hf
   unfold Trace
-  apply Pure.all
-  apply Pure.all
-  exact .imp (Pure.reads (.wk (.wk hf)) (.wk .top) .top)
+  apply TypedPure.all
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.wk (.wk hf)) (.wk .top) .top)
     (lawPure (.wk (.wk hf)) (.wk .top) .top)
 
 theorem levelPure : Binary r (LevelAt r) := by
-  intro Γ x u hx hu
+  intro Γ instScope x u hx hu
   unfold LevelAt
-  apply Pure.ex
-  exact .both (tracePure .top) (Pure.reads .top (.wk hx) (.wk hu))
+  apply TypedPure.ex
+  exact .both (tracePure .top) (TypedPure.reads .top (.wk hx) (.wk hu))
 
-theorem levelledPure : Pure r id (Levelled r) := by
+theorem levelledPure : TypedPure r id (Levelled r) := by
   unfold Levelled
-  apply Pure.ex
+  apply TypedPure.ex
   exact levelPure (.wk .root) .top
 
 theorem below (h : LevelAt r x u) (m : r a x) : Levelled r a := by
@@ -77,12 +78,12 @@ theorem unique (h : LevelAt r x u) (k : LevelAt r x v) : u = v := by
   obtain ⟨f,left,l⟩ := h
   obtain ⟨g,right,m⟩ := k
   let P := fun y => ∀ a b, Reads r f y a → Reads r g y b → a = b
-  have dp : Pure r id P := by
+  have dp : TypedPure r id P := by
     unfold P
-    apply Pure.all
-    apply Pure.all
-    exact .imp (Pure.reads (.param f) (.wk (.wk .root)) (.wk .top))
-      (.imp (Pure.reads (.param g) (.wk (.wk .root)) .top) (.eq (.wk .top) .top))
+    apply TypedPure.all
+    apply TypedPure.all
+    exact .imp (TypedPure.reads (.param f) (.wk (.wk .root)) (.wk .top))
+      (.imp (TypedPure.reads (.param g) (.wk (.wk .root)) .top) (.eq (.wk .top) .top))
   suffices P x from this u v l m
   apply D.induct dp
   intro y ih a b ha hb
@@ -147,11 +148,11 @@ theorem gather (x : X) (prev : ∀ a, r a x → Levelled r a) :
     ∃ u, ∀ z, r z u ↔ ∃ a v, r a x ∧ LevelAt r a v ∧ Sub r z v := by
   let F := fun a b => ∃ v, LevelAt r a v ∧ ∀ z, r z b ↔ Sub r z v
   have d : Binary r F := by
-    intro Γ a b ha hb
+    intro Γ instScope a b ha hb
     unfold F
-    apply Pure.ex
-    apply Pure.both (levelPure (.wk ha) .top)
-    apply Pure.all
+    apply TypedPure.ex
+    apply TypedPure.both (levelPure (.wk ha) .top)
+    apply TypedPure.all
     exact .iff' (.mem .top (.wk (.wk hb))) (subPure .top (.wk .top))
   have functional : FunctionalOn r F x := by
     intro a ma

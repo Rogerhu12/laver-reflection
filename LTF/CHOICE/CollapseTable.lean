@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseRecovery
 import LTF.CHOICE.CollapseKeys
 import LTF.CHOICE.LiftRelation
@@ -15,12 +16,12 @@ theorem nameTable (prod : Collapse.Product r P.base U V) {E : C.Universe}
       ∀ z q x, r z V → OP r q x z → Reads C.mem G (C.check B z) (C.eval x) := by
   let R := fun (_ a x : X) => ∃ z q, r z V ∧ OP r q x z ∧ P.checkName B z = a
   have dp : Formula₃ r R := by
-    intro Γ p a x _ ha hx
+    intro Γ instScope p a x _ ha hx
     unfold R
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param V))
-      (.both (Pure.op .top (.wk (.wk hx)) (.wk .top))
+      (.both (TypedPure.op .top (.wk (.wk hx)) (.wk .top))
         (P.checkDef B (.wk .top) (.wk (.wk ha))))
   obtain ⟨b,cover⟩ := B.collect _ (P.checkDef B) V
   obtain ⟨t,mb,mu,cl⟩ := B.rows.common b U

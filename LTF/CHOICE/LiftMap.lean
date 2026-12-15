@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftCutInitial
 import LTF.CHOICE.CollapseAtoms
 
@@ -9,7 +10,7 @@ variable {X Y Z : Type} {r : X → X → Prop} {s : Y → Y → Prop}
 
 namespace Stock
 
-theorem trimAligned {Γ Δ : Type} {m : Γ → Δ} {a b c : Γ → X} {u v w : Δ → Y}
+theorem trimAligned {Γ Δ : Type} [Scope Y Δ] {m : Γ → Δ} {a b c : Γ → X} {u v w : Δ → Y}
     (E : Collapse.TVMap r s J) (l : Collapse.Term J m a u)
     (k : Collapse.Term J m b v) (h : Collapse.Term J m c w) :
     Collapse.Aligned s J m (fun e => Trim r (a e) (b e) (c e))

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CodeTransfer
 
 namespace LTF.CHOICE.Syntax
@@ -10,7 +11,7 @@ def atName (Q : Predicate) (P : Poset r) (a : Nat → X) (p : X) :=
 structure Interprets (F Q : Predicate) : Prop where
   code : Coded Q
   mono : ∀ {X : Type} {r : X → X → Prop} (P : Poset r),
-    Rows r → Comprehension r → ∀ (a : Nat → X) {p q : P.Cond},
+    Rows r → CutsFor r → ∀ (a : Nat → X) {p q : P.Cond},
     P.order.le q p → atName Q P a p.val → atName Q P a q.val
   truth : ∀ {X : Type} {r : X → X → Prop} {P : Poset r} {H : P.Cond → Prop}
     (C : P.Context H) (a : Nat → X), F C.mem (fun n => C.eval (a n)) ↔
@@ -52,8 +53,8 @@ theorem both (u : Interprets F Q) (v : Interprets G' R) :
   exact fun ⟨z,h,b,c⟩ => ⟨⟨z,h,b⟩,z,h,c⟩
 
 theorem pureAt (u : Interprets F Q) (P : Poset r) (a : Nat → X)
-    {Γ : Type} {p : Γ → X} (h : Var id p) :
-    Pure r id (fun z => atName Q P a (p z)) := by
+    {Γ : Type} [Scope X Γ] {p : Γ → X} (h : SlotVar id p) :
+    TypedPure r id (fun z => atName Q P a (p z)) := by
   apply u.code.pure (fun z => triple a P.base P.graph (p z))
   rintro (_|j)
   · exact h

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftInterval
 
 /-! The failed comparisons form a subset of the ground interval.
@@ -19,19 +20,19 @@ def Test (Fbottom q i : X) :=
     ∃ y z, (∃ g, Reads r F.cuts i g ∧ Reads r g t y) ∧
       (∃ g, Reads r F.cuts i g ∧ Reads r g x z) ∧ N.Stronger i y z
 
-theorem testPure (g q : X) : Pure r id (F.Test g q) := by
+theorem testPure (g q : X) : TypedPure r id (F.Test g q) := by
   unfold Test
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (.mem (.wk .top) (.param L.base))
-  apply Pure.imp (.mem .top (.param L.base))
-  apply Pure.imp (Pure.reads (.param L.graph) (.wk .top) (.param q))
-  apply Pure.imp
-  · apply Pure.ex
-    exact .both (Pure.reads (.param g) (.wk (.wk .top)) .top)
-      (Pure.reads (.param N.image) .top (.wk .top))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (.mem (.wk .top) (.param L.base))
+  apply TypedPure.imp (.mem .top (.param L.base))
+  apply TypedPure.imp (TypedPure.reads (.param L.graph) (.wk .top) (.param q))
+  apply TypedPure.imp
+  · apply TypedPure.ex
+    exact .both (TypedPure.reads (.param g) (.wk (.wk .top)) .top)
+      (TypedPure.reads (.param N.image) .top (.wk .top))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (Network.pathFormula (r := r) F.cuts (.wk (.wk (.wk (.wk .root)))) (.wk (.wk (.wk .top))) (.wk .top))
     (.both (Network.pathFormula (r := r) F.cuts (.wk (.wk (.wk (.wk .root)))) (.wk (.wk .top)) .top)
       (Network.pathFormula (r := r) N.orders (.wk (.wk (.wk (.wk .root)))) (.wk .top) .top))

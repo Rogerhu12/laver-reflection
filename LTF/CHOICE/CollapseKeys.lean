@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseDomain
 
 /-! The well-order used for collapse keys is internal.  Two
@@ -13,12 +14,12 @@ theorem Sets.product (S : Sets r) (d v : X) : ∃ K, Product r d v K := by
   obtain ⟨t,md,mv,cl⟩ := S.rows.common d v
   obtain ⟨box,cover⟩ := S.rows.box t
   let A := fun p => ∃ i j, r i d ∧ r j v ∧ OP r i j p
-  have dp : Pure r id A := by
+  have dp : TypedPure r id A := by
     unfold A
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param d)) (.both (.mem .top (.param v))
-      (Pure.op (.wk .top) .top (.wk (.wk .root))))
+      (TypedPure.op (.wk .top) .top (.wk (.wk .root))))
   obtain ⟨K,h⟩ := S.sep A dp box
   refine ⟨K,?_⟩
   intro p
@@ -38,14 +39,14 @@ def Lex (r : X → X → Prop) (x y : X) :=
   ∃ i j k l, OP r i j x ∧ OP r k l y ∧ (r i k ∨ i = k ∧ r j l)
 
 theorem lexFormula (r : X → X → Prop) : Formula r (Lex r) := by
-  intro Γ x y hx hy
+  intro Γ instScope x y hx hy
   unfold Lex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.op (.wk (.wk (.wk .top))) (.wk (.wk .top)) (.wk (.wk (.wk (.wk hx)))))
-    (.both (Pure.op (.wk .top) .top (.wk (.wk (.wk (.wk hy)))))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.op (.wk (.wk (.wk .top))) (.wk (.wk .top)) (.wk (.wk (.wk (.wk hx)))))
+    (.both (TypedPure.op (.wk .top) .top (.wk (.wk (.wk (.wk hy)))))
       (.either (.mem (.wk (.wk (.wk .top))) (.wk .top))
         (.both (.eq (.wk (.wk (.wk .top))) (.wk .top)) (.mem (.wk (.wk .top)) .top))))
 
@@ -67,15 +68,15 @@ theorem Product.compare (p : Product r d v K) (S : Sets r)
 theorem Product.minimum (p : Product r d v K) (S : Sets r)
     (a : Ordinal r d) (b : Ordinal r v) (s : X) (sub : ∀ x, r x s → r x K)
     (ne : ∃ x, r x s) : ∃ x, r x s ∧ ∀ y, r y s → ¬ Lex r y x := by
-  have dp : Pure r id (fun i => ∃ j, Reads r s i j) := by
-    apply Pure.ex
-    exact Pure.reads (.param s) (.wk .root) .top
+  have dp : TypedPure r id (fun i => ∃ j, Reads r s i j) := by
+    apply TypedPure.ex
+    exact TypedPure.reads (.param s) (.wk .root) .top
   obtain ⟨z,mz⟩ := ne
   obtain ⟨i,j,mi,_,op⟩ := (p z).mp (sub z mz)
   obtain ⟨k,_,⟨w,q,mq,oq⟩,first⟩ := S.least dp a.1 ⟨i,mi,j,z,mz,op⟩
   have mw := (p.coords (sub q mq) oq).2
   obtain ⟨l,_,⟨x,mx,ox⟩,second⟩ := S.least (P := Reads r s k)
-    (Pure.reads (.param s) (.param k) .root) b.1 ⟨w,mw,q,mq,oq⟩
+    (TypedPure.reads (.param s) (.param k) .root) b.1 ⟨w,mw,q,mq,oq⟩
   refine ⟨x,mx,?_⟩
   rintro y my ⟨i',j',k',l',oy,eq,sm⟩
   obtain ⟨e,h⟩ := op_unique eq ox

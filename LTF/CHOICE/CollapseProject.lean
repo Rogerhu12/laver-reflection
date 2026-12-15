@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseEmbedding
 import LTF.CHOICE.CollapseSecond
 
@@ -46,13 +47,13 @@ theorem GroundMap.project {down : P.Cond → Q.Cond}
     ∃ G, FilterSet Q (Projected P Q down H) s i G := by
   obtain ⟨f,_,k⟩ := a
   let R := fun z => ∃ u v, s u F ∧ Reads s (i f) u v ∧ Reads s (i Q.graph) v z
-  have dp : Pure s id R := by
+  have dp : TypedPure s id R := by
     unfold R
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param F))
-      (.both (Pure.reads (.param (i f)) (.wk .top) .top)
-        (Pure.reads (.param (i Q.graph)) .top (.wk (.wk .root))))
+      (.both (TypedPure.reads (.param (i f)) (.wk .top) .top)
+        (TypedPure.reads (.param (i Q.graph)) .top (.wk (.wk .root))))
   obtain ⟨G,m⟩ := S.sep _ dp (i Q.base)
   refine ⟨G,?_⟩
   intro z

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftLadder
 
 /-! Moving a binary observation on ground sets from the extension
@@ -14,7 +15,7 @@ variable {P Q : Poset r} {π : Projection P.order Q.order} {H : Q.Cond → Prop}
 theorem Route.stored {D : Network P} (a : Route D i π) (S : Sets r) :
     ∃ cut, Stored π cut := by
   have d : Formula r (D.Project i) := by
-    intro Δ p x hp hx
+    intro Δ instScope p x hp hx
     exact Network.pathFormula (r := r) D.cuts (.param i) hp hx
   obtain ⟨f,_,e⟩ := S.pack d Q.base P.base
   refine ⟨f,?_⟩
@@ -36,15 +37,15 @@ private theorem observe (S : Base r) {G : P.Cond → Prop} (B : P.Context G)
     ∃ R, Formula₃ r R ∧ ∀ x y, Reads B.mem v (B.check S x) (B.check S y) ↔
       ∃ k : P.Cond, G k ∧ R x y k.val := by
   have dp : Poset.Binary B.mem (Reads B.mem v) := by
-    intro Δ x y hx hy
-    exact Pure.reads (.param v) hx hy
+    intro Δ instScope x y hx hy
+    exact TypedPure.reads (.param v) hx hy
   obtain ⟨T,d,h⟩ := B.binary dp
   let R := fun x y k => ∃ a b, P.checkName S x = a ∧ P.checkName S y = b ∧ T a b k
   refine ⟨R,?_,?_⟩
-  · intro Δ x y k hx hy hk
+  · intro Δ instScope x y k hx hy hk
     unfold R
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (P.checkDef S (.wk (.wk hx)) (.wk .top))
       (.both (P.checkDef S (.wk (.wk hy)) .top)
         (d (.wk .top) .top (.wk (.wk hk))))
@@ -60,11 +61,11 @@ private def Access (P : Poset r) (cut p k : X) :=
   r k P.base ∧ ∃ z, Reads r cut p z ∧ Reads r P.graph z k
 
 private theorem accessFormula (P : Poset r) (cut : X) : Formula r (Access P cut) := by
-  intro Δ p k hp hk
+  intro Δ instScope p k hp hk
   unfold Access
-  apply Pure.both (.mem hk (.param P.base))
-  apply Pure.ex
-  exact .both (Pure.reads (.param cut) (.wk hp) .top) (Pure.reads (.param P.graph) .top (.wk hk))
+  apply TypedPure.both (.mem hk (.param P.base))
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param cut) (.wk hp) .top) (TypedPure.reads (.param P.graph) .top (.wk hk))
 
 theorem move (S : Base r) (e : Stored π cut) (C : Q.Context H)
     (B : P.Context (π.project H)) (v : B.Universe) (b c : X) :
@@ -74,11 +75,11 @@ theorem move (S : Base r) (e : Stored π cut) (C : Q.Context H)
   let T := fun p u w => ∃ x y k, r x b ∧ r y c ∧ Q.checkName S x = u ∧ Q.checkName S y = w ∧
     Access P cut p k ∧ R x y k
   have dp : Formula₃ r T := by
-    intro Δ p u w hp hu hw
+    intro Δ instScope p u w hp hu hw
     unfold T
-    apply Pure.ex
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk (.wk .top)) (.param b)) (.both (.mem (.wk .top) (.param c))
       (.both (Q.checkDef S (.wk (.wk .top)) (.wk (.wk (.wk hu))))
         (.both (Q.checkDef S (.wk .top) (.wk (.wk (.wk hw))))

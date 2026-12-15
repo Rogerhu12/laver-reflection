@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftDiagram
 
 /-! A local prescription for the names and comparisons used at a
@@ -12,8 +13,8 @@ def Same (r : X → X → Prop) (i f g : X) :=
   ∀ a, Reads r f i a ↔ Reads r g i a
 
 def Four (r : X → X → Prop) (R : X → X → X → X → Prop) :=
-  ∀ {Δ : Type} {f i x y : Δ → X}, Var id f → Var id i → Var id x → Var id y →
-    Pure r id (fun e => R (f e) (i e) (x e) (y e))
+  ∀ {Δ : Type} [Scope X Δ] {f i x y : Δ → X}, SlotVar id f → SlotVar id i → SlotVar id x → SlotVar id y →
+    TypedPure r id (fun e => R (f e) (i e) (x e) (y e))
 
 structure Policy (P : Poset r) where
   tail : X
@@ -39,31 +40,31 @@ def Policy.Le (i f x y : X) :=
   ∀ j, r j D.tail → r j i → D.compare f j x y
 
 theorem Policy.goodFormula : Formula₃ r D.Good := by
-  intro Δ i f x hi hf hx
+  intro Δ instScope i f x hi hf hx
   unfold Good
-  apply Pure.both
-  · apply Pure.ex
+  apply TypedPure.both
+  · apply TypedPure.ex
     exact .both (.mem .top (.param P.base)) (Stock.extraFormula r D.tail .top (.wk hx))
-  apply Pure.both
-  · apply Pure.all
+  apply TypedPure.both
+  · apply TypedPure.all
     exact .imp (.mem .top (.param D.direct)) (Stock.boundedFormula r D.tail (.wk hx) .top)
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (.mem (.wk .top) (.param D.tail))
-    (.imp (Pure.reads (.wk (.wk hx)) (.wk .top) .top)
+    (.imp (TypedPure.reads (.wk (.wk hx)) (.wk .top) .top)
       (.both (.mem (.wk .top) (.wk (.wk hi))) (D.pureNames (.wk (.wk hf)) (.wk .top) .top)))
 
 theorem Policy.leFormula : Four r D.Le := by
-  intro Δ i f x y hi hf hx hy
+  intro Δ instScope i f x y hi hf hx hy
   unfold Le
-  apply Pure.both
-  · apply Pure.ex
-    apply Pure.ex
+  apply TypedPure.both
+  · apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (.mem (.wk .top) (.param P.base)) (.both (.mem .top (.param P.base))
       (.both (Stock.extraFormula r D.tail (.wk .top) (.wk (.wk hx)))
         (.both (Stock.extraFormula r D.tail .top (.wk (.wk hy)))
-          (Pure.reads (.param P.graph) (.wk .top) .top))))
-  apply Pure.all
+          (TypedPure.reads (.param P.graph) (.wk .top) .top))))
+  apply TypedPure.all
   exact .imp (.mem .top (.param D.tail)) (.imp (.mem .top (.wk hi))
     (D.pureCompare (.wk hf) .top (.wk hx) (.wk hy)))
 

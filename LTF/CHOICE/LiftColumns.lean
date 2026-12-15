@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftSegmentLink
 
 /-! Extracting the two tables of earlier forcing data from the single
@@ -19,12 +20,12 @@ theorem columns (S : Base r) : ∃ bases orders, ∀ (i : Sites r D.tail) (Q : P
     (∀ x, Reads r bases i.val x ↔ x = Q.base) ∧
     (∀ y, Reads r orders i.val y ↔ y = Q.graph) := by
   have db : Formula r (fun i x => ∃ y, Previous r f i x y) := by
-    intro Δ i x hi hx
-    apply Pure.ex
+    intro Δ instScope i x hi hx
+    apply TypedPure.ex
     exact previousFormula r (.param f) (.wk hi) (.wk hx) .top
   have dg : Formula r (fun i y => ∃ x, Previous r f i x y) := by
-    intro Δ i y hi hy
-    apply Pure.ex
+    intro Δ instScope i y hi hy
+    apply TypedPure.ex
     exact previousFormula r (.param f) (.wk hi) .top (.wk hy)
   obtain ⟨tb,mb⟩ := S.collect _ db D.tail
   obtain ⟨tg,mg⟩ := S.collect _ dg D.tail
@@ -58,7 +59,7 @@ theorem heads :
       ∀ i, r i t → ∀ (Q : Poset r) (b : Segment D A levels f i Q),
         Stored b.link c := by
   have dp : Formula r (fun x y => Ladder.Extra r y D.tail x) := by
-    intro Δ x y hx hy
+    intro Δ instScope x y hx hy
     exact Stock.extraFormula r D.tail hy hx
   obtain ⟨c,_,u⟩ := B.sets.pack dp L.base P.base
   have read {j : X} {Q : Poset r} (b : Segment D A levels f j Q)
@@ -83,7 +84,7 @@ include B in
 theorem pool : ∃ s, ∀ i n, r i D.tail → (Reads r s i n ↔ D.names f i n) := by
   obtain ⟨u,h⟩ := D.bound f
   have d : Formula r (D.names f) := by
-    intro Δ i n hi hn
+    intro Δ instScope i n hi hn
     exact D.pureNames (.param f) hi hn
   obtain ⟨s,_,e⟩ := B.sets.pack d D.tail u
   refine ⟨s,?_⟩

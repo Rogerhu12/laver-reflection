@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseAgreement
 
 /-! The maximal deterministic history fills the ordinal or stops
@@ -70,10 +71,10 @@ theorem Sets.recursion (S : Sets r) (ord : Ordinal r d) (dp : Formula r R)
   refine ⟨f,p.2.2.2,?_⟩
   by_cases full : ∀ i, r i d → ∃ x, Reads r f i x
   · exact .inl (p.maps fun i => ⟨full i,fun ⟨_,e⟩ => (p.typed e).1⟩)
-  have pureGap : Pure r id (fun i => ¬ ∃ x, Reads r f i x) := by
-    apply Pure.neg
-    apply Pure.ex
-    exact Pure.reads (.param f) (.wk .root) .top
+  have pureGap : TypedPure r id (fun i => ¬ ∃ x, Reads r f i x) := by
+    apply TypedPure.neg
+    apply TypedPure.ex
+    exact TypedPure.reads (.param f) (.wk .root) .top
   have gap : ∃ i, r i d ∧ ¬ ∃ x, Reads r f i x := by
     apply Classical.byContradiction
     exact fun h => full (fun i mi => Classical.byContradiction (fun n => h ⟨i,mi,n⟩))

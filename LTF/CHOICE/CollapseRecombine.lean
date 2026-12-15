@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseProject
 
 /-! Recovering the product generic from its two projections uses
@@ -13,10 +14,10 @@ theorem GroundMap.test {down : P.Cond → Q.Cond} (a : GroundMap P Q down)
   obtain ⟨f,m,k⟩ := a
   let D := fun z => ∃ y, Reads s (i f) z y ∧ s y F
   refine ⟨D,?_,?_⟩
-  · intro Γ z hz
+  · intro Γ instScope z hz
     unfold D
-    apply Pure.ex
-    exact .both (Pure.reads (.param (i f)) (.wk hz) .top) (.mem .top (.param F))
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param (i f)) (.wk hz) .top) (.mem .top (.param F))
   intro p
   have e := I.read_up ((k p _).mpr rfl)
   refine ⟨?_,fun h => ⟨_,e,h⟩⟩

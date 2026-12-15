@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseFusion
 import LTF.CHOICE.CollapseGround
 
@@ -20,7 +21,7 @@ theorem Presents.closedThrough (h : Presents r d K L P) (S : Sets r)
     let uk : P.Cond := ⟨u,m.2.2 k u q⟩
     rcases (reg.limit.1.down l).2.2 j k (inDomain m e) (inDomain m q) with eq|jk|kj
     · subst k
-      rw [single m q e] at b
+      rw [LTF.CHOICE.Collapse.single m q e] at b
       exact (good j t e).one x y z a b
     · obtain ⟨w,mw,pair⟩ := a
       exact (good k u q).one x y z
@@ -39,9 +40,9 @@ def AtIndex (r : X → X → Prop) (d B : X) (R : X → X → Prop) (t q : X) :=
 
 theorem indexFormula (d B : X) (dp : Formula r R) :
     Formula r (AtIndex r d B R) := by
-  intro Γ t q ht hq
+  intro Γ instScope t q ht hq
   unfold AtIndex
-  apply Pure.ex
+  apply TypedPure.ex
   exact .both (.mem .top (.param d)) (.both (mapsPure (.wk ht) .top (.param B))
     (dp .top (.wk hq)))
 
@@ -74,8 +75,8 @@ theorem DC.meet (dc : DC r d) (S : Sets r) (ord : Ordinal r d)
   exact ⟨y,run.1.2.2 i y e,lower i y e,eq ▸ q⟩
 
 def Relation (r : X → X → Prop) (D : X → X → X → Prop) :=
-  ∀ {Γ : Type} {i q y : Γ → X}, Var id i → Var id q → Var id y →
-    Pure r id (fun z => D (i z) (q z) (y z))
+  ∀ {Γ : Type} [Scope X Γ] {i q y : Γ → X}, SlotVar id i → SlotVar id q → SlotVar id y →
+    TypedPure r id (fun z => D (i z) (q z) (y z))
 
 theorem DC.decide (dc : DC r d) (S : Sets r) (ord : Ordinal r d)
     (cl : ClosedThrough P d) (mp : r p P.base)
@@ -88,12 +89,12 @@ theorem DC.decide (dc : DC r d) (S : Sets r) (ord : Ordinal r d)
     ∃ x f, r x P.base ∧ Reads r P.graph x p ∧ MapsTo r f d K ∧
       ∀ i z, Reads r f i z → D i x z := by
   have dr : Formula r (fun i y => ∃ z, r z K ∧ D i y z) := by
-    intro Γ i y hi hy
-    apply Pure.ex
+    intro Γ instScope i y hi hy
+    apply TypedPure.ex
     exact .both (.mem .top (.param K)) (dp (.wk hi) (.wk hy) .top)
   obtain ⟨x,mx,xp,h⟩ := dc.meet S ord cl mp dr dense
   have read : Formula r (fun i z => D i x z) := by
-    intro Γ i z hi hz
+    intro Γ instScope i z hi hz
     exact dp hi (.param x) hz
   have total : ∀ i, r i d → ∃ z, r z K ∧ D i x z := by
     intro i mi

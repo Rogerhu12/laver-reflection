@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseRankUp
 
 /-! Coding a subset by a two-valued function on a small ordinal.
@@ -32,7 +33,7 @@ theorem Recovers.predicate (short : Recovers r s i d) (I : Initial r s i)
   obtain ⟨K,k⟩ := S.rows.two b a
   let D := fun x y => (y = i b ∧ R x) ∨ (y = i a ∧ ¬ R x)
   have pureD : Formula s D := by
-    intro Γ x y hx hy
+    intro Γ instScope x y hx hy
     exact .either (.both (.eq hy (.param (i b))) (dp hx))
       (.both (.eq hy (.param (i a))) (.neg (dp hx)))
   have total : ∀ x, s x (i b) → ∃ y, s y (i K) ∧ D x y := by
@@ -48,7 +49,7 @@ theorem Recovers.predicate (short : Recovers r s i d) (I : Initial r s i)
     exact e.trans q.symm
   obtain ⟨g,m,t⟩ := T.collect pureD total det
   obtain ⟨u,_,rfl⟩ := short b low K g m
-  obtain ⟨v,w⟩ := S.sep (fun x => Reads r u x b) (Pure.reads (.param u) .root (.param b)) b
+  obtain ⟨v,w⟩ := S.sep (fun x => Reads r u x b) (TypedPure.reads (.param u) .root (.param b)) b
   refine ⟨v,?_⟩
   intro x
   apply (w x).trans
@@ -65,14 +66,14 @@ theorem Recovers.subset (short : Recovers r s i d) (I : Initial r s i)
     {x : Y} (sub : Sub s x (i A)) : ∃ y, i y = x := by
   let R := fun j => ∃ z, s z x ∧ Reads s (i f) z j
   have dp : Unary s R := by
-    intro Γ j hj
+    intro Γ instScope j hj
     unfold R
-    apply Pure.ex
-    exact .both (.mem .top (.param x)) (Pure.reads (.param (i f)) .top (.wk hj))
+    apply TypedPure.ex
+    exact .both (.mem .top (.param x)) (TypedPure.reads (.param (i f)) .top (.wk hj))
   obtain ⟨u,h⟩ := short.predicate I S T low dp
-  have dr : Pure r id (fun z => ∃ j, Reads r f z j ∧ r j u) := by
-    apply Pure.ex
-    exact .both (Pure.reads (.param f) (.wk .root) .top) (.mem .top (.param u))
+  have dr : TypedPure r id (fun z => ∃ j, Reads r f z j ∧ r j u) := by
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param f) (.wk .root) .top) (.mem .top (.param u))
   obtain ⟨y,k⟩ := S.sep _ dr A
   refine ⟨y,T.ext _ _ ?_⟩
   intro z

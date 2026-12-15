@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseUnion
 import LTF.CHOICE.CollapseChoice
 
@@ -14,10 +15,10 @@ def Coincide (r : X → X → Prop) (f h i j : X) :=
   ∃ x, Reads r f i x ∧ Reads r h j x
 
 theorem coincideFormula (r : X → X → Prop) (f h : X) : Formula r (Coincide r f h) := by
-  intro Γ i j hi hj
+  intro Γ instScope i j hi hj
   unfold Coincide
-  apply Pure.ex
-  exact .both (Pure.reads (.param f) (.wk hi) .top) (Pure.reads (.param h) (.wk hj) .top)
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param f) (.wk hi) .top) (TypedPure.reads (.param h) (.wk hj) .top)
 
 theorem Enumerated.small (e : Enumerated r d K t) (S : Sets r) (reg : Regular r d) :
     Small r d K t := by
@@ -44,14 +45,14 @@ def Unused (r : X → X → Prop) (t f x : X) :=
   Located r t x ∧ ¬ ∃ i, Reads r f i x
 
 theorem unusedFormula (r : X → X → Prop) (t : X) : Formula r (Unused r t) := by
-  intro Γ f x hf hx
+  intro Γ instScope f x hf hx
   unfold Unused Located
-  apply Pure.both
-  · apply Pure.ex
-    exact Pure.reads (.param t) (.wk hx) .top
-  apply Pure.neg
-  apply Pure.ex
-  exact Pure.reads (.wk hf) .top (.wk hx)
+  apply TypedPure.both
+  · apply TypedPure.ex
+    exact TypedPure.reads (.param t) (.wk hx) .top
+  apply TypedPure.neg
+  apply TypedPure.ex
+  exact TypedPure.reads (.wk hf) .top (.wk hx)
 
 theorem unusedInjects (rows : Rows r) (ord : Ordinal r a) (m : MapsTo r f a K)
     (run : Follows r (Select r K W (Unused r t)) f) : Injects r f a K := by

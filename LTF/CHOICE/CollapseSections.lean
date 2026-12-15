@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseSegment
 
 /-! The outer DC problem takes entire internal solutions as its
@@ -6,33 +7,33 @@ namespace LTF.CHOICE.Collapse
 open LTF.G
 variable {X : Type} {r : X → X → Prop} {d K A B c a b h i f : X}
 
-theorem solutionPure {Γ : Type} {u v w g : Γ → X}
-    (hu : Var id u) (hv : Var id v) (hw : Var id w) (hg : Var id g) :
-    Pure r id (fun z => Solution r (u z) (v z) (Reads r (w z)) (g z)) := by
+theorem solutionPure {Γ : Type} [Scope X Γ] {u v w g : Γ → X}
+    (hu : SlotVar id u) (hv : SlotVar id v) (hw : SlotVar id w) (hg : SlotVar id g) :
+    TypedPure r id (fun z => Solution r (u z) (v z) (Reads r (w z)) (g z)) := by
   unfold Solution Follows
-  apply Pure.both (mapsPure hg hu hv)
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk (.wk hg)) (.wk .top) .top)
-  apply Pure.ex
+  apply TypedPure.both (mapsPure hg hu hv)
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk (.wk hg)) (.wk .top) .top)
+  apply TypedPure.ex
   exact .both (historyPure (.wk (.wk (.wk hg))) (.wk (.wk .top)) .top)
-    (Pure.reads (.wk (.wk (.wk hw))) .top (.wk .top))
+    (TypedPure.reads (.wk (.wk (.wk hw))) .top (.wk .top))
 
 theorem compatibleFormula (r : X → X → Prop) : Formula r (Compatible r) := by
-  intro Γ g f hg hf
+  intro Γ instScope g f hg hf
   unfold Compatible
-  apply Pure.all
-  apply Pure.all
-  apply Pure.all
-  exact .imp (Pure.reads (.wk (.wk (.wk hg))) (.wk (.wk .top)) (.wk .top))
-    (.imp (Pure.reads (.wk (.wk (.wk hf))) (.wk (.wk .top)) .top) (.eq (.wk .top) .top))
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.wk (.wk (.wk hg))) (.wk (.wk .top)) (.wk .top))
+    (.imp (TypedPure.reads (.wk (.wk (.wk hf))) (.wk (.wk .top)) .top) (.eq (.wk .top) .top))
 
 theorem matchesFormula (r : X → X → Prop) : Formula r (Matches r) := by
-  intro Γ h f hh hf
+  intro Γ instScope h f hh hf
   unfold Matches
-  apply Pure.all
-  apply Pure.all
-  exact .imp (Pure.reads (.wk (.wk hh)) (.wk .top) .top)
+  apply TypedPure.all
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.wk (.wk hh)) (.wk .top) .top)
     (compatibleFormula r (.wk (.wk hf)) .top)
 
 def SegmentRule (r : X → X → Prop) (K A B c t f : X) :=
@@ -41,13 +42,13 @@ def SegmentRule (r : X → X → Prop) (K A B c t f : X) :=
 
 theorem segmentFormula (r : X → X → Prop) (K A B c : X) :
     Formula r (SegmentRule r K A B c) := by
-  intro Γ t f ht hf
+  intro Γ instScope t f ht hf
   unfold SegmentRule
-  apply Pure.both
-  · apply Pure.ex
-    apply Pure.ex
+  apply TypedPure.both
+  · apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (mapsPure (.wk (.wk ht)) (.wk .top) (.param B))
-      (.both (Pure.reads (.param c) (.wk .top) .top)
+      (.both (TypedPure.reads (.param c) (.wk .top) .top)
         (solutionPure .top (.param K) (.param A) (.wk (.wk hf))))
   exact matchesFormula r ht hf
 

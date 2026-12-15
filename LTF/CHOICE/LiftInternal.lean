@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftLadder
 
 /-! The induction statement is a ground predicate. It only mentions
@@ -19,17 +20,17 @@ def Demand (q t p : X) :=
     Reads r D.image p y ∧ Reads r F.bottom y v ∧ Reads r P.graph u v
 
 theorem demandFormula (q : X) : Formula r (F.Demand q) := by
-  intro Δ t p ht hp
+  intro Δ instScope t p ht hp
   unfold Demand
-  apply Pure.both (Pure.reads (.param L.graph) ht (.param q))
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.param F.bottom) (.wk (.wk (.wk ht))) (.wk (.wk .top)))
-    (.both (Pure.reads (.param P.graph) (.wk (.wk .top)) (.wk (.wk (.wk hp))))
-      (.both (Pure.reads (.param D.image) (.wk (.wk (.wk hp))) (.wk .top))
-        (.both (Pure.reads (.param F.bottom) (.wk .top) .top)
-          (Pure.reads (.param P.graph) (.wk (.wk .top)) .top))))
+  apply TypedPure.both (TypedPure.reads (.param L.graph) ht (.param q))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.param F.bottom) (.wk (.wk (.wk ht))) (.wk (.wk .top)))
+    (.both (TypedPure.reads (.param P.graph) (.wk (.wk .top)) (.wk (.wk (.wk hp))))
+      (.both (TypedPure.reads (.param D.image) (.wk (.wk (.wk hp))) (.wk .top))
+        (.both (TypedPure.reads (.param F.bottom) (.wk .top) .top)
+          (TypedPure.reads (.param P.graph) (.wk (.wk .top)) .top))))
 
 theorem demand (p : P.Cond) :
     F.Demand q.val t.val p.val ↔ Requires σ j q t p := by
@@ -48,13 +49,13 @@ def Response (i t p : X) :=
     (∃ g, Reads r F.cuts i g ∧ Reads r g y b) ∧ D.Stronger i a b
 
 theorem responseFormula : Formula₃ r F.Response := by
-  intro Δ i t p hi ht hp
+  intro Δ instScope i t p hi ht hp
   unfold Response
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  have l := Var.wk (Var.wk (Var.wk hi))
-  exact .both (Pure.reads (.param D.image) (.wk (.wk (.wk hp))) (.wk (.wk .top)))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  have l := SlotVar.wk (SlotVar.wk (SlotVar.wk hi))
+  exact .both (TypedPure.reads (.param D.image) (.wk (.wk (.wk hp))) (.wk (.wk .top)))
     (.both (Network.pathFormula (r := r) F.cuts l (.wk (.wk (.wk ht))) (.wk .top))
       (.both (Network.pathFormula (r := r) F.cuts l (.wk (.wk .top)) .top)
         (Network.pathFormula (r := r) D.orders l (.wk .top) .top)))
@@ -73,10 +74,10 @@ theorem response (p : P.Cond) : F.Response i.val t.val p.val ↔
 def Test (q i : X) :=
   ∀ t p, r t L.base → r p P.base → F.Demand q t p → F.Response i t p
 
-theorem testPure (q : X) : Pure r id (F.Test q) := by
+theorem testPure (q : X) : TypedPure r id (F.Test q) := by
   unfold Test
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (.mem (.wk .top) (.param L.base))
     (.imp (.mem .top (.param P.base))
       (.imp (F.demandFormula q (.wk .top) .top)

@@ -1,5 +1,6 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeSegment
-import LTF.TOP2.TablePure
+import LTF.CHOICE.CollapsePure
 import LTF.DESCENT.Image
 
 namespace LTF.CHOICE.TapeModel.Data
@@ -8,15 +9,23 @@ open LTF.G (Reads MapsTo OP)
 variable {M X : Type} [Ops M] [IsPA M] {r : X → X → Prop}
 variable (D : Data M X r)
 
-open G (Var Pure)
+open LTF.CHOICE
 open TOP2.Update (IsUpdate)
-variable {Γ : Type}
+variable {Γ : Type} [Scope X Γ]
 
 theorem updatePure {s x t : Γ → X} (n A i : X)
-    (a : Var id s) (b : Var id x) (c : Var id t) :
-    Pure r id (fun z => IsUpdate r n A (s z) i (x z) (t z)) :=
-  .both (TOP2.pure_maps c (.param n) (.param A))
-    (.both (TOP2.pure_agreesOff (.param i) a c) (Pure.reads c (.param i) b))
+    (a : SlotVar id s) (b : SlotVar id x) (c : SlotVar id t) :
+    TypedPure r id (fun z => IsUpdate r n A (s z) i (x z) (t z)) := by
+  unfold IsUpdate
+  simp only [← TOP2.mapsTo_iff]
+  apply TypedPure.both (Collapse.mapsPure c (.param n) (.param A))
+  apply TypedPure.both _ (TypedPure.reads c (.param i) b)
+  unfold TOP2.AgreesOff
+  apply TypedPure.all
+  apply TypedPure.all
+  exact .imp (.both (.neg (.eq (.wk .top) (.param i)))
+    (TypedPure.reads (.wk (.wk a)) (.wk .top) .top))
+    (TypedPure.reads (.wk (.wk c)) (.wk .top) .top)
 
 variable {D} {A F T s t : X} {x₀ : {x // r x A}} {p n e i : M}
 
@@ -46,16 +55,16 @@ theorem Frame.read (f : D.Frame A n F T) (l : D.Lists A x₀ n e s)
 variable (D A x₀)
 
 theorem expressTest (w : LA2.Checker.WF p) (e : M) :
-    ∃ P, Pure r id P ∧ ∀ x : {z // r z A}, (D.world A x₀).test p e x ↔ P x.val := by
+    ∃ P, TypedPure r id P ∧ ∀ x : {z // r z A}, (D.world A x₀).test p e x ↔ P x.val := by
   let n := S p
   have h : lt (num 0) n := lt_succ.mpr (zero_le p)
   obtain ⟨F,T,f⟩ := D.frames A n
   obtain ⟨s,l⟩ := D.listed A x₀ n e
   refine ⟨fun x => ∃ t, IsUpdate r (D.label n) A s (D.label (num 0)) x t ∧
     Reads r T (D.tree p) t,?_,?_⟩
-  · apply Pure.ex
+  · apply TypedPure.ex
     exact .both (updatePure _ _ _ (.param s) (.wk .root) .top)
-      (Pure.reads (.param T) (.param _) .top)
+      (TypedPure.reads (.param T) (.param _) .top)
   intro x
   constructor
   · intro g
@@ -77,12 +86,12 @@ theorem expressBinary (w : LA2.Checker.WF p) (e : M) :
   obtain ⟨s,l⟩ := D.listed A x₀ n e
   refine ⟨fun x y => ∃ t u, IsUpdate r (D.label n) A s (D.label (num 0)) x t ∧
     IsUpdate r (D.label n) A t (D.label (num 1)) y u ∧ Reads r T (D.tree p) u,?_,?_⟩
-  · intro Γ x y hx hy
-    apply Pure.ex
-    apply Pure.ex
+  · intro Γ instScope x y hx hy
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (updatePure _ _ _ (.param s) (.wk (.wk hx)) (.wk .top))
       (.both (updatePure _ _ _ (.wk .top) (.wk (.wk hy)) .top)
-        (Pure.reads (.param T) (.param _) .top))
+        (TypedPure.reads (.param T) (.param _) .top))
   intro x y
   constructor
   · intro g

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseBranch
 import LTF.CHOICE.CollapseCompose
 import LTF.CHOICE.CollapsePure
@@ -45,16 +46,16 @@ def Constrained (r : X → X → Prop) (K A h t x : X) :=
 
 theorem constrainedFormula (r : X → X → Prop) (K A h : X) :
     Formula r (Constrained r K A h) := by
-  intro Γ t x ht hx
+  intro Γ instScope t x ht hx
   unfold Constrained
-  apply Pure.both (Pure.reads (.param A) ht hx)
-  apply Pure.all
-  apply Pure.imp (mapsPure (.wk ht) .top (.param K))
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.param h) (.wk .top) .top)
-  apply Pure.all
-  exact .imp (Pure.reads (.wk .top) (.wk (.wk (.wk .top))) .top)
+  apply TypedPure.both (TypedPure.reads (.param A) ht hx)
+  apply TypedPure.all
+  apply TypedPure.imp (mapsPure (.wk ht) .top (.param K))
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.param h) (.wk .top) .top)
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.wk .top) (.wk (.wk (.wk .top))) .top)
     (.eq (.wk (.wk (.wk (.wk hx)))) .top)
 
 theorem constrainedMatches (rows : Rows r) (ord : Ordinal r a)

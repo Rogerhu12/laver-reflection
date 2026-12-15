@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseOld
 
 /-! Internal evidence for evaluating a name at an arbitrary set F.
@@ -5,7 +6,7 @@ The evidence is bidirectional and local, so it survives both unions
 and initial embeddings. -/
 namespace LTF.CHOICE.Collapse.Valuation
 open LTF.G
-variable {X Γ : Type} {r : X → X → Prop} {F f g x y z : X}
+variable {X Γ : Type} [Scope X Γ] {r : X → X → Prop} {F f g x y z : X}
 
 def Good (r : X → X → Prop) (F f : X) :=
   ∀ x y, Reads r f x y →
@@ -15,33 +16,33 @@ def Good (r : X → X → Prop) (F f : X) :=
 def Value (r : X → X → Prop) (F x y : X) :=
   ∃ f, Good r F f ∧ Reads r f x y
 
-theorem goodPure (F : X) {h : Γ → X} (hh : Var id h) :
-    Pure r id (fun e => Good r F (h e)) := by
+theorem goodPure (F : X) {h : Γ → X} (hh : SlotVar id h) :
+    TypedPure r id (fun e => Good r F (h e)) := by
   unfold Good
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (Pure.reads (.wk (.wk hh)) (.wk .top) .top)
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.all
-    apply Pure.imp (Pure.reads (.wk (.wk (.wk .top))) (.wk .top) .top)
-    apply Pure.imp (.mem .top (.param F))
-    apply Pure.ex
-    exact .both (Pure.reads (.wk (.wk (.wk (.wk (.wk hh))))) (.wk (.wk .top)) .top)
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (TypedPure.reads (.wk (.wk hh)) (.wk .top) .top)
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.all
+    apply TypedPure.imp (TypedPure.reads (.wk (.wk (.wk .top))) (.wk .top) .top)
+    apply TypedPure.imp (.mem .top (.param F))
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.wk (.wk (.wk (.wk (.wk hh))))) (.wk (.wk .top)) .top)
       (.mem .top (.wk (.wk (.wk .top))))
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk .top))
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.wk (.wk (.wk (.wk .top)))) (.wk .top) .top)
-    (.both (.mem .top (.param F)) (Pure.reads (.wk (.wk (.wk (.wk (.wk hh)))))
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk .top))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.wk (.wk (.wk (.wk .top)))) (.wk .top) .top)
+    (.both (.mem .top (.param F)) (TypedPure.reads (.wk (.wk (.wk (.wk (.wk hh)))))
       (.wk .top) (.wk (.wk .top))))
 
 theorem valueFormula (r : X → X → Prop) (F : X) : Formula r (Value r F) := by
-  intro Γ x y hx hy
+  intro Γ instScope x y hx hy
   unfold Value
-  apply Pure.ex
-  exact .both (goodPure F .top) (Pure.reads .top (.wk hx) (.wk hy))
+  apply TypedPure.ex
+  exact .both (goodPure F .top) (TypedPure.reads .top (.wk hx) (.wk hy))
 
 theorem Good.includeEntry (h : Good r F f) (inc : ∀ u v, Reads r f u v → Reads r g u v)
     (e : Reads r f x y) :
@@ -59,10 +60,10 @@ theorem Good.includeEntry (h : Good r F f) (inc : ∀ u v, Reads r f u v → Rea
 theorem Value.unique (h : Value r F x y) (B : Base r) (k : Value r F x z) : y = z := by
   let Q := fun a => ∃ b c, Value r F a b ∧ Value r F a c ∧ ¬ b = c
   have dp : Unary r Q := by
-    intro Δ t ht
+    intro Γ instScope t ht
     unfold Q
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (valueFormula r F (.wk (.wk ht)) (.wk .top))
       (.both (valueFormula r F (.wk (.wk ht)) .top) (.neg (.eq (.wk .top) .top)))
   apply Classical.byContradiction

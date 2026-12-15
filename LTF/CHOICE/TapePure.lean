@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeSchemas
 import LTF.CHOICE.Collection
 
@@ -8,8 +9,8 @@ namespace LTF.CHOICE.Henkin
 open LTF.A.Model LTF.DESCENT LTF.DESCENT.Code
 open LTF.LA2.Checker (WF)
 open LTF.RULES.RawTree
-open LTF.G (Pure Var)
-variable {M X Γ : Type} [Ops M] [IsPA M] {w : World M X}
+open LTF.CHOICE
+variable {M X Γ : Type} [Scope X Γ] [Ops M] [IsPA M] {w : World M X}
 variable {n k l : Nat} {t : Nat → X} {e : M}
 
 def Fill (w : World M X) (n k : Nat) (t : Nat → X) (e : M) :=
@@ -36,7 +37,7 @@ theorem Fill.update (h : Fill w n k t e) (low : l < n) (x : X) :
   exact h i a b
 
 def Slots (w : World M X) (n : Nat) (L : Γ → M → Prop) :=
-  ∀ f : Γ → X, Var id f → (∃ x, ∀ z, f z = x) ∨
+  ∀ f : Γ → X, SlotVar id f → (∃ x, ∀ z, f z = x) ∨
     ∃ i : Nat, i < n ∧ ∀ z e, L z e → w.value e (num i) = f z
 
 def Bind (w : World M X) (n : Nat) (L : Γ → M → Prop) (z : X × Γ) (e : M) :=
@@ -46,7 +47,7 @@ variable {L : Γ → M → Prop}
 
 theorem Slots.bind (h : Slots w n L) : Slots w (n+1) (Bind w n L) := by
   intro f v
-  cases v with
+  cases SlotVar.extended v with
   | param x => exact .inl ⟨x,fun _ => rfl⟩
   | top => exact .inr ⟨n,Nat.lt_succ_self _,fun _ _ a => a.1⟩
   | wk u =>
@@ -66,13 +67,13 @@ def Expresses (w : World M X) (n : Nat) (L : Γ → M → Prop) (P : Γ → Prop
   ∀ m : Nat, n ≤ m → ∃ k : Nat, m ≤ k ∧ ∃ t : Nat → X, ∃ p, WF p ∧
     ∀ z e, L z e → Fill w m k t e → (w.holds p e ↔ P z)
 
-private theorem position (h : Slots w n L) {a : Γ → X} (d : Var id a) (m : Nat) :
+private theorem position (h : Slots w n L) {a : Γ → X} (d : SlotVar id a) (m : Nat) :
     ∃ i : Nat, ∃ x, ∀ z e, L z e → w.value e (num m) = x → w.value e (num i) = a z := by
   rcases h _ d with ⟨x,k⟩ | ⟨i,_,g⟩
   · exact ⟨m,x,fun z _ _ u => u.trans (k z).symm⟩
   exact ⟨i,w.read (num 0),fun z e l _ => g z e l⟩
 
-private theorem atomic (h : Slots w n L) {a b : Γ → X} (u : Var id a) (v : Var id b)
+private theorem atomic (h : Slots w n L) {a b : Γ → X} (u : SlotVar id a) (v : SlotVar id b)
     (R : X → X → Prop) (make : M → M → M)
     (wf : ∀ i j, WF (make i j))
     (ok : ∀ i j e, w.holds (make i j) e ↔ R (w.value e i) (w.value e j)) :
@@ -130,7 +131,7 @@ theorem Expresses.all {A : Γ → X → Prop} (h : Stable w n L)
   exact forall_congr' fun x => u (x,z) _ ⟨w.here _ _ _,h z e j n (Nat.le_refl _) x⟩
     (hi.update (by omega : n < m+1) x)
 
-theorem express (d : Pure w.mem id P) (h : Slots w n L) (b : Stable w n L) :
+theorem express (d : TypedPure w.mem id P) (h : Slots w n L) (b : Stable w n L) :
     Expresses w n L P := by
   induction d generalizing n with
   | eq u v => exact atomic h u v Eq equal wfEqIntro w.eqAt
@@ -144,8 +145,8 @@ theorem express (d : Pure w.mem id P) (h : Slots w n L) (b : Stable w n L) :
   | iff' _ _ ih jh =>
     apply (((ih h b).imp (jh h b)).both ((jh h b).imp (ih h b))).congr
     exact fun _ => ⟨fun g => ⟨g.1,g.2⟩,fun g => ⟨g.mp,g.mpr⟩⟩
-  | @all Δ A _ ih => exact Expresses.all (A := A) b (ih h.bind b.bind)
-  | @ex Δ A _ ih =>
+  | @all Δ _ A _ ih => exact Expresses.all (A := A) b (ih h.bind b.bind)
+  | @ex Δ _ A _ ih =>
     apply (Expresses.all (A := fun z x => ¬ A z x) b (ih h.bind b.bind).neg).neg.congr
     exact fun _ => ⟨fun f => Classical.byContradiction (fun n => f (fun x k => n ⟨x,k⟩)),
       fun ⟨x,g⟩ k => k x g⟩

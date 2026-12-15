@@ -1,10 +1,11 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseAtoms
 
 /-! The formula asserting that a branch exists is transferred as
 a whole, including the internal histories at every index. -/
 namespace LTF.CHOICE.Collapse.TVMap
 open LTF.G
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} (E : TVMap r s i)
   {a b c : Γ → X} {u v w : Δ → Y}
 include E

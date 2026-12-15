@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeBelow
 import LTF.CHOICE.TapeSegment
 import LTF.CHOICE.TapeCollection
@@ -53,9 +54,9 @@ theorem zf : Henkin.ZFData r where
   repl := by
     intro F d a h
     obtain ⟨b,t⟩ := D.base.collect _ d a
-    have pure : Pure r id (ImageOf r F a) := by
+    have pure : TypedPure r id (ImageOf r F a) := by
       unfold ImageOf
-      apply Pure.ex
+      apply TypedPure.ex
       exact .both (.mem .top (.param _)) (d .top (.wk .root))
     obtain ⟨c,u⟩ := D.base.sep _ pure b
     refine ⟨c,fun y => (u y).trans ⟨And.right,fun g => ⟨?_,g⟩⟩⟩

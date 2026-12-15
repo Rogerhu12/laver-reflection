@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseMeet
 import LTF.CHOICE.CollapseOld
 
@@ -41,13 +42,13 @@ theorem tailFilter (h : P.Ground H) :
 theorem checkPredicate (A : C.Universe) :
     ∃ D, Formula r D ∧ (∀ x, Q.order.Open (fun p => D x p.val)) ∧
       ∀ x, C.mem (C.check B x) A ↔ ∃ q : Q.Cond, f.projection.project H q ∧ D x q.val := by
-  have dp : Pure C.mem id (fun y => C.mem y A) := .mem .root (.param A)
+  have dp : TypedPure C.mem id (fun y => C.mem y A) := .mem .root (.param A)
   obtain ⟨R,d,mono,read⟩ := LTF.CHOICE.Poset.unary C dp
   let D := fun x p => ∃ a, Q.checkName B x = a ∧ R a p
   refine ⟨D,?_,?_,?_⟩
-  · intro Γ x p hx hp
+  · intro Γ instScope x p hx hp
     unfold D
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (Q.checkDef B (.wk hx) .top) (d .top (.wk hp))
   · rintro x p q l ⟨a,e,m⟩
     exact ⟨a,e,mono a l m⟩

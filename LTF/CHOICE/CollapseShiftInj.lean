@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseHartogs
 
 /-! A limit ordinal absorbs one new point. Shift all old values by
@@ -35,11 +36,11 @@ theorem extend (B : Base r) (lim : Limit r b) (m : Injects r f a b) :
   obtain ⟨z,mz,none⟩ := B.toSets.zeroIndex lim.1 ne
   let R := fun x y => (x = a ∧ y = z) ∨ ∃ i, Reads r f x i ∧ B.succ i = y
   have dp : Formula r R := by
-    intro Γ x y hx hy
+    intro Γ instScope x y hx hy
     unfold R
-    apply Pure.either (.both (.eq hx (.param a)) (.eq hy (.param z)))
-    apply Pure.ex
-    exact .both (Pure.reads (.param f) (.wk hx) .top) (B.succDef .top (.wk hy))
+    apply TypedPure.either (.both (.eq hx (.param a)) (.eq hy (.param z)))
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param f) (.wk hx) .top) (B.succDef .top (.wk hy))
   have hit (x) (mx : r x (B.succ a)) : ∃ y, r y b ∧ R x y := by
     rcases (B.next _ _).mp mx with l|rfl
     · obtain ⟨i,e,_⟩ := m.1.2.1 x l

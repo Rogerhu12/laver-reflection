@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseTrim
 
 /-! A pure, total operation on the old names. -/
@@ -9,11 +10,11 @@ def Has (r : X → X → Prop) (F a h : X) :=
   Good r F h ∧ ∃ b, Reads r h a b
 
 theorem hasFormula (r : X → X → Prop) (F : X) : Formula r (Has r F) := by
-  intro Γ a h ha hh
+  intro Γ instScope a h ha hh
   unfold Has
-  apply Pure.both (goodPure F hh)
-  apply Pure.ex
-  exact Pure.reads (.wk hh) (.wk ha) .top
+  apply TypedPure.both (goodPure F hh)
+  apply TypedPure.ex
+  exact TypedPure.reads (.wk hh) (.wk ha) .top
 
 theorem gather (B : Base r) (prev : ∀ u p, Reads r x u p → ∃ v, Result r F u v) :
     ∃ f, Good r F f ∧ ∀ u p, Reads r x u p → ∃ v, Reads r f u v := by
@@ -37,15 +38,15 @@ theorem appendResult (B : Base r) (ok : Good r F f)
     (all : ∀ u p, Reads r x u p → ∃ v, Reads r f u v) :
     ∃ y, Result r F x y := by
   let Q := fun u => ∃ a p b, Reads r x a p ∧ r p F ∧ Reads r f a b ∧ OP r b p u
-  have dp : Pure r id Q := by
+  have dp : TypedPure r id Q := by
     unfold Q
-    apply Pure.ex
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (Pure.reads (.param x) (.wk (.wk .top)) (.wk .top))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param x) (.wk (.wk .top)) (.wk .top))
       (.both (.mem (.wk .top) (.param F))
-        (.both (Pure.reads (.param f) (.wk (.wk .top)) .top)
-          (Pure.op .top (.wk .top) (.wk (.wk (.wk .root))))))
+        (.both (TypedPure.reads (.param f) (.wk (.wk .top)) .top)
+          (TypedPure.op .top (.wk .top) (.wk (.wk (.wk .root))))))
   obtain ⟨t,m,n,cl⟩ := B.rows.common f F
   obtain ⟨box,bound⟩ := B.rows.box t
   obtain ⟨y,c⟩ := B.sep _ dp box
@@ -78,9 +79,9 @@ theorem appendResult (B : Base r) (ok : Good r F f)
 
 theorem existsResult (B : Base r) (F x : X) : ∃ y, Result r F x y := by
   have dp : Unary r (fun u => ¬ ∃ v, Result r F u v) := by
-    intro Γ u hu
-    apply Pure.neg
-    apply Pure.ex
+    intro Γ instScope u hu
+    apply TypedPure.neg
+    apply TypedPure.ex
     exact resultFormula r F (.wk hu) .top
   apply Classical.byContradiction
   intro no

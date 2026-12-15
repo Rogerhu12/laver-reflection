@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftWitness
 
 /-! The quotient carrier is the reflexive part of the internal
@@ -17,7 +18,7 @@ structure Residual (π : Projection P.order L.order) (C : P.Context H) (S : Base
 theorem residual (e : Stored π cut) (C : P.Context H) (S : Base r) :
     Nonempty (Residual π C S) := by
   obtain ⟨f,g⟩ := quotientGraph e C S
-  have dp : Pure C.mem id (fun z => Reads C.mem f z z) := Pure.reads (.param f) .root .root
+  have dp : TypedPure C.mem id (fun z => Reads C.mem f z z) := TypedPure.reads (.param f) .root .root
   obtain ⟨b,k⟩ := (C.base S).sep _ dp (C.check S L.base)
   have carrier (z) : C.mem z b ↔ ∃ x : L.Cond, H (π.down x) ∧ C.check S x.val = z := by
     apply (k z).trans

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseLiteral
 
 /-! Translating a restriction graph on names. The set bounding
@@ -32,11 +33,11 @@ theorem translated (S : Base s) (B : Base r) (I : Initial s r k)
   obtain ⟨t,mt,cl⟩ := B.rows.cover g
   let R := fun u w => ∃ a, r a (k V) ∧ Trim.clean B (k A) a = u ∧ Reads r g a w
   have dp : Formula r R := by
-    intro Γ u w hu hw
+    intro Γ instScope u w hu hw
     unfold R
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (.mem .top (.param (k V)))
-      (.both (Trim.cleanDef B (k A) .top (.wk hu)) (Pure.reads (.param g) .top (.wk hw)))
+      (.both (Trim.cleanDef B (k A) .top (.wk hu)) (TypedPure.reads (.param g) .top (.wk hw)))
   obtain ⟨f,_,read⟩ := B.toSets.pack dp (k W) t
   refine ⟨k W,j,f,mj,?_,bound,?_⟩
   · intro y my

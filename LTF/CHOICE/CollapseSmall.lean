@@ -13,7 +13,7 @@ theorem preserveCheckOn (lim : Limit r d) (rp : RegularOn r P.base d)
   obtain ⟨D,e,_,h⟩ := observed C (N := P.checkName B) (P.checkDef B) f
   let R := fun i p x => D x p i
   have dr : Relation r R := by
-    intro Γ i p x hi hp hx
+    intro Γ instScope i p x hi hp hx
     exact e hx hp hi
   obtain ⟨b,mb,k⟩ := solveBound B.toSets lim rp ru dr
   refine ⟨C.check B b,((C.initial B).edge _ _).mp mb,?_⟩

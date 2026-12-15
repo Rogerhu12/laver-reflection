@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.RecursionRule
 
 /-! Collect previous histories, take their union, and append the one
@@ -10,11 +11,11 @@ def Reaches (r : X → X → Prop) (F : X → X → X → Prop) (x f : X) :=
   History r F f ∧ ∃ y, Reads r f x y
 
 theorem reachesPure (L : Rule r F) : Binary r (Reaches r F) := by
-  intro Γ a b ha hb
+  intro Γ instScope a b ha hb
   unfold Reaches
-  apply Pure.both (historyPure L hb)
-  apply Pure.ex
-  exact Pure.reads (.wk hb) (.wk ha) .top
+  apply TypedPure.both (historyPure L hb)
+  apply TypedPure.ex
+  exact TypedPure.reads (.wk hb) (.wk ha) .top
 
 theorem merge (B : Base r) (L : Rule r F)
     (prev : ∀ a, r a x → ∃ b, Computes r F a b) :
@@ -86,9 +87,9 @@ theorem extend (B : Base r) (L : Rule r F) (h : History r F f) (k : TotalAt r f 
 
 theorem recursion (B : Base r) (L : Rule r F) (x : X) : ∃ y, Computes r F x y := by
   let Q := fun x => ∃ y, Computes r F x y
-  have d : Pure r id Q := by
+  have d : TypedPure r id Q := by
     unfold Q
-    apply Pure.ex
+    apply TypedPure.ex
     exact computesPure L (.wk .root) .top
   refine B.induct d ?_ x
   intro a prev

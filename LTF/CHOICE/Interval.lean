@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.OrbitStrong
 
 /-! Induction on any subinterval of the coded orbit. A predicate tested
@@ -7,16 +8,16 @@ open G A.Model DESCENT TOP3.Separator
 variable {M X : Type} [Ops M] [IsPA M] {w : World M X} {k : w.NumberOps}
   {d i j : M} (O : Orbit w k d)
 
-theorem test {Q : X → Prop} (q : Pure w.mem id Q) :
+theorem test {Q : X → Prop} (q : TypedPure w.mem id Q) :
     ∃ P : M → Prop, Definable P ∧ ∀ i, le i d → (P i ↔ Q (O.point i)) := by
   let R := fun x => ∃ y, Reads w.mem O.u x y ∧ Q y
-  have p : Pure w.mem id R := by
+  have p : TypedPure w.mem id R := by
     unfold R
-    apply Pure.ex
-    apply Pure.both (Pure.reads (.param O.u) (.wk .root) .top)
+    apply TypedPure.ex
+    apply TypedPure.both (TypedPure.reads (.param O.u) (.wk .root) .top)
     exact Collapse.pureSubst q (v := Prod.fst) (by
       intro v a
-      cases a with
+      cases SlotVar.simple a with
       | root => exact .top
       | param x => exact .param x)
   obtain ⟨B,g⟩ := O.D.base.sep R p (k.number (S d))
@@ -29,7 +30,7 @@ theorem test {Q : X → Prop} (q : Pure w.mem id Q) :
     exact Collapse.single O.run r (O.value i m) ▸ t
   exact fun t => ⟨(copy.order ..).mpr (lt_succ.mpr m),_,O.value i m,t⟩
 
-theorem interval {Q : X → Prop} (q : Pure w.mem id Q) (base : Q (O.point i))
+theorem interval {Q : X → Prop} (q : TypedPure w.mem id Q) (base : Q (O.point i))
     (step : ∀ n, le i n → lt n d → Q (O.point n) → Q (O.point (S n)))
     (l : le i j) (h : le j d) : Q (O.point j) := by
   obtain ⟨P,p,t⟩ := O.test q

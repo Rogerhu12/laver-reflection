@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftCritical
 
 /-! Uniform forcing below a condition, and uniformly at the top.
@@ -26,9 +27,9 @@ variable {U : Panel X Γ} {T : Assertion r Γ}
 graph, parameters and a condition. -/
 def Relative (r : X → X → Prop) (U : Panel X Γ) (T : Assertion r Γ) :=
   ∃ R : X → X → Γ → X → Prop,
-    (∀ {Δ : Type} {d g p : Δ → X} {f : Δ → Γ},
-      Var id d → Var id g → U.allows f → Var id p →
-      Pure r id (fun e => R (d e) (g e) (f e) (p e))) ∧
+    (∀ {Δ : Type} [Scope X Δ] {d g p : Δ → X} {f : Δ → Γ},
+      SlotVar id d → SlotVar id g → U.allows f → SlotVar id p →
+      TypedPure r id (fun e => R (d e) (g e) (f e) (p e))) ∧
     ∀ (Q : Poset r) (f : Γ) (p : Q.Cond), R Q.base Q.graph f p.val ↔
       ∀ {H : Q.Cond → Prop} (C : Q.Context H), H p → T C f
 
@@ -36,8 +37,8 @@ theorem Uniform.relative (u : Uniform r U T) (S : Sets r) (w : Rich r) :
     Relative r U T := by
   obtain ⟨R,d,o,t⟩ := u.neg
   refine ⟨fun b g f p => ∀ q, Raw.Below r b g q p → ¬ R b g f q,?_,?_⟩
-  · intro Δ b g p f hb hg hf hp
-    apply Pure.all
+  · intro Δ instScope b g p f hb hg hf hp
+    apply TypedPure.all
     exact .imp (Raw.below (.wk hb) (.wk hg) .top (.wk hp))
       (.neg (d (.wk hb) (.wk hg) (U.weaken hf) .top))
   intro Q f p
@@ -56,8 +57,8 @@ theorem Uniform.relative (u : Uniform r U T) (S : Sets r) (w : Rich r) :
 
 def Global (r : X → X → Prop) (U : Panel X Γ) (T : Assertion r Γ) :=
   ∃ R : X → X → Γ → Prop,
-    (∀ {Δ : Type} {d g : Δ → X} {f : Δ → Γ}, Var id d → Var id g → U.allows f →
-      Pure r id (fun e => R (d e) (g e) (f e))) ∧
+    (∀ {Δ : Type} [Scope X Δ] {d g : Δ → X} {f : Δ → Γ}, SlotVar id d → SlotVar id g → U.allows f →
+      TypedPure r id (fun e => R (d e) (g e) (f e))) ∧
     ∀ (Q : Poset r) (f : Γ), R Q.base Q.graph f ↔
       ∀ {H : Q.Cond → Prop} (C : Q.Context H), T C f
 
@@ -65,8 +66,8 @@ theorem Uniform.atTop (u : Uniform r U T) (S : Sets r) (w : Rich r) :
     Global r U T := by
   obtain ⟨R,d,g⟩ := u.relative S w
   refine ⟨fun b k f => ∀ p, r p b → R b k f p,?_,?_⟩
-  · intro Δ b k f hb hk hf
-    apply Pure.all
+  · intro Δ instScope b k f hb hk hf
+    apply TypedPure.all
     exact .imp (.mem .top (.wk hb)) (d (.wk hb) (.wk hk) (U.weaken hf) .top)
   intro Q f
   constructor

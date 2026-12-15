@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftUniform
 
 /-! Closure under the logical operations, with a single ground relation
@@ -44,8 +45,8 @@ theorem ex (d : Uniform r S.add (fun C e => F C e.2 (C.eval e.1))) :
     Uniform r S (fun C e => ∃ x, F C e x) := by
   obtain ⟨R,a,l,m⟩ := d
   refine ⟨fun d g e p => ∃ x, R d g (x,e) p,?_,?_,?_⟩
-  · intro Δ d g p f u v h k
-    apply Pure.ex
+  · intro Δ instScope d g p f u v h k
+    apply TypedPure.ex
     exact a (f := fun z : X × Δ => (z.1,f z.2)) (.wk u) (.wk v)
       ⟨.top,S.weaken h⟩ (.wk k)
   · rintro P rows sep e p q j ⟨x,t⟩

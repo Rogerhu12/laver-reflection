@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.MatchFailure
 
 /-! The membership relation on names descends to the quotient by
@@ -18,7 +19,7 @@ theorem belowOfLe (l : P.order.le p q) : P.Below p.val q.val := ⟨p.property,l�
 
 structure Context (P : Poset r) (H : P.Cond → Prop) : Prop where
   rows : Rows r
-  sep : Comprehension r
+  sep : CutsFor r
   gen : P.Ground H
 
 namespace Context
@@ -54,9 +55,9 @@ theorem fromPair (h : H p) (m : Reads r y x p.val) : P.Member H x y :=
 private theorem matchEntry (h : H p) (m : P.Active x p.val a)
     (e : P.Equates p.val x y) : P.Member H a y := by
   let F := fun u => ∃ b, P.Active y u b ∧ P.Equates u a b
-  have d : Pure r id F := by
+  have d : TypedPure r id F := by
     unfold F
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (P.pureActive (.param y) (.wk .root) .top)
       (P.pureEquates (.wk .root) (.param a) .top)
   have l : P.order.DenseBelow p (fun q => F q.val) := by

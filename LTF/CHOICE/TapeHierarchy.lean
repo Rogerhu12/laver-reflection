@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeLevels
 
 /-! Internal induction gives total rank levels and shows that every
@@ -15,18 +16,18 @@ def Ordered (r : X → X → Prop) (x y : X) :=
     (Sub r u v ∨ Strict r v u) ∧ (Sub r v u ∨ Strict r u v)
 
 theorem strictPure : Binary r (Strict r) := by
-  intro Γ u v hu hv
+  intro Γ instScope u v hu hv
   unfold Strict
-  apply Pure.all
+  apply TypedPure.all
   exact .imp (subPure .top (.wk hu)) (.mem .top (.wk hv))
 
 theorem orderedPure : Binary r (Ordered r) := by
-  intro Γ x y hx hy
+  intro Γ instScope x y hx hy
   unfold Ordered
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (levelPure (.wk (.wk hx)) (.wk .top))
-  apply Pure.imp (levelPure (.wk (.wk hy)) .top)
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (levelPure (.wk (.wk hx)) (.wk .top))
+  apply TypedPure.imp (levelPure (.wk (.wk hy)) .top)
   exact .both (.either (subPure (.wk .top) .top) (strictPure .top (.wk .top)))
     (.either (subPure .top (.wk .top)) (strictPure (.wk .top) .top))
 
@@ -74,9 +75,9 @@ theorem levelled (x : X) : Levelled r x := by
 
 theorem contained (h : LevelAt r x u) : Sub r x u := by
   let P := fun a => ∀ v, LevelAt r a v → Sub r a v
-  have dp : Pure r id P := by
+  have dp : TypedPure r id P := by
     unfold P
-    apply Pure.all
+    apply TypedPure.all
     exact .imp (levelPure (.wk .root) .top) (subPure (.wk .root) .top)
   suffices P x from this _ h
   apply D.induct dp
@@ -104,9 +105,9 @@ theorem side (l : LevelAt r x u) (v : X)
 
 theorem ordered (x y : X) : Ordered r x y := by
   let P := fun a => ∀ b, Ordered r a b
-  have d : Pure r id P := by
+  have d : TypedPure r id P := by
     unfold P
-    apply Pure.all
+    apply TypedPure.all
     exact orderedPure (.wk .root) .top
   suffices P x from this y
   apply D.induct d

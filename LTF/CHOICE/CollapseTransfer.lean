@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseSolution
 
 /-! From atomic transfer and the witness test to all logical
@@ -8,7 +9,7 @@ variable {X Y : Type} {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} (E : TVMap r s i)
 include E
 
-theorem allAt {P : Y → Prop} (dp : Pure s i P) : (∀ x, P (i x)) ↔ ∀ y, P y := by
+theorem allAt {P : Y → Prop} (dp : TypedPure s i P) : (∀ x, P (i x)) ↔ ∀ y, P y := by
   refine ⟨?_,fun q x => q _⟩
   intro p y
   apply Classical.byContradiction
@@ -16,7 +17,7 @@ theorem allAt {P : Y → Prop} (dp : Pure s i P) : (∀ x, P (i x)) ↔ ∀ y, P
   obtain ⟨x,h⟩ := E.tv _ (.neg dp) ⟨y,n⟩
   exact h (p x)
 
-theorem exAt {P : Y → Prop} (dp : Pure s i P) : (∃ x, P (i x)) ↔ ∃ y, P y :=
+theorem exAt {P : Y → Prop} (dp : TypedPure s i P) : (∃ x, P (i x)) ↔ ∃ y, P y :=
   ⟨fun ⟨x,h⟩ => ⟨i x,h⟩,E.tv P dp⟩
 
 theorem opAt (x y p : X) : OP r x y p ↔ OP s (i x) (i y) (i p) :=

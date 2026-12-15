@@ -1,8 +1,9 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeLiftAtoms
 
 namespace LTF.CHOICE.Collapse.Aligned
 open G Collapse
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} {P : Poset r} {Q : Poset s}
 
 theorem neg {F : Γ → Prop} {T : Δ → Prop} (w : Aligned s i m F T) :
@@ -28,7 +29,7 @@ end LTF.CHOICE.Poset
 
 namespace LTF.CHOICE.Poset.Transport
 open G Collapse
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} {P : Poset r} {Q : Poset s}
 variable (E : Transport P Q i)
   {a b c d : Γ → X} {u v w t : Δ → Y}
@@ -82,9 +83,9 @@ theorem forceAt (p : B.Fm) (e : Nat → X) (q : X) :
     (fun j => .param (e j)) (.param q)).agree q (validImage i q)
 
 omit E in
-theorem forceDef (P : Poset r) (p : B.Fm) (e : Γ → Nat → X)
-    (d : ∀ j, Var id (fun z => e z j)) (a' : Var id a) :
-    Pure r id (fun z => P.Forces p (e z) (a z)) := by
+theorem forceDef [Scope X Γ] (P : Poset r) (p : B.Fm) (e : Γ → Nat → X)
+    (d : ∀ j, SlotVar id (fun z => e z j)) (a' : SlotVar id a) :
+    TypedPure r id (fun z => P.Forces p (e z) (a z)) := by
   let T : Transport P P id :=
     ⟨⟨fun _ _ h => h,fun _ _ => Iff.rfl,fun _ _ h => h⟩,rfl,rfl⟩
   exact (T.forces (m := @id Γ) p (e := e) (η := e)

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Vaught
 
 /-! Formulas with a stack of variables. A single code describes a
@@ -14,7 +15,7 @@ inductive Expr
   | ex (p : Expr)
 
 abbrev Predicate := ∀ {X : Type}, (X → X → Prop) → (Nat → X) → Prop
-variable {X Y Γ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ : Type} [Scope X Γ] {r : X → X → Prop} {s : Y → Y → Prop}
 
 def push (a : Nat → X) (x : X) : Nat → X
   | 0 => x
@@ -33,7 +34,7 @@ def Coded (P : Predicate) : Prop :=
   ∃ p : Expr, ∀ {X : Type} (r : X → X → Prop) (a : Nat → X), P r a ↔ sat r a p
 
 theorem pureSat (p : Expr) {i : Y → X} (a : Γ → Nat → X)
-    (d : ∀ n, Var i (fun z => a z n)) : Pure r i (fun z => sat r (a z) p) := by
+    (d : ∀ n, SlotVar i (fun z => a z n)) : TypedPure r i (fun z => sat r (a z) p) := by
   induction p generalizing Γ with
   | eq u v => exact .eq (d u) (d v)
   | mem u v => exact .mem (d u) (d v)
@@ -41,7 +42,7 @@ theorem pureSat (p : Expr) {i : Y → X} (a : Γ → Nat → X)
   | both p q ih jh => exact .both (ih _ d) (jh _ d)
   | ex p ih =>
     rw [show (fun z => sat r (a z) p.ex) = (fun z => ∃ x, sat r (push (a z) x) p) from rfl]
-    apply Pure.ex
+    apply TypedPure.ex
     apply ih (fun z : X × Γ => push (a z.2) z.1)
     rintro (_|k)
     · exact .top
@@ -78,7 +79,7 @@ namespace Coded
 variable {P Q : Predicate}
 
 theorem pure (p : Coded P) {i : Y → X} (a : Γ → Nat → X)
-    (d : ∀ n, Var i (fun z => a z n)) : Pure r i (fun z => P r (a z)) := by
+    (d : ∀ n, SlotVar i (fun z => a z n)) : TypedPure r i (fun z => P r (a z)) := by
   obtain ⟨v,h⟩ := p
   simp only [h]
   exact pureSat v a d

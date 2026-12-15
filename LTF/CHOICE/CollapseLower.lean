@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseHeight
 
 /-! In each proper level of the quotient, one old level of names
@@ -36,10 +37,10 @@ theorem allCovered (h : Levels r d V F) (lim : Limit r d) (tab : C.Table B V T)
   let D := C.check B d
   let W := C.check B F
   let Q := fun i => ¬ ∃ b, C.mem b D ∧ Covered C.mem W T J i b
-  have dp : Pure C.mem id Q := by
+  have dp : TypedPure C.mem id Q := by
     unfold Q
-    apply Pure.neg
-    apply Pure.ex
+    apply TypedPure.neg
+    apply TypedPure.ex
     exact .both (.mem .top (.param D)) (coveredDef C.mem W T J (.wk .root) .top)
   have S := (C.base B).toSets
   intro i mi

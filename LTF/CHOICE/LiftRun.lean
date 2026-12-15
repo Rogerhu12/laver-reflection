@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftCompute
 
 /-! Construct all stages below an arbitrary ground length in a
@@ -50,13 +51,13 @@ theorem Run.agree (h : Run D f t) (k : Run D g t) (S : Base r) :
   rwa [Recursion.agree S (D.rule S.toSets) k.1 h.1 e u]
 
 theorem runFormula (D : Policy P) (S : Sets r) : Formula r (Run D) := by
-  intro Δ f t hf ht
+  intro Δ instScope f t hf ht
   unfold Run Recursion.TotalAt
-  apply Pure.both (Recursion.historyPure (D.rule S) hf)
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk ht))
-  apply Pure.ex
-  exact Pure.reads (.wk (.wk hf)) (.wk .top) .top
+  apply TypedPure.both (Recursion.historyPure (D.rule S) hf)
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk ht))
+  apply TypedPure.ex
+  exact TypedPure.reads (.wk (.wk hf)) (.wk .top) .top
 
 #print axioms run
 #print axioms Run.final

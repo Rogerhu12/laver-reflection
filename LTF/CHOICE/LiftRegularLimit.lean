@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftRange
 import LTF.CHOICE.TapeRank
 
@@ -15,10 +16,10 @@ theorem regularHigher (S : Sets r) (reg : Regular r d) (lo : r a d)
   obtain ⟨g,inj,h⟩ := rangeSequence S reg lo (unbounded reg.limit m no)
   let U := fun x i => ∃ z, Reads r f x z ∧ Reads r g i z
   have dp : Formula r U := by
-    intro Γ x i hx hi
+    intro Γ instScope x i hx hi
     unfold U
-    apply Pure.ex
-    exact .both (Pure.reads (.param f) (.wk hx) .top) (Pure.reads (.param g) (.wk hi) .top)
+    apply TypedPure.ex
+    exact .both (TypedPure.reads (.param f) (.wk hx) .top) (TypedPure.reads (.param g) (.wk hi) .top)
   have each (x : X) (mx : r x K) : ∃ b, r b a ∧ Bounds r U x b := by
     by_cases e : ∃ i, U x i
     · obtain ⟨i,z,v,k⟩ := e

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeShiftRules
 
 namespace LTF.CHOICE.Shift
@@ -102,7 +103,7 @@ theorem codes {n F : X} (hn : r n ω) (g : Language r n F) :
   have low := g.2 V.val (d.small.generated nat)
   have slot := d.slots hn
   obtain ⟨q,row⟩ := d.base.sep (fun p => Reads r e p p)
-    (Pure.reads (.param e) .root .root) F
+    (TypedPure.reads (.param e) .root .root) F
   have cut : Row r (fun p => r p F ∧ Fixed h p) := by
     refine ⟨q,fun p => (row p).trans (and_congr_right ?_)⟩
     intro m

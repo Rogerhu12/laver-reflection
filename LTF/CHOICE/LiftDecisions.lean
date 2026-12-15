@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftTailRise
 
 /-! Restricting the name of a descending sequence to a single
@@ -18,24 +19,24 @@ def Decides (P L : Poset r) (cut μ : X) (D : X → X → X → Prop) (s : X) :=
       ∃ t, P.Below t s ∧ Witness P L cut t y x
 
 theorem decidesPure (P L : Poset r) (cut μ : X) (d : Relation r D)
-    {Γ : Type} {s : Γ → X} (hs : Var id s) : Pure r id (fun e => Decides P L cut μ D (s e)) := by
+    {Γ : Type} [Scope X Γ] {s : Γ → X} (hs : SlotVar id s) : TypedPure r id (fun e => Decides P L cut μ D (s e)) := by
   unfold Decides
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (.mem (.wk .top) (.param μ))
-  apply Pure.imp (.mem .top (.param L.base))
-  apply Pure.imp (d (.wk .top) (.wk (.wk hs)) .top)
-  apply Pure.both
-  · apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (.mem (.wk .top) (.param μ))
+  apply TypedPure.imp (.mem .top (.param L.base))
+  apply TypedPure.imp (d (.wk .top) (.wk (.wk hs)) .top)
+  apply TypedPure.both
+  · apply TypedPure.all
     exact .imp (.mem .top (.param L.base))
       (.imp (d (.wk (.wk .top)) (.wk (.wk (.wk hs))) .top) (.eq (.wk .top) .top))
-  apply Pure.all
-  apply Pure.all
-  apply Pure.imp (.mem (.wk .top) (.param μ))
-  apply Pure.imp (.mem .top (.param L.base))
-  apply Pure.imp (d (.wk .top) (.wk (.wk (.wk (.wk hs)))) .top)
-  apply Pure.imp (.mem (.wk (.wk (.wk .top))) (.wk .top))
-  apply Pure.ex
+  apply TypedPure.all
+  apply TypedPure.all
+  apply TypedPure.imp (.mem (.wk .top) (.param μ))
+  apply TypedPure.imp (.mem .top (.param L.base))
+  apply TypedPure.imp (d (.wk .top) (.wk (.wk (.wk (.wk hs)))) .top)
+  apply TypedPure.imp (.mem (.wk (.wk (.wk .top))) (.wk .top))
+  apply TypedPure.ex
   exact .both (P.pureBelow .top (.wk (.wk (.wk (.wk (.wk hs))))))
     (witnessFormula P L cut .top (.wk .top) (.wk (.wk (.wk .top))))
 

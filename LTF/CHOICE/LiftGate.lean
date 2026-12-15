@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftCondition
 import LTF.CHOICE.LiftPrefix
 
@@ -28,32 +29,32 @@ def Test (D : Network P) (A : Parameters X) (bare : X)
     Reads r bare i n ∧ R b h (n,l,k,d) p
 
 def PureTest (r : X → X → Prop) (R : X → X → Quad X → X → Prop) :=
-  ∀ {Δ : Type} {d g p : Δ → X} {f : Δ → Quad X},
-    Var id d → Var id g → (quad X).allows f → Var id p →
-    Pure r id (fun e => R (d e) (g e) (f e) (p e))
+  ∀ {Δ : Type} [Scope X Δ] {d g p : Δ → X} {f : Δ → Quad X},
+    SlotVar id d → SlotVar id g → (quad X).allows f → SlotVar id p →
+    TypedPure r id (fun e => R (d e) (g e) (f e) (p e))
 
 theorem testFormula (D : Network P) (A : Parameters X) (bare : X)
     {R : X → X → Quad X → X → Prop} (dp : PureTest r R) :
     Formula r (Test D A bare R) := by
-  intro Δ i p hi hp
+  intro Δ instScope i p hi hp
   unfold Test
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  have a := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hi)))))
-  have t := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hp)))))
-  have b : Var (id : X → X) (fun z : X × X × X × X × X × X × Δ => z.2.2.2.2.2.1) :=
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  have a := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hi)))))
+  have t := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hp)))))
+  have b : SlotVar (id : X → X) (fun z : X × X × X × X × X × X × Δ => z.2.2.2.2.2.1) :=
     .wk (.wk (.wk (.wk (.wk .top))))
-  have h : Var (id : X → X) (fun z : X × X × X × X × X × X × Δ => z.2.2.2.2.1) :=
+  have h : SlotVar (id : X → X) (fun z : X × X × X × X × X × X × Δ => z.2.2.2.2.1) :=
     .wk (.wk (.wk (.wk .top)))
-  refine .both (Pure.reads (.param D.bases) a b) (.both (Pure.reads (.param D.orders) a h)
-    (.both (Pure.reads (.param A.sizes) a (.wk (.wk (.wk .top))))
-      (.both (Pure.reads (.param A.keys) a (.wk (.wk .top)))
-        (.both (Pure.reads (.param A.allowed) a (.wk .top))
-          (.both (Pure.reads (.param bare) a .top) ?_)))))
+  refine .both (TypedPure.reads (.param D.bases) a b) (.both (TypedPure.reads (.param D.orders) a h)
+    (.both (TypedPure.reads (.param A.sizes) a (.wk (.wk (.wk .top))))
+      (.both (TypedPure.reads (.param A.keys) a (.wk (.wk .top)))
+        (.both (TypedPure.reads (.param A.allowed) a (.wk .top))
+          (.both (TypedPure.reads (.param bare) a .top) ?_)))))
   exact dp (f := fun z => (z.1,z.2.1,z.2.2.1,z.2.2.2.1)) b h
     ⟨.top,.wk .top,.wk (.wk .top),.wk (.wk (.wk .top))⟩ t
 

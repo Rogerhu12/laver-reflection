@@ -1,10 +1,11 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapeLiftTruth
 import LTF.CHOICE.TapeLiftCheck
 import LTF.CHOICE.RankEmbedding
 
 namespace LTF.CHOICE
 open G Collapse
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} {P : Poset r} {Q : Poset s}
 open B.Fm
 variable {H : P.Cond → Prop} {K : Q.Cond → Prop}

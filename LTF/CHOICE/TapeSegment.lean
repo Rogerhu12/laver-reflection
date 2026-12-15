@@ -16,7 +16,7 @@ theorem judgeDef : Definable₂ (D.judge A x₀) := by
     ⟨fun t => ⟨_,rfl,t⟩,fun ⟨_,g,t⟩ => g.symm ▸ t⟩
   simp only [Definable₂,h]
   apply dp_ex
-  exact dp_and (app₂ Repair.defined (dt_var 1) (dt_var 0))
+  exact dp_and (app₂ (R := fun p q : M => DESCENT.Repair.code p = q) Repair.defined (dt_var 1) (dt_var 0))
     (app₂ (D.satDef A x₀) (dt_var 0) (dt_var 2))
 
 noncomputable def world : World M {x // r x A} where

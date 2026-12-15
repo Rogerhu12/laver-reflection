@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.Recursion
 import LTF.TOP3.Critical
 
@@ -7,30 +8,30 @@ variable {X : Type} {r : X → X → Prop} (B : Base r)
 variable {a b c i j x y z u v t V W f g : X}
 
 theorem closedPure : Unary r (Closed r) := by
-  intro Γ a h
+  intro Γ instScope a h
   unfold Closed
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk h))
-  apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk h))
+  apply TypedPure.all
   exact .imp (.mem .top (.wk .top)) (.mem .top (.wk (.wk h)))
 
 theorem ordinalPure : Unary r (Ordinal r) := by
-  intro Γ a h
+  intro Γ instScope a h
   unfold Ordinal
-  apply Pure.both (closedPure h)
-  apply Pure.both
-  · apply Pure.all
+  apply TypedPure.both (closedPure h)
+  apply TypedPure.both
+  · apply TypedPure.all
     exact .imp (.mem .top (.wk h)) (closedPure .top)
-  apply Pure.all
-  apply Pure.all
+  apply TypedPure.all
+  apply TypedPure.all
   exact .imp (.mem (.wk .top) (.wk (.wk h))) (.imp (.mem .top (.wk (.wk h)))
     (.either (.eq (.wk .top) .top)
       (.either (.mem (.wk .top) .top) (.mem .top (.wk .top)))))
 
 theorem subPure : Binary r (Sub r) := by
-  intro Γ a b h k
+  intro Γ instScope a b h k
   unfold Sub
-  apply Pure.all
+  apply TypedPure.all
   exact .imp (.mem .top (.wk h)) (.mem .top (.wk k))
 
 noncomputable def succ (x : X) := Classical.choose (TOP3.Critical.adjoin B.rows x x)
@@ -113,11 +114,11 @@ theorem ordLe (u : Ordinal r a) (v : Ordinal r b) (h : Sub r a b) : a = b ∨ r 
   (B.compareOrd u v).elim Or.inl (fun g => .inr (g.resolve_right (fun m => B.ir b (h b m))))
 
 theorem succDef : Binary r (fun x y => B.succ x = y) := by
-  intro Γ x y hx hy
+  intro Γ instScope x y hx hy
   have eq (x y : X) : B.succ x = y ↔ Next r x y :=
     ⟨fun e => e ▸ B.next x,fun h => B.ext _ _ (fun z => (B.next x z).trans (h z).symm)⟩
   simp only [eq,Next]
-  apply Pure.all
+  apply TypedPure.all
   exact .iff' (.mem .top (.wk hy)) (.either (.mem .top (.wk hx)) (.eq .top (.wk hx)))
 
 #print axioms compareOrd

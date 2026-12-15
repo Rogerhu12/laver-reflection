@@ -1,23 +1,25 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseLogic
 
 /-! Specializing the old parameters of a quantifier. -/
 namespace LTF.CHOICE.Collapse
 open LTF.G
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] [Scope Y Γ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ}
 
+section
 def Subst (i : X → Y) (v : Γ → Δ) :=
-  ∀ x, Var i x → Var i (fun a => x (v a))
+  ∀ x, SlotVar i x → SlotVar i (fun a => x (v a))
 
 theorem Subst.lift {v : Γ → Δ} (h : Subst i v) : Subst i (more id v : Y × Γ → Y × Δ) := by
   intro y a
-  cases a with
+  cases SlotVar.extended a with
   | param x => exact .param x
   | top => exact .top
   | wk b => exact .wk (h _ b)
 
-theorem pureSubst {P : Δ → Prop} (a : Pure s i P) {v : Γ → Δ} (h : Subst i v) :
-    Pure s i (fun e => P (v e)) := by
+theorem pureSubst {P : Δ → Prop} (a : TypedPure s i P) {v : Γ → Δ} (h : Subst i v) :
+    TypedPure s i (fun e => P (v e)) := by
   induction a generalizing Γ with
   | eq b c => exact .eq (h _ b) (h _ c)
   | mem b c => exact .mem (h _ b) (h _ c)
@@ -29,11 +31,11 @@ theorem pureSubst {P : Δ → Prop} (a : Pure s i P) {v : Γ → Δ} (h : Subst 
   | all _ ih => exact .all (ih h.lift)
   | ex _ ih => exact .ex (ih h.lift)
 
-theorem atOld {P : Y × Δ → Prop} (a : Pure s i P) {z : Δ} (h : Valid i z) :
-    Pure s i (fun y => P (y,z)) := by
+theorem atOld {P : Y × Δ → Prop} (a : TypedPure s i P) {z : Δ} (h : Valid i z) :
+    TypedPure s i (fun y => P (y,z)) := by
   refine pureSubst a (v := fun y => (y,z)) ?_
   intro v u
-  cases u with
+  cases SlotVar.extended u with
   | param x => exact .param x
   | top => exact .root
   | wk b =>
@@ -41,6 +43,8 @@ theorem atOld {P : Y × Δ → Prop} (a : Pure s i P) {z : Δ} (h : Valid i z) :
     rw [← e]
     exact .param x
 
+end
+omit [Scope Y Γ]
 namespace TVMap
 variable (E : TVMap r s i) {p : Γ → X → Prop} {q : Δ → Y → Prop}
   {a b : Γ → X} {u v : Δ → Y}

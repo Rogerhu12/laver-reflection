@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseFilter
 import LTF.CHOICE.LiftRelation
 
@@ -11,10 +12,10 @@ theorem Columns.injects (h : Columns r d K) (S : Sets r) (ord : Ordinal r d) :
     ∃ f, Injects r f K d := by
   obtain ⟨G,j,one,hit⟩ := h
   have dp : Formula r (Appears r G j) := by
-    intro Γ i y hi hy
+    intro Γ instScope i y hi hy
     unfold Appears
-    apply Pure.ex
-    exact .both (Pure.op (.wk hi) (.param j) .top) (Pure.reads (.param G) .top (.wk hy))
+    apply TypedPure.ex
+    exact .both (TypedPure.op (.wk hi) (.param j) .top) (TypedPure.reads (.param G) .top (.wk hy))
   refine firstAppearance S ord dp ?_ hit
   rintro i x y ⟨k,o,e⟩ ⟨l,o',e'⟩
   rw [S.pairEq o' o] at e'
@@ -53,7 +54,7 @@ theorem nameValues (U : X) :
   obtain ⟨t,mb,mu,cl⟩ := B.rows.common b U
   let R := fun (_ i y : X) => r y U ∧ P.checkName B y = i
   have dp : Formula₃ r R := by
-    intro Γ p i y _ hi hy
+    intro Γ instScope p i y _ hi hy
     exact .both (.mem hy (.param U)) (P.checkDef B hy hi)
   have low : ∀ p i y, R p i y → r i t ∧ r y t := by
     rintro _ i y ⟨my,rfl⟩

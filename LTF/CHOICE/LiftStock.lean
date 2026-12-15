@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftForce
 
 /-! The stock of eligible names at a coordinate is bounded by the
@@ -17,18 +18,18 @@ def Fits (D : Network P) (levels i n : X) :=
   ∃ t b, Reads r levels i t ∧ Reads r D.bases i b ∧ Ladder.Level r t b n
 
 theorem fitsFormula (D : Network P) (levels : X) : Formula r (Fits D levels) := by
-  intro Δ i n hi hn
+  intro Δ instScope i n hi hn
   unfold Fits Ladder.Level
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.both (Pure.reads (.param levels) (.wk (.wk hi)) (.wk .top))
-  apply Pure.both (Pure.reads (.param D.bases) (.wk (.wk hi)) .top)
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk (.wk (.wk hn))))
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.both (TypedPure.reads (.param levels) (.wk (.wk hi)) (.wk .top))
+  apply TypedPure.both (TypedPure.reads (.param D.bases) (.wk (.wk hi)) .top)
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk (.wk (.wk hn))))
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (.mem (.wk .top) (.wk (.wk (.wk (.wk .top)))))
-    (.both (.mem .top (.wk (.wk (.wk .top)))) (Pure.op (.wk .top) .top (.wk (.wk .top))))
+    (.both (.mem .top (.wk (.wk (.wk .top)))) (TypedPure.op (.wk .top) .top (.wk (.wk .top))))
 
 private theorem right {z x y : X} (cl : Closed r t) (e : r z t)
     (m : Reads r z x y) : r y t := by
@@ -53,27 +54,27 @@ def Test (D : Network P) (A : Parameters X) (R : X → X → Quad X → Prop) (i
     Reads r A.keys i k ∧ Reads r A.allowed i l ∧ R b g (n,l,k,d)
 
 theorem testFormula (D : Network P) (A : Parameters X) {R : X → X → Quad X → Prop}
-    (dp : ∀ {Δ : Type} {d g : Δ → X} {f : Δ → Quad X}, Var id d → Var id g →
-      (quad X).allows f → Pure r id (fun e => R (d e) (g e) (f e))) :
+    (dp : ∀ {Δ : Type} [Scope X Δ] {d g : Δ → X} {f : Δ → Quad X}, SlotVar id d → SlotVar id g →
+      (quad X).allows f → TypedPure r id (fun e => R (d e) (g e) (f e))) :
     Formula r (Test D A R) := by
-  intro Δ i n hi hn
+  intro Δ instScope i n hi hn
   unfold Test
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  have j := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hi))))
-  have v := Var.wk (Var.wk (Var.wk (Var.wk (Var.wk hn))))
-  have b : Var (id : X → X) (fun z : X × X × X × X × X × Δ => z.2.2.2.2.1) :=
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  have j := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hi))))
+  have v := SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk (SlotVar.wk hn))))
+  have b : SlotVar (id : X → X) (fun z : X × X × X × X × X × Δ => z.2.2.2.2.1) :=
     .wk (.wk (.wk (.wk .top)))
-  have g : Var (id : X → X) (fun z : X × X × X × X × X × Δ => z.2.2.2.1) :=
+  have g : SlotVar (id : X → X) (fun z : X × X × X × X × X × Δ => z.2.2.2.1) :=
     .wk (.wk (.wk .top))
-  refine .both (Pure.reads (.param D.bases) j b)
-    (.both (Pure.reads (.param D.orders) j g)
-      (.both (Pure.reads (.param A.sizes) j (.wk (.wk .top)))
-        (.both (Pure.reads (.param A.keys) j (.wk .top))
-          (.both (Pure.reads (.param A.allowed) j .top) ?_))))
+  refine .both (TypedPure.reads (.param D.bases) j b)
+    (.both (TypedPure.reads (.param D.orders) j g)
+      (.both (TypedPure.reads (.param A.sizes) j (.wk (.wk .top)))
+        (.both (TypedPure.reads (.param A.keys) j (.wk .top))
+          (.both (TypedPure.reads (.param A.allowed) j .top) ?_))))
   exact dp (f := fun z => (n z.2.2.2.2.2,z.1,z.2.1,z.2.2.1)) b g
     ⟨v,.top,.wk .top,.wk (.wk .top)⟩
 

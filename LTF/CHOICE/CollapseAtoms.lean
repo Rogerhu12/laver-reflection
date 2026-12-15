@@ -1,10 +1,11 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseBinder
 
 /-! Ordered pairs and the relation of reading a map transfer
 without assuming that the image is a transitive set. -/
 namespace LTF.CHOICE.Collapse.TVMap
 open LTF.G
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} (E : TVMap r s i)
   {a b c : Γ → X} {u v w : Δ → Y}
 include E

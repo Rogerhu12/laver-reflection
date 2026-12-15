@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseInverse
 import LTF.CHOICE.TapeRank
 import LTF.CHOICE.LocalRelation
@@ -19,31 +20,31 @@ def Coded (r : X → X → Prop) (b W a : X) :=
   Ordinal r a ∧ ∃ f, Injects r f a b ∧ Represents r f W
 
 theorem relationFormula (r : X → X → Prop) : Formula₃ r (Relation r) := by
-  intro Γ f x y hf hx hy
+  intro Γ instScope f x y hf hx hy
   unfold Relation
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.reads (.wk (.wk hf)) (.wk .top) (.wk (.wk hx)))
-    (.both (Pure.reads (.wk (.wk hf)) .top (.wk (.wk hy)))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.reads (.wk (.wk hf)) (.wk .top) (.wk (.wk hx)))
+    (.both (TypedPure.reads (.wk (.wk hf)) .top (.wk (.wk hy)))
       (.either (.eq (.wk .top) .top) (.mem (.wk .top) .top)))
 
 theorem codedFormula (r : X → X → Prop) (b : X) : Formula r (Coded r b) := by
-  intro Γ w a hw ha
+  intro Γ instScope w a hw ha
   unfold Coded
-  apply Pure.both (Base.ordinalPure ha)
-  apply Pure.ex
-  apply Pure.both (injectsPure .top (.wk ha) (.param b))
+  apply TypedPure.both (Base.ordinalPure ha)
+  apply TypedPure.ex
+  apply TypedPure.both (injectsPure .top (.wk ha) (.param b))
   unfold Represents
-  apply Pure.all
-  apply Pure.all
-  exact .iff' (Pure.reads (.wk (.wk (.wk hw))) (.wk .top) .top)
+  apply TypedPure.all
+  apply TypedPure.all
+  exact .iff' (TypedPure.reads (.wk (.wk (.wk hw))) (.wk .top) .top)
     (relationFormula r (.wk (.wk .top)) (.wk .top) .top)
 
 theorem encode (S : Sets r) (prod : Product r b b K)
     (ord : Ordinal r a) (inj : Injects r f a b) :
     ∃ W, Sub r W K ∧ Coded r b W a := by
   have dp : Formula r (Relation r f) := by
-    intro Γ x y hx hy
+    intro Γ instScope x y hx hy
     exact relationFormula r (.param f) hx hy
   obtain ⟨W,pair,read⟩ := S.pack dp b b
   refine ⟨W,?_,ord,f,inj,?_⟩

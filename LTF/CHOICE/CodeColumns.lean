@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CodeDC
 import LTF.CHOICE.TapeColumns
 
@@ -57,13 +58,13 @@ theorem columnsExist (h : Ordinal r δ) (p : Collapse.Product r d δ K) :
     ∃ L, Columns r d δ L := by
   let R := fun u y => ∃ i b, r i d ∧ r b δ ∧ OP r i b u ∧ Value r b y
   have dp : Collapse.Formula r R := by
-    intro Γ u y hu hy
+    intro Γ instScope u y hu hy
     unfold R
-    apply Pure.ex
-    apply Pure.ex
-    apply Pure.both (.mem (.wk .top) (.param d))
-    apply Pure.both (.mem .top (.param δ))
-    apply Pure.both (Pure.op (.wk .top) .top (.wk (.wk hu)))
+    apply TypedPure.ex
+    apply TypedPure.ex
+    apply TypedPure.both (.mem (.wk .top) (.param d))
+    apply TypedPure.both (.mem .top (.param δ))
+    apply TypedPure.both (TypedPure.op (.wk .top) .top (.wk (.wk hu)))
     let a := fun z : X × X × Γ => push (fun _ => y z.2.2) z.1
     exact (Coded.value (i := 0) (j := 1)).pure a (by
       rintro (_|n)

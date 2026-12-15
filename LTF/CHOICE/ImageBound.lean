@@ -1,9 +1,10 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.FixedRank
 
 namespace LTF.CHOICE
 open G
 namespace Collapse.TVMap
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop} {i : X → Y}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop} {i : X → Y}
   {m : Γ → Δ} {a b : Γ → X} {u v : Δ → Y} (E : TVMap r s i)
 include E
 

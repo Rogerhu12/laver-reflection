@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftSegment
 
 /-! Prefix replacement on any stage of the recursively defined
@@ -17,10 +18,10 @@ variable (B : Segment D A levels f t L)
 theorem replaceExists (x : L.Cond) (p : P.Cond) :
     ∃ y : L.Cond, B.head y = p ∧
       ∀ i, r i D.tail → ∀ n, Reads r y.val i n ↔ Reads r x.val i n := by
-  have dp : Pure r id (fun z => ∃ i n, r i D.tail ∧ OP r i n z) := by
-    apply Pure.ex
-    apply Pure.ex
-    exact .both (.mem (.wk .top) (.param D.tail)) (Pure.op (.wk .top) .top (.wk (.wk .root)))
+  have dp : TypedPure r id (fun z => ∃ i n, r i D.tail ∧ OP r i n z) := by
+    apply TypedPure.ex
+    apply TypedPure.ex
+    exact .both (.mem (.wk .top) (.param D.tail)) (TypedPure.op (.wk .top) .top (.wk (.wk .root)))
   obtain ⟨aux,k⟩ := B.sets.sep _ dp x.val
   obtain ⟨y,h,g⟩ := joinReads B.sets.rows p.val aux
   have same (i : X) (l : r i D.tail) (n : X) :

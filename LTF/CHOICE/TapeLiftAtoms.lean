@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseTransfer
 import LTF.CHOICE.Check
 
@@ -5,7 +6,7 @@ import LTF.CHOICE.Check
 over new conditions and names use the target witness test. -/
 namespace LTF.CHOICE.Poset
 open G Collapse
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} {P : Poset r} {Q : Poset s}
 
 structure Transport (P : Poset r) (Q : Poset s) (i : X → Y) : Prop where
@@ -17,7 +18,7 @@ end LTF.CHOICE.Poset
 
 namespace LTF.CHOICE.Poset.Transport
 open G Collapse
-variable {X Y Γ Δ : Type} {r : X → X → Prop} {s : Y → Y → Prop}
+variable {X Y Γ Δ : Type} [Scope Y Δ] {r : X → X → Prop} {s : Y → Y → Prop}
   {i : X → Y} {m : Γ → Δ} {P : Poset r} {Q : Poset s}
 variable (E : Transport P Q i)
   {a b c d : Γ → X} {u v w t : Δ → Y}

@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseRepresent
 
 /-! The graph of a lifted map on a fixed set is obtained by evaluating
@@ -14,8 +15,8 @@ theorem evalGraph (S : Sets r) (f : X) :
   obtain ⟨t,m,cl⟩ := S.rows.cover f
   let R := fun (_ x y : X) => Reads r f x y
   have dp : Formula₃ r R := by
-    intro Γ p x y _ hx hy
-    exact Pure.reads (.param f) hx hy
+    intro Γ instScope p x y _ hx hy
+    exact TypedPure.reads (.param f) hx hy
   have low : ∀ p x y, R p x y → r x t ∧ r y t := by
     rintro _ x y ⟨a,b,u,v,_,q,o⟩
     have mv := cl _ (cl _ m _ b) _ ((o v).mpr (.inr rfl))

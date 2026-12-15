@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapePanels
 import LTF.CHOICE.CollapseRegular
 
@@ -7,7 +8,7 @@ open LTF.G (Reads MapsTo OP)
 variable {M X : Type} [Ops M] [IsPA M] {r : X → X → Prop}
 variable (D : Data M X r)
 
-open G (Pure Sub)
+open G (Sub)
 variable {A l : X}
 
 theorem boundedImage {R : X → X → Prop} (d : Collapse.Formula r R)
@@ -21,14 +22,14 @@ theorem boundedImage {R : X → X → Prop} (d : Collapse.Formula r R)
   obtain ⟨L,H,step,_,total,top,levels⟩ := stage
   let P := fun i j => ∃ y V, r y A ∧ R i y ∧ Reads r H j V ∧ Sub r y V
   have dp : Collapse.Formula r P := by
-    intro Γ i j hi hj
+    intro Γ instScope i j hi hj
     unfold P
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     refine .both (.mem (.wk .top) (.param A)) (.both (d (.wk (.wk hi)) (.wk .top))
-      (.both (Pure.reads (.param H) (.wk (.wk hj)) .top) ?_))
+      (.both (TypedPure.reads (.param H) (.wk (.wk hj)) .top) ?_))
     unfold Sub
-    apply Pure.all
+    apply TypedPure.all
     exact .imp (.mem .top (.wk (.wk .top))) (.mem .top (.wk .top))
   have all : ∀ i, r i a.val → ∃ j, r j l ∧ P i j := by
     intro i m
@@ -38,9 +39,9 @@ theorem boundedImage {R : X → X → Prop} (d : Collapse.Formula r R)
   obtain ⟨b,k,u⟩ := reg.uniform B.toSets lim.1 dp all
   obtain ⟨V,g,_⟩ := total b ((step b).mpr (.inl k))
   let Q := fun y => ∃ i, r i a.val ∧ R i y
-  have dq : Pure r id Q := by
+  have dq : TypedPure r id Q := by
     unfold Q
-    apply Pure.ex
+    apply TypedPure.ex
     exact .both (.mem .top (.param _)) (d .top (.wk .root))
   obtain ⟨t,m⟩ := B.sep _ dq V
   have low : r t A := (levels _ _ top t).mpr ⟨b,V,k,g,fun z l => ((m z).mp l).1⟩

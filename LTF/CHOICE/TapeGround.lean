@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.TapePure
 import LTF.EXPORT.LogicalZF
 import LTF.DESCENT.Digits
@@ -13,7 +14,7 @@ def Replacement (r : X → X → Prop) :=
 
 structure ZFData (r : X → X → Prop) : Prop where
   pair : ∀ x y, ∃ p, Double r x y p
-  sep : Comprehension r
+  sep : CutsFor r
   ext : ∀ a b, (∀ x, r x a ↔ r x b) → a = b
   foundation : ∀ a, (∃ x, r x a) → ∃ x, r x a ∧ ∀ y, r y x → ¬ r y a
   union : ∀ a, Row r (fun x => ∃ t, r t a ∧ r x t)
@@ -30,7 +31,7 @@ theorem standard (z : B.ZAx) : B.Fm.Holds (table hs).raw.mem
 theorem rootSlots : Slots (table hs).raw 1
     (fun x e => (table hs).raw.value e (num 0) = x) := by
   intro f h
-  cases h with
+  cases SlotVar.simple h with
   | root => exact .inr ⟨0,by decide,fun _ _ g => g⟩
   | param x => exact .inl ⟨x,fun _ => rfl⟩
 
@@ -40,7 +41,7 @@ theorem rootStable : Stable (table hs).raw 1
   have ne : (num 0 : M) ≠ num i := fun eq => (by omega : 0 ≠ i) (num_inj.mp eq)
   exact ((table hs).raw.other _ _ ne).trans h
 
-theorem comprehension : Comprehension (table hs).raw.mem := by
+theorem comprehension : CutsFor (table hs).raw.mem := by
   intro P d
   obtain ⟨k,_,t,p,w,h⟩ := express d (rootSlots hs) (rootStable hs) 1 (Nat.le_refl _)
   obtain ⟨e,g⟩ := fill (n := 1) (table hs).raw k t
@@ -52,7 +53,7 @@ theorem comprehension : Comprehension (table hs).raw.mem := by
 
 theorem replacement : Replacement (table hs).raw.mem := by
   intro F d a
-  have df : Pure (table hs).raw.mem id (fun z : (table hs).Domain × (table hs).Domain =>
+  have df : TypedPure (table hs).raw.mem id (fun z : (table hs).Domain × (table hs).Domain =>
       F z.2 z.1) := d (.wk .root) .top
   obtain ⟨k,_,t,p,w,h⟩ := express df (rootSlots hs).bind (rootStable hs).bind 2 (Nat.le_refl _)
   obtain ⟨e,g⟩ := fill (n := 2) (table hs).raw k t

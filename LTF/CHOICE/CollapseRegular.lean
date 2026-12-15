@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseBase
 
 /-! Regularity is tested on graphs in the model.  For a definable
@@ -19,10 +20,10 @@ def First (r P : X → X → Prop) (i x : X) :=
 
 theorem firstFormula {P : X → X → Prop} (dp : Formula r P) :
     Formula r (First r P) := by
-  intro Γ i x hi hx
+  intro Γ instScope i x hi hx
   unfold First
-  apply Pure.both (dp hi hx)
-  apply Pure.all
+  apply TypedPure.both (dp hi hx)
+  apply TypedPure.all
   exact .imp (.mem .top (.wk hx)) (.neg (dp (.wk hi) .top))
 
 theorem RegularOn.uniform (reg : RegularOn r a d) (S : Sets r) (ord : Ordinal r d)
@@ -51,9 +52,9 @@ def Bounds (r P : X → X → Prop) (i b : X) := ∀ x, P i x → r x b
 
 theorem boundsFormula {P : X → X → Prop} (dp : Formula r P) :
     Formula r (Bounds r P) := by
-  intro Γ i b hi hb
+  intro Γ instScope i b hi hb
   unfold Bounds
-  apply Pure.all
+  apply TypedPure.all
   exact .imp (dp (.wk hi) .top) (.mem .top (.wk hb))
 
 theorem RegularOn.sections (reg : RegularOn r a d) (S : Sets r) (ord : Ordinal r d)

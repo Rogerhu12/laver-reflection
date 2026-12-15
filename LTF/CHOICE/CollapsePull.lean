@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.CollapseResolve
 import LTF.CHOICE.CollapseCompose
 import LTF.CHOICE.Foundation
@@ -42,15 +43,15 @@ theorem observed {N : X → X} (dn : Formula r (fun x y => N x = y))
     ∃ D, Relation r D ∧ Persistent P D ∧
       ∀ i y, Reads C.mem F (C.eval (N i)) (C.eval (N y)) ↔
         ∃ p : P.Cond, H p ∧ D i p.val y := by
-  have b : Pure C.mem id (fun z : C.Universe × C.Universe => Reads C.mem F z.2 z.1) :=
-    Pure.reads (.param F) (.wk .root) .top
+  have b : TypedPure C.mem id (fun z : C.Universe × C.Universe => Reads C.mem F z.2 z.1) :=
+    TypedPure.reads (.param F) (.wk .root) .top
   obtain ⟨R,pureR,mono,read⟩ := LTF.CHOICE.Poset.truth C b (C.more _ _ C.one)
   let D := fun i p y => ∃ a b, N i = a ∧ N y = b ∧ R (b,a) p
   refine ⟨D,?_,?_,?_⟩
-  · intro Γ i p y hi hp hy
+  · intro Γ instScope i p y hi hp hy
     unfold D
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (dn (.wk (.wk hi)) (.wk .top)) (.both (dn (.wk (.wk hy)) .top)
       (pureR (f := fun z : X × X × Γ => (z.1,z.2.1)) ⟨.top,.wk .top⟩ (.wk (.wk hp))))
   · rintro i y p q l ⟨a,b,ea,eb,e⟩

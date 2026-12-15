@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.StageOutside
 
 /-! The least ground rank containing a non-fixed subset cannot lie below
@@ -45,12 +46,12 @@ theorem stageFixed {b : X} (k : r b a.val) :
 
 theorem smallFixed (x : X) (m : r x (D.base.stage a.val)) : Reads r f x x := by
   let Bad := fun b => ∃ Y u, D.base.stage b = Y ∧ Sub r u Y ∧ ¬ Reads r f u u
-  have test : Pure r id Bad := by
+  have test : TypedPure r id Bad := by
     unfold Bad
-    apply Pure.ex
-    apply Pure.ex
+    apply TypedPure.ex
+    apply TypedPure.ex
     exact .both (D.base.stageDef (.wk (.wk .root)) (.wk .top))
-      (.both (Base.subPure .top (.wk .top)) (.neg (Pure.reads (.param f) .top .top)))
+      (.both (Base.subPure .top (.wk .top)) (.neg (TypedPure.reads (.param f) .top .top)))
   apply Classical.byContradiction
   intro no
   obtain ⟨q,hq,g⟩ := (D.base.stageFormula a.val x).mp m

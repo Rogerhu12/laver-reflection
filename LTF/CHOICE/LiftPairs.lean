@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.LiftLegal
 
 /-! Ordered pairs of evaluated ground names are represented by bounded
@@ -16,19 +17,19 @@ def PairName (r : X → X → Prop) (p x y z : X) :=
   ∃ a b, Duo r p x x a ∧ Duo r p x y b ∧ Duo r p a b z
 
 theorem duoFormula (r : X → X → Prop) (p : X) : Formula₃ r (Duo r p) := by
-  intro Δ x y z hx hy hz
+  intro Δ instScope x y z hx hy hz
   unfold Duo
-  apply Pure.ex
-  apply Pure.ex
-  exact .both (Pure.op (.wk (.wk hx)) (.param p) (.wk .top))
-    (.both (Pure.op (.wk (.wk hy)) (.param p) .top)
-      (Pure.double (.wk .top) .top (.wk (.wk hz))))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  exact .both (TypedPure.op (.wk (.wk hx)) (.param p) (.wk .top))
+    (.both (TypedPure.op (.wk (.wk hy)) (.param p) .top)
+      (TypedPure.double (.wk .top) .top (.wk (.wk hz))))
 
 theorem pairNameFormula (r : X → X → Prop) (p : X) : Formula₃ r (PairName r p) := by
-  intro Δ x y z hx hy hz
+  intro Δ instScope x y z hx hy hz
   unfold PairName
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
   have d := duoFormula r p
   exact .both (d (.wk (.wk hx)) (.wk (.wk hx)) (.wk .top))
     (.both (d (.wk (.wk hx)) (.wk (.wk hy)) .top) (d (.wk .top) .top (.wk (.wk hz))))

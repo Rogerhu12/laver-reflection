@@ -1,3 +1,4 @@
+import LTF.CHOICE.Scope
 import LTF.CHOICE.NaturalAbsolute
 
 /-! Literal recursion graphs occurring in the independent arithmetic
@@ -32,57 +33,57 @@ theorem FunctionOn.single (h : FunctionOn r f D) (e : Reads r f x y)
   obtain ⟨_,_,v⟩ := h.2 _ (h.dom e)
   exact (v _ e).symm.trans (v _ u)
 
-theorem functionDef {Γ : Type} {f D : Γ → X} (a : Var id f) (g : Var id D) :
-    Pure r id (fun e => FunctionOn r (f e) (D e)) := by
+theorem functionDef {Γ : Type} [Scope X Γ] {f D : Γ → X} (a : SlotVar id f) (g : SlotVar id D) :
+    TypedPure r id (fun e => FunctionOn r (f e) (D e)) := by
   unfold FunctionOn
-  apply Pure.both
-  · apply Pure.all
-    apply Pure.imp (.mem .top (.wk a))
-    apply Pure.ex
-    apply Pure.both (.mem .top (.wk (.wk g)))
-    apply Pure.ex
-    exact Pure.op (.wk .top) .top (.wk (.wk .top))
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk g))
-  apply Pure.ex
-  apply Pure.both (Pure.reads (.wk (.wk a)) (.wk .top) .top)
-  apply Pure.all
-  exact .imp (Pure.reads (.wk (.wk (.wk a))) (.wk (.wk .top)) .top)
+  apply TypedPure.both
+  · apply TypedPure.all
+    apply TypedPure.imp (.mem .top (.wk a))
+    apply TypedPure.ex
+    apply TypedPure.both (.mem .top (.wk (.wk g)))
+    apply TypedPure.ex
+    exact TypedPure.op (.wk .top) .top (.wk (.wk .top))
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk g))
+  apply TypedPure.ex
+  apply TypedPure.both (TypedPure.reads (.wk (.wk a)) (.wk .top) .top)
+  apply TypedPure.all
+  exact .imp (TypedPure.reads (.wk (.wk (.wk a))) (.wk (.wk .top)) .top)
     (.eq (.wk .top) .top)
 
-theorem nextDef {Γ : Type} {x y : Γ → X} (i : Var id x) (j : Var id y) :
-    Pure r id (fun z => Next r (x z) (y z)) := by
+theorem nextDef {Γ : Type} [Scope X Γ] {x y : Γ → X} (i : SlotVar id x) (j : SlotVar id y) :
+    TypedPure r id (fun z => Next r (x z) (y z)) := by
   unfold Next
-  apply Pure.all
+  apply TypedPure.all
   exact .iff' (.mem .top (.wk j)) (.either (.mem .top (.wk i)) (.eq .top (.wk i)))
 
 theorem emptyDef : Unary r (EmptyAt r) := by
-  intro Γ x i
+  intro Γ instScope x i
   unfold EmptyAt
-  apply Pure.all
+  apply TypedPure.all
   exact .neg (.mem .top (.wk i))
 
 theorem iterDef (db : Unary r b) (dd : Binary r d) : Binary r (Iterate r b d) := by
-  intro Γ y z i j
+  intro Γ instScope y z i j
   unfold Iterate
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.both (nextDef (.wk (.wk (.wk i))) (.wk (.wk .top)))
-  apply Pure.both (functionDef (.wk .top) (.wk (.wk .top)))
-  apply Pure.both (emptyDef .top)
-  apply Pure.both
-  · apply Pure.ex
-    exact .both (db .top) (Pure.reads (.wk (.wk .top)) (.wk .top) .top)
-  apply Pure.both (Pure.reads (.wk .top) (.wk (.wk (.wk i))) (.wk (.wk (.wk j))))
-  apply Pure.all
-  apply Pure.imp (.mem .top (.wk (.wk (.wk (.wk i)))))
-  apply Pure.ex
-  apply Pure.ex
-  apply Pure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.both (nextDef (.wk (.wk (.wk i))) (.wk (.wk .top)))
+  apply TypedPure.both (functionDef (.wk .top) (.wk (.wk .top)))
+  apply TypedPure.both (emptyDef .top)
+  apply TypedPure.both
+  · apply TypedPure.ex
+    exact .both (db .top) (TypedPure.reads (.wk (.wk .top)) (.wk .top) .top)
+  apply TypedPure.both (TypedPure.reads (.wk .top) (.wk (.wk (.wk i))) (.wk (.wk (.wk j))))
+  apply TypedPure.all
+  apply TypedPure.imp (.mem .top (.wk (.wk (.wk (.wk i)))))
+  apply TypedPure.ex
+  apply TypedPure.ex
+  apply TypedPure.ex
   exact .both (nextDef (.wk (.wk (.wk .top))) (.wk (.wk .top)))
-    (.both (Pure.reads (.wk (.wk (.wk (.wk (.wk .top))))) (.wk (.wk (.wk .top))) (.wk .top))
-      (.both (Pure.reads (.wk (.wk (.wk (.wk (.wk .top))))) (.wk (.wk .top)) .top) (dd (.wk .top) .top)))
+    (.both (TypedPure.reads (.wk (.wk (.wk (.wk (.wk .top))))) (.wk (.wk (.wk .top))) (.wk .top))
+      (.both (TypedPure.reads (.wk (.wk (.wk (.wk (.wk .top))))) (.wk (.wk .top)) .top) (dd (.wk .top) .top)))
 
 structure Operation (r : X → X → Prop) (d : X → X → Prop) : Prop where
   pure : Binary r d
