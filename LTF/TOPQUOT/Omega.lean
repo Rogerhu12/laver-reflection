@@ -67,9 +67,9 @@ theorem digitMem (hi : L.Digit A i) (hj : L.Digit A j) :
   refine ⟨fun m => ?_,L.outerIn⟩
   rcases A.compare _ _ hi.1 hj.1 with eq|l|r
   · rw [L.outerEq eq] at m
-    exact (L.base.noPair m m).elim
+    exact (L.base.noPair (X := L.outer.read j) (Y := L.outer.read j) m m).elim
   · exact l
-  exact (L.base.noPair m (L.outerIn r)).elim
+  exact (L.base.noPair (X := L.outer.read i) (Y := L.outer.read j) m (L.outerIn r)).elim
 
 theorem omegaInduction {P : L.Sets → Prop} (cut : G.Slice L.world.mem P)
     (base : P (L.label A.zero))
@@ -79,7 +79,10 @@ theorem omegaInduction {P : L.Sets → Prop} (cut : G.Slice L.world.mem P)
   obtain ⟨o,ho⟩ := natCut (L.bank A)
   obtain ⟨s,hs⟩ := cut o
   have hit (x : L.Sets) : L.world.mem x s ↔ InOmega L.world.mem x ∧ P x := by
-    rw [hs,ho]
+    rw [hs]
+    change L.world.mem x o ∧ P x ↔ _
+    rw [ho]
+    change (L.world.mem x (L.bank A) ∧ InOmega L.world.mem x) ∧ P x ↔ _
     exact ⟨fun h => ⟨h.1.2,h.2⟩,fun h => ⟨⟨L.bankNatural A h.1,h.1⟩,h.2⟩⟩
   refine ((hit x).mp ((L.world.omegaTest _).mp hx s ?_ ?_)).2
   · intro z hz
