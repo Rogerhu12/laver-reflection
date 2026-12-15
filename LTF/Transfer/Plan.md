@@ -34,12 +34,13 @@ least positive level whose first-row period reaches $2^k$. Its graph
 is total and single-valued under LT. The first two conclusions do not
 assume LT. The last two have LT inside the PA formula.
 
-The following names expose the conjuncts separately.
+The four conclusions and the intermediate comparisons are available separately.
 
 | Result | Declaration |
 | --- | --- |
 | Huge scheme and pure embedding scheme | [LTF.Transfer.arithmetic](Equivalence.lean) |
-| Huge scheme and embedding scheme with choice | [LTF.Transfer.measures](Equivalence.lean) |
+| All pure set-theory conclusions, both theories with choice | [LTF.Transfer.setSentences](Equivalence.lean) |
+| Arithmetic consequences, both theories with choice | [LTF.Transfer.measures](Equivalence.lean) |
 | Reflection equivalence | [LTF.Transfer.reflection_iff](Equivalence.lean) |
 | Bound for all bounded matrices | [LTF.Transfer.boundedWitness](Growth.lean) |
 | Full computation and unique output | [LTF.Transfer.totalProgram](Growth.lean) |
@@ -85,6 +86,11 @@ the last two. [Equivalence.lean](Equivalence.lean) closes the comparison.
 [Growth.lean](Growth.lean) needs only the forward transfer to pass from
 the huge scheme to the pure one in the totality premise. The
 reverse collapse only enters the comparison and reflection equivalence.
+
+[The two conversions](Equivalence.lean) also compare the pure
+set-theory proof predicates of $T_H$ and $T_E+\mathrm{AC}$ on every
+conclusion code. The proof restricts to arithmetic when it removes
+the axiom of choice.
 
 ## Proof codes and indices
 
