@@ -41,8 +41,10 @@ theorem alignedAt (m : r i t) (a : Matched r S U.f i) :
   obtain ⟨rfl,rfl⟩ := h
   refine ⟨γ,d,ν,k,l,p,_,rep,v.params,v.names,?_⟩
   intro γ' d' ν' k' l' p' b' g'
-  exact ⟨fun z => z.unique u (U.one i m),
-    fun ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩ => u⟩
+  refine ⟨fun z => z.unique u (U.one i m),?_⟩
+  rintro ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈⟩
+  rw [h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈]
+  exact u
 
 theorem testAt (B : Base r) (rich : Rich r) (h : A.Log r S t) (i : X) (m : r i t) :
     Matched r S U.f i := by
