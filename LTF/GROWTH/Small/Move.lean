@@ -25,10 +25,13 @@ theorem Spine.phase (g : Spine C r K A) (b : le (add H (Scale.delta H)) r)
     small_def
   have dt : Definable₂ (fun j x => Trail (Link C A r) (mul (bill H j) (S H)) x y) := by
     have q := g.linkDef
+    generalize Link C A r = R at q ⊢
     unfold Trail Digit bill P S
     definable
-  have df : Definable Q := dp_all (dp_imp (app₂ dt (dt_var 1) (dt_var 0))
-    (app₂ dg (dt_var 1) (dt_var 0)))
+  have df : Definable Q := dp_all (dp_imp
+    (app₂ (R := fun j x => Trail (Link C A r) (mul (bill H j) (S H)) x y)
+      dt (dt_var 1) (dt_var 0))
+    (app₂ (R := fun j x => Phase C A r H j x y) dg (dt_var 1) (dt_var 0)))
   refine reach df (fun _ u => g.phaseZero b u) ?_ h x p
   intro i ih prev x v
   rw [billStep,add_mul] at v

@@ -8,7 +8,7 @@ open LTF.E.Coded.PAQuery
 variable {M : Type} [Ops M] [IsPA M] {s c a b d x y z i j k r n m t u v w l H : M} {T : Table s c}
 open Checked
 
-theorem cutValEquiv (h : le r s) (x : M) : val2 r (cut r x) = val2 r x := by
+theorem cutValEquiv (_h : le r s) (x : M) : val2 r (cut r x) = val2 r x := by
   apply le_antisymm
   · apply (val2_spec (val2_bound ..) _).mpr
     exact (cutEven (val2_bound ..)).mp ((val2_spec (val2_bound ..) _).mp (le_refl _))

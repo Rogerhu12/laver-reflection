@@ -53,10 +53,12 @@ theorem Spine.glide (g : Spine C r K A) (jH : le j H) (jr : le j r)
     small_def
   have dt : Definable₂ (fun n v => Trail (Link C A r) (mul n (S H)) x v) := by
     have q := g.linkDef
+    generalize Link C A r = R at q ⊢
     unfold Trail Digit S
     definable
-  have df : Definable Q := dp_all (dp_imp (app₂ dt (dt_var 1) (dt_var 0))
-    (app₂ dg (dt_var 1) (dt_var 0)))
+  have df : Definable Q := dp_all (dp_imp
+    (app₂ (R := fun n v => Trail (Link C A r) (mul n (S H)) x v) dt (dt_var 1) (dt_var 0))
+    (app₂ (R := fun n v => Glide C A r j n x v) dg (dt_var 1) (dt_var 0)))
   refine induction_on n df ?_ ?_ y h
   · intro v e
     rw [zero_mul] at e

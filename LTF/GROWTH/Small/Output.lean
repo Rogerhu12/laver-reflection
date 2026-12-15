@@ -20,12 +20,14 @@ def Input (H s c T t prev base a : M) (u v : Strip M) :=
   lt (num 5) H ∧ Apart prev base t u v ∧ u.valid H s c T ∧ v.valid H s c T ∧
     Jump H s c a u v ∧ Digit s T (num 0) t ∧ lt t s
 
+omit [IsPA M] in
 theorem satJump (ρ : Fin N → M) (w : D.Internal.Window N) :
     sat ρ w.jump ↔ Jump (val ρ w.H) (val ρ w.s) (val ρ w.M) (val ρ w.P)
       (stripAt ρ w.left) (stripAt ρ w.right) := by
   simp only [D.Internal.Window.jump,D.Internal.Window.moveBody,sat_and,sat_fixes,
     sat_action,sat_below,satHit,two,sat,val_lift,val,ext_zero] <;> rfl
 
+omit [IsPA M] in
 theorem satInput (ρ : Fin N → M) (w : D.Internal.Window N) :
     sat ρ w.input ↔ Input (val ρ w.H) (val ρ w.s) (val ρ w.M) (val ρ w.T)
       (val ρ w.t) (val ρ w.prev) (val ρ w.base) (val ρ w.P)

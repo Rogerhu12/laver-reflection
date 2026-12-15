@@ -39,6 +39,7 @@ def stripAt (ρ : Fin N → M) (u : Band N) : Strip M :=
   ⟨val ρ u.p,val ρ u.markTop,val ρ u.U,val ρ u.a,val ρ u.b,val ρ u.c,
     val ρ u.d,val ρ u.e,val ρ u.f,val ρ u.cap⟩
 
+omit [IsPA M] in
 theorem satBand (ρ : Fin N → M) (u : Band N) (h b d x : Term N) :
     sat ρ (u.dataF h b d x) ↔ (stripAt ρ u).valid (val ρ h) (val ρ b) (val ρ d) (val ρ x) := by
   simp only [Band.dataF,Band.digits,Band.inc,sat_and,sat_read,satRows,sat,val] <;> rfl

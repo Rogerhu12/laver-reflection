@@ -26,11 +26,13 @@ def Rows (H s c b x y : M) :=
   ∀ i, lt i H → ∃ a, (lt a (P s) ∧ Free s c a b) ∧
     (∀ j, lt j (S i) → Hits s c a x y j) ∧ Guarded s c a y i
 
+omit [IsPA M] in
 theorem satHit (ρ : Fin N → M) (b d p u v j : Term N) :
     sat ρ (hitF b d p u v j) ↔
     Hits (val ρ b) (val ρ d) (val ρ p) (val ρ u) (val ρ v) (val ρ j) := by
   simp only [Hits,hitF,sat_ex,sat_and,sat_read,sat_action,val_lift,val,ext_zero] <;> rfl
 
+omit [IsPA M] in
 theorem satGuard (ρ : Fin N → M) (b d p v j : Term N) :
     sat ρ (guardF b d p v j) ↔
     Guarded (val ρ b) (val ρ d) (val ρ p) (val ρ v) (val ρ j) := by
@@ -38,6 +40,7 @@ theorem satGuard (ρ : Fin N → M) (b d p v j : Term N) :
   simp only [Guarded,guardTarget,guardOutput,sat_ex,sat_and,sat_read,sat_action,
     Laver.Arith.next,val_lift,sat,val,ext_zero] <;> rfl
 
+omit [IsPA M] in
 theorem satRows (ρ : Fin N → M) (h b d p u v : Term N) :
     sat ρ (witnessesF h b d p u v) ↔
     Rows (val ρ h) (val ρ b) (val ρ d) (val ρ p) (val ρ u) (val ρ v) := by

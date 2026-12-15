@@ -36,15 +36,20 @@ theorem Spine.march (g : Spine C r K A) (b : le (add H (Scale.delta H)) r)
     ∃ w, Trail (Follows C A H) k (num 0) w ∧ le (J C w u) y
   have f : Definable₂ (fun k u => Trail (Link C A r) (mul k (Scale.cost H)) u y) := by
     have d := g.linkDef
+    generalize Link C A r = R at d ⊢
     unfold Trail Digit S
     definable
   have t : Definable₂ (fun k w => Trail (Follows C A H) k (num 0) w) := by
     have d := g.followsDef H
+    generalize Follows C A H = R at d ⊢
     unfold Trail Digit S
     definable
   have df : Definable Q :=
-    dp_all (dp_imp (app₂ f (dt_var 1) (dt_var 0))
-      (dp_ex (dp_and (app₂ t (dt_var 2) (dt_var 0))
+    dp_all (dp_imp
+      (app₂ (R := fun k u => Trail (Link C A r) (mul k (Scale.cost H)) u y)
+        f (dt_var 1) (dt_var 0))
+      (dp_ex (dp_and (app₂ (R := fun k w => Trail (Follows C A H) k (num 0) w)
+        t (dt_var 2) (dt_var 0))
         (mapLe (mapAct C (mapVar 0) (mapVar 1)) (mapConst y)))))
   refine induction_on k df ?_ ?_ x h
   · intro u a
