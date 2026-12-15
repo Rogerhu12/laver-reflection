@@ -56,5 +56,22 @@ theorem Reports.get {Q : Poset r} (S : Sets r) (h : Reports r f i Q) :
   obtain ⟨z,o⟩ := S.rows.op Q.base Q.graph
   exact ⟨z,(h z).mpr o,o⟩
 
+theorem inherited {e : X} {R : X → X → X × X → X → Prop}
+    (S : Sets r) (m : ∀ u, r u g → r u k) (l : r g k)
+    (cx : Stock.Trim r k x u) (cy : Stock.Trim r k y v)
+    (h : TestOrder r e R f g x y) : TestOrder r e R f g u v := by
+  obtain ⟨a,b,t,n,p,c,d,w⟩ := h
+  obtain ⟨s,j⟩ := Stock.trim S g u
+  have eq := (cx.comp j m).unique S c
+  subst s
+  refine ⟨a,b,t,n,p,j,?_,fun z h' => w z (cy.read.mp h').2⟩
+  rcases d with y'|⟨z,h'⟩
+  · exact .inl (cx.read.mpr ⟨l,y'⟩)
+  exact .inr ⟨z,fun b' y' => h' b' (cx.read.mp y').2⟩
+
+def Hereditary (D : Policy P) :=
+  ∀ {f g k x y u v : X}, (∀ a, r a g → r a k) → r g k →
+    Stock.Trim r k x u → Stock.Trim r k y v → D.compare f g x y → D.compare f g u v
+
 #print axioms orderFormula
 end LTF.CHOICE.Lift.Iteration

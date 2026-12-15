@@ -36,9 +36,10 @@ def Factors.projection (f : Factors P Q T) : Lift.Projection Q.order P.order whe
     rw [f.first,f.second]
     exact ⟨k,((f.order t p).mp e).2⟩
 
-theorem Partition.factor (g : Partition r K A B) (S : Sets r)
+theorem Partition.factorWith (g : Partition r K A B) (S : Sets r)
     (reg : Regular r d) (o : WellOrdered r K W) (h : Presents r d K L P)
-    (u : Presents r d A L Q) (v : Presents r d B L T) : Nonempty (Factors P Q T) := by
+    (u : Presents r d A L Q) (v : Presents r d B L T) :
+    ∃ f : Factors P Q T, ∀ p : P.Cond, Piece r A p.val (f.left p).val := by
   obtain ⟨l,gl,a⟩ := h.split S u g.left
   obtain ⟨k,gk,b⟩ := h.split S v g.right
   let join := fun q t => Classical.choose (g.merge S reg o h u v q t)
@@ -46,10 +47,16 @@ theorem Partition.factor (g : Partition r K A B) (S : Sets r)
       Piece r A (join q t).val q.val ∧ Piece r B (join q t).val t.val ∧
       ∀ w : P.Cond, Piece r A w.val q.val → Piece r B w.val t.val → w = join q t :=
     Classical.choose_spec (g.merge S reg o h u v q t)
-  refine ⟨⟨l,k,join,gl,gk,?_,?_,?_,g.order h u v (l := l) (k := k) a b⟩⟩
+  refine ⟨⟨l,k,join,gl,gk,?_,?_,?_,g.order h u v (l := l) (k := k) a b⟩,a⟩
   · exact fun q t => Subtype.ext ((a _).unique S (pair q t).1)
   · exact fun q t => Subtype.ext ((b _).unique S (pair q t).2.1)
   exact fun p => ((pair _ _).2.2 p (a p) (b p)).symm
+
+theorem Partition.factor (g : Partition r K A B) (S : Sets r)
+    (reg : Regular r d) (o : WellOrdered r K W) (h : Presents r d K L P)
+    (u : Presents r d A L Q) (v : Presents r d B L T) : Nonempty (Factors P Q T) := by
+  obtain ⟨f,_⟩ := g.factorWith S reg o h u v
+  exact ⟨f⟩
 
 theorem Product.factor (big : Product r d ν K) (small : Product r d δ A)
     (S : Sets r) (reg : Regular r d) (ord : Ordinal r ν) (low : r δ ν)
