@@ -43,8 +43,8 @@ theorem prefixDef (l e a z : X) (dp : Definable₂ (fun i x => band i (A.read x)
     | apply app₂ dp
     | apply dp_all
     | apply dp_ex
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_and
     | apply dt_var
     | apply dt_const

@@ -33,7 +33,10 @@ variable {A : Presentation M X} (R : Reader A) {t m u k q a : M} {i j : Nat}
 theorem pack (i : Nat) (q a e : M) :
     R.holds (bind (num i) q a) e ↔
       ∃ x, R.holds q (R.put e i x) ∧ R.holds a (R.put e i x) := by
-  simp only [bind,R.neg,R.all,R.imp,Classical.not_forall,Classical.not_imp,Classical.not_not]
+  rw [bind,R.neg,R.all,Classical.not_forall]
+  apply exists_congr
+  intro x
+  rw [R.imp,R.neg,Classical.not_imp,Classical.not_not]
 
 def Reads (t m : M) (i : Nat) (k q : M) := le k m →
   ∀ a e, Gets t k a → R.env e i = A.read a → R.holds q e
@@ -44,6 +47,7 @@ theorem readsDef (t m : M) (i : Nat) : Definable₂ (R.Reads t m i) := by
   have d := R.defined
   unfold Reads le
   definable
+  exact app₂ n (dt_var 0) (dt_var 1)
 
 variable [IsPA M] (p : A.Path t m)
 include p
