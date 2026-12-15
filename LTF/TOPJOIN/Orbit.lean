@@ -71,7 +71,7 @@ theorem earlierContains (a : Earlier o i z)
     presentIn p raw (o.point.col (num 0)) x y := by
   obtain ⟨v,j,t⟩ := a.stored
   rw [r.unique j]
-  exact t.includes o.point.front.base (scoped o (le_of_lt a.old))
+  exact t.includes o.point.front.base (scopeLe o (le_of_lt a.old))
     (o.point.front.bound (zero_le _)) h
 
 theorem movedMember (sc : Scored c g p v hi k n u w.point o.point last.point)
