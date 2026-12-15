@@ -62,3 +62,5 @@ This entire new batch remains unverified pending its own default remote gates. N
 ## Default-build repairs after 09c54b1
 
 Run 49423801407 / job 152130778662 reached the new modules. OldNames, NumeralRead, Aliases, AliasAtoms, Tracked and PairRead compiled. PairSyntax needed a noncomputable cost and the actual middle-argument name of model le_trans; BooleanVisit had an unnecessary unfold of le. This revision fixes those diagnostics. Dependent modules and the complete gates remain pending; no Origin is delivered.
+
+Run 49424527752 / job 152133301863 compiled PairSyntax, PairBody, Pair, WithoutPair and OriginalRemaining. BooleanVisit's definability proof needed the negation rule before the implication rule; that order is repaired here. New MatrixPositiveInstance.openAt opens a positive universal through a real assignment update and a paid body choice, returning the same common extension and the remaining interval. Complete checks remain pending.

@@ -93,8 +93,8 @@ theorem signsDef (B v j age addrValue truth : M) :
     | apply dpMinus
     | apply dp_bit
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_ex
     | apply dp_and
     | apply dp_or
