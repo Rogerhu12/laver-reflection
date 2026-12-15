@@ -11,7 +11,8 @@ namespace LTF.RULES.LongTrial.Table
 open LTF.A.Model LTF.TOP3 LTF.I.References LTF.B.HeadCheck
 open LTF.LA2.Checker (WF Cases)
 open LTF.DESCENT.Code (arrow each)
-open LTF.RULES.RawTree
+open LTF.RULES.RawTree hiding one
+open LTF.TOP3.Command (singleton)
 variable {M : Type} [Ops M] [IsPA M] {a b c i d o q t p z : M}
 
 theorem formed (h : Cases o q) : WF q := by
