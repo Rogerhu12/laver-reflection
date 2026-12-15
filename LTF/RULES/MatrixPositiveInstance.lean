@@ -63,5 +63,26 @@ theorem openAt
   exact (MatrixShortImmediate.noBoth lines hi two (book.leaves p d)
     u low bound outerYes outerNo).elim
 
+/-- An existential positive sign supplies an actual update at the
+same column, time and age; it requires no extra sign-completeness premise. -/
+omit book two in
+theorem witnessAt
+    (low : lt (opposite (quant i (opposite a))) d) :
+    Positive B v (opposite (quant i (opposite a))) w ↔
+      ∃ u : StateAt C.series (Env.slots p d) K (peak d),
+        Update (Env.edit p d) i w u ∧ Positive B v a u := by
+  have outerLow := lt_trans (Height.negSmall _) low
+  have innerLow := subLow outerLow
+  have outer := lines.flipped w low (wideOf hi low)
+  have quantified := lines.instanceAt w outerLow (wideOf hi outerLow)
+  constructor
+  · intro yes
+    obtain ⟨u,change,no⟩ := quantified.mp (outer.1.mp yes)
+    exact ⟨u,change,(lines.flipped u innerLow (wideOf hi innerLow)).2.mp no⟩
+  · rintro ⟨u,change,yes⟩
+    exact outer.1.mpr (quantified.mpr
+      ⟨u,change,(lines.flipped u innerLow (wideOf hi innerLow)).2.mpr yes⟩)
+
 #print axioms openAt
+#print axioms witnessAt
 end LTF.RULES.MatrixPositiveInstance

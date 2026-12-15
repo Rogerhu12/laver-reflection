@@ -64,3 +64,14 @@ This entire new batch remains unverified pending its own default remote gates. N
 Run 49423801407 / job 152130778662 reached the new modules. OldNames, NumeralRead, Aliases, AliasAtoms, Tracked and PairRead compiled. PairSyntax needed a noncomputable cost and the actual middle-argument name of model le_trans; BooleanVisit had an unnecessary unfold of le. This revision fixes those diagnostics. Dependent modules and the complete gates remain pending; no Origin is delivered.
 
 Run 49424527752 / job 152133301863 compiled PairSyntax, PairBody, Pair, WithoutPair and OriginalRemaining. BooleanVisit's definability proof needed the negation rule before the implication rule; that order is repaired here. New MatrixPositiveInstance.openAt opens a positive universal through a real assignment update and a paid body choice, returning the same common extension and the remaining interval. Complete checks remain pending.
+
+
+## Accepted Matrix increment a7bfc46
+
+Commit a7bfc464866dbd4281e1b3d96d549152c9406c42 passed run 49425123988 / job 152135356605 at default budgets: build, independent statement, exact joint imports, declaration and axiom audit. Inventory: 2953 modules, 362993 lines, 90596 safe declarations, 62381 theorems. Only Quot.sound, Classical.choice, propext. No kernel replay; final comparator skipped because the solution is absent. Evidence 16826876163, ZIP SHA256 3bbf4896fe8af4461f6c15be0df68c36cef2ff99f214532f0dbded30d1e388ab.
+
+MatrixPair.origin, MatrixOriginalRemaining.fromLocal/fromPieces, MatrixBooleanTruth.old/aliases and MatrixPositiveInstance.openAt are checked there with their explicit original data and fragment hypotheses. No original Origin or quantified arithmetic readback is inferred.
+
+## Current continuation
+
+MatrixAliasMove transports a genuine numeral representative across an actual equality sign using two actual steps. PositiveInstance.witnessAt extracts an actual update from an existential positive sign. Four infinity support modules retain the strictly higher comparison index after a real step, close the literal successor body on four original steps, and compute its original syntax and budget. The actual infinity origin assembly is still in progress. Naturalness uses universal containsZero/closedSucc predicates, which differ from infinity's existential base/closure; that comparison remains explicit. This continuation is pending CI.
