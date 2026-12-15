@@ -27,7 +27,7 @@ theorem layout_eq (s q p a r : M) :
       env s q p a r := by
   funext i
   refine Fin.cases ?_ (fun j => Fin.cases ?_ (fun k => Fin.cases ?_ (fun l =>
-    Fin.cases ?_ (fun m => Fin.cases ?_ Fin.elim0 m) l) k) j) i <;> rfl
+    Fin.cases ?_ (fun m => Fin.cases ?_ (fun z => Fin.elim0 z) m) l) k) j) i <;> rfl
 
 theorem usable_iff (b : Binding) (p a : M) :
     sat (ext a (ext p Fin.elim0)) (usable b) ↔
