@@ -28,7 +28,7 @@ theorem advance (R : Apparatus c.series g p D f) (N : Neighbor c g p d k v hi)
     ∃ y z, Pinned.Step n y z ∧ B y ∧ post R N i y := by
   by_cases image : ∃ x, i = shift x
   · obtain ⟨x,rfl⟩ := image
-    have hold := freeAt ⟨x,.inl rfl⟩ free
+    have hold : Keeps B (shift x) := freeAt ⟨x,.inl rfl⟩ free
     obtain ⟨y,z,t,b,a⟩ := shifted r room hold path ok R
     refine ⟨y,z,t,b,?_,N.skip (differentTag (by decide : 1 ≠ 5) x),
       graphSkip (differentTag (by decide : 1 ≠ 6) x)⟩
@@ -39,7 +39,7 @@ theorem advance (R : Apparatus c.series g p D f) (N : Neighbor c g p d k v hi)
     fun x t => (image ⟨x,t⟩).elim
   by_cases tag : ∃ x, i = pair (num 5) x
   · obtain ⟨x,eq⟩ := tag
-    have hold := freeAt ⟨x,.inr eq⟩ free
+    have hold : Keeps B i := freeAt ⟨x,.inr eq⟩ free
     obtain ⟨y,z,t,b,a⟩ := N.run r ⟨x,eq⟩ hold path ok (seed.cuts (matched prev)) signs
     refine ⟨y,z,t,b,noImage y,a,graphSkip ?_⟩
     rw [eq]

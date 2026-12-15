@@ -23,9 +23,8 @@ theorem scoreAt (g : Good L (Env.edit p d) atom v d)
     (all : kept (tests L (Env.slots p d) v hd) k r.point) :
     ∃ u, Score atom v hd k n u w.point o.point last.point := by
   let Y := tests L (Env.slots p d) v hd
-  have df : Definable (fun i => PosRow v d b i (code o)) :=
-    app₂ (posDef v d b) (dt_var 0) (dt_const (code o))
-  obtain ⟨u,bound,bits⟩ := comprehension df k
+  obtain ⟨u,bound,bits⟩ := comprehension (P := fun i => PosRow v d b i (code o))
+    (app₂ (n := 1) (posDef v d b) (dt_var 0) (dt_const (code o))) k
   have atO (i : M) (hi : lt i k) : bit u i ↔ yes Y i o.point :=
     (bits i hi).trans (posAt g hd room o.row o.col hi)
   have step {i} {x y : Site L p d} (m : Pinned.Step (num 1) x y)
@@ -66,7 +65,7 @@ theorem completed (J : Core chain.series p d k v hd) (A : Extra chain.series p d
     (g : Good chain.series (Env.edit p d) atom v d)
     (extra : lt (S d) H) (room : le (fresh k) d)
     (start : ∃ w z, priced (add k (add (num 6) n)) w z ∧ lt (num 3) w.point.time ∧ J.init w) :
-    ∃ (u : M) (w z y last : Site chain.series p d),
+    ∃ u, ∃ w z y last : Site chain.series p d,
       Score atom v hd k n u w.point z.point last.point ∧
       Pinned.Step (num 1) w z ∧ Pinned.Step (num 3) z y ∧
       Pinned.Step n z last ∧ paid J A k z := by
