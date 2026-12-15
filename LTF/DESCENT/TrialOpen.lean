@@ -5,7 +5,7 @@ universal closure by induction along its own compiler trace. Only
 well-formed subformulas are instantiated. -/
 namespace LTF.DESCENT
 open LTF.A.Model LTF.DESCENT.Code LTF.B.HeadCheck
-open LTF.B.Raw.ZACode (matrix scheme closeA sepA)
+open LTF.B.Raw.ZACode (matrix scheme closeA sepA replA)
 open LTF.LA2.Checker (WF)
 open LTF.RULES
 variable {M X : Type} [Ops M] [IsPA M] {p q r : M}
@@ -50,6 +50,17 @@ theorem slicesFromScheme
   have out := src q (one 7 p) (wfClose cl formed) (Code.emit hp (sep bd) cl)
   exact (w.separationAt hp bd e).mp (w.unclose formed cl out e)
 
+theorem imagesFromScheme
+    (src : ∀ q z, WF q → Runs (scheme 8 replA) (pair z q) (num 1) → w.Valid q)
+    (hp : WF p) (e : M) (a : X) (fn : G.FunctionalOn w.mem (w.binary p e) a) :
+    G.Row w.mem (G.ImageOf w.mem (w.binary p e) a) := by
+  obtain ⟨n,bd⟩ := RawRun.total B.Raw.span p
+  obtain ⟨q,cl⟩ := RawRun.total closeA (replacement n p)
+  have formed := wfRepl n hp
+  have out := src q (one 8 p) (wfClose cl formed) (Code.emit hp (repl bd) cl)
+  exact (w.replacementAt hp bd e).mp (w.unclose formed cl out e) a fn
+
+#print axioms imagesFromScheme
 #print axioms slicesFromScheme
 end World
 end LTF.DESCENT
