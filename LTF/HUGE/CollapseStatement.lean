@@ -1,4 +1,6 @@
 import LTF.HUGE.Pointwise
+import LTF.HUGE.Set.Embedding
+import LTF.HUGE.Set.Measure
 import LTF.HUGE.Collapse.Finish
 
 /-! Read the internal measure axiom twice above the prescribed
