@@ -1,5 +1,4 @@
 import LTF.GROWTH.Small.TrailMap
-import LTF.GROWTH.Small.Coherent
 
 /-! An unbounded finite list of successive values of j*. It is chosen
 before the large scale and its final certificate, using only LT. -/
@@ -40,12 +39,6 @@ theorem field (h : Least (S x) s) :
   have eq : J D (num 1) x = y := ((D.table.graph D.large _ _).mp a).2.2
   exact ⟨c,f,D,g.trans (congrArg S eq.symm)⟩
 
-theorem nextAt (h : Next x y) (p : lt y s) : J C (num 1) x = y := by
-  obtain ⟨_,_,D,e⟩ := field h
-  have q := (succ_inj e).symm
-  have l : lt (J D (num 1) x) (S y) := by rw [q]; exact lt_succ_self _
-  exact (sameAction D C (le_refl _) (succ_le_of_lt p) l).trans q
-
 structure Ladder (r : M) (f : M → M) : Prop where
   graph : Definable₂ (fun i x => f i = x)
   zero : f (num 0) = num 0
@@ -74,6 +67,5 @@ theorem Ladder.pos (a : Ladder r f) (h : lt (num 0) r) : lt (num 0) (f r) := by
   have e := a.inc h (le_refl _)
   rwa [a.zero] at e
 
-#print axioms nextAt
 #print axioms ladder
 end LTF.GROWTH.Small

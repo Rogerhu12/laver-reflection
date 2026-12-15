@@ -39,19 +39,5 @@ theorem Link.move (h : Link C A r x y) (fix : ∀ i, le i r → J C w (A i) = A 
     ((C.table.act_intertwine ..).trans
       ((congrArg (J C w) (h i b)).trans (fix _ (succ_le_of_lt b))))
 
-theorem Spine.double (g : Spine C r K A)
-    (t : Trail (Link C A r) n (A (S r)) x)
-    (h : Three C (A (S r)) x y) :
-    Trail (Link C A r) (add n n) (A (S r)) y := by
-  obtain ⟨w,v,a,b⟩ := h
-  have l := le_of_lt (g.low (i := S r)
-    (le_of_lt (lt_trans (lt_succ_self _) (lt_succ_self _))))
-  have f : ∀ i, le i r → J C w (A i) = A i := fun i u =>
-    (C.table.fixed_iff l).mpr (.inr v.symm) _
-      (g.inc (lt_succ.mpr u) (le_of_lt (lt_trans (lt_succ_self _) (lt_succ_self _))))
-  have z := t.shift (definableAct C w) g.linkDef (fun _ _ e => e.move f)
-  rw [a,b] at z
-  exact t.trans z g.linkDef
-
-#print axioms Spine.double
+#print axioms Link.move
 end LTF.GROWTH.Small

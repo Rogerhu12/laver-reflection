@@ -6,6 +6,12 @@ open LTF.A.Model
 open LTF.E.Coded.PAQuery
 variable {M : Type} [Ops M] [IsPA M] {s c a b d x y z i j k r n m t u v w l H : M} {T : Table s c}
 
+theorem succMono (h : le x y) : le (S x) (S y) :=
+  add_le_add_right h (num 1)
+
+theorem succLower (h : le (S x) (S y)) : le x y :=
+  le_of_not_lt (fun t => not_lt_of_le h (succ_lt_succ t))
+
 theorem difference (h : le x y) : ∃ z, y = add x z := by
   rcases h with h|rfl
   · obtain ⟨z,e⟩ := lt_iff_add.mp h

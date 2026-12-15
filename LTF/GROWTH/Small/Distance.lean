@@ -21,9 +21,6 @@ theorem inputLow (h : lt (J C a i) s) : lt i s := by
   rw [show J C a i = s from C.table.action_full (le_of_not_lt bad) _] at h
   exact lt_irrefl _ h
 
-theorem earlier (h : lt (J C a n) s) (b : le i n) : lt (J C a i) s :=
-  lt_of_le_of_lt (C.table.act_mono b) h
-
 theorem exponential (q : lt (num 2) s) (l : lt (J C (num 1) n) s) :
     le (P n) (J C (num 1) n) := by
   let R := fun i => le (P i) (J C (num 1) i)

@@ -1,6 +1,4 @@
 import LTF.GROWTH.Small.Bridge
-import LTF.GROWTH.Small.Doubling
-import LTF.GROWTH.Small.Start
 
 /-! A path of columns is represented by a path of row names acting
 on the base column. At a successor stage the rightmost factor of

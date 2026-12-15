@@ -9,6 +9,11 @@ variable {M : Type} [Ops M] [IsPA M] {s c a b d x y z i j k r n m t u v w l H : 
 
 abbrev P (u : M) := pow (num 2) u
 
+theorem scaleCapacity (h : le (num 32) (P i)) : le (mul (P i) (P i)) (P (P i)) := by
+  have p := two_pow_pos i
+  exact le_trans (le_mul_of_pos_right _ p) (le_trans (le_mul_of_pos_right _ p)
+    (le_trans (le_mul_of_pos_right _ zero_lt_two) (Scale.capacity h)))
+
 theorem smallCut (h : lt x (P r)) : cut r x = x :=
   cutIff.mpr (Checked.Rem.small h)
 

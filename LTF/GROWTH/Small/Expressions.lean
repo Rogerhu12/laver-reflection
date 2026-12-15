@@ -10,6 +10,9 @@ open Checked
 
 noncomputable abbrev J (C : Spec s c) := C.table.action
 
+theorem earlier (C : Spec s c) (h : lt (J C a n) s) (b : le i n) : lt (J C a i) s :=
+  lt_of_le_of_lt (C.table.act_mono b) h
+
 noncomputable def ev (C : Spec s c) (r a x : M) := cut r (C.table.star a x)
 
 theorem mapEv (C : Spec s c) {N : Nat} {f g h : (Fin N → M) → M}

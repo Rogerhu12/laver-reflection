@@ -42,8 +42,8 @@ theorem nextBase (b : le l s) (d : le t l) (pos : lt (num 0) t)
   rw [q] at low
   refine ⟨y,q.symm,lt_trans (lt_succ_self _) (by rw [← q]; exact evBound ..),lt_succ.mp g,?_⟩
   apply (cutZero ..).mp
-  exact cutCancel (z := num 1) (low.trans
-    (by rw [zero_add,smallCut one]))
+  exact (cutCancel (y := num 0) (z := num 1) (low.trans
+    (by rw [zero_add,smallCut one]))).trans (smallCut (two_pow_pos t))
 
 theorem lowerNext (hs : lt H s) (h : Inserted C H t k a)
     (e : S y = ev C (S H) (ev C (S H) a w) (S k))

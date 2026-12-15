@@ -1,4 +1,5 @@
 import LTF.GROWTH.Small.Link
+import LTF.GROWTH.Small.Consecutive
 
 /-! Taking the first r+1 iterates as one row lets us transport each
 of the N consecutive triples. The number of transitions doubles at
@@ -11,6 +12,20 @@ open Checked
 variable (C : Spec s c)
 open LTF.TOP3.Command (compose)
 variable {C} {A : M → M} {K : M}
+
+theorem Spine.double (g : Spine C r K A)
+    (t : Trail (Link C A r) n (A (S r)) x)
+    (h : Three C (A (S r)) x y) :
+    Trail (Link C A r) (add n n) (A (S r)) y := by
+  obtain ⟨w,v,a,b⟩ := h
+  have l := le_of_lt (g.low (i := S r)
+    (le_of_lt (lt_trans (lt_succ_self _) (lt_succ_self _))))
+  have f : ∀ i, le i r → J C w (A i) = A i := fun i u =>
+    (C.table.fixed_iff l).mpr (.inr v.symm) _
+      (g.inc (lt_succ.mpr u) (le_of_lt (lt_trans (lt_succ_self _) (lt_succ_self _))))
+  have z := t.shift (definableAct C w) g.linkDef (fun _ _ e => e.move f)
+  rw [a,b] at z
+  exact t.trans z g.linkDef
 
 theorem Spine.offset (g : Spine C r K A) (n : M) :
     ∃ w, ∀ i, le (add i n) (tip r) → J C w (A i) = A (add i n) := by

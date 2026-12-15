@@ -1,4 +1,5 @@
 import LTF.GROWTH.Small.Frame
+import LTF.GROWTH.Small.Coherent
 import LTF.GROWTH.Small.Scaling
 
 /-! Calibration at the final level q(Nb+1). All earlier orbit values,
@@ -10,10 +11,11 @@ variable {M : Type} [Ops M] [IsPA M] {s c a b d x y z i j k r n m t u v w l H : 
 open Checked
 variable (C : Spec s c)
 
-theorem scaleCapacity (h : le (num 32) (P i)) : le (mul (P i) (P i)) (P (P i)) := by
-  have p := two_pow_pos i
-  exact le_trans (le_mul_of_pos_right _ p) (le_trans (le_mul_of_pos_right _ p)
-    (le_trans (le_mul_of_pos_right _ zero_lt_two) (Scale.capacity h)))
+theorem nextAt (h : Next x y) (p : lt y s) : J C (num 1) x = y := by
+  obtain ⟨_,_,D,e⟩ := field h
+  have q := (succ_inj e).symm
+  have l : lt (J D (num 1) x) (S y) := by rw [q]; exact lt_succ_self _
+  exact (sameAction D C (le_refl _) (succ_le_of_lt p) l).trans q
 
 theorem scaleRoom (h : le (num 32) (P i)) (p : lt (num 0) b)
     (e : s = S (J C (num 1) (mul (P i) b))) :

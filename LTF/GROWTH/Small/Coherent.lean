@@ -1,4 +1,5 @@
-import LTF.GROWTH.Small.Distance
+import LTF.GROWTH.Small.Factor
+import LTF.GROWTH.Small.Span
 
 /-! The projected entries from two distinct certificates agree. This
 is the uniqueness argument for a finite table, run inside the model. -/
