@@ -4,12 +4,12 @@ namespace LTF.B.FromTape.Translate.Language
 open LTF.A.Model
 variable {M : Type} [Ops M] [IsPA M] {h x y : M}
 
-theorem bottom (h : M) : Formula (node 10 (num 0) (num 0)) h :=
+theorem bottom (h : M) : Formula (A.Model.node 10 (num 0) (num 0)) h :=
   ⟨Source.negS (Source.allS h (Source.equal h h)),Sequence.emit gateMono
     (.inr (.inl ⟨_,_,_,rfl,.inl ⟨rfl,rfl⟩⟩))⟩
 
 theorem atomic (a : Term x h) (b : Term y h) {k : Nat} (d : k = 6 ∨ k = 7) :
-    Formula (node k x y) h := by
+    Formula (A.Model.node k x y) h := by
   obtain ⟨g,v⟩ := a h (lt_irrefl _)
   obtain ⟨u,w⟩ := b (S h) (fun z => lt_irrefl h (lt_trans (lt_succ_self _) z))
   rcases d with rfl|rfl
@@ -19,7 +19,7 @@ theorem atomic (a : Term x h) (b : Term y h) {k : Nat} (d : k = 6 ∨ k = 7) :
     (.inr (.inl ⟨_,_,_,rfl,.inr ⟨x,y,g,u,.inl ⟨.inl rfl,.inr rfl,.inr ⟨rfl,rfl⟩⟩⟩⟩))⟩
 
 theorem connective (a : Formula x h) (b : Formula y h) {k : Nat} (d : k = 8 ∨ k = 9) :
-    Formula (node k x y) h := by
+    Formula (A.Model.node k x y) h := by
   obtain ⟨g,v⟩ := a
   obtain ⟨u,w⟩ := b
   rcases d with rfl|rfl
@@ -29,7 +29,7 @@ theorem connective (a : Formula x h) (b : Formula y h) {k : Nat} (d : k = 8 ∨ 
     ⟨_,_,_,rfl,.inr ⟨x,y,g,u,.inr (.inl ⟨.inl rfl,.inr rfl,.inr ⟨rfl,rfl⟩⟩)⟩⟩))⟩
 
 theorem bounded (a : Term x h) (b : Formula y (S h)) {k : Nat} (d : k = 11 ∨ k = 12) :
-    Formula (node k x y) h := by
+    Formula (A.Model.node k x y) h := by
   obtain ⟨g,v⟩ := a (S h) (fun z => lt_irrefl h (lt_trans (lt_succ_self _) z))
   obtain ⟨u,w⟩ := b
   rcases d with rfl|rfl
@@ -39,7 +39,7 @@ theorem bounded (a : Term x h) (b : Formula y (S h)) {k : Nat} (d : k = 11 ∨ k
     ⟨_,_,_,rfl,.inr ⟨x,y,g,u,.inr (.inr ⟨.inl rfl,.inr rfl,.inr ⟨rfl,rfl⟩⟩)⟩⟩))⟩
 
 theorem unbounded (a : Formula x (S h)) {k : Nat} (d : k = 13 ∨ k = 14) :
-    Formula (node k (num 0) x) h := by
+    Formula (A.Model.node k (num 0) x) h := by
   obtain ⟨g,v⟩ := a
   rcases d with rfl|rfl
   · exact ⟨Source.allS h (Source.impS (Graph.natZ h (S h)) g),

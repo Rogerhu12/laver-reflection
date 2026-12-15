@@ -80,7 +80,7 @@ theorem inputTape (ρ : Fin 2 → M) {t : T} (ht : Sequence.Stable 2 t) :
     refine ⟨pair b (pair l c),b,l,c,rfl,hb,hc,last,?_⟩
     intro i hi
     obtain ⟨r,v,st⟩ := rows i hi
-    exact ⟨r,v,(inputRow (Sequence.stack (ext d ρ) b l c i r)).mpr st⟩
+    exact ⟨r,v,(inputRow (Sequence.stack (ext (pair b (pair l c)) ρ) b l c i r)).mpr st⟩
 
 def WellTerm (t h : M) := Sequence.Prov Input (H.pack 0 [h,t])
 def WellForm (p h : M) := Sequence.Prov Input (H.pack 1 [h,p])

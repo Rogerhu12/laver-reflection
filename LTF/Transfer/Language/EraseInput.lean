@@ -56,7 +56,7 @@ theorem wellFormDef : Definable₂ (WellForm (M := M)) := by
 variable [IsPA M] {h x y : M}
 
 private theorem arithmeticInput (a : WellTerm x h) (b : WellTerm y h)
-    {k : Nat} (d : k = 3 ∨ k = 4 ∨ k = 5) : WellTerm (node k x y) h := by
+    {k : Nat} (d : k = 3 ∨ k = 4 ∨ k = 5) : WellTerm (A.Model.node k x y) h := by
   refine Sequence.emitTwo inputMono a b (.inl ⟨h,_,rfl,.inr (.inr (.inr
     ⟨x,y,.inl rfl,.inr rfl,?_⟩))⟩)
   rcases d with rfl|rfl|rfl
@@ -87,7 +87,7 @@ theorem wellRules : Grammar.Rules (WellTerm (M := M)) WellForm where
     (.inr ⟨h,_,rfl,.inr (.inl ⟨x,y,.inr (.inr ⟨.inl rfl,.inr rfl,.inr rfl⟩)⟩)⟩)
 
 theorem wellBinder (a : WellForm x (S h)) {k : Nat} (d : k = 13 ∨ k = 14) :
-    WellForm (node k (num 0) x) h := by
+    WellForm (A.Model.node k (num 0) x) h := by
   refine Sequence.emitOne inputMono a (.inr ⟨h,_,rfl,.inr (.inr ⟨x,rfl,?_⟩)⟩)
   rcases d with rfl|rfl
   · exact .inl rfl

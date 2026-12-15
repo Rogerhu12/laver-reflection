@@ -34,7 +34,7 @@ theorem termDef : Definable₂ (Term (M := M)) := by
   unfold Definable₂ Term
   apply dp_all
   apply dp_imp
-  · exact dp_not (dp_lt (dt_var 0) (dt_var 1))
+  · exact dp_not (dp_lt (dt_var 0) (dt_var 2))
   apply dp_ex
   exact app₁ gateDef (dt_pair (dt_const (num 0)) (dt_pair (dt_var 3)
     (dt_pair (dt_var 2) (dt_pair (dt_var 1) (dt_pair (dt_var 0) (dt_const (num 0)))))))
@@ -50,24 +50,24 @@ variable [IsPA M] {h t x y : M}
 private theorem more {z : M} (a : ¬ lt z h) : ¬ lt (S z) h :=
   fun l => a (lt_trans (lt_succ_self _) l)
 
-theorem variableTerm (a : lt x h) : Term (node 0 x (num 0)) h := by
+theorem variableTerm (a : lt x h) : Term (A.Model.node 0 x (num 0)) h := by
   intro z l
   obtain ⟨j,e⟩ := lt_iff_add.mp a
   refine ⟨Source.equal z j,Sequence.emit gateMono (.inl ⟨_,_,_,_,rfl,l,.inl ⟨x,j,rfl,?_,rfl⟩⟩)⟩
   rw [e,add_succ]
 
-theorem zeroTerm (h : M) : Term (node 1 (num 0) (num 0)) h := by
+theorem zeroTerm (h : M) : Term (A.Model.node 1 (num 0) (num 0)) h := by
   intro z l
   exact ⟨emptyAt z,Sequence.emit gateMono (.inl ⟨_,_,_,_,rfl,l,.inr (.inl ⟨rfl,rfl⟩)⟩)⟩
 
-theorem nextTerm (a : Term t h) : Term (node 2 t (num 0)) h := by
+theorem nextTerm (a : Term t h) : Term (A.Model.node 2 t (num 0)) h := by
   intro z l
   obtain ⟨g,v⟩ := a (S z) (more l)
   exact ⟨Graph.nextValue z g,Sequence.emitOne gateMono v
     (.inl ⟨_,_,_,_,rfl,l,.inr (.inr (.inl ⟨t,g,rfl,rfl,rfl⟩))⟩)⟩
 
 theorem binaryTerm (a : Term x h) (b : Term y h) {k : Nat} (d : k = 3 ∨ k = 4 ∨ k = 5) :
-    Term (node k x y) h := by
+    Term (A.Model.node k x y) h := by
   intro z l
   obtain ⟨g,v⟩ := a (S z) (more l)
   obtain ⟨u,w⟩ := b (S (S z)) (more (more l))
