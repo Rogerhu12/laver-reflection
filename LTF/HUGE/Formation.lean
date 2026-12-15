@@ -41,7 +41,7 @@ theorem makeSelf (g : Replace (refs (Prov (row I))) p x x p) :
     Prov (row I) (H.pack 2 [p,x,x,p]) :=
   close (finite I) (.inl (.inr (.inr (.inl ⟨_,_,_,_,rfl,g⟩))))
 
-omit [IsPA M] in
+omit [IsPA M] [Ops M] in
 private theorem unchanged (x y : M) : Change x x y y := by
   by_cases e : y = x
   · exact .inl ⟨e,e⟩

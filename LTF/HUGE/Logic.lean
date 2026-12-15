@@ -36,6 +36,7 @@ inductive Local (I : SchemeData M) : List M → M → Prop where
 namespace Local
 variable {Γ Δ : List M}
 
+omit [IsPA M] in
 theorem form (p : Local I Γ a) : Typed I a := by
   induction p with
   | leaf h _ => exact h
@@ -43,6 +44,7 @@ theorem form (p : Local I Γ a) : Typed I a := by
   | weak _ _ ih => exact ih
   | mp h _ _ _ _ => exact h
 
+omit [IsPA M] in
 theorem app (f : Local I Γ (impS a b)) (p : Local I Γ a) (w : Typed I b) :
     Local I Γ b := .mp w f p
 
