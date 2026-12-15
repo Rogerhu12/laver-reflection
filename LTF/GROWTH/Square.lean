@@ -19,7 +19,6 @@ theorem square (m : M) : size (S m) = mul (size m) (size m) := by
 
 theorem base : size (num 0 : M) = num 2 := by
   rw [size,pow_zero,← num_pow]
-  rfl
 
 theorem above (m : M) : lt m (size m) :=
   lt_trans (lt_two_pow_self _) (lt_two_pow_self _)

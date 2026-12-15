@@ -129,6 +129,14 @@ distinguished slots when returning to the original parameter list.
 [Evaluate.lean](../GROWTH/Evaluate.lean) preserves all prior answers
 when truncating the evaluation trace at the true bit.
 
+[Square.lean](../GROWTH/Square.lean) and [Select.lean](../GROWTH/Select.lean)
+work in any model of PA. For a fixed positive b and an edge cost d, take
+W at least 32, b and d. For each k at least 2 + W²b, the largest scale
+N = 2^(2^m) satisfying Nb + 2 ≤ k has kd ≤ 2^N. The level q(Nb + 1)
+is strictly below q(k). [Room.lean](../GROWTH/Room.lean) uses this
+choice to reduce the small trial problem to a construction at these
+special levels. The construction of the rows and columns is still open.
+
 ## Verification
 
 Branch builds check compilation. Integration must additionally check joint
