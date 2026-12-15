@@ -13,8 +13,9 @@ variable {M : Type} [Ops M] [IsPA M]
 open LTF.B.HeadCheck LTF.B.Raw.ZACode
 open LTF.TOP2.Branch (base)
 
-theorem programDef (a : B.Raw.A) : Definable₂ (program (M := M) a) :=
-  app₂ (LTF.RULES.RawRec.runDef a) (dt_pair (dt_var 1) (dt_var 0)) (dt_const (num 1))
+theorem programDef (a : B.Raw.A) : Definable₂ (program (M := M) a) := by
+  unfold Definable₂ program
+  exact app₂ (R := Runs a) (LTF.RULES.RawRec.runDef a) (dt_pair (dt_var 1) (dt_var 0)) (dt_const (num 1))
 
 theorem sourceDef : Definable₂ (Source (M := M)) :=
   dp_or (programDef (fixed .empty)) (dp_or (programDef (fixed .pair))
