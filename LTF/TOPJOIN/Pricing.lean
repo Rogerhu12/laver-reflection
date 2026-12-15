@@ -20,7 +20,8 @@ theorem installOver (low : lt i d) (slot : lt x d) (fit : Fits e x)
     ∃ y, Pinned.alter (Env.edit p d) x w y ∧ over f y = o := by
   obtain ⟨z,a,t⟩ := install (w := w.point) (z := o.point) low slot fit assign edit.2
   have col : z.col = image T w.src (L.col z.time) := by rw [← a.2.1,← a.1,w.col]
-  exact ⟨⟨z,w.src,w.row,col⟩,⟨rfl,a⟩,sameSite t edit.1⟩
+  exact ⟨⟨z,w.src,w.row,col⟩,⟨rfl,a⟩,
+    sameSite (src := over f ⟨z,w.src,w.row,col⟩) (dst := o) t edit.1⟩
 
 theorem decideAt (g : Good L (Env.edit p d) atom v d) (hd : lt d H)
     (extra : lt (S d) H) (room : le (fresh k) d) (ha : lt a k)
