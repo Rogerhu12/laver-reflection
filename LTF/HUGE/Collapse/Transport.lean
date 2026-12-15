@@ -27,7 +27,7 @@ variable (E : Inverse r e V M W)
 include E
 
 theorem wide (p : MapsTo r t n M) : MapsTo r t n W :=
-  ⟨p.1,p.2.1,fun i y h => E.sub y (value p h)⟩
+  ⟨p.1,p.2.1,fun _ y h => E.sub y (value p h)⟩
 
 theorem forward (p : MapsTo r s n V) : ∃ t, MapsTo r t n M ∧ Correspond r e s t := by
   let R := fun i y => ∃ x, Reads r s i x ∧ Reads r e x y
