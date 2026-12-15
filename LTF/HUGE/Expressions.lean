@@ -18,15 +18,24 @@ def E : Fm := body
 def Hn : Fm := (syntaxKit.hugeScheme (n := N 0) () (N 1)).val
 def AC : Fm := (syntaxKit.axiomChoice (N 0)).val
 
-theorem eCode : E.code = (embeddings : SchemeData Nat).body :=
-  (embedding_num (M := Nat)).symm
+structure Coded (a : Fm) (k : Nat) : Prop where
+  eq : a.code = k
 
-theorem hCode : Hn.code = (measures : SchemeData Nat).body :=
-  (syntaxKit.hugeScheme (n := N 0) () (N 1)).property.trans
-    (read_correct (M := Nat) _).symm
+theorem template {p : LaverReflection.Z} (s : Exact p) (i : LaverReflection.T) :
+    Coded (s i).val (closedCode (p i)) := by
+  refine ⟨(s i).property.trans ?_⟩
+  exact (read_correct (M := Nat) (p i 0)).symm
 
-theorem choiceCode : AC.code = (ac : Nat) :=
-  (syntaxKit.axiomChoice (N 0)).property.trans (read_correct (M := Nat) _).symm
+private theorem eExact : Coded E (embeddings : SchemeData Nat).body :=
+  template embeddingFormula (N 1)
+private theorem hExact : Coded Hn (measures : SchemeData Nat).body :=
+  template (p := huge (N 0)) (syntaxKit.hugeScheme (n := N 0) ()) (N 1)
+private theorem acExact : Coded AC ac :=
+  template (p := Transfer.choiceZ) syntaxKit.axiomChoice (N 0)
+
+theorem eCode : E.code = (embeddings : SchemeData Nat).body := eExact.eq
+theorem hCode : Hn.code = (measures : SchemeData Nat).body := hExact.eq
+theorem choiceCode : AC.code = (ac : Nat) := acExact.eq
 
 def succ (y x : Nat) : Fm :=
   .all 2 (iffF (.mem 2 x) (orF (.mem 2 y) (.eq 2 y)))
@@ -40,9 +49,15 @@ theorem impCode (a b : Fm) : (Fm.imp a b).code = impS a.code b.code := rfl
 theorem negCode (a : Fm) : (Fm.neg a).code = negS a.code := rfl
 theorem allCode (x : Nat) (a : Fm) : (Fm.all x a).code = allS x a.code := rfl
 theorem andCode (a b : Fm) : (andF a b).code = andS a.code b.code := rfl
-theorem beforeCode (x y : Nat) (a : Fm) :
-    (before x y a).code = previous x y a.code := rfl
+theorem exCode (x : Nat) (a : Fm) : (exF x a).code = exS x a.code := rfl
+theorem iffCode (a b : Fm) : (iffF a b).code = iffS a.code b.code := by
+  rw [iffF,andCode,impCode,impCode] <;> rfl
+theorem eqCode (x y : Nat) : (Fm.eq x y).code = equal x y := rfl
+theorem memCode (x y : Nat) : (Fm.mem x y).code = member x y := rfl
 theorem succCode (y x : Nat) : (succ y x).code = succAt y x := rfl
+theorem beforeCode (x y : Nat) (a : Fm) :
+    (before x y a).code = previous x y a.code := by
+  rw [before,exCode,andCode,succCode] <;> rfl
 
 theorem seedCode : seedClaim.code = (seedFormula : Nat) := by
   rw [seedClaim,impCode,impCode,succCode,eCode,hCode] <;> rfl
