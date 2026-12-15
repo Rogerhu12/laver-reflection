@@ -55,7 +55,12 @@ the two local obligations using actual numeral and well-formedness proofs.
 [Finite.lean](Finite.lean) joins finite premises and uses internal induction
 on the source tape. [Decode.lean](../HUGE/Decode.lean) relates both row
 tests to the same arithmetic checker interface. The mathematical proofs of
-the two local obligations remain open.
+the two local obligations remain open. [Shift.lean](../HUGE/Shift.lean)
+adds the two actual successor rows for the reverse implication and restores
+the distinguished name zero. [Closed.lean](../HUGE/Closed.lean) records
+the stronger comparison on arbitrary pure conclusions before choice
+is removed. Its inputs `E_to_H` and `H_to_E` ask for the two implication
+proofs and the well-formedness of their respective antecedents.
 
 ## Growth interface
 
