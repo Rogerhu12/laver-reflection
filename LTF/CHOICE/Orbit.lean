@@ -109,7 +109,7 @@ theorem induct {Q : X → Prop} (q : TypedPure w.mem id Q) (b : Q O.start.val)
     have t := k.containsDef B
     unfold P Definable
     apply dp_imp
-    · unfold le S
+    · unfold le
       definable
     exact t
   apply (test j h).mp

@@ -49,7 +49,7 @@ theorem masters (R : ∀ i, le i (S m) → O.Interval f i)
   have dp : Definable P := by
     unfold P Definable
     apply dp_imp
-    · unfold le S
+    · unfold le
       definable
     exact app₁ (O.masterCoded f).masterDef (dt_var 0)
   apply (O.recognizes (R (S m) (le_refl _))).mp

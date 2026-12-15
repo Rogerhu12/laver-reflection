@@ -70,7 +70,7 @@ structure Universal (F R : Predicate) : Prop where
 
 theorem Coded.universal (h : Coded F) : ∃ R : Predicate, Universal F R := by
   obtain ⟨Q,u⟩ := h.compile
-  refine ⟨universal Q,u.code.universalCode,?_,?_⟩
+  refine ⟨Syntax.universal Q,u.code.universalCode,?_,?_⟩
   · intro X r P a v H C
     exact u.sound P a v C
   intro X r P a v

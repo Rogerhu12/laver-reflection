@@ -82,7 +82,7 @@ theorem ascending (l : lt i j) (h : le j d) : w.mem (O.point i) (O.point j) := b
     unfold P Definable
     apply dp_imp (dp_lt (dt_const i) (dt_var 0))
     apply dp_imp
-    · unfold le S
+    · unfold le
       definable
     exact t
   apply (test j h).mp

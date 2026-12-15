@@ -75,7 +75,7 @@ theorem testFormula (D : Network P) (A : Parameters X) {R : X → X → Quad X �
       (.both (TypedPure.reads (.param A.sizes) j (.wk (.wk .top)))
         (.both (TypedPure.reads (.param A.keys) j (.wk .top))
           (.both (TypedPure.reads (.param A.allowed) j .top) ?_))))
-  exact dp (f := fun z => (n z.2.2.2.2.2,z.1,z.2.1,z.2.2.1)) b g
+  exact dp (Δ := X × X × X × X × X × Δ) (f := fun z : X × X × X × X × X × Δ => (n z.2.2.2.2.2,z.1,z.2.1,z.2.2.1)) b g
     ⟨v,.top,.wk .top,.wk (.wk .top)⟩
 
 end Stock

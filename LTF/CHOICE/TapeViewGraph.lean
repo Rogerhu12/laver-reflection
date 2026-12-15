@@ -1,4 +1,5 @@
 import LTF.CHOICE.Scope
+import LTF.CHOICE.Vaught
 import LTF.CHOICE.TapeViewTruth
 import LTF.CHOICE.CollapseNames
 

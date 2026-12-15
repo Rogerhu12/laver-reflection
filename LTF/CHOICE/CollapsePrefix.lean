@@ -38,14 +38,14 @@ theorem oldStage (h : Resident B δ R p.inc) (m : s a δ)
 theorem stable (h : Resident B δ R p.inc) (m : s a δ) (ord : Ordinal s δ)
     (hit : p.Captures (B.stage a)) : Stable B R a ∧ SizeBelow s (B.stage a) δ := by
   obtain ⟨d,md,short,V,b,f,e,l,k⟩ := hit
-  have low : s (p.inc d) δ := p.eq ▸ (p.initial.edge _ _).mp md
+  have low : s (p.inc d) δ := Eq.mp (congrArg (s (p.inc d)) p.eq) ((p.initial.edge _ _).mp md)
   exact h.subsets p.initial p.A short m e l low ord k
 
 theorem bounded {d : p.X} (md : p.r d p.top)
     (short : Recovers p.r s p.inc d) (m : s a (p.inc d)) : RegularOn s a δ := by
   obtain ⟨b,mb,rfl⟩ := (initialTrace p.initial _ _).mp m
-  rw [← p.eq]
-  exact terminalRegular p.initial short mb (p.reg.limit.1.1 d md b mb) p.reg
+  exact Eq.mp (congrArg (RegularOn s (p.inc b)) p.eq)
+    (terminalRegular p.initial short mb (p.reg.limit.1.1 d md b mb) p.reg)
 
 end StageModel
 #print axioms StageModel.stable
