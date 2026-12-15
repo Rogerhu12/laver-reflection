@@ -96,7 +96,7 @@ private theorem transition (ρ : Fin 12 → M) :
     E ρ (Machine.step (slot 4) (slot 5) (slot 6) (slot 7) (slot 9) (slot 10) (slot 11)) ↔
       step (ρ 7) (ρ 6) (ρ 5) (ρ 4) (ρ 2) (ρ 1) (ρ 0) := by
   simp only [Machine.step,Machine.fetch,Machine.instruction,Machine.untouched,
-    Machine.action,Machine.pc,Machine.reg,eq,less,both,either,imp,neg,ex,every,digit]
+    Machine.action,Machine.pc,Machine.reg,eq,both,either,imp,neg,ex,every,digit]
   rfl
 
 private theorem steps (ρ : Fin 11 → M) :
@@ -111,8 +111,17 @@ theorem checked (e x c z : M) :
     sat (ext z (ext c (ext x (ext e Fin.elim0)))) Machine.verifier.toForm ↔ Run e x c z := by
   change E (ext z (ext c (ext x (ext e Fin.elim0))))
     (Machine.run (slot 0) (slot 1) (slot 2) (slot 3)) ↔ _
-  simp only [Machine.run,ex,both,header,steps]
-  rfl
+  simp only [Machine.run,ex,both,Run]
+  refine exists_congr fun R => and_congr Iff.rfl ?_
+  refine exists_congr fun n => and_congr Iff.rfl ?_
+  refine exists_congr fun b => and_congr Iff.rfl ?_
+  refine exists_congr fun D => and_congr Iff.rfl ?_
+  let ρ := ext D (ext b (ext n (ext R (ext z (ext c (ext x (ext e Fin.elim0)))))))
+  refine and_congr (header ρ) ?_
+  refine exists_congr fun t => and_congr Iff.rfl ?_
+  refine exists_congr fun u => and_congr Iff.rfl ?_
+  refine exists_congr fun C => and_congr Iff.rfl ?_
+  exact steps (ext C (ext u (ext t ρ)))
 
 theorem output_lt [IsPA M] {e x c z : M} (h : Run e x c z) : lt z c := by
   obtain ⟨R,_,n,_,b,_,D,_,_,t,_,u,hu,C,_,hist⟩ := h

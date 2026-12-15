@@ -255,7 +255,7 @@ theorem read_value (e : Fin 9 → M) :
         ValRow (Seen (V e (slot 4)) (V e (slot 6)) (V e (slot 7))) h t z f := by
   simp only [valueRule, row₄, LaverReflection.two, three, four, references, someLt, digit, m_ex, m_and,
     m_or, m_no, m_eq, m_lt, LaverReflection.zeroCode, LaverReflection.succCode, v_tag, List.map_cons, List.map_nil,
-    v_node, v_num, v_plus, v_inc, v_equal, v_member, v_neg, v_imp, v_all, v_and, v_ex,
+    v_node, v_num, v_plus, v_inc, v_equal, v_and, v_ex,
     v_empty, v_succ, v_add, v_mul, v_pow] <;> rfl
 
 theorem read_matrix (e : Fin 9 → M) :
