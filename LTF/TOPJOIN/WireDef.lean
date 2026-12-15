@@ -50,9 +50,11 @@ theorem wiredAt_iff (w : Site c.series (finite g p) d) :
     WiredAt c g p d f (four i i₀ i₁ i₂) (code w) ↔ Wired f i i₀ i₁ i₂ w := by
   constructor
   · rintro ⟨t,t₀,t₁,t₂,j,u,e,x,y,a₀,a₁,a₂,V,E,q,b,i₃,i₄,i₅,i₆,i₇,i₈,⟨_,m⟩,rest⟩
-    obtain ⟨rfl,q⟩ := pair_inj q
-    obtain ⟨rfl,q⟩ := pair_inj q
-    obtain ⟨rfl,rfl⟩ := pair_inj q
+    unfold four at q
+    obtain ⟨h₀,h₁⟩ := pair_inj q
+    obtain ⟨h₂,h₃⟩ := pair_inj h₁
+    obtain ⟨h₄,h₅⟩ := pair_inj h₃
+    subst t t₀ t₁ t₂
     obtain ⟨rfl,rfl,rfl⟩ := (inputAt w).mp b
     exact ⟨x,y,a₀,a₁,a₂,V,E,i₃,i₄,i₅,i₆,i₇,i₈,m,rest⟩
   rintro ⟨x,y,a₀,a₁,a₂,V,E,i₃,i₄,i₅,i₆,i₇,i₈,m,rest⟩

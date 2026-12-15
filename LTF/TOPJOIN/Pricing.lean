@@ -40,7 +40,7 @@ theorem decideAt (g : Good L (Env.edit p d) atom v d) (hd : lt d H)
   have low := lowCode ha room
   apply Classical.byContradiction
   intro absent
-  by_cases bd : Binder q
+  by_cases bd : LTF.DESCENT.Trial.Binder q
   · obtain ⟨i,c,rfl⟩ := bd
     have atX := lt_of_lt_of_le (freshIncreases ha) room
     obtain ⟨K,U⟩ := Pinned.universal (i := i) (a := c) g hd low
