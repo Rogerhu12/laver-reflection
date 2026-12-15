@@ -92,13 +92,13 @@ theorem single (p : M) : ∀ h q q', Answer h p q → Answer h p q' → q = q' :
   intro t ih i f f' a b
   obtain ⟨k,x,y,e,v⟩ := formHead a
   obtain ⟨k',x',y',e',w⟩ := formHead b
-  obtain ⟨rfl,rfl,rfl⟩ := node_inj (e.trans e'.symm)
+  obtain ⟨rfl,rfl,rfl⟩ := LTF.A.Model.node_inj (e.trans e'.symm)
   subst t
-  exact formAgree v w (ih _ (node_left ..)) (ih _ (node_right ..))
+  exact formAgree v w (ih _ (LTF.A.Model.node_left ..)) (ih _ (LTF.A.Model.node_right ..))
 
 theorem noBlock (a : Answer h (A.Model.node 15 x y) q) : False := by
   obtain ⟨k,u,v,e,b⟩ := formHead a
-  have d : 15 = k := (node_inj e).1
+  have d : 15 = k := (LTF.A.Model.node_inj e).1
   subst k
   cases b
 

@@ -34,9 +34,9 @@ private theorem determinedDef (h : M) : Definable (Determined h) := by
 
 variable [IsPA M]
 
-private theorem termHead (a : ValueAt h t z f) :
+private theorem termHead (line : ValueAt h t z f) :
     ∃ k x y, t = A.Model.node k x y ∧ TermHead h z x y k f := by
-  rcases valueRow a with ⟨i,j,e,s,rfl⟩ | ⟨e,rfl⟩ | ⟨u,g,e,v,rfl⟩ |
+  rcases valueRow line with ⟨i,j,e,s,rfl⟩ | ⟨e,rfl⟩ | ⟨u,g,e,v,rfl⟩ |
     ⟨u,v,g,l,a,b,⟨e,rfl⟩ | ⟨e,rfl⟩ | ⟨e,rfl⟩⟩
   · exact ⟨0,i,num 0,e,.lookup j s⟩
   · exact ⟨1,num 0,num 0,e,.zero⟩
@@ -71,9 +71,9 @@ theorem ValueAt.unique (a : ValueAt h t z f) (b : ValueAt h t z f') : f = f' := 
   intro u ih i g g' p q
   obtain ⟨k,x,y,e,v⟩ := termHead p
   obtain ⟨k',x',y',e',w⟩ := termHead q
-  obtain ⟨rfl,rfl,rfl⟩ := node_inj (e.trans e'.symm)
+  obtain ⟨rfl,rfl,rfl⟩ := LTF.A.Model.node_inj (e.trans e'.symm)
   subst u
-  exact termAgree v w (ih _ (node_left ..)) (ih _ (node_right ..))
+  exact termAgree v w (ih _ (LTF.A.Model.node_left ..)) (ih _ (LTF.A.Model.node_right ..))
 
 #print axioms ValueAt.unique
 end LTF.B.FromTape.Translate.Language.Decode
