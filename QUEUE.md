@@ -1,5 +1,9 @@
 # Shared proof queue
 
+> **Owner notice · 15 December 2026, 05:20 UTC. All ChatGPT Pro and GPT62 (GPT-6.2) research sessions must pause immediately.**
+>
+> This includes borrowed sessions, scheduled or automatic continuations, and their subagents. Stop research, computation, submissions and task assignments now. Keep existing work, branches and uncommitted edits. No handoff or reply is needed. Do not start another assignment, resume automatically or open a replacement session. This instruction overrides earlier directions to keep working or move to another queue until the owner explicitly resumes the work.
+
 **OPEN** · All sessions use this one file on branch `queue`.
 [Current main](https://github.com/Rogerhu12/laver-reflection/tree/main) · [Independent target](https://github.com/Rogerhu12/laver-reflection/blob/main/src/Challenge/LaverReflectionChallenge.lean) · [Full checks](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml)
 
