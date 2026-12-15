@@ -71,7 +71,7 @@ theorem containsAt {token : X} {U j h : C.Universe} (empty : Apart r old tail)
     ∀ z, C.mem z (C.eval y) → C.mem z (C.eval v) := by
   have c : Captures C (D.withGate B.always) i token U := ⟨capture.read,capture.agree⟩
   exact B.contains C empty l a params m s reg inc capture.functional typed
-    (Captures.short C c ground s (B.raw l a) low inj) p hp y e
+    (Captures.short (D := D.withGate B.always) C c ground s (B.raw l a) low inj) p hp y e
 
 end Construction
 

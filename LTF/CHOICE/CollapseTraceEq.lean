@@ -30,7 +30,7 @@ theorem traceEq (I : Initial r s inc) (g : FilterSet P H s inc F) (U : X) :
   have d : Formula₃ r (fun p a b => P.Equates p a b) := by
     intro Γ instScope p a b hp ha hb
     exact P.pureEquates hp ha hb
-  obtain ⟨c,h⟩ := localRelation C.rows C.sep d P.base U
+  obtain ⟨c,h⟩ := localRelation C.rows C.sep (R := fun p a b => P.Equates p a b) d P.base U
   let R := fun x y => ∃ p, s p F ∧ Cell s (inc c) p x y
   refine ⟨R,?_,?_⟩
   · intro Γ instScope x y hx hy
@@ -58,7 +58,7 @@ theorem nameInduction (I : Initial r s inc) (D : Base s)
   intro x mx
   apply Classical.byContradiction
   intro no
-  obtain ⟨z,⟨m,n⟩,first⟩ := nameMinimum D.rows D.sep D.foundation bad
+  obtain ⟨z,⟨m,n⟩,first⟩ := nameMinimum (Q := fun y => s y (inc U) ∧ ¬ V y) D.rows D.sep D.foundation bad
     ⟨inc x,(I.edge _ _).mp mx,fun k => no ((trace x mx).mp k)⟩
   obtain ⟨u,mu,rfl⟩ := (initialTrace I U z).mp m
   apply n

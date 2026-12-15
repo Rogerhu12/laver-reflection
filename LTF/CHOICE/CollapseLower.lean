@@ -46,7 +46,7 @@ theorem allCovered (h : Levels r d V F) (lim : Limit r d) (tab : C.Table B V T)
   intro i mi
   apply Classical.byContradiction
   intro no
-  obtain ⟨j,mj,bad,first⟩ := S.least dp reg.limit.1 ⟨i,mi,no⟩
+  obtain ⟨j,mj,bad,first⟩ := S.least dp reg.limit.1.1 ⟨i,mi,no⟩
   have prior : ∀ k, C.mem k j → ∃ b, C.mem b D ∧ Covered C.mem W T J k b :=
     fun k mk => Classical.byContradiction (first k mk)
   obtain ⟨b,mb,u⟩ := (reg.bound j mj).uniform S reg.limit.1 (coveredDef _ W T J) prior

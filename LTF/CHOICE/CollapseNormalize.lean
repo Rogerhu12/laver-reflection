@@ -34,8 +34,9 @@ theorem spec (B : Base r) (A x : X) : Result r A x (clean B A x) :=
 theorem cleanDef (B : Base r) (A : X) : Formula r (fun x y => clean B A x = y) := by
   have h (x y : X) : clean B A x = y ↔ Result r A x y :=
     ⟨fun e => e ▸ spec B A x,fun m => (spec B A x).unique B m⟩
+  intro Γ instScope x y hx hy
   simp only [h]
-  exact resultFormula r A
+  exact resultFormula r A hx hy
 
 theorem cleanUp (I : Initial r s i) (B : Base r) (D : Base s) (A x : X) :
     i (clean B A x) = clean D (i A) (i x) :=

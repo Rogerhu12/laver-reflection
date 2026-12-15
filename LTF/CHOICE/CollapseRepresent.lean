@@ -50,7 +50,7 @@ variable {X : Type} {r : X → X → Prop} {P : LTF.CHOICE.Poset r} {H : P.Cond 
 theorem nameValues (U : X) :
     ∃ T, ∀ i y, Reads C.mem T i y ↔
       ∃ a, r a U ∧ C.check B a = i ∧ C.eval a = y := by
-  obtain ⟨b,cover⟩ := B.collect _ (P.checkDef B) U
+  obtain ⟨b,cover⟩ := B.collect (fun x y => P.checkName B x = y) (P.checkDef B) U
   obtain ⟨t,mb,mu,cl⟩ := B.rows.common b U
   let R := fun (_ i y : X) => r y U ∧ P.checkName B y = i
   have dp : Formula₃ r R := by
@@ -60,7 +60,7 @@ theorem nameValues (U : X) :
     rintro _ i y ⟨my,rfl⟩
     obtain ⟨a,ma,rfl⟩ := cover y my ⟨_,rfl⟩
     exact ⟨cl _ mb _ ma,cl _ mu _ my⟩
-  obtain ⟨T,read⟩ := Lift.relationName C B.toSets dp t low
+  obtain ⟨T,read⟩ := Lift.relationName C B.toSets (R := R) dp t low
   refine ⟨T,?_⟩
   intro i y
   apply (read _ _).trans

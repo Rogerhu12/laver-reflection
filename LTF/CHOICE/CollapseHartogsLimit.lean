@@ -10,7 +10,7 @@ theorem subset (S : Sets r) (s : Sub r a b) : ∃ f, Injects r f a b := by
   have p : Formula r (fun x y => x = y) := by
     intro Γ instScope x y hx hy
     exact .eq hx hy
-  obtain ⟨f,m,h⟩ := S.collect (a := a) (b := b) p
+  obtain ⟨f,m,h⟩ := S.collect (P := fun x y => x = y) (a := a) (b := b) p
     (fun x mx => ⟨x,s x mx,rfl⟩) (fun _ _ _ _ _ _ e q => e.symm.trans q)
   exact ⟨f,m,fun x y z e k => ((h _ _).mp e).2.2.trans ((h _ _).mp k).2.2.symm⟩
 
@@ -23,7 +23,7 @@ theorem limit (B : Base r) (lim : Limit r b) :
       apply e
       exact subset B.toSets (by rw [eq]; exact fun _ t => t)
     · exact k
-    exact (e (subset B.toSets (lim.1 _ k))).elim
+    exact (e (subset B.toSets (lim.1.1 _ k))).elim
   refine ⟨d,⟨ord,fun h => h b m,?_⟩,m,e,l⟩
   intro i mi
   apply Classical.byContradiction
@@ -31,7 +31,7 @@ theorem limit (B : Base r) (lim : Limit r b) :
   have eq : d = B.succ i := by
     apply B.ext
     intro j
-    apply Iff.trans _ (B.next i j).symm
+    refine Iff.trans ?_ (B.next i j).symm
     constructor
     · intro mj
       exact (ord.2.2 j i mj mi).elim Or.inr

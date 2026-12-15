@@ -85,7 +85,7 @@ theorem existsResult (B : Base r) (F x : X) : ∃ y, Result r F x y := by
     exact resultFormula r F (.wk hu) .top
   apply Classical.byContradiction
   intro no
-  obtain ⟨a,n,prev⟩ := nameMinimum B.rows B.sep B.foundation dp ⟨x,no⟩
+  obtain ⟨a,n,prev⟩ := nameMinimum (Q := fun u => ¬ ∃ v, Result r F u v) B.rows B.sep B.foundation dp ⟨x,no⟩
   obtain ⟨f,d,q⟩ := gather B (x := a) (F := F)
     (fun u p e => Classical.byContradiction (prev u p e))
   exact n (appendResult B d q)

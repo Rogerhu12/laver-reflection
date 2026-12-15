@@ -11,7 +11,7 @@ include B
 theorem nextExists (x : X) : ∃ y, Next r x y := by
   obtain ⟨p,h⟩ := B.rows.two x x
   obtain ⟨y,k⟩ := B.rows.join x p
-  exact ⟨y,fun z => (k z).trans (or_congr Iff.rfl ((h z).trans or_self))⟩
+  exact ⟨y,fun z => (k z).trans (or_congr Iff.rfl ((h z).trans ⟨fun a => a.elim id id,Or.inl⟩))⟩
 
 theorem appendFunction (h : FunctionOn r f x) (step : Next r x y) (v : X) :
     ∃ g, FunctionOn r g y ∧ Reads r g x v ∧ ∀ i w, Reads r f i w → Reads r g i w := by

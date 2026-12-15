@@ -13,7 +13,7 @@ theorem canonicalExists (P : Poset r) (B : Base r) (rich : Lift.Rich r) (γ : X)
     ∃ n, Canonical r P.base P.graph γ n := by
   obtain ⟨U,h⟩ := B.collect _ (decisionFormula r P.base P.graph γ) P.base
   obtain ⟨V,l⟩ := B.union U
-  obtain ⟨A,k⟩ := B.collect _ (P.checkDef B) V
+  obtain ⟨A,k⟩ := B.collect (fun x y => P.checkName B x = y) (P.checkDef B) V
   obtain ⟨T,t,m,cl⟩ := B.rows.common A P.base
   obtain ⟨D,cover⟩ := B.rows.box T
   obtain ⟨n,e⟩ := B.sep _ (entryPure r P.base P.graph γ) D

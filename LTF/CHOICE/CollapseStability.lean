@@ -56,7 +56,7 @@ theorem stable (a : Y) (ma : s a δ) : ∃ b, s b δ ∧ Stable B (M b) a := by
     exact .both (.mem .top (.param δ)) (stableDef B u.pure (.wk .root) .top)
   apply Classical.byContradiction
   intro no
-  obtain ⟨j,mj,bad,first⟩ := B.toSets.least dp reg.limit.1 ⟨a,ma,no⟩
+  obtain ⟨j,mj,bad,first⟩ := B.toSets.least dp reg.limit.1.1 ⟨a,ma,no⟩
   obtain ⟨b,mb,h,_⟩ := u.step reg mj (fun k e => Classical.byContradiction (first k e))
   exact bad ⟨b,mb,h⟩
 

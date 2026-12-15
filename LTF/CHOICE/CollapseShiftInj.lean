@@ -49,8 +49,12 @@ theorem extend (B : Base r) (lim : Limit r b) (m : Injects r f a b) :
   have one : ∀ x, r x (B.succ a) → ∀ y w, r y b → r w b → R x y → R x w → y = w := by
     rintro x _ y w _ _ (⟨eq,rfl⟩|⟨i,p,rfl⟩) (⟨eq',rfl⟩|⟨j,q,rfl⟩)
     · rfl
-    · exact (B.ir a (eq ▸ inDomain m.1 q)).elim
-    · exact (B.ir a (eq' ▸ inDomain m.1 p)).elim
+    · have mx := inDomain m.1 q
+      rw [eq] at mx
+      exact (B.ir a mx).elim
+    · have mx := inDomain m.1 p
+      rw [eq'] at mx
+      exact (B.ir a mx).elim
     exact congrArg B.succ (single m.1 p q)
   obtain ⟨g,k,l⟩ := B.toSets.collect dp hit one
   refine ⟨g,k,?_⟩

@@ -121,7 +121,10 @@ theorem growTotal (p t : M) : ∃ u, D.Grow p t u := by
   · obtain ⟨x,g⟩ := h
     refine ⟨D.put t p x,fun _ => by rwa [D.here],?_⟩
     intro i low
-    exact D.other _ _ (fun e => lt_irrefl _ (e ▸ low : lt p p))
+    apply D.other
+    intro e
+    rw [e] at low
+    exact lt_irrefl _ low
   exact ⟨t,fun e => (h e).elim,fun _ _ => rfl⟩
 
 noncomputable def book : Sequence M := sequence D.Grow D.growDef D.growTotal (num 0)

@@ -14,11 +14,11 @@ theorem checkedValue (I : Initial r s inc) (D : Base s)
     (g : FilterSet P H s inc F) (x : X) :
     val D F (inc (P.checkName B x)) = inc x := by
   obtain ⟨U,mx,cl⟩ := B.rows.cover x
-  obtain ⟨K,h⟩ := B.collect _ (P.checkDef B) U
+  obtain ⟨K,h⟩ := B.collect (fun x y => P.checkName B x = y) (P.checkDef B) U
   have dp : Formula r (fun a b => P.checkName B b = a) := by
     intro Γ instScope a b ha hb
     exact P.checkDef B hb ha
-  obtain ⟨f,_,e⟩ := B.toSets.pack dp K U
+  obtain ⟨f,_,e⟩ := B.toSets.pack (P := fun a b => P.checkName B b = a) dp K U
   have hit {a} (ma : r a U) : Reads r f (P.checkName B a) a := by
     obtain ⟨w,mw,rfl⟩ := h a ma ⟨_,rfl⟩
     exact (e _ _).mpr ⟨mw,ma,rfl⟩

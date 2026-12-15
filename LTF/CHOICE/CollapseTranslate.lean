@@ -23,7 +23,7 @@ theorem translated (S : Base s) (B : Base r) (I : Initial s r k)
       (∀ z, s z V → r (Trim.clean B (k A) (k z)) U) ∧
       ∀ u w, Reads r f u w ↔
         ∃ z, s z V ∧ Trim.clean B (k A) (k z) = u ∧ m z = w := by
-  obtain ⟨W,h⟩ := S.collect _ (Trim.cleanDef S A) V
+  obtain ⟨W,h⟩ := S.collect (fun x y => Trim.clean S A x = y) (Trim.cleanDef S A) V
   obtain ⟨j,mj,allow⟩ := small W
   have bound (z) (mz : s z V) : r (Trim.clean B (k A) (k z)) (k W) := by
     obtain ⟨a,ma,rfl⟩ := h z mz ⟨_,rfl⟩

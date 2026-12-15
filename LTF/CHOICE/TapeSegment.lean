@@ -13,7 +13,7 @@ def judge (p e : M) := D.Sat A x₀ (Repair.code p) e
 
 theorem judgeDef : Definable₂ (D.judge A x₀) := by
   have h (p e : M) : D.judge A x₀ p e ↔ ∃ q, Repair.code p = q ∧ D.Sat A x₀ q e :=
-    ⟨fun t => ⟨_,rfl,t⟩,fun ⟨_,g,t⟩ => g.symm ▸ t⟩
+    ⟨fun t => ⟨_,rfl,t⟩,fun ⟨q,g,t⟩ => by subst q; exact t⟩
   simp only [Definable₂,h]
   apply dp_ex
   exact dp_and (app₂ (R := fun p q : M => DESCENT.Repair.code p = q) Repair.defined (dt_var 1) (dt_var 0))

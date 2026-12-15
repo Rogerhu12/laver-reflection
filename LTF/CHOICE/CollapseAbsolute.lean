@@ -35,8 +35,9 @@ theorem valSpec (B : Base r) (F x : X) : Value r F x (val B F x) :=
 theorem valDef (B : Base r) (F : X) : Formula r (fun x y => val B F x = y) := by
   have h (x y : X) : val B F x = y ↔ Value r F x y :=
     ⟨fun e => e ▸ valSpec B F x,fun q => (valSpec B F x).unique B q⟩
+  intro Γ instScope x y hx hy
   simp only [h]
-  exact valueFormula r F
+  exact valueFormula r F hx hy
 
 theorem valUp (I : Initial r s inc) (B : Base r) (D : Base s) (F x : X) :
     inc (val B F x) = val D (inc F) (inc x) :=
