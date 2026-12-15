@@ -25,7 +25,8 @@ theorem putLast (p : lt (num 1) b) (l : lt z (pow b n)) (h : lt x b) :
   obtain ⟨v,one⟩ := Sequence.single h
   obtain ⟨w,q,lo,hi⟩ := Sequence.append p l v
   refine ⟨w,q,?_,lo⟩
-  simpa only [add_zero] using hi _ _ one
+  have last : Digit b w (add n (num 0)) x := hi _ _ one
+  rwa [add_zero] at last
 
 theorem record (p : lt (num 1) b) (d : Definable₂ R)
     (ok : ∀ i, lt i n → ∃ x, lt x b ∧ R i x) :

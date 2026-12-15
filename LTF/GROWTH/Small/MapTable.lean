@@ -41,7 +41,7 @@ variable (C : Spec s c)
 
 theorem opIff (x y z : M) :
     C.op x y = z ↔ ∃ a b, Rem (pow (num 2) s) x a ∧ Rem (pow (num 2) s) y b ∧
-      Entry s c a b z := by
+      LTF.E.Coded.PAQuery.Entry s c a b z := by
   constructor
   · rintro rfl
     exact ⟨_,_,C.rem x,C.rem y,(C.lookup_op x y).2⟩
@@ -52,7 +52,7 @@ theorem opIff (x y z : M) :
 theorem mapStar (a : Map f) (b : Map g) : Map (fun e => C.table.star (f e) (g e)) := by
   apply Map.ap (F := C.op) _ a b
   intro r i j k
-  simp only [opIff,Rem,Entry,Digit,S]
+  simp only [opIff,Rem,LTF.E.Coded.PAQuery.Entry,Digit,S]
   definable
 
 theorem mapAct (a : Map f) (b : Map g) : Map (fun e => C.table.action (f e) (g e)) :=
