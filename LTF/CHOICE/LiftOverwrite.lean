@@ -22,14 +22,12 @@ theorem patchLe (i : Sites r D.tail) (p q : L.Cond) {m n : X}
   · have eq := B.headEq q (B.head p) (h.extra (B.extra p) i.property (B.geo.apart (B.head p)))
     rw [F.head,F.head,eq]
     exact P.order.refl _
-  intro j
+  intro j H C _ v k z b
   by_cases l : j.val = i.val
   · have a : j = i := Subtype.ext l
     subst j
-    intro H C _ v k z b
     exact ⟨m,h.hit B.sets,sub C z ((old.member C empty ((B.extra p).2.2 _ i.property) z).mpr
       ⟨v,k,b⟩)⟩
-  intro H C _ v k z b
   exact ⟨v,(h.other l).mpr k,b⟩
 
 variable (limits : ∀ c, r c D.direct → Limit r c)

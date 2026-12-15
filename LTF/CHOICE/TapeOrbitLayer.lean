@@ -37,7 +37,10 @@ theorem layerRange (l : lt i j) (h : le j d) (B : Base (O.rel j)) :
 
 theorem layerInitial (l : le i j) (h : le j d) :
     Initial (O.rel i) (O.rel j) (O.embed l h) := by
-  refine ⟨fun _ _ e => Subtype.ext (congrArg Subtype.val e),fun _ _ => Iff.rfl,?_⟩
+  refine ⟨?_,fun _ _ => Iff.rfl,?_⟩
+  · intro x y e
+    have u := congrArg (fun z : O.Layer j => z.val) e
+    exact Subtype.ext u
   intro a b m
   exact ⟨⟨b.val,(O.stageBound (le_trans l h)).closed _ a.property _ m⟩,rfl⟩
 

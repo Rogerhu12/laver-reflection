@@ -35,12 +35,11 @@ theorem Valid.trans (S : Sets r) (w : Run D f t) (G : Geometry D)
   let p' : Q.Cond := ⟨v,(q.1 _).mpr (G.good e hy cy)⟩
   have pp : Q.order.le p p' := (q.2.2 u v).mpr
     ⟨p.property,p'.property,restrictLe G d.hereditary (ord.2.1 _ (below _ b)) cl b e cx cy l⟩
-  have lx := (d.order (p := p) (y := y) o cx (single D hx e)).mp (l.2 j e b)
-  have ly := (d.order (p := p') (y := z) o cy (single D hy e)).mp (m.2 j e b)
   apply (d.order (p := p) (y := z) o cx (single D hx e)).mpr
   intro H C hp n r' a h
-  obtain ⟨v',k,w'⟩ := ly C (C.gen.up pp hp) n r' a h
-  exact lx C hp v' k a w'
+  obtain ⟨v',k,w'⟩ := (d.order (p := p') (y := z) o cy (single D hy e)).mp
+    (m.2 j e b) C (C.gen.up pp hp) n r' a h
+  exact (d.order (p := p) (y := y) o cx (single D hx e)).mp (l.2 j e b) C hp v' k a w'
 
 theorem validStep (S : Sets r) (w : Run D f t) (G : Geometry D)
     (d : Prescribed D A levels tail direct) (ord : Ordinal r t)

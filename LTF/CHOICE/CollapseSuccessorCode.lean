@@ -36,7 +36,8 @@ def successorCode : Predicate := fun r a => Collapse.Successor r (a 0) (a 1)
 theorem translatedSuccessor : ∃ Q, Interprets successorCode Q :=
   Coded.compile (F := successorCode) Coded.successor
 
-noncomputable def successorTest : Predicate := Classical.choose translatedSuccessor
+noncomputable def successorTest (r : X → X → Prop) (a : Nat → X) : Prop :=
+  @Classical.choose Predicate (Interprets successorCode) translatedSuccessor X r a
 
 theorem successorTestSpec : Interprets successorCode successorTest :=
   Classical.choose_spec translatedSuccessor

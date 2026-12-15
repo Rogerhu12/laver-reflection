@@ -25,10 +25,9 @@ theorem padOrder {x y : (F.side b).Cond} (l : (F.side b).order.le x y) :
   have m := (h.compare b (h.pad b x) (h.pad b y)).mp (by rwa [h.cutPad,h.cutPad])
   apply (F.orderRead _ _).mpr
   refine ⟨m.1,?_⟩
-  intro i
+  intro i H C hp n k
   by_cases t : r i.val b.val
-  · exact m.2 i t
-  intro H C _ n k
+  · exact m.2 i t C hp n k
   exact (t (((h.graph b y).read.mp k).1)).elim
 
 theorem trimSub (l : ∀ z, r z a.val → r z b.val) (x : L.Cond) :

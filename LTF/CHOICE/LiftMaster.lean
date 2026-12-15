@@ -30,10 +30,9 @@ theorem masterStart (ab : r a.val b.val)
   have prior := low.mp m
   apply order.mpr
   refine ⟨prior.1,?_⟩
-  intro i _
+  intro i _ G C hp n u
   by_cases k : r i.val a.val
-  · exact prior.2 i k
-  intro G C _ n u
+  · exact prior.2 i k C hp n u
   have v : Reads r (φ p).val i.val n := u
   rw [fixed] at v
   exact (k ((((F.rest a).self a.property p).read.mp v).1)).elim

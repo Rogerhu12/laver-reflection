@@ -9,13 +9,13 @@ variable {X : Type} {r : X → X → Prop} {F Q R T : Predicate} {P : Poset r}
 
 def Roster (Q : Predicate) (r : X → X → Prop) (b g d n pool k : X) :=
   ∀ z, r z k ↔ ∃ x p, r x pool ∧ r p b ∧ OP r x p z ∧
-    Q r (triple (three x d n) b g p)
+    Q r (triple (Syntax.three x d n) b g p)
 
 variable {i j u v w t : Nat}
 
 theorem Coded.six (h : Coded Q) :
-    Coded (fun r a => Q r (triple (three (a i) (a j) (a u)) (a v) (a w) (a t))) := by
-  apply (h.subst (triple (three i j u) v w t)).congr
+    Coded (fun r a => Q r (triple (Syntax.three (a i) (a j) (a u)) (a v) (a w) (a t))) := by
+  apply (h.subst (triple (Syntax.three i j u) v w t)).congr
   intro X r a
   apply iff_of_eq
   apply congrArg (Q r)
@@ -34,10 +34,10 @@ theorem Coded.roster (h : Coded Q) :
 
 theorem rosterExists (S : Base r) (h : Coded Q) (b g d n pool : X) :
     ∃ k, Roster Q r b g d n pool k := by
-  let A := fun x p => Q r (triple (three x d n) b g p)
+  let A := fun x p => Q r (triple (Syntax.three x d n) b g p)
   have dp : Collapse.Formula r A := by
     intro Γ instScope x p hx hp
-    apply h.pure (fun z => triple (three (x z) d n) b g (p z))
+    apply h.pure (fun z => triple (Syntax.three (x z) d n) b g (p z))
     intro j
     match j with
     | 0 => exact hp
