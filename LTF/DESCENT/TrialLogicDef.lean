@@ -1,4 +1,4 @@
-import LTF.DESCENT.TrialLogic
+import LTF.DESCENT.TrialClauses
 import LTF.TOP2.BranchClause
 
 /-! Arithmetical definability of all four families of logical checks.
@@ -17,8 +17,8 @@ theorem flipDef : Definable₂ (fun k u : M => Flip k (bit u)) := by
   repeat' first
     | apply dp_bit
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_lt
     | apply dt_pair
@@ -31,8 +31,8 @@ theorem impDef : Definable₂ (fun k u : M => Imp k (bit u)) := by
   repeat' first
     | apply dp_bit
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_lt
     | apply dt_pair
@@ -46,8 +46,8 @@ theorem everyDef : Definable₂ (fun k u : M => Every k (bit u)) := by
     | apply app₄ changeDef
     | apply dp_bit
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_lt
     | apply dt_pair
@@ -61,8 +61,8 @@ theorem witnessDef : Definable₂ (fun k u : M => Witness k (bit u)) := by
     | apply app₄ changeDef
     | apply dp_bit
     | apply dp_all
-    | apply dp_imp
     | apply dp_not
+    | apply dp_imp
     | apply dp_iff
     | apply dp_lt
     | apply dt_pair

@@ -10,7 +10,7 @@ import LTF.DESCENT.TrialPay
 import LTF.DESCENT.TrialLogic
 import LTF.DESCENT.TrialLogicDef
 import LTF.DESCENT.TrialTrace
-import LTF.DESCENT.TrialSource
+import LTF.DESCENT.TrialRaw
 import LTF.DESCENT.Fixed
 import LTF.DESCENT.Schemes
 import LTF.DESCENT.Context

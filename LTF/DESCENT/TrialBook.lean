@@ -1,4 +1,5 @@
 import LTF.DESCENT.TrialRows
+import LTF.DESCENT.TrialOffer
 
 /-! A single arithmetic description of the two ways of reading the
 negative sign, with the same underlying range of windows. -/

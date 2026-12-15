@@ -1,4 +1,4 @@
-import LTF.H6.Assignment
+import LTF.DESCENT.TrialNames
 import LTF.TOP3.EnvEdit
 import LTF.TOP3.OrbitPoints
 
@@ -17,17 +17,6 @@ variable {M : Type} [Ops M] [IsPA M]
   {T : Table s t} {P : Slots T h M} {L : Series T h H l} {p : Env.Finite P b}
 
 def Fits (e d : M) := ∀ i x, Lookup e i x → lt x d
-
-/-- Only tag zero is reserved for logical witnesses. Tags one through
-four remain free for the common shift, orbit, cuts and graph names. -/
-def fresh (a : M) := pair (num 0) (S a)
-
-theorem freshNe {tag : Nat} (h : tag ≠ 0) (a i : M) : fresh a ≠ pair (num tag) i :=
-  fun eq => h (num_inj.mp (pair_inj eq).1.symm)
-
-theorem defaultBelow (a : M) : lt (num 1) (fresh a) := by
-  rw [numeral 0]
-  exact lt_of_le_of_lt (succ_le_of_lt (zero_lt_succ a)) (snd_lt_pair ..)
 
 theorem smallName (h : Lookup e i x) : lt x e ∨ x = num 1 := by
   by_cases z : Gets e i x
