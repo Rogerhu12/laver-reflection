@@ -42,7 +42,9 @@ theorem Spine.grid (g : Spine C r K A) (b : le H r) (p : lt (num 1) s)
     exact lt_of_lt_of_le p (le_mul_of_pos_left (pow_pos g.base _) _)
   have ok (i : M) (l : lt i (S n)) : ∃ x, lt x (pow s (S H)) ∧ R i x := by
     have u := (g.source b).map (last i (lt_succ.mp l))
-    exact recordFn p (graphComp g.dag (definableAct C (F i))) (fun _ a => u.bound a)
+    exact recordFn (n := H) (F := fun j => J C (F i) (A j)) p
+      (graphComp (F := A) (G := J C (F i)) g.dag (definableAct C (F i)))
+      (fun _ a => u.bound a)
   obtain ⟨w,_,q⟩ := record big d ok
   exact ⟨w,fun i l => q i (lt_succ.mpr l)⟩
 

@@ -23,7 +23,7 @@ theorem maxLeap (room : lt (mul n n) s) (p : lt (add t n) s)
       apply le_of_not_lt
       intro b
       exact not_lt_of_le (le_trans lower (.inr eq.symm)) (lt_add_of_pos_left b _)
-    subst t
+    rw [zero] at h g pred
     exact not_lt_of_le (pred.resolve_left (fun k => k rfl)) (noHighBits C h g v eq.symm)
   have top : J C a n = s := v
   rw [Leap,top]

@@ -20,7 +20,8 @@ theorem spineOfScale (a : Ladder (tip r) f) (l : lt (f (tip r)) s)
   have live : lt (alpha C z f (tip r)) s :=
     lt_of_lt_of_le (lt_succ_self _) (.inr ((congrArg S last).trans e.symm))
   refine ⟨C.table.star V (num 1),alpha C z f,
-    ⟨graphComp a.graph (definableAct C V),?_,C.table.star_lt ..,?_,live,?_⟩,
+    ⟨graphComp (F := f) (G := J C V) a.graph (definableAct C V),
+      ?_,C.table.star_lt ..,?_,live,?_⟩,
     alphaStart C a l p g high⟩
   · unfold alpha
     rw [a.zero,fixedHead C p]

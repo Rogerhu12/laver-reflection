@@ -53,9 +53,11 @@ theorem Scene.input (e : Scene C A H l D a F) (g : Spine C r K A)
   have q := t (by decide : 2 < 3) (by decide)
   have b := t (by decide : 1 < 4) (by decide)
   have m := t (by decide : 3 < 4) (by decide)
-  obtain ⟨y,_,u⟩ := recordFn (n := H) p (graphComp g.dag (definableAct C (F (num 1))))
+  obtain ⟨y,_,u⟩ := recordFn (n := H) p
+    (graphComp (F := A) (G := J C (F (num 1))) g.dag (definableAct C (F (num 1))))
     (fun _ l => f.dst.bound l)
-  obtain ⟨v,_,d⟩ := recordFn (n := H) p (graphComp g.dag (definableAct C (F (num 3))))
+  obtain ⟨v,_,d⟩ := recordFn (n := H) p
+    (graphComp (F := A) (G := J C (F (num 3))) g.dag (definableAct C (F (num 3))))
     (fun _ l => q.dst.bound l)
   have pre : lt j H := by rw [← h]; exact lt_succ_self _
   have r : lt (A H) (G 0 (num 0)) := by unfold G; rw [e.start]; exact w.sep
