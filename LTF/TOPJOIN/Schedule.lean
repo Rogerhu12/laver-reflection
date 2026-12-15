@@ -2,7 +2,7 @@ import LTF.TOPJOIN.Logic
 import LTF.DESCENT.TrialLabels
 
 /-! Charges at index i. Four steps install a geometric witness,
-three steps are reserved for arithmetic, and one step decides
+six steps are reserved for arithmetic, and one step decides
 the internal formula at i, with a counterexample if needed. -/
 namespace LTF.TOPJOIN
 open LTF.A.Model LTF.TOP3.Command
@@ -37,14 +37,16 @@ def CoreSlot (i x : M) :=
   (x = i ∧ (∃ y, i = pair (num 1) y ∨ i = pair (num 5) y)) ∨
   x = pair (num 7) i ∨ x = pair (num 8) i ∨ x = pair (num 9) i
 
-def AuxSlot (i x : M) := x = pair (num 11) i ∨ x = pair (num 12) i
+def AuxSlot (i x : M) := x = pair (num 11) i ∨ x = pair (num 12) i ∨
+  x = pair (num 18) i ∨ x = pair (num 19) i
 
 def AuxStart (x : M) := x = pair (num 13) (num 0) ∨ x = pair (num 14) (num 0) ∨
   x = pair (num 15) (num 0) ∨ x = pair (num 16) (num 0) ∨ x = pair (num 17) (num 0)
 
 def AnySlot (i x : M) := CoreSlot i x ∨ AuxSlot i x ∨ x = fresh i
 
-structure Extra (L : Series T h H l) (p : Env.Finite P b) (d k : M) where
+structure Extra (L : Series T h H l) (p : Env.Finite P b) (d k v : M)
+    (hd : lt d H) where
   init : Test (fieldFrame L p d)
   post : M → Test (fieldFrame L p d)
   initDef : Recorded init
@@ -56,8 +58,9 @@ structure Extra (L : Series T h H l) (p : Env.Finite P b) (d k : M) where
     (∀ x, AuxStart x → Keeps B x) → Pinned.Step n w z → lt (num 3) w.point.time → B w →
     ∃ y u, Pinned.Step n y u ∧ B y ∧ init y
   advance : ∀ {i n} {B : Test (fieldFrame L p d)} {w z : Site L p d}, lt i k →
-    (∀ x, AuxSlot i x → Keeps B x) → Pinned.Step (add (num 3) n) w z →
+    (∀ x, AuxSlot i x → Keeps B x) → Pinned.Step (add (num 6) n) w z →
     B w → init w → (∀ a, lt a i → post a w) →
+    kept (tests L (Env.slots p d) v hd) i w.point →
     ∃ y u, Pinned.Step n y u ∧ B y ∧ post i y
 
 structure Core (L : Series T h H l) (p : Env.Finite P b) (d k v : M)
