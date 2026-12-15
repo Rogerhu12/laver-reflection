@@ -244,6 +244,17 @@ theorem decodeTE (ρ : Fin 3 → M)
   obtain ⟨r,_,d,st⟩ := rows j hj
   exact ⟨r,d,.inl ((read_rule (ext r (ext j (ext c (ext l (ext B ρ)))))).mp st)⟩
 
+theorem encodeTE (ρ : Fin 3 → M) (h : Full (ρ 0) (ρ 1)) :
+    sat ρ (prfTE (slot 2) (slot 1) 3) := by
+  change Meets ρ (prfTE (slot 2) (slot 1))
+  simp only [prfTE,tape,three,two,someLt,m_ex,m_and,m_lt,m_all,digit,m_eq]
+  obtain ⟨B,l,c,eq,base,bound,last,rows⟩ := h
+  refine ⟨B,l,c,eq,base,bound,last,?_⟩
+  intro j hj
+  obtain ⟨r,d,st⟩ := rows j hj
+  exact ⟨r,d.1,d,(read_rule (ext r (ext j (ext c (ext l (ext B ρ)))))).mpr st⟩
+
+#print axioms encodeTE
 #print axioms decodePlus
 #print axioms decodeTE
 end LTF.B.FromTape.Source.Depth3
