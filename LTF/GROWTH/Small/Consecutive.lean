@@ -27,8 +27,8 @@ theorem moveIndex (l : lt (S i) s) :
     intro h
     exact innerOdd zero_lt_one (d.down (by rw [numeral 0]; exact succ_le_of_lt pos))
       (by rw [numeral 0]; exact succ_le_of_lt h) ((val2_spec (val2_bound ..) b).mp (le_refl _))
-  rw [← z] at l ⊢
-  exact ⟨num 0,C.table.atZero (zero_le _),C.table.atZero (by rw [numeral 0]; exact le_of_lt l),
+  rw [← z,← numeral 0] at l ⊢
+  exact ⟨num 0,C.table.atZero (zero_le _),C.table.atZero (le_of_lt l),
     fun h => (lt_irrefl _ h).elim⟩
 
 theorem adjacent (l : lt (S i) s) (a : M) :

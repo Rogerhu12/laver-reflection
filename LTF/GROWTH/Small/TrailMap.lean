@@ -14,6 +14,7 @@ theorem mapRel {N : Nat} {f g : (Fin N → M) → M}
     DP (fun e => R (f e) (g e)) :=
   Map.use (F := R) (fun i j => app₂ D (dt_var i) (dt_var j)) a b
 
+omit [IsPA M] in
 theorem graphComp (f : Definable₂ (fun i x => F i = x))
     (g : Definable₂ (fun i x => G i = x)) :
     Definable₂ (fun i x => G (F i) = x) :=
