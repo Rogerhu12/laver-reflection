@@ -1,4 +1,4 @@
-import LTF.HUGE.Closed
+import LTF.HUGE.Fixed
 import LTF.GROWTH.Machine
 
 /-! A single interface for the two branches. The first three inputs
@@ -9,8 +9,8 @@ open Laver.Arith (PA)
 
 structure Comparison : Prop where
   choice : HUGE.ChoiceRemoval
-  seed : HUGE.E_to_H
-  ultrapower : HUGE.H_to_E
+  seed : HUGE.Finite.SeedProof
+  ultrapower : HUGE.Finite.CollapseProof
 
 structure Growth : Prop where
   witness : GROWTH.FiniteWitness
@@ -24,19 +24,25 @@ def Arithmetic : Prop := PA (EquivAr HUGE.prfHuge LaverReflection.prfTE)
 def Reflection : Prop := PA (.iff LaverReflection.LT HUGE.RFNHuge)
 def WitnessBound : Prop := PA (GROWTH.Bound HUGE.prfHuge)
 
-theorem comparison (h : Comparison) : Arithmetic ∧ Reflection := by
-  have applied : HUGE.EmbeddingsToMeasures := fun A _ _ => HUGE.Rows.replaceHuge (h.seed A)
-  have lifted : HUGE.MeasuresToEmbeddings := fun A _ _ => HUGE.Rows.replaceEmbedding (h.ultrapower A)
-  exact ⟨HUGE.comparePure applied lifted h.choice,HUGE.reflectHuge applied lifted h.choice⟩
+theorem Comparison.forward (h : Comparison) : HUGE.E_to_H :=
+  HUGE.instantiateSeed (HUGE.Finite.seed.mp h.seed)
+
+theorem Comparison.backward (h : Comparison) : HUGE.H_to_E :=
+  HUGE.instantiateCollapse (HUGE.Finite.collapse.mp h.ultrapower)
+
+theorem Comparison.measures (h : Comparison) : HUGE.Measures :=
+  HUGE.compareSchemes (fun A _ _ => HUGE.Rows.replaceHuge (h.forward A))
+    (fun A _ _ => HUGE.Rows.replaceEmbedding (h.backward A))
+
+theorem comparison (h : Comparison) : Arithmetic ∧ Reflection :=
+  ⟨HUGE.arithmeticOf h.measures h.choice,HUGE.reflectionOf h.measures h.choice⟩
 
 theorem pureGrowth (h : Growth) : PA (GROWTH.Bound LaverReflection.prfTE) :=
   GROWTH.pureBound h.witness h.small
 
-theorem programs (h : Remaining) : PA GROWTH.Machine.programBound := by
-  have e : HUGE.EmbeddingsToMeasures := fun A _ _ => HUGE.Rows.replaceHuge (h.toComparison.seed A)
-  have u : HUGE.MeasuresToEmbeddings := fun A _ _ => HUGE.Rows.replaceEmbedding (h.toComparison.ultrapower A)
-  exact GROWTH.Machine.bound h.toGrowth.witness h.toGrowth.small
-    (HUGE.compareSchemes e u) h.toComparison.choice
+theorem programs (h : Remaining) : PA GROWTH.Machine.programBound :=
+  GROWTH.Machine.bound h.toGrowth.witness h.toGrowth.small
+    h.toComparison.measures h.toComparison.choice
 
 theorem assemble (h : Remaining) : Arithmetic ∧ Reflection ∧ WitnessBound := by
   obtain ⟨arith,reflect⟩ := comparison h.toComparison

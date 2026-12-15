@@ -85,9 +85,29 @@ the two local obligations remain open. [Shift.lean](../HUGE/Shift.lean)
 adds the two actual successor rows for the reverse implication and restores
 the distinguished name zero. [Closed.lean](../HUGE/Closed.lean) records
 the stronger comparison on arbitrary pure conclusions before choice
-is removed. Its inputs `E_to_H` and `H_to_E` ask only for the two
-implication proofs. [Extract.lean](../HUGE/Extract.lean) recovers the
-required formation rows from these proofs themselves.
+is removed. [Extract.lean](../HUGE/Extract.lean) recovers the formation
+rows from the actual implication proofs.
+
+### Two finite ZFC proofs
+
+[Fixed.lean](../HUGE/Fixed.lean) now reduces both of the local obligations
+to ordinary finite proof tapes in a checker with **no large-cardinal
+scheme**. [Uniform.lean](../HUGE/Uniform.lean) defines the two formulas.
+The numbers 0 and 1 in these formulas are variable names.
+
+- `SeedProof` proves that if variable 0 is the successor of variable 1,
+  then the embedding statement at 0 implies the measure statement at 0.
+- `CollapseProof` proves that if there exist two successive successors
+  of variable 0 with the measure statement at the second successor, then
+  the embedding statement holds at the original variable.
+
+[Transport.lean](../HUGE/Transport.lean) takes each fixed derivation into
+an arbitrary PA model. [NumeralScope.lean](../HUGE/NumeralScope.lean)
+handles all internal numeral lengths there. [Exchange.lean](../HUGE/Exchange.lean)
+moves the two successor constraints across the existential binders.
+That distinction is important. The fixed ZFC proofs are ordinary finite
+objects while the proof of the scheme comparison must also work for
+nonstandard orders and proofs. Neither fixed ZFC proof is supplied yet.
 
 ## Growth interface
 
