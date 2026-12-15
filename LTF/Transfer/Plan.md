@@ -30,6 +30,23 @@ The common inputs for [the reflection theorem](../HUGE/Assembly.lean) are
 These names describe obligations. A conditional assembly theorem leaves
 both inputs open. Each needs a closed derivation without extra axioms.
 
+[Remaining.lean](Remaining.lean) is the common assembly point. There are
+five mathematical inputs to the arithmetic comparison, reflection and
+bounded-matrix estimate taken together. Their sizes are very different.
+No fraction of the proof is inferred from this count.
+
+| Owner | Input | Needed for |
+| --- | --- | --- |
+| CHOICE | `choice` | Arithmetic equivalence after removing choice |
+| TRANSFER | `seed` | Derive a measure from an embedding |
+| TRANSFER | `ultrapower` | Recover a rank embedding two orders below the measure |
+| TRANSFER | `witness` | Bound witnesses on all trials at one proof-dependent length |
+| TRANSFER | `small` | Construct sufficiently small trials under LT |
+
+The program corollary is a further deliverable on TRANSFER. The five
+inputs above end at the bounded-matrix estimate. A complete program
+encoding and its verification must be supplied separately.
+
 ## Mathematical checks
 
 1. Preserve the scheme of separate numeral instances. On the measure side
@@ -76,6 +93,14 @@ are substituted, keeping the input and witness free in the bounded matrix.
 two arithmetic comparisons and a proof of the pure-scheme bound. Proving
 that last input and specializing it to the full computation record are
 separate obligations.
+
+[Trial.lean](../GROWTH/Trial.lean) permits the nonzero initial row used
+in the short manuscript. The original reflection trial fixes that row
+at one. [Assembly.lean](../GROWTH/Assembly.lean) uses the very same trial
+for all smaller inputs. [Input.lean](../GROWTH/Input.lean) keeps both
+distinguished slots when returning to the original parameter list.
+[Evaluate.lean](../GROWTH/Evaluate.lean) preserves all prior answers
+when truncating the evaluation trace at the true bit.
 
 ## Verification
 

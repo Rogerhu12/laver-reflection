@@ -17,8 +17,12 @@ local infixr:30 " ⟹ " => arr
 def binds (s p a r : T) : F :=
   trace substRule 3 [a,N 2,p,r] ⋏ eqn s (node 13 (N 0) (node 14 (N 0) r))
 
+/-- Read the final true bit from the same evaluator as the reflection
+statement. Substitution keeps this two-slot test independent of depth. -/
+def matrixValue : Form 2 := trace evalRule 2 [slot 1,slot 0,N 1] 2
+
 def evaluated (p a x y : T) : F :=
-  trace evalRule 2 [cons y (cons x a),p,N 1]
+  atPair matrixValue p (cons y (cons x a))
 
 def total (p a : T) : F := each fun x => someF fun y => evaluated p a x y
 
