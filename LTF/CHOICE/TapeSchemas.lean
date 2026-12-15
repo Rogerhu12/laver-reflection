@@ -16,7 +16,7 @@ open LTF.DESCENT
 variable {n : M}
 
 theorem matrixCert (w : WF p) (b : Span.Bound p n) : Certificate (well p n) := by
-  let P := fun a => ∀ m h, Span.Bound a m → le m h → Certificate (well a h)
+  let P := fun a : M => ∀ m h : M, Span.Bound a m → le m h → Certificate (well a h)
   have d : Definable P := by
     unfold Definable P
     apply dp_all

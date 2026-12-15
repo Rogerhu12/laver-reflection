@@ -19,6 +19,7 @@ theorem representEq {a b : Θ → C.Universe} (v : C.Names S η)
   · intro e p q l t
     exact t.weaken C.rows C.sep p.property (belowOfLe l)
   intro e
+  change (a (η e) = b (η e)) ↔ _
   rw [← u,← w,C.eq_eval]
   exact Iff.rfl
 
@@ -35,6 +36,7 @@ theorem representMem {a b : Θ → C.Universe} (v : C.Names S η)
   · rintro e p q l ⟨a,t,g⟩
     exact ⟨a,t.mono p.property (belowOfLe l),g.weaken C.rows C.sep p.property (belowOfLe l)⟩
   intro e
+  change C.mem (a (η e)) (b (η e)) ↔ _
   rw [← u,← w]
   exact C.activeAt _ _
 

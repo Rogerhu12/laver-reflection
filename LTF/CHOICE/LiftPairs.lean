@@ -30,9 +30,9 @@ theorem pairNameFormula (r : X → X → Prop) (p : X) : Formula₃ r (PairName 
   unfold PairName
   apply TypedPure.ex
   apply TypedPure.ex
-  have d : Formula₃ r (Duo r p) := duoFormula r p
-  exact .both (d (.wk (.wk hx)) (.wk (.wk hx)) (.wk .top))
-    (.both (d (.wk (.wk hx)) (.wk (.wk hy)) .top) (d (.wk .top) .top (.wk (.wk hz))))
+  exact .both (duoFormula r p (.wk (.wk hx)) (.wk (.wk hx)) (.wk .top))
+    (.both (duoFormula r p (.wk (.wk hx)) (.wk (.wk hy)) .top)
+      (duoFormula r p (.wk .top) .top (.wk (.wk hz))))
 
 theorem duoBox (s : Sets r) (p t : X) :
     ∃ k, ∀ x y, r x t → r y t → ∃ z, r z k ∧ Duo r p x y z := by
