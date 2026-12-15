@@ -6,7 +6,22 @@ The target is the PA equivalence for the pure rank-embedding scheme. The
 [statement](../src/Challenge/LaverReflectionChallenge.lean) fixes the exact
 formulas. Choice, Wholeness, forcing, other large-cardinal comparisons and
 growth bounds are outside this project. Module counts track compilation.
-The mathematical obligations below track what remains to prove.
+The dated entries below preserve the obligations at their original revisions.
+
+## Closed library theorem, 15 December 2026
+
+[The verified proof](https://github.com/Rogerhu12/laver-reflection/blob/7bc8ad59a7dfe628f805b7a085be74dc5aafe33f/LTF/TOPQUOT/Proof.lean)
+derives `PA (Form.iff LaverReflection.LT LaverReflection.RFN)` with no
+arguments. Its [integration run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49493704322)
+and [main run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49494235600) used the same
+commit, `7bc8ad59a7dfe628f805b7a085be74dc5aafe33f`. The inventory contained 3,781 modules and
+465,007 lines. The three dependencies printed for `TOPQUOT.proof` were
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The solution was introduced after that library check. See the
+[FINAL record](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md)
+for the solution revision and its independent comparison. The
+[proof map](PROOF_MAP.md) follows the derivation used by the solution.
 
 ## Verified revisions
 
@@ -31,8 +46,8 @@ Older entries below describe the checks performed at their original revisions.
 For current obligations see the [live queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md).
 [JOIN](../LTF/JOIN/Audit.lean) uses the guarded source in the geometric tape,
 the period and code consumers, and separate tests for H5 and H6. The H5
-obstructions below are historical regression results. The current lower
-consumer is [H6.Pieces.implementationLower](../LTF/H6/SupplyEnd.lean).
+obstructions below are historical regression results. The original lower
+consumer was [H6.Pieces.implementationLower](../LTF/H6/SupplyEnd.lean).
 
 ## Joint verification on 2026-12-13
 
@@ -64,7 +79,7 @@ are excluded.
 
 This check built the project on a new branch without a prior build cache.
 
-## Results in this revision
+## Results at that revision
 
 * [H4](../LTF/H/ReadTruth.lean) proves the correspondence of the two
   truth predicates for the original well-formed block and assignment.
@@ -100,7 +115,7 @@ This check built the project on a new branch without a prior build cache.
   for internal matrix codes. [RankCut](../LTF/C/RankCut.lean) derives
   a hierarchy of restrictions. Both use the actual pure ZF verifier.
 
-## Open mathematical units
+## Mathematical units open at that revision
 
 See the [proof map](PROOF_MAP.md) for the argument order, the two directions
 and the correspondence between the general and grouped formulations.

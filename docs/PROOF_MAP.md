@@ -5,7 +5,37 @@ asks for one closed PA derivation. The two directions use the same
 arithmetization of the proof predicate and the same period sentence.
 The [ledger](WORK_LEDGER.md) records which inputs have been checked.
 
-## How the proof fits together
+## The closed derivation
+
+Start at [LaverReflection.pa_equivalence](../src/Solution/LaverReflectionSolution.lean).
+The direct proof is [TOPQUOT.proof](../LTF/TOPQUOT/Proof.lean).
+
+1. [TOPBACK.finish](../LTF/TOPBACK/Finish.lean) pairs the two implications in
+   the PA calculus. The upper half is [EXPORT.upper](../LTF/EXPORT/Assembly.lean).
+   The lower half uses [IMPORT.lower](../LTF/IMPORT/Closed.lean) and
+   [TOPBACK.lower](../LTF/TOPBACK/Joint.lean).
+2. [TOPQUOT.supply](../LTF/TOPQUOT/Proof.lean) takes a rejected input in
+   an arbitrary PA model. [Digit.paired](../LTF/DESCENT/ArithmeticJoint.lean)
+   gives the common geometry and every arithmetic matrix on one model.
+   Instantiation at the original indices supplies the required receipt.
+3. [fromCounter](../LTF/TOPQUOT/JointDemand.lean) obtains arbitrarily long
+   checked trials. [scoredNear](../LTF/TOPNEAR/Realized.lean) pays the
+   geometric and logical requirements together with
+   [the arithmetic schedule](../LTF/DESCENT/ArithmeticTrial.lean).
+4. [Coupled.choose](../LTF/TOPQUOT/JointTrace.lean) selects both predicates
+   on the same finite approximations. [jointKit](../LTF/TOPQUOT/JointSupport.lean)
+   gives the interpretation. [commonFront](../LTF/TOPQUOT/Front.lean)
+   carries the moving names through the two projections.
+5. [Receipt.reads](../LTF/TOPBACK/Joint.lean) reads the checked proof using the
+   rank and embedding argument. [Digit.matrix](../LTF/DESCENT/ArithmeticResult.lean)
+   reads the bounded arithmetic matrix on the same interpretation.
+   [Receipt.accept](../LTF/TOPBACK/Joint.lean) combines these to contradict
+   rejection of the ordinary instance.
+
+## Earlier assembly interfaces
+
+The remaining sections document the original decomposition. The parameter
+lists describe those interfaces and are not hypotheses of the closed theorem.
 
 1. [Direct.target_iff](../LTF/Integration/Compare.lean) relates the
    implementation to the independent statement. The LT formulas agree

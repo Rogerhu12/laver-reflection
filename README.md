@@ -1,8 +1,9 @@
 # Laver tables and arithmetic reflection
 
-Lean 4 formalization in progress. **The main equivalence is open.**
+The [Lean proof](src/Solution/LaverReflectionSolution.lean) establishes
+`LaverReflection.pa_equivalence` with no additional hypotheses.
 
-The target is a derivation in first-order Peano arithmetic
+The result is a derivation in first-order Peano arithmetic
 
 $$
 \mathsf{PA}\vdash \mathrm{LT}\;\longleftrightarrow\;
@@ -20,62 +21,64 @@ Uniform reflection ranges over codes of existential arithmetic formulas,
 parameter lists and proofs of their translated closed instances. The target
 requires an actual PA derivation for these particular predicates.
 
-## Shared work queue
+## Proof
 
-**Every Pro session draws from [the same live queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md).**
-Finish your current assignment, fix its CI failures and immediately claim the
-first available task. Continue in this session. Do not wait for another prompt
-or start a fresh session for the next package.
+```lean
+theorem LaverReflection.pa_equivalence :
+    Laver.Arith.PA (Laver.Arith.Form.iff LaverReflection.LT LaverReflection.RFN)
+```
 
-1. Read `QUEUE.md` at the latest tip of the **`queue` branch**. Commit your
-   claim against that exact revision. If another session wins the race,
-   refresh and try again. Only the successful claimant starts the task.
-2. Work on your own `integration/<ID>` branch. Push often and use GitHub
-   Actions for Lean compilation and audits. Follow the acceptance test in the
-   queue. Record the exact proof commit, CI run, declaration and remaining
-   inputs. Keep queue updates on `queue` and proof commits off it.
-3. After each delivery, go straight back to the live queue. If blocked,
-   record the missing statement, add its prerequisite and take another ready
-   task. If no task is ready, inspect the first open dependency, split it or
-   check outstanding runs. An empty ready list never means the proof is done.
+[The closed proof](LTF/TOPQUOT/Proof.lean) supplies the last input of
+[TOPBACK.finish](LTF/TOPBACK/Finish.lean). The proof library uses its own
+[definitions](LTF/Integration/Compare.lean). The
+[independent challenge](src/Challenge/LaverReflectionChallenge.lean) stays
+separate so that its statement can be checked against the solution.
 
-**The only finish line** is a compiled, unconditional
-`LaverReflection.pa_equivalence : Laver.Arith.PA (.iff LaverReflection.LT LaverReflection.RFN)`
-in `src/Solution/LaverReflectionSolution.lean` on `main`. The same revision
-must pass the [real comparison](src/Challenge/comparator.json) against the
-unchanged Challenge, joint imports and the axiom audit. The comparator step
-must run. A passing package, an open Challenge compiled with a placeholder
-or a theorem with remaining hypotheses leaves the queue open.
-
-## Where to start
-
-The [independent statement](src/Challenge/LaverReflectionChallenge.lean)
-fixes the calculus, both predicates and the requested theorem. Its open
-theorem is isolated from the proof library. The [term comparison](LTF/Integration/Compare.lean)
-identifies the period formula and states the remaining reflection conversions.
-
-The [proof map](docs/PROOF_MAP.md) lists the three shared data arguments,
-all 28 proof arguments of the assembly and the eight reflection conversions.
-The [work ledger](docs/WORK_LEDGER.md) identifies the checked inputs.
-
-| Entry point | Current result |
+| Direction | Argument |
 | --- | --- |
-| [Uniform substitution](LTF/A/InstanceTotal.lean) | PA proves that every well-formed block and parameter list has a unique closed instance |
-| [Translation output](LTF/I/Range.lean) | In the standard numbers, every closed input has an output and every output is a well-formed closed sentence |
-| [Uniform arithmetic truth](LTF/A/TruthEquation.lean) | PA proves the evaluation law for the fixed period formula at every exponent |
-| [Upper direction](LTF/I/Assembly.lean) | A checked pure ZF tape supplies the remaining input for reflection to imply LT on the implementation |
-| [Lower direction](LTF/Integration/Readback.lean) | The grouped test recovers histories and names. The remaining inputs to `Decode.finish` include trial supply, stage realizations, semantic line rules and the arithmetic sign |
-| [Proof classification](LTF/B/Classify.lean) | PA classifies the head of any accepted proof into the five cases used by the line interpretation |
-| [Representation](LTF/G/CodedUnit.lean) | The inclusion has a raw row for a qualified true-test query, with the other level conditions shown in `Coded.top` |
-| [Restriction record](LTF/E/Make.lean) | The same record has proofs of creation, timing and sign choice. Its domain and the two comparison sequents are open in PA |
-| [Statement agreement](LTF/A/DirectBridge.lean) | Formation and substitution preserve the same instance in [both directions](LTF/H/Substitution.lean). [Truth readback](LTF/H/ReadTruth.lean) holds in both directions. The proof conversions are open |
-| [Line interpretation](LTF/I/Integration.lean) | A separate expansion of the lower argument into PA sequents about one proof tape, records and adjacent levels |
-| [Assembly](LTF/Integration/Assembly.lean) | Closed conditional implications linking the fixed formulas, the ZF tape checks and the trial histories |
+| LT implies reflection | [TOPBACK.lower](LTF/TOPBACK/Joint.lean) rules out a failed input using a common model. [IMPORT.lower](LTF/IMPORT/Closed.lean) transports this implication to the independent proof predicate inside PA. |
+| Reflection implies LT | [EXPORT.upper](LTF/EXPORT/Assembly.lean) uses the uniform construction of the checked proof tape for the period formula. |
 
-The [stage deductions](LTF/C/FixedStages.lean) reduce the upper input to two
-checked sequents in pure ZF. Both sequents remain open. The translation
-result also leaves the semantic comparison and its internal proof open.
-The [ledger](docs/WORK_LEDGER.md) lists the exact revisions checked together.
+In the lower direction, the interpretation of the embedding instances
+and the evaluation of the arithmetic matrix must refer to the same trial.
+[The joint selection](LTF/TOPQUOT/JointTrace.lean) first fixes the formula
+values, then chooses arithmetic values from trials agreeing on increasingly
+long initial segments. [Digit.paired](LTF/DESCENT/ArithmeticJoint.lean)
+produces both readings on a single projected model, for every internal
+matrix code and assignment bound. This supplies the original rejected
+input without changing its proof code. See the [proof map](docs/PROOF_MAP.md)
+for the dependency chain.
+
+## Verification
+
+The [main proof run](https://github.com/Rogerhu12/laver-reflection/actions/runs/49494235600)
+at [7bc8ad59a](https://github.com/Rogerhu12/laver-reflection/commit/7bc8ad59a7dfe628f805b7a085be74dc5aafe33f) checked the
+unconditional library theorem, all imports and the axiom dependencies.
+The separate solution file publishes this proof under the required name.
+
+For a revision containing that file, the [integration workflow](.github/workflows/lean.yml)
+also compiles the independent challenge and solution separately and
+compares their exports. A successful final run records **comparator — success**.
+The [comparison](ci/CompareExports.lean) calls Lake's `compareAt` and
+`checkAxioms` on the named theorem, its definitions and the permitted
+axioms `propext`, `Quot.sound` and `Classical.choice`. The
+[control tests](https://github.com/Rogerhu12/laver-reflection/actions/runs/49494641314)
+reject a weaker statement, an altered reflection predicate and the open
+challenge used as a proof. They also verify a matching control.
+
+Use the workflows on the current branch for checks. Do not run kernel replay
+locally or in CI. The standalone `lake comparator` command and the historical
+control script invoke a separate kernel pass. The current workflows use the
+comparison library directly. The [ledger](docs/WORK_LEDGER.md) explains how
+to inspect the inventory and the results for a particular revision.
+
+## Scope and coordination
+
+The theorem concerns the rank-embedding scheme above. The project does
+not claim a formalization of the other comparisons or growth estimates
+in the manuscript. The [shared queue](https://github.com/Rogerhu12/laver-reflection/blob/queue/QUEUE.md)
+records task history and the final verified revision. Its pause instructions
+remain in force.
 
 ## Foundational library
 
@@ -86,25 +89,3 @@ The [ledger](docs/WORK_LEDGER.md) lists the exact revisions checked together.
 | [LT.Upper](LT/Upper.lean) | An algebraic consequence of explicit descent and critical-point hypotheses |
 | [LT.Sync](LT/Sync.lean) | Synchronized finite columns assuming LT, over the natural numbers |
 | [LT.Reflection](LT/Reflection.lean) | Conditional assembly in a first-order calculus with parameters for the proof predicate and partial truth |
-
-## Checking the project
-
-Changes to Lean sources or build configuration on `integration/**` and
-`main` trigger a complete [GitHub Actions check](https://github.com/Rogerhu12/laver-reflection/actions/workflows/lean.yml).
-The workflow can also be run manually on a chosen revision. It uses
-the pinned [Lean version](lean-toolchain), builds the standard-library project,
-imports every submitted module and audits declarations and axiom dependencies.
-Do not run kernel replay locally or in CI, including at final acceptance.
-When resuming an older branch, bring in the current workflow and inventory
-scripts before pushing. Do not rerun jobs from the superseded workflow.
-The [independent statement tests](https://github.com/Rogerhu12/laver-reflection/actions/workflows/statement.yml)
-run separately.
-
-[Audit.lean](Audit.lean) inspects the proof library and prints selected types
-and axiom dependencies. The statement-only check issues a warning for its
-open target. See the [comparator tests](src/Challenge/README.md).
-Review the mathematical meaning and remaining hypotheses of each statement
-separately.
-
-See [the work packages](tasks/README.md) for the interfaces and acceptance criteria
-and [the work ledger](docs/WORK_LEDGER.md) for pinned verification results.
