@@ -49,6 +49,7 @@ def functional : Form 0 :=
   .all (.all (.all (.all (.imp verifier.toForm
     (.all (.all (.imp (verifier.toForm.sub again) (.eq (.var 2) (.var 0)))))))))
 
+omit [IsPA M] in
 private theorem againAt (e x c z d w : M) :
     sat (ext w (ext d (ext z (ext c (ext x (ext e Fin.elim0))))))
       (verifier.toForm.sub again) ↔ Run e x d w := by
