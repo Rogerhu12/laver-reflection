@@ -25,7 +25,7 @@ theorem stageZero : stage (num 0 : M) 3 = num 3 := by
 
 theorem stageLimit (a : Seed R o) (t : le i D) :
     lt (stage i 3) o.point.time :=
-  lt_of_le_of_lt (lt_of_le_of_lt
+  lt_of_lt_of_le (lt_of_le_of_lt
     (add_le_add_right (mul_le_mul_left t (num 3)) (num 3))
     (stageLt D (by decide : 3 < 20))) a.1
 
