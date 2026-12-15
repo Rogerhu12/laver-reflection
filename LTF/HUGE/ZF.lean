@@ -27,14 +27,17 @@ include z
 theorem emptySet : TrueIn r ZAx.empty.form := by
   intro s
   have a := z.voidForm s
-  simp only [emptyForm,noneAt,holds_exF,Fm.Holds,Fm.setAt,↓reduceIte] at a
+  simp only [emptyForm,noneAt,holds_exF,Fm.Holds,Fm.setAt,↓reduceIte,
+    ite_eq_right (show (0 : Nat) ≠ 1 by decide)] at a
   simpa only [ZAx.form,holds_exF,holds_emptyAt,Fm.setAt,↓reduceIte] using a
 
 theorem regularity : TrueIn r ZAx.foundation.form := by
   intro s
   have a := z.regularForm s
-  simp only [foundationForm,noneAt,holds_exF,holds_andF,Fm.Holds,Fm.setAt,↓reduceIte] at a
-  simpa only [ZAx.form,holds_emptyAt,holds_exF,holds_andF,Fm.Holds,Fm.setAt,↓reduceIte] using a
+  simp only [foundationForm,noneAt,holds_exF,holds_andF,Fm.Holds,Fm.setAt,↓reduceIte,
+    ite_eq_right (show (0 : Nat) ≠ 1 by decide)] at a
+  simpa only [ZAx.form,holds_emptyAt,holds_exF,holds_andF,Fm.Holds,Fm.setAt,↓reduceIte,
+    ite_eq_right (show (0 : Nat) ≠ 1 by decide)] using a
 
 theorem infinitySet : TrueIn r ZAx.infinity.form := by
   intro s

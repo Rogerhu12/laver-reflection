@@ -129,6 +129,12 @@ lemma. [Completeness.lean](../HUGE/Completeness.lean) uses this structure
 to turn a proof of validity into an ordinary finite tape. This reduction
 does not assume the existence of a model of ZFC.
 
+[Axioms.lean](../HUGE/Axioms.lean) reads each of the seven entries of
+the original fixed axiom list. [ZF.lean](../HUGE/ZF.lean) checks their
+meaning against the ordinary ZF library, including the different choices
+of bound variables and the order of the conjunctions in infinity. Its
+`importZF` lemma accepts ordinary ZF tapes with no extra scheme.
+
 ## Growth interface
 
 [Threshold.lean](../GROWTH/Threshold.lean) selects the least table level from
