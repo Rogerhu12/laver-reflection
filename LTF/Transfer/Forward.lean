@@ -28,7 +28,10 @@ def inclusion : Form 0 :=
 
 theorem forward : PA inclusion := by
   apply completeness
-  intro A _ _ a q g d
+  intro A _ _
+  simp only [inclusion,LaverReflection.each,LaverReflection.arr,
+    prov,LaverReflection.someF,sat,sat_ex]
+  intro a q g d
   exact toEmbeddings a q g d
 
 theorem hugeReflection : PA (.imp LaverReflection.LT HUGE.RFNHuge) := by
