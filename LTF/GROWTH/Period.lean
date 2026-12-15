@@ -19,6 +19,7 @@ variable {M : Type} [Ops M] [IsPA M] {k s x y c j t : M}
 def Tested (k s c : M) :=
   sat (ext c (ext s (ext k Fin.elim0))) matrix.toForm
 
+omit [IsPA M] in
 theorem hit_iff (k s : M) : Hit k s ↔ ∃ c, Tested k s c := sat_ex ..
 
 theorem Tested.fields (h : Tested k s c) :

@@ -99,8 +99,13 @@ theorem replaceRows (defU : Definable (Prov U))
   let C := fun j => lt j n → ∀ r, H.Digit b c j r → Prov U r
   have dc : Definable C := by
     have dd := H.digit_def b c
-    unfold C
-    definable
+    unfold C Definable
+    apply dp_imp
+    · definable
+    apply dp_all
+    apply dp_imp
+    · definable
+    exact app₁ defU (dt_var 0)
   suffices current : C i from current hi _ finalDigit
   apply strong_induction_on i dc
   intro j ih hj r hr

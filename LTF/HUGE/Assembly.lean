@@ -7,10 +7,16 @@ namespace LTF.HUGE
 open Laver.Arith (PA)
 open LaverReflection (prfTE)
 open LTF.Transfer
+open LTF.A.Model
 
 theorem schemeAligned : Aligned prfHuge := by
-  intro A _ b a d u q
-  exact Iff.rfl
+  apply tapeAligned (R := hugeRule)
+  refine pairRows (U := choiceRow) (proofParts (R := hugeTheorem) ?_) ?_
+  · intro A _ e f b l c i r
+    simp only [hugeTheorem, Sequence.e_some, Sequence.e_and, Sequence.e_or, Sequence.e_eq]
+    rfl
+  · intro A _ e f b l c i r
+    exact Iff.rfl
 
 def Measures := PA (EquivAr prfHuge prfPlus)
 def ChoiceRemoval := PA (EquivAr prfPlus prfTE)
