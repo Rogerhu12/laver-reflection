@@ -20,7 +20,7 @@ theorem scopeLt (w : Site L (finite g p) d) (a : lt i w.point.time) :
     lt (w.atTime i (num 0)) (w.point.col (num 0)) :=
   (w.earlier a).before (zero_le _) (zero_le _)
 
-theorem scoped (w : Site L (finite g p) d) (a : le i w.point.time) :
+theorem scopeLe (w : Site L (finite g p) d) (a : le i w.point.time) :
     le (w.atTime i (num 0)) (w.point.col (num 0)) := by
   rcases a with r|rfl
   · exact le_of_lt (scopeLt w r)
@@ -29,7 +29,7 @@ theorem scoped (w : Site L (finite g p) d) (a : le i w.point.time) :
 
 theorem scopeLive (w : Site L (finite g p) d) (a : le i w.point.time) :
     lt (T.action w.src (height L i)) s :=
-  lt_of_le_of_lt (scoped w a) (w.point.front.bound (zero_le _))
+  lt_of_le_of_lt (scopeLe w a) (w.point.front.bound (zero_le _))
 
 theorem timeShift (w : Site L (finite g p) d) (drive : Drive L (num 3) f)
     (a : le (add i (num 3)) l) :
@@ -77,7 +77,7 @@ theorem Earlier.inside (a : Earlier w i z)
       ∃ v, (slots g p).ok (w.atTime i (num 0)) v ∧ Full p raw (w.point.col (num 0)) u v := by
   obtain ⟨v,h,t⟩ := a.stored
   rw [l.unique h]
-  exact t.read w.point.front.base (scoped w (le_of_lt a.old)) (w.point.front.bound (zero_le _))
+  exact t.read w.point.front.base (scopeLe w (le_of_lt a.old)) (w.point.front.bound (zero_le _))
 
 #print axioms shiftCut
 #print axioms Seed.cuts
