@@ -31,7 +31,7 @@ theorem exponential (q : lt (num 2) s) (l : lt (J C (num 1) n) s) :
     exact le_refl _
   intro i r ih
   unfold R at ih ⊢
-  rw [two_pow_succ]
+  rw [powerStep]
   have p := earlier C l (succ_le_of_lt r)
   have g := threeSpace C (consecutive C (inputLow C p) q) p
   exact le_trans (le_trans (add_le_add_left ih _) (add_le_add_right ih _)) g

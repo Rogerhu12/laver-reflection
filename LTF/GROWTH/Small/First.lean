@@ -36,7 +36,7 @@ theorem leading (b : lt t j) (l : le j s) (e : add (cut j x) (P t) = P j) :
   apply valFromCut (le_trans m l) (lt_succ_self _)
   refine (cutCancel (z := P t) (r := S t) (x := x) (y := P t) ?_).trans
     (smallCut (pow_lt_pow_two (lt_succ_self _)))
-  rw [cutEqLeft (cutCut m x).symm,e,← two_pow_succ,
+  rw [cutEqLeft (cutCut m x).symm,e,← powerStep,
     (cutZero ..).mpr (powDiv_pow.mpr m),(cutZero ..).mpr (powDiv_pow.mpr (le_refl _))]
 
 theorem markAt (tj : lt t j) (js : lt j s) (base : PowDiv t k)

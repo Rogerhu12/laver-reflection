@@ -38,7 +38,7 @@ theorem rightCover (h : PowDiv i u) (b : lt (num 0) u)
     exact ⟨_,_,p,low,t,l,dyad C (fun y _ => shift C y) hv r high⟩
   exact ih _ (plusDiv j (hv.down (le_of_lt (lt_succ_self _))))
     (lt_trans p (lt_add_of_pos_right _ (two_pow_pos _)))
-    (by rw [r,add_assoc,two_pow_succ]) (le_of_not_lt t)
+    (by rw [r,add_assoc,powerStep]) (le_of_not_lt t)
 
 theorem liftCover (mulRow : Multiplies C n a) (cover : Covers C n)
     (h : lt (num 0) n) (q : lt (num 0) y) (r : lt (S y) n)

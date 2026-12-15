@@ -42,10 +42,12 @@ theorem trans (h : Trail R n x y) (g : Trail R m y z) (d : Definable₂ R) :
 theorem trace (d : Definable₂ R) (f : Definable₂ (fun i x => F i = x))
     (e : ∀ i, lt i n → R (F i) (F (S i))) :
     Trail R n (F (num 0)) (F n) := by
-  let Q := fun i x => F i = x
-  have dq : Definable₂ Q := f
-  let A := fun i => ∀ x, Q i x → Trail R i (F (num 0)) x
-  have df : Definable A := by unfold A Trail Digit S; definable
+  let A := fun i => ∀ x, F i = x → Trail R i (F (num 0)) x
+  have ta : Definable₂ (fun i x => Trail R i (F (num 0)) x) := by
+    unfold Trail Digit S
+    definable
+  have df : Definable A :=
+    dp_all (dp_imp (app₂ f (dt_var 1) (dt_var 0)) (app₂ ta (dt_var 1) (dt_var 0)))
   refine reach df ?_ ?_ (le_refl n) _ rfl
   · intro u hu
     change F (num 0) = u at hu
