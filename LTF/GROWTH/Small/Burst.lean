@@ -47,7 +47,7 @@ theorem burstStep (q : lt (num 1) (P i)) (cover : Covers C (P i))
     obtain ⟨a,v⟩ := h.2.1.down (le_add_right ..)
     exact ⟨add a (S z),by rw [v,mul_add]⟩
   have v : lt (S z) (P n) := by rw [← e]; exact lt_succ_self _
-  have u' : S y = add (add x (P j)) (P j) := by rw [u,add_assoc,two_pow_succ]
+  have u' : S y = add (add x (P j)) (P j) := by rw [u,add_assoc,powerStep]
   have g := first _ _ y d (h.small v) mid u'
   refine g.trans ?_
   change add (add b (mul (P t) (S z))) (P t) = add b (P (mul n (S j)))

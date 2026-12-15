@@ -53,10 +53,10 @@ theorem secondBits (b : lt t j) (l : le j s) (f : J C a (num 0) = t)
     rcases cutDouble i (S a) with p|p
     · have v := secondExact C hi (lt_of_lt_of_le step l) (a := a) (by rw [p,q])
       exact (not_lt_of_le g (by rw [v]; exact step)).elim
-    rw [p,add_assoc,add_comm (P i) (P t),← add_assoc,q,two_pow_succ]
+    rw [p,add_assoc,add_comm (P i) (P t),← add_assoc,q,powerStep]
   rw [firstValue] at f
   have u := evVal (lt_of_lt_of_le b l) f
-  rw [← hi,u,two_pow_succ]
+  rw [← hi,u,powerStep]
 
 theorem twoAt (u : lt (num 1) j) (l : lt j s) : Three C (num 0) (num 1) j := by
   have low := pow_lt_pow_two u

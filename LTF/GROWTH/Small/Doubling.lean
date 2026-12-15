@@ -79,7 +79,7 @@ theorem Spine.buffer (g : Spine C r K A) (l : lt n s) (p : lt (num 2) s)
   have tr := (consecutive C (lt_of_le_of_lt (succ_le_of_lt h) l) p).move w
   rw [u] at tr
   unfold Q
-  rw [two_pow_succ]
+  rw [powerStep]
   exact g.double ih tr
 
 #print axioms Spine.buffer

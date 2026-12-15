@@ -9,6 +9,8 @@ variable {M : Type} [Ops M] [IsPA M] {s c a b d x y z i j k r n m t u v w l H : 
 
 abbrev P (u : M) := pow (num 2) u
 
+theorem powerStep (u : M) : P (S u) = add (P u) (P u) := two_pow_succ _
+
 theorem scaleCapacity (h : le (num 32) (P i)) : le (mul (P i) (P i)) (P (P i)) := by
   have p := two_pow_pos i
   exact le_trans (le_mul_of_pos_right _ p) (le_trans (le_mul_of_pos_right _ p)
@@ -77,7 +79,7 @@ theorem lowPart (h : lt x (P (S r))) :
   · exact .inl (smallCut t).symm
   · exact .inr (by rw [t,(cutZero ..).mpr (powDiv_pow.mpr (le_refl _)),zero_add])
   obtain ⟨y,u⟩ := difference (le_of_lt t)
-  rw [u,two_pow_succ] at h
+  rw [u,powerStep] at h
   refine .inr ?_
   rw [u,cutLeft _ _ (powDiv_pow.mpr (le_refl _)),smallCut (cancelLt h),add_comm]
 

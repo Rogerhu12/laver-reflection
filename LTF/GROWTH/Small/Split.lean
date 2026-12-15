@@ -63,7 +63,7 @@ theorem dyadCross (ih : ∀ j, lt j t → Shift C j) (l : lt t s)
   intro j before v p q low
   by_cases r : lt (J C a (add v (P j))) t
   · exact before _ (plusDiv j (p.down (le_of_lt (lt_succ_self _))))
-      (by rw [q,add_assoc,two_pow_succ]) r
+      (by rw [q,add_assoc,powerStep]) r
   exact ⟨_,_,dyad C ih p q l,low,le_of_not_lt r⟩
 
 #print axioms dyadCross
