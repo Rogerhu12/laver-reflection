@@ -29,7 +29,8 @@ private theorem existsSmall (small : Small p a) : Small (S p) (existsC b a) :=
   flipSmall (quantSmall (flipSmall small))
 
 theorem zeroSmall : Small (num 2) (zeroBody j r) := by
-  simpa only [← numeral] using quantSmall (b := r) (flipSmall (leaf r j))
+  rw [show (num 2 : M) = S (num 1) from numeral 1]
+  exact quantSmall (b := r) (flipSmall (leaf r j))
 
 theorem baseSmall : Small (num 2) (baseInner i j r) :=
   bothSmall zeroSmall (raiseSmall (leaf j i) (le_of_lt (num_lt.mpr (by decide : 1 < 2))))
@@ -43,16 +44,19 @@ theorem nextSmall : Small (num 2) (nextInner i j k r) := by
   exact bothSmall universal (raiseSmall (leaf k i) (le_of_lt (num_lt.mpr (by decide : 1 < 2))))
 
 theorem basePointSmall : Small (num 3) (basePoint i j r) := by
-  simpa only [← numeral] using existsSmall (b := j) (baseSmall (i := i) (j := j) (r := r))
+  rw [show (num 3 : M) = S (num 2) from numeral 2]
+  exact existsSmall (b := j) (baseSmall (i := i) (j := j) (r := r))
 
 theorem nextPointSmall : Small (num 3) (nextPoint i j k r) := by
-  simpa only [← numeral] using existsSmall (b := k) (nextSmall (i := i) (j := j) (k := k) (r := r))
+  rw [show (num 3 : M) = S (num 2) from numeral 2]
+  exact existsSmall (b := k) (nextSmall (i := i) (j := j) (k := k) (r := r))
 
 theorem closureSmall : Small (num 4) (closure i j k r) := by
   have body := arrowSmall
     (raiseSmall (leaf j i) (le_of_lt (num_lt.mpr (by decide : 1 < 3))))
     (nextPointSmall (i := i) (j := j) (k := k) (r := r))
-  simpa only [← numeral] using quantSmall (b := j) body
+  rw [show (num 4 : M) = S (num 3) from numeral 3]
+  exact quantSmall (b := j) body
 
 theorem innerSmall : Small (num 4) (inner i j k r) :=
   bothSmall (raiseSmall basePointSmall (le_of_lt (num_lt.mpr (by decide : 3 < 4)))) closureSmall
@@ -100,7 +104,8 @@ theorem nextPointDepth : depth (nextPoint i j k r) = num 31 := by
   simp only [depthNeg,depthAll,nextDepth,← numeral]
 
 theorem closureDepth : depth (closure i j k r) = num 36 := by
-  simp only [closure,depthAll,depthImp,nextPointDepth,memberDepth,
+  change depth (quant j (arrow (member j i) (nextPoint i j k r))) = num 36
+  simp only [depthAll,depthImp,nextPointDepth,memberDepth,
     ← numeral,← num_add]
 
 theorem innerDepth : depth (inner i j k r) = num 53 := by

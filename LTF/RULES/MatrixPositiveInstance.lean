@@ -63,9 +63,9 @@ theorem openAt
   exact (MatrixShortImmediate.noBoth lines hi two (book.leaves p d)
     u low bound outerYes outerNo).elim
 
-/-- An existential positive sign supplies an actual update at the
-same column, time and age; it requires no extra sign-completeness premise. -/
 omit book two in
+/-- An existential positive sign supplies an actual update at the
+same column, time and age without another sign-completeness premise. -/
 theorem witnessAt
     (low : lt (opposite (quant i (opposite a))) d) :
     Positive B v (opposite (quant i (opposite a))) w ↔
