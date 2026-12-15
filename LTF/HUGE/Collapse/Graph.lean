@@ -103,7 +103,7 @@ theorem select (a b : X) (p : D2 r R) (tot : ∀ x, r x a → ∃ y, r y b ∧ R
     intro Γ sc f v
     apply TypedPure.ex
     exact .mem .top (.wk v)
-  obtain ⟨d,j⟩ := Z.cut c ne
+  obtain ⟨d,j⟩ := Z.cut c (P := fun s => ∃ y, r y s) (fun v => ne v)
   obtain ⟨g,k,l⟩ := Z.choice d (fun s m => ((j s).mp m).2)
   let Q := fun x y => ∃ s, Section r R b x s ∧ Reads r g s y
   have pureQ : D2 r Q := by
