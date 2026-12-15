@@ -23,9 +23,11 @@ theorem freeTag {r : Nat} (t : 0 < r) (l : le i (pair (num r) a)) :
   exact lt_of_le_of_lt (succ_le_of_lt (num_lt.mpr t)) (fst_lt_pair ..)
 
 theorem AnySlot.free (g : AnySlot i x) : Free i x := by
-  rcases g with ((⟨rfl,y,rfl|rfl⟩|rfl|rfl|rfl)| (rfl|rfl) |rfl)
+  rcases g with ((⟨rfl,y,rfl|rfl⟩|rfl|rfl|rfl)| (rfl|rfl|rfl|rfl) |rfl)
   · exact freeTag (by decide) (le_refl _)
   · exact freeTag (by decide) (le_refl _)
+  · exact freeTag (by decide) (le_of_lt (snd_lt_pair ..))
+  · exact freeTag (by decide) (le_of_lt (snd_lt_pair ..))
   · exact freeTag (by decide) (le_of_lt (snd_lt_pair ..))
   · exact freeTag (by decide) (le_of_lt (snd_lt_pair ..))
   · exact freeTag (by decide) (le_of_lt (snd_lt_pair ..))
