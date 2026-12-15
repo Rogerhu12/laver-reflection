@@ -12,7 +12,7 @@ variable {X : Type} {r : X → X → Prop} {P : Poset r} {H : P.Cond → Prop}
 def Inside (t : X) (z : C.Universe) := ∃ a, r a t ∧ C.eval a = z
 
 theorem envelope (t : X) : Row C.mem (C.Inside t) := by
-  let T := fun x (_ : X) => x = x
+  let T := fun (x _ : X) => x = x
   have d : Binary r T := by
     intro Δ instScope x p hx _
     exact .eq hx hx

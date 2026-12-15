@@ -64,7 +64,7 @@ theorem both (a : Uniform r S A) (b : Uniform r S B) :
   · exact fun u w h k => .both (d u w h k) (g u w h k)
   · exact fun P row sep e _ _ m a => ⟨o P row sep e m a.1,l P row sep e m a.2⟩
   intro P H C e
-  rw [t C e,v C e]
+  apply (and_congr (t C e) (v C e)).trans
   constructor
   · rintro ⟨⟨p,k,x⟩,⟨q,j,y⟩⟩
     obtain ⟨s,m,i,f⟩ := C.gen.meet k j
@@ -82,7 +82,7 @@ theorem neg (a : Uniform r S A) : Uniform r S (fun C e => ¬ A C e) := by
     change P.Below u q.val at k
     exact m u (k.trans (Poset.belowOfLe l) p.property)
   intro P H C e
-  rw [t C e]
+  apply (not_congr (t C e)).trans
   constructor
   · intro absent
     obtain ⟨p,m,b|b⟩ := Poset.chooseSide C (R P.base P.graph e) (by

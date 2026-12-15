@@ -18,7 +18,7 @@ theorem either (a : Uniform r S A) (b : Uniform r S B) :
   · exact fun u w h k => .either (d u w h k) (g u w h k)
   · exact fun P row sep e _ _ m a => a.imp (o P row sep e m) (l P row sep e m)
   intro P H C e
-  rw [t C e,v C e]
+  apply (or_congr (t C e) (v C e)).trans
   constructor
   · rintro (⟨p,h,u⟩|⟨p,h,u⟩)
     · exact ⟨p,h,.inl u⟩

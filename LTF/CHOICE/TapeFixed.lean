@@ -6,29 +6,29 @@ open LTF.DESCENT.Code (each equal member arrow)
 open LTF.EXPORT.Logical (builtFixed)
 open LTF.LA2.Checker (WF)
 open LTF.RULES.RawTree
-open LaverReflection (N T Z)
+open LaverReflection (N Z)
 variable {M : Type} [Ops M] [IsPA M] {p s : M}
 
-private theorem closedAll (i : T) (a : T) :
+private theorem closedAll (i : LaverReflection.T) (a : LaverReflection.T) :
     (Source.closedCode (LaverReflection.allS i a) : M) =
       each (Source.closedCode i) (Source.closedCode a) := rfl
-private theorem closedImp (a b : T) :
+private theorem closedImp (a b : LaverReflection.T) :
     (Source.closedCode (LaverReflection.impS a b) : M) =
       arrow (Source.closedCode a) (Source.closedCode b) := rfl
-private theorem closedNeg (a : T) :
+private theorem closedNeg (a : LaverReflection.T) :
     (Source.closedCode (LaverReflection.negS a) : M) =
       H6.Choice.negCode (Source.closedCode a) := rfl
-private theorem closedEq (a b : T) :
+private theorem closedEq (a b : LaverReflection.T) :
     (Source.closedCode (LaverReflection.equal a b) : M) =
       equal (Source.closedCode a) (Source.closedCode b) := rfl
-private theorem closedMem (a b : T) :
+private theorem closedMem (a b : LaverReflection.T) :
     (Source.closedCode (LaverReflection.member a b) : M) =
       member (Source.closedCode a) (Source.closedCode b) := rfl
 
 private def Well (M : Type) [Ops M] (a : Z) : Prop :=
   ∀ i, WF (Source.closedCode (a i) : M)
 
-private theorem quant {a : T → Z} (h : ∀ x, Well (M := M) (a x)) :
+private theorem quant {a : LaverReflection.T → Z} (h : ∀ x, Well (M := M) (a x)) :
     Well (M := M) (LaverReflection.allZ a) := by
   intro i
   unfold LaverReflection.allZ
@@ -48,13 +48,13 @@ private theorem neg {a : Z} (h : Well (M := M) a) : Well (M := M) (LaverReflecti
   rw [closedNeg]
   exact wfNegIntro (h i)
 
-private theorem atomEq {x y : T} : Well (M := M) (LaverReflection.eqZ x y) := by
+private theorem atomEq {x y : LaverReflection.T} : Well (M := M) (LaverReflection.eqZ x y) := by
   intro i
   unfold LaverReflection.eqZ
   rw [closedEq]
   exact wfEqIntro _ _
 
-private theorem atomMem {x y : T} : Well (M := M) (LaverReflection.memZ x y) := by
+private theorem atomMem {x y : LaverReflection.T} : Well (M := M) (LaverReflection.memZ x y) := by
   intro i
   unfold LaverReflection.memZ
   rw [closedMem]
@@ -72,7 +72,7 @@ private theorem alt {a b : Z} (h : Well (M := M) a) (k : Well (M := M) b) :
     Well (M := M) (LaverReflection.joinZ LaverReflection.orS a b) :=
   arr (neg h) k
 
-private theorem ex {a : T → Z} (h : ∀ x, Well (M := M) (a x)) :
+private theorem ex {a : LaverReflection.T → Z} (h : ∀ x, Well (M := M) (a x)) :
     Well (M := M) (LaverReflection.exZ a) :=
   neg (quant (a := fun x => LaverReflection.notZ (a x)) (fun x => neg (h x)))
 
