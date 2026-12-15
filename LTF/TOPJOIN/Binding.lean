@@ -8,7 +8,7 @@ open LTF.A.Model LTF.TOP3.Command
 open LTF.E.Coded.PAQuery (Table)
 open LTF.DESCENT.Trial
 variable {M : Type} [Ops M] [IsPA M]
-  {s t h H l X n m i j k q f r d v a b u x y z e c : M}
+  {s t h H l X n m i j k q f r d v a b u x y z c : M}
   {T : Table s t} {L : Series T h H l} {P : Slots T h M}
   {p : Env.Finite P b}
 variable {B C : Test (fieldFrame L p d)} {w o last : Site L p d}

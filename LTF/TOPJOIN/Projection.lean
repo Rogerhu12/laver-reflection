@@ -14,10 +14,10 @@ variable {M : Type} [Ops M] [IsPA M]
 variable {B C : Test (fieldFrame L p d)} {w o last : Site L p d}
   {hd : lt d H} {atom : M → M → Prop}
 
-theorem sameSite {a b : Site L p d} (hp : a.point = b.point) (hs : a.src = b.src) :
-    a = b := by
-  cases a
-  cases b
+theorem sameSite {src dst : Site L p d} (hp : src.point = dst.point) (hs : src.src = dst.src) :
+    src = dst := by
+  cases src
+  cases dst
   cases hp
   cases hs
   rfl
@@ -43,7 +43,7 @@ theorem fromAdvance (g : Pinned.Step n (over e w) o) :
   have h : z.col = image T o.src (L.col z.time) := by
     change (atEnv e z).col = image T o.src (L.col (atEnv e z).time)
     rw [f,o.col]
-  exact ⟨⟨z,o.src,o.row,h⟩,⟨c.1,c.2.1,g.2.2⟩,sameSite (a := over e ⟨z,o.src,o.row,h⟩) (b := o) f rfl⟩
+  exact ⟨⟨z,o.src,o.row,h⟩,⟨c.1,c.2.1,g.2.2⟩,sameSite (src := over e ⟨z,o.src,o.row,h⟩) (dst := o) f rfl⟩
 
 theorem fromMove (g : Pinned.Move (over e w) o) :
     ∃ y, Pinned.Move w y ∧ over e y = o := by
@@ -61,7 +61,7 @@ theorem fromMove (g : Pinned.Move (over e w) o) :
   let z : Scene L p d := ⟨o.point.col,o.point.time,(Env.slots p d).push j w.point.arg,
     o.point.bound,o.point.src,o.point.front,ok⟩
   let y : Site L p d := ⟨z,o.src,o.row,o.col⟩
-  refine ⟨y,⟨j,r,c,t,rfl⟩,sameSite (a := over e y) (b := o) (samePoint (w := atEnv e z) (z := o.point) rfl rfl ?_) rfl⟩
+  refine ⟨y,⟨j,r,c,t,rfl⟩,sameSite (src := over e y) (dst := o) (samePoint (w := atEnv e z) (z := o.point) rfl rfl ?_) rfl⟩
   exact (projectPush p d e w.point.arg j).trans a.symm
 
 noncomputable def restrictAt (e : M) (B : Test (fieldFrame L p d)) :
