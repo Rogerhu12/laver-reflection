@@ -29,11 +29,6 @@ include book lines hi two
 
 
 omit book lines hi two in
-theorem exLow (low : lt (existsC i a) c) : lt i c ∧ lt a c := by
-  have top : lt (quant i (opposite a)) c := lt_trans (Height.negSmall _) low
-  exact ⟨varLow top,lt_trans (Height.negSmall _) (subLow top)⟩
-
-omit book lines hi two in
 theorem bothLow (low : lt (MatrixPairSyntax.both a i) c) : lt a c ∧ lt i c := by
   have mid : lt (arrow a (opposite i)) c := lt_trans (Height.negSmall _) low
   exact ⟨argL mid,lt_trans (Height.negSmall _) (argR mid)⟩

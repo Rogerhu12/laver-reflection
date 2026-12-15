@@ -15,7 +15,7 @@ open Syntax (peak)
 open MatrixPairSyntax (member both)
 open MatrixInfinitySyntax
 open MatrixOldNames (AtOld)
-open MatrixDeniedInstance (exLow bothLow denyAt)
+open MatrixDeniedInstance (bothLow denyAt)
 open Names (beta omega succTest basePoint nextPoint closure inductiveSet)
 variable {M : Type} [Ops M] [IsPA M]
   {s t h H l b d K B v X i j k r q o n a : M}
@@ -72,7 +72,7 @@ theorem base
       ((lines.flipped v' (subLow zeroLow) (wideOf hi (subLow zeroLow))).2.mp no')
   have atomLow : lt (member j i) d := (bothLow innerLow).2
   have atomBound : MatrixCheckedRank.CodeBound (peak d) (member j i) :=
-    (bothLow (exLow (a := baseInner i j r) (i := j) bound).2).2
+    (bothLow (exLow (a := baseInner i j r) (x := j) bound).2).2
   exact MatrixShortImmediate.noBoth lines hi two (book.leaves (Heredity.Expiry.finite g p) d)
     u atomLow atomBound (MatrixSuccessorData.memberOmega book lines atomLow zero' old') right
 
@@ -125,7 +125,7 @@ theorem advance
       (ahead'.edited edit' jr) (MatrixOldNames.edited succ' edit' kr) tail no'
   have atomLow : lt (member k i) d := (bothLow innerLow).2
   have atomBound : MatrixCheckedRank.CodeBound (peak d) (member k i) :=
-    (bothLow (exLow (a := nextInner i j k r) (i := k) bound).2).2
+    (bothLow (exLow (a := nextInner i j k r) (x := k) bound).2).2
   exact MatrixShortImmediate.noBoth lines hi two (book.leaves (Heredity.Expiry.finite g p) d)
     u atomLow atomBound (MatrixSuccessorData.memberOmega book lines atomLow succ' old') right
 
