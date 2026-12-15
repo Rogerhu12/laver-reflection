@@ -15,7 +15,7 @@ variable {B C : Test (fieldFrame L p d)} {w o last : Site L p d}
   {hd : lt d H} {atom : M → M → Prop}
 open LTF.TOP2
 variable {chain : Chain T h H l X}
-  (J : Core chain.series p d k v hd) (A : Extra chain.series p d k)
+  (J : Core chain.series p d k v hd) (A : Extra chain.series p d k v hd)
 
 theorem windowPoints (r : Inside L (Env.slots p d) n i j x) :
     ∃ w z : Site L p d, Pinned.Step n w z ∧ code w = addr i j x := by
@@ -38,15 +38,15 @@ theorem pointsInside (e : Pinned.Step n w o) :
 
 theorem definablePaid (g : Good chain.series (Env.edit p d) atom v d)
     (room : le (fresh k) d) :
-    Definable₂ (Price.Paid eight (initial J A).holds (voted J A) (refused J A) k) := by
+    Definable₂ (Price.Paid priced (initial J A).holds (voted J A) (refused J A) k) := by
   obtain ⟨F,f,m⟩ := J.initDef
   obtain ⟨G,t,r⟩ := A.initDef
   obtain ⟨Y,y,b₁⟩ := J.postDef
   obtain ⟨Z,z,b₂⟩ := A.postDef
   let R := ordinary (C := chain) g hd room
-  let book : Price.Book eight (initial J A).holds (voted J A) (refused J A) k :=
+  let book : Price.Book priced (initial J A).holds (voted J A) (refused J A) k :=
     { code := fun w q => code w = q
-      window := fun n a => R.window (mul (num 8) n) a ∧ F a ∧ G a
+      window := fun n a => R.window (mul (num 11) n) a ∧ F a ∧ G a
       pos := fun i a => (Y i a ∧ Z i a) ∧ PosRow v d b i a
       neg := fun i a => (Y i a ∧ Z i a) ∧ AskRow v d b i a
       windowDef := dp_and
@@ -76,8 +76,8 @@ theorem definablePaid (g : Good chain.series (Env.edit p d) atom v d)
 
 theorem finishPaid (g : Good chain.series (Env.edit p d) atom v d)
     (extra : lt (S d) H) (room : le (fresh k) d)
-    (start : ∃ w z, eight (add k n) w z ∧ lt (num 3) w.point.time ∧ J.init w) :
-    ∃ w z, eight n w z ∧ paid J A k w := by
+    (start : ∃ w z, priced (add k n) w z ∧ lt (num 3) w.point.time ∧ J.init w) :
+    ∃ w z, priced n w z ∧ paid J A k w := by
   obtain ⟨w,z,p,time,h⟩ := start
   obtain ⟨w',z',a,b,c⟩ := A.beginAt (B := J.init) (fun _ => J.startKeep) p time h
   obtain ⟨u,o,step,s⟩ := Price.paidAt (n := n) (ticket J A g extra room)

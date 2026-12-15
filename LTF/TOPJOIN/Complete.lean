@@ -14,7 +14,7 @@ variable {M : Type} [Ops M] [IsPA M]
 variable {B C : Test (fieldFrame L p d)} {w o last : Site L p d}
   {hd : lt d H} {atom : M → M → Prop}
 open LTF.TOP2
-variable (J : Core L p d k v hd) (A : Extra L p d k)
+variable (J : Core L p d k v hd) (A : Extra L p d k v hd)
 
 theorem scoreAt (g : Good L (Env.edit p d) atom v d)
     (room : le (fresh k) d)
@@ -55,17 +55,17 @@ theorem scoreAt (g : Good L (Env.edit p d) atom v d)
 
 theorem sufficient (n : M) :
     le (add (num 1) (add (num 1) (add (num 3) n)))
-      (mul (num 8) (add (num 6) n)) := by
+      (mul (num 11) (add (num 6) n)) := by
   rw [← add_assoc,← add_assoc,← num_add,← num_add]
   exact le_trans (add_le_add_right (le_of_lt (num_lt.mpr (by decide))) _)
     (le_mul_of_pos_left (num_lt.mpr (by decide)) _)
 
 variable {chain : Chain T h H l X}
 
-theorem completed (J : Core chain.series p d k v hd) (A : Extra chain.series p d k)
+theorem completed (J : Core chain.series p d k v hd) (A : Extra chain.series p d k v hd)
     (g : Good chain.series (Env.edit p d) atom v d)
     (extra : lt (S d) H) (room : le (fresh k) d)
-    (start : ∃ w z, eight (add k (add (num 6) n)) w z ∧ lt (num 3) w.point.time ∧ J.init w) :
+    (start : ∃ w z, priced (add k (add (num 6) n)) w z ∧ lt (num 3) w.point.time ∧ J.init w) :
     ∃ u (w z y last : Site chain.series p d),
       Score atom v hd k n u w.point z.point last.point ∧
       Pinned.Step (num 1) w z ∧ Pinned.Step (num 3) z y ∧

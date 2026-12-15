@@ -14,9 +14,9 @@ variable {M : Type} [Ops M] [IsPA M]
 variable {B C : Test (fieldFrame L p d)} {w o last : Site L p d}
   {hd : lt d H} {atom : M → M → Prop}
 open LTF.TOP2
-variable (J : Core L p d k v hd) (A : Extra L p d k)
+variable (J : Core L p d k v hd) (A : Extra L p d k v hd)
 
-def eight (n : M) (w z : Site L p d) := Pinned.Step (mul (num 8) n) w z
+def priced (n : M) (w z : Site L p d) := Pinned.Step (mul (num 11) n) w z
 
 def initial := J.init.both A.init
 def pledge (i : M) := (J.post i).both (A.post i)
@@ -58,17 +58,17 @@ theorem paidKeeps (room : le (fresh k) d) (hi : lt i k) (tag : AnySlot i x) :
   exact ⟨J.postKeep l hi tag move old.1,A.postKeep l hi tag move old.2⟩
 
 theorem splitCost (n : M) :
-    mul (num 8) (S n) = add (num 4) (add (num 3) (S (mul (num 8) n))) := by
-  rw [mul_succ,add_comm _ (num 8)]
-  rw [show (num 8 : M) = add (num 4) (add (num 3) (num 1)) by
+    mul (num 11) (S n) = add (num 4) (add (num 6) (S (mul (num 11) n))) := by
+  rw [mul_succ,add_comm _ (num 11)]
+  rw [show (num 11 : M) = add (num 4) (add (num 6) (num 1)) by
     rw [← num_add,← num_add]]
   rw [add_assoc,add_assoc,add_comm (num 1)] <;> rfl
 
 theorem ticket (g : Good L (Env.edit p d) atom v d)
     (extra : lt (S d) H) (room : le (fresh k) d) :
-    Price.Branches eight (initial J A).holds (voted J A) (refused J A) k := by
+    Price.Branches priced (initial J A).holds (voted J A) (refused J A) k := by
   intro i hi n pos neg w z path h
-  unfold eight at path
+  unfold priced at path
   rw [splitCost] at path
   have old := (paid_iff J A i w).mpr h
   obtain ⟨w₁,z₁,t₁,s₁,a₁⟩ := J.advance (B := paid J A i) hi
@@ -79,7 +79,7 @@ theorem ticket (g : Good L (Env.edit p d) atom v d)
     intro x tag w u move p
     exact ⟨paidKeeps J A room hi (.inr (.inl tag)) move p.1,J.postAux hi tag move p.2⟩
   obtain ⟨w₂,z₂,t₂,s₂,a₂⟩ := A.advance hi retain t₁ ⟨s₁,a₁⟩ s₁.1.2
-    (fun a l => (s₁.2.1 a l).2)
+    (fun a l => (s₁.2.1 a l).2) s₁.2.2
   have free : Keeps (R.both (A.post i)) (fresh i) := by
     intro w u move h
     exact ⟨⟨paidKeeps J A room hi (.inr (.inr rfl)) move h.1.1,
