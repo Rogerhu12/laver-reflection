@@ -33,7 +33,7 @@ theorem install (tbl : Certified c g p v d) (room : le (fresh k) d)
   obtain ⟨w',edit,dst⟩ := putSlot o small ox
   obtain ⟨z',path'⟩ := putLater edit path
   have h := (inMotion cr).carry slot
-have h' := h.other edit (by
+  have h' := h.other edit (by
     intro e₁
     have smaller := rightLow z i q e
     rw [← e₁] at smaller
