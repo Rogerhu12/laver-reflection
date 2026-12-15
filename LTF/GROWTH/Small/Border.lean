@@ -55,7 +55,8 @@ theorem markAbove (tH : le t l) (base : PowDiv t k) (e : S a = add k (P t)) :
       intro bad
       exact not_lt_of_le (mul_le_mul_left (le_of_not_lt bad) _) low
     rw [g,r]
-    exact lt_of_lt_of_le (add_lt_add_left (by rw [hv]; exact lt_succ_self _) _)
+    have lowV : lt v (P t) := by rw [hv]; exact lt_succ_self _
+    exact lt_of_lt_of_le (add_lt_add_left lowV _)
       (by rw [← mul_succ]; exact mul_le_mul_left (succ_le_of_lt jb) _)
   rw [kv,cutEqLeft (cutCut (le_refl l) k).symm v,smallCut bound]
   exact le_add_right ..

@@ -35,7 +35,8 @@ theorem Spine.grid (g : Spine C r K A) (b : le H r) (p : lt (num 1) s)
     (last : ∀ i, le i n → lt (J C (F i) (A H)) s) :
     ∃ W, ∀ i, le i n → ∃ x, Digit (pow s (S H)) W i x ∧ Saved s H x (image C.table (F i) A) := by
   let R := fun i x => Stored C A H (F i) x
-  have d : Definable₂ R := mapRel (g.storedDef H) (mapOne f (mapVar 0)) (mapVar 1)
+  have d : Definable₂ R := mapRel (R := Stored C A H) (g.storedDef H)
+    (mapOne (F := F) f (mapVar 0)) (mapVar 1)
   have big : lt (num 1) (pow s (S H)) := by
     rw [pow_succ]
     exact lt_of_lt_of_le p (le_mul_of_pos_left (pow_pos g.base _) _)
